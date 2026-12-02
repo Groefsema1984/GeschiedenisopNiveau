@@ -312,7 +312,7 @@ function toonFeedback(it,res){
   const fb=$('#qfb'), kn=$('#qknoppen');
   if(res.goed){
     const extra = res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?'Precies. Nu ga je het zelf proberen.': res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
-    fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
+    fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${res.fb&&(it.vorm==='sab'||res.spelling)?`<p>${res.fb}</p>`:''}${res.hints?`<p>${res.hints===1?'⭐⭐⭐ Geraden met maar één hint!':res.hints===2?'⭐⭐ Geraden met twee hints.':'⭐ Geraden met alle hints.'}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
     const zf=res.zeker===true?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';

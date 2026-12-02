@@ -63,28 +63,50 @@ const BRON_BETROUW = [
  '3|Een bron is betrouwbaar als ... Welke aanvulling klopt?|de maker het zelf meemaakte en geen belang had om te overdrijven|hij heel oud is|hij in een museum ligt|hij mooi is gemaakt|Betrouwbaarheid hangt af van de maker, zijn kennis en zijn bedoeling.',
  '3|Waarom is propaganda geen betrouwbare bron over hoe het echt was, maar wel een bruikbare bron?|Ze laat zien wat de makers wilden dat mensen dachten|Ze is altijd waar|Ze is gemaakt door historici|Ze is nooit bruikbaar|Propaganda vertelt niet hoe het echt was, maar wel wat de machthebbers wilden: dat kun je onderzoeken.'
 ];
+// wat maakt een bron betrouwbaarder? 'zin|j' = ja, 'zin|n' = nee
+const BETROUW_TIK = ['De maker was er zelf bij|j','De bron is gemaakt in de tijd zelf|j','De maker had geen reden om te overdrijven|j','Andere bronnen zeggen hetzelfde|j','De maker had verstand van het onderwerp|j',
+ 'De bron is heel mooi gemaakt|n','Het is reclame of propaganda|n','De maker hoorde het jaren later van iemand anders|n','De bron is spannend geschreven|n','De maker wilde iets verkopen|n','De bron ligt in een groot museum|n'];
 const parseB = x => { const d=x.split('|'); return {b:+d[0],bron:d[1],vraag:d[2],goed:d[3],fout:d.slice(4,7),uitleg:d[7]} };
 const PI = BRON_INHOUD.map(parseB), PM = BRON_MAKER.map(parseB), PB = BRON_BETROUW.map(x=>{ const d=x.split('|'); return {b:+d[0],vraag:d[1],goed:d[2],fout:d.slice(3,6),uitleg:d[6]} });
+// uit welk tijdvak komt de bron? (null = niet eenduidig; dan geen combinatievraag)
+[1,2,null,null,6,3,9,8,7,9,10,8,9,7,6,9,10,9].forEach((t,i)=>{ PI[i].tv=t });
+[4,6,5,2,3,null,9,null,9,null,10].forEach((t,i)=>{ PM[i].tv=t });
+// combinatievraag (vanaf Niveau 5): wat zegt de bron, en uit welk tijdvak komt hij?
+// Op de basisschool alleen bij bronnen uit tijdvakken die de leerling al heeft gehad.
+const bronTwee = (v,n) => { const q=v._q, max=n>=5?10:Math.max(4,tvTot(n)); if(!q||!q.tv||q.tv>max) return null;
+  return {intro:BRON(q.bron),delen:[{vraag:q.vraag,goed:q.goed,fout:q.fout},{vraag:'Uit welk tijdvak komt deze bron?',goed:tvNaam(q.tv),fout:buren(q.tv,max).map(x=>tvNaam(x.nr))}],
+    uitleg:`${q.uitleg} De bron komt uit tijdvak ${q.tv}, de tijd van ${tvKlein(TV(q.tv))}.`} };
+// aantikken: vier zinnen, minstens één van elke soort
+function tikVier(r,lijst,soortGoed){ const sp=lijst.map(x=>x.split('|')); const g=r.shuffle(sp.filter(x=>x[1]===soortGoed)), f=r.shuffle(sp.filter(x=>x[1]!==soortGoed));
+  const ng=r.int(1,3), z=r.shuffle(g.slice(0,ng).concat(f.slice(0,4-ng))); return {woorden:z.map(x=>x[0]),goed:z.map((x,i)=>x[1]===soortGoed?i:-1).filter(i=>i>=0)} }
 const binnenBand = (lijst,n) => { const b=band(n); const l=lijst.filter(x=>x.b===b); return l.length?l.concat(lijst.filter(x=>x.b===b-1)):lijst.filter(x=>x.b<b) };
 
 for(let n=1;n<=12;n++){
   MC({id:`R${n}.inhoud`,niv:n,dom:'R',sub:'inhoud',naam:'Wat vertelt deze bron?',
     uitleg:'Een bron is alles wat uit het verleden overgebleven is: voorwerpen, teksten, afbeeldingen. Lees of bekijk de bron goed en kijk alleen naar wat er echt staat of te zien is.',
-    maak:r=>{ const q=r.pick(binnenBand(PI,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:q.uitleg} } });
+    maak:r=>{ const q=r.pick(binnenBand(PI,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:q.uitleg,_q:q} },
+    tweeMaak:(r,v)=>bronTwee(v,n) });
   MC({id:`R${n}.soort`,niv:n,dom:'R',sub:'maker',naam:n<=4?'Uit die tijd of later gemaakt?':'Primaire en secundaire bronnen',flits:true,
     uitleg:'Een bron uit de tijd zelf heet een primaire bron (een munt, een brief, een foto van toen). Iets wat later over het verleden is gemaakt, zoals je geschiedenisboek of een film van nu, is een secundaire bron.',
     maak:r=>{ const [b,s]=r.pick(BRON_SOORT).split('|'); const p=s==='p';
       return n<=4 ? {vraag:`<b>${b}</b>. Is deze bron gemaakt in de tijd zelf, of later?`,goed:p?'In de tijd zelf':'Later, over het verleden',fout:p?['Later, over het verleden','Dat kun je nooit weten']:['In de tijd zelf','Dat kun je nooit weten'],uitleg:p?'Deze bron is gemaakt in de tijd zelf.':'Deze bron is later gemaakt, over het verleden.'}
-        : {vraag:`<b>${b}</b>. Wat voor bron is dit?`,goed:p?'Een primaire bron':'Een secundaire bron',fout:p?['Een secundaire bron','Geen bron']:['Een primaire bron','Geen bron'],uitleg:p?'Gemaakt in de tijd zelf: een primaire bron.':'Later gemaakt over het verleden: een secundaire bron.'} } });
+        : {vraag:`<b>${b}</b>. Wat voor bron is dit?`,goed:p?'Een primaire bron':'Een secundaire bron',fout:p?['Een secundaire bron','Geen bron']:['Een primaire bron','Geen bron'],uitleg:p?'Gemaakt in de tijd zelf: een primaire bron.':'Later gemaakt over het verleden: een secundaire bron.'} },
+    tikMaak:r=>Object.assign(tikVier(r,BRON_SOORT,'p'),{vraag:n<=4?'Tik alle bronnen aan die gemaakt zijn <b>in de tijd zelf</b>.':'Tik alle <b>primaire</b> bronnen aan.',zinnen:true,
+      uitleg:'Primair (uit de tijd zelf): voorwerpen, brieven, foto\'s en kranten van toen. Secundair: alles wat later over het verleden is gemaakt, zoals boeken, films en websites van nu.'}) });
   if(n>=2) MC({id:`R${n}.maker`,niv:n,dom:'R',sub:'maker',naam:'Wie maakte de bron, en waarom?',
     uitleg:'Elke bron is door iemand gemaakt, met een bedoeling. Vraag je af: wie maakte dit, wanneer, en wat wilde de maker bereiken?',
-    maak:r=>{ const q=r.pick(binnenBand(PM,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:q.uitleg} } });
+    maak:r=>{ const q=r.pick(binnenBand(PM,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:q.uitleg,_q:q} },
+    tweeMaak:(r,v)=>bronTwee(v,n) });
   MC({id:`R${n}.feit`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Feit of mening?',flits:true,
     uitleg:'Een feit kun je controleren: het is waar of niet waar. Een mening is wat iemand ervan vindt; daar kun je het mee oneens zijn. Woorden als mooiste, beste en saai wijzen vaak op een mening.',
-    maak:r=>{ const [z,s]=r.pick(FEIT_MENING).split('|'); const f=s==='f'; return {vraag:`<i>${z}</i><br>Is dit een feit of een mening?`,goed:f?'Een feit':'Een mening',fout:f?['Een mening','Allebei niet']:['Een feit','Allebei niet'],uitleg:f?'Dit kun je controleren in bronnen: een feit.':'Dit is wat iemand ervan vindt: een mening.'} } });
+    maak:r=>{ const [z,s]=r.pick(FEIT_MENING).split('|'); const f=s==='f'; return {vraag:`<i>${z}</i><br>Is dit een feit of een mening?`,goed:f?'Een feit':'Een mening',fout:f?['Een mening','Allebei niet']:['Een feit','Allebei niet'],uitleg:f?'Dit kun je controleren in bronnen: een feit.':'Dit is wat iemand ervan vindt: een mening.'} },
+    tikMaak:r=>Object.assign(tikVier(r,FEIT_MENING,'m'),{vraag:'Tik alle <b>meningen</b> aan.',zinnen:true,
+      uitleg:'Een mening herken je aan woorden als mooiste, beste, saai of gezellig: daar kun je het mee oneens zijn. Een feit kun je controleren.'}) });
   if(n>=5) MC({id:`R${n}.betrouwbaar`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Betrouwbaar en bruikbaar',
     uitleg:'Betrouwbaar: kun je erop aan dat het klopt? Kijk naar de maker, of die erbij was en of die een reden had om te overdrijven. Bruikbaar: helpt de bron jou bij je vraag?',
-    maak:r=>{ const q=r.pick(binnenBand(PB,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} } });
+    maak:r=>{ const q=r.pick(binnenBand(PB,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
+    tikMaak:r=>Object.assign(tikVier(r,BETROUW_TIK,'j'),{vraag:'Tik alles aan wat een bron <b>betrouwbaarder</b> maakt.',zinnen:true,
+      uitleg:'Een bron is betrouwbaarder als de maker erbij was of er verstand van had, als hij geen reden had om te overdrijven en als andere bronnen hetzelfde zeggen.'}) });
 }
 
 // ---------- Verbanden ----------
@@ -127,6 +149,15 @@ const HEDEN = [
  '3|Waarom heeft Nederland nu nog een koning, maar beslist het parlement?|Sinds 1848 is Nederland een constitutionele monarchie met parlementaire democratie|De koning heeft alle macht|Het parlement is in 2000 bedacht|Er is geen koning meer|De grondwet van 1848 legde de basis: de koning is onschendbaar, de ministers zijn verantwoordelijk.',
  '3|Welke ontwikkeling uit het verleden verklaart dat Nederland nu een veelkleurige samenleving is?|Migratie uit de koloniën en van gastarbeiders na 1945|De komst van de Romeinen|Het hofstelsel|De boekdrukkunst|Mensen uit Indonesië, Suriname, de Antillen en gastarbeiders en hun gezinnen vestigden zich in Nederland.'
 ];
+// verandering (v) of continuïteit (c)
+const VERANDER_TIK = ['Na 1848 kreeg het parlement meer macht en de koning minder|v','Door de trein ging reizen veel sneller|v','Vanaf 1919 mochten vrouwen stemmen|v','Door de boekdrukkunst werden boeken goedkoper|v',
+ 'In de jaren zestig kreeg bijna iedereen een televisie|v','De eerste boeren gingen op één vaste plek wonen|v','Op 1 juli 1863 werd de slavernij in Suriname afgeschaft|v',
+ 'Ook toen de steden groeiden, woonden de meeste mensen nog op het platteland|c','Eeuwenlang moesten Nederlanders zich beschermen tegen het water|c','Het Wilhelmus wordt al eeuwenlang gezongen|c',
+ 'Amsterdam is al eeuwenlang een belangrijke handelsstad|c','Na de Opstand hielden de steden en gewesten hun eigen rechten|c','Al sinds 1815 is Nederland een koninkrijk|c'];
+// het verleden in het heden: wat je nu ziet ↔ waar het vandaan komt
+const HEDEN_KOPPEL = [['Het Wilhelmus','Willem van Oranje'],['Keti Koti op 1 juli','het einde van de slavernij in 1863'],['Dodenherdenking op 4 mei','de Tweede Wereldoorlog'],['De Deltawerken','de watersnood van 1953'],
+ ['De naam Utrecht','een Romeins fort'],['Stadsmuren en stadspoorten','de middeleeuwen'],['Schiphol onder zeeniveau','de drooggemalen Haarlemmermeer'],['Nederlands in Suriname','de koloniale tijd'],
+ ['Een parlement dat beslist, niet de koning','de grondwet van 1848'],['Hunebedden in Drenthe','de eerste boeren'],['De grachten van Amsterdam','de Gouden Eeuw'],['Betalen met de euro','de Europese samenwerking']];
 const PO = OORZAAK.map(x=>{ const [b,o,g]=x.split('|'); return {b:+b,o,g} });
 const PV = VERANDER.map(x=>{ const d=x.split('|'); return {b:+d[0],vraag:d[1],goed:d[2],fout:d.slice(3,6),uitleg:d[6]} });
 const PH = HEDEN.map(x=>{ const d=x.split('|'); return {b:+d[0],vraag:d[1],goed:d[2],fout:d.slice(3,6),uitleg:d[6]} });
@@ -139,8 +170,11 @@ for(let n=1;n<=12;n++){
     koppel:(v,r)=>{ const ks=r.shuffle(po).slice(0,4); return {vraag:'Koppel elke oorzaak aan het gevolg.',paren:ks.map(x=>[x.o,Cap(x.g)])} } });
   MC({id:`V${n}.verandering`,niv:n,dom:'V',sub:'verandering',naam:'Wat veranderde er en wat bleef hetzelfde?',
     uitleg:'Geschiedenis gaat over verandering: wat was anders dan ervoor? Maar ook over continuïteit: wat bleef hetzelfde? Vergelijk steeds het "voor" en het "na".',
-    maak:r=>{ const q=r.pick(binnenBand(PV,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} } });
+    maak:r=>{ const q=r.pick(binnenBand(PV,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
+    tikMaak:r=>Object.assign(tikVier(r,VERANDER_TIK,'v'),{vraag:'Tik alle zinnen aan die over een <b>verandering</b> gaan. De andere zinnen gaan over iets wat hetzelfde bleef.',zinnen:true,
+      uitleg:'Een verandering: na een bepaald moment was het anders dan ervoor. Continuïteit: iets bleef lange tijd hetzelfde.'}) });
   MC({id:`V${n}.heden`,niv:n,dom:'V',sub:'nu',naam:'Het verleden in het heden',
     uitleg:'Het verleden zie je overal terug: in plaatsnamen, gebouwen, feestdagen, onze taal en onze wetten. En mensen kijken soms verschillend naar hetzelfde verleden.',
-    maak:r=>{ const q=r.pick(binnenBand(PH,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} } });
+    maak:r=>{ const q=r.pick(binnenBand(PH,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
+    koppel:(v,r)=>({vraag:'Koppel wat je nu ziet aan waar het vandaan komt.',paren:r.shuffle(HEDEN_KOPPEL).slice(0,4)}) });
 }

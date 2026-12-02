@@ -10,7 +10,7 @@ const files=['core.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat
 vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vormen=vormen;globalThis.SUBDOMEINEN=SUBDOMEINEN;globalThis.LD=LD;globalThis.NIVEAUS=NIVEAUS;globalThis.DOMEINEN=DOMEINEN;globalThis.normTekst=normTekst;globalThis.TEKSTEN=TEKSTEN;',ctx,{filename:'alles.js'});
 const {LDS,maakItem,vormen,SUBDOMEINEN,LD,NIVEAUS,DOMEINEN,normTekst,TEKSTEN}=ctx; let fouten=0, waarsch=0; const meld=(ld,m)=>{ if(fouten<80) console.log('✗',ld.id,m); fouten++ };
 const tekst=s=>String(s).replace(/<[^>]+>/g,'').replace(/&[a-z#0-9]+;/g,'x');
-const N=+process.env.N||300;
+const N=+process.env.N||300; const vormTel={ok:[],een:[]};
 for(const ld of LDS){
   if(!SUBDOMEINEN[ld.dom]||!SUBDOMEINEN[ld.dom].some(s=>s.id===ld.sub)) meld(ld,'onbekend subdomein '+ld.sub);
   if(!(ld.niv>=1&&ld.niv<=12)) meld(ld,'niveau '+ld.niv);
@@ -18,10 +18,11 @@ for(const ld of LDS){
   if(typeof ld.uitleg!=='string'||!ld.uitleg) meld(ld,'geen uitleg (tekst)');
   (ld.verwar||[]).forEach(id=>{ if(!LD[id]) meld(ld,'verwar naar onbekend leerdoel '+id) });
   const vs=[...new Set(vormen(ld).concat(ld.stappen?['faded1','faded2']:[]))];
-  let gezien=new Set();
+  let gezien=new Set(); const echteVormen=new Set();
   for(let s=1;s<=N;s++){
-    for(const vorm of vs){
-      let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm,trede:vorm==='faded1'?1:vorm==='faded2'?2:3}) }catch(e){ meld(ld,vorm+' seed '+s+': '+e.message); break }
+    for(const gevraagd of vs){
+      let it; try{ it=maakItem(ld.id,{seed:s*7919+13,vorm:gevraagd,trede:gevraagd==='faded1'?1:gevraagd==='faded2'?2:3}) }catch(e){ meld(ld,gevraagd+' seed '+s+': '+e.message); break }
+      const vorm=it.vorm; echteVormen.add(vorm);
       const alles=[it.vraag,it.tekst,(it.opties||[]).map(o=>o.t).join(' ')].join(' ');
       if(/undefined|NaN|\[object|null|§/.test(tekst(alles))){ meld(ld,vorm+': tekst bevat undefined/null: '+tekst(it.vraag).slice(0,140)); break }
       if(vorm==='open'){ if(typeof it.antw!=='string'||!it.antw.trim()){ meld(ld,'open: geen antwoord'); break }
@@ -40,15 +41,21 @@ for(const ld of LDS){
         if(sb.stappen.length<3||sb.stappen.length>7){ meld(ld,'sab aantal zinnen '+sb.stappen.length); break } }
       if(vorm==='tik'){ const t=it.tik; if(!t.goed.length||t.goed.some(i=>i<0||i>=t.woorden.length)){ meld(ld,'tik zonder doelwoord: '+t.woorden.join(' ')); break }
         if(t.goed.length===t.woorden.length){ meld(ld,'tik: alle woorden zijn goed'); break } }
-      if(vorm==='volgorde'){ if(it.stappen.length<3){ meld(ld,'volgorde met < 3 delen'); break } }
+      if(vorm==='volgorde'){ if(it.stappen.length<3){ meld(ld,'volgorde met < 3 delen'); break }
+        const d=it.stappen.map(x=>tekst(x[0]).trim()); if(new Set(d).size!==d.length){ meld(ld,'volgorde met dubbele delen: '+d.join(' | ')); break } }
+      if(vorm==='twee'){ const t=it.twee; if(!t||t.delen.length!==2){ meld(ld,'twee zonder twee delen'); break }
+        for(const d of t.delen){ const o=d.opties.map(x=>tekst(x.t).trim()); if(o.length<3||new Set(o).size!==o.length||d.opties.filter(x=>x.goed).length!==1||/undefined|null/.test(o.join(' ')+d.vraag)){ meld(ld,'twee: opties kloppen niet: '+o.join(' | ')); break } } }
+      if(vorm==='sab'&&it.sab.stappen.some(x=>/undefined|null/.test(x))){ meld(ld,'sab met undefined'); break }
       if(vorm==='koppel'){ const l=it.paren.map(p=>p[0]),r=it.paren.map(p=>p[1]); if(new Set(l).size!==l.length||new Set(r).size!==r.length){ meld(ld,'koppel niet uniek '+JSON.stringify(it.paren)); break } }
     }
   }
+  vormTel[echteVormen.size>=2?'ok':'een'].push(ld.id);
   if(ld.opties&&gezien.size<4){ console.log('⚠',ld.id,'weinig verschillende meerkeuzevragen ('+gezien.size+')'); waarsch++ }
 }
 // dekking: elk niveau elk domein minstens 3 leerdoelen (anders toets en instaptoets te eentonig)
 const tel={}; LDS.forEach(l=>{ const k=l.niv+'.'+l.dom; tel[k]=(tel[k]||0)+1 });
 for(let n=1;n<=NIVEAUS.length;n++) for(const d of DOMEINEN.map(x=>x.id)){ const k=tel[n+'.'+d]||0; if(k<1){ console.log('✗ Niveau '+n+' '+d+': geen leerdoelen'); fouten++ } else if(k<3){ console.log('⚠ Niveau '+n+' '+d+': '+k+' leerdoelen'); waarsch++ } }
 const perNiv=NIVEAUS.map(x=>LDS.filter(l=>l.niv===x.n).length).join(' · ');
+if(vormTel.een.length){ console.log('✗ leerdoelen met maar één vraagvorm: '+vormTel.een.join(', ')); fouten++ }
 console.log(LDS.length+' leerdoelen ('+perNiv+'), '+TEKSTEN.length+' leesteksten gecontroleerd: '+fouten+' fouten, '+waarsch+' waarschuwingen');
 process.exit(fouten?1:0);

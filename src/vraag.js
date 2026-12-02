@@ -38,8 +38,19 @@ function vormen(ld){
   if(ld.opties){ v.push('mc'); if(!ld.antw) v.push('mc') }
   if(ld.antw) v.push('open','open');
   if(ld.sab) v.push('sab'); if(ld.volg) v.push('volgorde'); if(ld.tik) v.push('tik','tik');
-  if(ld.koppel) v.push('koppel'); if(ld.v3) v.push('v3');
+  if(ld.koppel) v.push('koppel','koppel'); if(ld.v3) v.push('v3'); if(ld.twee) v.push('twee','twee');
   return v;
+}
+// vormen waarvoor je niet hoeft te typen (jonge leerlingen beginnen hiermee)
+const TIKVORMEN = ['mc','koppel','volgorde','tik','twee'];
+// heeft deze opgave (v) wat de vorm nodig heeft? Bij geschiedenis hangt dat af van het soort vraag dat gen koos.
+function vormKan(ld,v,vorm){
+  try{
+    if(vorm==='open') { const a=ld.antw?ld.antw(v):null; return a!=null&&String(a)!=='' }
+    if(vorm==='volgorde') return !!(ld.volg&&ld.volg(v)); if(vorm==='sab') return !!(ld.sab&&ld.sab(v));
+    if(vorm==='tik') return !!(ld.tik&&ld.tik(v)); if(vorm==='twee') return !!(ld.twee&&ld.twee(v));
+  }catch(e){ return false }
+  return true;
 }
 
 // ---------- tekst vergelijken ----------
@@ -56,19 +67,28 @@ const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
-  const ld=LD[ldId]; const seed=opt.seed||nieuweSeed(); const r=RNG(seed); const v=ld.gen(r);
+  const ld=LD[ldId]; let seed=opt.seed||nieuweSeed(); let r=RNG(seed); let v=ld.gen(r);
   const trede=opt.trede||3;
   let vorm=opt.vorm;
   if(!vorm){
     const blok=k=>typeof sjGeblokkeerd==='function'&&sjGeblokkeerd(ldId+'|'+k);
     if(trede===1&&ld.stappen&&!blok('faded1')) vorm='faded1';
     else if(trede<=2&&ld.stappen&&heeftInvulstap(ld,v)&&!blok('faded2')) vorm='faded2';
-    else if(typeof invoerStap==='function'&&invoerStap(ld)==='tik'&&ld.opties&&!blok('mc')) vorm='mc';   // jonge leerlingen: eerst tikken, later typen
-    else { let vs=vormen(ld); if(typeof sjabloonFilter==='function') vs=sjabloonFilter(ld,vs); vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
+    else { let vs=vormen(ld); if(typeof sjabloonFilter==='function') vs=sjabloonFilter(ld,vs);
+      // jonge leerlingen: eerst alleen vormen zonder typen (meerkeuze, koppelen, tijdlijn, aantikken), later ook typen
+      if(typeof invoerStap==='function'&&invoerStap(ld)==='tik'){ const t=vs.filter(x=>TIKVORMEN.includes(x)); if(t.length) vs=t }
+      vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
   }
+  // past de gekozen vorm niet bij deze opgave (bijv. open bij een vraag zonder kort antwoord)? Dan een andere opgave van
+  // hetzelfde leerdoel; lukt dat niet, dan meerkeuze.
+  if(!['faded1','faded2'].includes(vorm)&&!vormKan(ld,v,vorm)){ let ok=false;
+    for(let k=1;k<=12&&!ok;k++){ const s2=seed*31+k*977; const v2=ld.gen(RNG(s2)); if(vormKan(ld,v2,vorm)){ seed=s2; v=v2; ok=true } }
+    if(!ok) vorm=ld.opties?'mc':(ld.antw?'open':vorm) }
+  // uitleg bij een extra vorm (tijdlijn, wat klopt er niet, aantikken, combinatie) hoort bij die vorm
+  if(v&&typeof v==='object'){ const x={volgorde:v.volg,sab:v.sab,tik:v.tik,twee:v.twee}[vorm]; if(x&&x.uitleg) v._u=x.uitleg }
   if(vorm==='faded2'&&!heeftInvulstap(ld,v)) vorm=ld.antw?'open':'mc';
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:false, r:RNG(seed+99) };
-  it.vraag = ld.vraag?ld.vraag(v):'';
+  it.vraag = ld.vraag?ld.vraag(v,vorm):'';
   it.tekst = ld.tekst?ld.tekst(v):'';
   it.fig = ld.fig?ld.fig(v):'';
   it.dictee = ld.dictee?ld.dictee(v):'';
@@ -94,13 +114,14 @@ function maakItem(ldId,opt={}){
   if(vorm==='tik') it.tik=ld.tik(v);
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
+  if(vorm==='twee'){ const t=ld.twee(v); it.twee={intro:t.intro,delen:t.delen.map(d=>({vraag:d.vraag,opties:it.r.shuffle([{t:d.goed,goed:true}].concat(d.fout.map(f=>({t:f,goed:false}))))}))} }
   return it;
 }
 function heeftInvulstap(ld,v){ try{ return !!ld.stappen&&ld.stappen(v).some(s=>typeof s[1]==='string'&&s[1]!=='') }catch(e){ return false } }
 const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].antw?'open':(LD[it.ld].opties?'mc':null),bron});
 
 // ---------- tonen ----------
-const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede woorden aan'};
+const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Vul in',mc:'Kies het goede antwoord',sab:'Wat klopt er niet?',volgorde:'Zet op de tijdlijn',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede zinnen aan',twee:'Twee vragen, één bron'};
 // Contrast bij het uitgewerkte voorbeeld: naast de goede vorm ook de meest gemaakte fout laten zien.
 function contrastHtml(it){
   try{ const ld=LD[it.ld]; if(!ld.fouten||it.antw==null) return ''; const f=ld.fouten(it.v).find(x=>x&&x[1]&&!tekstGelijk(x[0],it.antw,ld)); if(!f) return '';
@@ -128,15 +149,18 @@ function itemHtml(it){
       h=vraag+`<ol class="stappen">${it.stappen.map((s,i)=>i===it.leeg?`<li class="leegstap">${s[0].replace(/\{\?\}/,'<b>…</b>')}<div style="margin-top:8px">${invoerVak('antw')}</div></li>`:`<li>${vulIn(s)}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
       break;
     case 'sab':
-      h=`${tekstBlok(it)}<div class="vraag">${it.sab.intro||it.vraag}</div><p class="zacht">In één zin zit een fout. Tik op die zin en schrijf het goede woord of de goede woordgroep op.</p>`+
+      h=`${tekstBlok(it)}<div class="vraag">${it.sab.intro||it.vraag}</div><p class="zacht">Eén zin klopt niet. Tik op die zin en typ daarna hoe het wel moet.</p>`+
         `<div class="sabstappen">${it.sab.stappen.map((s,i)=>`<button class="sabstap" data-i="${i}" onclick="kiesSab(${i})"><span class="nr">${i+1}</span><span>${s}</span></button>`).join('')}</div>`+
         `<div id="sabverb" hidden><label class="label">${esc(it.sab.vraag||'Hoe moet het wel?')}</label>${invoerVak('antw')}</div>`;
       break;
     case 'volgorde':
-      h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div><p class="zacht">Tik de delen aan in de goede volgorde.</p><div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
+      h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div><p class="zacht">Tik ze aan in de goede volgorde: eerst het oudste.</p><div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><div class="tijdlijnvak"><span class="tlvan">oud</span><ol class="stappen tlvolg" id="volgDoel"></ol><span class="tltot">nieuw</span></div><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
+      break;
+    case 'twee':
+      h=`<div class="vraag">${it.twee.intro}</div>`+it.twee.delen.map((d,k)=>`<div class="tweedeel"><p class="tweevraag"><span class="tweenr">${k+1}</span>${d.vraag}</p><div class="opties">${d.opties.map((o,i)=>`<button class="optie o2" data-d="${k}" data-i="${i}" onclick="kiesTwee(${k},${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div></div>`).join('');
       break;
     case 'tik':
-      h=`${tekstBlok(it)}<div class="vraag">${it.tik.vraag}</div><div class="tikzin">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.goed.length>1?'Tik alle woorden aan die erbij horen. Nog een keer tikken = weghalen.':'Tik het woord aan. Nog een keer tikken = weghalen.'}</p>`;
+      h=`${tekstBlok(it)}<div class="vraag">${it.tik.vraag}</div><div class="tikzin${it.tik.zinnen?' tikzinnen':''}">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.zinnen?'Tik alle zinnen aan die erbij horen. Het kunnen er meer zijn. Nog een keer tikken = weghalen.':it.tik.goed.length>1?'Tik alle woorden aan die erbij horen. Nog een keer tikken = weghalen.':'Tik het woord aan. Nog een keer tikken = weghalen.'}</p>`;
       break;
     case 'koppel':
       h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">Tik links, dan rechts om een paar te maken.</p><div class="koppelgrid"><div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
@@ -155,8 +179,12 @@ function kiesOptie(i){ if(Q.klaar) return; Q.keuze=i; $$('.optie').forEach(b=>b.
 function kiesSab(i){ if(Q.klaar) return; Q.sabStap=i; $$('.sabstap').forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)); const v=$('#sabverb'); v.hidden=false; setTimeout(()=>$('#antw').focus(),50) }
 function tikVolg(i){ if(Q.klaar) return; Q.volg=Q.volg||[]; if(Q.volg.includes(i)) return; Q.volg.push(i); $(`.vstap[data-i="${i}"]`).disabled=true; $('#volgDoel').insertAdjacentHTML('beforeend',`<li>${Q.it.stappen[i][0]}</li>`) }
 function wisVolg(){ if(Q.klaar) return; Q.volg=[]; $$('.vstap').forEach(b=>b.disabled=false); $('#volgDoel').innerHTML='' }
+function kiesTwee(d,i){ if(Q.klaar) return; Q.twee=Q.twee||[]; Q.twee[d]=i; $$(`.o2[data-d="${d}"]`).forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)) }
+// Wie ben ik?: de volgende hint laten zien (minder hints nodig = knapper)
+function volgendeHint(b){ const l=b.closest('.hintblok'); const v=l.querySelector('li[hidden]'); if(v) v.hidden=false; const n=l.querySelectorAll('li:not([hidden])').length; if(Q) Q.hints=n;
+  if(!l.querySelector('li[hidden]')) b.remove(); else b.textContent='Nog een hint ('+n+' van '+l.querySelectorAll('li').length+')' }
 function tikWoord(i){ if(Q.klaar) return; Q.tik=Q.tik||[]; const j=Q.tik.indexOf(i);
-  if(j>=0) Q.tik.splice(j,1); else { if(Q.it.tik.goed.length===1) Q.tik=[]; Q.tik.push(i) }
+  if(j>=0) Q.tik.splice(j,1); else { if(Q.it.tik.goed.length===1&&!Q.it.tik.zinnen) Q.tik=[]; Q.tik.push(i) }
   $$('.tikwoord').forEach(b=>b.classList.toggle('kies',Q.tik.includes(+b.dataset.i))) }
 function tikKop(kant,i){
   if(Q.klaar) return; Q.paar=Q.paar||{};
@@ -181,6 +209,7 @@ function heeftAntwoord(){
     case 'volgorde': return (Q.volg||[]).length===it.stappen.length;
     case 'tik': return (Q.tik||[]).length>0;
     case 'koppel': return Object.keys(Q.paar||{}).length===it.paren.length;
+    case 'twee': return (Q.twee||[]).filter(x=>x!=null).length===it.twee.delen.length;
     case 'v3': return true;
   }
   return true;
@@ -196,6 +225,8 @@ function nakijk(){
       goed=tekstGelijk(gegeven,alle,ld); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
+      // namen en begrippen (geschiedenis): één tikfout mag, zolang het geen getal is; we laten wel de goede spelling zien
+      if(!goed&&ld.tikfout&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=5&&alle.some(a=>bijnaGoed(gegeven,a))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': {
@@ -231,6 +262,12 @@ function nakijk(){
       if(!goed) fb=it.tik.uitleg||'';
       if(!goed) mis=it.tik.tag||'';
       break; }
+    case 'twee': {
+      const ok=it.twee.delen.map((d,k)=>d.opties[Q.twee[k]].goed); goed=ok.every(Boolean);
+      gegeven=it.twee.delen.map((d,k)=>zonderHtml(d.opties[Q.twee[k]].t)).join(' / '); juist=it.twee.delen.map(d=>zonderHtml(d.opties.find(o=>o.goed).t)).join(' / ');
+      $$('.o2').forEach(b=>{ const d=+b.dataset.d,i=+b.dataset.i; if(it.twee.delen[d].opties[i].goed) b.classList.add('goed'); else if(Q.twee[d]===i) b.classList.add('fout') });
+      if(!goed) fb=ok[0]&&!ok[1]?'Vraag 1 had je goed, vraag 2 nog niet.':!ok[0]&&ok[1]?'Vraag 2 had je goed, vraag 1 nog niet.':'Allebei nog niet goed.';
+      break; }
     case 'koppel': {
       goed=it.paren.every((p,i)=>Q.paar[i]===i); gegeven=Object.entries(Q.paar).map(([l,r])=>zonderHtml(it.paren[l][0])+' = '+zonderHtml(it.paren[r][1])).join('; ');
       $$('.kp.links').forEach(b=>{ const i=+b.dataset.i; b.classList.add(Q.paar[i]===i?'goed':'fout') });
@@ -238,11 +275,12 @@ function nakijk(){
       if(!goed) fb='Goede paren: '+it.paren.map(p=>`${p[0]} ↔ ${p[1]}`).join(' · ');
       break; }
   }
-  return {goed,gegeven,juist:zonderHtml(juist),fb,mis};
+  return {goed,gegeven,juist:zonderHtml(juist),fb,mis,spelling:!!Q.spelling,hints:Q.hints||0};
 }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
-  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) }
+  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)
+    ||(a.length===b.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2)) }   // twee letters omgedraaid
 
 // uitwerking van een opgave en andere uitleg
 function uitwerkingHtml(it){

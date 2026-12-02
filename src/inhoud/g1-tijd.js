@@ -2,15 +2,25 @@
 // Eeuwen: het jaar 1450 ligt in de 15e eeuw. Jaren die op 00 eindigen laten we weg: methodes rekenen 1600 de ene
 // keer tot de 16e en de andere keer tot de 17e eeuw. Zo is elke vraag eenduidig.
 const ODD = (a,n,r,uit=[]) => { const s=new Set(uit.map(x=>String(x).toLowerCase())); const o=[]; for(const x of r.shuffle(a)){ const k=String(x).toLowerCase(); if(!s.has(k)){ s.add(k); o.push(x) } if(o.length>=n) break } return o };
-// meerkeuze-leerdoel: maak(r) geeft {vraag, goed, fout:[...], uitleg, open?, alt?}
+// meerkeuze-leerdoel: maak(r) geeft {vraag, goed, fout:[...], uitleg, open?, openVraag?, alt?}
+// Extra vraagvormen (allemaal met dezelfde r, zodat een opgave met dezelfde seed altijd gelijk is):
+//   volgMaak(r,v) → {vraag, delen:[oud…nieuw], uitleg}            tijdlijn: in de goede volgorde zetten
+//   sabMaak(r,v)  → {intro, stappen, fout, vraag, juist, alt, uitleg}  wat klopt er niet? (zin aantikken en verbeteren)
+//   tikMaak(r,v)  → {vraag, woorden, goed:[i], uitleg}             alle goede zinnen aantikken
+//   tweeMaak(r,v) → {intro, delen:[{vraag,goed,fout}], uitleg}    combinatievraag: twee vragen bij één bron of venster
+// Geeft een hook null terug, dan kiest de vraagmotor voor deze opgave een andere vorm.
 function MC(def){
   const d=Object.assign({
-    gen:r=>{ const v=def.maak(r); v.fout=ODD(v.fout,3,r,[v.goed]); return v },
-    vraag:v=>v.vraag,
+    gen:r=>{ const v=def.maak(r); v.fout=ODD(v.fout,3,r,[v.goed]);
+      if(def.volgMaak) v.volg=def.volgMaak(r,v); if(def.sabMaak) v.sab=def.sabMaak(r,v); if(def.tikMaak) v.tik=def.tikMaak(r,v);
+      if(def.tweeMaak){ const t=def.tweeMaak(r,v); if(t) t.delen.forEach(x=>{ x.fout=ODD(x.fout,3,r,[x.goed]) }); v.twee=t }
+      return v },
+    vraag:(v,vorm)=>vorm==='open'&&v.openVraag?v.openVraag:v.vraag,
     opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,v.fb||'',def.tag||''])),
-    goedUitleg:v=>v.uitleg||''
+    goedUitleg:v=>v._u||v.uitleg||''
   },def);
-  if(def.open){ d.antw=v=>v.open; d.alt=v=>v.alt||[] }
+  if(def.open){ d.antw=v=>v.open; d.alt=v=>v.alt||[]; d.tikfout=true }
+  if(def.volgMaak) d.volg=v=>v.volg; if(def.sabMaak) d.sab=v=>v.sab; if(def.tikMaak) d.tik=v=>v.tik; if(def.tweeMaak) d.twee=v=>v.twee;
   return L(d);
 }
 // meerkeuze uit een lijst met regels 'vraag|goed|fout|fout|fout|uitleg:...'
@@ -34,13 +44,17 @@ for(let n=1;n<=12;n++){
       const e=eeuwVan(j); const vb=Math.floor(j/100);
       return {vraag:`In welke eeuw ligt het jaar <b>${j}</b>?`,goed:`${e}e eeuw`,fout:[`${e-1}e eeuw`,`${e+1}e eeuw`,`${e+2}e eeuw`].filter(x=>!/^0|^-/.test(x)),
         open:String(e),alt:[`${e}e`,`${e}de`,`${e}e eeuw`,`${e}de eeuw`,TELW[e]||'',(TELW[e]||'')+' eeuw'].filter(Boolean),
-        uitleg:`${j} begint met ${vb}. Tel er één bij op: ${vb} + 1 = ${e}. Het jaar ${j} ligt dus in de ${e}e eeuw.`} } });
+        uitleg:`${j} begint met ${vb}. Tel er één bij op: ${vb} + 1 = ${e}. Het jaar ${j} ligt dus in de ${e}e eeuw.`} },
+    koppel:(v,r)=>{ const es=r.shuffle(Array.from({length:n<=2?10:20},(x,i)=>i+(n<=2?11:2))).slice(0,4);
+      return {vraag:'Koppel elk jaartal aan de goede eeuw.',paren:es.map(e=>{ let j; do{ j=(e-1)*100+r.int(1,e===21?25:99) }while(j%100===0); return [String(j),`${e}e eeuw`] })} } });
   // ---- jaren van een eeuw ----
-  MC({id:`T${n}.jaren`,niv:n,dom:'T',sub:'eeuwen',naam:'Welke jaren horen bij een eeuw?',
+  MC({id:`T${n}.jaren`,niv:n,dom:'T',sub:'eeuwen',naam:'Welke jaren horen bij een eeuw?',open:true,
     uitleg:'De 15e eeuw zijn de jaren 1401 tot en met 1500, ongeveer de jaren veertienhonderd. De eeuw is altijd één hoger dan de honderdtallen.',
     maak:r=>{ const e=r.int(n<=2?11:2,21); const a=(e-1)*100;
-      return {vraag:`Welke jaren horen bij de <b>${e}e eeuw</b>?`,goed:`De jaren ${a+1} tot en met ${a+100}`,fout:[`De jaren ${a+101} tot en met ${a+200}`,`De jaren ${a-99} tot en met ${a}`,`De jaren ${e*10} tot en met ${e*10+9}`,`De jaren ${e}01 tot en met ${e+1}00`],
-        uitleg:`De ${e}e eeuw zijn de jaren ${a+1} tot en met ${a+100}, ongeveer de jaren ${a}–${a+99}.`} } });
+      return {vraag:`Welke jaren horen bij de <b>${e}e eeuw</b>?`,openVraag:`Met welk jaar <b>begint</b> de ${e}e eeuw? Typ het jaartal.`,open:String(a+1),goed:`De jaren ${a+1} tot en met ${a+100}`,fout:[`De jaren ${a+101} tot en met ${a+200}`,`De jaren ${a-99} tot en met ${a}`,`De jaren ${e*10} tot en met ${e*10+9}`,`De jaren ${e}01 tot en met ${e+1}00`],
+        uitleg:`De ${e}e eeuw zijn de jaren ${a+1} tot en met ${a+100}, ongeveer de jaren ${a}–${a+99}.`} },
+    koppel:(v,r)=>{ const es=r.shuffle(Array.from({length:21-(n<=2?11:2)+1},(x,i)=>i+(n<=2?11:2))).slice(0,4);
+      return {vraag:'Koppel elke eeuw aan de goede jaren.',paren:es.map(e=>[`${e}e eeuw`,`${(e-1)*100+1} – ${e*100}`])} } });
   // ---- ordenen ----
   if(n===1){
     L({id:`T1.orden`,niv:1,dom:'T',sub:'ordenen',naam:'Tijdvakken in de goede volgorde',uitleg:'Er zijn tien tijdvakken. Het eerste is de tijd van jagers en boeren, het laatste de tijd van televisie en computer. Wat het langst geleden is, komt eerst.',
@@ -60,21 +74,26 @@ for(let n=1;n<=12;n++){
       goedUitleg:v=>v.s.map(c=>`${c.g} (${jTekst(c.j)})`).join(' → ')+'.'});
   }
   // ---- jaartal → tijdvak ----
-  if(n>=2) MC({id:`T${n}.tijdvakjaar`,niv:n,dom:'T',sub:'perioden',naam:'In welk tijdvak valt dit jaar?',flits:true,
+  if(n>=2) MC({id:`T${n}.tijdvakjaar`,niv:n,dom:'T',sub:'perioden',naam:'In welk tijdvak valt dit jaar?',flits:true,open:true,
     uitleg:'Elk tijdvak heeft vaste jaren. Vanaf tijdvak 3 is dat makkelijk: 500–1000, daarna per eeuw (1500–1600 is tijdvak 5), en tijdvak 9 is 1900–1950.',
     maak:r=>{ const max=tvTot(n); let j,t; do{ j = r.ja(.15)&&max>=2 ? -r.int(1,29)*100-r.int(1,99) : r.int(1,2024); t=tvVanJaar(j) }while(t.nr>max||j%50===0);
-      return {vraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>?`,goed:tvNaam(t.nr),fout:TIJDVAKKEN.filter(x=>x.nr!==t.nr&&Math.abs(x.nr-t.nr)<=3).map(x=>tvNaam(x.nr)),
-        uitleg:`${jTekst(j)} valt in tijdvak ${t.nr}, de tijd van ${tvKlein(t)} (${t.jaren}).`} } });
+      return {vraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>?`,openVraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>? <span class="zacht klein">Typ de naam of het nummer van het tijdvak.</span>`,open:t.naam,alt:tvAlt(t.nr),goed:tvNaam(t.nr),fout:TIJDVAKKEN.filter(x=>x.nr!==t.nr&&Math.abs(x.nr-t.nr)<=3).map(x=>tvNaam(x.nr)),
+        uitleg:`${jTekst(j)} valt in tijdvak ${t.nr}, de tijd van ${tvKlein(t)} (${t.jaren}).`} },
+    koppel:(v,r)=>{ const ts=r.shuffle(TIJDVAKKEN.filter(x=>x.nr<=Math.max(4,tvTot(n))&&x.nr>=2)).slice(0,4);
+      return {vraag:'Koppel elk jaartal aan het goede tijdvak.',paren:ts.map(t=>{ const lo=Math.max(t.van,-2900), j=lo+Math.floor((t.tot-lo)*(.2+.6*r.f()))||1; return [jTekst(j),tvNaam(t.nr)] })} } });
   // ---- tijdbegrippen (laag) en perioden (hoog) ----
   if(n<=5) MC({id:`T${n}.begrip`,niv:n,dom:'T',sub:'perioden',naam:'Woorden over tijd',
     uitleg:'Een decennium is 10 jaar, een eeuw 100 jaar en een millennium 1000 jaar. v.Chr. betekent voor Christus: vóór het jaar 1 van onze jaartelling.',
-    maak:r=>lijstMC(r.pick(TIJDWOORDEN.filter(x=>x.n<=n)).r)});
+    maak:r=>lijstMC(r.pick(TIJDWOORDEN.filter(x=>x.n<=n)).r),
+    koppel:(v,r)=>{ const ks=r.shuffle(TIJDWOORDEN.filter(x=>x.n<=n).map(x=>lijstMC(x.r))).slice(0,4); return {vraag:'Koppel elke vraag aan het goede antwoord.',paren:ks.map(q=>[q.vraag,q.goed])} } });
   if(n>=5){
     MC({id:`T${n}.periode`,niv:n,dom:'T',sub:'perioden',naam:'Prehistorie, oudheid, middeleeuwen, vroegmoderne en moderne tijd',
       uitleg:'Historici delen de tijd ook in grote perioden in: prehistorie (tijdvak 1), oudheid (tijdvak 2), middeleeuwen (tijdvak 3 en 4), vroegmoderne tijd (tijdvak 5 tot en met 7) en moderne tijd (tijdvak 8 tot en met 10).',
       maak:r=>{ const t=r.pick(TIJDVAKKEN.filter(x=>x.nr<=tvTot(n))); const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd'];
         return r.ja() ? {vraag:`Bij welke grote periode hoort tijdvak ${t.nr}, de tijd van ${tvKlein(t)}?`,goed:Cap(t.periode),fout:P.filter(p=>p!==t.periode).map(Cap),uitleg:`Tijdvak ${t.nr} hoort bij de ${t.periode}.`}
-          : (()=>{ const c=r.pick(vensterTot(n).filter(c=>c.tv<=tvTot(n))); const p=TV(c.tv).periode; return {vraag:`In welke grote periode hoort <b>${c.naam}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),uitleg:`${c.naam} hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(TV(c.tv))}: dat is de ${p}.`} })() } });
+          : (()=>{ const c=r.pick(vensterTot(n).filter(c=>c.tv<=tvTot(n))); const p=TV(c.tv).periode; return {vraag:`In welke grote periode hoort <b>${c.naam}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),uitleg:`${c.naam} hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(TV(c.tv))}: dat is de ${p}.`} })() },
+      volgMaak:r=>{ const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd']; const k=r.int(3,4), weg=r.shuffle(P).slice(0,5-k); const s=P.filter(p=>!weg.includes(p));
+        return {vraag:'Zet deze grote perioden op de tijdlijn: de oudste bovenaan.',delen:s.map(Cap),uitleg:'Prehistorie → oudheid → middeleeuwen → vroegmoderne tijd → moderne tijd.'} } });
   }
   if(n>=3){
     // ---- rekenen met tijd ----
@@ -82,7 +101,9 @@ for(let n=1;n<=12;n++){
       uitleg:'Hoeveel jaar tussen twee jaartallen? Trek het kleinste jaartal af van het grootste. Van 1568 tot 1648 is 1648 − 1568 = 80 jaar.',
       maak:r=>{ const pool=(n>=9?CANON:vensterTot(n)).filter(c=>c.j>0); let a,b; do{ [a,b]=r.shuffle(pool).slice(0,2) }while(a.j===b.j); if(a.j>b.j)[a,b]=[b,a];
         const d=b.j-a.j; return {vraag:`${a.g} in ${a.j}. ${b.g} in ${b.j}. <b>Hoeveel jaar</b> zit daartussen?`,goed:`${d} jaar`,fout:[`${d+100} jaar`,`${Math.max(1,d-10)} jaar`,`${d+10} jaar`,`${d*2} jaar`],
-          open:String(d),alt:[`${d} jaar`],uitleg:`${b.j} − ${a.j} = ${d} jaar.`} } });
+          open:String(d),alt:[`${d} jaar`],uitleg:`${b.j} − ${a.j} = ${d} jaar.`} },
+      koppel:(v,r)=>{ const ds=new Set(), paren=[]; let k=0; while(paren.length<4&&k++<50){ const a=r.int(1,19)*100+r.int(0,9)*10, d=r.int(1,30)*5; if(ds.has(d)) continue; ds.add(d); paren.push([`${a} → ${a+d}`,`${d} jaar`]) }
+        return {vraag:'Hoeveel jaar zit ertussen? Koppel elk tweetal jaartallen aan het goede aantal jaren.',paren} } });
   }
   if(n>=5){
     MC({id:`T${n}.leeftijd`,niv:n,dom:'T',sub:'rekenen',naam:'Hoe oud werd iemand?',open:true,
@@ -97,7 +118,10 @@ for(let n=1;n<=12;n++){
       maak:r=>{ if(r.ja()){ let j; do{ j=-r.int(101,3000) }while(j%100===0); const e=eeuwVan(j);
           return {vraag:`In welke eeuw ligt het jaar <b>${jTekst(j)}</b>?`,goed:`${e}e eeuw v.Chr.`,fout:[`${e}e eeuw na Chr.`,`${e+1}e eeuw v.Chr.`,`${Math.max(1,e-1)===e?e+2:e-1}e eeuw v.Chr.`],uitleg:`Ook voor Christus tel je één bij de honderdtallen op: ${jTekst(j)} ligt in de ${e}e eeuw v.Chr.`} }
         const a=r.int(2,30)*100, b=a+r.int(1,9)*100; const z=[`${b} v.Chr.`,`${a} v.Chr.`,`${r.int(1,9)*100} n.Chr.`,`${a+50} n.Chr.`];
-        return {vraag:'Welk jaartal is <b>het langst geleden</b>?',goed:z[0],fout:z.slice(1),uitleg:`${b} v.Chr. is het langst geleden: bij jaren voor Christus is een groter getal langer geleden.`} } });
+        return {vraag:'Welk jaartal is <b>het langst geleden</b>?',goed:z[0],fout:z.slice(1),uitleg:`${b} v.Chr. is het langst geleden: bij jaren voor Christus is een groter getal langer geleden.`} },
+      volgMaak:r=>{ const a=r.int(3,30)*100, b=a-r.int(1,2)*100, c=r.int(1,9)*100, d=c+r.int(3,9)*100+50;
+        const s=[`${a} v.Chr.`,`${b} v.Chr.`,`${c} n.Chr.`,`${d} n.Chr.`];
+        return {vraag:'Zet deze jaartallen op de tijdlijn: het langst geleden bovenaan.',delen:s,uitleg:`${s.join(' → ')}. Voor Christus: hoe groter het getal, hoe langer geleden.`} } });
   }
 }
 // woorden over tijd: n = vanaf welk niveau

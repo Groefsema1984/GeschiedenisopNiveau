@@ -32,7 +32,7 @@ en de vensters, en kun je per tijdvak oefenen.
 - **Controle van alle opgaven:** `node tools/controleer.js`
 - **Dekking van tijdvakken, canon en kenmerkende aspecten:** `node tools/dekking.js` maakt [DEKKING.md](DEKKING.md)
 - **Test van de server zonder Google:** `node tools/servertest.js` en `node tools/beveiligingstest.js`
-- **Test van de app in de browser:** `python3 -m http.server 8765` (in de map van de repo) en dan `node tools/apptest.js` (en installtest, xsstest, contacttest, voorpaginatest)
+- **Test van de app in de browser:** `python3 -m http.server 8765` (in de map van de repo) en dan `node tools/apptest.js` (en installtest, xsstest, contacttest, voorpaginatest, vormtest)
 - **Automatisch:** deze controles draaien bij elke wijziging op GitHub (`.github/workflows/controle.yml`)
 
 Zonder server-URL draait de app in testmodus (alles blijft op het apparaat). De server-URL zet je bij het bouwen:

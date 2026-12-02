@@ -41,3 +41,4 @@ jobs:
           node tools/xsstest.js
           node tools/contacttest.js
           node tools/voorpaginatest.js
+          node tools/vormtest.js
