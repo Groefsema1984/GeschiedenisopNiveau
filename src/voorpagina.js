@@ -1,33 +1,31 @@
 // ===== Voorpagina en inlogpagina =====
-// taal-op-niveau.nl opent met een gewone voorpagina: wat is het, voor wie, hoe ziet het eruit.
+// Geschiedenis op Niveau opent met een gewone voorpagina: wat is het, voor wie, hoe ziet het eruit.
 // Rechtsboven staat de knop Inloggen. Die opent de inlogpagina (#inloggen) met alle manieren om in te loggen.
 // Leerlingen die al ingelogd zijn gaan meteen naar hun dashboard.
 const VP = {
-  app: 'Taal op Niveau', ander: 'Rekenen op Niveau', anderUrl: 'https://rekenenopniveau.nl/',
-  anderTekst: 'Getallen, verhoudingen, meten en verbanden. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
+  app: 'Geschiedenis op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
+  anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
   basis: 'https://taalenrekenenopniveau.nl/',
-  kop: 'Taal oefenen op precies het goede niveau',
-  intro: 'Taal op Niveau is een online oefenprogramma voor leerlingen van groep 3 tot en met vwo 6. Een korte instaptoets zoekt uit wat je al kunt. Daarna oefen je lezen, woordenschat, spelling en grammatica precies op jouw niveau, met uitleg bij elke fout.',
-  usp: ['Op jouw niveau', 'Uitleg bij elke fout', 'Van 1F tot 4F'],
-  domeinen: 'Lezen · Woordenschat · Spelling · Grammatica en schrijven',
-  niveaus: 'Twaalf niveaus, van de eerste letters en woordjes in groep 3 tot het eindniveau van het vwo (4F).',
+  kop: 'Geschiedenis die blijft hangen',
+  intro: 'Geschiedenis op Niveau is een online oefenprogramma voor groep 5 tot en met klas 3. Leerlingen leren de tien tijdvakken, de vijftig vensters van de Canon van Nederland en historisch denken, precies op hun eigen niveau, met uitleg bij elke fout. Hun tijdlijn loopt zichtbaar vol.',
+  usp: ['Op jouw niveau', 'Alle 50 canonvensters', 'Een tijdlijn die volloopt'],
+  domeinen: 'Tijd · Tijdvakken · Canon · Begrippen · Bronnen · Verbanden',
+  niveaus: 'Twaalf niveaus: in groep 5 tot en met 8 de hele tijdlijn met alle canonvensters, in klas 1 tot en met 3 nog eens, dieper en met de kenmerkende aspecten.',
   kenmerken: [
-    ['🎯', 'Op het eigen niveau', 'Een korte instaptoets bepaalt waar je begint. Gaat het goed, dan worden de opgaven moeilijker. Gaat het mis, dan makkelijker. Zo oefen je niet te makkelijk en niet te moeilijk.'],
-    ['💡', 'Uitleg bij elke fout', 'Bij een fout krijg je uitleg met de regel erbij, bijvoorbeeld bij werkwoordspelling. Daarna komt meteen een vergelijkbare opgave.'],
-    ['📖', 'Lezen en voorlezen', 'Leesteksten en luisteropdrachten die passen bij je niveau, van korte verhaaltjes tot betogen. Opgaven en teksten kunnen worden voorgelezen.'],
-    ['🎓', 'Toetsen en oefentoetsen', 'Een niveau is pas gehaald na een toets. Er zijn oefentoetsen voor de doorstroomtoets in groep 8 en voor 2F, 3F en 4F.']
+    ['🎯', 'Op het eigen niveau', 'Een korte instaptoets bepaalt waar je begint. Gaat het goed, dan worden de vragen moeilijker. Gaat het mis, dan makkelijker. Zo oefen je niet te makkelijk en niet te moeilijk.'],
+    ['🗺️', 'Een tijdlijn die volloopt', 'Elk tijdvak kleurt in zodra je het beheerst, en elk canonvenster licht op als je het kent. Zo zie je je kennis van de prehistorie tot nu groeien.'],
+    ['💡', 'Uitleg bij elke fout', 'Bij een fout krijg je het verhaal erachter. De vraag komt later in een andere vorm terug, tot je het echt weet.'],
+    ['🧭', 'Historisch denken', 'Niet alleen jaartallen: ook bronnen lezen, feit en mening, oorzaak en gevolg, en wat het verleden met nu te maken heeft.']
   ],
   schermen: [
-    ['lezen', 'Begrijpend lezen', 'Teksten op jouw niveau met vragen erbij, al vanaf de instaptoets. Elke tekst kan worden voorgelezen.'],
-    ['dashboard', 'Je eigen dashboard', 'Per onderdeel zie je hoe ver je bent en wat nog aandacht nodig heeft.'],
-    ['uitleg', 'Uitleg bij een fout', 'Je ziet waarom het fout was en welke regel erbij hoort. De fout komt later terug in de foutenbank.'],
-    ['oefentoets', 'Oefentoetsen', 'Oefenen voor de doorstroomtoets in groep 8 en voor 2F, 3F en 4F.'],
-    ['ouders', 'Meekijken als ouder', 'Hoeveel er is geoefend, wat goed gaat en wat nog moeite kost, met een tip voor thuis.'],
-    ['niveaus', 'Twaalf niveaus', 'Van de eerste letters in groep 3 tot het eindniveau van het vwo. Iedereen gaat in zijn eigen tempo omhoog.']
+    ['dashboard', 'Je eigen tijdlijn', 'Tien tijdvakken die inkleuren en vijftig canonvensters die oplichten.'],
+    ['vraag', 'Vragen één voor één', 'Met aanwijzingen, bronnen, ordenen op de tijdlijn en koppelen. Elke vraag kan worden voorgelezen.'],
+    ['uitleg', 'Uitleg bij een fout', 'Je ziet waarom het fout was en leest het verhaal van het venster. De fout komt later terug.'],
+    ['domein', 'Elk tijdvak apart', 'Wat je van het tijdvak moet weten, de canonvensters erbij en oefenen per tijdvak. Zes domeinen: tijd, tijdvakken, canon, begrippen, bronnen en verbanden.']
   ],
-  scholenKop: 'Taal op Niveau in de klas',
+  scholenKop: 'Geschiedenis op Niveau in de klas',
   startKop: 'Al een account?',
-  scholen: 'Scholen kunnen Taal op Niveau in de klas gebruiken. De leerkracht ziet in een dashboard hoe de groep ervoor staat en welke onderdelen extra aandacht nodig hebben. Een proefperiode is gratis. Neem contact op voor de mogelijkheden.'
+  scholen: 'Scholen kunnen Geschiedenis op Niveau naast hun methode gebruiken. De leerkracht ziet in een dashboard hoe de groep ervoor staat en welke tijdvakken nog wankel zijn. Een proefperiode is gratis. Neem contact op voor de mogelijkheden.'
 };
 
 const vpSchool = () => typeof SCHOOL !== 'undefined' && !!SCHOOL;
@@ -44,7 +42,7 @@ SCHERMEN.welkom = function () {
   if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
   const ladder = NIVEAUS.map(x => `<li><b>${x.n}</b><span>${esc(x.ref)}</span></li>`).join('');
   return `<section class="foto held vpheld" style="${foto('start', 1800)}"><div class="in"><div>
-    <span class="eyebrow">${esc(VP.app)} · groep 3 tot en met vwo</span>
+    <span class="eyebrow">${esc(VP.app)} · groep 5 tot en met klas 3</span>
     <h1>${esc(VP.kop)}</h1>
     <p>${esc(VP.intro)}</p>
     <div class="heldknoppen"><button class="knop groot" onclick="vpNaarInloggen()">Inloggen</button>${typeof DEMOFILM !== 'undefined' && DEMOFILM ? demoFilmKnop() : typeof demoStart === 'function' ? '<button class="knop groot filmknop" type="button" onclick="demoStart()">Probeer de demo</button>' : ''}</div>
@@ -58,7 +56,7 @@ SCHERMEN.welkom = function () {
    </div></section>
    <section class="vpblok vpgrijs"><div class="vpin">
     <span class="eyebrow vpey">Voor wie?</span>
-    <h2>Van groep 3 tot en met vwo 6</h2>
+    <h2>Van groep 5 tot en met klas 3</h2>
     <p class="vplead">${esc(VP.niveaus)} Iedere leerling begint op het niveau dat bij hem of haar past. Onderdelen: ${esc(VP.domeinen)}.</p>
     <ol class="vpladder" aria-label="De twaalf niveaus">${ladder}</ol>
    </div></section>

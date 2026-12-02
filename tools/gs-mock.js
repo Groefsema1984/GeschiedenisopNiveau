@@ -1,4 +1,4 @@
-// Taal op Niveau © 2026 Op Niveau. Nagebootste Google Sheet + Apps Script in het geheugen, om server/Code.gs zonder Google te testen.
+// Geschiedenis op Niveau © 2026 Op Niveau. Nagebootste Google Sheet + Apps Script in het geheugen, om server/Code.gs zonder Google te testen.
 // Gebruikt door tools/servertest.js.
 const fs=require('fs'), vm=require('vm'), path=require('path');
 function blad(naam){ const rijen=[]; let verborgen=false;

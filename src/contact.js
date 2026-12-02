@@ -1,10 +1,10 @@
-// Taal op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
+// Geschiedenis op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
 // Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
 // server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
 // Demofilm: een kort filmpje (demo/demo.mp4) in een venster boven de pagina, met ondertiteling (demo/ondertitels.vtt).
 const CONTACT_APP = 'taal';
 const CONTACT_MAIL = 'info@rekenenopniveau.nl';
-const DEMOFILM = null;   // nog geen demofilmpje voor Taal op Niveau: zet hier {src,poster,vtt,duur} zoals in Rekenen op Niveau
+const DEMOFILM = null;   // nog geen demofilmpje voor Geschiedenis op Niveau: zet hier {src,poster,vtt,duur} zoals in Rekenen op Niveau
 let contactStart = 0;
 
 SCHERMEN.contact = function(){
@@ -31,7 +31,7 @@ SCHERMEN.contact = function(){
 
 function contactMailto(v){
   const tekst = `${v.bericht}\n\n${v.naam}${v.rol?' ('+v.rol+')':''}`;
-  return `mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(v.onderwerp||'Vraag over '+(CONTACT_APP==='taal'?'Taal':'Rekenen')+' op Niveau')}&body=${encodeURIComponent(tekst)}`;
+  return `mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(v.onderwerp||'Vraag over Geschiedenis op Niveau')}&body=${encodeURIComponent(tekst)}`;
 }
 async function contactVerstuur(e){
   if(e) e.preventDefault();

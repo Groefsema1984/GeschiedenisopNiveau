@@ -1,13 +1,13 @@
-// ===== Oefentoetsen onder toetsomstandigheden: doorstroomtoets groep 8 (taal), oefentoets op 2F-, 3F- en 4F-niveau =====
-// Vaste tijd met klok, geen uitleg of hulp tijdens de toets. De verdeling over de domeinen volgt de opbouw van de
-// doorstroomtoets en de referentieniveaus: lezen weegt het zwaarst, daarna taalverzorging (spelling en grammatica).
+// ===== Oefentoetsen onder toetsomstandigheden: eindtoets basisschool en toetsen per leerjaar in de onderbouw =====
+// Vaste tijd met klok, geen uitleg of hulp tijdens de toets. De verdeling over de domeinen weegt de kennis van
+// tijdvakken en canon het zwaarst, daarna tijd, begrippen en historisch denken (bronnen en verbanden).
 // Een oefentoets verandert het niveau niet en levert geen diploma op; fouten gaan wel naar de foutenbank.
 const EXAMENS=[
-  {id:'doorstroom',naam:'Doorstroomtoets groep 8 · taal',ref:'1F/2F',niveaus:[5,6],n:30,min:50,voor:'Voor groep 7 en 8',info:'Opgebouwd zoals het taaldeel van de doorstroomtoets: ongeveer de helft leesvragen bij teksten, de rest taalverzorging (spelling, werkwoorden, leestekens, zinsbouw) en woordenschat. Je krijgt een uitslag voor 1F en voor 2F.',
-    verdeling:{L:.5,W:.1,S:.25,Z:.15},refNiv:{5:'1F',6:'2F'}},
-  {id:'2F',naam:'Oefentoets op 2F-niveau',ref:'2F',niveaus:[7,8],n:30,min:60,voor:'Voor vmbo en de onderbouw van havo en vwo',info:'Leesteksten, woordenschat, spelling en grammatica op 2F-niveau, het eindniveau van het vmbo.',verdeling:{L:.5,W:.1,S:.2,Z:.2}},
-  {id:'3F',naam:'Oefentoets op 3F-niveau',ref:'3F',niveaus:[10,11],n:30,min:75,voor:'Voor havo bovenbouw',info:'Zakelijke teksten en betogen, verwarwoorden, werkwoordspelling en formuleren op 3F-niveau, het eindniveau van havo.',verdeling:{L:.5,W:.1,S:.2,Z:.2}},
-  {id:'4F',naam:'Oefentoets op 4F-niveau',ref:'4F',niveaus:[12],n:30,min:90,voor:'Voor vwo bovenbouw',info:'Complexe betogen analyseren en beoordelen, precies formuleren en taalverzorging op 4F-niveau, het eindniveau van vwo.',verdeling:{L:.55,W:.1,S:.15,Z:.2}},
+  {id:'po',naam:'Eindtoets basisschool · alle tijdvakken',ref:'groep 8',niveaus:[6,7,8],n:30,min:45,voor:'Voor groep 7 en 8',info:'Alle tien tijdvakken en de vijftig canonvensters door elkaar, met vragen over tijd, begrippen, bronnen en verbanden. Zo zie je of je klaar bent voor de brugklas.',
+    verdeling:{T:.15,P:.2,C:.3,B:.15,R:.1,V:.1}},
+  {id:'k1',naam:'Toets klas 1 · prehistorie tot middeleeuwen',ref:'klas 1',niveaus:[9],n:30,min:45,voor:'Voor klas 1',info:'Tijdvak 1 tot en met 4 met de kenmerkende aspecten, de vensters uit die tijd, begrippen en bronnen.',verdeling:{T:.15,P:.25,C:.2,B:.15,R:.15,V:.1}},
+  {id:'k2',naam:'Toets klas 2 · de vroegmoderne tijd',ref:'klas 2',niveaus:[10],n:30,min:45,voor:'Voor klas 2',info:'Tijdvak 5 tot en met 7: renaissance, reformatie, de Opstand, de Republiek, absolutisme, verlichting en revoluties.',verdeling:{T:.15,P:.25,C:.2,B:.15,R:.15,V:.1}},
+  {id:'k3',naam:'Toets klas 3 · de moderne tijd en alle tijdvakken',ref:'klas 3',niveaus:[11,12],n:30,min:50,voor:'Voor klas 3',info:'Tijdvak 8 tot en met 10 en alle kenmerkende aspecten door elkaar: een goede voorbereiding op de bovenbouw.',verdeling:{T:.1,P:.3,C:.2,B:.15,R:.15,V:.1}},
 ];
 SCHERMEN.oefentoets=function(){
   const laatste=id=>(S.toetsen||[]).filter(t=>t.soort==='Oefentoets'&&t.examen===id).slice(-1)[0];
@@ -66,7 +66,7 @@ eindeToets=function(){
    <div class="cijfer ${totaal>=DREMPEL?'vold':''}">${totaal}%</div>
    <h2>${totaal>=80?'Sterk! Op dit niveau ben je klaar voor de echte toets.':totaal>=60?'Bijna. Oefen nog gericht op je zwakste domein.':'Hier valt nog veel te winnen. Begin bij je zwakste domein.'}</h2>
    <div style="text-align:left;margin:16px auto;max-width:420px">${Object.keys(per).map(d=>`<div class="minirij"><span>${DOM[d].kort}</span>${balk(per[d],DOM[d].k)}<b>${per[d]}%</b></div>`).join('')}</div>
-   ${Object.keys(perRef).length?`<div style="text-align:left;margin:16px auto;max-width:420px"><span class="eyebrow">Per referentieniveau</span>${Object.entries(perRef).map(([r,x])=>`<div class="minirij"><span>${r}</span>${balk(x,'var(--knop)')}<b>${x}%</b></div>`).join('')}<p class="zacht klein">${perRef['2F']>=REF_GRENS?'Je beheerst 1F en zit op 2F-niveau.':perRef['1F']>=REF_GRENS?'Je beheerst 1F. Voor 2F valt nog wat te winnen.':'Oefen eerst verder op 1F-niveau.'} Dit is een indicatie: de echte doorstroomtoets maakt geen grens bekend, wij rekenen met ${REF_GRENS}% goed.</p></div>`:''}
+   ${Object.keys(perRef).length?`<div style="text-align:left;margin:16px auto;max-width:420px"><span class="eyebrow">Per niveau</span>${Object.entries(perRef).map(([r,x])=>`<div class="minirij"><span>${r}</span>${balk(x,'var(--knop)')}<b>${x}%</b></div>`).join('')}<p class="zacht klein">${perRef['2F']>=REF_GRENS?'Je beheerst 1F en zit op 2F-niveau.':perRef['1F']>=REF_GRENS?'Je beheerst 1F. Voor 2F valt nog wat te winnen.':'Oefen eerst verder op 1F-niveau.'} Dit is een indicatie: de echte doorstroomtoets maakt geen grens bekend, wij rekenen met ${REF_GRENS}% goed.</p></div>`:''}
    <p class="zacht">${SES.antw.length} opgaven in ${t.duurMin} minuten.</p>
    <div class="voet" style="justify-content:center">${fout?`<button class="knop" onclick="SES.ri=0;toonReview()">Bekijk je fouten</button>`:''}<button class="knop zacht" onclick="go('oefentoets')">Naar oefentoetsen</button></div></div></div>`});
 };

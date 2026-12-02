@@ -1,4 +1,4 @@
-// Taal op Niveau © 2026 Op Niveau. Test van server/Code.gs zonder Google (nagebootste Sheet, zie gs-mock.js).
+// Geschiedenis op Niveau © 2026 Op Niveau. Test van server/Code.gs zonder Google (nagebootste Sheet, zie gs-mock.js).
 // Draai: node tools/servertest.js
 const path=require('path');
 const {maakServer}=require('./gs-mock.js');
@@ -14,7 +14,7 @@ ok(!post({actie:'nieuw2',inschrijfcode:'KORT',naam:'Korte Code',klas:'klas 1 vwo
 const a=post({actie:'nieuw2',inschrijfcode:'WELKOM-2026',naam:'Anna Test',klas:'klas 1 vwo'}); ok(a.ok&&a.id&&a.sv>=3,'nieuw account + serverversie');
 const b=post({actie:'nieuw2',inschrijfcode:'WELKOM-2026',naam:'Bram Test',klas:'klas 1 vwo'});
 const nu=Date.now();
-const st={ver:2,upd:nu,niv:7,max:7,tijd:60,aantal:3,goed:2,dom:{'7.S':{b:40,st:'oefenen',n:3,l:nu,u:nu}},fb:{},toetsen:[],dag:{},week:{}};
+const st={ver:2,upd:nu,niv:7,max:7,tijd:60,aantal:3,goed:2,dom:{'7.P':{b:40,st:'oefenen',n:3,l:nu,u:nu}},fb:{},toetsen:[],dag:{},week:{}};
 const ev=[{t:'fout',eid:'e1',niveau:7,domein:'S',leerdoel:'S7.x',opgave:'o1',type:'open',trede:3,gegeven:'1',juist:'2',zeker:true,misc:'Werkwoord tegenwoordige tijd: t vergeten of te veel'},
   {t:'item',eid:'i1',sj:'S7.x|open',ld:'S7.x',vorm:'open',niv:7,goed:false,sec:20},{t:'signaal',eid:'s1',soort:'vastgelopen',niveau:7}];
 let r=post({actie:'sync2',id:a.id,code:a.code,staat:st,events:ev});
@@ -27,9 +27,9 @@ for(const k in cache) if(k.startsWith('ev')) delete cache[k];
 r=post({actie:'sync2',id:a.id,code:a.code,staat:st,events:ev.map(e=>Object.assign({n:2},e))});
 ok(bladen.Foutenlog.getLastRow()===2,'ook zonder cache niet dubbel (zoekt dan in het blad)');
 // tweede iPad met andere voortgang: de server stuurt de samengevoegde staat terug
-const st2=JSON.parse(JSON.stringify(st)); st2.upd=nu+5000; st2.dom['7.L']={b:55,st:'oefenen',n:4,l:nu,u:nu+5000}; delete st2.dom['7.S'];
+const st2=JSON.parse(JSON.stringify(st)); st2.upd=nu+5000; st2.dom['7.T']={b:55,st:'oefenen',n:4,l:nu,u:nu+5000}; delete st2.dom['7.P'];
 r=post({actie:'sync2',id:a.id,code:a.code,staat:st2,events:[]});
-ok(r.staat&&r.staat.dom['7.S']&&r.staat.dom['7.L']&&r.staat.code===a.code,'andere iPad: samengevoegde staat terug, met code');
+ok(r.staat&&r.staat.dom['7.P']&&r.staat.dom['7.T']&&r.staat.code===a.code,'andere iPad: samengevoegde staat terug, met code');
 ok(!JSON.parse(bladen.Data.rijen.slice(1).find(x=>x[0]===a.id).slice(2).join('')).code,'herstelcode niet in Data');
 r=post({actie:'sync2',id:a.id,code:a.code,events:[]}); ok(r.ok&&r.staat===null,'sync zonder staat (alleen events)');
 r=post({actie:'sync2',id:b.id,code:b.code,events:[]}); ok(r.vraagStaat,'zonder staat en zonder serverstaat: vraag om de staat');

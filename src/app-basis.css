@@ -1,6 +1,5 @@
-/* Raleway staat in de app zelf (fonts/), zodat de letter ook offline en zonder wachten op Google werkt. Licentie: SIL Open Font License. */
-@font-face{font-family:'Raleway';font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/raleway-latin.woff2) format('woff2')}
-/* ===== Taal op Niveau huisstijl (zelfde als Rekenen op Niveau): oranje #F08A09, antraciet #171C24, Raleway =====
+/* Lettertypen (Montserrat, Lexend) komen uit huisstijl/op-niveau.css. */
+/* ===== Basisopmaak (overgenomen van Taal op Niveau); kleuren en letters komen uit huisstijl-app.css ===== *
    Layout geïnspireerd op moderne nieuws-, shop- en sportdashboards: witte topnavigatie,
    grote fotokoppen met donkere overlay, fotokaarten en een dashboard in kolommen. */
 :root{--bg:#f4f4f2;--kaart:#ffffff;--ink:#171c24;--zacht:#626873;--lijn:#e5e3df;--acc:#f08a09;--knop:#a85400;--donker:#171c24;--goed:#1f9e6e;--fout:#d6453d;--goud:#d9a521;--r:10px;

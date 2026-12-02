@@ -1,4 +1,4 @@
-// Taal op Niveau © 2026 Op Niveau. Controleert alle leerdoelen: per leerdoel en per vraagvorm 300 opgaven maken en nagaan
+// Geschiedenis op Niveau © 2026 Op Niveau. Controleert alle leerdoelen: per leerdoel en per vraagvorm 300 opgaven maken en nagaan
 // of alles klopt (geen lege of dubbele opties, precies één goed antwoord, saboteur met echte fout, enzovoort).
 // Gebruik: node tools/controleer.js   (stopt met exitcode 1 bij een fout)
 const fs=require('fs'),path=require('path'),vm=require('vm');

@@ -1,4 +1,4 @@
-/* ===== Taal op Niveau: dashboard-indeling in de oranje/antraciet-huisstijl ===== */
+/* ===== Geschiedenis op Niveau: dashboard-indeling (kleuren uit huisstijl-app.css) ===== */
 :root{--ring:#ebe9e4;--ring-leeg:#f1efea}
 body.th-nacht{--ring:#2b323d;--ring-leeg:#232a33}
 .klein{font-size:14px}

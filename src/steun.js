@@ -126,7 +126,7 @@ async function stemSleutel(t){ const b=await crypto.subtle.digest('SHA-256',new 
 async function stemRoos(t){
   if(STEM.uit||!serverModus()||t.length>400||!window.crypto||!crypto.subtle) return false;
   try{
-    const k=await stemSleutel(t), url='https://stem.taal-op-niveau.local/'+k; let blob=null, cache=null;
+    const k=await stemSleutel(t), url='https://stem.geschiedenisopniveau.local/'+k; let blob=null, cache=null;
     try{ cache=await caches.open('gon-stem'); const hit=await cache.match(url); if(hit) blob=await hit.blob() }catch(e){}
     if(!blob){
       const j=await fetch(DATA_ENDPOINT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({actie:'tts',tekst:t})}).then(r=>r.json());

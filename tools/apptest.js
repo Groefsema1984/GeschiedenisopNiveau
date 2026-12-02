@@ -1,4 +1,4 @@
-// Taal op Niveau © 2026 Op Niveau. Browsertest van de taal-app met de nagebootste server (gs-mock.js).
+// Geschiedenis op Niveau © 2026 Op Niveau. Browsertest van de geschiedenis-app met de nagebootste server (gs-mock.js).
 // Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/apptest.js
 const {chromium}=require('playwright');
 const path=require('path');
@@ -17,7 +17,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const dk=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
   const dag={}; for(let i=0;i<4;i++){ const x=new Date(); x.setDate(x.getDate()-i); dag[dk(x)]=600 }
   await c.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/TEST/exec' });
-  await p.addInitScript(([acc,dag])=>{ if(!localStorage.getItem('taalniveau-v1')) localStorage.setItem('taalniveau-v1',JSON.stringify({id:acc.id,code:acc.code,naam:'Anna Proef',klas:'klas 1 vwo',niv:7,max:7,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag,week:{},tijd:2400,upd:Date.now()})) },[acc,dag]);
+  await p.addInitScript(([acc,dag])=>{ if(!localStorage.getItem('gesniveau-v1')) localStorage.setItem('gesniveau-v1',JSON.stringify({id:acc.id,code:acc.code,naam:'Anna Proef',klas:'klas 1 vwo',niv:7,max:7,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag,week:{},tijd:2400,upd:Date.now()})) },[acc,dag]);
   await p.goto(URL); await p.waitForTimeout(800);
   const wk=await p.locator('.weekkaart').innerText().catch(()=>'');
   ok(/Weekdoel/.test(wk)&&/oefendag/.test(wk),'dashboard toont weekdoel en reeks: '+wk.replace(/\n+/g,' | ').slice(0,140));
@@ -40,7 +40,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>outbox().length)===0,'weer online: alles verstuurd');
   await p.evaluate(()=>{ const l=outbox(); l.push({t:'signaal',soort:'oud',eid:'oud1',tijd:Date.now()-2*864e5}); zetOutbox(l); syncStatus='fout'; toonSync() });
   ok(/nog niet verstuurd/.test(await p.locator('#syncStatus').innerText()),'waarschuwing na een dag niet verstuurd');
-  ok(await p.evaluate(()=>document.fonts.check('700 16px Raleway')),'Raleway uit de eigen map geladen');
+  ok(await p.evaluate(()=>document.fonts.check('700 16px Lexend')),'Lexend uit de huisstijlmap geladen');
   // server geeft een HTML-foutpagina (bijv. implementatie of toestemming): de reden is te lezen op het accountscherm
   kapot=true; await p.evaluate(()=>{ go('account') }); await p.click('button:has-text("Nu opslaan")'); await p.waitForTimeout(800);
   ok(/Reden: De server gaf geen geldig antwoord/.test(await p.locator('#app').innerText()),'reden van een mislukte opslag staat op het accountscherm');
@@ -61,7 +61,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const MC='test-master-code-1234', mz='00112233445566778899aabbccddeeff';
   const mh=require('crypto').pbkdf2Sync(MC,Buffer.from(mz,'hex'),310000,32,'sha256').toString('hex');
   props.MASTER_CODE=MC;
-  const c3=await b.newContext({viewport:{width:1024,height:768}}); await c3.route(/script\.google\.com/,async r=>{ const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
+  const c3=await b.newContext({viewport:{width:1024,height:768}}); await c3.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/test/exec' }); await c3.route(/script\.google\.com/,async r=>{ const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
   await c3.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/TEST/exec' }); const p3=await c3.newPage(); p3.on('pageerror',e=>errs.push('master: '+e.message));
   await p3.goto(URL+'#docent'); await p3.waitForTimeout(400);
   await p3.evaluate(([z,h])=>{ GS_MASTER.zout=z; GS_MASTER.hash=h },[mz,mh]);
@@ -77,19 +77,23 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p4.evaluate(()=>{ window.confirm=()=>true; devUit() }); await p4.waitForTimeout(500);
   ok(await p4.evaluate(()=>!DEV&&gsMaster()),'master: ontwikkelaarsmodus verlaten blijft uit, master blijft bewaard');
   await c3.close(); delete props.MASTER_CODE;
-  // uitbreiding: luisteren (voorgelezen, alleen oefenen), schema's en spreken
-  ok(await p.evaluate(()=>{ for(let n=1;n<=12;n++) for(const d of ['L','W','S','Z']) if(toetsLds(n,d).some(l=>l.oefen)) return false; return LDS.filter(l=>l.sub==='luisteren').length===12 }),'luisteren: 12 leerdoelen, nooit in instaptoets of niveautoets');
-  await p.evaluate(()=>{ window._gesproken=[]; spreek=t=>window._gesproken.push(t); startOefen({modus:'ld',ld:'L6.luisteren',niv:6}) }); await p.waitForTimeout(700);
-  ok(await p.evaluate(()=>!!document.querySelector('.dicteeknop')&&!document.querySelector('#qbody .leestekst')&&window._gesproken.length===1&&window._gesproken[0].length>100),'luisteren: fragment wordt voorgelezen, tekst niet in beeld');
-  await p.evaluate(()=>{ startOefen({modus:'ld',ld:'L5.schema',niv:5}) }); await p.waitForTimeout(400);
-  ok(await p.evaluate(()=>!!document.querySelector('#qbody .leestekst table, #qbody .leestekst .staaf')),'schema: tabel of grafiek staat in beeld');
-  // instaptoets: 20 vragen uit alle vier domeinen, elke vraag wordt getoond; alles goed = omhoog, alles fout = laagste niveau
+  // tijdlijn die volloopt: tien tijdvakken, vijftig canonvensters; een beheerst venster kleurt vol
+  await p.evaluate(()=>{ go('home') }); await p.waitForTimeout(300);
+  ok(await p.locator('.tijdlijn .tlrij').count()===10&&await p.locator('.tijdlijn .tlvensters i').count()===50,'tijdlijn: 10 tijdvakken en 50 canonvensters op het dashboard');
+  await p.evaluate(()=>{ S.ld['C.1']={b:90,n:4,tr:3,rij:2,frij:0,l:Date.now(),u:Date.now()}; go('home') }); await p.waitForTimeout(200);
+  ok(await p.evaluate(()=>document.querySelectorAll('.tijdlijn .tlvensters i.af').length===1&&tvB(1)>0),'tijdlijn: beheerst venster kleurt vol, balk van tijdvak 1 loopt op');
+  if(process.env.FOTO) await p.locator('.tijdlijn').screenshot({path:process.env.FOTO+'/tijdlijn.png'});
+  await p.click('.tijdlijn .tlrij >> nth=5'); await p.waitForTimeout(300);
+  ok(await p.evaluate(()=>scherm==='tijdvak'&&document.querySelectorAll('.tlvenster').length===CANON.filter(c=>c.tv===6).length),'tijdvakscherm: kenmerken en de vensters van het tijdvak');
+  const tvok=await p.evaluate(()=>{ startOefen({modus:'tijdvak',tv:6}); const ids=[]; for(let k=0;k<8;k++){ ids.push(Q.it.ld); const it=Q.it; onthoudBegin(it); verwerk(it,{goed:true,zeker:true,gegeven:'',juist:''}); SES.res.push(true); SES.recent.push(it.ld); volgendeItem() } go('home'); return ids.every(id=>LD[id].tv===6)?'':ids.join(',') });
+  ok(tvok==='','oefenen per tijdvak geeft alleen opgaven van dat tijdvak '+tvok);
+  // instaptoets: 20 vragen uit alle zes domeinen, elke vraag wordt getoond; alles goed = omhoog, alles fout = laagste niveau
   const instap=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit=[];
     for(const goed of [true,false]){ S.klas='groep 7'; const doms=new Set(); startInstap(); let n=0;
       while(n<INSTAP_N){ doms.add(Q.it.dom); if(!(itemHtml(Q.it)||'').length) return 'lege vraag '+Q.it.ld; instapAntwoord({goed,zeker:true}); n++ }
       uit.push([n,doms.size,S.plaatsing.niv,STARTNIVEAU_KLAS['groep 7']]) }
     S=kopie; bewaar(false); go('home'); return uit });
-  ok(Array.isArray(instap)&&instap[0][0]===20&&instap[0][1]===4&&instap[0][2]>instap[0][3]&&instap[1][2]===1,'instaptoets taal: '+JSON.stringify(instap)+' alles goed '+(instap[0]&&instap[0][2])+' (start '+(instap[0]&&instap[0][3])+'), alles fout '+(instap[1]&&instap[1][2]));
+  ok(Array.isArray(instap)&&instap[0][0]===20&&instap[0][1]===6&&instap[0][2]>instap[0][3]&&instap[1][2]===1,'instaptoets: '+JSON.stringify(instap)+' alles goed '+(instap[0]&&instap[0][2])+' (start '+(instap[0]&&instap[0][3])+'), alles fout '+(instap[1]&&instap[1][2]));
   ok(!errs.length,'geen JavaScript-fouten'+(errs.length?': '+errs.join(' / '):''));
   await b.close();
   console.log(fouten?`\n${fouten} test(s) mislukt`:'\nAlle apptests geslaagd'); process.exit(fouten?1:0);

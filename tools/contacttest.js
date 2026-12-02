@@ -1,4 +1,4 @@
-// Taal op Niveau © 2026 Op Niveau. Browsertest van het contactformulier.
+// Geschiedenis op Niveau © 2026 Op Niveau. Browsertest van het contactformulier.
 // Start eerst: python3 -m http.server 8765, dan: node tools/contacttest.js   (FOTO=map → schermafdrukken)
 const {chromium}=require('playwright');
 const path=require('path'); const {maakServer}=require('./gs-mock.js');
@@ -6,7 +6,7 @@ const {props,bladen,ctx,post}=maakServer(path.join(__dirname,'..','server','Code
 const APP=process.env.APP||'http://127.0.0.1:8765/index.html';
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
 (async()=>{
-  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1180,height:820}}); const p=await c.newPage();
+  const b=await chromium.launch(); const c=await b.newContext({viewport:{width:1180,height:820}}); await c.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/test/exec' }); const p=await c.newPage();
   const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   let serverAan=true;
   await c.route(/script\.google\.com/,async r=>{ if(!serverAan) return r.abort(); const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });

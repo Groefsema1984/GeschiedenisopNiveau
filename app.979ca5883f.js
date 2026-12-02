@@ -1,0 +1,3371 @@
+// ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
+// Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
+// - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
+// - Intypen kan in elk docent-inlogveld. Daarna blijft dit apparaat ontgrendeld (localStorage 'gs-master').
+//   Alle apps op groefsema1984.github.io delen die opslag: één keer inloggen opent ze allemaal.
+// - Leerlinggegevens blijven op de server beveiligd: daar staat dezelfde code als scripteigenschap MASTER_CODE.
+// - Nieuwe code? node tools/masterhash.js "nieuwe code" en vervang GS_MASTER hieronder in elke app.
+const GS_MASTER = { zout:'cd0ea45b5a7fc373660cf7e7f7a0a674', rondes:310000, hash:'7edf4482ebf8427da9021ae98b87919051721583c9256b03bd2612738a856c68' };
+const GS_MASTER_KEY = 'gs-master';
+const gsMasterNorm = c => String(c||'').trim().toLowerCase();
+async function gsMasterCheck(code){
+  try{
+    const c=gsMasterNorm(code); if(!c||!(window.crypto&&crypto.subtle)) return false;
+    const zout=new Uint8Array(GS_MASTER.zout.match(/../g).map(h=>parseInt(h,16)));
+    const sleutel=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveBits']);
+    const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:zout,iterations:GS_MASTER.rondes},sleutel,256);
+    return [...new Uint8Array(bits)].map(b=>b.toString(16).padStart(2,'0')).join('')===GS_MASTER.hash;
+  }catch(e){ return false }
+}
+// code op dit apparaat (alleen gezet na een geslaagde controle)
+const gsMasterCode = () => { try{ return localStorage.getItem(GS_MASTER_KEY)||'' }catch(e){ return '' } };
+const gsMaster = () => !!gsMasterCode();
+// controleert de code; klopt hij, dan wordt dit apparaat ontgrendeld en geeft hij true
+async function gsMasterIn(code){
+  if(!await gsMasterCheck(code)) return false;
+  try{ localStorage.setItem(GS_MASTER_KEY,gsMasterNorm(code)) }catch(e){}
+  return true;
+}
+// vergrendelt dit apparaat weer (in alle apps tegelijk)
+function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} }
+
+// Geschiedenis op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
+// ===== Geschiedenis op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
+// Zusje van Rekenen en Taal op Niveau: dezelfde opbouw (12 niveaus, domeinen, instaptoets, adaptief oefenen, niveautoets),
+// maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
+const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
+const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
+const BOUW = '979ca5883f';
+const APP_NAAM = 'Geschiedenis op Niveau';
+// Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
+// van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
+const GROEPEN = ['groep 5','groep 6','groep 7','groep 8'];
+const SCHOOLTYPEN = [{id:'vmbo',jaren:3,start:8,doel:11},{id:'havo',jaren:3,start:8,doel:12},{id:'vwo',jaren:3,start:8,doel:12}];
+const KLASSEN = GROEPEN.concat(...SCHOOLTYPEN.map(t=>Array.from({length:t.jaren},(_,i)=>`klas ${i+1} ${t.id}`)));
+const VER = 2;                            // versie van de opgeslagen staat (zelfde nummering als de andere apps)
+// Ontwikkelaarsmodus (ontgrendeld met de docentcode): eigen opslag, niets naar de server, telt niet mee in statistieken.
+const DEV_VLAG='gesniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return v==='1'||(v===null&&gsMaster()) }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
+const KEY = DEV ? 'gesniveau-dev-staat' : 'gesniveau-v1';
+const OUTBOX = 'gesniveau-outbox';
+const IDLE_MS = 90*1000;
+
+// De niveaus volgen de volgorde waarin methodes de tien tijdvakken behandelen: op de basisschool de hele tijdlijn één
+// keer op verhaalniveau (Niveau 1–8, met alle vijftig vensters van de Canon van Nederland), in de onderbouw nog een
+// keer, dieper en met de kenmerkende aspecten (Niveau 9–12). ref = groep of klas waar het niveau bij hoort.
+const NIVEAUS = [
+  {n:1,ref:'Groep 5',titel:'De tijd in beeld',            sub:'Eeuwen en jaartallen, de tijdlijn, jagers en boeren'},
+  {n:2,ref:'Groep 5',titel:'Romeinen en monniken',        sub:'Grieken en Romeinen, monniken en ridders, Karel de Grote'},
+  {n:3,ref:'Groep 6',titel:'Steden en staten',            sub:'Handel, steden en de Hanze, Maria van Bourgondië'},
+  {n:4,ref:'Groep 6',titel:'Ontdekkers en hervormers',    sub:'Erasmus, de Opstand en Willem van Oranje'},
+  {n:5,ref:'Groep 7',titel:'De Gouden Eeuw',              sub:'Regenten en vorsten, VOC en WIC, de slavernij'},
+  {n:6,ref:'Groep 7',titel:'Pruiken, revoluties en stoom', sub:'Patriotten, Napoleon, de Grondwet en de industrie'},
+  {n:7,ref:'Groep 8',titel:'De wereldoorlogen',           sub:'Eerste en Tweede Wereldoorlog, Anne Frank, Indonesië'},
+  {n:8,ref:'Groep 8',titel:'De hele tijdlijn',            sub:'Televisie en computer, alle vijftig canonvensters: klaar voor de brugklas'},
+  {n:9,ref:'Klas 1',titel:'Prehistorie tot middeleeuwen', sub:'Tijdvak 1 tot en met 4 met de kenmerkende aspecten'},
+  {n:10,ref:'Klas 2',titel:'De vroegmoderne tijd',        sub:'Tijdvak 5 tot en met 7: renaissance, Republiek, verlichting'},
+  {n:11,ref:'Klas 3',titel:'De moderne tijd',             sub:'Tijdvak 8 tot en met 10: industrie, oorlog, dekolonisatie'},
+  {n:12,ref:'Klas 3 havo/vwo',titel:'Alle tijdvakken',    sub:'De 49 kenmerkende aspecten door elkaar, periodiseren en redeneren'}
+];
+// Subdomeinen (onderdelen): het wiel op de domeinpagina heeft per onderdeel een ring per niveau.
+// Tijdvakken, Canon en Begrippen zijn per tijdvak ingedeeld; Tijd, Bronnen en Verbanden per vaardigheid.
+const TV_SUBS = [['tv1','1 Jagers en boeren'],['tv2','2 Grieken en Romeinen'],['tv3','3 Monniken en ridders'],['tv4','4 Steden en staten'],['tv5','5 Ontdekkers en hervormers'],
+  ['tv6','6 Regenten en vorsten'],['tv7','7 Pruiken en revoluties'],['tv8','8 Burgers en stoommachines'],['tv9','9 Wereldoorlogen'],['tv10','10 Televisie en computer']].map(([id,naam])=>({id,naam}));
+const SUBDOMEINEN = {
+  T:[{id:'eeuwen',naam:'Eeuwen en jaartallen'},{id:'ordenen',naam:'Ordenen op de tijdlijn'},{id:'rekenen',naam:'Rekenen met tijd'},{id:'perioden',naam:'Perioden en indelingen'}],
+  P:TV_SUBS, C:TV_SUBS, B:TV_SUBS,
+  R:[{id:'inhoud',naam:'Wat vertelt de bron?'},{id:'maker',naam:'Maker en bedoeling'},{id:'betrouwbaar',naam:'Betrouwbaar en bruikbaar'}],
+  V:[{id:'oorzaak',naam:'Oorzaak en gevolg'},{id:'verandering',naam:'Verandering en continuïteit'},{id:'nu',naam:'Het verleden in het heden'}]
+};
+// Startniveau van de instaptoets: groep 5 = Niveau 1, groep 6 = 3, groep 7 = 5, groep 8 = 7; klas 1 = 9, klas 2 = 10, klas 3 = 11.
+// Het doelniveau: vmbo Niveau 11, havo en vwo Niveau 12.
+function startNiveau(klas){ const k=String(klas||''); const g=k.match(/^groep (\d)/); if(g) return Math.max(1,Math.min(7,2*(+g[1]-5)+1));
+  const m=k.match(/^klas (\d) (\w+)/); if(m){ const t=SCHOOLTYPEN.find(x=>x.id===m[2])||SCHOOLTYPEN[2]; return Math.min(t.doel,t.start+ +m[1]) } return 5 }
+function doelNiveau(klas){ const m=String(klas||'').match(/^klas \d (\w+)/); return m?(SCHOOLTYPEN.find(x=>x.id===m[1])||{doel:12}).doel:12 }
+const STARTNIVEAU_KLAS = Object.fromEntries(KLASSEN.map(k=>[k,startNiveau(k)]));
+function migreer(st){ if(st&&typeof st==='object'&&!st.ver) st.ver=VER; return st }
+const DOMEINEN = [
+  {id:'T',naam:'Tijd',kort:'Tijd',k:'#1b8fb0',ic:'⏳'},
+  {id:'P',naam:'Tijdvakken',kort:'Tijdvakken',k:'#f08a09',ic:'🏛️'},
+  {id:'C',naam:'Canon van Nederland',kort:'Canon',k:'#d6453d',ic:'🖼️'},
+  {id:'B',naam:'Begrippen',kort:'Begrippen',k:'#3f8f3a',ic:'💬'},
+  {id:'R',naam:'Bronnen',kort:'Bronnen',k:'#7a5bd6',ic:'📜'},
+  {id:'V',naam:'Verbanden',kort:'Verbanden',k:'#b8860b',ic:'🔗'}
+];
+const DOM = Object.fromEntries(DOMEINEN.map(d=>[d.id,d]));
+const DREMPEL = 80;                       // beheersing waarbij een domein "Klaar voor de check" is
+const MEDAILLES = [{n:'brons',e:'🥉',min:50},{n:'zilver',e:'🥈',min:80},{n:'goud',e:'🥇',min:95}];
+
+// ---------- hulpfuncties ----------
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+// Maakt alle teksten in een serverantwoord onschadelijk: tekens waarmee HTML of script te maken is, worden gelijkende leestekens.
+// Zo kan een leerling via zijn naam, antwoord of opgeslagen voortgang nooit code laten draaien in het docentenscherm.
+const ONTSMET={'<':'‹','>':'›','"':'”',"'":'’','`':'ˋ','&':'＆','\\':'∖'};
+const ontsmet = x => typeof x==='string'?x.replace(/[<>"'`&\\]/g,c=>ONTSMET[c]):Array.isArray(x)?x.map(ontsmet)
+  :x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[ontsmet(k),ontsmet(v)])):x;
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rondaf = (x,d=2)=>{ const f=Math.pow(10,d); return Math.round((x+Number.EPSILON*Math.sign(x||1))*f)/f };
+const duiz = s => s.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+// getal in Nederlandse notatie: max d decimalen, geen overbodige nullen; duizendtallen met punt (vanaf 10.000)
+function nl(x,d=4){
+  if(typeof x!=='number'||!isFinite(x)) return String(x);
+  const neg=x<0; let s=String(rondaf(Math.abs(x),d));
+  if(/e/.test(s)) s=Math.abs(x).toFixed(d).replace(/0+$/,'').replace(/\.$/,'');
+  let [h,dd]=s.split('.'); if(h.length>4) h=duiz(h);
+  return (neg?'−':'')+h+(dd?','+dd:'');
+}
+const eur = (x,altijdCent=false) => { const c=Math.abs(rondaf(x,2)%1)>1e-9||altijdCent; const [h,d]=Math.abs(x).toFixed(2).split('.'); return '€ '+(x<0?'−':'')+(h.length>3?duiz(h):h)+(c?','+d:',-') };
+const pct = x => nl(x,2)+'%';
+function parseGetal(s){
+  if(s==null) return NaN;
+  s=String(s).trim().replace(/[−–]/g,'-');
+  const gem=s.replace(/[€%]/g,'').trim().match(/^(-?)(\d+)\s+(\d+)\s*\/\s*(\d+)\s*[a-zA-Z]*$/); // gemengd getal: 1 1/6
+  if(gem) return (gem[1]?-1:1)*(Number(gem[2])+Number(gem[3])/Number(gem[4]));
+  s=s.replace(/[€%\s]/g,'').replace(/[a-zA-Z²³\/]+$/,'');
+  if(/^-?[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s)) s=s.replace(/\./g,'');
+  s=s.replace(',','.');
+  if(/^-?\d+\/\d+$/.test(s)){ const [a,b]=s.split('/'); return Number(a)/Number(b) }
+  return s===''||!/^-?(\d+\.?\d*|\.\d+)$/.test(s)?NaN:Number(s);
+}
+const vandaag = ()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function weekId(d=new Date()){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-dn);const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return t.getUTCFullYear()+'-W'+String(Math.ceil(((t-y)/864e5+1)/7)).padStart(2,'0')}
+const datumKort = t => t?new Date(t).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'–';
+const eid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function shuffle(a,r=Math.random){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+// ---------- seeded random (spiegelvragen = zelfde generator, andere seed) ----------
+function RNG(seed){
+  let a=seed>>>0||1;
+  const f=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const r={ f,
+    int:(lo,hi)=>lo+Math.floor(f()*(hi-lo+1)),
+    pick:arr=>arr[Math.floor(f()*arr.length)],
+    stap:(lo,hi,s)=>lo+s*Math.floor(f()*(Math.floor((hi-lo)/s)+1)),
+    shuffle:arr=>shuffle(arr,f),
+    naam:()=>r.pick(NAMEN), naam2:()=>{const a=r.pick(NAMEN);let b;do{b=r.pick(NAMEN)}while(b===a);return [a,b]},
+    ja:(p=.5)=>f()<p
+  };
+  return r;
+}
+const NAMEN=['Sem','Noor','Daan','Aya','Milan','Sara','Mohammed','Lotte','Finn','Yara','Luuk','Emma','Bram','Fenna','Jayden','Zoë','Ravi','Lina','Thijs','Iris','Ilias','Julia','Mees','Nora','Jesse','Hanna','Ayoub','Sophie','Tim','Elif'];
+const nieuweSeed = () => (Math.random()*2**31)>>>0;
+
+// ---------- staat ----------
+function nieuweStaat(){
+  return { id:'', code:'', naam:'', klas:'', upd:0, aangemaakt:Date.now(),
+    niv:0, max:0, plaatsing:null,            // niv 0 = nog geen instaptoets gemaakt
+    ld:{}, dom:{}, fb:{}, toetsen:[], diplomas:{}, rec:[], recNiv:0,
+    tijd:0, week:{}, dag:{}, aantal:0, goed:0, badges:[], th:'', ver:VER };
+}
+let S = null;
+
+function laad(){
+  const lees=k=>{ const r=localStorage.getItem(k); if(!r) return null; const o=JSON.parse(r); if(!o.ver) o.ver=1; return Object.assign(nieuweStaat(),o) };
+  try{ S=lees(KEY) }catch(e){ S=null }
+  if(!S){ try{ S=lees(KEY+'-reserve') }catch(e){} }
+  if(S&&(S.ver||1)<VER){ try{ localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(S)) }catch(e){} S=migreer(S); bewaar(false) }
+}
+function bewaar(sync=true){
+  if(!S) return; S.upd=Date.now();
+  try{ const oud=localStorage.getItem(KEY); if(oud) localStorage.setItem(KEY+'-reserve',oud); localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){}
+  if(sync) planSync();
+}
+
+// ---------- samenvoegen (zelfde regels als server/Code.gs) ----------
+const MAX_VELDEN = new Set(['tijd','aantal','goed','max']);
+function merge(a,b,pad=''){
+  if(a===undefined||a===null) return b; if(b===undefined||b===null) return a;
+  if(Array.isArray(a)&&Array.isArray(b)){
+    const ab=a.concat(b);
+    if(ab.length&&ab.every(x=>x&&typeof x==='object'&&x.eid)){ const s=new Set(),u=[]; ab.forEach(x=>{if(!s.has(x.eid)){s.add(x.eid);u.push(x)}}); return u.sort((x,y)=>(x.tijd||0)-(y.tijd||0)) }
+    if(ab.length&&ab.every(x=>typeof x==='string')){ const u=a.slice(); b.forEach(x=>{if(!u.includes(x))u.push(x)}); return u }
+    return b;
+  }
+  if(typeof a==='object'&&typeof b==='object'){
+    if('u' in a||'u' in b) return (a.u||0)>(b.u||0)?a:b;
+    const o={}; for(const k of Object.keys(a).concat(Object.keys(b))) if(!(k in o)) o[k]=merge(a[k],b[k],pad+'.'+k); return o;
+  }
+  if(typeof a==='number'&&typeof b==='number'){ const v=pad.split('.').pop(); if(MAX_VELDEN.has(v)||pad.startsWith('.week.')||pad.startsWith('.dag.')) return Math.max(a,b) }
+  return b;
+}
+function mergeStaat(p,q){ const [o,n]=(p.upd||0)<=(q.upd||0)?[p,q]:[q,p]; const m=merge(o,n); m.upd=Math.max(o.upd||0,n.upd||0); return m }
+
+// ---------- events (fouten, toetsen) voor de Sheet ----------
+function outbox(){ try{ return JSON.parse(localStorage.getItem(OUTBOX)||'[]') }catch(e){ return [] } }
+function zetOutbox(l){ try{ localStorage.setItem(OUTBOX,JSON.stringify(l.slice(-800))) }catch(e){} }
+function event(ev){ if(!S||demoModus||S.demo) return; ev.eid=ev.eid||eid(); ev.tijd=ev.tijd||Date.now(); const l=outbox(); l.push(ev); zetOutbox(l); planSync(4000,ev.t==='toets') }
+
+// ---------- server ----------
+const serverModus = ()=>!!DATA_ENDPOINT_URL||!!(S&&S.srv);   // S.srv: thuis met ouderaccount (gezin.js)
+let syncStatus='lokaal', syncTimer=null, bezig=false, syncTijd=0, syncFout='', demoModus=DEV, syncPoging=0, syncMislukt=0, serverVersie=0;
+// De app vraagt om deze versie van server/Code.gs. Is de server ouder, dan ziet de docent een melding in het docentenscherm.
+const SERVER_MIN = 3;
+// welke server: docentacties altijd naar de eigen server, leerlingacties naar die van het ouderaccount als dat gekoppeld is
+function serverUrl(data){ if(data&&data.docentcode!==undefined) return DATA_ENDPOINT_URL; return (S&&S.srv)||DATA_ENDPOINT_URL }
+async function api(actie,data,url){
+  let r; try{ r=await fetch(url||serverUrl(data),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({actie},data))}) }
+  catch(e){ throw new Error('Geen verbinding met de server ('+(e.message||e)+')') }
+  const t=await r.text(); let j;
+  try{ j=JSON.parse(t) }catch(e){ throw new Error('De server gaf geen geldig antwoord (HTTP '+r.status+'). Controleer de implementatie van Code.gs: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,140)) }
+  serverVersie=j.sv||1; if(!j.ok) throw new Error(j.fout||'Serverfout');
+  // docentenscherm: gegevens die (deels) door leerlingen zijn ingevuld, kunnen nooit HTML of script worden
+  return data&&data.docentcode!==undefined?ontsmet(j):j;
+}
+// Opslaan naar de server: hooguit eens per 45 seconden tijdens het oefenen (een hele klas tegelijk blijft zo binnen wat de
+// server aankan), direct bij een toets, aan het eind van een ronde, als de app naar de achtergrond gaat of weer online komt.
+// Een kleine willekeurige wachttijd voorkomt dat 30 iPads op exact hetzelfde moment versturen.
+const SYNC_MIN_MS = 45000;
+const SYNC_KEY = KEY+'-sync';
+let syncGepland=0, syncNietVoor=0;
+function planSync(ms=4000,dringend=false){
+  if(!serverModus()||!S||!S.id||demoModus||S.demo) return;
+  const nu=Date.now(); let wacht=ms; if(!dringend) wacht=Math.max(ms,SYNC_MIN_MS-(nu-syncPoging));
+  wacht=Math.max(wacht,syncNietVoor-nu)+Math.floor(Math.random()*(dringend?800:3000));   // na een fout: eerst even wachten
+  if(syncTimer&&syncGepland>nu&&syncGepland<=nu+wacht) return;                           // er staat al een eerdere opslag gepland
+  clearTimeout(syncTimer); syncGepland=nu+wacht; syncTimer=setTimeout(()=>{ syncTimer=null; sync() },wacht);
+}
+function laatstVerstuurd(){ try{ return +localStorage.getItem(SYNC_KEY)||0 }catch(e){ return 0 } }
+async function sync(){
+  if(!serverModus()||!S||!S.id||bezig||demoModus||S.demo) return;
+  if(typeof navigator!=='undefined'&&navigator.onLine===false){ syncStatus='offline'; toonSync(); return }
+  bezig=true; syncStatus='bezig'; syncPoging=Date.now(); toonSync();
+  const alle=outbox(), evs=alle.slice(0,300); evs.forEach(e=>{ e.n=(e.n||0)+1 }); zetOutbox(alle);   // n > 1: al eens verstuurd
+  const upd=S.upd, metStaat=upd!==laatstVerstuurd();
+  try{
+    // gezin: naam en groep beheert de ouder in het portaal; de stand van het abonnement hoort niet in de staat
+    const uit=()=>S.gezin?Object.assign({},S,{naam:'',toegang:undefined}):S;
+    let j=await api('sync2',Object.assign({id:S.id,code:S.code,events:evs},metStaat?{staat:uit()}:{}));
+    if(j.vraagStaat) j=await api('sync2',{id:S.id,code:S.code,staat:uit(),events:[]});
+    if(j.staat){ const bew={code:S.code,naam:S.naam,srv:S.srv,gezin:S.gezin,toegang:S.toegang}; S=mergeStaat(S,migreer(j.staat)); S.code=bew.code; if(bew.gezin) Object.assign(S,bew) }
+    if(j.toegang&&typeof gezinStand==='function') gezinStand(j.toegang);
+    const nietBewaard=j.toegang&&j.toegang.ok===false;   // gezin zonder lopend abonnement: de server bewaarde niets
+    if(j.klasinst) S.klasinst=j.klasinst;
+    const klaar=new Set(j.verwerkt||[]); zetOutbox(outbox().filter(e=>!klaar.has(e.eid)));
+    // onthouden welke versie van de staat de server heeft; dan hoeft die de volgende keer niet opnieuw mee
+    try{ localStorage.setItem(KEY,JSON.stringify(S)); if(!j.staat&&!nietBewaard&&S.upd===upd) localStorage.setItem(SYNC_KEY,String(upd)) }catch(e){}
+    syncStatus='ok'; syncTijd=Date.now(); syncFout=''; syncMislukt=0; syncNietVoor=0;
+    if(evs.length>=300&&outbox().length) setTimeout(()=>planSync(2000,true),0);   // er staat nog meer klaar
+  }catch(e){
+    syncStatus=navigator.onLine===false?'offline':'fout'; syncFout=String(e.message||e); syncMislukt++;
+    const terug=Math.min(300000,30000*Math.pow(2,Math.min(4,syncMislukt-1)));   // 30 s, 1, 2, 4, 5 minuten
+    syncNietVoor=Date.now()+terug; setTimeout(()=>planSync(terug,true),0);
+  }
+  bezig=false; toonSync();
+}
+function toonSync(){ const el=$('#syncStatus'); if(el) el.innerHTML=syncLabel() }
+// oudste antwoord dat nog niet verstuurd is (voor de waarschuwing na een dag)
+function oudsteNietVerstuurd(){ const l=outbox(); return l.length?Math.min(...l.map(e=>e.tijd||Date.now())):0 }
+function syncLabel(){
+  if(!serverModus()) return '<span class="sync">Testmodus: alleen op dit apparaat</span>';
+  const n=outbox().length, oud=oudsteNietVerstuurd(), dag=oud&&Date.now()-oud>864e5;
+  if(dag) return `<span class="sync fout" title="Maak verbinding met internet zodat je docent je werk ziet.">⚠ Werk sinds ${datumKort(oud)} nog niet verstuurd</span>`;
+  if(syncStatus==='offline'||(typeof navigator!=='undefined'&&navigator.onLine===false)) return `<span class="sync offline" title="Alles wordt op deze iPad bewaard en verstuurd zodra er weer internet is.">Offline · je werk is veilig${n?` (${n} wacht)`:''}</span>`;
+  if(syncStatus==='ok') return `<span class="sync ok">✓ Opgeslagen ${new Date(syncTijd).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})}</span>`;
+  if(syncStatus==='fout') return `<span class="sync fout" title="${esc(syncFout)}">Niet verstuurd, probeert het straks opnieuw</span>`;
+  if(syncStatus==='bezig') return '<span class="sync">Opslaan…</span>';
+  return '<span class="sync">Op dit apparaat opgeslagen</span>';
+}
+window.addEventListener('offline',()=>{ syncStatus='offline'; toonSync(); try{ melding('Je bent offline. Je kunt gewoon doorwerken: alles wordt bewaard en later verstuurd.',5000) }catch(e){} });
+window.addEventListener('online',()=>{ syncStatus='lokaal'; syncNietVoor=0; toonSync(); planSync(500,true) });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'&&S&&S.id){ bewaar(false); clearTimeout(syncTimer); sync() } });
+
+// ---------- oefentijd ----------
+let laatsteTik=Date.now(), oefenActief=false;
+['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{laatsteTik=Date.now()},{passive:true}));
+setInterval(()=>{
+  if(!S||!S.id||!oefenActief||document.visibilityState!=='visible'||Date.now()-laatsteTik>IDLE_MS) return;
+  S.tijd=(S.tijd||0)+15; const w=weekId(); S.week[w]=(S.week[w]||0)+15; const d=vandaag(); S.dag[d]=(S.dag[d]||0)+15;
+  if(S.tijd%120===0) bewaar(); else { try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){} }
+},15000);
+
+// ===== Leerdoelen, opgaven maken, tonen en nakijken (taal) =====
+// Een leerdoel heeft een generator gen(r) die met een seed een opgave kiest uit een vragenbank (woordenlijst,
+// zinnen, teksten) of hem opbouwt met een regel (werkwoordspelling). Elke opgave, spiegelvraag en toetsvraag
+// wordt daaruit gemaakt; tools/controleer.js maakt elk leerdoel honderden keren en controleert het resultaat.
+//
+// Velden van een leerdoel (alle optioneel behalve id, niv, dom, sub, naam, uitleg, gen, vraag):
+//   opties(v)  → [[tekst, goed, feedback, denkfout]]       meerkeuze
+//   antw(v)    → 'tekst'  (+ alt(v) → andere goede antwoorden, hoofd:true = hoofdletters tellen mee,
+//                leesteken:true = leestekens tellen mee) open vraag; fouten(v) → [[fout antwoord, feedback, denkfout]]
+//   stappen(v) → [[tekst met {?}, invulwaarde of null]]  uitgewerkt voorbeeld (fase 1) en invulstap (fase 2)
+//   waarom     → {vraag, opties:[goed, fout, fout]}       checkvraag bij het uitgewerkte voorbeeld
+//   sab(v)     → {intro, stappen:[zinnen], fout, juist, vraag, uitleg}   De Saboteur: zoek de foute zin en verbeter
+//   volg(v)    → {vraag, delen:[in goede volgorde], ook:[[andere goede volgorde als indexen]]}
+//   tik(v)     → {vraag, woorden:[...], goed:[indexen]}   tik de goede woorden in een zin
+//   koppel(v,r)→ {vraag, paren:[[links, rechts]]}
+//   v3(v)      → {vraag, goed, bijna, fout, kijkwijzer:[...]}   drie antwoorden vergelijken (schrijven)
+//   tekst(v)   → leestekst (html) die boven de vraag staat
+//   dictee(v)  → woord of zin die de app voorleest (dictee); de leerling schrijft het op
+const LD = {}; const LDS = [];
+function L(def){
+  def.rm = false;
+  def.verwar = def.verwar||[];
+  if(LD[def.id]) throw new Error('Dubbel leerdoel '+def.id);
+  LD[def.id]=def; LDS.push(def); return def;
+}
+const ldsVan = (niv,dom,sub) => LDS.filter(l=>l.niv===niv&&(!dom||l.dom===dom)&&(!sub||l.sub===sub));
+// in de instaptoets en de niveautoets: geen leerdoelen die alleen voor oefenen zijn (luisteren: niet elke klas heeft koptelefoons)
+const toetsLds = (niv,dom) => { const l=ldsVan(niv,dom).filter(x=>!x.oefen); return l.length?l:ldsVan(niv,dom) };
+const subVan = (dom,id) => (SUBDOMEINEN[dom]||[]).find(s=>s.id===id)||{id,naam:id};
+const eenheidVan = () => '';
+const antwTekst = (ld,v,x=ld.antw?ld.antw(v):'') => String(x);
+// stap in een uitwerking: [tekst, invulwaarde]
+const st = (t,x=null) => [t,x];
+
+// welke vraagvormen kan dit leerdoel op trede 3 (zelf doen)?
+function vormen(ld){
+  const v=[];
+  if(ld.opties){ v.push('mc'); if(!ld.antw) v.push('mc') }
+  if(ld.antw) v.push('open','open');
+  if(ld.sab) v.push('sab'); if(ld.volg) v.push('volgorde'); if(ld.tik) v.push('tik','tik');
+  if(ld.koppel) v.push('koppel'); if(ld.v3) v.push('v3');
+  return v;
+}
+
+// ---------- tekst vergelijken ----------
+const NORM_QUOTES = s => String(s==null?'':s).replace(/[’‘`´]/g,"'").replace(/[“”„]/g,'"');
+function normTekst(s,ld={}){
+  let t=NORM_QUOTES(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  if(!ld.hoofd) t=t.toLowerCase();
+  if(!ld.leesteken) t=t.replace(/[.!?;:,]+$/,'').trim();
+  return t;
+}
+function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
+const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
+
+// ---------- opgave maken ----------
+// opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
+function maakItem(ldId,opt={}){
+  const ld=LD[ldId]; const seed=opt.seed||nieuweSeed(); const r=RNG(seed); const v=ld.gen(r);
+  const trede=opt.trede||3;
+  let vorm=opt.vorm;
+  if(!vorm){
+    const blok=k=>typeof sjGeblokkeerd==='function'&&sjGeblokkeerd(ldId+'|'+k);
+    if(trede===1&&ld.stappen&&!blok('faded1')) vorm='faded1';
+    else if(trede<=2&&ld.stappen&&heeftInvulstap(ld,v)&&!blok('faded2')) vorm='faded2';
+    else if(typeof invoerStap==='function'&&invoerStap(ld)==='tik'&&ld.opties&&!blok('mc')) vorm='mc';   // jonge leerlingen: eerst tikken, later typen
+    else { let vs=vormen(ld); if(typeof sjabloonFilter==='function') vs=sjabloonFilter(ld,vs); vorm=vs[Math.floor(RNG(seed+7).f()*vs.length)] }
+  }
+  if(vorm==='faded2'&&!heeftInvulstap(ld,v)) vorm=ld.antw?'open':'mc';
+  const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:false, r:RNG(seed+99) };
+  it.vraag = ld.vraag?ld.vraag(v):'';
+  it.tekst = ld.tekst?ld.tekst(v):'';
+  it.fig = ld.fig?ld.fig(v):'';
+  it.dictee = ld.dictee?ld.dictee(v):'';
+  if(ld.antw) it.antw = ld.antw(v);
+  it.eenheid = '';
+  if(vorm==='mc'){
+    if(ld.opties) it.opties=it.r.shuffle(ld.opties(v).map(o=>({t:o[0],goed:!!o[1],fb:o[2]||'',tag:o[3]||''})));
+    else { // meerkeuze uit het goede antwoord en de bekende fouten
+      const f=(ld.fouten?ld.fouten(v):[]).filter(x=>!tekstGelijk(x[0],it.antw,ld));
+      const uniek=[]; f.forEach(x=>{ if(!uniek.some(u=>normTekst(u[0],ld)===normTekst(x[0],ld))) uniek.push(x) });
+      it.opties=it.r.shuffle([{t:esc(it.antw),goed:true}].concat(uniek.slice(0,3).map(x=>({t:esc(x[0]),goed:false,fb:x[1]||'',tag:x[2]||''}))));
+    }
+  }
+  if(vorm==='faded1'||vorm==='faded2'){ it.stappen=ld.stappen(v) }
+  if(vorm==='faded1'){ const w=ld.waarom?(typeof ld.waarom==='function'?ld.waarom(v):ld.waarom):foutAnalyseVraag(ld,v,it.r);
+    it.check={vraag:w.vraag,opties:it.r.shuffle(w.opties.map((t,i)=>({t,goed:i===0})))} }
+  if(vorm==='faded2'){ const kand=it.stappen.map((s,i)=>i).filter(i=>typeof it.stappen[i][1]==='string'&&it.stappen[i][1]!=='');
+    const midden=kand.filter(i=>i<it.stappen.length-1);
+    it.leeg=(midden.length&&it.r.f()<.6)?it.r.pick(midden):kand[kand.length-1] }
+  if(vorm==='volgorde'){ const g=ld.volg(v); it.vvraag=g.vraag; it.stappen=g.delen.map(d=>[d]); it.ook=g.ook||[];
+    it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
+  if(vorm==='sab') it.sab=ld.sab(v);
+  if(vorm==='tik') it.tik=ld.tik(v);
+  if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
+  if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
+  return it;
+}
+function heeftInvulstap(ld,v){ try{ return !!ld.stappen&&ld.stappen(v).some(s=>typeof s[1]==='string'&&s[1]!=='') }catch(e){ return false } }
+const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld].antw?'open':(LD[it.ld].opties?'mc':null),bron});
+
+// ---------- tonen ----------
+const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Zelf doen',mc:'Kies het goede antwoord',sab:'De Saboteur',volgorde:'Zet in de goede volgorde',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede woorden aan'};
+// Contrast bij het uitgewerkte voorbeeld: naast de goede vorm ook de meest gemaakte fout laten zien.
+function contrastHtml(it){
+  try{ const ld=LD[it.ld]; if(!ld.fouten||it.antw==null) return ''; const f=ld.fouten(it.v).find(x=>x&&x[1]&&!tekstGelijk(x[0],it.antw,ld)); if(!f) return '';
+    return `<div class="contrast"><span class="eyebrow">Zo gaat het vaak mis</span><p>Iemand anders schrijft <b>${esc(f[0])}</b>. ${f[1]}</p></div>` }catch(e){ return '' }
+}
+function invoerVak(id,extra=''){
+  return `<div class="reken taalin"><input type="text" id="${id}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Jouw antwoord" ${extra}></div>`;
+}
+const tekstBlok = it => it.tekst?`<div class="leestekst" tabindex="0">${it.tekst}</div>`:'';
+const dicteeKnop = it => it.dictee?`<button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 ${it.dom==='L'?'Luister (nog een keer)':'Luister nog een keer'}</button>`:'';
+function itemHtml(it){
+  const ld=LD[it.ld]; let h='';
+  const vraag=`${tekstBlok(it)}<div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}${dicteeKnop(it)}`;
+  switch(it.vorm){
+    case 'open': h=vraag+invoerVak('antw'); break;
+    case 'mc':
+      h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABCDEF'[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
+      break;
+    case 'faded1':
+      h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p></div>`+vraag+
+        `<ol class="stappen">${it.stappen.map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`+contrastHtml(it)+
+        `<div class="checkvraag"><b>Checkvraag:</b> ${esc(it.check.vraag)}</div><div class="opties">${it.check.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABC'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>`;
+      break;
+    case 'faded2':
+      h=vraag+`<ol class="stappen">${it.stappen.map((s,i)=>i===it.leeg?`<li class="leegstap">${s[0].replace(/\{\?\}/,'<b>…</b>')}<div style="margin-top:8px">${invoerVak('antw')}</div></li>`:`<li>${vulIn(s)}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
+      break;
+    case 'sab':
+      h=`${tekstBlok(it)}<div class="vraag">${it.sab.intro||it.vraag}</div><p class="zacht">In één zin zit een fout. Tik op die zin en schrijf het goede woord of de goede woordgroep op.</p>`+
+        `<div class="sabstappen">${it.sab.stappen.map((s,i)=>`<button class="sabstap" data-i="${i}" onclick="kiesSab(${i})"><span class="nr">${i+1}</span><span>${s}</span></button>`).join('')}</div>`+
+        `<div id="sabverb" hidden><label class="label">${esc(it.sab.vraag||'Hoe moet het wel?')}</label>${invoerVak('antw')}</div>`;
+      break;
+    case 'volgorde':
+      h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div><p class="zacht">Tik de delen aan in de goede volgorde.</p><div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><ol class="stappen" id="volgDoel"></ol><button class="knop zacht klein" onclick="wisVolg()">Opnieuw</button>`;
+      break;
+    case 'tik':
+      h=`${tekstBlok(it)}<div class="vraag">${it.tik.vraag}</div><div class="tikzin">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.goed.length>1?'Tik alle woorden aan die erbij horen. Nog een keer tikken = weghalen.':'Tik het woord aan. Nog een keer tikken = weghalen.'}</p>`;
+      break;
+    case 'koppel':
+      h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">Tik links, dan rechts om een paar te maken.</p><div class="koppelgrid"><div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
+      break;
+    case 'v3':
+      h=`${tekstBlok(it)}<div class="vraag">${it.v3.vraag}</div><label class="label">Stap 1 · Schrijf eerst zelf je antwoord</label><textarea id="eigen" rows="3" placeholder="Mijn antwoord…" autocapitalize="sentences"></textarea><div id="v3deel2" hidden></div>`;
+      break;
+  }
+  return h;
+}
+const vulIn = s => String(s[0]).replace(/\{\?\}/,s[1]!=null?`<b>${esc(s[1])}</b>`:'');
+
+// ---------- interactie per vorm (houdt de keuze bij in Q) ----------
+let Q=null;
+function kiesOptie(i){ if(Q.klaar) return; Q.keuze=i; $$('.optie').forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)) }
+function kiesSab(i){ if(Q.klaar) return; Q.sabStap=i; $$('.sabstap').forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)); const v=$('#sabverb'); v.hidden=false; setTimeout(()=>$('#antw').focus(),50) }
+function tikVolg(i){ if(Q.klaar) return; Q.volg=Q.volg||[]; if(Q.volg.includes(i)) return; Q.volg.push(i); $(`.vstap[data-i="${i}"]`).disabled=true; $('#volgDoel').insertAdjacentHTML('beforeend',`<li>${Q.it.stappen[i][0]}</li>`) }
+function wisVolg(){ if(Q.klaar) return; Q.volg=[]; $$('.vstap').forEach(b=>b.disabled=false); $('#volgDoel').innerHTML='' }
+function tikWoord(i){ if(Q.klaar) return; Q.tik=Q.tik||[]; const j=Q.tik.indexOf(i);
+  if(j>=0) Q.tik.splice(j,1); else { if(Q.it.tik.goed.length===1) Q.tik=[]; Q.tik.push(i) }
+  $$('.tikwoord').forEach(b=>b.classList.toggle('kies',Q.tik.includes(+b.dataset.i))) }
+function tikKop(kant,i){
+  if(Q.klaar) return; Q.paar=Q.paar||{};
+  if(kant==='l'){ Q.links=i; $$('.kp.links').forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)); return }
+  if(Q.links==null) return;
+  for(const k in Q.paar) if(Q.paar[k]===i) delete Q.paar[k];
+  Q.paar[Q.links]=i; Q.links=null; tekenKoppel();
+}
+function tekenKoppel(){
+  const kl=['#f08a09','#1b8fb0','#3f8f3a','#7a5bd6','#d6453d','#c49a00'];
+  $$('.kp').forEach(b=>{b.style.borderColor='';b.classList.remove('kies');b.querySelector('.kb')?.remove()});
+  Object.entries(Q.paar).forEach(([l,r])=>{ const c=kl[+l%kl.length]; const bl=$(`.kp.links[data-i="${l}"]`), br=$(`.kp.rechts[data-i="${r}"]`); [bl,br].forEach(b=>{b.style.borderColor=c;b.insertAdjacentHTML('afterbegin',`<i class="kb" style="background:${c}"></i>`)}) });
+}
+
+// is er iets ingevuld? (voordat Zeker/Gok werkt)
+function heeftAntwoord(){
+  const it=Q.it;
+  switch(it.vorm){
+    case 'mc': case 'faded1': return Q.keuze!=null;
+    case 'open': case 'faded2': return $('#antw').value.trim()!=='';
+    case 'sab': return Q.sabStap!=null && $('#antw').value.trim()!=='';
+    case 'volgorde': return (Q.volg||[]).length===it.stappen.length;
+    case 'tik': return (Q.tik||[]).length>0;
+    case 'koppel': return Object.keys(Q.paar||{}).length===it.paren.length;
+    case 'v3': return true;
+  }
+  return true;
+}
+const zelfde = (a,b) => a===b;
+
+// nakijken → {goed, gegeven, juist, fb (html), mis (denkfout)}
+function nakijk(){
+  const it=Q.it, ld=LD[it.ld]; let goed=false, gegeven='', fb='', mis='', juist='';
+  switch(it.vorm){
+    case 'open': {
+      gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
+      goed=tekstGelijk(gegeven,alle,ld); juist=it.antw;
+      if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
+      if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
+      if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
+      break; }
+    case 'mc': case 'faded1': {
+      const l=it.vorm==='mc'?it.opties:it.check.opties; const o=l[Q.keuze]; goed=o.goed; gegeven=zonderHtml(o.t);
+      if(!goed){ fb=o.fb||''; mis=o.tag||(o.fb?'misconceptie':'') }
+      $$('.optie').forEach((b,i)=>{ if(l[i].goed) b.classList.add('goed'); else if(i===Q.keuze) b.classList.add('fout') });
+      juist=zonderHtml(l.find(o=>o.goed).t);
+      break; }
+    case 'faded2': {
+      const s=it.stappen[it.leeg]; gegeven=$('#antw').value.trim(); goed=tekstGelijk(gegeven,s[1],ld); juist=s[1];
+      if(!goed) fb=`In deze stap hoort <b>${esc(s[1])}</b>.`;
+      break; }
+    case 'sab': {
+      const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout;
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{})));
+      goed=stapGoed&&valGoed; juist=sb.juist;
+      $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
+      if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg}`;
+      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je verbetering klopt nog niet.`;
+      else fb=sb.uitleg+(sb.vrij?` Een mogelijke verbetering: <b>${esc(sb.juist)}</b>.`:'');
+      if(!goed) mis=sb.tag||'';
+      break; }
+    case 'volgorde': {
+      const ok=[it.stappen.map((s,i)=>i)].concat(it.ook||[]); goed=ok.some(o=>o.length===Q.volg.length&&o.every((x,i)=>x===Q.volg[i]));
+      gegeven=Q.volg.map(x=>zonderHtml(it.stappen[x][0])).join(' / '); juist=it.stappen.map(s=>zonderHtml(s[0])).join(' / ');
+      if(!goed) fb='De goede volgorde staat hieronder.';
+      break; }
+    case 'tik': {
+      const g=it.tik.goed.slice().sort((a,b)=>a-b), k=(Q.tik||[]).slice().sort((a,b)=>a-b);
+      goed=g.length===k.length&&g.every((x,i)=>x===k[i]);
+      gegeven=k.map(i=>it.tik.woorden[i]).join(' '); juist=g.map(i=>it.tik.woorden[i]).join(' ');
+      $$('.tikwoord').forEach(b=>{ const i=+b.dataset.i; if(g.includes(i)) b.classList.add('goed'); else if(k.includes(i)) b.classList.add('fout') });
+      if(!goed) fb=it.tik.uitleg||'';
+      if(!goed) mis=it.tik.tag||'';
+      break; }
+    case 'koppel': {
+      goed=it.paren.every((p,i)=>Q.paar[i]===i); gegeven=Object.entries(Q.paar).map(([l,r])=>zonderHtml(it.paren[l][0])+' = '+zonderHtml(it.paren[r][1])).join('; ');
+      $$('.kp.links').forEach(b=>{ const i=+b.dataset.i; b.classList.add(Q.paar[i]===i?'goed':'fout') });
+      juist=it.paren.map(p=>zonderHtml(p[0])+' = '+zonderHtml(p[1])).join('; ');
+      if(!goed) fb='Goede paren: '+it.paren.map(p=>`${p[0]} ↔ ${p[1]}`).join(' · ');
+      break; }
+  }
+  return {goed,gegeven,juist:zonderHtml(juist),fb,mis};
+}
+// één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
+function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
+  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i) }
+
+// uitwerking van een opgave en andere uitleg
+function uitwerkingHtml(it){
+  const ld=LD[it.ld];
+  if(it.vorm==='sab') return it.sab.goed?`<ol class="stappen klein">${it.sab.goed.map(s=>`<li>${s}</li>`).join('')}</ol>`:'';
+  if(it.vorm==='volgorde') return `<ol class="stappen klein">${it.stappen.map(s=>`<li>${s[0]}</li>`).join('')}</ol>`;
+  if(!ld.stappen) return '';
+  return `<ol class="stappen klein">${ld.stappen(it.v).map(s=>`<li>${vulIn(s)}</li>`).join('')}</ol>`;
+}
+function vormModel(){ return '' }
+function modelHtml(){ return '' }
+function andersHtml(it){
+  const ld=LD[it.ld]; if(!ld.anders) return `<p>${ld.uitleg}</p>`;
+  const a=ld.anders(it.v); return `<p>${typeof a==='string'?a:a.tekst}</p>`;
+}
+// Zelfuitleg bij het uitgewerkte voorbeeld: "Iemand schrijft X. Welke fout is dat?" (uit fouten(v) van het leerdoel)
+function foutAnalyseVraag(ld,v,r){
+  let f=[]; try{ f=(ld.fouten?ld.fouten(v):[]).filter(x=>x&&zonderHtml(x[1]).trim()) }catch(e){}
+  const juist=ld.antw?ld.antw(v):null;
+  f=f.filter((x,i)=>!tekstGelijk(x[0],juist,ld)&&f.findIndex(y=>zonderHtml(y[1])===zonderHtml(x[1]))===i);
+  if(!f.length) return {vraag:'Wat is het belangrijkste om te onthouden?',opties:[zonderHtml(ld.uitleg).split('. ')[0].slice(0,140)+'.','Je kiest het woord dat het mooist klinkt.','Je schrijft het op zoals je het hoort.']};
+  const k=r.pick(f); const andere=f.filter(x=>x!==k).map(x=>zonderHtml(x[1]));
+  const vul=['Er gaat niets mis: zo mag het ook.','Het is alleen een tikfout, de regel klopt wel.','Het woord is te lang, daarom is het fout.'];
+  return {vraag:`Stel: iemand schrijft "${zonderHtml(k[0])}". Wat gaat er dan mis?`,opties:[zonderHtml(k[1])].concat(andere.slice(0,2)).concat(vul).slice(0,3)};
+}
+// dictee: het woord of de zin laten horen (zonder het in beeld te zetten)
+function spreekDictee(){ try{ if(Q&&Q.it&&Q.it.dictee) spreek(Q.it.dictee) }catch(e){} }
+
+// ===== Adaptieve engine: beheersing, treden, foutenbank (spaced repetition), vraagkeuze en niveau omhoog/omlaag =====
+// Gewichten van de beheersing (lopend gemiddelde). Een fout weegt iets minder zwaar dan vroeger (.40/.30), zodat één
+// misser een beheerst leerdoel niet meteen van 80% naar 48% gooit (nu 56%). Een goed antwoord bij meerkeuze telt
+// voor 60%: daar zit 25% gokkans in. Een goed antwoord na een hint telt als een invulsom.
+const GEWICHT = { t3zg:.30, t3zf:.30, t3gg:.20, t3gf:.25, t2g:.15, t2f:.15, t1g:.05, t1f:.08, spg:.15, spf:.25, hint:.10 };
+const MC_FACTOR = .6;
+// Taal: een goed antwoord bij meerkeuze telt voor 60% als het leerdoel ook een open vorm heeft (zelf schrijven is het doel).
+// Leesvragen zijn altijd meerkeuze (zoals in de doorstroomtoets): die tellen volledig.
+const AUTO_SEC = 5;                      // binnen 5 seconden goed (incl. tikken of typen op de iPad) = geautomatiseerd
+// Leerdoelen met een open vorm gelden pas als beheerst (80%) na minstens één goed open antwoord. Alleen voor
+// leerdoelen die na deze versie voor het eerst geoefend worden (og===0), zodat bestaande voortgang niet zakt.
+const heeftOpen = ld => !!(ld&&ld.antw&&!ld.opties);
+const ldS = id => S.ld[id] || {b:0,n:0,tr:0,rij:0,frij:0,l:0,u:0};
+const domKey = (n,d) => n+'.'+d;
+
+// beheersing van een domein op een niveau = gemiddelde van de leerdoelen (niet geoefend = 0)
+const telMee = x => !x.sinds || (S&&S.aangemaakt&&S.aangemaakt>=x.sinds) || ldS(x.id).n>0;   // uitbreiding: ongeoefende nieuwe leerdoelen tellen bij oudere accounts nog niet mee
+function domB(n,d){ const l=ldsVan(n,d).filter(telMee); if(!l.length) return 0; return Math.round(l.reduce((s,x)=>s+ldS(x.id).b,0)/l.length) }
+function subB(n,d,sub){ const l=ldsVan(n,d,sub).filter(telMee); if(!l.length) return null; return Math.round(l.reduce((s,x)=>s+ldS(x.id).b,0)/l.length) }
+function nivB(n){ return Math.round(DOMEINEN.reduce((s,d)=>s+domB(n,d.id),0)/4) }
+const medaille = b => [...MEDAILLES].reverse().find(m=>b>=m.min)||null;
+function domStatus(n,d){
+  if(S.diplomas[n]) return 'beheerst';
+  const b=domB(n,d); const x=S.dom[domKey(n,d)]||{};
+  if(x.herk&&b<DREMPEL) return 'herkansing';
+  return b>=DREMPEL?'check':'oefenen';
+}
+const toetsOpen = n => DOMEINEN.every(d=>domB(n,d.id)>=DREMPEL) && !S.diplomas[n] && (!S.klasinst||S.klasinst.toetsVrij!==false);
+// aandachtspunten: zwakste onderdelen van een domein op het huidige niveau
+function aandachtspunten(n,d,max=3){
+  return (SUBDOMEINEN[d]||[]).map(s=>({s,b:subB(n,d,s.id)})).filter(x=>x.b!==null&&x.b<DREMPEL).sort((a,b)=>a.b-b.b).slice(0,max);
+}
+
+// ---------- verwerken van een antwoord ----------
+// res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
+function verwerk(it,res){
+  const ld=LD[it.ld]; const x=Object.assign({},ldS(it.ld)); const nu=Date.now();
+  const zelfstandig = it.trede===3 && it.bron!=='instap-oefen';
+  // 1. beheersing
+  let w;
+  if(it.bron==='spiegel') w=res.goed?GEWICHT.spg:GEWICHT.spf;
+  else if(it.trede===1) w=res.goed?GEWICHT.t1g:GEWICHT.t1f;
+  else if(it.trede===2) w=res.goed?GEWICHT.t2g:GEWICHT.t2f;
+  else if(res.metHint) w=res.goed?GEWICHT.hint:GEWICHT.t3gf;
+  else if(res.zeker===false) w=res.goed?GEWICHT.t3gg:GEWICHT.t3gf;
+  else w=res.goed?GEWICHT.t3zg:GEWICHT.t3zf;
+  if(it.trede===1&&!res.goed) w=0;                 // checkvraag fout: geen straf, wel extra uitleg
+  if(res.goed&&it.vorm==='mc'&&it.trede===3&&ld.antw) w*=MC_FACTOR;   // er bestaat ook een open vorm: meerkeuze telt minder   // gokkans
+  if(x.n===0&&x.og===undefined) x.og=0;
+  if(res.goed&&!res.metHint&&it.trede===3&&['open','sab','tik','volgorde'].includes(it.vorm)) x.og=(x.og||0)+1;
+  x.b = rondaf(x.b + w*((res.goed?100:0)-x.b),1);
+  if(x.og===0&&heeftOpen(ld)&&x.b>=DREMPEL) x.b=DREMPEL-1;
+  // tempo bij automatiseren (tafels, sommen tot 20): lopend gemiddelde van de tijd bij goede antwoorden, los van de beheersing
+  if(ld.auto&&res.goed&&!res.metHint&&it.trede===3&&Q&&Q.t0){ const sec=Math.min(60,(Date.now()-Q.t0)/1000); x.tempo=x.tempo?rondaf(.7*x.tempo+.3*sec,1):rondaf(sec,1); x.snel=(x.snel||0)+(sec<=AUTO_SEC?1:0) }
+  if(zelfstandig||it.bron==='spiegel') x.n++;
+  // itemanalyse: eerste zelfstandige pogingen (geen herhaling/spiegel) → p-waarde per leerdoel voor de docent
+  if(it.trede===3&&!['spiegel','herhaal','instap','onderhoud'].includes(it.bron)){ x.p3=(x.p3||0)+1; if(res.goed) x.g3=(x.g3||0)+1; else if(res.zeker===true) x.zf3=(x.zf3||0)+1 }
+  // 2. treden (faded examples)
+  if(it.bron==='spiegel'){ if(!res.goed) x.tr=Math.min(x.tr||3,2) }
+  else if(x.tr===0){ x.tr = res.goed ? (res.zeker!==false?3:2) : 1 }      // instapvraag van een nieuw leerdoel
+  else if(it.trede===1){ x.tr=2 }
+  else if(it.trede===2){ if(res.goed){ x.tr=3; x.frij=0 } else { x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=1; x.frij=0 } } }
+  else if(res.metHint){ x.rij=0; if(!res.goed){ x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
+  else { if(res.goed){ x.rij=(x.rij||0)+1; x.frij=0 } else { x.rij=0; x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
+  // signaal 'snel klikken': 5 van de laatste 10 zelfstandige antwoorden binnen 3 seconden én fout = waarschijnlijk niet gelezen
+  if(it.trede===3&&Q&&Q.t0&&!res.metHint){ const sec=(Date.now()-Q.t0)/1000; S.klik=(S.klik||[]).concat([sec<3&&!res.goed?1:0]).slice(-10);
+    if(S.klik.length>=10&&S.klik.reduce((a,b)=>a+b,0)>=5&&S.klikSignaal!==vandaag()){ S.klikSignaal=vandaag(); S.klik=[]; event({t:'signaal',soort:'snel klikken',niveau:S.niv}) } }
+  onderhoudBij(it,res,x);
+  x.l=nu; x.u=nu; S.ld[it.ld]=x;
+  // 3. foutenbank
+  if(it.trede===3||it.bron==='spiegel') foutenbank(it,res.metHint&&res.goed?Object.assign({},res,{goed:false,zeker:res.zeker1}):res);
+  // 4. tellers, recente resultaten (voor niveau omlaag), domeinstatus
+  S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
+  if(it.niv===S.niv&&it.trede===3&&it.bron!=='spiegel'){ if(S.recNiv!==S.niv){S.rec=[];S.recNiv=S.niv} S.rec=S.rec.concat([res.goed?1:0]).slice(-24) }
+  werkDomBij(it.niv,it.dom);
+  // 5. log voor de Sheet
+  if(!res.goed&&it.trede!==1) event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:TREDE_LABEL[it.vorm]||it.vorm,trede:it.trede,
+    gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,fouttype:res.fouttype||(res.mis?'Misconceptie: '+res.mis:''),misc:misTag(res.fb,res.mis),regelkaart:!!it.rkGebruikt});
+  if(it.bron==='spiegel'&&Q&&Q.vorigeFout) event({t:'fout',eid:Q.vorigeFout+'-sp',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Spiegelvraag',trede:3,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,spiegelGoed:res.goed});
+  badgesBijwerken();
+  bewaar();
+}
+function werkDomBij(n,d){
+  const k=domKey(n,d); const oud=S.dom[k]||{}; const b=domB(n,d);
+  const nieuw=Object.assign({},oud,{b,n:(oud.n||0)+1,l:Date.now(),u:Date.now()});
+  if(oud.herk&&b>=DREMPEL) nieuw.herk=false;
+  nieuw.st=domStatus(n,d); S.dom[k]=nieuw;
+}
+
+// ---------- foutenbank ----------
+// één item per leerdoel; komt terug in dezelfde sessie (na 6-10 vragen) en daarna na 1 en 3 dagen.
+// opgelost na 2 keer achter elkaar zelfstandig goed (3 keer bij "Zeker én fout").
+function foutenbank(it,res){
+  const k=it.ld; const f=S.fb[k]; const nu=Date.now();
+  if(it.bron==='herhaal'&&f&&!f.opgelost){
+    const g=Object.assign({},f,{u:nu});
+    if(res.goed){ g.rij=(g.rij||0)+1; if(g.rij>=g.nodig){ g.opgelost=true; g.opgelostOp=nu } else { g.dueN=1e12; g.dueT=nu+[1,1,3][g.rij]*864e5 } }
+    else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker!==false){ g.zf=true; g.nodig=3 } g.gegeven=res.gegeven; g.juist=res.juist; g.keer=(g.keer||1)+1 }
+    S.fb[k]=g; return;
+  }
+  if(res.goed||it.bron==='spiegel') return;
+  const zf=res.zeker!==false;
+  const basis=f&&!f.opgelost?f:{keer:0,t0:nu};
+  S.fb[k]=Object.assign({},basis,{ld:it.ld,niv:it.niv,dom:it.dom,sub:it.sub,vorm:it.vorm,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,
+    zf:!!(basis.zf||zf), nodig:(basis.zf||zf)?3:2, rij:0, keer:(basis.keer||0)+1, dueN:S.aantal+6+Math.floor(Math.random()*5), dueT:0, opgelost:false, t:nu, u:nu});
+}
+const fbOpen = () => Object.entries(S.fb).filter(([k,f])=>!f.opgelost&&LD[k]);
+const fbDue = () => fbOpen().filter(([k,f])=>(f.dueN<=S.aantal)||(f.dueT&&f.dueT<=Date.now()));
+
+// ---------- welke vraag komt nu? ----------
+// ctx: {modus:'slim'|'domein'|'sub'|'ld'|'tijdvak'|'fouten', niv, tv, dom, sub, ld, recent:[ldIds]}
+function volgende(ctx){
+  const niv=ctx.niv||S.niv; const recent=ctx.recent||[];
+  const inScope = id => { const l=LD[id]; if(!l) return false;
+    if(ctx.modus==='fouten'||ctx.modus==='herhaal') return true;
+    if(ctx.modus==='ld') return id===ctx.ld;
+    if(ctx.modus==='tijdvak') return l.tv===ctx.tv&&l.niv<=niv;
+    if(l.niv!==niv && !(ctx.modus==='slim'&&l.niv<niv)) return false;
+    if(ctx.dom&&l.dom!==ctx.dom) return false; if(ctx.sub&&l.sub!==ctx.sub) return false; return true };
+  // 1. foutenbank (Zeker én fout eerst)
+  const due=fbDue().filter(([k])=>inScope(k)).sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t));
+  const kans = ctx.modus==='fouten'||ctx.modus==='herhaal'?1 : due.length&&due[0][1].zf?.6:.35;
+  if(due.length&&Math.random()<kans) return maakItem(due[0][0],{trede:3,vorm:LD[due[0][0]].antw?'open':'mc',bron:'herhaal'});
+  if(ctx.modus==='fouten'){ const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t)); if(open.length) return maakItem(open[0][0],{trede:3,vorm:LD[open[0][0]].antw?'open':'mc',bron:'herhaal'}); return null }
+  // 1b. herhaalmomenten (gespreide herhaling van beheerste leerdoelen)
+  if(['slim','domein','herhaal'].includes(ctx.modus)){ const od=onderhoudDue().filter(([k])=>ctx.modus==='herhaal'||(LD[k].niv<=niv&&(!ctx.dom||LD[k].dom===ctx.dom)&&!recent.includes(k)));
+    if(od.length&&(ctx.modus==='herhaal'||Math.random()<.3)) return maakItem(od[0][0],{trede:3,bron:'onderhoud'}); }
+  if(ctx.modus==='herhaal') return null;
+  if(ctx.modus==='ld') return itemVoor(ctx.ld);
+  // oefenen per tijdvak (vanuit de tijdlijn): alle leerdoelen van dat tijdvak tot en met het eigen niveau, zwakste eerst
+  if(ctx.modus==='tijdvak'){ const tk=LDS.filter(l=>l.tv===ctx.tv&&l.niv<=niv); if(tk.length){
+    const sc=l=>{ const x=ldS(l.id); return (100-x.b)+(x.tr===0?12:0)+Math.random()*25-(recent.slice(-2).includes(l.id)?40:0)-(x.b>=95?30:0) };
+    tk.sort((a,b)=>sc(b)-sc(a)); return itemVoor(tk[0].id) } }
+  // 2. interleaving: na 3 keer hetzelfde leerdoel een verwarbaar leerdoel
+  const laatste=recent.slice(-3);
+  if(laatste.length===3&&laatste.every(x=>x===laatste[0])){
+    const opties=(LD[laatste[0]].verwar||[]).filter(id=>LD[id]&&LD[id].niv<=niv);
+    if(opties.length) return itemVoor(opties[Math.floor(Math.random()*opties.length)]);
+  }
+  // 3. domein kiezen (slim: zwakste domein krijgt voorrang) en daarbinnen het zwakste leerdoel
+  let doms=ctx.dom?[ctx.dom]:DOMEINEN.map(d=>d.id);
+  if(doms.length>1){
+    const g=doms.map(d=>Math.max(5,105-domB(niv,d))+(recent.length&&LD[recent[recent.length-1]]?.dom===d?-20:0));
+    let t=Math.random()*g.reduce((a,b)=>a+Math.max(1,b),0); let i=0; for(;i<g.length;i++){ t-=Math.max(1,g[i]); if(t<=0) break } doms=[doms[Math.min(i,doms.length-1)]];
+  }
+  let kand=LDS.filter(l=>l.niv===niv&&l.dom===doms[0]&&(!ctx.sub||l.sub===ctx.sub));
+  // af en toe onderhoud van lagere niveaus; vaker (35%) in een domein waar de instaptoets een lager niveau aangaf, tot dat lagere niveau op 80% staat
+  const prof=S.plaatsing&&S.plaatsing.profiel&&S.plaatsing.profiel[doms[0]]; const zwakDom=ctx.modus==='slim'&&prof&&prof<niv&&domB(prof,doms[0])<DREMPEL;
+  if(ctx.modus==='slim'&&Math.random()<(zwakDom?.35:.12)){ const lager=LDS.filter(l=>l.niv<niv&&l.niv>=(zwakDom?prof:niv-2)&&l.dom===doms[0]); if(lager.length) kand=lager }
+  if(!kand.length) kand=LDS.filter(l=>l.niv===niv);
+  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) };
+  kand.sort((a,b)=>score(b)-score(a));
+  return itemVoor(kand[0].id);
+}
+function itemVoor(id){ const x=ldS(id); return maakItem(id,{trede:x.tr===0?3:x.tr,bron:x.tr===0?'nieuw':'oefen'}) }
+
+// ---------- niveau omlaag ----------
+// als op het huidige niveau 24 zelfstandige vragen gemaakt zijn en minder dan 40% goed is, gaat de leerling een niveau terug
+// Eerder ingrijpen: na 10 zelfstandige vragen onder 40% komen bij de zwakste leerdoelen de uitgewerkte voorbeelden
+// terug en krijgt de docent een signaal "vastgelopen" (één keer per niveau).
+function checkVastgelopen(){
+  if(!S.niv||S.recNiv!==S.niv||S.rec.length<10) return false;
+  const laatste=S.rec.slice(-10); if(laatste.reduce((a,b)=>a+b,0)/10>=.4) return false;
+  S.vast=S.vast||{}; if(S.vast[S.niv]) return false; S.vast=Object.assign({},S.vast,{[S.niv]:Date.now()});
+  const zwak=LDS.filter(l=>l.niv===S.niv&&ldS(l.id).n>0&&l.stappen).sort((a,b)=>ldS(a.id).b-ldS(b.id).b).slice(0,4);
+  zwak.forEach(l=>{ const x=ldS(l.id); if(x.tr===3) S.ld[l.id]=Object.assign({},x,{tr:2,frij:0,u:Date.now()}) });
+  event({t:'signaal',soort:'vastgelopen',niveau:S.niv,leerdoelen:zwak.map(l=>l.id).join(' '),pGoed:Math.round(100*laatste.reduce((a,b)=>a+b,0)/10)});
+  bewaar(); return true;
+}
+function checkNiveauOmlaag(){
+  if(!S.niv||S.niv<=nivMin()||S.recNiv!==S.niv||S.rec.length<24) return false;
+  const p=S.rec.reduce((a,b)=>a+b,0)/S.rec.length;
+  if(p>=.4) return false;
+  const van=S.niv; S.niv=van-1; S.rec=[]; S.recNiv=S.niv;
+  event({t:'niveau',van,naar:S.niv,reden:'beheersing te laag'});
+  bewaar(); return true;
+}
+
+// ---------- badges ----------
+const BADGES = [
+  {id:'start',e:'🚀',naam:'Gestart',uit:'Instaptoets gemaakt',test:()=>!!S.plaatsing},
+  {id:'o100',e:'💯',naam:'100 opgaven',uit:'100 opgaven gemaakt',test:()=>S.aantal>=100},
+  {id:'o500',e:'🏋️',naam:'500 opgaven',uit:'500 opgaven gemaakt',test:()=>S.aantal>=500},
+  {id:'sab',e:'🕵️',naam:'Saboteur-jager',uit:'10 Saboteurs ontmaskerd (fout in een tekst gevonden en verbeterd)',test:()=>(S.sabGoed||0)>=10},
+  {id:'fb10',e:'🧹',naam:'Opruimer',uit:'10 fouten uit je foutenbank opgelost',test:()=>Object.values(S.fb).filter(f=>f.opgelost).length>=10},
+  {id:'zilver4',e:'🎯',naam:'Klaar voor de check',uit:'Alle zes domeinen op zilver',test:()=>S.niv&&DOMEINEN.every(d=>domB(S.niv,d.id)>=80)},
+  {id:'dip1',e:'🎓',naam:'Eerste diploma',uit:'Een niveautoets gehaald',test:()=>Object.keys(S.diplomas).length>=1},
+  {id:'po',e:'🏅',naam:'Klaar voor de brugklas',uit:'Niveautoets van Niveau 8 gehaald: de hele tijdlijn',test:()=>!!S.diplomas[8]},
+  {id:'k3',e:'🏅',naam:'Moderne tijd',uit:'Niveautoets van Niveau 11 gehaald',test:()=>!!S.diplomas[11]},
+  {id:'alle',e:'🏆',naam:'Alle tijdvakken',uit:'Niveautoets van Niveau 12 gehaald',test:()=>!!S.diplomas[12]}
+];
+function badgesBijwerken(){ BADGES.forEach(b=>{ if(!S.badges.includes(b.id)&&b.test()){ S.badges=S.badges.concat([b.id]); setTimeout(()=>melding(`${b.e} Badge: ${b.naam}`),600) } }) }
+
+// ===== Voortgangsgrafieken (huisstijlkleuren): ringen, donuts en het onderdelenwiel =====
+function boog(cx,cy,r,a0,a1){ // a in graden, 0 = boven, met de klok mee
+  const p=a=>[cx+r*Math.sin(a*Math.PI/180), cy-r*Math.cos(a*Math.PI/180)];
+  const [x0,y0]=p(a0),[x1,y1]=p(a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+}
+// concentrische ringen (totaaloverzicht): vals [{b,k,label}]
+function ringenSvg(vals,midden){
+  const S0=230,c=S0/2; let o='';
+  vals.forEach((v,i)=>{ const r=c-14-i*19;
+    o+=`<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--ring)" stroke-width="13"/>`;
+    if(v.b>0) o+=`<path d="${boog(c,c,r,0,Math.min(359.9,3.6*v.b))}" fill="none" stroke="${v.k}" stroke-width="13" stroke-linecap="round"/>`;
+  });
+  o+=`<text x="${c}" y="${c+4}" text-anchor="middle" class="ringgetal">${esc(midden)}</text>`;
+  return `<svg class="ringen" viewBox="0 0 ${S0} ${S0}" role="img" aria-label="Totaaloverzicht">${o}</svg>`;
+}
+function donutSvg(b,k,klein=false){
+  const S0=klein?90:130,c=S0/2,r=c-12,sw=klein?11:15;
+  return `<svg class="donut" viewBox="0 0 ${S0} ${S0}" role="img" aria-label="${b}%"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--ring)" stroke-width="${sw}"/>${b>0?`<path d="${boog(c,c,r,0,Math.min(359.9,3.6*b))}" fill="none" stroke="${k}" stroke-width="${sw}" stroke-linecap="round"/>`:''}<text x="${c}" y="${c+(klein?6:8)}" text-anchor="middle" class="donutgetal" style="font-size:${klein?19:26}px">${b}%</text></svg>`;
+}
+// onderdelenwiel: taartpunten = onderdelen, ringen = niveau 1 (binnen) t/m 12 (buiten)
+function wielSvg(dom,huidig){
+  const subs=SUBDOMEINEN[dom]; const k=DOM[dom].k; const m=subs.length; const W=520,c=W/2, r0=48, dr=Math.floor(196/NIVEAUS.length), gap=3;
+  let o='';
+  subs.forEach((s,i)=>{
+    const a0=i*360/m+gap/2, a1=(i+1)*360/m-gap/2;
+    for(let n=1;n<=NIVEAUS.length;n++){
+      const ri=r0+(n-1)*dr, ro=ri+dr-2; const b=subB(n,dom,s.id);
+      const p=a=>[c+Math.sin(a*Math.PI/180),-Math.cos(a*Math.PI/180)];
+      const [sx,sy]=p(a0),[ex,ey]=p(a1); const gr=a1-a0>180?1:0;
+      const d=`M${(c+ (sx-c)*ri).toFixed(1)} ${(c+sy*ri).toFixed(1)} A${ri} ${ri} 0 ${gr} 1 ${(c+(ex-c)*ri).toFixed(1)} ${(c+ey*ri).toFixed(1)} L${(c+(ex-c)*ro).toFixed(1)} ${(c+ey*ro).toFixed(1)} A${ro} ${ro} 0 ${gr} 0 ${(c+(sx-c)*ro).toFixed(1)} ${(c+sy*ro).toFixed(1)} Z`;
+      const op = b===null?0: b>=DREMPEL?1: b>=50?.62: b>0?.32:.1;
+      const fill = b===null?'var(--ring-leeg)':k;
+      o+=`<path d="${d}" fill="${fill}" fill-opacity="${b===null?1:Math.max(op,.1)}" stroke="${n===huidig?'var(--ink)':'none'}" stroke-width="${n===huidig?1.5:0}" class="wielcel" data-sub="${s.id}" data-n="${n}" onclick="go('domein',{dom:'${dom}',niv:${n},sub:'${s.id}'})"><title>${esc(s.naam)} · Niveau ${n}${b===null?' (geen opgaven)':': '+b+'%'}</title></path>`;
+    }
+    const am=(a0+a1)/2, rl=r0+NIVEAUS.length*dr+18, lx=c+rl*Math.sin(am*Math.PI/180), ly=c-rl*Math.cos(am*Math.PI/180);
+    const anchor=Math.abs(lx-c)<20?'middle':lx>c?'start':'end';
+    o+=`<text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="${anchor}" class="wiellabel">${esc(s.naam)}</text>`;
+  });
+  o+=`<circle cx="${c}" cy="${c}" r="${r0-6}" fill="var(--kaart)" stroke="var(--lijn)"/><text x="${c}" y="${c-4}" text-anchor="middle" class="wielmidden">Niveau</text><text x="${c}" y="${c+22}" text-anchor="middle" class="wielmidden groot">${huidig||'–'}</text>`;
+  return `<svg class="wiel" viewBox="-130 -10 ${W+260} ${W+20}" role="img" aria-label="Voortgang per onderdeel en niveau">${o}</svg>`;
+}
+
+// ===== Geschiedenis op Niveau · basisgegevens: de tien tijdvakken en de vijftig vensters van de Canon van Nederland =====
+// Bronnen: Canon van Nederland (herziening 2020, canonvannederland.nl), kerndoelen 51–53 basisonderwijs (tijdvakken met
+// kenmerkende aspecten), SLO "Tijdvakken en kenmerkende aspecten onderbouw havo/vwo" en "onderbouw vmbo b/k/t".
+// Alle vragen in de vragenbank worden uit deze gegevens en de lijsten in g1–g4 gemaakt.
+const TEKSTEN = [];   // (taal-app: leesteksten) hier niet gebruikt, wel verwacht door de controlescripts
+
+// kenmerken = wat een leerling op de basisschool van het tijdvak moet weten (kerndoel 52: kenmerkende aspecten, op verhaalniveau)
+const TIJDVAKKEN = [
+ {nr:1,naam:'Jagers en boeren',jaren:'tot 3000 v.Chr.',van:-300000,tot:-3000,ic:'🏹',periode:'prehistorie',
+  kenmerken:['Mensen trokken rond en leefden van jagen, vissen en verzamelen','Mensen gingen op één plek wonen en werden boer','Boeren hielden vee en verbouwden graan','Mensen maakten werktuigen van steen, bot en hout','Boeren in Drenthe bouwden grafkamers van grote zwerfkeien']},
+ {nr:2,naam:'Grieken en Romeinen',jaren:'3000 v.Chr. – 500',van:-3000,tot:500,ic:'🏛️',periode:'oudheid',
+  kenmerken:['Grieken bedachten democratie en de Olympische Spelen','Het Romeinse Rijk was zo groot dat de Rijn de grens werd','Romeinen bouwden wegen, forten en badhuizen','Het christendom ontstond en werd later de godsdienst van het Romeinse Rijk','Germanen woonden ten noorden van de Rijn, buiten het Romeinse Rijk']},
+ {nr:3,naam:'Monniken en ridders',jaren:'500 – 1000',van:500,tot:1000,ic:'⚔️',periode:'middeleeuwen',
+  kenmerken:['Monniken verspreidden het christendom en schreven boeken over met de hand','Karel de Grote regeerde over een groot rijk','Boeren werkten op het land van een heer (het hofstelsel)','Een leenheer gaf land aan een leenman in ruil voor trouw en hulp in de strijd','De islam ontstond en verspreidde zich']},
+ {nr:4,naam:'Steden en staten',jaren:'1000 – 1500',van:1000,tot:1500,ic:'🏰',periode:'middeleeuwen',
+  kenmerken:['Steden groeiden door handel en ambacht','Steden kregen stadsrechten en bouwden muren','Ambachtslieden zaten samen in een gilde','Ridders trokken op kruistocht naar Jeruzalem','Vorsten zoals de hertogen van Bourgondië maakten hun gebied groter en sterker']},
+ {nr:5,naam:'Ontdekkers en hervormers',jaren:'1500 – 1600',van:1500,tot:1600,ic:'🧭',periode:'vroegmoderne tijd',
+  kenmerken:['Ontdekkingsreizigers zeilden naar Amerika en Azië','Met de boekdrukkunst konden boeken snel worden gemaakt','Kunstenaars en geleerden keken opnieuw naar de Grieken en Romeinen (renaissance)','Luther en Calvijn wilden de kerk hervormen en de kerk splitste','De Nederlanden kwamen in opstand tegen de Spaanse koning']},
+ {nr:6,naam:'Regenten en vorsten',jaren:'1600 – 1700',van:1600,tot:1700,ic:'⛵',periode:'vroegmoderne tijd',
+  kenmerken:['De Republiek werd rijk door handel: de Gouden Eeuw','Rijke burgers (regenten) bestuurden de steden','De VOC handelde in Azië en de WIC in Afrika en Amerika','Koningen in Europa wilden alle macht hebben','Geleerden deden proeven en vonden de microscoop en het slingeruurwerk uit']},
+ {nr:7,naam:'Pruiken en revoluties',jaren:'1700 – 1800',van:1700,tot:1800,ic:'🎩',periode:'vroegmoderne tijd',
+  kenmerken:['Rijke mensen droegen pruiken','Denkers van de verlichting vonden dat je je verstand moest gebruiken','Op plantages in Suriname moesten tot slaaf gemaakte mensen werken','In Frankrijk kwamen burgers in opstand tegen de koning','In de Republiek wilden de patriotten meer invloed voor burgers']},
+ {nr:8,naam:'Burgers en stoommachines',jaren:'1800 – 1900',van:1800,tot:1900,ic:'🚂',periode:'moderne tijd',
+  kenmerken:['Fabrieken met stoommachines maakten veel producten tegelijk','De eerste treinen gingen rijden','Kinderen werkten in fabrieken tot daar een wet tegen kwam','Nederland kreeg een koning en een grondwet','Arbeiders en vrouwen kwamen op voor hun rechten']},
+ {nr:9,naam:'Wereldoorlogen',jaren:'1900 – 1950',van:1900,tot:1950,ic:'✈️',periode:'moderne tijd',
+  kenmerken:['Twee wereldoorlogen zorgden voor miljoenen doden','Nederland bleef neutraal in de Eerste Wereldoorlog','Duitsland bezette Nederland van 1940 tot 1945','Joden werden vervolgd en vermoord: de Holocaust','In de jaren dertig was er een grote economische crisis']},
+ {nr:10,naam:'Televisie en computer',jaren:'1950 – nu',van:1950,tot:2030,ic:'💻',periode:'moderne tijd',
+  kenmerken:['Na de oorlog werd Nederland welvarend en kregen mensen een televisie','Na de watersnood van 1953 werden de Deltawerken gebouwd','Koloniën zoals Indonesië en Suriname werden onafhankelijk','Europese landen gingen steeds nauwer samenwerken','Computers en internet veranderden het dagelijks leven']}
+];
+const TV = n => TIJDVAKKEN[n-1];
+const tvNaam = n => `${n}. ${TV(n).naam}`;
+const tvKlein = t => t.nr===2 ? t.naam : t.naam.charAt(0).toLowerCase()+t.naam.slice(1);   // 'de tijd van Grieken en Romeinen'
+
+// De vijftig vensters. Velden:
+//   nr, naam, alt (andere goede schrijfwijzen), jaar (zoals de canon het noemt), tv (tijdvak), niv (niveau waarop het
+//   venster aan bod komt), soort (persoon/gebeurtenis/voorwerp), kern (wie of wat in één zin, zonder de naam),
+//   g + j (één gebeurtenis met één jaartal, voor ordenen en rekenen), geb/sterf (personen), hints (drie aanwijzingen,
+//   van moeilijk naar makkelijk), ka (nummer kenmerkend aspect, SLO-lijst), uitleg (kaartje van twee of drie zinnen),
+//   vragen (extra meerkeuzevragen: 'vraag|goed|fout|fout|fout').
+const CANON = [
+ {nr:1,naam:'Trijntje',jaar:'ca. 5500 v.Chr.',tv:1,niv:1,soort:'persoon',kern:'het oudste skelet dat in Nederland is gevonden',
+  g:'Trijntje leeft als jager-verzamelaar bij de rivieren',j:-5500,hints:['Ik werd in 1997 gevonden bij het graven van de Betuweroute.','Ik leefde ruim 7000 jaar geleden van jagen, vissen en verzamelen.','Ik ben het oudste skelet van Nederland en kreeg een meisjesnaam.'],ka:1,
+  uitleg:'Trijntje is het oudste bijna complete skelet dat in Nederland is gevonden, bij Hardinxveld-Giessendam. Ze leefde rond 5500 v.Chr. als jager-verzamelaar langs de rivieren. Uit haar graf weten we hoe deze mensen leefden.',
+  vragen:['Hoe kwam Trijntje aan eten?|Door te jagen, vissen en verzamelen|Door graan te kopen op de markt|Door koeien te houden in een stal|Door groente te kweken in een kas','Waar werd Trijntje gevonden?|Bij de rivieren in Zuid-Holland|In een hunebed in Drenthe|In een Romeins fort|Onder een kerk in Utrecht']},
+ {nr:2,naam:'Hunebedden',alt:['hunebed','de hunebedden'],jaar:'ca. 3000 v.Chr.',tv:1,niv:1,soort:'voorwerp',kern:'grafkamers van grote zwerfkeien, gebouwd door de eerste boeren in Drenthe',
+  g:'De eerste boeren bouwen hunebedden in Drenthe',j:-3200,hints:['Wij zijn meer dan 5000 jaar oud.','De stenen waarvan wij gemaakt zijn, kwamen in de ijstijd mee met het ijs uit Scandinavië.','Je vindt de meeste van ons in Drenthe.'],ka:2,
+  uitleg:'Hunebedden zijn grafkamers van enorme zwerfkeien. Ze werden rond 3000 v.Chr. gebouwd door de eerste boeren, het trechterbekervolk. De keien kwamen in de ijstijd mee met het landijs uit Scandinavië.',
+  vragen:['Waarvoor gebruikten de bouwers een hunebed?|Om hun doden te begraven|Om in te wonen|Om graan in te bewaren|Om de zon te aanbidden als tempel','Hoe kwamen de grote stenen in Drenthe?|Het landijs nam ze in de ijstijd mee uit Scandinavië|Romeinen brachten ze per schip|Reuzen gooiden ze daarheen|Boeren hakten ze uit de bergen in Drenthe']},
+ {nr:3,naam:'De Romeinse limes',alt:['limes','romeinse limes','de limes'],jaar:'47 – ca. 400',tv:2,niv:2,soort:'gebeurtenis',kern:'de grens van het Romeinse Rijk langs de Rijn, met forten en wachttorens',
+  g:'De Romeinen maken de Rijn tot grens van hun rijk',j:47,hints:['Ik was bijna 400 jaar lang een grens.','Langs mij stonden forten, wachttorens en een weg.','Ik liep langs de Rijn, dwars door Nederland.'],ka:7,
+  uitleg:'Vanaf het jaar 47 was de Rijn de noordgrens van het Romeinse Rijk: de limes. Langs de rivier stonden forten, zoals in Utrecht en Valkenburg. Ten zuiden ervan leefden mensen als Romeinen, ten noorden leefden Germanen.',
+  vragen:['Welke rivier vormde de limes in Nederland?|De Rijn|De Maas|De IJssel|De Schelde','Wie woonden er ten noorden van de limes?|Germaanse stammen zoals de Friezen|Romeinse soldaten|Grieken|Vikingen uit Amerika']},
+ {nr:4,naam:'Willibrord',jaar:'658 – 739',tv:3,niv:2,soort:'persoon',kern:'een Engelse monnik die het christendom naar Nederland bracht',
+  g:'Willibrord wordt de eerste bisschop van Utrecht',j:695,geb:658,sterf:739,hints:['Ik kwam als monnik over zee uit Engeland.','Ik wilde de Friezen bekeren tot het christendom.','Ik werd de eerste bisschop van Utrecht.'],ka:9,
+  uitleg:'Willibrord was een monnik uit Engeland. Rond 690 kwam hij naar ons land om de Friezen te bekeren tot het christendom. Hij werd de eerste bisschop van Utrecht; Utrecht werd zo het centrum van de kerk in de Nederlanden.',
+  vragen:['Van welke stad werd Willibrord bisschop?|Utrecht|Amsterdam|Rome|Dorestad','Wat wilde Willibrord?|De Friezen bekeren tot het christendom|De Romeinen verdrijven|Een handelsstad stichten|Koning van Friesland worden']},
+ {nr:5,naam:'Karel de Grote',jaar:'742 – 814',tv:3,niv:2,soort:'persoon',kern:'de koning van de Franken die in 800 keizer werd van een groot rijk',
+  g:'Karel de Grote wordt tot keizer gekroond',j:800,geb:742,sterf:814,hints:['Ik was koning van de Franken.','Mijn rijk was zo groot dat ik het liet besturen door graven.','In het jaar 800 zette de paus mij een keizerskroon op.'],ka:12,
+  uitleg:'Karel de Grote was koning van de Franken. Hij veroverde een groot rijk, van Nederland tot Italië, en liet het besturen door graven die hun gebied in leen kregen. In 800 kroonde de paus hem in Rome tot keizer.',
+  vragen:['Wie kroonde Karel de Grote tot keizer?|De paus|De koning van Engeland|De bisschop van Utrecht|Het volk van de Franken','Hoe liet Karel de Grote zijn grote rijk besturen?|Door graven die land in leen kregen|Door een gekozen parlement|Door de gilden in de steden|Door Romeinse soldaten']},
+ {nr:6,naam:'Hebban olla vogala',alt:['hebban olla uogala'],jaar:'ca. 1100',tv:4,niv:3,soort:'voorwerp',kern:'een van de oudste geschreven zinnen in het Nederlands',
+  g:'Een monnik schrijft de zin "Hebban olla vogala"',j:1100,hints:['Ik werd rond 1100 opgeschreven door een monnik.','Ik sta achter in een boek dat in Engeland werd bewaard.','Mijn betekenis is: alle vogels zijn nesten begonnen, behalve ik en jij.'],ka:13,
+  uitleg:'"Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een boek. Hij betekent: alle vogels zijn nesten begonnen, behalve ik en jij.',
+  vragen:['Wat betekent "Hebban olla vogala nestas hagunnan"?|Alle vogels zijn nesten begonnen|Alle mensen zijn op reis gegaan|Alle ridders zijn ten strijde getrokken|Alle boeren zijn gaan oogsten','Wie schreef de zin "Hebban olla vogala" op?|Een monnik|Een koning|Een Romeinse soldaat|Een koopman van de Hanze']},
+ {nr:7,naam:'De Hanze',alt:['hanze'],jaar:'1356 – ca. 1450',tv:4,niv:3,soort:'gebeurtenis',kern:'een samenwerkingsverband van handelssteden rond de Noordzee en de Oostzee',
+  g:'Handelssteden zoals Deventer en Kampen werken samen in de Hanze',j:1356,hints:['Ik was een groep van wel 200 steden.','Kooplieden uit mijn steden handelden in hout, graan en vis rond de Oostzee.','Kampen, Zwolle en Deventer hoorden bij mij.'],ka:13,
+  uitleg:'De Hanze was een samenwerking van handelssteden rond de Noordzee en de Oostzee. De kooplieden beschermden elkaar en kregen samen handelsvoordelen. Steden aan de IJssel, zoals Deventer, Kampen en Zwolle, werden er rijk van.',
+  vragen:['Welke steden in Nederland hoorden bij de Hanze?|Deventer, Kampen en Zwolle|Amsterdam, Rotterdam en Den Haag|Maastricht, Eindhoven en Breda|Leiden, Delft en Haarlem','Waarom werkten de Hanzesteden samen?|Om elkaar te beschermen en samen beter te handelen|Om samen oorlog te voeren tegen de Romeinen|Om een nieuwe kerk te stichten|Om de stadhouder te kiezen']},
+ {nr:8,naam:'Jeroen Bosch',alt:['hieronymus bosch','bosch'],jaar:'ca. 1450 – 1516',tv:4,niv:3,soort:'persoon',kern:'een schilder uit Den Bosch van fantasierijke schilderijen over goed en kwaad',
+  g:'Jeroen Bosch schildert De tuin der lusten',j:1500,geb:1450,sterf:1516,hints:['Ik woonde en werkte in \'s-Hertogenbosch.','Op mijn schilderijen zie je vreemde monsters, duivels en mensen die straf krijgen.','Mijn bekendste schilderij heet De tuin der lusten.'],ka:14,
+  uitleg:'Jeroen Bosch was een schilder uit \'s-Hertogenbosch. Hij schilderde fantasierijke taferelen met monsters en duivels die mensen waarschuwden voor zonde en de hel. Zijn werk was al in zijn eigen tijd beroemd in heel Europa.',
+  vragen:['Waar waarschuwden de schilderijen van Jeroen Bosch voor?|Voor zonde en de straf in de hel|Voor de Spaanse koning|Voor de pest en het water|Voor de Romeinen']},
+ {nr:9,naam:'Maria van Bourgondië',alt:['maria van bourgondie'],jaar:'1457 – 1482',tv:4,niv:3,soort:'persoon',kern:'de hertogin die in 1477 het Groot Privilege tekende',
+  g:'Maria van Bourgondië tekent het Groot Privilege',j:1477,geb:1457,sterf:1482,hints:['Mijn vader Karel de Stoute sneuvelde in een veldslag.','Ik moest de gewesten en steden meer rechten geven: het Groot Privilege.','Door mijn huwelijk met Maximiliaan kwamen de Nederlanden bij de Habsburgers.'],ka:17,
+  uitleg:'Maria van Bourgondië was hertogin over de Nederlanden. In 1477 moest ze de gewesten en steden meer rechten geven in het Groot Privilege. Door haar huwelijk met Maximiliaan van Oostenrijk kwamen de Nederlanden bij de Habsburgers, de familie van Karel V.',
+  vragen:['Wat was het Groot Privilege?|Een lijst met rechten voor de gewesten en steden|Een verbod op handel met Spanje|Een bijbel in het Nederlands|Een vredesverdrag met de Romeinen','Met wie trouwde Maria van Bourgondië?|Maximiliaan van Oostenrijk|Willem van Oranje|Karel de Grote|Filips II']},
+ {nr:10,naam:'Erasmus',alt:['desiderius erasmus','erasmus van rotterdam'],jaar:'ca. 1469 – 1536',tv:5,niv:4,soort:'persoon',kern:'een geleerde uit Rotterdam die de kerk bekritiseerde met verstand en humor',
+  g:'Erasmus schrijft de Lof der Zotheid',j:1509,geb:1469,sterf:1536,hints:['Ik was een geleerde die in heel Europa woonde en schreef, in het Latijn.','Ik vond dat de kerk moest verbeteren, maar ik wilde geen ruzie of geweld.','Een universiteit en een brug in Rotterdam zijn naar mij genoemd.'],ka:19,
+  uitleg:'Erasmus was een humanist uit Rotterdam: een geleerde die de klassieke teksten bestudeerde. In de Lof der Zotheid (1509) lachte hij om de fouten van de kerk en de machtigen. Hij wilde verbetering door verstand en verdraagzaamheid, niet door geweld.',
+  vragen:['Hoe heet het bekendste boek van Erasmus?|Lof der Zotheid|Max Havelaar|Het Achterhuis|Sara Burgerhart','Wat wilde Erasmus?|De kerk verbeteren met verstand, zonder geweld|De kerk met geweld vernietigen|Koning van de Nederlanden worden|De Spaanse koning helpen']},
+ {nr:11,naam:'De Opstand',alt:['opstand','de tachtigjarige oorlog','tachtigjarige oorlog'],jaar:'1568 – 1648',tv:5,niv:4,soort:'gebeurtenis',kern:'de strijd van de Nederlanden tegen de Spaanse koning Filips II',
+  g:'De Opstand tegen de Spaanse koning begint',j:1568,hints:['Ik begon na de Beeldenstorm van 1566.','Ik duurde tachtig jaar.','Na mij was de Republiek der Zeven Verenigde Nederlanden een eigen staat.'],ka:22,
+  uitleg:'In 1568 kwamen de Nederlanden in opstand tegen de Spaanse koning Filips II. Ze verzetten zich tegen hoge belastingen en tegen de vervolging van protestanten. De strijd duurde tachtig jaar; in 1648 erkende Spanje de Republiek.',
+  vragen:['Tegen wie kwamen de Nederlanden in opstand?|De Spaanse koning Filips II|De Franse keizer Napoleon|De paus in Rome|De Duitse bezetter','Wat gebeurde er in 1566, vlak voor de Opstand?|De Beeldenstorm|De watersnood|De eerste treinrit|De oprichting van de VOC','In welk jaar eindigde de Opstand?|1648|1568|1795|1815']},
+ {nr:12,naam:'Willem van Oranje',alt:['willem de zwijger','prins willem van oranje'],jaar:'1533 – 1584',tv:5,niv:4,soort:'persoon',kern:'de prins die de leider werd van de Opstand tegen Spanje',
+  g:'Willem van Oranje wordt vermoord in Delft',j:1584,geb:1533,sterf:1584,hints:['Ik was eerst een trouwe dienaar van de Spaanse koning.','Ik werd de leider van de Opstand en wordt de Vader des Vaderlands genoemd.','Ik werd in 1584 in Delft doodgeschoten.'],ka:22,
+  uitleg:'Willem van Oranje was een rijke edelman die eerst de Spaanse koning diende. Hij werd de leider van de Opstand en betaalde legers uit eigen zak. In 1584 werd hij in Delft vermoord door Balthasar Gerards. Het Wilhelmus gaat over hem.',
+  vragen:['Waar werd Willem van Oranje vermoord?|In Delft|In Den Haag|In Brussel|In Madrid','Welk lied gaat over Willem van Oranje?|Het Wilhelmus|Hebban olla vogala|Waar de blanke top der duinen|Het Wien Neêrlands bloed']},
+ {nr:13,naam:'Johan van Oldenbarnevelt',alt:['oldenbarnevelt','van oldenbarnevelt'],jaar:'1547 – 1619',tv:6,niv:5,soort:'persoon',kern:'de landsadvocaat van Holland die in 1619 werd onthoofd',
+  g:'Johan van Oldenbarnevelt wordt onthoofd in Den Haag',j:1619,geb:1547,sterf:1619,hints:['Ik was de belangrijkste bestuurder van Holland: landsadvocaat.','Ik sloot een bestand van twaalf jaar met Spanje.','Na ruzie met prins Maurits werd ik onthoofd.'],ka:24,
+  uitleg:'Johan van Oldenbarnevelt was landsadvocaat van Holland, de machtigste bestuurder van de jonge Republiek. Hij sloot het Twaalfjarig Bestand met Spanje. Na een conflict over geloof en macht met stadhouder Maurits werd hij in 1619 onthoofd.',
+  vragen:['Met wie kreeg Van Oldenbarnevelt ruzie?|Met stadhouder Maurits|Met Napoleon|Met Karel de Grote|Met Michiel de Ruyter','Wat was het Twaalfjarig Bestand?|Een wapenstilstand met Spanje van twaalf jaar|Een handelsreis van twaalf jaar|Een school voor twaalfjarigen|Een belasting van twaalf procent']},
+ {nr:14,naam:'De VOC en de WIC',alt:['voc','wic','voc en wic','de voc','de wic'],jaar:'1602 – 1799',tv:6,niv:5,soort:'gebeurtenis',kern:'handelscompagnieën die met geweld handel dreven in Azië, Afrika en Amerika',
+  g:'De VOC wordt opgericht',j:1602,hints:['Wij waren bedrijven van kooplieden met aandeelhouders.','Wij mochten forten bouwen, verdragen sluiten en oorlog voeren.','De ene handelde in Azië, de andere in Afrika en Amerika.'],ka:25,
+  uitleg:'De Verenigde Oost-Indische Compagnie (VOC, 1602) handelde in Azië in specerijen, de West-Indische Compagnie (WIC, 1621) in Afrika en Amerika, ook in tot slaaf gemaakte mensen. Ze maakten de Republiek rijk, maar gebruikten daarbij veel geweld.',
+  vragen:['Waar handelde de VOC vooral?|In Azië|In Noord-Amerika|Rond de Oostzee|In Zuid-Europa','Waarin handelde de WIC onder andere?|In tot slaaf gemaakte Afrikanen|In auto\'s|In aardgas|In televisies','Waarom is de VOC een omstreden onderwerp?|Ze maakte veel winst maar gebruikte veel geweld|Ze verloor altijd geld|Ze handelde alleen in tulpen|Ze was een kerk']},
+ {nr:15,naam:'De Beemster',alt:['beemster','beemsterpolder','de beemsterpolder'],jaar:'1612',tv:6,niv:5,soort:'gebeurtenis',kern:'een groot meer dat met windmolens werd drooggemalen tot polder',
+  g:'De Beemster wordt drooggemalen',j:1612,hints:['Ik was eerst een groot meer.','Rijke kooplieden lieten mij leegpompen met wel 43 windmolens.','Ik ben nu een polder met rechte wegen en sloten in Noord-Holland.'],ka:24,
+  uitleg:'De Beemster was een groot meer in Noord-Holland. Rijke Amsterdamse kooplieden lieten het in 1612 droogmalen met windmolens. Zo ontstond een polder met rechte wegen en vruchtbaar land; nu staat hij op de Werelderfgoedlijst.',
+  vragen:['Hoe werd de Beemster drooggemalen?|Met windmolens|Met stoomgemalen|Met emmers door soldaten|Met elektrische pompen','Wie betaalden het droogmalen van de Beemster?|Rijke Amsterdamse kooplieden|De Spaanse koning|De Romeinen|Monniken']},
+ {nr:16,naam:'Hugo de Groot',alt:['hugo grotius','grotius','de groot'],jaar:'1583 – 1645',tv:6,niv:5,soort:'persoon',kern:'een rechtsgeleerde die schreef over het recht van oorlog en vrede',
+  g:'Hugo de Groot ontsnapt in een boekenkist uit Slot Loevestein',j:1621,geb:1583,sterf:1645,hints:['Ik was al als kind een wonderkind en ging op mijn elfde studeren.','Ik werd gevangengezet in Slot Loevestein.','Ik ontsnapte in een boekenkist.'],ka:24,
+  uitleg:'Hugo de Groot was een slimme rechtsgeleerde. Hij werd gevangengezet in Slot Loevestein omdat hij Van Oldenbarnevelt steunde, maar ontsnapte in 1621 in een boekenkist. Hij schreef over de vrije zee en over regels voor oorlog en vrede tussen landen.',
+  vragen:['Hoe ontsnapte Hugo de Groot uit Slot Loevestein?|In een boekenkist|Via een tunnel|Verkleed als soldaat|Met een luchtballon','Waarover schreef Hugo de Groot?|Over regels voor oorlog en vrede tussen landen|Over de sterren en planeten|Over schilderkunst|Over het droogmalen van meren']},
+ {nr:17,naam:'De Statenbijbel',alt:['statenbijbel'],jaar:'1637',tv:6,niv:5,soort:'voorwerp',kern:'de eerste bijbel die uit de oorspronkelijke talen in het Nederlands werd vertaald',
+  g:'De Statenbijbel verschijnt',j:1637,hints:['Ik werd betaald door de Staten-Generaal.','Geleerden vertaalden mij uit het Hebreeuws en Grieks.','In bijna elk protestants gezin lag ik op tafel.'],ka:24,
+  uitleg:'De Statenbijbel verscheen in 1637. De Staten-Generaal betaalden de vertaling uit het Hebreeuws en Grieks. Hij werd in protestantse gezinnen veel gelezen en had grote invloed op de Nederlandse taal.',
+  vragen:['Wie betaalde de Statenbijbel?|De Staten-Generaal|De paus|De VOC|De koning van Spanje','Waarom was de Statenbijbel belangrijk voor de taal?|Veel mensen lazen hem, daardoor werd het Nederlands eenvormiger|Hij was in het Latijn geschreven|Hij verbood het Nederlands|Hij was alleen voor geleerden']},
+ {nr:18,naam:'Rembrandt',alt:['rembrandt van rijn'],jaar:'1606 – 1669',tv:6,niv:5,soort:'persoon',kern:'de beroemde schilder van De Nachtwacht',
+  g:'Rembrandt schildert De Nachtwacht',j:1642,geb:1606,sterf:1669,hints:['Ik werd geboren in Leiden en werkte in Amsterdam.','Ik was een meester in licht en donker.','Mijn bekendste schilderij toont een schutterij en hangt in het Rijksmuseum.'],ka:24,
+  uitleg:'Rembrandt van Rijn is de bekendste schilder van de Gouden Eeuw. Hij was een meester in licht en donker. Zijn grootste schilderij, De Nachtwacht (1642), toont een Amsterdamse schutterij en hangt in het Rijksmuseum.',
+  vragen:['Welk schilderij maakte Rembrandt?|De Nachtwacht|De aardappeleters|De tuin der lusten|Het meisje met de parel','Waar hangt De Nachtwacht?|In het Rijksmuseum in Amsterdam|In het Louvre in Parijs|In het Achterhuis|In Slot Loevestein']},
+ {nr:19,naam:'De Atlas Maior van Blaeu',alt:['atlas maior','blaeu','de atlas maior'],jaar:'1662',tv:6,niv:5,soort:'voorwerp',kern:'de grootste en duurste atlas van de zeventiende eeuw',
+  g:'Joan Blaeu geeft de Atlas Maior uit',j:1662,hints:['Ik besta uit elf grote boeken met kaarten.','Ik was het duurste boek van mijn tijd.','Joan Blaeu maakte mij in Amsterdam.'],ka:25,
+  uitleg:'De Atlas Maior van Joan Blaeu (1662) was de grootste atlas van zijn tijd, met zo\'n 600 kaarten in elf delen. Amsterdam was toen het centrum van de kaartenmakers, omdat de handelsschepen er alle kennis over de wereld binnenbrachten.',
+  vragen:['Waarom werden in Amsterdam zulke goede kaarten gemaakt?|Handelsschepen brachten er kennis over de hele wereld binnen|Er waren geen schepen|De Romeinen hadden er kaarten achtergelaten|De koning verbood kaarten in andere steden']},
+ {nr:20,naam:'Michiel de Ruyter',alt:['de ruyter','michiel adriaenszoon de ruyter'],jaar:'1607 – 1676',tv:6,niv:5,soort:'persoon',kern:'de admiraal die zeeslagen won tegen de Engelsen',
+  g:'Michiel de Ruyter vaart met de vloot naar Chatham',j:1667,geb:1607,sterf:1676,hints:['Ik begon als scheepsjongen in Vlissingen.','Ik werd de belangrijkste admiraal van de Republiek.','In 1667 voer ik de rivier op naar Chatham en nam het Engelse vlaggenschip mee.'],ka:24,
+  uitleg:'Michiel de Ruyter begon als scheepsjongen en werd admiraal van de vloot van de Republiek. Hij won zeeslagen tegen Engeland, zoals de Tocht naar Chatham in 1667. Hij is een held, maar voer ook mee bij de verovering van slavenforten in West-Afrika.',
+  vragen:['Tegen welk land vocht Michiel de Ruyter vooral op zee?|Engeland|Duitsland|Indonesië|België']},
+ {nr:21,naam:'Christiaan Huygens',alt:['huygens'],jaar:'1629 – 1695',tv:6,niv:5,soort:'persoon',kern:'een wetenschapper die het slingeruurwerk uitvond',
+  g:'Christiaan Huygens vindt het slingeruurwerk uit',j:1656,geb:1629,sterf:1695,hints:['Ik was een wis- en natuurkundige uit Den Haag.','Met mijn zelfgemaakte telescoop zag ik de ring om Saturnus.','Ik vond een klok uit die heel precies de tijd aangaf.'],ka:26,
+  uitleg:'Christiaan Huygens was een van de grootste wetenschappers van zijn tijd. Hij ontdekte de ring van Saturnus en vond in 1656 het slingeruurwerk uit, een klok die veel preciezer was dan alle klokken ervoor. Hij deed proeven en rekende ze na: de wetenschappelijke revolutie.',
+  vragen:['Wat ontdekte Christiaan Huygens met zijn telescoop?|De ring om Saturnus|Amerika|De Noordpool|Het aardgas in Slochteren']},
+ {nr:22,naam:'Spinoza',alt:['baruch de spinoza','baruch spinoza'],jaar:'1632 – 1677',tv:6,niv:5,soort:'persoon',kern:'een filosoof die opkwam voor vrijheid van denken',
+  g:'Spinoza pleit in een boek voor vrijheid van denken',j:1670,geb:1632,sterf:1677,hints:['Ik kwam uit een Portugees-joodse familie in Amsterdam.','Ik verdiende mijn geld met het slijpen van lenzen.','Ik vond dat iedereen vrij moest kunnen denken en schrijven.'],ka:26,
+  uitleg:'Baruch de Spinoza was een filosoof uit Amsterdam. Hij werd uit de joodse gemeenschap gezet om zijn ideeën over God. In 1670 schreef hij dat de staat vrijheid van denken en meningsuiting moet beschermen. Hij verdiende zijn geld als lenzenslijper.',
+  vragen:['Waarvoor kwam Spinoza op?|Vrijheid van denken en meningsuiting|Een sterke koning met alle macht|Meer belasting voor boeren|Oorlog met Engeland']},
+ {nr:23,naam:'Slavernij',alt:['de slavernij','het slavernijverleden'],jaar:'ca. 1637 – 1863',tv:6,niv:5,soort:'gebeurtenis',kern:'het onvrij maken, verhandelen en uitbuiten van mensen, onder meer op plantages in Suriname',
+  g:'De WIC verovert fort Elmina en gaat handelen in tot slaaf gemaakte mensen',j:1637,hints:['Ik begon voor Nederland rond 1637 aan de kust van West-Afrika.','Mensen werden over de oceaan gebracht en moesten werken op plantages.','Op 1 juli 1863 kwam er een einde aan mij in Suriname: Keti Koti.'],ka:29,
+  uitleg:'Nederlanders hebben meer dan 500.000 Afrikanen als slaaf verhandeld. Ze moesten onder dwang werken op plantages in Suriname en op de Antillen. Op 1 juli 1863 werd de slavernij afgeschaft; dat wordt herdacht en gevierd met Keti Koti.',
+  vragen:['Waar moesten tot slaaf gemaakte mensen werken?|Op plantages in Suriname en op de Antillen|In de fabrieken van Twente|Op de schepen van de Hanze|In de kerken van Utrecht','Wanneer werd de slavernij in Suriname afgeschaft?|1 juli 1863|5 mei 1945|17 augustus 1945|1 februari 1953','Wat betekent Keti Koti?|De ketenen zijn gebroken|Lang leve de koning|Vrede op aarde|Alle vogels zijn nesten begonnen']},
+ {nr:24,naam:'Eise Eisinga',alt:['eisinga'],jaar:'1744 – 1828',tv:7,niv:6,soort:'persoon',kern:'een wolkammer die in zijn huis een planetarium bouwde',
+  g:'Eise Eisinga bouwt een planetarium in Franeker',j:1774,geb:1744,sterf:1828,hints:['Ik was wolkammer in Franeker.','Ik wilde mensen laten zien dat ze niet bang hoefden te zijn voor een stand van de planeten.','Mijn planetarium aan het plafond werkt nog steeds.'],ka:27,
+  uitleg:'Eise Eisinga was wolkammer in Franeker. Mensen dachten dat de aarde zou vergaan door een bijzondere stand van de planeten. Om te laten zien hoe de planeten echt bewegen, bouwde hij vanaf 1774 een planetarium in zijn huiskamer. Het werkt nog steeds.',
+  vragen:['Waarom bouwde Eise Eisinga een planetarium?|Om mensen met kennis gerust te stellen over de planeten|Om geld te verdienen met kaartjes|Omdat de koning dat beval|Om het weer te voorspellen']},
+ {nr:25,naam:'Sara Burgerhart',jaar:'1782',tv:7,niv:6,soort:'voorwerp',kern:'een roman in brieven van Betje Wolff en Aagje Deken',
+  g:'Betje Wolff en Aagje Deken schrijven de roman Sara Burgerhart',j:1782,hints:['Ik ben een boek dat bestaat uit brieven.','Ik werd geschreven door twee vrouwen.','Ik vertel over een jonge vrouw die zelf wil nadenken en beslissen.'],ka:27,
+  uitleg:'Sara Burgerhart (1782) is een roman van Betje Wolff en Aagje Deken. Het boek bestaat uit brieven en gaat over een jonge vrouw die zelfstandig wil zijn. Het wordt gezien als de eerste moderne Nederlandse roman en past bij de verlichting.',
+  vragen:['Wie schreven Sara Burgerhart?|Betje Wolff en Aagje Deken|Annie M.G. Schmidt|Multatuli|Erasmus en Spinoza']},
+ {nr:26,naam:'De patriotten',alt:['patriotten'],jaar:'1780 – 1787',tv:7,niv:6,soort:'gebeurtenis',kern:'burgers die meer invloed wilden en zich verzetten tegen stadhouder Willem V',
+  g:'Pruisische soldaten maken een einde aan de macht van de patriotten',j:1787,hints:['Wij waren burgers die vonden dat het volk meer te zeggen moest krijgen.','Wij oefenden in schuttersgroepen met wapens.','Wij waren tegen stadhouder Willem V.'],ka:30,
+  uitleg:'De patriotten waren burgers die vonden dat het volk meer invloed moest krijgen. Ze verzetten zich tegen stadhouder Willem V en vormden gewapende burgerwachten. In 1787 maakte een Pruisisch leger een einde aan hun macht; in 1795 kwamen ze met Franse hulp terug (de Bataafse Republiek).',
+  vragen:['Tegen wie verzetten de patriotten zich?|Stadhouder Willem V|Filips II|Napoleon|Karel de Grote','Wat wilden de patriotten?|Meer invloed voor burgers in het bestuur|Een keizer uit Duitsland|Terug naar de tijd van de Romeinen|Meer macht voor de stadhouder']},
+ {nr:27,naam:'Napoleon Bonaparte',alt:['napoleon','bonaparte'],jaar:'1769 – 1821',tv:8,niv:6,soort:'persoon',kern:'de Franse keizer die Nederland bij Frankrijk inlijfde',
+  g:'Napoleon lijft Nederland in bij Frankrijk',j:1810,geb:1769,sterf:1821,hints:['Ik was generaal in Frankrijk en werd keizer.','Ik maakte mijn broer Lodewijk koning van Holland.','Door mij moest iedereen in Nederland een achternaam hebben.'],ka:30,
+  uitleg:'Napoleon Bonaparte werd keizer van Frankrijk. Zijn broer Lodewijk werd in 1806 koning van Holland, en in 1810 lijfde Napoleon Nederland in bij Frankrijk. Hij voerde nieuwe wetten in: de burgerlijke stand, één wetboek en een vaste achternaam voor iedereen.',
+  vragen:['Wat moest iedereen in Nederland door Napoleon hebben?|Een vaste achternaam|Een paard|Een eigen schip|Een televisie','Wie maakte Napoleon koning van Holland?|Zijn broer Lodewijk|Willem I|Willem van Oranje|Karel de Grote']},
+ {nr:28,naam:'Koning Willem I',alt:['willem i','willem 1','koning willem 1','willem de eerste'],jaar:'1772 – 1843',tv:8,niv:6,soort:'persoon',kern:'de eerste koning van Nederland, die kanalen en wegen liet aanleggen',
+  g:'Willem I wordt koning der Nederlanden',j:1815,geb:1772,sterf:1843,hints:['Ik kwam na de Franse tijd terug uit Engeland.','Ik was koning over Nederland en België samen.','Ik liet zoveel kanalen graven dat ik de koopman-koning werd genoemd.'],ka:35,
+  uitleg:'Willem I werd in 1815 de eerste koning van het Verenigd Koninkrijk der Nederlanden, met België erbij. Hij liet kanalen, wegen en fabrieken aanleggen en heette daarom de koopman-koning. In 1830 scheidde België zich af.',
+  vragen:['Welk land hoorde eerst bij het koninkrijk van Willem I en scheidde zich in 1830 af?|België|Duitsland|Indonesië|Luxemburg en Frankrijk','Waarom heette Willem I de koopman-koning?|Hij liet kanalen, wegen en fabrieken aanleggen voor de economie|Hij verkocht zelf vis op de markt|Hij was eerst koopman bij de VOC|Hij handelde in tulpen']},
+ {nr:29,naam:'De eerste spoorlijn',alt:['eerste spoorlijn','de spoorlijn','spoorlijn'],jaar:'1839',tv:8,niv:6,soort:'gebeurtenis',kern:'de eerste trein in Nederland, tussen Amsterdam en Haarlem',
+  g:'De eerste trein rijdt tussen Amsterdam en Haarlem',j:1839,hints:['Ik was er in 1839 voor het eerst in Nederland.','Mijn locomotief heette De Arend.','Ik reed tussen Amsterdam en Haarlem.'],ka:31,
+  uitleg:'In 1839 reed de eerste trein van Nederland, tussen Amsterdam en Haarlem. De locomotief heette De Arend. Treinen en stoommachines hoorden bij de industriële revolutie: reizen en vervoer werden veel sneller.',
+  vragen:['Tussen welke steden reed de eerste trein van Nederland?|Amsterdam en Haarlem|Rotterdam en Den Haag|Utrecht en Arnhem|Groningen en Zwolle','Hoe heette de eerste locomotief in Nederland?|De Arend|De Halve Maen|De Nachtwacht|De Ruyter']},
+ {nr:30,naam:'De Grondwet',alt:['grondwet','de grondwet van 1848'],jaar:'1848',tv:8,niv:6,soort:'gebeurtenis',kern:'de grondwet van Thorbecke die de macht van de koning beperkte',
+  g:'Thorbecke schrijft een nieuwe grondwet',j:1848,hints:['Ik ben een wet waar alle andere wetten zich aan moeten houden.','Door mij kreeg de koning minder macht en het parlement meer.','Thorbecke schreef mij in 1848.'],ka:35,
+  uitleg:'In 1848 schreef Thorbecke een nieuwe grondwet. Daarin staat dat de ministers verantwoordelijk zijn, niet de koning, en dat de Tweede Kamer rechtstreeks wordt gekozen. Zo werd Nederland een parlementaire democratie, al mochten eerst alleen rijke mannen stemmen.',
+  vragen:['Wie schreef de grondwet van 1848?|Thorbecke|Willem I|Napoleon|Hugo de Groot','Wat veranderde er door de grondwet van 1848?|De ministers in plaats van de koning werden verantwoordelijk|Iedereen moest een achternaam hebben|De slavernij werd afgeschaft|Nederland kreeg de euro','Wie mochten er na 1848 eerst stemmen?|Alleen rijke mannen|Iedereen vanaf 18 jaar|Alleen vrouwen|Alleen de koning']},
+ {nr:31,naam:'Max Havelaar',alt:['multatuli'],jaar:'1860',tv:8,niv:6,soort:'voorwerp',kern:'een boek van Multatuli over het onrecht in Nederlands-Indië',
+  g:'Multatuli schrijft Max Havelaar',j:1860,hints:['Ik ben een boek uit 1860.','Mijn schrijver gebruikte de naam Multatuli: ik heb veel gedragen.','Ik vertel over de uitbuiting van boeren op Java.'],ka:33,
+  uitleg:'Max Havelaar (1860) is een boek van Multatuli, de schuilnaam van Eduard Douwes Dekker. Hij was ambtenaar op Java en beschreef hoe Javaanse boeren werden uitgebuit voor de Nederlandse winst. Het boek zette mensen aan het denken over de koloniën.',
+  vragen:['Wat is de echte naam van Multatuli?|Eduard Douwes Dekker|Johan Thorbecke|Anton de Kom|Vincent van Gogh','Waarover gaat Max Havelaar?|De uitbuiting van boeren op Java|De bouw van de Beemster|Een koffiezaak in Rotterdam|De watersnood in Zeeland']},
+ {nr:32,naam:'Het Kinderwetje van Van Houten',alt:['kinderwetje','het kinderwetje','kinderwetje van van houten'],jaar:'1874',tv:8,niv:6,soort:'gebeurtenis',kern:'de wet die fabriekswerk verbood voor kinderen jonger dan twaalf',
+  g:'Het Kinderwetje van Van Houten verbiedt fabriekswerk voor jonge kinderen',j:1874,hints:['Ik ben een wet uit 1874.','Ik ben genoemd naar het Kamerlid Samuel van Houten.','Door mij mochten kinderen onder de twaalf niet meer in een fabriek werken.'],ka:32,
+  uitleg:'In de negentiende eeuw werkten veel kinderen lange dagen in fabrieken. Het Kinderwetje van Samuel van Houten verbood in 1874 fabriekswerk voor kinderen jonger dan twaalf. Pas in 1901 kwam de leerplicht.',
+  vragen:['Wat verbood het Kinderwetje van Van Houten?|Fabriekswerk voor kinderen jonger dan twaalf|Spelen op straat|Naar school gaan|Kinderarbeid op de boerderij','Wat kwam er in 1901 bij, na het Kinderwetje?|De leerplicht|De televisie|De euro|Het vrouwenkiesrecht']},
+ {nr:33,naam:'Vincent van Gogh',alt:['van gogh'],jaar:'1853 – 1890',tv:8,niv:6,soort:'persoon',kern:'de schilder van De aardappeleters en de Zonnebloemen',
+  g:'Vincent van Gogh schildert De aardappeleters',j:1885,geb:1853,sterf:1890,hints:['Ik was de zoon van een dominee uit Brabant.','In mijn leven verkocht ik bijna niets; nu ben ik wereldberoemd.','Ik schilderde zonnebloemen en sterrennachten met felle kleuren.'],ka:34,
+  uitleg:'Vincent van Gogh schilderde eerst donkere doeken zoals De aardappeleters (1885). In Frankrijk ging hij met felle kleuren werken: de Zonnebloemen en De sterrennacht. Tijdens zijn leven verkocht hij bijna niets, nu is hij een van de beroemdste schilders ter wereld.',
+  vragen:['Welk schilderij is van Vincent van Gogh?|De aardappeleters|De Nachtwacht|De tuin der lusten|De Atlas Maior']},
+ {nr:34,naam:'Aletta Jacobs',alt:['jacobs'],jaar:'1854 – 1929',tv:8,niv:6,soort:'persoon',kern:'de eerste vrouw die in Nederland mocht studeren en arts werd',
+  g:'Aletta Jacobs gaat als eerste vrouw naar de universiteit',j:1871,hints:['Ik kreeg als meisje toestemming van de minister om te studeren.','Ik werd de eerste vrouwelijke arts van Nederland.','Ik streed voor het vrouwenkiesrecht, dat er in 1919 kwam.'],ka:34,
+  uitleg:'Aletta Jacobs was in 1871 de eerste vrouw die in Nederland aan een universiteit mocht studeren. Ze werd de eerste vrouwelijke arts. Ze streed voor gelijke rechten en voor vrouwenkiesrecht; in 1919 mochten vrouwen stemmen.',
+  vragen:['Waarvoor streed Aletta Jacobs?|Vrouwenkiesrecht en gelijke rechten|Meer macht voor de koning|Kinderarbeid in fabrieken|Een oorlog met Engeland','Sinds wanneer mogen vrouwen in Nederland stemmen?|1919|1848|1945|1863']},
+ {nr:35,naam:'De Eerste Wereldoorlog',alt:['eerste wereldoorlog','wo1','wo i','de eerste wereldoorlog'],jaar:'1914 – 1918',tv:9,niv:7,soort:'gebeurtenis',kern:'een grote oorlog in Europa waarin Nederland neutraal bleef',
+  g:'De Eerste Wereldoorlog begint',j:1914,hints:['Ik duurde van 1914 tot 1918.','Soldaten lagen jarenlang in loopgraven tegenover elkaar.','Nederland deed niet mee, maar ving wel een miljoen Belgische vluchtelingen op.'],ka:40,
+  uitleg:'De Eerste Wereldoorlog (1914–1918) was een gruwelijke oorlog in Europa met miljoenen doden in de loopgraven. Nederland bleef neutraal, maar mobiliseerde het leger. Er kwamen een miljoen Belgische vluchtelingen en er was voedseltekort.',
+  vragen:['Wat deed Nederland in de Eerste Wereldoorlog?|Het bleef neutraal|Het vocht mee met Duitsland|Het vocht mee met Frankrijk|Het werd bezet','Waar vochten soldaten in de Eerste Wereldoorlog vaak?|In loopgraven|Op hunebedden|Op plantages|In de Beemster']},
+ {nr:36,naam:'Anton de Kom',alt:['de kom'],jaar:'1898 – 1945',tv:9,niv:7,soort:'persoon',kern:'een Surinaamse schrijver en verzetsstrijder die streed tegen onrecht',
+  g:'Anton de Kom schrijft Wij slaven van Suriname',j:1934,geb:1898,sterf:1945,hints:['Ik werd geboren in Paramaribo, mijn vader was nog als slaaf geboren.','Ik schreef een boek over het onrecht in Suriname.','In de Tweede Wereldoorlog zat ik in het verzet en ik stierf in een Duits kamp.'],ka:43,
+  uitleg:'Anton de Kom kwam uit Suriname. In zijn boek Wij slaven van Suriname (1934) schreef hij over slavernij en uitbuiting in de kolonie. In de Tweede Wereldoorlog zat hij in het Nederlandse verzet; hij stierf in 1945 in een Duits concentratiekamp.',
+  vragen:['Welk boek schreef Anton de Kom?|Wij slaven van Suriname|Max Havelaar|Het Achterhuis|Jip en Janneke']},
+ {nr:37,naam:'De Tweede Wereldoorlog',alt:['tweede wereldoorlog','wo2','wo ii','de tweede wereldoorlog'],jaar:'1940 – 1945',tv:9,niv:7,soort:'gebeurtenis',kern:'de oorlog waarin Duitsland Nederland vijf jaar bezette',
+  g:'Duitsland valt Nederland binnen',j:1940,hints:['Ik begon voor Nederland op 10 mei 1940.','Rotterdam werd gebombardeerd en het land werd bezet.','Op 5 mei 1945 kwam er een einde aan mij: de bevrijding.'],ka:42,
+  uitleg:'Op 10 mei 1940 viel Duitsland Nederland binnen. Na het bombardement op Rotterdam gaf Nederland zich over. Vijf jaar lang was het land bezet: Joden werden weggevoerd, mensen moesten in Duitsland werken en in de Hongerwinter was er weinig eten. Op 5 mei 1945 was Nederland bevrijd.',
+  vragen:['Op welke dag vieren we de bevrijding?|5 mei|4 mei|10 mei|1 juli','Welke stad werd in mei 1940 gebombardeerd?|Rotterdam|Amsterdam|Groningen|Maastricht','Wat herdenken we op 4 mei?|De doden van de oorlog|Het einde van de slavernij|De watersnood|De verjaardag van de koning']},
+ {nr:38,naam:'Anne Frank',alt:['frank'],jaar:'1929 – 1945',tv:9,niv:7,soort:'persoon',kern:'een joods meisje dat een dagboek schreef toen ze ondergedoken zat',
+  g:'Anne Frank duikt met haar familie onder in het Achterhuis',j:1942,geb:1929,sterf:1945,hints:['Ik kreeg op mijn dertiende verjaardag een dagboek.','Ik zat twee jaar ondergedoken in een huis aan de Prinsengracht.','Mijn dagboek is een van de meest gelezen boeken ter wereld.'],ka:42,
+  uitleg:'Anne Frank was een joods meisje. Met haar familie zat ze vanaf 1942 ondergedoken in het Achterhuis in Amsterdam. Daar schreef ze haar dagboek. In 1944 werden ze verraden; Anne stierf in 1945 in kamp Bergen-Belsen. Alleen haar vader overleefde.',
+  vragen:['Waar zat Anne Frank ondergedoken?|In het Achterhuis aan de Prinsengracht|In Slot Loevestein|In een hunebed|In Suriname','Wie van de familie Frank overleefde de oorlog?|Haar vader Otto|Anne|Haar zus Margot|Niemand']},
+ {nr:39,naam:'Indonesië',alt:['indonesie','de onafhankelijkheid van indonesië'],jaar:'1945 – 1949',tv:9,niv:7,soort:'gebeurtenis',kern:'de oude kolonie Nederlands-Indië die na een oorlog onafhankelijk werd',
+  g:'Nederland erkent de onafhankelijkheid van Indonesië',j:1949,hints:['Ik was meer dan 300 jaar een kolonie van Nederland.','Op 17 augustus 1945 riep Soekarno mijn onafhankelijkheid uit.','Na vier jaar oorlog erkende Nederland mij in 1949.'],ka:46,
+  uitleg:'Na de Tweede Wereldoorlog riep Soekarno op 17 augustus 1945 de onafhankelijkheid van Indonesië uit. Nederland stuurde soldaten om de kolonie te houden; bij dit geweld vielen veel slachtoffers. In december 1949 erkende Nederland de onafhankelijkheid.',
+  vragen:['Wie riep de onafhankelijkheid van Indonesië uit?|Soekarno|Anton de Kom|Multatuli|Willem Drees','Hoe heette Indonesië toen het een kolonie was?|Nederlands-Indië|Suriname|Nieuw-Amsterdam|De Antillen']},
+ {nr:40,naam:'De watersnood',alt:['watersnood','watersnoodramp','de watersnoodramp'],jaar:'1953',tv:10,niv:8,soort:'gebeurtenis',kern:'de overstroming van 1953 in Zeeland en Zuid-Holland, waarna de Deltawerken kwamen',
+  g:'Bij de watersnood breken de dijken in Zeeland',j:1953,hints:['Ik gebeurde in de nacht van 31 januari op 1 februari.','Een zware storm en springtij lieten de dijken doorbreken.','Na mij werden de Deltawerken gebouwd.'],ka:48,
+  uitleg:'In de nacht van 31 januari op 1 februari 1953 braken bij een zware storm de dijken in Zeeland en Zuid-Holland door. Er stierven 1836 mensen. Om zo\'n ramp te voorkomen, werden de Deltawerken gebouwd, met de Oosterscheldekering.',
+  vragen:['Wat werd er na de watersnood van 1953 gebouwd?|De Deltawerken|De Afsluitdijk|De Beemster|Het Achterhuis','Welke provincie werd het zwaarst getroffen door de watersnood?|Zeeland|Drenthe|Limburg|Groningen']},
+ {nr:41,naam:'De televisie',alt:['televisie','tv'],jaar:'vanaf 1948',tv:10,niv:8,soort:'voorwerp',kern:'het apparaat dat vanaf de jaren vijftig het leven in de huiskamer veranderde',
+  g:'De eerste officiële televisie-uitzending in Nederland',j:1951,hints:['Ik kwam na de Tweede Wereldoorlog in de Nederlandse huiskamers.','Eerst was ik zwart-wit en had ik maar één zender.','Het hele land kon tegelijk naar hetzelfde kijken.'],ka:48,
+  uitleg:'In 1951 begonnen de officiële televisie-uitzendingen in Nederland. Eerst hadden weinig mensen een toestel, maar in de jaren zestig stond er in bijna elke huiskamer een tv. Iedereen zag hetzelfde nieuws en dezelfde programma\'s; de televisie veranderde hoe mensen leefden.',
+  vragen:['Hoe was de televisie in het begin?|Zwart-wit, met één zender|In kleur, met honderd zenders|Alleen op de telefoon|Alleen in de bioscoop']},
+ {nr:42,naam:'De haven van Rotterdam',alt:['haven van rotterdam','rotterdamse haven'],jaar:'vanaf ca. 1880',tv:10,niv:8,soort:'gebeurtenis',kern:'een van de grootste havens ter wereld, poort naar Europa',
+  g:'De haven van Rotterdam wordt de grootste haven ter wereld',j:1962,hints:['Door de Nieuwe Waterweg kon ik vanaf 1872 groeien.','Ik werd lange tijd de grootste haven ter wereld.','Schepen brengen hier containers en olie voor heel Europa.'],ka:47,
+  uitleg:'Door het graven van de Nieuwe Waterweg (1872) groeide de haven van Rotterdam enorm. Van 1962 tot 2004 was het de grootste haven ter wereld. Via Rotterdam gaan containers, olie en grondstoffen naar heel Europa.',
+  vragen:['Welk kanaal zorgde ervoor dat de haven van Rotterdam kon groeien?|De Nieuwe Waterweg|De Afsluitdijk|De Limes|Het Noordzeekanaal in Amsterdam']},
+ {nr:43,naam:'Marga Klompé',alt:['klompe','marga klompe'],jaar:'1912 – 1986',tv:10,niv:8,soort:'persoon',kern:'de eerste vrouwelijke minister van Nederland, die de bijstandswet maakte',
+  g:'Marga Klompé wordt de eerste vrouwelijke minister',j:1956,geb:1912,sterf:1986,hints:['Ik was lerares scheikunde en zat in het verzet.','In 1956 werd ik de eerste vrouwelijke minister.','Ik maakte een wet zodat mensen zonder werk niet meer afhankelijk waren van liefdadigheid.'],ka:48,
+  uitleg:'Marga Klompé werd in 1956 de eerste vrouwelijke minister van Nederland. Ze maakte de Algemene Bijstandswet (1965): mensen zonder inkomen kregen recht op geld van de overheid in plaats van liefdadigheid. Dat hoort bij de opbouw van de verzorgingsstaat.',
+  vragen:['Welke wet maakte Marga Klompé?|De Algemene Bijstandswet|Het Kinderwetje|De grondwet van 1848|De leerplicht']},
+ {nr:44,naam:'Gastarbeiders',alt:['de gastarbeiders','gastarbeider'],jaar:'1960 – 1975',tv:10,niv:8,soort:'gebeurtenis',kern:'arbeiders uit onder meer Turkije en Marokko die in de jaren zestig naar Nederland kwamen om te werken',
+  g:'Nederland sluit een akkoord met Turkije om arbeiders te werven',j:1964,hints:['Wij kwamen vooral in de jaren zestig naar Nederland.','De fabrieken hadden ons nodig, omdat er te weinig arbeiders waren.','Wij kwamen onder meer uit Italië, Spanje, Turkije en Marokko.'],ka:48,
+  uitleg:'In de jaren zestig was er in Nederland te weinig personeel voor fabrieken en mijnen. Bedrijven haalden arbeiders uit Italië, Spanje, Turkije en Marokko: gastarbeiders. Het idee was dat ze terug zouden gaan, maar veel bleven en haalden hun gezin over.',
+  vragen:['Waarom kwamen er gastarbeiders naar Nederland?|Er waren te weinig arbeiders voor fabrieken en mijnen|Er was oorlog in Nederland|Ze kwamen op vakantie|Ze werden gedwongen door de VOC','Waarom heetten ze gastarbeiders?|Men dacht dat ze maar tijdelijk zouden blijven|Ze werkten in hotels|Ze waren te gast bij de koning|Ze kregen geen loon']},
+ {nr:45,naam:'Annie M.G. Schmidt',alt:['annie mg schmidt','annie m. g. schmidt','annie schmidt'],jaar:'1911 – 1995',tv:10,niv:8,soort:'persoon',kern:'de schrijfster van Jip en Janneke en Pluk van de Petteflet',
+  g:'De eerste verhaaltjes van Jip en Janneke verschijnen',j:1952,geb:1911,sterf:1995,hints:['Ik schreef versjes, liedjes en toneelstukken.','In mijn verhalen hebben kinderen vaak meer verstand dan de grote mensen.','Ik bedacht Jip en Janneke, Pluk en Otje.'],ka:48,
+  uitleg:'Annie M.G. Schmidt schreef vanaf de jaren vijftig kinderboeken, liedjes en musicals, zoals Jip en Janneke, Pluk van de Petteflet en Ja zuster, nee zuster. Ze nam het op voor kinderen en eigenwijze mensen, en lachte om stijve regels.',
+  vragen:['Welk boek is van Annie M.G. Schmidt?|Pluk van de Petteflet|Het Achterhuis|Max Havelaar|Sara Burgerhart']},
+ {nr:46,naam:'Kolen en gas',alt:['kolen en aardgas','aardgas','de gasbel'],jaar:'1959 – nu',tv:10,niv:8,soort:'gebeurtenis',kern:'de mijnen in Limburg en het aardgas uit Groningen, dat Nederland rijk maakte',
+  g:'In Slochteren wordt een enorme gasbel ontdekt',j:1959,hints:['In Limburg haalden mijnwerkers mij diep uit de grond.','In 1959 werd onder Groningen een grote voorraad van mij gevonden.','Door mijn winning kwamen er aardbevingen in Groningen.'],ka:47,
+  uitleg:'Eerst haalde Nederland steenkool uit mijnen in Limburg. In 1959 werd bij Slochteren een enorme gasbel ontdekt; de mijnen sloten en bijna alle huizen gingen op aardgas. Het gas maakte Nederland rijk, maar de winning veroorzaakte aardbevingen in Groningen.',
+  vragen:['Waar werd in 1959 een enorme gasbel ontdekt?|Bij Slochteren in Groningen|In Zuid-Limburg|In de Beemster|In Rotterdam','Wat was een nadeel van de gaswinning in Groningen?|Aardbevingen die huizen beschadigden|Er kwam te weinig gas|Er werd geen geld mee verdiend|De mijnen gingen open']},
+ {nr:47,naam:'Het Caribisch gebied',alt:['caribisch gebied','suriname en de antillen','suriname'],jaar:'vanaf 1945',tv:10,niv:8,soort:'gebeurtenis',kern:'Suriname en de eilanden in de Caribische Zee en hun band met Nederland',
+  g:'Suriname wordt onafhankelijk',j:1975,hints:['Ik hoor al sinds de zeventiende eeuw bij de geschiedenis van Nederland.','In 1954 kreeg ik zelfbestuur binnen het Koninkrijk.','Suriname werd in 1975 onafhankelijk; Aruba, Curaçao en Sint Maarten horen nog bij het Koninkrijk.'],ka:46,
+  uitleg:'Suriname en de eilanden in de Caribische Zee waren lang Nederlandse koloniën met plantages. In 1954 kregen ze zelfbestuur binnen het Koninkrijk. Suriname werd in 1975 onafhankelijk; Aruba, Curaçao en Sint Maarten zijn landen binnen het Koninkrijk.',
+  vragen:['Wanneer werd Suriname onafhankelijk?|1975|1863|1949|1815','Welke eilanden horen nog bij het Koninkrijk der Nederlanden?|Aruba, Curaçao en Sint Maarten|Java en Sumatra|Cuba en Jamaica|Ierland en IJsland']},
+ {nr:48,naam:'Srebrenica',jaar:'1995',tv:10,niv:8,soort:'gebeurtenis',kern:'de stad in Bosnië waar in 1995 duizenden moslimmannen werden vermoord terwijl Nederlandse VN-soldaten er waren',
+  g:'In Srebrenica worden duizenden moslimmannen vermoord',j:1995,hints:['Ik ben een stad in Bosnië.','Nederlandse VN-soldaten (Dutchbat) moesten mij beschermen.','In juli 1995 werden hier ruim 8000 moslimmannen en jongens vermoord.'],ka:44,
+  uitleg:'In de oorlog in Joegoslavië moesten Nederlandse VN-soldaten (Dutchbat) de stad Srebrenica beschermen. In juli 1995 veroverde het Bosnisch-Servische leger de stad en vermoordde ruim 8000 moslimmannen en jongens. Het is de grootste massamoord in Europa sinds de Tweede Wereldoorlog.',
+  vragen:['Wie moesten Srebrenica beschermen?|Nederlandse VN-soldaten (Dutchbat)|De VOC|Patriotten|Romeinse legioenen']},
+ {nr:49,naam:'Europa',alt:['europese unie','de europese unie','de eu','eu'],jaar:'vanaf 1945',tv:10,niv:8,soort:'gebeurtenis',kern:'de samenwerking tussen Europese landen na de Tweede Wereldoorlog, nu de Europese Unie',
+  g:'Nederland betaalt voortaan met de euro',j:2002,hints:['Na de Tweede Wereldoorlog wilden landen nooit meer oorlog met elkaar.','Het begon met samenwerken in kolen en staal en later een gemeenschappelijke markt.','Nu heten we de Europese Unie en betalen veel landen met de euro.'],ka:47,
+  uitleg:'Na de Tweede Wereldoorlog gingen Europese landen samenwerken, zodat er nooit meer oorlog zou komen. Nederland was er vanaf het begin bij: eerst kolen en staal (1951), later de EEG (1957). Nu is het de Europese Unie, en sinds 2002 betalen we met de euro.',
+  vragen:['Waarom begonnen Europese landen na 1945 samen te werken?|Om nooit meer oorlog met elkaar te voeren|Om samen koloniën te veroveren|Om één koning te kiezen|Om de televisie uit te vinden','Sinds wanneer betalen we in Nederland met de euro?|2002|1948|1975|1995']},
+ {nr:50,naam:'Het Oranjegevoel',alt:['oranjegevoel','oranje gevoel'],jaar:'1974 – nu',tv:10,niv:8,soort:'gebeurtenis',kern:'het samen supporteren in oranje bij sport en op Koningsdag',
+  g:'Het Nederlands elftal speelt de WK-finale in West-Duitsland',j:1974,hints:['Ik ontstond vooral bij het voetbal vanaf 1974.','Dan kleuren straten oranje en hangen er vlaggen.','Op Koningsdag en bij grote toernooien voelen veel mensen mij.'],ka:48,
+  uitleg:'Bij het WK voetbal van 1974 trok het Nederlands elftal massa\'s supporters in het oranje. Sindsdien kleuren straten oranje bij grote toernooien en op Koningsdag. Het oranjegevoel laat zien hoe mensen zich samen Nederlander voelen, ook al is Nederland heel divers.',
+  vragen:['Waar komt de kleur oranje vandaan?|Van het koningshuis, het Huis van Oranje|Van de vlag van Spanje|Van de kleur van tulpen|Van de VOC-vlag']}
+];
+CANON.forEach(c=>{ c.id='c'+c.nr; c.alt=c.alt||[] });
+const VENSTER = Object.fromEntries(CANON.map(c=>[c.nr,c]));
+const vensterNiv = n => CANON.filter(c=>c.niv===n);
+const vensterTot = n => CANON.filter(c=>c.niv<=Math.min(8,n));
+
+// Kenmerkende aspecten volgens SLO, onderbouw havo/vwo (nummers van de officiële lijst; vmbo = ook in de vmbo-lijst).
+// ka = tekst zoals SLO hem noemt, uitleg = in gewone woorden, vb = een voorbeeld uit de canon of de methode.
+const KA = [
+ {nr:1,tv:1,vmbo:1,ka:'De levenswijze van jagers en verzamelaars',uitleg:'Mensen trokken rond en leefden van wat de natuur gaf.',vb:'Trijntje at vis, wild en noten.'},
+ {nr:2,tv:1,vmbo:1,ka:'Het ontstaan van landbouw en landbouwsamenlevingen',uitleg:'Mensen gingen op één plek wonen, verbouwden gewassen en hielden vee.',vb:'De bouwers van de hunebedden waren boeren.'},
+ {nr:4,tv:2,vmbo:0,ka:'Burgerschap en wetenschappelijk denken in de Griekse stadstaat',uitleg:'In Athene bestuurden vrije mannen samen de stad, en denkers zochten verklaringen zonder goden.',vb:'In Athene stemden burgers op de volksvergadering.'},
+ {nr:7,tv:2,vmbo:1,ka:'De verspreiding van de Grieks-Romeinse cultuur en de confrontatie met de Germaanse cultuur',uitleg:'Het Romeinse Rijk bracht steden, wegen en Latijn mee en kwam in contact en conflict met Germaanse volken.',vb:'Langs de limes handelden Romeinen en Germanen met elkaar.'},
+ {nr:8,tv:2,vmbo:1,ka:'Het christendom in het Romeinse Rijk: van verboden tot enig toegestane godsdienst',uitleg:'Christenen werden eerst vervolgd, maar rond 380 werd het christendom de enige toegestane godsdienst.',vb:'Keizer Theodosius maakte het christendom tot staatsgodsdienst.'},
+ {nr:9,tv:3,vmbo:1,ka:'De verspreiding van het christendom in Europa',uitleg:'Monniken trokken rond om volken te bekeren tot het christendom.',vb:'Willibrord bekeerde de Friezen.'},
+ {nr:10,tv:3,vmbo:1,ka:'Het ontstaan en de verspreiding van de islam',uitleg:'De profeet Mohammed begon rond 610 de islam, die zich snel verspreidde van Arabië tot Spanje.',vb:'In 711 bereikten moslims Spanje.'},
+ {nr:11,tv:3,vmbo:1,ka:'Hofstelsel en horigheid',uitleg:'Boeren woonden op het land van een heer, moesten voor hem werken en mochten niet zomaar weg.',vb:'Een horige boer werkte drie dagen per week op het land van de heer.'},
+ {nr:12,tv:3,vmbo:0,ka:'De verhouding tussen heer en vazal',uitleg:'Een heer gaf land in leen aan een vazal; de vazal beloofde trouw en hulp in de strijd.',vb:'Karel de Grote gaf land aan graven die voor hem bestuurden.'},
+ {nr:13,tv:4,vmbo:1,ka:'Opkomst van handel en het ontstaan van steden',uitleg:'Boeren produceerden meer dan ze nodig hadden, er kwam handel en markten groeiden uit tot steden.',vb:'Deventer en Kampen werden rijk door de Hanze.'},
+ {nr:14,tv:4,vmbo:1,ka:'Opkomst van de stedelijke burgerij en toenemende zelfstandigheid van steden',uitleg:'Kooplieden en ambachtslieden in de steden kregen rechten en bestuurden hun stad zelf.',vb:'Steden kochten stadsrechten van hun heer.'},
+ {nr:15,tv:4,vmbo:0,ka:'De strijd tussen kerk en staat',uitleg:'De paus en de keizer streden over de vraag wie de hoogste macht had.',vb:'De investituurstrijd ging over wie bisschoppen mocht benoemen.'},
+ {nr:17,tv:4,vmbo:1,ka:'Het begin van staatsvorming en centralisatie',uitleg:'Vorsten bouwden aan één sterk bestuur met eigen ambtenaren, belastingen en een leger.',vb:'De hertogen van Bourgondië voegden gewesten samen.'},
+ {nr:18,tv:5,vmbo:1,ka:'Het begin van de Europese overzeese expansie',uitleg:'Europeanen zeilden naar andere werelddelen om te handelen en gebieden te veroveren.',vb:'Columbus bereikte in 1492 Amerika.'},
+ {nr:19,tv:5,vmbo:0,ka:'Veranderend mens- en wereldbeeld in de Renaissance',uitleg:'Mensen gingen weer naar de klassieke oudheid kijken en zelf onderzoeken, met de mens in het middelpunt.',vb:'Erasmus bestudeerde de oude teksten opnieuw.'},
+ {nr:21,tv:5,vmbo:1,ka:'De Reformatie en de splitsing in de christelijke kerk',uitleg:'Luther en Calvijn bekritiseerden de katholieke kerk; er ontstonden protestantse kerken.',vb:'Bij de Beeldenstorm van 1566 vernielden protestanten beelden in kerken.'},
+ {nr:22,tv:5,vmbo:1,ka:'De Opstand en het ontstaan van een onafhankelijke Nederlandse staat',uitleg:'De Nederlanden vochten tegen Filips II en zo ontstond de Republiek.',vb:'Willem van Oranje leidde de Opstand.'},
+ {nr:23,tv:6,vmbo:1,ka:'Het streven van vorsten naar absolute macht',uitleg:'Koningen wilden alleen regeren, zonder dat iemand hun macht beperkte.',vb:'Lodewijk XIV van Frankrijk zei: de staat, dat ben ik.'},
+ {nr:24,tv:6,vmbo:1,ka:'Burgerlijk bestuur en stedelijke cultuur in Nederland',uitleg:'In de Republiek bestuurden rijke burgers (regenten), en kunst en wetenschap bloeiden.',vb:'Rembrandt schilderde de Amsterdamse schutterij.'},
+ {nr:25,tv:6,vmbo:1,ka:'Ontstaan van handelskapitalisme en begin van een wereldeconomie',uitleg:'Kooplieden investeerden geld in handel over de hele wereld om winst te maken.',vb:'Aandeelhouders van de VOC deelden in de winst.'},
+ {nr:26,tv:6,vmbo:0,ka:'De wetenschappelijke revolutie',uitleg:'Geleerden gingen kennis zoeken door waarnemen, meten en proeven doen.',vb:'Huygens vond het slingeruurwerk uit.'},
+ {nr:27,tv:7,vmbo:0,ka:'Het denken over staat en maatschappij in de Verlichting',uitleg:'Denkers vonden dat je met je verstand de samenleving kon verbeteren en dat mensen rechten hebben.',vb:'Montesquieu bedacht de scheiding der machten.'},
+ {nr:29,tv:7,vmbo:1,ka:'Slavenarbeid op plantages en de opkomst van het abolitionisme',uitleg:'Op plantages werkten tot slaaf gemaakte mensen onder dwang; abolitionisten wilden de slavernij afschaffen.',vb:'Suiker uit Suriname werd verbouwd door tot slaaf gemaakte mensen.'},
+ {nr:30,tv:7,vmbo:1,ka:'Het streven naar grondrechten en naar politieke invloed van de burgerij in de Franse en Bataafse revolutie',uitleg:'Burgers eisten rechten en invloed en verdreven de koning of stadhouder.',vb:'In 1795 werd de Bataafse Republiek uitgeroepen.'},
+ {nr:31,tv:8,vmbo:1,ka:'De industriële revolutie en de opkomst van emancipatiebewegingen',uitleg:'Machines en fabrieken veranderden het werk; arbeiders, vrouwen en andere groepen kwamen op voor hun rechten.',vb:'Aletta Jacobs streed voor vrouwenrechten.'},
+ {nr:34,tv:8,vmbo:1,ka:'Het moderne imperialisme',uitleg:'Industriële landen veroverden grote gebieden in Afrika en Azië voor grondstoffen en afzetmarkten.',vb:'Nederland breidde zijn gezag uit over heel Nederlands-Indië.'},
+ {nr:35,tv:8,vmbo:1,ka:'Het ontstaan van een parlementair stelsel en de toename van volksinvloed',uitleg:'Het parlement kreeg meer macht en steeds meer mensen mochten stemmen.',vb:'De grondwet van 1848 en het algemeen kiesrecht.'},
+ {nr:36,tv:8,vmbo:0,ka:'De politiek-maatschappelijke stromingen nationalisme, liberalisme en socialisme',uitleg:'Er ontstonden grote ideeën over hoe de samenleving eruit moest zien, en daaruit politieke partijen.',vb:'Socialisten kwamen op voor de arbeiders.'},
+ {nr:38,tv:9,vmbo:0,ka:'Het totalitair karakter van het communistisch politiek systeem',uitleg:'In de Sovjet-Unie had één partij alle macht en controleerde ze het hele leven van de mensen.',vb:'Stalin liet tegenstanders in werkkampen opsluiten.'},
+ {nr:39,tv:9,vmbo:1,ka:'De economische wereldcrisis',uitleg:'Na de beurskrach van 1929 raakten miljoenen mensen hun werk kwijt.',vb:'In de jaren dertig stonden werklozen in de rij voor steun.'},
+ {nr:41,tv:9,vmbo:1,ka:'Het racistisch en totalitair karakter van het nationaalsocialisme',uitleg:'Hitler en de nazi\'s wilden alle macht en zagen Joden en andere groepen als minderwaardig.',vb:'Joden mochten in Duitsland geen gewone baan meer hebben.'},
+ {nr:42,tv:9,vmbo:1,ka:'De Duitse bezetting en de Jodenvervolging',uitleg:'Duitsland bezette Nederland en voerde meer dan 100.000 Nederlandse Joden weg naar vernietigingskampen.',vb:'Anne Frank dook onder in het Achterhuis.'},
+ {nr:45,tv:10,vmbo:1,ka:'De blokvorming tussen Oost en West en de Koude Oorlog',uitleg:'De Verenigde Staten en de Sovjet-Unie stonden tegenover elkaar met atoomwapens, zonder rechtstreeks oorlog te voeren.',vb:'De Berlijnse Muur scheidde Oost en West tot 1989.'},
+ {nr:46,tv:10,vmbo:1,ka:'Nationalistische bewegingen in de koloniën en het streven naar onafhankelijkheid',uitleg:'Volken in de koloniën wilden zelf over hun land beslissen en werden onafhankelijk.',vb:'Indonesië werd in 1949 erkend als onafhankelijk land.'},
+ {nr:47,tv:10,vmbo:0,ka:'De Europese integratie',uitleg:'Europese landen gingen steeds nauwer samenwerken, tot de Europese Unie.',vb:'Sinds 2002 betalen we met de euro.'},
+ {nr:48,tv:10,vmbo:1,ka:'Sociaal-culturele veranderingen en toenemende pluriformiteit vanaf de jaren \'60',uitleg:'Jongeren, vrouwen en nieuwe groepen veranderden de samenleving; Nederland werd veelkleuriger.',vb:'Gastarbeiders en hun gezinnen bleven in Nederland wonen.'}
+];
+const KAN = Object.fromEntries(KA.map(k=>[k.nr,k]));
+// de canon-ka's die niet in de SLO-onderbouwlijst staan, worden aan het dichtstbijzijnde aspect gekoppeld
+CANON.forEach(c=>{ if(!KAN[c.ka]){ const k=KA.filter(x=>x.tv===c.tv); c.ka=k.length?k[0].nr:null } if(c.ka&&KAN[c.ka].tv!==c.tv){ const k=KA.filter(x=>x.tv===c.tv); if(k.length) c.ka=k.find(x=>x.nr>=c.ka)?k.find(x=>x.nr>=c.ka).nr:k[k.length-1].nr } });
+
+// ===== Hulpfuncties voor de vragenbank en het domein Tijd (eeuwen, ordenen, rekenen met tijd, perioden) =====
+// Eeuwen: het jaar 1450 ligt in de 15e eeuw. Jaren die op 00 eindigen laten we weg: methodes rekenen 1600 de ene
+// keer tot de 16e en de andere keer tot de 17e eeuw. Zo is elke vraag eenduidig.
+const ODD = (a,n,r,uit=[]) => { const s=new Set(uit.map(x=>String(x).toLowerCase())); const o=[]; for(const x of r.shuffle(a)){ const k=String(x).toLowerCase(); if(!s.has(k)){ s.add(k); o.push(x) } if(o.length>=n) break } return o };
+// meerkeuze-leerdoel: maak(r) geeft {vraag, goed, fout:[...], uitleg, open?, alt?}
+function MC(def){
+  const d=Object.assign({
+    gen:r=>{ const v=def.maak(r); v.fout=ODD(v.fout,3,r,[v.goed]); return v },
+    vraag:v=>v.vraag,
+    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,v.fb||'',def.tag||''])),
+    goedUitleg:v=>v.uitleg||''
+  },def);
+  if(def.open){ d.antw=v=>v.open; d.alt=v=>v.alt||[] }
+  return L(d);
+}
+// meerkeuze uit een lijst met regels 'vraag|goed|fout|fout|fout|uitleg:...'
+function lijstMC(regel){ const d=regel.split('|').map(x=>x.trim()); let uitleg=''; if(/^uitleg:/.test(d[d.length-1])) uitleg=d.pop().slice(7).trim(); const [vraag,goed,...fout]=d; return {vraag,goed,fout,uitleg} }
+const Cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const eeuwVan = j => j>0 ? Math.floor((j-1)/100)+1 : Math.floor((-j-1)/100)+1;
+const jTekst = j => j<0 ? `${-j} v.Chr.` : String(j);
+const eeuwTekst = j => j<0 ? `${eeuwVan(j)}e eeuw v.Chr.` : `${eeuwVan(j)}e eeuw`;
+const TELW = ['','eerste','tweede','derde','vierde','vijfde','zesde','zevende','achtste','negende','tiende','elfde','twaalfde','dertiende','veertiende','vijftiende','zestiende','zeventiende','achttiende','negentiende','twintigste','eenentwintigste'];
+const tvVanJaar = j => TIJDVAKKEN.find(t=>j>=t.van&&j<t.tot)||TIJDVAKKEN[9];
+// focus: welke tijdvakken horen bij een niveau
+const FOCUS = {1:[1],2:[2,3],3:[4],4:[5],5:[6],6:[7,8],7:[9],8:[10],9:[1,2,3,4],10:[5,6,7],11:[8,9,10],12:[1,2,3,4,5,6,7,8,9,10]};
+const tvTot = n => n>=9 ? 10 : Math.max(...FOCUS[n]);   // tijdvakken die een leerling op niveau n al heeft gehad
+const band = n => n<=4?1:n<=8?2:3;
+
+for(let n=1;n<=12;n++){
+  // ---- eeuw van een jaartal (open en meerkeuze) ----
+  MC({id:`T${n}.eeuw`,niv:n,dom:'T',sub:'eeuwen',naam:'In welke eeuw ligt dit jaar?',open:true,flits:true,
+    uitleg:'De eeuw vind je zo: kijk naar de honderdtallen en tel er één bij op. Het jaar 1450 ligt in de 15e eeuw, want 14 + 1 = 15. De eerste eeuw liep van het jaar 1 tot en met 100.',
+    maak:r=>{ let j; do{ j = n<=2 ? r.int(1000,2025) : r.int(101,2025) }while(j%100===0);
+      const e=eeuwVan(j); const vb=Math.floor(j/100);
+      return {vraag:`In welke eeuw ligt het jaar <b>${j}</b>?`,goed:`${e}e eeuw`,fout:[`${e-1}e eeuw`,`${e+1}e eeuw`,`${e+2}e eeuw`].filter(x=>!/^0|^-/.test(x)),
+        open:String(e),alt:[`${e}e`,`${e}de`,`${e}e eeuw`,`${e}de eeuw`,TELW[e]||'',(TELW[e]||'')+' eeuw'].filter(Boolean),
+        uitleg:`${j} begint met ${vb}. Tel er één bij op: ${vb} + 1 = ${e}. Het jaar ${j} ligt dus in de ${e}e eeuw.`} } });
+  // ---- jaren van een eeuw ----
+  MC({id:`T${n}.jaren`,niv:n,dom:'T',sub:'eeuwen',naam:'Welke jaren horen bij een eeuw?',
+    uitleg:'De 15e eeuw zijn de jaren 1401 tot en met 1500, ongeveer de jaren veertienhonderd. De eeuw is altijd één hoger dan de honderdtallen.',
+    maak:r=>{ const e=r.int(n<=2?11:2,21); const a=(e-1)*100;
+      return {vraag:`Welke jaren horen bij de <b>${e}e eeuw</b>?`,goed:`De jaren ${a+1} tot en met ${a+100}`,fout:[`De jaren ${a+101} tot en met ${a+200}`,`De jaren ${a-99} tot en met ${a}`,`De jaren ${e*10} tot en met ${e*10+9}`,`De jaren ${e}01 tot en met ${e+1}00`],
+        uitleg:`De ${e}e eeuw zijn de jaren ${a+1} tot en met ${a+100}, ongeveer de jaren ${a}–${a+99}.`} } });
+  // ---- ordenen ----
+  if(n===1){
+    L({id:`T1.orden`,niv:1,dom:'T',sub:'ordenen',naam:'Tijdvakken in de goede volgorde',uitleg:'Er zijn tien tijdvakken. Het eerste is de tijd van jagers en boeren, het laatste de tijd van televisie en computer. Wat het langst geleden is, komt eerst.',
+      gen:r=>{ const k=r.int(3,4); const s=r.shuffle(TIJDVAKKEN).slice(0,k).sort((a,b)=>a.nr-b.nr); return {s} },
+      vraag:v=>'Zet de tijdvakken in de goede volgorde: wat het langst geleden is eerst.',
+      volg:v=>({vraag:'Zet de tijdvakken in de goede volgorde: wat het langst geleden is eerst.',delen:v.s.map(t=>`Tijd van ${tvKlein(t)}`)}),
+      opties:v=>{ const g=v.s[0]; return [[`Tijd van ${tvKlein(g)}`,true]].concat(v.s.slice(1).map(t=>[`Tijd van ${tvKlein(t)}`,false,'Kijk welk tijdvak het langst geleden is.','volgorde'])) },
+      goedUitleg:v=>'De volgorde is: '+v.s.map(t=>`${t.nr}. ${t.naam} (${t.jaren})`).join(', ')+'.'});
+    // vraag bij de meerkeuze: welk tijdvak was het eerst?
+    LD['T1.orden'].vraag=v=>'Welk van deze tijdvakken was <b>het eerst</b>?';
+  } else {
+    L({id:`T${n}.orden`,niv:n,dom:'T',sub:'ordenen',naam:'Gebeurtenissen ordenen op de tijdlijn',uitleg:'Bij ordenen zet je gebeurtenissen van lang geleden naar nu. Weet je de jaartallen niet precies? Kijk dan eerst in welk tijdvak iets hoort.',
+      gen:r=>{ const k=n<=4?3:n<=8?4:5; const pool=n>=9?CANON:vensterTot(n); let s; do{ s=r.shuffle(pool).slice(0,k) }while(new Set(s.map(c=>c.j)).size<k); s.sort((a,b)=>a.j-b.j); return {s} },
+      vraag:v=>'Welke gebeurtenis was <b>het eerst</b>?',
+      volg:v=>({vraag:'Zet de gebeurtenissen in de goede volgorde: van lang geleden naar nu.',delen:v.s.map(c=>c.g)}),
+      opties:v=>[[v.s[0].g,true]].concat(v.s.slice(1).map(c=>[c.g,false,'Kijk eerst in welk tijdvak elke gebeurtenis hoort.','volgorde'])),
+      goedUitleg:v=>v.s.map(c=>`${c.g} (${jTekst(c.j)})`).join(' → ')+'.'});
+  }
+  // ---- jaartal → tijdvak ----
+  if(n>=2) MC({id:`T${n}.tijdvakjaar`,niv:n,dom:'T',sub:'perioden',naam:'In welk tijdvak valt dit jaar?',flits:true,
+    uitleg:'Elk tijdvak heeft vaste jaren. Vanaf tijdvak 3 is dat makkelijk: 500–1000, daarna per eeuw (1500–1600 is tijdvak 5), en tijdvak 9 is 1900–1950.',
+    maak:r=>{ const max=tvTot(n); let j,t; do{ j = r.ja(.15)&&max>=2 ? -r.int(1,29)*100-r.int(1,99) : r.int(1,2024); t=tvVanJaar(j) }while(t.nr>max||j%50===0);
+      return {vraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>?`,goed:tvNaam(t.nr),fout:TIJDVAKKEN.filter(x=>x.nr!==t.nr&&Math.abs(x.nr-t.nr)<=3).map(x=>tvNaam(x.nr)),
+        uitleg:`${jTekst(j)} valt in tijdvak ${t.nr}, de tijd van ${tvKlein(t)} (${t.jaren}).`} } });
+  // ---- tijdbegrippen (laag) en perioden (hoog) ----
+  if(n<=5) MC({id:`T${n}.begrip`,niv:n,dom:'T',sub:'perioden',naam:'Woorden over tijd',
+    uitleg:'Een decennium is 10 jaar, een eeuw 100 jaar en een millennium 1000 jaar. v.Chr. betekent voor Christus: vóór het jaar 1 van onze jaartelling.',
+    maak:r=>lijstMC(r.pick(TIJDWOORDEN.filter(x=>x.n<=n)).r)});
+  if(n>=5){
+    MC({id:`T${n}.periode`,niv:n,dom:'T',sub:'perioden',naam:'Prehistorie, oudheid, middeleeuwen, vroegmoderne en moderne tijd',
+      uitleg:'Historici delen de tijd ook in grote perioden in: prehistorie (tijdvak 1), oudheid (tijdvak 2), middeleeuwen (tijdvak 3 en 4), vroegmoderne tijd (tijdvak 5 tot en met 7) en moderne tijd (tijdvak 8 tot en met 10).',
+      maak:r=>{ const t=r.pick(TIJDVAKKEN.filter(x=>x.nr<=tvTot(n))); const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd'];
+        return r.ja() ? {vraag:`Bij welke grote periode hoort tijdvak ${t.nr}, de tijd van ${tvKlein(t)}?`,goed:Cap(t.periode),fout:P.filter(p=>p!==t.periode).map(Cap),uitleg:`Tijdvak ${t.nr} hoort bij de ${t.periode}.`}
+          : (()=>{ const c=r.pick(vensterTot(n).filter(c=>c.tv<=tvTot(n))); const p=TV(c.tv).periode; return {vraag:`In welke grote periode hoort <b>${c.naam}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),uitleg:`${c.naam} hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(TV(c.tv))}: dat is de ${p}.`} })() } });
+  }
+  if(n>=3){
+    // ---- rekenen met tijd ----
+    MC({id:`T${n}.reken`,niv:n,dom:'T',sub:'rekenen',naam:'Rekenen met jaartallen',open:true,
+      uitleg:'Hoeveel jaar tussen twee jaartallen? Trek het kleinste jaartal af van het grootste. Van 1568 tot 1648 is 1648 − 1568 = 80 jaar.',
+      maak:r=>{ const pool=(n>=9?CANON:vensterTot(n)).filter(c=>c.j>0); let a,b; do{ [a,b]=r.shuffle(pool).slice(0,2) }while(a.j===b.j); if(a.j>b.j)[a,b]=[b,a];
+        const d=b.j-a.j; return {vraag:`${a.g} in ${a.j}. ${b.g} in ${b.j}. <b>Hoeveel jaar</b> zit daartussen?`,goed:`${d} jaar`,fout:[`${d+100} jaar`,`${Math.max(1,d-10)} jaar`,`${d+10} jaar`,`${d*2} jaar`],
+          open:String(d),alt:[`${d} jaar`],uitleg:`${b.j} − ${a.j} = ${d} jaar.`} } });
+  }
+  if(n>=5){
+    MC({id:`T${n}.leeftijd`,niv:n,dom:'T',sub:'rekenen',naam:'Hoe oud werd iemand?',open:true,
+      uitleg:'Hoe oud iemand werd, reken je uit met het sterfjaar min het geboortejaar. Was de persoon nog niet jarig geweest in dat jaar, dan is hij een jaar jonger; daarom tellen beide antwoorden goed.',
+      maak:r=>{ const c=r.pick(vensterTot(n).filter(c=>c.geb&&c.sterf)); const d=c.sterf-c.geb;
+        return {vraag:`${c.naam} werd geboren in ${c.geb} en stierf in ${c.sterf}. <b>Hoe oud</b> werd ${c.naam} ongeveer?`,goed:`${d} jaar`,fout:[`${d+10} jaar`,`${Math.max(5,d-10)} jaar`,`${d+20} jaar`,`${d+30} jaar`],
+          open:String(d),alt:[`${d} jaar`,String(d-1),`${d-1} jaar`,`ongeveer ${d} jaar`,`ongeveer ${d}`],uitleg:`${c.sterf} − ${c.geb} = ${d}. ${c.naam} werd ${d} jaar (of ${d-1}, als de verjaardag in dat jaar nog niet geweest was).`} } });
+  }
+  if(n>=4){
+    MC({id:`T${n}.vchr`,niv:n,dom:'T',sub:'eeuwen',naam:'Jaren voor Christus',
+      uitleg:'Voor Christus tel je terug: 500 v.Chr. is langer geleden dan 300 v.Chr. Het jaar 450 v.Chr. ligt in de 5e eeuw v.Chr.',
+      maak:r=>{ if(r.ja()){ let j; do{ j=-r.int(101,3000) }while(j%100===0); const e=eeuwVan(j);
+          return {vraag:`In welke eeuw ligt het jaar <b>${jTekst(j)}</b>?`,goed:`${e}e eeuw v.Chr.`,fout:[`${e}e eeuw na Chr.`,`${e+1}e eeuw v.Chr.`,`${Math.max(1,e-1)===e?e+2:e-1}e eeuw v.Chr.`],uitleg:`Ook voor Christus tel je één bij de honderdtallen op: ${jTekst(j)} ligt in de ${e}e eeuw v.Chr.`} }
+        const a=r.int(2,30)*100, b=a+r.int(1,9)*100; const z=[`${b} v.Chr.`,`${a} v.Chr.`,`${r.int(1,9)*100} n.Chr.`,`${a+50} n.Chr.`];
+        return {vraag:'Welk jaartal is <b>het langst geleden</b>?',goed:z[0],fout:z.slice(1),uitleg:`${b} v.Chr. is het langst geleden: bij jaren voor Christus is een groter getal langer geleden.`} } });
+  }
+}
+// woorden over tijd: n = vanaf welk niveau
+const TIJDWOORDEN = [
+ {n:1,r:'Hoeveel jaar is een eeuw?|100 jaar|10 jaar|1000 jaar|50 jaar|uitleg:Een eeuw is honderd jaar.'},
+ {n:1,r:'Hoeveel jaar is een decennium?|10 jaar|100 jaar|1000 jaar|12 jaar|uitleg:Een decennium is tien jaar, bijvoorbeeld de jaren zestig.'},
+ {n:1,r:'Hoeveel jaar is een millennium?|1000 jaar|100 jaar|10 jaar|10.000 jaar|uitleg:Een millennium is duizend jaar.'},
+ {n:1,r:'Wat betekent v.Chr.?|Voor Christus: voor het jaar 1|Van Christus: in het jaar 1|Vandaag: dit jaar|Voorgaande eeuw|uitleg:v.Chr. betekent voor Christus: de jaren vóór het begin van onze jaartelling.'},
+ {n:1,r:'Wat is een tijdlijn?|Een lijn waarop je gebeurtenissen op volgorde van tijd zet|Een klok die de tijd aangeeft|Een lijst met namen van koningen|Een kaart van een land|uitleg:Op een tijdlijn zet je gebeurtenissen van lang geleden naar nu.'},
+ {n:1,r:'Wat is de prehistorie?|De tijd waarin mensen nog niet konden schrijven|De tijd van de Romeinen|De tijd van de ridders|De tijd van de computers|uitleg:Prehistorie is de tijd vóór het schrift. We weten er alleen iets van door wat er in de grond is gevonden.'},
+ {n:2,r:'Hoeveel tijdvakken zijn er?|10|5|12|20|uitleg:Er zijn tien tijdvakken, van jagers en boeren tot televisie en computer.'},
+ {n:2,r:'Wat is een generatie?|Ongeveer 25 tot 30 jaar: van ouder tot kind|Precies 100 jaar|Eén jaar|Duizend jaar|uitleg:Een generatie is de tijd tussen ouders en hun kinderen, ongeveer 25 tot 30 jaar.'},
+ {n:2,r:'Wat is een archeoloog?|Iemand die resten uit het verleden in de grond zoekt en onderzoekt|Iemand die boeken schrijft over de toekomst|Een bouwer van kastelen|Een Romeinse soldaat|uitleg:Archeologen graven voorwerpen en resten van vroeger op en onderzoeken die.'},
+ {n:3,r:'Met welk jaar begint onze jaartelling?|Met het jaar 1, de geboorte van Christus zoals men die vroeger berekende|Met het jaar 0|Met de eerste koning van Nederland|Met de bouw van de hunebedden|uitleg:Onze jaartelling begint met het jaar 1. Een jaar 0 bestaat niet.'},
+ {n:3,r:'Wat zijn de jaren zestig?|De jaren 1960 tot en met 1969|De 60e eeuw|De jaren 1600 tot en met 1699|60 jaar geleden|uitleg:De jaren zestig zijn de jaren 1960–1969.'},
+ {n:4,r:'Is 300 v.Chr. eerder of later dan 200 v.Chr.?|Eerder|Later|Hetzelfde jaar|Dat kun je niet zeggen|uitleg:Voor Christus tel je terug naar het jaar 1. 300 v.Chr. ligt verder weg dan 200 v.Chr., dus eerder.'},
+ {n:4,r:'Wat is een tijdgenoot?|Iemand die in dezelfde tijd leefde|Iemand die even oud is als jij|Een klok|Een historicus van nu|uitleg:Tijdgenoten leefden in dezelfde tijd. Rembrandt en Michiel de Ruyter waren tijdgenoten.'},
+ {n:5,r:'Wat is een anachronisme?|Iets wat niet in die tijd past, zoals een ridder met een horloge|Een heel oude kaart|Een tijdvak|Een jaartal voor Christus|uitleg:Een anachronisme is iets wat in de verkeerde tijd is geplaatst.'}
+];
+
+// ===== Domeinen Tijdvakken (P), Canon van Nederland (C) en Begrippen (B) =====
+// Per niveau komen de tijdvakken uit FOCUS aan bod. Op de basisschool (Niveau 1–8) heeft elk canonvenster een eigen
+// leerdoel: is dat beheerst, dan licht het venster op de tijdlijn op. In de onderbouw (Niveau 9–12) staan de
+// kenmerkende aspecten centraal en worden de vensters daaraan gekoppeld.
+const buren = (nr,max=10) => TIJDVAKKEN.filter(x=>x.nr!==nr&&x.nr<=Math.max(max,4)).sort((a,b)=>Math.abs(a.nr-nr)-Math.abs(b.nr-nr));
+
+// ---------- Tijdvakken ----------
+function tijdvakLD(n,k){
+  const t=TV(k), vo=n>=9;
+  return MC({id:`P${n}.tv${k}`,niv:n,dom:'P',sub:'tv'+k,tv:k,naam:`Tijdvak ${k}: ${t.naam}${vo?' · kenmerkende aspecten':''}`,
+    uitleg:`Tijdvak ${k} is de tijd van ${tvKlein(t)} (${t.jaren}). Kenmerkend: ${t.kenmerken.slice(0,3).map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join('; ')}.`,
+    maak:r=>{
+      const vormen=['kenmerk','jaren','naam','venster'].concat(vo?['ka','ka','kavb','kauitleg']:[]);
+      let soort=r.pick(vormen); const vs=CANON.filter(c=>c.tv===k); if(soort==='venster'&&!vs.length) soort='kenmerk';
+      const ka=KA.filter(x=>x.tv===k); if(soort.startsWith('ka')&&!ka.length) soort='kenmerk';
+      const ander=buren(k,tvTot(n));
+      if(soort==='kenmerk'){ const m=r.pick(t.kenmerken); return {vraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>`,goed:tvNaam(k),fout:ander.map(x=>tvNaam(x.nr)),uitleg:`Dit hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}).`} }
+      if(soort==='jaren') return {vraag:`Welke jaren horen bij tijdvak ${k}, de tijd van ${tvKlein(t)}?`,goed:t.jaren,fout:ander.map(x=>x.jaren),uitleg:`De tijd van ${tvKlein(t)} loopt van ${t.jaren}.`};
+      if(soort==='naam') return {vraag:`Welk tijdvak loopt van <b>${t.jaren}</b>?`,goed:`De tijd van ${tvKlein(t)}`,fout:ander.map(x=>`De tijd van ${tvKlein(x)}`),uitleg:`${t.jaren} is tijdvak ${k}, de tijd van ${tvKlein(t)}.`};
+      if(soort==='venster'){ const c=r.pick(vs); return {vraag:`In welk tijdvak hoort <b>${c.naam}</b> (${c.jaar})?`,goed:tvNaam(k),fout:ander.map(x=>tvNaam(x.nr)),uitleg:`${c.naam}: ${c.kern}. Dat hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)}.`} }
+      const a=r.pick(ka), anderKa=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3);
+      if(soort==='ka') return {vraag:`Bij welk tijdvak hoort dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:tvNaam(k),fout:ander.map(x=>tvNaam(x.nr)),uitleg:`"${a.ka}" is kenmerkend aspect ${a.nr} van tijdvak ${k}. ${a.uitleg}`};
+      if(soort==='kavb') return {vraag:`Bij welk kenmerkend aspect past dit voorbeeld?<br><i>${a.vb}</i>`,goed:a.ka,fout:anderKa.map(x=>x.ka),uitleg:`${a.vb} Dat is een voorbeeld van: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
+      return {vraag:`Wat betekent dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:a.uitleg,fout:anderKa.map(x=>x.uitleg),uitleg:`${a.ka}: ${a.uitleg.charAt(0).toLowerCase()+a.uitleg.slice(1)} Voorbeeld: ${a.vb}`};
+    },
+    koppel:(v,r)=>{ const ks=r.shuffle(TIJDVAKKEN.filter(x=>x.nr!==k&&x.nr<=Math.max(4,tvTot(n)))).slice(0,3).concat([t]); return {vraag:'Koppel elk tijdvak aan de goede jaren.',paren:r.shuffle(ks).map(x=>[`${x.nr}. ${x.naam}`,x.jaren])} }
+  });
+}
+for(let n=1;n<=12;n++){
+  // herhaling: op de basisschool komen ook de tijdvakken van het niveau ervoor terug
+  const ks = n===8 ? [1,2,3,4,5,6,7,8,9,10] : n>=2&&n<=7 ? FOCUS[n].concat(FOCUS[n-1]) : FOCUS[n];
+  ks.forEach(k=>tijdvakLD(n,k));
+  // Niveau 1: nog maar één tijdvak; daarom ook het grote overzicht (tien tijdvakken met hun pictogram)
+  if(n<=2) MC({id:`P${n}.overzicht`,niv:n,dom:'P',sub:'tv'+FOCUS[n][0],tv:FOCUS[n][0],naam:'De tien tijdvakken op een rij',
+    uitleg:'De geschiedenis is verdeeld in tien tijdvakken. Elk tijdvak heeft een naam die vertelt wie er toen belangrijk waren, zoals jagers en boeren of monniken en ridders.',
+    maak:r=>{ const t=r.pick(TIJDVAKKEN); return r.ja() ? {vraag:`Welk nummer heeft het tijdvak <b>${t.naam}</b>?`,goed:`Tijdvak ${t.nr}`,fout:buren(t.nr).map(x=>`Tijdvak ${x.nr}`),uitleg:`${t.naam} is tijdvak ${t.nr} (${t.jaren}).`}
+      : {vraag:`Wat is de naam van tijdvak ${t.nr}?`,goed:t.naam,fout:buren(t.nr).map(x=>x.naam),uitleg:`Tijdvak ${t.nr} is de tijd van ${tvKlein(t)} (${t.jaren}).`} }});
+}
+
+// ---------- Canon: één leerdoel per venster (Niveau 1–8) ----------
+function vensterLD(c){
+  const t=TV(c.tv), extra=c.vragen.map(lijstMC);
+  const anderen=()=>CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.niv-c.niv)<=2&&x.niv<=Math.max(c.niv,2));
+  return MC({id:'C.'+c.nr,niv:c.niv,dom:'C',sub:'tv'+c.tv,tv:c.tv,venster:c.nr,naam:`Canonvenster ${c.nr}: ${c.naam}`,
+    uitleg:c.uitleg,
+    anders:()=>c.uitleg,
+    maak:r=>{
+      const soorten=['hints','kern','wat','tijdvak','jaar'].concat(extra.length?['extra','extra','extra']:[]);
+      const s=r.pick(soorten), a=anderen();
+      if(s==='hints'){ const zelfde=a.filter(x=>x.soort===c.soort); return {vraag:`Over welk canonvenster gaan deze aanwijzingen?<ul class="lijst">${c.hints.map(h=>`<li>${h}</li>`).join('')}</ul>`,goed:c.naam,fout:(zelfde.length>=3?zelfde:a).map(x=>x.naam),uitleg:`De aanwijzingen gaan over ${c.naam}: ${c.kern}.`} }
+      if(s==='kern') return {vraag:`Welk canonvenster is dit?<br><i>${Cap(c.kern)}.</i>`,goed:c.naam,fout:a.map(x=>x.naam),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
+      if(s==='wat') return {vraag:`Wie of wat was <b>${c.naam}</b>?`,goed:Cap(c.kern),fout:a.map(x=>Cap(x.kern)),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
+      if(s==='tijdvak') return {vraag:`In welk tijdvak hoort <b>${c.naam}</b>?`,goed:tvNaam(c.tv),fout:buren(c.tv).map(x=>tvNaam(x.nr)),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(t)}.`};
+      if(s==='jaar') return {vraag:`Welke jaartallen horen bij <b>${c.naam}</b>?`,goed:c.jaar,fout:a.filter(x=>x.jaar!==c.jaar).map(x=>x.jaar),uitleg:`${c.naam}: ${c.jaar}. ${c.g} in ${jTekst(c.j)}.`};
+      const q=r.pick(extra); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg});
+    },
+    koppel:(v,r)=>{ const ks=r.shuffle(anderen()).slice(0,3).concat([c]); return {vraag:'Koppel elk canonvenster aan de goede beschrijving.',paren:r.shuffle(ks).map(x=>[x.naam,Cap(x.kern)])} }
+  });
+}
+CANON.forEach(vensterLD);
+// Niveau 1 heeft maar twee vensters: daar ook een leerdoel over wat de canon is
+MC({id:'C1.canon',niv:1,dom:'C',sub:'tv1',tv:1,naam:'Wat is de Canon van Nederland?',uitleg:'De Canon van Nederland is een lijst van vijftig vensters: personen, gebeurtenissen en voorwerpen die samen het verhaal van Nederland vertellen. Elk venster hoort bij een tijdvak.',
+  maak:r=>lijstMC(r.pick(['Wat is de Canon van Nederland?|Een lijst van vijftig belangrijke onderwerpen uit de geschiedenis van Nederland|Een groot kanon uit de Gouden Eeuw|Een boek met alle koningen|Een museum in Amsterdam|uitleg:De canon heeft vijftig vensters, van Trijntje tot het Oranjegevoel.',
+    'Hoeveel vensters heeft de Canon van Nederland?|50|10|12|100|uitleg:De canon heeft vijftig vensters.',
+    'Wat is het oudste venster van de canon?|Trijntje|De hunebedden|Karel de Grote|De Romeinse limes|uitleg:Trijntje leefde rond 5500 v.Chr. en is het oudste venster.',
+    'Waarom heet een onderwerp in de canon een venster?|Je kijkt erdoor naar een stukje van het verleden|Het hangt in een museum achter glas|Het is gemaakt van glas|Je mag het alleen van buiten bekijken|uitleg:Een venster is als een raam: je kijkt erdoorheen naar een stukje geschiedenis.',
+    'Welk venster gaat over de eerste boeren in Nederland?|De hunebedden|Trijntje|De Hanze|Anne Frank|uitleg:De hunebedden werden gebouwd door de eerste boeren.']))});
+
+// ---------- Canon verdiept (Niveau 9–12): vensters en kenmerkende aspecten ----------
+for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
+  const vs=CANON.filter(c=>c.tv===k); if(!vs.length) return;
+  MC({id:`C${n}.tv${k}`,niv:n,dom:'C',sub:'tv'+k,tv:k,naam:`Canon verdiept: tijdvak ${k}`,
+    uitleg:`De vensters uit tijdvak ${k} zijn voorbeelden van de kenmerkende aspecten van de tijd van ${tvKlein(TV(k))}. Met een venster kun je een kenmerkend aspect uitleggen.`,
+    maak:r=>{ const c=r.pick(vs), a=KAN[c.ka], s=r.pick(['ka','ka','venster','extra','hints']);
+      const kaFout=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.ka), vFout=CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.naam);
+      if(s==='ka'&&a) return {vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${c.naam}</b>?`,goed:a.ka,fout:kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
+      if(s==='venster'&&a) return {vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,fout:vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
+      if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,fout:CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2).map(x=>x.naam),uitleg:`Het gaat over ${c.naam}: ${c.kern}.`};
+      const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg}); },
+    anders:()=>vs.map(c=>`<b>${c.naam}</b>: ${c.kern}.`).join(' ')
+  });
+});
+
+// ---------- Begrippen ----------
+// 'begrip|betekenis' (po = basisschool, vo = onderbouw)
+const BEGRIPPEN = {
+ 1:{po:['jager-verzamelaar|iemand die rondtrekt en leeft van jagen, vissen en verzamelen','nomade|iemand die geen vaste woonplaats heeft en rondtrekt','landbouw|het verbouwen van gewassen zoals graan','veeteelt|het houden van dieren zoals koeien, schapen en geiten','hunebed|een grafkamer van grote zwerfkeien','prehistorie|de tijd waarin mensen nog niet konden schrijven','archeoloog|iemand die resten uit het verleden opgraaft en onderzoekt'],
+    vo:['landbouwsamenleving|een samenleving waarin de meeste mensen leven van het verbouwen van gewassen en het houden van vee','vuursteen|harde steen waarvan werktuigen zoals bijlen en messen werden gemaakt','landbouwrevolutie|de overgang van jagen en verzamelen naar landbouw en een vaste woonplaats','bronstijd|de periode waarin mensen werktuigen gingen maken van brons']},
+ 2:{po:['Romeinen|het volk uit Rome dat een groot rijk veroverde','limes|de grens van het Romeinse Rijk, in Nederland langs de Rijn','castellum|een Romeins fort langs de grens','Germanen|volken die ten noorden van de Rijn woonden','democratie|een bestuur waarbij het volk meebeslist','tempel|een gebouw waarin goden werden vereerd'],
+    vo:['stadstaat|een stad die met het land eromheen een eigen staat vormt, zoals Athene','burgerschap|de rechten en plichten die je hebt als lid van een staat','romanisering|het overnemen van de Romeinse manier van leven door andere volken','monotheïsme|het geloof in één god','polytheïsme|het geloof in meerdere goden','filosoof|iemand die nadenkt over de wereld en zoekt naar verklaringen']},
+ 3:{po:['monnik|een man die in een klooster leeft voor zijn geloof','klooster|een gebouw waar monniken of nonnen samenwonen en bidden','ridder|een soldaat te paard die zijn heer diende','bekeren|iemand overhalen een ander geloof aan te nemen','hofstelsel|een systeem waarbij boeren op het land van een heer werken','horige|een boer die op het land van een heer moest werken en niet zomaar weg mocht','leenstelsel|een heer geeft land in leen aan een leenman in ruil voor trouw en hulp'],
+    vo:['vazal|iemand die land in leen kreeg van een heer en hem trouw beloofde','feodaal|georganiseerd volgens het leenstelsel, met heren en vazallen','zelfvoorzienend|alles wat je nodig hebt zelf maken en verbouwen, zonder handel','islam|het geloof dat in de zevende eeuw door de profeet Mohammed werd verkondigd','domein|het landgoed van een heer met een hof en akkers','missionaris|iemand die andere volken bekeert tot zijn geloof']},
+ 4:{po:['stadsrechten|rechten die een stad kreeg van de heer, zoals een eigen bestuur en markt','gilde|een vereniging van ambachtslieden met hetzelfde beroep','ambacht|een beroep waarbij je met je handen iets maakt','kruistocht|een tocht van christelijke ridders om Jeruzalem te veroveren','Hanze|een samenwerking van handelssteden rond de Noordzee en Oostzee','kasteel|een versterkt huis van een edelman'],
+    vo:['burgerij|de inwoners van een stad met burgerrecht, zoals kooplieden en ambachtslieden','centralisatie|het bundelen van de macht bij één centraal bestuur','investituurstrijd|de strijd tussen paus en keizer over wie bisschoppen mocht benoemen','staatsvorming|het ontstaan van een staat met één bestuur, één wet en één leger','agrarisch-urbane samenleving|een samenleving met zowel boeren op het platteland als steden met handel']},
+ 5:{po:['ontdekkingsreis|een reis naar onbekende gebieden over zee','boekdrukkunst|het drukken van boeken met losse letters, uitgevonden rond 1450','renaissance|de tijd waarin men opnieuw keek naar de kunst en kennis van de Grieken en Romeinen','beeldenstorm|het vernielen van beelden in katholieke kerken in 1566','protestant|een christen die zich afkeerde van de katholieke kerk','Opstand|de strijd van de Nederlanden tegen de Spaanse koning'],
+    vo:['reformatie|de hervorming van de kerk waardoor protestantse kerken ontstonden','humanisme|een beweging van geleerden die de klassieke teksten bestudeerden en de mens centraal zetten','expansie|uitbreiding van macht of gebied','aflaat|een bewijs van de kerk dat je minder straf kreeg voor je zonden','inquisitie|een rechtbank van de katholieke kerk die ketters vervolgde']},
+ 6:{po:['regent|een rijke burger die de stad of het land bestuurde','Republiek|een land zonder koning, zoals de Zeven Verenigde Nederlanden','stadhouder|de legeraanvoerder en belangrijkste bestuurder van een gewest in de Republiek','Gouden Eeuw|de zeventiende eeuw, toen de Republiek rijk werd door handel','kolonie|een gebied in een ander werelddeel dat bestuurd wordt door een ander land','plantage|een grote boerderij in de koloniën waar tot slaaf gemaakte mensen moesten werken'],
+    vo:['absolutisme|een bestuursvorm waarbij een vorst alle macht heeft','handelskapitalisme|een economie waarin kooplieden geld investeren in handel om winst te maken','aandeelhouder|iemand die een deel van een bedrijf bezit en meedeelt in de winst','wetenschappelijke revolutie|de verandering waarbij kennis werd gezocht met waarnemingen en proeven','monopolie|het recht om als enige te handelen in een product of gebied']},
+ 7:{po:['pruik|kunstmatig haar dat rijke mensen droegen','verlichting|een stroming die vond dat mensen hun verstand moesten gebruiken','revolutie|een snelle, grote verandering, vaak met geweld tegen het bestuur','patriot|iemand die in de achttiende eeuw meer invloed voor burgers wilde','slavernij|het bezitten en verhandelen van mensen alsof ze eigendom zijn','Keti Koti|het feest en de herdenking van het einde van de slavernij op 1 juli'],
+    vo:['abolitionisme|de beweging die de slavernij wilde afschaffen','grondrechten|rechten die voor iedereen gelden, zoals vrijheid van meningsuiting','scheiding der machten|het verdelen van de macht over wetgevende, uitvoerende en rechtsprekende organen','ancien régime|de oude orde voor de Franse Revolutie, met een vorst, adel en geestelijkheid','verlicht absolutisme|een vorst met alle macht die wel regeerde volgens de ideeën van de verlichting']},
+ 8:{po:['industrialisatie|het ontstaan van fabrieken waar machines producten maken','stoommachine|een machine die werkt op stoom van verwarmd water','fabriek|een gebouw waar met machines veel producten tegelijk worden gemaakt','grondwet|de belangrijkste wet van een land, waar andere wetten zich aan moeten houden','kinderarbeid|werk dat kinderen moeten doen in plaats van naar school te gaan','kiesrecht|het recht om te stemmen bij verkiezingen'],
+    vo:['sociale kwestie|de vraag hoe de slechte leef- en werkomstandigheden van arbeiders konden verbeteren','imperialisme|het streven van landen om gebieden in andere werelddelen te veroveren','emancipatie|het streven van een groep naar gelijke rechten','liberalisme|een stroming die vindt dat de overheid de vrijheid van mensen zo min mogelijk moet beperken','socialisme|een stroming die opkomt voor de arbeiders en gelijkheid wil','ministeriële verantwoordelijkheid|ministers zijn verantwoordelijk voor wat de regering doet, niet de koning']},
+ 9:{po:['wereldoorlog|een oorlog waarin landen uit de hele wereld meevechten','neutraal|niet meedoen aan een oorlog en geen partij kiezen','bezetting|een land is door een vijandelijk leger ingenomen','verzet|mensen die in het geheim tegen de bezetter vechten','onderduiken|je verstoppen zodat de vijand je niet kan vinden','Holocaust|de moord op ongeveer zes miljoen Joden door de nazi\'s'],
+    vo:['totalitarisme|een staat waarin één partij alle macht heeft en het hele leven van mensen controleert','nationaalsocialisme|de racistische ideologie van Hitler en de nazi\'s','propaganda|eenzijdige informatie om mensen te beïnvloeden','genocide|het opzettelijk vermoorden van een heel volk of een hele groep','crisis|een tijd waarin het economisch slecht gaat en veel mensen werkloos zijn','collaboratie|samenwerken met de vijand of de bezetter','dekolonisatie|het onafhankelijk worden van koloniën']},
+ 10:{po:['Deltawerken|dammen en stormvloedkeringen die Zeeland en Zuid-Holland beschermen tegen de zee','welvaart|de mate waarin mensen genoeg geld en spullen hebben','gastarbeider|iemand die uit een ander land kwam om hier tijdelijk te werken','Europese Unie|een samenwerking van Europese landen','onafhankelijk|een land bestuurt zichzelf en is geen kolonie meer','internet|een wereldwijd netwerk van computers'],
+    vo:['Koude Oorlog|de spanning tussen de Verenigde Staten en de Sovjet-Unie na 1945, zonder rechtstreekse oorlog','verzorgingsstaat|een staat die zorgt voor inkomen en zorg als je ziek, oud of werkloos bent','pluriforme samenleving|een samenleving met veel verschillende groepen, geloven en meningen','Europese integratie|het steeds nauwer samenwerken van Europese landen','IJzeren Gordijn|de grens die Europa na 1945 verdeelde in een Oost- en een West-blok','ontzuiling|het verdwijnen van de scheiding van de samenleving in zuilen']}
+};
+const begr = (k,lv) => (BEGRIPPEN[k][lv]||[]).map(x=>{ const [b,u]=x.split('|'); return {b,u} });
+function begripLD(n,k,lv){
+  const eigen=begr(k,lv).concat(lv==='vo'?begr(k,'po'):[]);
+  const anderen=()=>eigen.concat(begr(k===1?2:k-1,lv),begr(k===10?9:k+1,lv));
+  return MC({id:`B${n}.tv${k}`,niv:n,dom:'B',sub:'tv'+k,tv:k,naam:`Begrippen bij tijdvak ${k}: ${TV(k).naam}`,open:true,
+    uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen als ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je de betekenis, dan begrijp je de verhalen en de toetsvragen beter.`,
+    maak:r=>{ const x=r.pick(eigen); return {vraag:`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`,goed:x.b,fout:anderen().filter(y=>y.b!==x.b).map(y=>y.b),open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`} },
+    koppel:(v,r)=>{ const ks=r.shuffle(eigen).slice(0,4); return {vraag:'Koppel elk begrip aan de goede betekenis.',paren:ks.map(x=>[x.b,Cap(x.u)])} }
+  });
+}
+for(let n=1;n<=12;n++){
+  const ks = n===8 ? [10,1,2,3,4,5,6,7,8,9] : n>=2&&n<=7 ? FOCUS[n].concat(FOCUS[n-1]) : FOCUS[n];
+  ks.forEach(k=>begripLD(n,k,n>=9?'vo':'po'));
+}
+
+// ===== Domeinen Bronnen (R) en Verbanden (V): historisch denken =====
+// Conceptkerndoelen mens en maatschappij, domein Mens en tijd: met bronnen werken (wat vertelt de bron, wie maakte
+// hem, is hij betrouwbaar en bruikbaar) en verbanden leggen (oorzaak en gevolg, verandering en continuïteit, en hoe
+// het verleden doorwerkt in het heden). b = band: 1 = Niveau 1–4, 2 = Niveau 5–8, 3 = Niveau 9–12.
+const BRON = s => `<div class="leestekst bron">${s}</div>`;
+// ---------- Wat vertelt de bron? 'b|bron|vraag|goed|fout|fout|fout|uitleg' ----------
+const BRON_INHOUD = [
+ '1|Een archeoloog vindt in een graf bij het skelet van een vrouw stenen messen, botten van herten en visgraten.|Wat vertelt deze vondst over de manier van leven?|Deze mensen leefden van jagen en vissen|Deze mensen kochten hun eten in een winkel|Deze mensen waren rijke kooplieden|Deze mensen woonden in een kasteel|De botten van herten en de visgraten laten zien dat ze jaagden en visten.',
+ '1|Op een Romeinse grafsteen bij Nijmegen staat een soldaat afgebeeld met een helm, schild en zwaard.|Wie werd hier begraven?|Een Romeinse soldaat|Een monnik|Een boer uit de prehistorie|Een koopman van de VOC|De helm, het schild en het zwaard laten zien dat het een soldaat was.',
+ '1|Een tekening uit een middeleeuws boek: een boer ploegt een akker, op de achtergrond staat een groot kasteel.|Wat laat deze tekening zien?|Boeren werkten op het land van een heer die in een kasteel woonde|Boeren woonden zelf in het kasteel|Er waren geen boeren in de middeleeuwen|Ridders ploegden zelf de akkers|De boer werkt op het land, de heer woont in het kasteel: dat is het hofstelsel.',
+ '1|In een oude stadsrekening staat: "Betaald aan de metselaars voor het repareren van de stadsmuur: 40 gulden."|Wat weten we door deze bron?|De stad had een stadsmuur die werd onderhouden|De stad had geen geld|De stad werd door de Romeinen gebouwd|De metselaars werkten gratis|In de rekening staat dat er betaald is voor het repareren van de stadsmuur.',
+ '1|Een schilderij uit 1650 laat een haven zien met heel veel grote zeilschepen en kooplieden met balen goederen.|Wat kun je uit dit schilderij afleiden?|Er werd veel handel gedreven|Er was oorlog in de haven|Er waren nog geen schepen|De mensen waren arm|De vele schepen en goederen laten zien dat er veel handel was.',
+ '1|Uit een brief van een monnik, rond 700: "Wij hebben vandaag weer twintig Friezen gedoopt."|Wat deed deze monnik?|Hij bekeerde Friezen tot het christendom|Hij leerde Friezen zwemmen|Hij vocht tegen de Romeinen|Hij bouwde een hunebed|Dopen betekent dat iemand christen wordt.',
+ '2|Dagboek, 1942: "Joden moeten hun fietsen inleveren. Joden mogen niet met de tram. Joden mogen niet in hun eigen auto rijden."|Wat vertelt deze bron?|Joden kregen tijdens de bezetting steeds meer verboden|Joden kregen een gratis fiets|De tram reed niet meer|Iedereen moest de fiets inleveren|De schrijver somt verboden op die alleen voor Joden golden.',
+ '2|Een foto uit 1890 toont kinderen van ongeveer tien jaar aan het werk bij een machine in een textielfabriek.|Wat laat deze foto zien?|Kinderen werkten in fabrieken|Kinderen speelden in de fabriek|Er waren geen machines|Kinderen gingen elke dag naar school|De foto toont kinderen die bij een machine werken: kinderarbeid.',
+ '2|Uit een advertentie van 1760: "Te koop op de plantage Rust en Werk: twaalf slaven, sterk en gezond."|Wat vertelt deze bron over de slavernij?|Mensen werden verkocht alsof ze spullen waren|Slaven waren vrij om te gaan|Plantages verkochten groente|Slavernij bestond niet in Suriname|Er worden mensen te koop aangeboden: dat is slavernij.',
+ '2|Een affiche uit 1919: een vrouw stopt een stembiljet in een stembus. Erboven staat: "Eindelijk!"|Wat viert dit affiche?|Dat vrouwen mochten stemmen|Het einde van de oorlog|De eerste trein|De komst van de televisie|In 1919 kregen vrouwen in Nederland kiesrecht.',
+ '2|Krantenbericht, 2 februari 1953: "Dijken bezweken. Honderden doden in Zeeland. Hulp onderweg."|Over welke gebeurtenis gaat dit bericht?|De watersnood|De Tweede Wereldoorlog|De Opstand|De aanleg van de Beemster|Dijken die bezwijken in Zeeland in 1953: de watersnood.',
+ '2|Een spotprent uit 1860 toont een dikke Nederlandse ambtenaar die op de rug van een Javaanse boer zit.|Wat bedoelt de tekenaar?|Dat Nederland Javaanse boeren uitbuitte|Dat Javanen sterk waren|Dat ambtenaren graag reisden|Dat Java een rijk land was|De ambtenaar laat zich dragen door de boer: de boer moet het werk doen en de ambtenaar profiteert.',
+ '3|Uit een toespraak van Hitler, 1933: "Er is maar één volk dat recht heeft op deze grond: het Duitse volk."|Welk kenmerk van het nationaalsocialisme zie je in deze bron?|Racisme: alleen het eigen volk zou rechten hebben|Democratie: iedereen mag meebeslissen|Liberalisme: zo min mogelijk overheid|Socialisme: gelijkheid voor arbeiders|Hitler zegt dat alleen het Duitse volk rechten heeft: dat is racistisch denken.',
+ '3|Uit de Verklaring van de rechten van de mens en de burger, Frankrijk 1789: "De mensen worden vrij en gelijk in rechten geboren."|Bij welk kenmerkend aspect past deze bron?|Het streven naar grondrechten in de Franse revolutie|Het streven van vorsten naar absolute macht|De opkomst van handel en steden|De Koude Oorlog|Vrijheid en gelijke rechten voor iedereen: de grondrechten van de Franse revolutie.',
+ '3|Uit een brief van Jan Pieterszoon Coen aan de Heren Zeventien, 1614: "Er kan geen handel zijn zonder oorlog, noch oorlog zonder handel."|Wat zegt Coen over de handel van de VOC?|Geweld hoorde voor hem bij de handel|De VOC wilde vreedzaam handelen|De VOC moest stoppen met handelen|Oorlog was slecht voor de handel|Coen vindt dat handel en oorlog samengaan.',
+ '3|Een Sovjet-affiche uit 1935 toont een glimlachende Stalin tussen blije arbeiders voor een nieuwe fabriek.|Met welk doel werd dit affiche gemaakt?|Propaganda: mensen moesten positief denken over Stalin|Om een fabriek te verkopen|Om kritiek op Stalin te geven|Om te laten zien hoe arm de arbeiders waren|Een vrolijk beeld van de leider om mensen te beïnvloeden is propaganda.',
+ '3|Statistiek: in 1960 woonden in Nederland ongeveer 1.000 mensen uit Turkije en Marokko, in 1980 ruim 200.000.|Welke ontwikkeling laat deze bron zien?|De komst van gastarbeiders en hun gezinnen|De dekolonisatie van Indonesië|De Europese eenwording|De watersnood|Het aantal steeg sterk door de komst van gastarbeiders en later hun gezinnen.',
+ '3|Uit een rede van Churchill, 1946: "Van Stettin aan de Oostzee tot Triëst aan de Adriatische Zee is een IJzeren Gordijn over Europa neergedaald."|Wat bedoelt Churchill?|Europa was verdeeld in een Oost- en een West-blok|Er werd een muur van ijzer gebouwd door heel Europa|De Oostzee was bevroren|Europa ging samenwerken|Het IJzeren Gordijn staat voor de scheiding tussen het communistische Oosten en het Westen.'
+];
+// ---------- primaire of secundaire bron: 'beschrijving|p of s' ----------
+const BRON_SOORT = [
+ 'Een Romeinse munt die bij Nijmegen is opgegraven|p','Een stenen bijl van 5000 jaar oud|p','Het dagboek van Anne Frank|p','Een foto van de bevrijding in mei 1945|p','De Nachtwacht van Rembrandt|p',
+ 'Een brief van Willem van Oranje uit 1572|p','Een krant van 2 februari 1953|p','Het reisverslag van een VOC-schipper uit 1620|p','Een affiche uit de verkiezingen van 1919|p','Een kaart uit de Atlas Maior van 1662|p',
+ 'Een tekening van een ridder in een middeleeuws boek|p','Een filmpje van de eerste televisie-uitzending|p',
+ 'Je geschiedenisboek over de Romeinen|s','Een documentaire uit 2020 over de Tweede Wereldoorlog|s','Een tekening in een kinderboek uit 2015 van hoe de hunebedden werden gebouwd|s',
+ 'Een website over de Gouden Eeuw, geschreven in 2022|s','Een spreekbeurt van een leerling over Karel de Grote|s','Een film uit 2019 over Michiel de Ruyter|s','Een nagebouwd Romeins fort in een museumpark|s','Een strip uit 1990 over de Opstand|s'
+];
+const BRON_MAKER = [
+ '1|Op een muurschildering in een kerk uit 1400 staat een heilige die een draak verslaat.|Waarom liet de kerk dit schilderen?|Om de gelovigen een les te leren over goed en kwaad|Om te laten zien hoe draken eruitzagen|Om de schilder beroemd te maken|Om de kerk te verkopen|Kerken gebruikten schilderingen om verhalen uit het geloof te vertellen.',
+ '1|Een portret van een rijke koopman in een mooie zwarte jas met een witte kraag, geschilderd in 1640.|Waarom liet de koopman dit portret maken?|Om te laten zien hoe rijk en belangrijk hij was|Om zijn jas te verkopen|Omdat de stadhouder dat verplicht stelde|Om een opstand te beginnen|Een duur portret liet zien dat je rijk en belangrijk was.',
+ '1|Een prent uit 1584 laat zien hoe Willem van Oranje wordt vermoord, met een engel die hem naar de hemel brengt.|Wat vond de maker van Willem van Oranje?|Hij zag Willem als een held|Hij was blij dat Willem dood was|Hij vond Willem een verrader|Hij kende Willem niet|De engel laat zien dat de maker Willem een goed mens vond.',
+ '1|Een Romeinse munt met het hoofd van keizer Augustus en de tekst "Augustus, zoon van een god".|Waarom liet de keizer dit op zijn munten zetten?|Iedereen die met de munt betaalde, moest zien hoe machtig hij was|Omdat er anders geen plaats was|Om de munt zwaarder te maken|Omdat hij de munt zelf maakte|Munten gingen door veel handen: een handige manier om je macht te laten zien.',
+ '1|Een monnik schrijft rond 800 in een kroniek: "Onze goede keizer Karel overwon de heidense Saksen, God zij dank."|Wat vond de monnik van Karel de Grote?|Hij vond Karel een goede, christelijke keizer|Hij vond Karel een slechte keizer|Hij was zelf een Saks|Hij had geen mening|Woorden als "onze goede keizer" en "God zij dank" laten zien dat hij aan Karels kant stond.',
+ '1|Een reclameplaat van de spoorwegen uit 1900 toont een snelle trein en blije reizigers: "Reis snel en veilig!"|Waarom moet je oppassen met deze bron?|Het is reclame: de maker wil dat je met de trein gaat|De trein bestond toen nog niet|Reizigers waren nooit blij|De plaat is te oud om te lezen|Reclame laat alleen de goede kanten zien.',
+ '2|Een Duitse krant in bezet Nederland, 1942: "De Duitse troepen beschermen Nederland tegen de vijand."|Waarom is deze bron eenzijdig?|De krant moest schrijven wat de Duitse bezetter wilde|De journalist was er niet bij|Het is een heel oude krant|De krant was voor kinderen|In bezet Nederland werden kranten gecontroleerd door de bezetter.',
+ '2|Een schilderij van een plantage in Suriname, gemaakt in opdracht van de plantage-eigenaar, met vrolijk dansende tot slaaf gemaakte mensen.|Waarom geeft dit schilderij geen eerlijk beeld?|De eigenaar wilde laten zien dat het goed ging op zijn plantage|De schilder kon niet goed schilderen|Er waren geen mensen op de plantage|Het schilderij is te klein|De opdrachtgever had er belang bij om de slavernij mooier voor te stellen dan hij was.',
+ '2|Een verkiezingsaffiche uit 1918 van een arbeiderspartij: "Stem op ons voor de achturige werkdag!"|Wat wilde de maker bereiken?|Dat mensen op de arbeiderspartij gingen stemmen|Dat mensen langer gingen werken|Dat de koning meer macht kreeg|Dat er minder fabrieken kwamen|Een verkiezingsaffiche is gemaakt om stemmen te winnen.',
+ '3|Een geschiedenisboek uit 1910 noemt de VOC "de trots van ons land" en zegt niets over geweld.|Hoe verklaar je deze kijk op de VOC?|De schrijver keek met de ideeën van zijn eigen tijd, waarin men trots was op de koloniën|De schrijver had alle bronnen gelezen|In 1910 wist niemand iets van de VOC|Het boek gaat over een andere VOC|Elke tijd kijkt anders naar het verleden; dat heet standplaatsgebondenheid.',
+ '3|Een Amerikaanse en een Russische krant schrijven in 1962 allebei over de Cubacrisis. Elk land geeft de ander de schuld.|Wat leer je hiervan over bronnen?|Je moet bronnen van beide kanten vergelijken|Kranten liegen altijd|Alleen de Amerikaanse krant is betrouwbaar|Kranten zijn geen bronnen|Door bronnen van verschillende kanten te vergelijken, krijg je een vollediger beeld.'
+];
+// ---------- feit of mening ----------
+const FEIT_MENING = [
+ 'Willem van Oranje werd in 1584 vermoord.|f','De Nachtwacht is het mooiste schilderij ooit gemaakt.|m','De VOC werd in 1602 opgericht.|f','Karel de Grote was de beste koning die er ooit was.|m','In 1953 braken in Zeeland de dijken door.|f',
+ 'De Romeinen waren slimmer dan de Germanen.|m','Op 1 juli 1863 werd de slavernij in Suriname afgeschaft.|f','Het was vroeger veel gezelliger dan nu.|m','Napoleon lijfde Nederland in 1810 in bij Frankrijk.|f','Ridders waren de dapperste mensen van de middeleeuwen.|m',
+ 'Anne Frank schreef een dagboek in het Achterhuis.|f','De Gouden Eeuw was de beste tijd voor iedereen in Nederland.|m','De eerste trein in Nederland reed tussen Amsterdam en Haarlem.|f','Hunebedden zijn saai om te bekijken.|m','In 1919 kregen vrouwen in Nederland kiesrecht.|f',
+ 'Thorbecke had gelijk dat de koning minder macht moest krijgen.|m','De Hanze was een samenwerking van handelssteden.|f','Erasmus was de wijste man van zijn tijd.|m'
+];
+const BRON_BETROUW = [
+ '2|Een leerling wil weten hoe kinderen in 1880 in fabrieken werkten. Welke bron is het meest bruikbaar?|Een verslag van een fabrieksinspecteur uit 1880|Een sprookjesboek uit 1880|Een foto van een moderne fabriek|Een folder van een pretpark|Het verslag is gemaakt in die tijd door iemand die het met eigen ogen zag.',
+ '2|Over de watersnood van 1953 zijn twee bronnen: een krantenbericht van 2 februari 1953 en een strip uit 2020. Welke is betrouwbaarder over wat er gebeurde?|Het krantenbericht van 1953|De strip uit 2020|Ze zijn even betrouwbaar|Geen van beide|Het krantenbericht is uit de tijd zelf, gemaakt door verslaggevers die erbij waren.',
+ '2|Een soldaat schrijft in 1916 een brief naar huis: "Het gaat prima hier, maak je geen zorgen." Waarom is dit misschien niet de hele waarheid?|Hij wilde zijn familie niet ongerust maken en brieven werden gecontroleerd|Soldaten konden niet schrijven|Het was echt heel gezellig in de loopgraven|Brieven kwamen nooit aan|Een maker kan redenen hebben om iets mooier te maken dan het was.',
+ '2|Iemand vertelt in 2020 aan zijn kleinkind over de bevrijding van 1945, toen hij zes jaar was. Waar moet je op letten?|Hij was toen jong en het is lang geleden, dus hij kan dingen vergeten of door elkaar halen|Ouderen vertellen altijd de waarheid|Hij was er niet bij|Het is een secundaire bron van een historicus|Herinneringen zijn waardevol, maar na 75 jaar kunnen ze veranderen.',
+ '2|Je wilt weten hoe een Romeins fort eruitzag. Welke bron helpt het meest?|De opgegraven fundering van een fort met een tekening van archeologen|Een tekenfilm over Romeinen|Een foto van een kasteel uit de middeleeuwen|Een Romeins kookboek|De resten van het fort zelf vertellen hoe het gebouwd was.',
+ '2|Twee kronieken beschrijven dezelfde veldslag. De ene zegt dat er 1000 vijanden waren, de andere 10.000. Wat doe je?|Andere bronnen zoeken en kijken wie de kronieken schreef|De hoogste aantal kiezen omdat dat spannender is|Allebei weggooien|De oudste altijd geloven|Bij tegenstrijdige bronnen zoek je meer bronnen en kijk je naar de makers.',
+ '3|Een historicus onderzoekt hoe Nederlanders in 1945 over de bevrijding dachten. Welke bron is het meest representatief?|Honderden dagboeken en brieven van gewone mensen uit 1945|Eén dagboek van een burgemeester|Een film uit 2015|Een interview met een kind van nu|Veel bronnen van verschillende mensen geven een representatief beeld.',
+ '3|Een bron is betrouwbaar als ... Welke aanvulling klopt?|de maker het zelf meemaakte en geen belang had om te overdrijven|hij heel oud is|hij in een museum ligt|hij mooi is gemaakt|Betrouwbaarheid hangt af van de maker, zijn kennis en zijn bedoeling.',
+ '3|Waarom is propaganda geen betrouwbare bron over hoe het echt was, maar wel een bruikbare bron?|Ze laat zien wat de makers wilden dat mensen dachten|Ze is altijd waar|Ze is gemaakt door historici|Ze is nooit bruikbaar|Propaganda vertelt niet hoe het echt was, maar wel wat de machthebbers wilden: dat kun je onderzoeken.'
+];
+const parseB = x => { const d=x.split('|'); return {b:+d[0],bron:d[1],vraag:d[2],goed:d[3],fout:d.slice(4,7),uitleg:d[7]} };
+const PI = BRON_INHOUD.map(parseB), PM = BRON_MAKER.map(parseB), PB = BRON_BETROUW.map(x=>{ const d=x.split('|'); return {b:+d[0],vraag:d[1],goed:d[2],fout:d.slice(3,6),uitleg:d[6]} });
+const binnenBand = (lijst,n) => { const b=band(n); const l=lijst.filter(x=>x.b===b); return l.length?l.concat(lijst.filter(x=>x.b===b-1)):lijst.filter(x=>x.b<b) };
+
+for(let n=1;n<=12;n++){
+  MC({id:`R${n}.inhoud`,niv:n,dom:'R',sub:'inhoud',naam:'Wat vertelt deze bron?',
+    uitleg:'Een bron is alles wat uit het verleden overgebleven is: voorwerpen, teksten, afbeeldingen. Lees of bekijk de bron goed en kijk alleen naar wat er echt staat of te zien is.',
+    maak:r=>{ const q=r.pick(binnenBand(PI,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:q.uitleg} } });
+  MC({id:`R${n}.soort`,niv:n,dom:'R',sub:'maker',naam:n<=4?'Uit die tijd of later gemaakt?':'Primaire en secundaire bronnen',flits:true,
+    uitleg:'Een bron uit de tijd zelf heet een primaire bron (een munt, een brief, een foto van toen). Iets wat later over het verleden is gemaakt, zoals je geschiedenisboek of een film van nu, is een secundaire bron.',
+    maak:r=>{ const [b,s]=r.pick(BRON_SOORT).split('|'); const p=s==='p';
+      return n<=4 ? {vraag:`<b>${b}</b>. Is deze bron gemaakt in de tijd zelf, of later?`,goed:p?'In de tijd zelf':'Later, over het verleden',fout:p?['Later, over het verleden','Dat kun je nooit weten']:['In de tijd zelf','Dat kun je nooit weten'],uitleg:p?'Deze bron is gemaakt in de tijd zelf.':'Deze bron is later gemaakt, over het verleden.'}
+        : {vraag:`<b>${b}</b>. Wat voor bron is dit?`,goed:p?'Een primaire bron':'Een secundaire bron',fout:p?['Een secundaire bron','Geen bron']:['Een primaire bron','Geen bron'],uitleg:p?'Gemaakt in de tijd zelf: een primaire bron.':'Later gemaakt over het verleden: een secundaire bron.'} } });
+  if(n>=2) MC({id:`R${n}.maker`,niv:n,dom:'R',sub:'maker',naam:'Wie maakte de bron, en waarom?',
+    uitleg:'Elke bron is door iemand gemaakt, met een bedoeling. Vraag je af: wie maakte dit, wanneer, en wat wilde de maker bereiken?',
+    maak:r=>{ const q=r.pick(binnenBand(PM,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:q.uitleg} } });
+  MC({id:`R${n}.feit`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Feit of mening?',flits:true,
+    uitleg:'Een feit kun je controleren: het is waar of niet waar. Een mening is wat iemand ervan vindt; daar kun je het mee oneens zijn. Woorden als mooiste, beste en saai wijzen vaak op een mening.',
+    maak:r=>{ const [z,s]=r.pick(FEIT_MENING).split('|'); const f=s==='f'; return {vraag:`<i>${z}</i><br>Is dit een feit of een mening?`,goed:f?'Een feit':'Een mening',fout:f?['Een mening','Allebei niet']:['Een feit','Allebei niet'],uitleg:f?'Dit kun je controleren in bronnen: een feit.':'Dit is wat iemand ervan vindt: een mening.'} } });
+  if(n>=5) MC({id:`R${n}.betrouwbaar`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Betrouwbaar en bruikbaar',
+    uitleg:'Betrouwbaar: kun je erop aan dat het klopt? Kijk naar de maker, of die erbij was en of die een reden had om te overdrijven. Bruikbaar: helpt de bron jou bij je vraag?',
+    maak:r=>{ const q=r.pick(binnenBand(PB,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} } });
+}
+
+// ---------- Verbanden ----------
+// oorzaak en gevolg: 'b|oorzaak|gevolg'
+const OORZAAK = [
+ '1|Mensen gingen landbouw bedrijven|ze gingen op één vaste plek wonen','1|De Romeinen wilden hun rijk beschermen|ze bouwden forten langs de Rijn','1|Monniken schreven boeken met de hand over|boeken waren zeldzaam en duur',
+ '1|Er kwam meer handel|steden groeiden','1|De boekdrukkunst werd uitgevonden|boeken werden goedkoper en meer mensen konden lezen','1|De Spaanse koning vervolgde protestanten en hief hoge belastingen|de Nederlanden kwamen in opstand',
+ '2|De VOC handelde in specerijen uit Azië|de Republiek werd rijk','2|Er werden fabrieken met stoommachines gebouwd|veel mensen trokken van het platteland naar de stad','2|Kinderen werkten lange dagen in fabrieken|Van Houten maakte een wet tegen kinderarbeid',
+ '2|Het Duitse leger bombardeerde Rotterdam in mei 1940|Nederland gaf zich over','2|De dijken waren te zwak bij een zware storm in 1953|de Deltawerken werden gebouwd','2|Fabrieken hadden in de jaren zestig te weinig arbeiders|er kwamen gastarbeiders naar Nederland',
+ '2|In 1959 werd bij Slochteren een enorme gasbel gevonden|bijna alle huizen gingen koken en stoken op aardgas','2|Napoleon lijfde Nederland in bij Frankrijk|iedereen moest een vaste achternaam hebben','2|Thorbecke schreef de grondwet van 1848|de koning kreeg minder macht',
+ '3|De beurskrach van 1929|miljoenen mensen werden werkloos in de economische wereldcrisis','3|Na de Tweede Wereldoorlog wilden Europese landen nooit meer oorlog|ze gingen economisch samenwerken','3|Japan bezette Nederlands-Indië in de Tweede Wereldoorlog|de onafhankelijkheidsbeweging werd sterker',
+ '3|De industrialisatie zorgde voor slechte omstandigheden voor arbeiders|er ontstonden vakbonden en socialistische partijen','3|Luther verspreidde zijn kritiek op de kerk met gedrukte pamfletten|zijn ideeën verspreidden zich snel door Europa','3|Vorsten wilden alle macht hebben|ze bouwden een eigen leger en bestuur op met ambtenaren',
+ '3|Europeanen zochten een zeeroute naar de specerijen in Azië|de Europese overzeese expansie begon'
+];
+const VERANDER = [
+ '1|Wat veranderde er toen jagers boeren werden?|Ze gingen op één plek wonen|Ze gingen in steden wonen|Ze gingen op reis naar Amerika|Er veranderde niets|Boeren moesten bij hun akkers en dieren blijven.',
+ '1|Wat bleef hetzelfde tussen de tijd van monniken en ridders en de tijd van steden en staten?|De meeste mensen bleven boer|Iedereen ging in de stad wonen|Er kwamen fabrieken|Iedereen kon lezen|Ook toen steden groeiden, woonden de meeste mensen nog op het platteland.',
+ '1|Hoe veranderde het reizen door de eerste trein in 1839?|Reizen ging veel sneller|Reizen werd langzamer|Mensen gingen niet meer reizen|Er kwamen meer paarden|De trein was veel sneller dan de trekschuit of de koets.',
+ '1|Wat veranderde er toen de Romeinen in Nederland kwamen?|Er kwamen stenen gebouwen, wegen en forten|Er kwamen fabrieken|Iedereen werd christen|Er kwam televisie|De Romeinen bouwden in steen; daarvoor woonden mensen in houten boerderijen.',
+ '1|Wat veranderde er door de boekdrukkunst?|Boeken werden goedkoper en sneller gemaakt|Monniken gingen meer boeken overschrijven|Niemand las nog boeken|Boeken werden alleen nog van perkament|Met losse letters kon je in korte tijd veel boeken drukken.',
+ '1|Wat bleef in Nederland al eeuwenlang hetzelfde?|Mensen moesten zich beschermen tegen het water|Mensen woonden in hunebedden|Iedereen was ridder|Er was altijd een keizer|Van terpen en dijken tot de Deltawerken: de strijd tegen het water loopt door de hele geschiedenis.',
+ '2|Wat veranderde er door de grondwet van 1848?|Het parlement kreeg meer macht en de koning minder|De koning kreeg alle macht|Iedereen mocht stemmen|Nederland werd een republiek|De ministers werden verantwoordelijk, niet meer de koning.',
+ '2|Wat veranderde er in de jaren zestig in de huiskamer?|Bijna iedereen kreeg een televisie|Iedereen kreeg een computer|Er kwamen open haarden|Mensen gingen in hunebedden wonen|In de jaren zestig stond in bijna elke huiskamer een tv.',
+ '2|Wat veranderde er voor vrouwen in 1919?|Ze mochten stemmen|Ze mochten voor het eerst werken|Ze mochten voor het eerst trouwen|Er veranderde niets|In 1919 kregen vrouwen kiesrecht.',
+ '2|Na 1863 was de slavernij in Suriname afgeschaft. Wat bleef nog tien jaar hetzelfde?|De vrijgemaakte mensen moesten nog tien jaar op de plantages werken (Staatstoezicht)|Ze mochten meteen gaan waar ze wilden|Ze kregen land van de regering|Ze gingen allemaal naar Nederland|Tot 1873 moesten zij onder Staatstoezicht verplicht doorwerken.',
+ '3|Welke verandering hoort bij de industriële revolutie?|Van handwerk thuis naar machines in fabrieken|Van fabrieken naar handwerk|Van steden naar jagen en verzamelen|Van democratie naar absolutisme|Machines namen het werk over en de productie verhuisde naar fabrieken.',
+ '3|Wat is een voorbeeld van continuïteit (iets wat bleef) in de Republiek na de Opstand?|De gewesten en steden hielden hun eigen rechten en bestuur|Er kwam een absolute koning|Iedereen werd katholiek|De handel stopte|De steden en gewesten behielden hun oude rechten, ook zonder koning.',
+ '3|Hoe veranderde de positie van Nederland in de wereld na de dekolonisatie?|Nederland verloor zijn grote koloniën en richtte zich meer op Europa|Nederland kreeg meer koloniën|Nederland werd een wereldmacht|Er veranderde niets|Na Indonesië (1949) en Suriname (1975) richtte Nederland zich meer op Europa.'
+];
+const HEDEN = [
+ '1|In veel steden staat nog een stadsmuur of een stadspoort. Uit welke tijd komen die meestal?|De tijd van steden en staten|De tijd van jagers en boeren|De tijd van televisie en computer|De tijd van de wereldoorlogen|Steden bouwden muren in de middeleeuwen, vooral in de tijd van steden en staten.',
+ '1|Waarom heten veel plaatsen in Nederland bijvoorbeeld "Utrecht" of "Nijmegen"?|Die namen komen van Romeinse forten en nederzettingen|Die namen zijn in 2000 bedacht|Ze zijn genoemd naar voetballers|Ze komen van de VOC|Utrecht (Traiectum) en Nijmegen (Noviomagus) waren Romeinse plaatsen.',
+ '1|Welk lied herinnert nog steeds aan Willem van Oranje?|Het Wilhelmus|Hebban olla vogala|Lang zal ze leven|Sinterklaasliedjes|Het Wilhelmus is ons volkslied en gaat over Willem van Oranje.',
+ '1|Waarom zijn de Deltawerken nu nog belangrijk?|Ze beschermen Zeeland en Zuid-Holland tegen de zee|Ze maken stroom voor heel Europa|Ze zijn gebouwd door de Romeinen|Er rijden treinen over|Sinds de watersnood van 1953 beschermen ze het land tegen overstromingen.',
+ '2|Wat herdenken we op 4 mei?|De mensen die zijn omgekomen in oorlogen sinds de Tweede Wereldoorlog|Het einde van de slavernij|De verjaardag van de koning|De watersnood van 1953|Op 4 mei is de Nationale Dodenherdenking.',
+ '2|Waarom wordt Keti Koti op 1 juli gevierd?|Het herdenkt en viert het einde van de slavernij in 1863|Het is de verjaardag van de koning|Het viert de komst van de televisie|Het herdenkt de watersnood|Op 1 juli 1863 werd de slavernij in Suriname en op de Antillen afgeschaft.',
+ '2|Waarom heet een vliegveld bij Amsterdam Schiphol en ligt het onder zeeniveau?|Het ligt in de drooggemalen Haarlemmermeer|Het is gebouwd door de Romeinen|Er stond vroeger een kasteel|Het ligt op een berg|Net als de Beemster werd de Haarlemmermeer drooggemalen; daar ligt nu Schiphol.',
+ '2|Waarom spreken veel mensen in Suriname Nederlands?|Suriname was lang een Nederlandse kolonie|Het is een Europees land|Ze leerden het via de televisie|Het is toeval|Door de koloniale geschiedenis is Nederlands de officiële taal van Suriname.',
+ '3|Waarom wordt er nu gediscussieerd over standbeelden van bijvoorbeeld J.P. Coen?|Hij wordt geëerd, maar was verantwoordelijk voor veel geweld in Azië|Hij was een voetballer|Het standbeeld is te klein|Hij heeft nooit bestaan|Mensen geven verschillende betekenissen aan het verleden; daarover gaat de discussie.',
+ '3|Waarom heeft Nederland nu nog een koning, maar beslist het parlement?|Sinds 1848 is Nederland een constitutionele monarchie met parlementaire democratie|De koning heeft alle macht|Het parlement is in 2000 bedacht|Er is geen koning meer|De grondwet van 1848 legde de basis: de koning is onschendbaar, de ministers zijn verantwoordelijk.',
+ '3|Welke ontwikkeling uit het verleden verklaart dat Nederland nu een veelkleurige samenleving is?|Migratie uit de koloniën en van gastarbeiders na 1945|De komst van de Romeinen|Het hofstelsel|De boekdrukkunst|Mensen uit Indonesië, Suriname, de Antillen en gastarbeiders en hun gezinnen vestigden zich in Nederland.'
+];
+const PO = OORZAAK.map(x=>{ const [b,o,g]=x.split('|'); return {b:+b,o,g} });
+const PV = VERANDER.map(x=>{ const d=x.split('|'); return {b:+d[0],vraag:d[1],goed:d[2],fout:d.slice(3,6),uitleg:d[6]} });
+const PH = HEDEN.map(x=>{ const d=x.split('|'); return {b:+d[0],vraag:d[1],goed:d[2],fout:d.slice(3,6),uitleg:d[6]} });
+for(let n=1;n<=12;n++){
+  const po=binnenBand(PO,n);
+  MC({id:`V${n}.oorzaak`,niv:n,dom:'V',sub:'oorzaak',naam:'Oorzaak en gevolg',
+    uitleg:'Een oorzaak is de reden waarom iets gebeurt. Een gevolg is wat er daardoor gebeurt. Test het met het woord "daardoor": oorzaak, daardoor gevolg.',
+    maak:r=>{ const q=r.pick(po), ander=PO.filter(x=>x!==q); return r.ja() ? {vraag:`<i>${q.o}.</i><br>Wat was daarvan een <b>gevolg</b>?`,goed:Cap(q.g),fout:ander.map(x=>Cap(x.g)),uitleg:`${q.o}. Daardoor ${q.g}.`}
+      : {vraag:`<i>${Cap(q.g)}.</i><br>Wat was daarvan de <b>oorzaak</b>?`,goed:q.o,fout:ander.map(x=>x.o),uitleg:`${q.o}. Daardoor ${q.g}.`} },
+    koppel:(v,r)=>{ const ks=r.shuffle(po).slice(0,4); return {vraag:'Koppel elke oorzaak aan het gevolg.',paren:ks.map(x=>[x.o,Cap(x.g)])} } });
+  MC({id:`V${n}.verandering`,niv:n,dom:'V',sub:'verandering',naam:'Wat veranderde er en wat bleef hetzelfde?',
+    uitleg:'Geschiedenis gaat over verandering: wat was anders dan ervoor? Maar ook over continuïteit: wat bleef hetzelfde? Vergelijk steeds het "voor" en het "na".',
+    maak:r=>{ const q=r.pick(binnenBand(PV,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} } });
+  MC({id:`V${n}.heden`,niv:n,dom:'V',sub:'nu',naam:'Het verleden in het heden',
+    uitleg:'Het verleden zie je overal terug: in plaatsnamen, gebouwen, feestdagen, onze taal en onze wetten. En mensen kijken soms verschillend naar hetzelfde verleden.',
+    maak:r=>{ const q=r.pick(binnenBand(PH,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} } });
+}
+
+// ===== Taaldidactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
+// Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij taal is dat de regel of de
+// strategie: na een fout op trede 3 staat bij de volgende opgave van dat leerdoel de regel er meteen bij
+// (expliciete instructie + direct toepassen). Alleen bij oefenen, niet in toetsen.
+function modelSteun(it){
+  try{
+    if(!SES||SES.soort!=='oefen'||it.trede!==3||it.bron==='spiegel') return '';
+    const x=ldS(it.ld); if(!(x.frij>=1)) return '';
+    return `<div class="uitlegblok modelsteun"><span class="eyebrow">Vorige keer ging het mis · denk aan de regel</span><p>${LD[it.ld].uitleg}</p></div>`;
+  }catch(e){ return '' }
+}
+// Leerdoelen waarbij snelheid ertoe doet (automatiseren): woorden vlot lezen en veelvoorkomende werkwoordvormen.
+const AUTOMATISEREN = [];
+function didactiekLabels(){ LDS.forEach(ld=>{ if(AUTOMATISEREN.includes(ld.id)||ld.auto) ld.auto=true }) }
+// ----- regelkaart (Protocol Leesproblemen en Dyslexie: spellingregels als hulpmiddel). Aan te zetten bij Account. -----
+// Alleen bij oefenen; in toetsen niet. Gebruik wordt bij de opgave bewaard.
+const REGELKAART = {
+  klanken:['Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).','Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.','Aan het eind van een woord hoor je /t/ of /p/, maar soms schrijf je d of b: hond (honden), krab (krabben). Maak het woord langer.'],
+  regels:['Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.','Korte klank in een gesloten klankgroep: medeklinker dubbel als er een klinker volgt: bak-ken, pet-ten.','ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.','-ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).'],
+  werkwoorden:['Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (loop jij, word je).','Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in \'t kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.','Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisde gezin.','Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).'],
+  leestekens:['Hoofdletter: aan het begin van een zin, bij namen van mensen, plaatsen, landen, dagen? Nee: dagen en maanden met kleine letter.','Punt aan het eind van een mededeling, vraagteken bij een vraag, uitroepteken bij een uitroep of bevel.','Komma tussen twee hoofdzinnen of tussen een bijzin en een hoofdzin; bij een opsomming tussen de delen (niet voor "en").','Aanhalingstekens om wat iemand letterlijk zegt: Ze zei: "Ik kom morgen."'],
+  leenwoorden:['Meervoud op -s na een lange klinker aan het eind: auto\'s, pyjama\'s (met apostrof). Na een stomme e geen apostrof: tafels.','Trema als twee klinkers apart klinken: ruïne, geïnteresseerd.','Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (zonnebril, koninginnedag) of als er geen meervoud is (rijstebrij). Twijfel? Kijk op woordenlijst.org.'],
+  letterlijk:['Lees eerst de vraag. Zoek in de tekst het stuk waar het over gaat. Lees dat stuk nog eens precies.'],
+  afleiden:['Het staat er niet letterlijk. Zoek aanwijzingen in de tekst en combineer ze met wat je al weet.'],
+  hoofdzaak:['Onderwerp = waar gaat de tekst over (een paar woorden). Hoofdgedachte = wat is het belangrijkste dat de schrijver erover zegt (een hele zin).','Kijk naar titel, eerste en laatste alinea en de kernzinnen (vaak de eerste zin van een alinea).'],
+  verbanden:['Verwijswoorden (hij, die, dat, dit, daar, deze) verwijzen naar iets wat eerder genoemd is. Zoek terug.','Signaalwoorden: opsomming (ook, bovendien), tegenstelling (maar, echter), oorzaak-gevolg (daardoor, doordat), reden (want, omdat), conclusie (dus, kortom), voorbeeld (bijvoorbeeld).'],
+  kritisch:['Feit = te controleren. Mening = wat iemand vindt (vaak met: vind, denk, mooi, beter, moeten).','Standpunt = de mening die de schrijver verdedigt. Argument = de reden waarom.','Tekstdoel: informeren, overtuigen, amuseren of aanzetten tot handelen (instrueren).'],
+  fictie:['Personage, plaats en tijd: wie, waar, wanneer? Verhaalopbouw: begin, probleem, hoogtepunt, afloop.','Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.','Thema = abstract (rouw, vriendschap). Motief = terugkerend element. Stijlmiddelen: vergelijking (als), metafoor (zonder als), personificatie.'],
+  zinsbouw:['Een zin begint met een hoofdletter en eindigt met een punt, vraagteken of uitroepteken.','Hoofdzin: kan alleen staan. Bijzin: begint vaak met een voegwoord (omdat, als, dat, die) en de persoonsvorm staat achteraan.'],
+  woordsoorten:['Zelfstandig naamwoord: de/het ervoor. Werkwoord: wat je doet of wat er gebeurt. Bijvoeglijk naamwoord: zegt iets over een zelfstandig naamwoord (het rode huis).','Lidwoorden: de, het, een. Voornaamwoorden: ik, jij, mijn, die, dat, deze.'],
+  zinsdelen:['Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).','Onderwerp: wie of wat + persoonsvorm? Lijdend voorwerp: wie of wat + gezegde + onderwerp? Meewerkend voorwerp: aan/voor wie?'],
+  formuleren:['Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.','Verwijzing: "die" bij de-woorden en meervoud, "dat" bij het-woorden. "Hun" alleen als bezit of meewerkend voorwerp, nooit als onderwerp.'],
+  schrijven:['Plan: voor wie schrijf je (publiek), waarom (doel), wat (inhoud), in welke volgorde (opbouw)?','Een alinea = één deelonderwerp. Vaak begint hij met een kernzin.'],
+};
+function regelkaartKnop(it){
+  if(!S.regelkaart||!SES||SES.soort!=='oefen'||!REGELKAART[it.sub]) return '';
+  return `<button class="rmknop" onclick="toonRegelkaart()" title="Regelkaart">📋 Regelkaart</button>`;
+}
+function toonRegelkaart(){
+  const el=$('#rekenmachine'); if(!el) return; if(!el.hidden&&el.dataset.soort==='rk'){ el.hidden=true; return }
+  const it=Q&&Q.it; if(!it) return; it.rkGebruikt=true;
+  el.dataset.soort='rk'; el.hidden=false;
+  el.innerHTML=`<div class="kaart tafelkaart regelkaart"><div class="mkop"><b>Regelkaart · ${esc(subVan(it.dom,it.sub).naam)}</b><button class="mdicht" onclick="$('#rekenmachine').hidden=true" aria-label="Sluiten">✕</button></div><ul>${REGELKAART[it.sub].map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
+}
+function zetRegelkaart(aan){ S.regelkaart=aan; bewaar(); melding(aan?'De regelkaart staat aan bij het oefenen.':'De regelkaart staat uit.'); if(scherm==='account') go('account') }
+// ----- docent: vastgelopen, opdrachten, hulpmiddelen -----
+function docentExtraHtml(){
+  const op=Object.entries(S.opdr||{}); const opd=op.length?`<p class="klein"><b>Opdrachten:</b> ${op.map(([k,v])=>`${v.g} van ${v.n} goed (${datumKort(v.u)})`).join(' · ')}</p>`:'';
+  const vast=S.vast&&Object.keys(S.vast).length?`<p class="klein"><b>Vastgelopen op:</b> ${Object.entries(S.vast).map(([n,t])=>`Niveau ${n} (${datumKort(t)})`).join(', ')}</p>`:'';
+  const hulp=(S.regelkaart||S.rustig)?`<p class="klein"><b>Hulpmiddelen aan:</b> ${[S.regelkaart?'regelkaart':'',S.rustig?'rustige modus (50% extra tijd bij oefentoetsen)':''].filter(x=>x).join(', ')}</p>`:'';
+  const zwak=LDS.filter(l=>l.niv===S.niv&&ldS(l.id).n>0&&ldS(l.id).b<50);
+  const per={}; zwak.forEach(l=>{ per[l.dom]=(per[l.dom]||0)+1 });
+  const tip=zwak.length?`<p class="klein"><b>Lastige leerdoelen op dit niveau:</b> ${Object.entries(per).map(([k,v])=>`${DOM[k].kort} ${v}`).join(' · ')}.${per.L>=2?' Tip: modelleer hardop hoe je een leesvraag aanpakt (vraag lezen, terugzoeken, aanwijzingen combineren).':''}${per.S>=2?' Tip: herhaal kort de regel of het stappenplan en laat 5 woorden direct toepassen.':''}</p>`:'';
+  return tip+opd+vast+hulp;
+}
+didactiekLabels();
+
+// ===== Opdracht van de docent: een leerdoel, domein of niveau klaarzetten voor de klas, met einddatum =====
+// De opdracht komt via de klasinstelling van de server mee (S.klasinst.opdracht). De leerling ziet hem bovenaan
+// het dashboard tot en met de einddatum; de voortgang staat in S.opdr (zichtbaar in het leerlingdetail van de docent).
+function opdrachtNu(){
+  const o=S&&S.klasinst&&S.klasinst.opdracht; if(!o||!o.niv) return null;
+  if(o.tot&&vandaag()>o.tot) return null;
+  if(o.ld&&!LD[o.ld]) return null;
+  return o;
+}
+const opdrachtSleutel = o => String(o.gemaakt||o.titel);
+function opdrachtVoortgang(o){ return (S.opdr||{})[opdrachtSleutel(o)]||{n:0,g:0} }
+function opdrachtKaart(){
+  const o=opdrachtNu(); if(!o) return '';
+  const v=opdrachtVoortgang(o); const klaar=v.n>=o.n;
+  return `<div class="kaart opdracht"><span class="eyebrow" style="color:var(--knop)">Opdracht van je docent${o.tot?' · tot en met '+new Date(o.tot+'T12:00').toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'}):''}</span>
+    <h3 style="margin:6px 0">${esc(o.titel)}</h3><p class="zacht klein">${klaar?`Klaar: ${v.g} van de ${v.n} goed.`:`${Math.min(v.n,o.n)} van de ${o.n} opgaven gemaakt.`}</p>
+    <button class="knop ${klaar?'zacht':''}" onclick="startOpdracht()">${klaar?'Nog een keer oefenen':v.n?'Verder met de opdracht':'Start de opdracht'}</button></div>`;
+}
+function startOpdracht(){
+  const o=opdrachtNu(); if(!o) return go('home');
+  const modus=o.ld?'ld':o.dom?'domein':'slim';
+  startOefen({modus,niv:o.niv,dom:o.dom,ld:o.ld,opdracht:opdrachtSleutel(o),n:o.n});
+}
+// na elke oefensessie: telt de sessie mee voor de opdracht?
+function opdrachtBijwerken(){
+  if(!SES||!SES.ctx||!SES.ctx.opdracht) return;
+  const k=SES.ctx.opdracht; const oud=(S.opdr||{})[k]||{n:0,g:0};
+  S.opdr=Object.assign({},S.opdr||{},{[k]:{n:oud.n+SES.res.length,g:oud.g+SES.res.filter(x=>x).length,u:Date.now()}});
+  bewaar();
+}
+
+// ===== Schermen voor de leerling =====
+// Paginakoppen: geen foto's meer (huisstijl Op Niveau: nachtblauwe banner, geen externe verbinding met een fotodienst).
+// foto(k) bestaat nog zodat oude aanroepen blijven werken; de kleur komt uit .foto in huisstijl-app.css.
+const foto=()=>'';
+const VOET=()=>`<footer class="voettekst"><div class="in"><b>Geschiedenis op <span class="o">Niveau</span></b><span>De tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
+
+let scherm='welkom', param={};
+function go(naam,p={}){
+  if(typeof gezinBlok==='function') naam=gezinBlok(naam);   // ouderabonnement verlopen: alleen het pauzescherm
+  if(naam!=='quiz') oefenActief=false;
+  try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
+  scherm=naam; param=p; document.body.dataset.scherm=naam;
+  { const n=(naam==='quiz'&&typeof Q!=='undefined'&&Q&&Q.it)?Q.it.niv:(S&&S.niv)||0; document.body.dataset.fase=!n?'':n<=2?'jong':n<=4?'midden':n<=6?'po':'vo' }   // vormgeving past zich aan het niveau aan
+  const f=SCHERMEN[naam]||SCHERMEN.home; $('#app').innerHTML=f(p); menu(); profiel(); window.scrollTo(0,0);
+  if(naam==='quiz') naRender();
+  try{ toegankelijk($('#app')) }catch(e){}
+}
+// Toegankelijkheid na elke render: figuren krijgen een tekstalternatief (de teksten en getallen uit de figuur),
+// feedback wordt voorgelezen door schermlezers (aria-live), invoervakken en icoonknoppen krijgen een naam.
+function figuurLabel(svg){
+  if(svg.getAttribute('aria-label')||svg.getAttribute('aria-hidden')==='true') return;
+  const t=[...svg.querySelectorAll('text')].map(x=>x.textContent.trim()).filter(Boolean);
+  svg.setAttribute('role','img'); svg.setAttribute('aria-label',t.length?'Figuur met de teksten: '+t.slice(0,30).join(', '):'Figuur bij de opgave');
+}
+function toegankelijk(root){
+  if(!root) return;
+  $$('.figuur svg, .model svg',root).forEach(figuurLabel);
+  const fb=$('#qfb',root); if(fb){ fb.setAttribute('aria-live','polite'); fb.setAttribute('role','status') }
+  $$('input:not([aria-label]):not([id^="r"]), select:not([aria-label]), textarea:not([aria-label])',root).forEach(x=>{ if(!x.labels||!x.labels.length) x.setAttribute('aria-label',x.id==='antw'?'Jouw antwoord':x.id==='eenh'?'Eenheid':x.placeholder||'Invulvak') });
+  $$('button',root).forEach(b=>{ if(!b.getAttribute('aria-label')&&b.title&&!/[A-Za-z]{3}/.test(b.textContent)) b.setAttribute('aria-label',b.title) });
+}
+function menu(){
+  const m=$('#menu'); if(!m) return;
+  if(!S||!S.naam||!S.niv){ m.innerHTML=''; return }
+  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']];
+  if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
+  m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
+    `<button onclick="go('docentLogin')" style="margin-left:auto">Docent</button>`;
+}
+function profiel(){
+  const p=$('#profiel'); if(!p) return;
+  if(!S||!S.naam){ p.innerHTML=`<a class="vpnavlink" href="https://taalenrekenenopniveau.nl/">Voor ouders</a>${['inloggen','docentLogin','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen</a>`}`; return }
+  p.innerHTML=`<span id="syncStatus">${syncLabel()}</span><button class="profiel" onclick="go('account')"><span class="avatar">${esc(S.naam.trim()[0]||'?').toUpperCase()}</span><span>${esc(S.naam.split(' ')[0])}${S.niv?' · Niveau '+S.niv:''}</span></button>`;
+}
+function melding(t,ms=3500){ const d=document.createElement('div'); d.className='melding'; d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(),ms) }
+const balk=(b,k)=>`<div class="balk"><i style="width:${Math.max(0,Math.min(100,b))}%;${k?`background:${k}`:''}"></i></div>`;
+
+// ---------- account ----------
+function klasSelect(id,gekozen=''){ const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
+  return `<select id="${id}"><option value="" disabled ${gekozen?'':'selected'}>Kies…</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
+async function nieuwAccount(){
+  const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
+  if(!KLASSEN.includes(klas)){ melding('Kies je groep of klas.'); return }
+  if(naam.length<3||!naam.includes(' ')){ melding('Vul je voor- én achternaam in.'); return }
+  const inschrijfcode=($('#wCode')&&$('#wCode').value||'').trim();
+  if(serverModus()&&inschrijfcode.length<6){ melding('Vul de inschrijfcode in. Die krijg je van je leerkracht of via Contact onderaan de pagina.'); return }
+  const btn=$('#wMaak'); btn.disabled=true; btn.textContent='Bezig…';
+  S=nieuweStaat(); S.naam=naam; S.klas=klas;
+  if(serverModus()){
+    try{ const j=await api('nieuw2',{naam,klas,inschrijfcode}); S.id=j.id; S.code=j.code; S.klasinst=j.klasinst; bewaar(false); go('code'); return }
+    catch(e){ btn.disabled=false; btn.textContent='Account maken'; melding('Account maken lukte niet: '+esc(e.message)+'. Controleer je internet.'); S=null; return }
+  }
+  S.id='LOKAAL-'+Math.random().toString(36).slice(2,6).toUpperCase(); bewaar(false); go('instapIntro');
+}
+// demo: proberen zonder account, er gaat niets naar de server
+function demoStart(){ S=nieuweStaat(); Object.assign(S,{id:'DEMO-'+Math.random().toString(36).slice(2,6).toUpperCase(),code:'DEMO',naam:'Demo',klas:'groep 7',demo:true}); bewaar(false); melding('Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.',7000); go('instapIntro');
+}
+async function herstelAccount(){
+  const id=$('#hId').value.trim().toUpperCase(), code=$('#hCode').value.trim();
+  if(!id||code.length!==6){ melding('Vul je leerling-ID en je herstelcode van 6 cijfers in.'); return }
+  try{ const j=await api('herstel2',{id,code}); S=Object.assign(nieuweStaat(),migreer(j.staat)); S.id=id; S.code=code; S.klasinst=j.klasinst; bewaar(false); melding('Welkom terug, '+esc(S.naam.split(' ')[0])+'!'); go(S.niv?'home':'instapIntro') }
+  catch(e){ melding(esc(e.message)) }
+}
+function kiesKlas(){ const k=$('#kKlas').value; if(!KLASSEN.includes(k)){ melding('Kies je groep of klas.'); return } S.klas=k; S.klasU=Date.now(); bewaar(); go(S.niv?'home':'instapIntro') }
+function uitloggen(){ if(!confirm(S&&S.gezin?'Weet je zeker dat je dit apparaat wilt ontkoppelen? Je voortgang blijft bewaard; met een nieuwe koppelcode van je ouder ga je verder.':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
+
+const SCHERMEN = {
+// welkom (voorpagina) en inloggen staan in voorpagina.js
+code(){
+  return `<div class="wrap" style="max-width:560px"><div class="kaart mid"><div class="groot">🔐</div>
+   <h2 style="margin-top:0">Bewaar deze gegevens goed</h2><p>Hiermee haal je je voortgang terug op een andere iPad of als de app gewist is. <b>Maak nu een screenshot.</b></p>
+   <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id)}</div>
+   <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code)}</div>
+   <p class="zacht" style="font-size:14px">Je vindt ze later ook onder Account. Je docent kan ze ook opzoeken.</p>
+   <div class="voet" style="justify-content:center"><button class="knop" onclick="go(S.niv?'home':'instapIntro')">Ik heb een screenshot gemaakt</button></div></div></div>`;
+},
+instapIntro(){
+  const opnieuw=!!S.plaatsing;
+  return `<section class="foto paginakop" style="${foto('instap')};border-radius:0;min-height:260px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Instaptoets</span><h1>${opnieuw?'Instaptoets opnieuw maken':'Eerst kijken wat je al kunt'}</h1></div></section>
+   <div class="wrap smal"><div class="kaart">
+   <p>Deze toets bepaalt op welk niveau je begint. Je krijgt ${INSTAP_N} opgaven uit de zes domeinen: <b>Tijd</b>, <b>Tijdvakken</b>, <b>Canon</b>, <b>Begrippen</b>, <b>Bronnen</b> en <b>Verbanden</b>. Je begint op het niveau van je klas. Na elke fout krijg je een opgave van een niveau lager, na twee goede antwoorden achter elkaar een niveau hoger. Zo vinden we precies jouw niveau.</p>
+   <ul class="lijst"><li>Het duurt ongeveer 20 minuten.</li><li>Je krijgt tijdens de toets nog geen uitleg. Dat komt daarna, bij het oefenen.</li><li>Kies bij elk antwoord <b>Zeker (!)</b> of <b>Gok (?)</b>. Wees eerlijk: een goed gegokt antwoord telt maar half, zo kom je niet te hoog uit.</li><li>Lees elke vraag en elke tekst rustig. Bij een dictee hoor je het woord met 🔊.</li></ul>
+   ${opnieuw?'<p class="zacht">Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.</p>':''}
+   <div class="voet"><button class="knop groot" onclick="startInstap()">Start de instaptoets</button></div></div></div>`;
+},
+home(){
+  if(!S.niv) return SCHERMEN.instapIntro();
+  const n=S.niv, N=NIVEAUS[n-1]; const totaal=nivB(n);
+  const due=fbDue().length, open=fbOpen().length, zf=fbOpen().filter(([k,f])=>f.zf).length;
+  const omlaagNu = S.omlaagMelding; if(omlaagNu){ S.omlaagMelding=false; bewaar(false) }
+  const domKaart=d=>{ const b=domB(n,d.id), st=domStatus(n,d.id), med=medaille(b), ap=aandachtspunten(n,d.id);
+    return `<div class="domkaart" style="--k:${d.k}"><div class="dkkop"><h3>${esc(d.naam)} <span>${b}%</span></h3>${med?`<span class="med" title="${med.n}">${med.e}</span>`:''}</div>
+      <div class="dkbody">${donutSvg(b,d.k)}<div><small class="ap">Aandachtspunten</small>${ap.length?`<ul class="aplijst">${ap.map(x=>`<li><button onclick="startOefen({modus:'sub',dom:'${d.id}',sub:'${x.s.id}'})">${esc(x.s.naam)}</button></li>`).join('')}</ul>`:`<p class="zacht klein">${st==='beheerst'?'Dit domein is beheerst.':'Geen: alles staat op zilver.'}</p>`}
+      ${st==='check'?'<span class="status check">Klaar voor de check</span>':st==='herkansing'?'<span class="status herk">Terug naar oefenen</span>':''}</div></div>
+      <div class="dkvoet"><button class="knop klein" style="background:color-mix(in srgb,${d.k} 70%,#000)" onclick="go('domein',{dom:'${d.id}'})">Bekijk je voortgang</button><button class="knop zacht klein" onclick="startOefen({modus:'domein',dom:'${d.id}'})">Oefen</button></div></div>` };
+  const toets = S.diplomas[n] ? `<p>Je hebt de niveautoets van Niveau ${n} gehaald. 🎓</p>` :
+    toetsOpen(n) ? `<p>Alle domeinen staan op 80% of hoger. Je mag de niveautoets van Niveau ${n} maken.</p><button class="knop vol" onclick="go('toetsIntro',{niv:${n}})">Start de niveautoets</button>` :
+    `<p class="zacht klein">De niveautoets van Niveau ${n} gaat open als alle zes domeinen op 80% staan.</p>${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(n,d.id),d.k)}<b>${domB(n,d.id)}%</b></div>`).join('')}`;
+  return `<section class="foto niveaukop" style="${foto('start',1800)}"><div class="in">
+     <div><span class="eyebrow">Niveau ${n} · ${esc(N.ref)}</span><h1>${esc(N.titel)}</h1><p>${esc(N.sub)}</p>
+     <div class="ladder">${NIVEAUS.map(x=>`<span class="${x.n<n||S.diplomas[x.n]?'af':x.n===n?'nu':''}" title="Niveau ${x.n}">${S.diplomas[x.n]?'✓':x.n}</span>`).join('')}</div></div>
+     <button class="knop groot" onclick="startOefen({modus:'slim'})">Verder oefenen</button></div></section>
+   <div class="wrap">
+   ${omlaagNu?`<div class="kaart melden"><b>We zijn een niveau teruggegaan.</b> De laatste opgaven op Niveau ${n+1} gingen nog lastig. Op Niveau ${n} maak je de basis eerst sterker. Haal de niveautoets van Niveau ${n} en je gaat weer omhoog.</div>`:''}
+   ${opdrachtKaart()}
+   ${tijdlijnKaart()}
+   <div class="gotdash">
+    <aside class="kaart totaal"><h3 class="kaartkop">Totaaloverzicht</h3>
+      ${ringenSvg(DOMEINEN.map(d=>({b:domB(n,d.id),k:d.k})),totaal+'%')}
+      <div class="legenda">${DOMEINEN.map(d=>`<span><i style="background:${d.k}"></i>${d.kort} ${domB(n,d.id)}%</span>`).join('')}</div>
+      <div class="cijfers"><div><span class="getal">${S.aantal||0}</span><small>opgaven</small></div><div><span class="getal">${Object.keys(S.diplomas).length}</span><small>toetsen gehaald</small></div><div><span class="getal">${Math.round((S.tijd||0)/60)}</span><small>minuten</small></div></div>
+    </aside>
+    <div class="domgrid">${DOMEINEN.map(domKaart).join('')}</div>
+    <aside class="rechterkol">
+      ${weekKaart()}
+      <div class="kaart"><h3 class="kaartkop">Verder werken</h3>
+        <button class="verder" onclick="startOefen({modus:'slim'})"><b>Slim oefenen</b><small>10 opgaven, precies op wat je nodig hebt</small><span>›</span></button>
+        <button class="verder" onclick="startFit()"><b>Tijdflits · 2 minuten</b><small>Eeuwen, tijdvakken en bronnen, vlot en foutloos${S.fit?` · record ${S.fit.best}`:''}</small><span>›</span></button>
+        ${due?`<button class="verder rood" onclick="startOefen({modus:'fouten'})"><b>Herhaal je fouten (${due})</b><small>${zf?zf+' keer "Zeker én fout": die eerst':'Ze komen terug tot je ze 2× goed hebt'}</small><span>›</span></button>`:''}
+      </div>
+      ${planningKaart()}
+      <div class="kaart"><h3 class="kaartkop">Jouw niveautoets</h3>${toets}</div>
+      <div class="kaart"><h3 class="kaartkop">Foutenbank</h3><p class="klein" style="margin:0 0 10px">${open?`${open} onderdelen staan nog open${zf?`, waarvan ${zf} "Zeker én fout"`:''}.`:'Je foutenbank is leeg. Netjes!'}</p><button class="knop zacht klein vol" onclick="go('fouten')">Bekijk foutenbank</button></div>
+      <div class="kaart"><h3 class="kaartkop">Badges</h3><div class="badges">${BADGES.map(b=>`<span class="${S.badges.includes(b.id)?'':'nee'}" title="${esc(b.naam+': '+b.uit)}">${b.e}</span>`).join('')}</div></div>
+    </aside></div></div>${VOET()}`;
+},
+domein(p){
+  const d=DOM[p.dom]; const n=p.niv||S.niv; const subs=SUBDOMEINEN[p.dom]; const b=domB(n,p.dom);
+  const todo=subs.map(s=>{ const lds=ldsVan(n,p.dom,s.id); if(!lds.length) return '';
+    return `<div class="todo ${p.sub===s.id?'uit':''}"><h4>${esc(s.naam)} <span>${subB(n,p.dom,s.id)}%</span></h4>${lds.map(l=>{ const x=ldS(l.id); const fase=x.tr===0?'Nog niet gestart':x.b>=DREMPEL?'Beheerst':['','Fase 1 · voorbeeld','Fase 2 · invulsom','Fase 3 · zelf doen'][x.tr];
+      return `<button class="todoitem" onclick="startOefen({modus:'ld',ld:'${l.id}',niv:${n}})"><span class="vink ${x.b>=DREMPEL?'ja':x.n?'half':''}">${x.b>=DREMPEL?'✓':''}</span><span><b>${esc(l.naam)}</b><small>${fase}${x.n?` · ${Math.round(x.b)}%`:''}${x.hd?` · 📅 herhalen ${wanneerTekst(x.hd)}`:''}</small></span>${S.fb[l.id]&&!S.fb[l.id].opgelost?'<em title="In je foutenbank">!</em>':''}</button>` }).join('')}</div>` }).join('');
+  const nivKeuze=`<div class="nivkeuze">${NIVEAUS.map(x=>`<button class="${x.n===n?'aan':''}" ${x.n>S.niv?'disabled':''} onclick="go('domein',{dom:'${p.dom}',niv:${x.n}})">${x.n}</button>`).join('')}</div>`;
+  return `<section class="foto paginakop" style="${foto(p.dom)};border-radius:0;min-height:230px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:${d.k};display:block;margin-top:10px">Niveau ${n} · ${b}%</span><h1>${esc(d.naam)}</h1></div></section>
+   <div class="wrap"><div class="domlayout">
+    <div class="kaart wielkaart"><div class="wielkop"><h3 class="kaartkop">Jouw voortgang per onderdeel</h3>${nivKeuze}</div>${wielSvg(p.dom,n)}
+      <div class="wiellegenda"><span><i style="background:${d.k}"></i>beheerst (80%+)</span><span><i style="background:${d.k};opacity:.62"></i>op weg (50%+)</span><span><i style="background:${d.k};opacity:.32"></i>gestart</span><span><i style="background:var(--ring-leeg)"></i>nog niet gestart</span></div>
+      <p class="zacht klein mid">Binnen is Niveau 1, buiten Niveau 12. Tik op een vakje om dat onderdeel en niveau te bekijken.</p>
+      <div class="voet" style="justify-content:center"><button class="knop" style="background:color-mix(in srgb,${d.k} 70%,#000)" onclick="startOefen({modus:'domein',dom:'${p.dom}',niv:${n}})">Oefen ${esc(d.naam.toLowerCase())}${n!==S.niv?' (Niveau '+n+')':''}</button></div></div>
+    <aside class="kaart todokaart"><h3 class="kaartkop">To do · Niveau ${n}</h3>${todo||'<p class="zacht">Geen onderdelen op dit niveau.</p>'}</aside>
+   </div></div>${VOET()}`;
+},
+niveaus(){
+  return `<section class="foto paginakop" style="${foto('niveaus')};border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Jouw route</span><h1>Niveau 1 tot en met 12</h1></div></section>
+   <div class="wrap"><div class="levels">${NIVEAUS.map(x=>{ const dicht=x.n>S.niv; const b=dicht?0:nivB(x.n); const dip=S.diplomas[x.n];
+    return `<div class="levelkaart ${dicht?'dicht':''}"><div class="boven"><span>Niveau ${x.n} · ${esc(x.ref)}</span><span>${dip?'🎓':x.n===S.niv?'📍':dicht?'🔒':''}</span></div><h3>${esc(x.titel)}</h3><p>${esc(x.sub)}</p>
+     ${dicht?'':`${DOMEINEN.map(d=>`<div class="minirij"><span>${d.kort}</span>${balk(domB(x.n,d.id),d.k)}<b>${domB(x.n,d.id)}%</b></div>`).join('')}`}
+     <div class="onder">${dicht?'<span class="zacht">Haal eerst de toets van het niveau ervoor</span>':`<button class="knop zacht klein" onclick="startOefen({modus:'slim',niv:${x.n}})">Oefen dit niveau</button>`}${dip?`<span class="zacht">${dip.score}%</span>`:''}</div></div>` }).join('')}</div>
+   <p class="zacht" style="margin-top:20px">Niveau 1 tot en met 8 horen bij groep 5 tot en met 8: daar leer je de hele tijdlijn met de vijftig canonvensters. Niveau 9 tot en met 12 horen bij klas 1 tot en met 3, met de kenmerkende aspecten. Jouw doel: Niveau ${doelNiveau(S.klas)}.</p></div>${VOET()}`;
+},
+fouten(){
+  const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(b[1].t-a[1].t));
+  const opgelost=Object.entries(S.fb).filter(([k,f])=>f.opgelost&&LD[k]).length;
+  return `<section class="foto paginakop" style="${foto('fouten')};border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Foutenbank</span><h1>Fouten zijn er om van te leren</h1></div></section>
+   <div class="wrap smal"><div class="kaart">
+   <p>Elke fout komt hier terug, met een andere opgave van dezelfde soort. Na <b>2 keer achter elkaar goed</b> is hij opgelost. Bij <b>Zeker én fout</b> (je dacht dat je het wist) moet het 3 keer goed. ${opgelost?`Je hebt al ${opgelost} fouten opgelost.`:''}</p>
+   ${open.length?`<div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startOefen({modus:'fouten'})">Herhaal nu (${Math.min(10,open.length)})</button></div>`:''}
+   ${open.map(([k,f])=>{ const l=LD[k]; return `<div class="rij"><span class="fbicoon ${f.zf?'zf':''}">${f.zf?'!':'?'}</span><div style="flex:1"><b>${esc(l.naam)}</b><br><small class="zacht">Niveau ${l.niv} · ${DOM[l.dom].naam} · jouw antwoord: ${esc(f.gegeven||'–')} · goed: ${esc(f.juist||'–')} · ${f.rij||0}/${f.nodig} keer goed · terug ${wanneerTekst(f.dueT||Date.now())}</small></div><button class="knop zacht klein" onclick="startOefen({modus:'ld',ld:'${k}',niv:${l.niv}})">Oefen</button></div>` }).join('')||'<p class="zacht">Er staan geen open fouten in je foutenbank.</p>'}
+   </div></div>${VOET()}`;
+},
+klasKiezen(){
+  return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Nieuw in Geschiedenis op Niveau</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
+   <p>Geschiedenis op Niveau loopt van groep 5 tot en met klas 3. Kies je groep of klas. Je voortgang blijft gewoon bewaard.</p>${klasSelect('kKlas',S.klas)}
+   <div class="voet"><button class="knop vol" onclick="kiesKlas()">Opslaan</button></div></div></div>`;
+},
+account(){
+  return `<div class="wrap smal"><h1>Account</h1><div class="kaart">
+   ${S.gezin?`<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · thuis met ouderaccount</p>
+   <p class="klein zacht">Naam en groep past je ouder aan in <a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">het ouderportaal</a>.${S.toegang&&S.toegang.tot?' Abonnement loopt tot '+datumKort(S.toegang.tot)+'.':''}</p>`:
+   `<p><b>${esc(S.naam)}</b> · ${esc(S.klas)} · <a href="#" onclick="go('klasKiezen');return false">groep of klas wijzigen</a></p>
+   <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
+   <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>`}
+   <p>${syncLabel()}</p>${syncStatus==='fout'&&syncFout?`<p class="klein zacht">Reden: ${esc(syncFout)}</p>`:''}
+   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetRegelkaart(!S.regelkaart)">${S.regelkaart?'Regelkaart uitzetten':'Regelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop zacht" onclick="document.body.classList.toggle('th-nacht');S.th=document.body.classList.contains('th-nacht')?'nacht':'';bewaar(false)">Donker thema</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${installLink()}</div>`;
+},
+quiz(){ return quizHtml() },
+uitslag(p){ return p.html },
+};
+
+// ===================================================================
+// Oefensessies, instaptoets en taaltoets (één quizscherm)
+// ===================================================================
+let SES=null;
+function startOefen(ctx){
+  ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
+  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Tijdvak '+ctx.tv+': '+TV(ctx.tv).naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
+  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
+  volgendeItem();
+}
+function volgendeItem(){
+  if(SES.i>=SES.n) return eindeSessie();
+  let it;
+  if(SES.soort==='oefen'){ it=volgende(Object.assign({},SES.ctx,{recent:SES.recent})); if(!it) return eindeSessie() }
+  else if(SES.soort==='instap') it=SES.blok[SES.bi];
+  else it=SES.items[SES.i];
+  toonItem(it);
+}
+function toonItem(it){ Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
+function quizHtml(){
+  const it=Q.it, ld=LD[it.ld], d=DOM[it.dom];
+  const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':'f'):i===SES.i?'nu':''}"></i>`).join('')}</div>`;
+  const label = it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':TREDE_LABEL[it.vorm];
+  const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
+  const tk = regelkaartKnop(it);
+  const knoppen = (it.vorm==='faded1'||it.vorm==='v3') ? `<button class="knop" id="kCheck" onclick="indienen(null)">Controleer</button>`
+     : `<button class="knop zekerknop" onclick="indienen(true)" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="knop gokknop" onclick="indienen(false)" title="Ik gok"><b>?</b> Gok</button>`;
+  return `<div class="wrap" id="qz"><div class="top"><button class="terug" onclick="stopSessie()">← Stoppen</button><h1>${esc(SES.titel)}</h1>${SES.soort==='instap'?`<span class="chip">Niveau ${it.niv}</span>`:''}${SES.soort==='toets'?`<span class="chip">Vraag ${SES.i+1} van ${SES.n}</span>`:''}</div>${dots}
+   <div class="kaart" style="--k:${d.k}"><div class="qkop"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(subVan(it.dom,it.sub).naam)}</span><span class="zacht klein">${esc(label)}${fase?' · '+fase:''}</span><button class="rmknop" onclick="voorlezen()" title="Lees de opgave voor">🔊 Lees voor</button>${tk}</div>
+   <div id="qbody">${modelSteun(it)}${itemHtml(it)}</div>
+   <div id="modelpaneel" class="modelpaneel" hidden></div>
+   <div id="qfb"></div>
+   <div class="voet" id="qknoppen">${knoppen}</div></div></div><div id="rekenmachine" hidden></div>`;
+}
+function naRender(){
+  if(Q&&!Q.t0) Q.t0=Date.now();
+  try{ woordenMarkeren($('#qbody')) }catch(e){}
+  if(Q.it.dictee&&!Q.dicteeGehad){ Q.dicteeGehad=true; setTimeout(spreekDictee,400) }
+  const a=$('#antw'); if(a&&!('ontouchstart' in window)) a.focus();
+  $$('#qbody input').forEach(x=>x.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); enterGedrukt() } }));
+  if(Q.it.vorm==='v3') $('#kCheck').textContent='Verder';
+  if(!rendertGoed()) return opgaveOverslaan(); _overslaan=0;
+}
+// Vangnet: rendert een opgave niet goed (lege kolom, onzichtbare knoppen, NaN in de tekst),
+// dan krijgt de leerling een vervangende opgave in plaats van vast te lopen.
+let _overslaan=0;
+function rendertGoed(){
+  try{ const it=Q.it, b=$('#qbody'); if(!b) return false;
+    const zicht=e=>!!e&&e.getClientRects().length>0&&e.offsetWidth>0&&e.offsetHeight>0;
+    if(/undefined|NaN|\[object Object\]/.test(b.textContent)) return false;
+    if(it.vorm==='tik'){ const k=$$('#qbody .tikwoord'); return k.length===it.tik.woorden.length&&k.every(zicht) }
+    if(it.vorm==='koppel'){ const k=$$('#qbody .kp'); return k.length===2*it.paren.length&&k.every(zicht) }
+    if(it.vorm==='mc'||it.vorm==='faded1'){ const o=$$('#qbody .optie'); return o.length>=2&&o.every(zicht) }
+    if(it.vorm==='open'||it.vorm==='faded2'){ const i=$$('#qbody input'); return !i.length||i.some(zicht) }
+    return true }catch(e){ return true }
+}
+function opgaveOverslaan(){
+  const it=Q.it; _overslaan++;
+  try{ if(typeof SJ!=='undefined'&&SJ.blok&&!SJ.blok.includes(it.ld+'|'+it.vorm)) SJ.blok.push(it.ld+'|'+it.vorm) }catch(e){}
+  try{ event({t:'item',sj:it.ld+'|'+it.vorm,ld:it.ld,vorm:it.vorm,niv:it.niv,skip:true,render:false}) }catch(e){}
+  if(_overslaan>5){ _overslaan=0; melding('Deze opgave kon niet worden getoond. Probeer het zo nog eens.'); return go('home') }
+  if(SES.soort==='oefen') return setTimeout(volgendeItem,0);
+  // instap of toets: vervang door een opgave van hetzelfde niveau (liefst hetzelfde domein), open of meerkeuze
+  const zelfde=LDS.filter(l=>l.niv===it.niv&&l.id!==it.ld&&l.dom===it.dom), kand=zelfde.length?zelfde:LDS.filter(l=>l.niv===it.niv&&l.id!==it.ld);
+  let nieuw=null; for(const l of shuffle(kand)){ try{ nieuw=maakItem(l.id,{trede:3,vorm:l.antw?'open':'mc',bron:it.bron}); break }catch(e){} }
+  if(!nieuw){ melding('Deze opgave kon niet worden getoond.'); return go('home') }
+  if(SES.soort==='instap') SES.blok[SES.bi]=nieuw; else if(SES.items) SES.items[SES.i]=nieuw;
+  setTimeout(()=>toonItem(nieuw),0);
+}
+// Enter is geen keuze: de leerling kiest zelf Zeker of Gok (anders klopt "Zeker én fout" niet)
+function enterGedrukt(){
+  if(!Q||Q.klaar) return; if(Q.it.vorm==='faded1'||Q.it.vorm==='v3') return indienen(null);
+  const k=$$('.zekerknop,.gokknop'); k.forEach(b=>{ b.classList.toggle('pols',false); void b.offsetWidth; b.classList.add('pols') }); if(k[0]) k[0].focus();
+  melding('Kies <b>! Zeker</b> of <b>? Gok</b>.',2500);
+}
+function stopSessie(){
+  if(SES&&SES.soort==='toets'&&!confirm('Wil je stoppen met de toets? Je antwoorden tellen dan niet.')) return;
+  if(SES&&SES.soort==='instap'&&!confirm('Wil je stoppen met de instaptoets? Je kunt hem later opnieuw starten.')) return;
+  try{ if(Q&&!Q.klaar&&Q.it&&Q.t0&&Date.now()-Q.t0>15000) itemEvent(Q.it,{},true) }catch(e){}   // gestopt midden in een opgave = overgeslagen
+  bewaar(); go(S.niv?'home':'instapIntro');
+}
+
+function indienen(zeker){
+  if(!Q||Q.klaar) return;
+  const it=Q.it;
+  if(it.vorm==='v3') return v3Stap();
+  if(!heeftAntwoord()){ melding('Vul eerst je antwoord in.'); return }
+  Q.klaar=true; const res=nakijk(); res.zeker=zeker; Q.res=res;
+  if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
+  // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
+  if(!res.goed&&!Q.hint&&hintMogelijk(it)) return toonHint(it,res);
+  $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
+  if(it.vorm==='sab'&&res.goed) S.sabGoed=(S.sabGoed||0)+1;
+  if(!Q.hint) try{ itemEvent(it,res) }catch(e){}
+  if(SES.soort==='instap') return instapAntwoord(res);
+  if(SES.soort==='toets'){ SES.res.push(res.goed); SES.antw.push({it,res}); SES.i++; return volgendeItem() }
+  // oefenen: verwerken + feedback
+  onthoudBegin(it); verwerk(it,res);
+  if(it.bron!=='spiegel'){ SES.res.push(res.goed); SES.recent.push(it.ld) }
+  toonFeedback(it,res);
+}
+// ---------- hintladder ----------
+// Stap 1: een hint (de denkfout die bij het antwoord past, of de eerste stap van de uitwerking zonder uitkomst) en nog één
+// poging. Stap 2 (weer fout): de gewone feedback met model en uitwerking. Goed na een hint telt als invulsom en de
+// opgave komt terug in de foutenbank. De itemanalyse gebruikt alleen de eerste poging.
+function hintMogelijk(it){ const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
+function hintTekst(it,res){
+  const ld=LD[it.ld];
+  if(res.fb&&res.mis&&res.mis!=='eenheid') return `<p><b>Je antwoord past bij een bekende denkfout.</b> ${res.fb}</p>`;
+  if(res.fb) return `<p>${res.fb}</p>`;
+  let st=[]; try{ st=ld.stappen(it.v) }catch(e){}
+  const eerste=st.find(x=>x&&x[0]); if(!eerste) return '';
+  return `<p><b>Hint · begin zo:</b> ${String(eerste[0]).replace(/\{\?\}/,'…')}</p>`;
+}
+function toonHint(it,res){
+  try{ itemEvent(it,res) }catch(e){}
+  Q.hint={zeker:res.zeker,gegeven:res.gegeven}; Q.klaar=false;
+  const h=hintTekst(it,res)||'<p>Lees de vraag nog eens rustig. Welke regel hoort hierbij?</p>';
+  $('#qfb').innerHTML=`<div class="fb hint" role="status"><b>Nog niet goed. Probeer het nog één keer.</b>${h}</div>`;
+  const a=$('#antw'); if(a){ a.value=''; a.focus() }
+  try{ woordenMarkeren($('#qfb')) }catch(e){}
+}
+function toonFeedback(it,res){
+  const fb=$('#qfb'), kn=$('#qknoppen');
+  if(res.goed){
+    const extra = res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?'Precies. Nu ga je het zelf proberen.': res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
+    fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${res.fb&&it.vorm==='sab'?`<p>${res.fb}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
+    kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
+  } else {
+    const zf=res.zeker===true?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
+    fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>.</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
+      <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
+    const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1';
+    kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;
+    if(it.bron==='spiegel') fb.insertAdjacentHTML('beforeend','<p class="zacht klein">Geen zorgen: je oefent dit onderdeel straks nog eens met tussenstappen.</p>');
+  }
+  try{ woordenMarkeren(fb) }catch(e){}
+  fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function naarSpiegel(){ const vorig=Q.it; const sp=spiegelVan(vorig); Q={it:sp,keuze:null,klaar:false,vorigeFout:vorig.key}; go('quiz') }
+function naVraag(){
+  SES.i=SES.res.length;
+  if(checkVastgelopen()) melding('Dit gaat nog lastig. Bij een paar onderdelen krijg je weer eerst een uitgewerkt voorbeeld.',5000);
+  if(checkNiveauOmlaag()){ S.omlaagMelding=true; bewaar(); melding('We gaan een niveau terug om de basis sterker te maken.',5000); return go('home') }
+  volgendeItem();
+}
+function eindeSessie(){
+  oefenActief=false; planSync(800,true); try{ opdrachtBijwerken() }catch(e){} const g=SES.res.filter(x=>x).length, n=SES.res.length; const niv=SES.ctx.niv;
+  const nu=DOMEINEN.map(d=>domB(niv,d.id));
+  const rijen=DOMEINEN.map((d,i)=>{ const v=SES.start.b[i], w=nu[i]; return w!==v?`<div class="minirij"><span>${d.kort}</span>${balk(w,d.k)}<b>${w}%</b><small class="${w>v?'plus':'min'}">${w>v?'+':''}${w-v}</small></div>`:'' }).join('');
+  const open=toetsOpen(S.niv);
+  go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><div class="groot">${g/n>=.8?'🚀':g/n>=.5?'💪':'🧠'}</div><h2 style="margin-top:0">${g} van de ${n} goed</h2>
+    <p class="zacht">${g/n>=.8?'Sterk gewerkt!':g/n>=.5?'Goed bezig. De fouten komen later terug in je foutenbank.':'Lastige ronde. Juist hiervan leer je het meest: je fouten komen terug met uitleg.'}</p>
+    ${rijen?`<div style="text-align:left;margin:18px 0">${rijen}</div>`:''}
+    ${ditKunJeNuHtml()}
+    ${open?`<div class="kaart melden"><b>Alle domeinen staan op 80% of meer.</b> Je mag de niveautoets van Niveau ${S.niv} maken.</div>`:''}
+    <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('home')">Naar dashboard</button>${open?`<button class="knop" onclick="go('toetsIntro',{niv:${S.niv}})">Naar de niveautoets</button>`:`<button class="knop" onclick="startOefen(SES.ctx)">Nog een ronde</button>`}</div></div></div>`});
+}
+
+// ---------- drie antwoorden vergelijken ----------
+function v3Stap(){
+  const it=Q.it; Q.v3fase=(Q.v3fase||0)+1;
+  if(Q.v3fase===1){
+    if(($('#eigen').value||'').trim().length<5){ Q.v3fase=0; melding('Schrijf eerst kort je eigen aanpak op.'); return }
+    $('#eigen').disabled=true; const a=[it.v3.goed,it.v3.bijna,it.v3.fout];
+    $('#v3deel2').hidden=false; $('#v3deel2').innerHTML=`<label class="label">Stap 2 · Beoordeel deze drie antwoorden</label>${it.v3volg.map((k,j)=>`<div class="v3ant"><p>${a[k]}</p><div class="segment" data-j="${j}">${['Goed','Bijna goed','Fout'].map((t,x)=>`<button onclick="kiesV3(${j},${x})" data-x="${x}">${t}</button>`).join('')}</div></div>`).join('')}`;
+    $('#kCheck').textContent='Controleer'; return;
+  }
+  if(Q.v3fase===2){
+    Q.v3k=Q.v3k||{}; if(Object.keys(Q.v3k).length<3){ Q.v3fase=1; melding('Beoordeel alle drie de antwoorden.'); return }
+    const goed=it.v3volg.every((k,j)=>Q.v3k[j]===k);
+    $$('.segment').forEach(s=>{ const j=+s.dataset.j; $$('button',s).forEach(b=>{ const x=+b.dataset.x; if(x===it.v3volg[j]) b.classList.add('goed'); else if(x===Q.v3k[j]) b.classList.add('fout'); b.disabled=true }) });
+    Q.v3goed=goed;
+    $('#qfb').innerHTML=`<div class="fb ${goed?'goed':'fout'}"><b>${goed?'Je hebt alle drie goed beoordeeld.':'Niet alle beoordelingen kloppen. Kijk naar de groene vakjes.'}</b><p><b>Kijkwijzer</b></p><ul>${it.v3.kijkwijzer.map(k=>`<li>${k}</li>`).join('')}</ul></div>
+      <label class="label">Stap 3 · Vergelijk met jouw aanpak. Hoe was die?</label><div class="segment" id="zelf">${['Goed','Bijna goed','Nog niet goed'].map((t,x)=>`<button onclick="Q.zelf=${x};$$('#zelf button').forEach((b,i)=>b.classList.toggle('kies',i===${x}))">${t}</button>`).join('')}</div>`;
+    $('#kCheck').textContent='Afronden'; return;
+  }
+  if(Q.zelf==null){ Q.v3fase=2; melding('Kies hoe jouw eigen aanpak was.'); return }
+  Q.klaar=true; const res={goed:Q.v3goed,zeker:null,gegeven:'Eigen aanpak: '+['goed','bijna','nog niet'][Q.zelf]+' · '+($('#eigen').value||'').slice(0,120),juist:'',mis:''};
+  try{ itemEvent(it,res) }catch(e){}
+  if(SES.soort==='toets'){ SES.res.push(res.goed); SES.antw.push({it,res}); SES.i++; return volgendeItem() }
+  onthoudBegin(it); verwerk(it,res); SES.res.push(res.goed); SES.recent.push(it.ld);
+  $('#qknoppen').innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
+}
+function kiesV3(j,x){ Q.v3k=Q.v3k||{}; Q.v3k[j]=x; $$(`.segment[data-j="${j}"] button`).forEach(b=>b.classList.toggle('kies',+b.dataset.x===x)) }
+
+// ---------- opstart ----------
+function start(){
+  laad();
+  if(S&&S.th==='nacht') document.body.classList.add('th-nacht');
+  if(S&&S.rustig) document.body.classList.add('rustig');
+  if(location.hash==='#docent') return go('docentLogin');
+  if(GEZIN_KOPPEL&&GEZIN.url) return go('gezinKoppel');
+  if(location.hash==='#installeren') return go('installeren');
+  if(!S||!S.naam) return go(location.hash==='#inloggen'?'inloggen':'welkom');
+  if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
+  if(!S.niv) return go('instapIntro');
+  go('home'); planSync(1500); setTimeout(()=>{ try{ haalSjablonen() }catch(e){} },2500);
+}
+
+// Rustige modus (dyslexie, prikkelgevoelig): meer ruimte, rustiger beeld, geen bewegingen, 50% extra tijd bij oefentoetsen.
+function zetRustig(aan){ S.rustig=aan; bewaar(false); document.body.classList.toggle('rustig',aan); melding(aan?'Rustige modus staat aan.':'Rustige modus staat uit.'); if(scherm==='account') go('account') }
+
+// ===== Thuis met ouderaccount (ouderabonnement) =====
+// De ouder maakt in het ouderportaal een koppelcode. Op het apparaat van het kind vult het kind (of de ouder) die code in,
+// of opent de link …/?koppel=ABCD-EFGH. Daarna slaat de app de voortgang op in de ouderomgeving (Supabase, EU) in plaats
+// van in de Google Sheet. Het kind heeft geen e-mailadres of wachtwoord nodig.
+// GEZIN.url = de ouderomgeving (Supabase-project Op Niveau, EU). Leeg maken = in de app niets meer van te zien.
+const GEZIN = { url:(typeof window!=='undefined'&&window.GEZIN_URL)||'https://pgdnappzbdlukhtjpkhk.supabase.co', portaal:'https://taalenrekenenopniveau.nl/account.html' };
+const GEZIN_APP = (typeof APP_NAAM!=='undefined'&&/taal/i.test(APP_NAAM))?'taal':'rekenen';
+const gezinUrl = ()=>GEZIN.url?GEZIN.url.replace(/\/$/,'')+'/functions/v1/app?app='+GEZIN_APP:'';
+const GEZIN_KOPPEL = (()=>{ try{ return (new URLSearchParams(location.search).get('koppel')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,12) }catch(e){ return '' } })();
+// Mag dit kind nu oefenen? De server stuurt bij elke opslag mee tot wanneer het abonnement loopt (inclusief coulance).
+function gezinToegang(){ if(!S||!S.gezin) return true; const t=S.toegang; if(!t) return true; return t.ok!==false&&(!t.tot||Date.now()<t.tot) }
+function gezinBlok(naam){ return S&&S.gezin&&!gezinToegang()&&!['gezinGesloten','account','welkom','inloggen','gezinKoppel','docentLogin'].includes(naam)?'gezinGesloten':naam }
+// na elke opslag: de server meldt de stand van het abonnement
+function gezinStand(t){ if(!S||!S.gezin||!t) return; const was=gezinToegang(); S.toegang={ok:!!t.ok,tot:t.tot||0,status:t.status||''}; try{ localStorage.setItem(KEY,JSON.stringify(S)) }catch(e){}
+  if(was&&!gezinToegang()&&scherm!=='quiz') go('gezinGesloten'); else if(!was&&gezinToegang()&&scherm==='gezinGesloten') go(S.niv?'home':'instapIntro') }
+async function gezinStart(){
+  const code=$('#gzCode').value.trim();
+  if(code.replace(/[^A-Za-z0-9]/g,'').length!==8){ melding('Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'); return }
+  if(S&&S.id&&!S.gezin&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door het account van je ouder. Doorgaan?')) return;
+  const btn=$('#gzStart'); btn.disabled=true; btn.textContent='Bezig…';
+  try{ const url=gezinUrl(), j=await api('koppel',{code},url);
+    S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
+    Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
+    try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
+    bewaar(false); try{ history.replaceState(null,'',location.pathname) }catch(e){}
+    melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(j.naam)+'!'); go(S.niv?'home':'instapIntro'); planSync(1500,true);
+  }catch(e){ btn.disabled=false; btn.textContent='Koppelen'; melding(esc(e.message),6000) }
+}
+Object.assign(SCHERMEN,{
+gezinKoppel(){
+  return `<div class="wrap" style="max-width:600px"><div class="kaart">
+   <span class="eyebrow" style="color:var(--knop)">Thuis met ouderaccount</span><h2 style="margin-top:6px">Koppel dit apparaat</h2>
+   <p>Je ouder of verzorger maakt in het ouderportaal een koppelcode voor jou. Vul die hier in.</p>
+   <label class="label">Koppelcode</label><input type="text" id="gzCode" autocapitalize="characters" autocomplete="off" placeholder="ABCD-EFGH" maxlength="12" value="${esc(GEZIN_KOPPEL)}">
+   <div class="voet"><button class="knop vol" id="gzStart" onclick="gezinStart()">Koppelen</button></div>
+   <p class="klein zacht">Nog geen code? Je ouder maakt die op <a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">het ouderportaal</a>. Een code werkt één keer en 15 minuten lang.</p></div>
+   <p class="mid"><a href="#" onclick="go('inloggen');return false">Terug</a></p></div>${VOET()}`;
+},
+gezinGesloten(){
+  const st=(S&&S.toegang&&S.toegang.status)||'';
+  return `<div class="wrap" style="max-width:600px"><div class="kaart mid"><div class="groot">⏸️</div>
+   <h2 style="margin-top:0">Even pauze</h2>
+   <p>${st==='opgezegd'||st==='beeindigd'?'Het abonnement is gestopt.':'Het abonnement loopt op dit moment niet.'} Je voortgang is veilig bewaard. Vraag je ouder of verzorger om in het ouderportaal te kijken.</p>
+   <div class="voet" style="justify-content:center"><button class="knop" onclick="sync().then(()=>{ if(gezinToegang()) go(S.niv?'home':'instapIntro'); else melding('Het abonnement loopt nog niet weer.') })">Opnieuw proberen</button>
+   <a class="knop zacht" href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">Ouderportaal</a></div></div></div>${VOET()}`;
+},
+});
+
+// © 2026 Op Niveau · De app installeren: op de iPad (Safari: Zet op beginscherm), Chromebook, Android en computer.
+// Zelfde bestand in Rekenen op Niveau en Taal op Niveau. Geen tracking: alleen een vlag op het apparaat.
+const INST={prompt:null,klaar:false};
+const INST_APP=(document.querySelector('meta[name="apple-mobile-web-app-title"]')||{}).content||document.title;
+window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); INST.prompt=e; if(typeof scherm!=='undefined'&&scherm==='installeren') go('installeren') });
+window.addEventListener('appinstalled',()=>{ INST.prompt=null; INST.klaar=true; if(typeof scherm!=='undefined'&&scherm==='installeren') go('installeren') });
+// Geopend vanuit de Google Play-app (Trusted Web Activity start met ?bron=play): onthouden op dit apparaat,
+// zodat de app daar geen betaalscherm toont (Google Play staat betalen buiten Play om niet toe).
+(function(){ try{ const b=new URLSearchParams(location.search).get('bron'); if(b==='play') localStorage.setItem('opniveau-bron','play'); if(b==='web') localStorage.removeItem('opniveau-bron') }catch(e){} })();
+function inStoreApp(){ try{ return localStorage.getItem('opniveau-bron')==='play'||/^android-app:\/\//.test(document.referrer) }catch(e){ return false } }
+function alsApp(){ return INST.klaar||inStoreApp()||navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches) }
+function apparaat(){
+  const ua=navigator.userAgent||'';
+  const ios=/iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);   // iPadOS doet zich voor als Mac
+  if(ios) return /CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)?'ios-ander':'ios';
+  if(/CrOS/.test(ua)) return 'chromebook';
+  if(/Android/.test(ua)) return 'android';
+  return 'computer';
+}
+async function installeerNu(){
+  if(!INST.prompt) return go('installeren');
+  INST.prompt.prompt(); const k=await INST.prompt.userChoice.catch(()=>({})); INST.prompt=null;
+  if(k&&k.outcome==='accepted'){ INST.klaar=true; melding(INST_APP+' staat nu bij je apps.') }
+  go('installeren');
+}
+// korte link voor het welkomstscherm, het pilotscherm en Account (niet tonen als de app al geïnstalleerd is)
+function installLink(){
+  if(alsApp()) return '';
+  const a=apparaat(), w=a==='ios'||a==='ios-ander'?'op je iPad of iPhone':a==='chromebook'?'op je Chromebook':a==='android'?'op je tablet of telefoon':'op je apparaat';
+  return `<p class="zacht mid klein" style="margin-top:22px">📲 <a href="#" onclick="go('installeren');return false">Zet ${esc(INST_APP)} als app ${w}</a></p>`;
+}
+const INST_DEEL=`<svg viewBox="0 0 24 24" width="22" height="22" aria-label="deel-icoon" style="vertical-align:-5px"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11H6v9h12v-9h-2" fill="none" stroke="#0a84ff" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const INST_PLUS=`<svg viewBox="0 0 24 24" width="22" height="22" aria-label="plus-icoon" style="vertical-align:-5px"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+const INST_STAPPEN={
+  ios:['iPad of iPhone (Safari)',[
+    `Open deze pagina in <b>Safari</b>.`,
+    `Tik op het deel-icoon ${INST_DEEL} (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.`,
+    `Scroll omlaag en kies <b>Zet op beginscherm</b> ${INST_PLUS}.`,
+    `Laat de naam staan en tik op <b>Voeg toe</b>. Het icoon van ${'{APP}'} staat nu tussen je apps en opent zonder adresbalk.`]],
+  'ios-ander':['iPad of iPhone (Chrome, Edge of Firefox)',[
+    `Tik op het deel-icoon ${INST_DEEL} in de adresbalk of in het menu.`,
+    `Kies <b>Zet op beginscherm</b> ${INST_PLUS}. Staat het er niet tussen? Open de pagina dan in <b>Safari</b> en volg de stappen voor Safari.`,
+    `Tik op <b>Voeg toe</b>.`]],
+  chromebook:['Chromebook',[
+    `Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies <b>Casten, opslaan en delen › Pagina installeren</b> (soms heet het <b>App installeren</b>).`,
+    `Klik op <b>Installeren</b>. ${'{APP}'} staat nu in je lijst met apps en kun je vastzetten op de plank.`,
+    `Lukt het niet? Op een Chromebook van school kan de beheerder installeren hebben uitgezet. Je kunt de app gewoon in Chrome gebruiken.`]],
+  android:['Android-tablet of telefoon',[
+    `Open deze pagina in <b>Chrome</b>.`,
+    `Tik op het menu ⋮ rechtsboven en kies <b>App installeren</b> of <b>Toevoegen aan startscherm</b>.`,
+    `Tik op <b>Installeren</b>. ${'{APP}'} staat nu tussen je apps.`]],
+  computer:['Computer (Chrome of Edge)',[
+    `Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies <b>App installeren</b> (Edge: <b>Apps › Deze site als app installeren</b>).`,
+    `Klik op <b>Installeren</b>. Op een Mac met Safari: kies <b>Archief › Voeg toe aan Dock</b>.`]],
+};
+function instKaart(k,open){
+  const [titel,stappen]=INST_STAPPEN[k];
+  const lijst=`<ol class="inststappen">${stappen.map(s=>`<li>${s.split('{APP}').join(esc(INST_APP))}</li>`).join('')}</ol>`;
+  return open?`<div class="kaart"><h2 style="margin-top:0">${titel}</h2>${lijst}</div>`:`<details class="kaart"><summary><b>${titel}</b></summary>${lijst}</details>`;
+}
+SCHERMEN.installeren=function(){
+  const a=apparaat(), terug=S&&S.naam?'account':(typeof SCHOOL!=='undefined'&&SCHOOL?'pilotWelkom':'welkom');
+  const kop=alsApp()?`<div class="kaart"><h2 style="margin-top:0">✓ ${esc(INST_APP)} staat als app op dit apparaat</h2><p style="margin:0">Je kunt hem openen via het icoon tussen je apps. Je voortgang blijft gewoon bewaard.</p></div>`
+    :INST.prompt?`<div class="kaart mid"><h2 style="margin-top:0">Installeren met één klik</h2><p>Dit apparaat kan ${esc(INST_APP)} direct installeren.</p><div class="voet" style="justify-content:center"><button class="knop" onclick="installeerNu()">Installeer ${esc(INST_APP)}</button></div></div>`
+    :instKaart(a,true);
+  const rest=Object.keys(INST_STAPPEN).filter(k=>k!==a||alsApp()||INST.prompt);
+  return `<div class="wrap smal"><div class="top"><button class="terug" onclick="go('${terug}')">← Terug</button><h1>Als app gebruiken</h1></div>
+   <p class="zacht">Je hebt geen App Store of Play Store nodig. Zet ${esc(INST_APP)} op je beginscherm: dan opent hij met één tik, zonder adresbalk, en werkt hij ook als het internet even weg is.</p>
+   ${kop}<h3 style="margin:22px 0 8px">Ander apparaat?</h3>${rest.map(k=>instKaart(k,false)).join('')}
+   <p class="zacht klein" style="margin-top:18px"><b>Let op bij de iPad:</b> de app op je beginscherm heeft een eigen geheugen, los van Safari. Open de app na het installeren en log één keer in met je inlogcode van school, of met je leerling-ID en herstelcode. Je voortgang staat op de server en komt dan terug.</p></div>${VOET()}`;
+};
+
+// ===== Groep 3 t/m 6 (niveau 1–4): eerst tikken, dan zelf schrijven; voorlezen op niveau 1–2 =====
+// Opbouw per leerdoel:  'tik'   – de eerste opgaven zijn meerkeuze (grote tegels om op te tikken), als het leerdoel dat heeft
+//                       'typen' – daarna zelf schrijven (open vraag)
+// Op niveau 1–2 wordt de opdracht vanzelf voorgelezen (uit te zetten). Bij leesopgaven (domein Lezen) niet: daar is het lezen
+// zelf de oefening. Bij een dictee hoort de leerling het woord, en ziet hij het niet.
+function invoerStap(ld){
+  if(!ld||ld.niv>4||typeof S==='undefined'||!S||!S.ld) return 'typen';
+  const x=S.ld[ld.id]||{n:0,b:0};
+  if(x.n<3) return 'tik';
+  return 'typen';
+}
+const autoLezen = () => !!(S&&S.autoLees!==false);
+function zetAutoLezen(aan){ S.autoLees=aan; bewaar(false); const b=$('#autoLeesKnop'); if(b){ b.textContent=aan?'🔊 Voorlezen: aan':'🔈 Voorlezen: uit'; b.classList.toggle('aan',aan) } if(!aan) try{ stopVoorlezen() }catch(e){} }
+
+const _naRenderJong=naRender;
+naRender=function(){
+  _naRenderJong();
+  try{
+    const it=Q&&Q.it; if(!it||it.niv>4) return;
+    { const k=$('.qkop'); if(k&&!$('#tempoKnop')) k.insertAdjacentHTML('beforeend',`<button class="rmknop ${leesLangzaam()?'aan':''}" id="tempoKnop" onclick="zetLeesLangzaam(!leesLangzaam())" title="Voorlezen nog langzamer of gewoon">${leesLangzaam()?'🐢 Langzaam':'🐇 Gewoon tempo'}</button>`); }
+    const kop=$('.qkop'); if(kop&&!$('#autoLeesKnop')&&it.niv<=2) kop.insertAdjacentHTML('beforeend',`<button class="rmknop ${autoLezen()?'aan':''}" id="autoLeesKnop" onclick="zetAutoLezen(!autoLezen())">${autoLezen()?'🔊 Voorlezen: aan':'🔈 Voorlezen: uit'}</button>`);
+    // niveau 1–2: de opdracht wordt vanzelf voorgelezen, behalve bij lezen (dan leest het kind zelf) en bij een dictee
+    if(it.niv<=2&&autoLezen()&&it.dom!=='L'&&!it.dictee){ stopVoorlezen(); setTimeout(()=>{ try{ if(!bezigMetVoorlezen()) voorlezen() }catch(e){} },350) }
+  }catch(e){ console.warn(e) }
+};
+
+// ===== Automatische kwaliteitscontrole van opgaven (itemanalyse per opgavesjabloon) =====
+// Een opgavesjabloon = leerdoel + vraagvorm (bv. "V4.terugrekenen|mc"). Na elke opgave stuurt de app
+// een klein event naar de Sheet: goed/fout, Zeker/Gok, tijd, overgeslagen, en of de leerling sterk is.
+// Code.gs telt alles op en zet sjablonen die slecht werken op "Geblokkeerd" (bv. bijna iedereen fout,
+// vaak overgeslagen, of sterke leerlingen maken hem vaker fout dan zwakke). De app haalt die lijst op
+// en biedt geblokkeerde sjablonen niet meer aan; sjablonen die goed werken krijgen vaker een beurt.
+const SJ_KEY='gesniveau-sjablonen';
+let SJ=(()=>{ try{ const x=JSON.parse(localStorage.getItem(SJ_KEY)||'null'); if(x&&x.blok) return x }catch(e){} return {blok:[],sterk:[],t:0} })();
+const sjKey = (ld,vorm) => ld+'|'+vorm;
+const sjGeblokkeerd = k => SJ.blok.includes(k);
+// welke vormen mag maakItem kiezen? geblokkeerde eruit (behalve als er dan niets overblijft), sterke dubbel
+function sjabloonFilter(ld,vs){
+  const ok=vs.filter(v=>!sjGeblokkeerd(sjKey(ld.id,v))); const l=ok.length?ok:vs;
+  return l.concat(l.filter(v=>SJ.sterk.includes(sjKey(ld.id,v))));
+}
+async function haalSjablonen(){
+  if(!serverModus()||demoModus) return;
+  if(Date.now()-(SJ.t||0)<6*36e5) return;          // hooguit eens per 6 uur
+  try{ const j=await api('sjablonen',{}); SJ={blok:j.blok||[],sterk:j.sterk||[],t:Date.now()}; localStorage.setItem(SJ_KEY,JSON.stringify(SJ)) }catch(e){ /* offline: laatste lijst blijft gelden */ }
+}
+// is de leerling sterk op dit onderdeel? (voor de discriminatie: maken sterke leerlingen hem vaker goed?)
+const leerlingSterk = it => !!S&&(it.niv<(S.niv||1)||domB(it.niv,it.dom)>=DREMPEL);
+function itemEvent(it,res,skip=false){
+  if(!it||!S||['spiegel','herhaal'].includes(it.bron)) return;   // die zijn gekozen op zwakte: geen eerlijke meting
+  const sec=Math.round((Date.now()-(Q&&Q.t0||Date.now()))/1000);
+  event({t:'item',sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,soort:SES?SES.soort:'',goed:skip?null:!!res.goed,zeker:skip?null:res.zeker,skip:!!skip,sec:Math.min(sec,1800),sterk:leerlingSterk(it)});
+}
+
+// ===== Gespreide herhaling, zichtbaar voor de leerling =====
+// Een beheerst leerdoel komt terug na 2 dagen, 1 week, 2 weken, 1 maand en 2 maanden (uitbreidende intervallen).
+// Goed bij een herhaalmoment: de volgende herhaling schuift verder op. Fout: terug naar 2 dagen (en de foutenbank in).
+// De leerling ziet in een planning wat er vandaag, morgen en later terugkomt, en waarom.
+const HERHAAL_DAGEN = [2,7,14,30,60];
+const DAG = 864e5;
+function onderhoudBij(it,res,x){
+  if(it.trede!==3||it.bron==='spiegel'||it.bron==='instap') return;
+  const nu=Date.now();
+  if(it.bron==='onderhoud'){ x.h=res.goed?Math.min((x.h||0)+1,HERHAAL_DAGEN.length-1):0; x.hd=nu+HERHAAL_DAGEN[x.h]*DAG; x.hk=(x.hk||0)+1; return }
+  if(x.b>=DREMPEL&&!x.hd){ x.h=0; x.hd=nu+HERHAAL_DAGEN[0]*DAG }
+}
+const onderhoudDue = () => Object.entries(S.ld).filter(([k,x])=>LD[k]&&x.hd&&x.hd<=Date.now()&&!(S.fb[k]&&!S.fb[k].opgelost)).sort((a,b)=>a[1].hd-b[1].hd);
+const herhaalNu = () => fbDue().length+onderhoudDue().length;
+// alle geplande herhalingen: foutenbank + onderhoud
+function herhaalPlanning(){
+  const nu=Date.now(), p=[];
+  fbOpen().forEach(([k,f])=>p.push({k,soort:'fout',t:f.dueT||nu,f}));
+  Object.entries(S.ld).forEach(([k,x])=>{ if(LD[k]&&x.hd&&!(S.fb[k]&&!S.fb[k].opgelost)) p.push({k,soort:'onderhoud',t:x.hd,x}) });
+  return p.sort((a,b)=>a.t-b.t);
+}
+const dagStart = t => { const d=new Date(t); d.setHours(0,0,0,0); return d.getTime() };
+const dagenTot = t => Math.round((dagStart(t)-dagStart(Date.now()))/DAG);
+function wanneerTekst(t){
+  const d=dagenTot(t);
+  if(d<=0) return 'vandaag'; if(d===1) return 'morgen';
+  if(d<7) return 'op '+new Date(t).toLocaleDateString('nl-NL',{weekday:'long'});
+  return 'over '+d+' dagen ('+new Date(t).toLocaleDateString('nl-NL',{day:'numeric',month:'short'})+')';
+}
+function intervalLadder(h){ return `<span class="hladder" title="Herhaalstap ${h+1} van ${HERHAAL_DAGEN.length}">${HERHAAL_DAGEN.map((d,i)=>`<i class="${i<h?'af':i===h?'nu':''}">${d<7?d+'d':d<30?(d/7)+'w':(d/30)+'m'}</i>`).join('')}</span>` }
+// regel onder de feedback: wanneer komt dit terug?
+function herhaalInfo(it,res){
+  if(SES&&SES.soort!=='oefen') return '';
+  if(it.bron==='onderhoud'){ const x=ldS(it.ld);
+    return `<p class="hinfo">📅 ${res.goed?`Goed onthouden! Volgende herhaling ${wanneerTekst(x.hd)}.`:`Weggezakt. Dat is normaal. Hij staat in je foutenbank en komt ${wanneerTekst(x.hd)} weer als herhaalmoment.`} ${intervalLadder(x.h||0)}</p>` }
+  const f=S.fb[it.ld]; if(!f) return '';
+  if(it.bron==='herhaal'&&f.opgelost) return `<p class="hinfo">🎉 Opgelost uit je foutenbank. ${ldS(it.ld).hd?`Hij komt ${wanneerTekst(ldS(it.ld).hd)} nog terug als herhaalmoment.`:''}</p>`;
+  if(!f.opgelost&&!res.goed) return `<p class="hinfo">📅 Deze komt terug in je foutenbank: nog in deze of de volgende ronde, daarna na 1 en 3 dagen.</p>`;
+  if(it.bron==='herhaal'&&res.goed) return `<p class="hinfo">📅 ${f.rij}/${f.nodig} keer goed. Volgende keer: ${wanneerTekst(f.dueT)}.</p>`;
+  return '';
+}
+function planningKaart(){
+  const p=herhaalPlanning(); const v=p.filter(x=>dagenTot(x.t)<=0).length, m=p.filter(x=>dagenTot(x.t)===1).length, w=p.filter(x=>dagenTot(x.t)>1&&dagenTot(x.t)<7).length;
+  return `<div class="kaart"><h3 class="kaartkop">Herhaalplanning</h3>
+    <div class="hteller"><div><b>${v}</b><small>vandaag</small></div><div><b>${m}</b><small>morgen</small></div><div><b>${w}</b><small>deze week</small></div></div>
+    ${p.length?'':'<p class="klein zacht">Nog niets gepland. Beheers je een onderdeel (80%), dan komt het na 2 dagen terug.</p>'}
+    <div class="voet" style="margin-top:8px">${v?`<button class="knop klein" onclick="startOefen({modus:'herhaal'})">Herhaal nu (${Math.min(10,v)})</button>`:''}<button class="knop zacht klein" onclick="go('planning')">Bekijk planning</button></div></div>`;
+}
+SCHERMEN.planning=()=>{
+  const p=herhaalPlanning(); const v=p.filter(x=>dagenTot(x.t)<=0).length;
+  const dagen=Array.from({length:14},(_,i)=>{ const t=dagStart(Date.now())+i*DAG; const n=p.filter(x=>Math.max(0,dagenTot(x.t))===i).length;
+    return `<div class="hdag ${i===0?'nu':''}"><small>${i===0?'vandaag':new Date(t).toLocaleDateString('nl-NL',{weekday:'short'})}</small><b>${new Date(t).getDate()}</b><span style="height:${n?Math.min(48,10+n*7):0}px" title="${n} herhalingen">${n||''}</span></div>` }).join('');
+  const groep=(titel,f)=>{ const l=p.filter(x=>f(dagenTot(x.t))); if(!l.length) return '';
+    return `<h3 class="kaartkop" style="margin-top:18px">${titel} <span class="zacht">(${l.length})</span></h3>${l.map(x=>{ const ld=LD[x.k];
+      const info=x.soort==='fout'?`<span class="hsoort fout">Foutenbank</span> nog ${x.f.nodig-(x.f.rij||0)}× goed nodig`:`<span class="hsoort">Onderhoud</span> ${intervalLadder(x.x.h||0)}`;
+      return `<div class="rij"><span class="hbol" style="background:${DOM[ld.dom].k}"></span><div style="flex:1"><b>${esc(ld.naam)}</b><br><small class="zacht">Niveau ${ld.niv} · ${esc(DOM[ld.dom].naam)} · ${wanneerTekst(x.t)}</small><div class="klein">${info}</div></div></div>` }).join('')}` };
+  return `<section class="foto paginakop" style="${foto('fouten')};border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Herhaalplanning</span><h1>Op tijd herhalen = langer onthouden</h1></div></section>
+   <div class="wrap smal"><div class="kaart">
+   <p>Wat je net geleerd hebt, zak je na een paar dagen weer weg. Daarom komt elk onderdeel dat je beheerst <b>op vaste momenten terug</b>. Heb je het goed, dan duurt het steeds langer tot de volgende keer:</p>
+   <p class="mid">${intervalLadder(-1).replace('hladder','hladder groot')}</p>
+   <p class="klein zacht">2 dagen → 1 week → 2 weken → 1 maand → 2 maanden. Is het weggezakt, dan begin je weer bij 2 dagen. Fouten uit je foutenbank komen sneller terug: dezelfde of volgende ronde, dan na 1 en 3 dagen.</p>
+   <div class="hstrip">${dagen}</div>
+   ${v?`<div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startOefen({modus:'herhaal'})">Herhaal nu (${Math.min(10,v)})</button></div>`:''}
+   ${groep('Vandaag',d=>d<=0)}${groep('Morgen',d=>d===1)}${groep('Deze week',d=>d>1&&d<7)}${groep('Later',d=>d>=7)}
+   ${p.length?'':'<p class="zacht">Er staat nog niets gepland. Oefen een onderdeel tot je het beheerst: dan verschijnt het hier.</p>'}
+   </div></div>${VOET()}`;
+};
+
+// ===== Motivatie: weekdoel, oefenreeks over dagen en "dit kun je nu" na een ronde =====
+// Rustig en volwassen: geen vlammetjes of puntenregen, wel zichtbaar maken dat regelmatig oefenen werkt.
+const WEEKDOELEN = [30,45,60,90];          // minuten per week
+const OEFENDAG_SEC = 300;                  // een dag telt als oefendag vanaf 5 minuten oefenen
+const weekdoel = () => WEEKDOELEN.includes(+S.weekdoel)?+S.weekdoel:45;
+const weekMin = (w=weekId()) => Math.round(((S.week||{})[w]||0)/60);
+const dagSleutel = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const oefendag = d => ((S.dag||{})[dagSleutel(d)]||0)>=OEFENDAG_SEC;
+// Oefendagen op rij. Zaterdag en zondag breken de reeks niet (tellen wel mee als je dan oefent).
+// Vandaag nog niet geoefend? Dan loopt de reeks van gisteren nog door.
+function oefenReeks(){
+  const d=new Date(); if(!oefendag(d)) d.setDate(d.getDate()-1); let n=0;
+  for(let i=0;i<400;i++){ if(oefendag(d)) n++; else if(d.getDay()!==0&&d.getDay()!==6) break; d.setDate(d.getDate()-1) }
+  return n;
+}
+// weken op rij met het weekdoel gehaald (deze week telt mee zodra het doel gehaald is)
+function weekReeks(){
+  const d=new Date(); let n=0; if(weekMin(weekId(d))>=weekdoel()) n++;
+  for(let i=0;i<104;i++){ d.setDate(d.getDate()-7); if(weekMin(weekId(d))>=weekdoel()) n++; else break }
+  return n;
+}
+function zetWeekdoel(v){ S.weekdoel=+v; bewaar(); melding(`Je weekdoel is nu ${v} minuten.`); if(scherm==='home') go('home') }
+function weekKaart(){
+  const m=weekMin(), doel=weekdoel(), r=oefenReeks(), w=weekReeks();
+  const ma=new Date(); ma.setDate(ma.getDate()-((ma.getDay()+6)%7));
+  const dagen=['ma','di','wo','do','vr','za','zo'].map((t,i)=>{ const d=new Date(ma); d.setDate(ma.getDate()+i); const vandaagIs=dagSleutel(d)===dagSleutel(new Date());
+    return `<span class="wdag ${oefendag(d)?'ja':''} ${vandaagIs?'nu':''}" title="${oefendag(d)?'Geoefend':'Nog niet (of minder dan 5 minuten)'}">${t}</span>` }).join('');
+  return `<div class="kaart weekkaart"><h3 class="kaartkop">Deze week</h3>
+    <div class="minirij"><span>Weekdoel</span>${balk(100*m/doel,m>=doel?'var(--goed)':'')}<b>${m}</b><small>van ${doel} min</small></div>
+    <div class="wdagen">${dagen}</div>
+    <p class="klein" style="margin:10px 0 0">${m>=doel?'<b>Weekdoel gehaald.</b> ':''}${r?`${r} oefendag${r===1?'':'en'} op rij`:'Oefen vandaag 5 minuten om een reeks te starten'}${w>1?` · ${w} weken op rij je weekdoel gehaald`:''}.</p>
+    <label class="klein zacht" style="display:flex;gap:8px;align-items:center;margin-top:10px">Mijn weekdoel <select onchange="zetWeekdoel(this.value)" style="max-width:150px">${WEEKDOELEN.map(x=>`<option value="${x}" ${x===doel?'selected':''}>${x} minuten</option>`).join('')}</select></label></div>`;
+}
+// Na een ronde: welke leerdoelen kun je nu (net boven de 80%), en welke gingen flink vooruit.
+function onthoudBegin(it){ if(SES&&SES.start&&SES.start.ld&&it&&it.ld&&!(it.ld in SES.start.ld)) SES.start.ld[it.ld]=Math.round(ldS(it.ld).b||0) }
+function ditKunJeNuHtml(){
+  if(!SES||!SES.start||!SES.start.ld) return '';
+  const l=Object.entries(SES.start.ld).map(([k,v])=>({k,v,w:Math.round(ldS(k).b||0)})).filter(x=>LD[x.k]);
+  const nu=l.filter(x=>x.v<DREMPEL&&x.w>=DREMPEL), beter=l.filter(x=>x.w<DREMPEL&&x.w-x.v>=10);
+  const m=weekMin(), doel=weekdoel();
+  const regels=[];
+  if(nu.length) regels.push(`<div class="ditkan"><span class="eyebrow">Dit kun je nu</span><ul>${nu.map(x=>`<li><b>${esc(LD[x.k].naam)}</b> <span class="zacht">${x.w}%</span></li>`).join('')}</ul></div>`);
+  if(beter.length) regels.push(`<div class="ditkan"><span class="eyebrow">Flink vooruit</span><ul>${beter.slice(0,3).map(x=>`<li>${esc(LD[x.k].naam)} <span class="zacht">${x.v}% → ${x.w}%</span></li>`).join('')}</ul></div>`);
+  regels.push(`<p class="klein zacht" style="margin:12px 0 0">Deze week ${m} van ${doel} minuten${m>=doel?' · weekdoel gehaald':''}${oefenReeks()>1?` · ${oefenReeks()} oefendagen op rij`:''}.</p>`);
+  return `<div style="text-align:left;margin:16px 0">${regels.join('')}</div>`;
+}
+
+// ===== Instaptoets (plaatsing) en formatieve taaltoets per niveau =====
+const VAST = it => { const l=LD[it.ld]; if(!l.antw) return 'mc'; return !l.opties||Math.random()<.65?'open':'mc' };
+
+const nivMax=()=>Math.max(...LDS.map(l=>l.niv));
+const nivMin=()=>Math.min(...LDS.map(l=>l.niv));
+// ---------- instaptoets: blokken van 6 (één per domein), trapsgewijs omhoog of omlaag ----------
+function instapBlok(k){
+  return DOMEINEN.map(d=>{ const l=toetsLds(k,d.id); const ld=l[Math.floor(Math.random()*l.length)]; const it=maakItem(ld.id,{trede:3,bron:'instap'}); if(!['open','mc'].includes(it.vorm)) return maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'}); return it });
+}
+// Per vraag adaptief (trap): start op het niveau van de klas. Fout → volgende vraag één niveau lager.
+// Twee keer achter elkaar goed op hetzelfde niveau → één niveau hoger. Zo komt de leerling uit op het
+// niveau waar hij ongeveer 70% goed heeft. Domeinen wisselen elke vraag (T, P, C, B, R, V), 20 vragen (3 à 4 per domein).
+// Plaatsing is voorzichtig: een niveau telt pas met minstens 3 vragen op dat niveau en 60% goed; een goed
+// antwoord met "Gok" telt half (de gokkans bij meerkeuze is 25%). Bij twijfel het lagere niveau: omhoog gaat vanzelf.
+const INSTAP_N = 20;
+// open vraag waar het kan (geen gokkans); jonge leerlingen (tikken) en leerdoelen zonder open vorm: meerkeuze
+function instapVorm(ld){ if(!ld.antw) return 'mc'; if(ld.opties&&typeof invoerStap==='function'&&invoerStap(ld)==='tik') return 'mc'; return 'open' }
+function instapVraag(){
+  const d=DOMEINEN[SES.log.length%DOMEINEN.length].id; let l=toetsLds(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=toetsLds(SES.k,d);
+  const ld=l[Math.floor(Math.random()*l.length)]; SES.gebruikt.push(ld.id);
+  const vorm=instapVorm(ld); let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'});
+  SES.blok=[it]; SES.bi=0;
+}
+function startInstap(){
+  const k=Math.max(nivMin(),Math.min(STARTNIVEAU_KLAS[S.klas]||5,nivMax()));
+  SES={soort:'instap',titel:'Instaptoets',k,startK:k,reeks:0,gebruikt:[],log:[],res:[],i:0,n:INSTAP_N,start:Date.now()};
+  instapVraag(); volgendeItem();
+}
+const instapPunt = x => x.goed ? (x.zeker===false?.5:1) : 0;
+function instapNiveau(log){
+  const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; st[x.niv][0]+=instapPunt(x) });
+  const ok=Object.keys(st).map(Number).filter(n=>st[n][1]>=3&&st[n][0]/st[n][1]>=.6);
+  if(ok.length) return Math.max(...ok);
+  // geen niveau met genoeg bewijs: het laagste niveau van de laatste 6 vragen (daar kwam de trap op uit)
+  return Math.max(nivMin(),Math.min(...log.slice(-6).map(x=>x.niv)));
+}
+// Profiel per domein: op welk niveau zit de leerling in dit domein ongeveer? Hoogste niveau waarop dit domein
+// een (zeker) goed antwoord had, maar nooit hoger dan het plaatsingsniveau; een fout op of onder het plaatsingsniveau
+// zonder goed antwoord daarboven = één niveau lager. Met 3 à 4 vragen per domein is dit een indicatie, geen oordeel.
+function instapProfiel(log,niv){
+  const p={}; DOMEINEN.forEach(d=>{ const l=log.filter(x=>x.dom===d.id); if(!l.length){ p[d.id]=niv; return }
+    const goedOp=l.filter(x=>x.goed&&x.zeker!==false).map(x=>x.niv); const foutOnder=l.filter(x=>!x.goed&&x.niv<=niv).map(x=>x.niv);
+    let e=goedOp.length?Math.min(niv,Math.max(...goedOp)):niv-1;
+    if(foutOnder.length&&!goedOp.some(g=>g>=Math.min(...foutOnder))) e=Math.min(e,Math.min(...foutOnder)-1);
+    p[d.id]=Math.max(nivMin(),Math.min(niv,e)) });
+  return p;
+}
+function instapAntwoord(res){
+  const it=Q.it; SES.log.push({niv:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker}); SES.res.push(res.goed); SES.i++;
+  if(res.goed){ SES.reeks++; if(SES.reeks>=2&&SES.k<nivMax()){ SES.k++; SES.reeks=0 } }
+  else { SES.reeks=0; if(SES.k>nivMin()) SES.k--; }
+  if(SES.log.length>=INSTAP_N) return instapKlaar(instapNiveau(SES.log));
+  instapVraag(); volgendeItem();
+}
+function instapKlaar(niv){
+  oefenActief=false;
+  // goed beantwoorde leerdoelen hoeven niet met het uitgewerkte voorbeeld te beginnen
+  SES.log.forEach(x=>{ const s=ldS(x.ld); if(x.goed&&s.tr===0) S.ld[x.ld]=Object.assign({},s,{b:Math.max(s.b,x.zeker===false?20:35),n:1,tr:x.zeker===false?2:3,l:Date.now(),u:Date.now()}) });
+  const vorige=S.niv;
+  S.niv=niv; S.max=Math.max(S.max||0,niv); S.rec=[]; S.recNiv=niv;
+  S.plaatsing={niv,tijd:Date.now(),vragen:SES.log.length,goed:SES.log.filter(x=>x.goed).length,profiel:instapProfiel(SES.log,niv)};
+  DOMEINEN.forEach(d=>werkDomBij(niv,d.id));
+  const perNiv={}; SES.log.forEach(x=>{ perNiv[x.niv]=perNiv[x.niv]||[0,0]; perNiv[x.niv][1]++; if(x.goed) perNiv[x.niv][0]++ });
+  const perDom={}; DOMEINEN.forEach(d=>{ const l=SES.log.filter(x=>x.dom===d.id); perDom[d.id]=l.length?Math.round(100*l.filter(x=>x.goed).length/l.length):'' });
+  event({t:'toets',soort:'Instaptoets',niveau:niv,profiel:S.plaatsing.profiel,poging:1,totaal:Math.round(100*S.plaatsing.goed/S.plaatsing.vragen),perDomein:perDom,geslaagd:true,duurMin:Math.round((Date.now()-SES.start)/60000)});
+  badgesBijwerken(); bewaar();
+  const N=NIVEAUS[niv-1];
+  go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Uitslag instaptoets</span><div class="nivbadge">${niv}</div>
+   <h2 style="margin:6px 0">Je start op Niveau ${niv}</h2><p class="zacht">${esc(N.titel)} · ${esc(N.ref)}</p>
+   <p>Je maakte ${S.plaatsing.vragen} opgaven en had er ${S.plaatsing.goed} goed. ${vorige&&vorige!==niv?`Je stond eerst op Niveau ${vorige}.`:''}</p>
+   <div style="text-align:left;margin:16px auto;max-width:380px">${Object.keys(perNiv).sort().map(n=>`<div class="minirij"><span>Niveau ${n}</span>${balk(100*perNiv[n][0]/perNiv[n][1])}<b>${perNiv[n][0]}/${perNiv[n][1]}</b></div>`).join('')}</div>
+   ${DOMEINEN.some(d=>S.plaatsing.profiel[d.id]<niv)?`<div class="kaart melden" style="text-align:left"><b>Extra aandacht:</b> in ${DOMEINEN.filter(d=>S.plaatsing.profiel[d.id]<niv).map(d=>`${d.naam} (rond Niveau ${S.plaatsing.profiel[d.id]})`).join(', ')} ging het nog wat lastiger. Daar krijg je in het begin vaker opgaven van een lager niveau om de basis stevig te maken.</div>`:''}
+   <p>Vanaf nu oefen je op jouw niveau. Elk onderdeel begint met een uitgelegd voorbeeld, daarna doe je het steeds meer zelf. Staan alle zes domeinen op 80%, dan maak je de niveautoets en ga je naar het volgende niveau.</p>
+   <div class="voet" style="justify-content:center"><button class="knop groot" onclick="go('home')">Naar mijn dashboard</button></div></div></div>`});
+}
+
+// ---------- taaltoets ----------
+function toetsHerkDoms(n){ // domeinen die na een niet-gehaalde toets nog moeten
+  const laatste=[...S.toetsen].reverse().find(t=>t.niveau===n&&t.soort==='Niveautoets'); if(!laatste||laatste.geslaagd) return null;
+  return laatste.terug&&laatste.terug.length?laatste.terug:null;
+}
+SCHERMEN.toetsIntro=function(p){
+  const n=p.niv, herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6;
+  return `<section class="foto paginakop" style="${foto('toets')};border-radius:0;min-height:240px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="color:var(--acc);display:block;margin-top:10px">Niveautoets</span><h1>${herk?'Herkansing ':''}Niveau ${n}</h1></div></section>
+   <div class="wrap smal"><div class="kaart">
+   <p>${herk?`Je maakt alleen opgaven uit de domeinen die de vorige keer onder 80% bleven: <b>${doms.map(d=>DOM[d].naam).join(', ')}</b>.`:'Een gemengde toets over alle zes domeinen: tijd, tijdvakken, canon, begrippen, bronnen en verbanden, met open en gesloten vragen en minstens één Saboteur.'}</p>
+   <ul class="lijst"><li>${doms.length*per} opgaven. Je krijgt pas na de toets te zien wat goed en fout was.</li><li>Gehaald als je per domein minstens 80% goed hebt. Zit je in een domein net onder die grens, dan krijg je daar 4 extra vragen. Met 70% van alle vragen in dat domein goed haal je het dan alsnog.${n<nivMax()?` Dan ga je door naar Niveau ${n+1}.`:''}</li><li>Lees rustig. Bij leesvragen mag je de tekst zo vaak teruglezen als je wilt.</li></ul>
+   <div class="voet"><button class="knop groot" onclick="startToets(${n})">Start de toets</button></div></div></div>`;
+};
+function startToets(n){
+  const herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6; const items=[];
+  doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3') it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); items.push(it) } });
+  // minstens 3 toetsopgaven in de stijl van de doorstroomtoets (als het niveau ze heeft)
+  const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&doms.includes(l.dom)));
+  for(const ld of ctxLds){ if(items.filter(x=>LD[x.ld].ctx).length>=3) break; if(items.some(x=>x.ld===ld.id)) continue; const j=items.findIndex(x=>x.dom===ld.dom&&!LD[x.ld].ctx); if(j>=0){ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); items[j]=it } }
+  if(!items.some(x=>x.vorm==='sab')){ const kan=items.map((x,i)=>i).filter(i=>LD[items[i].ld].sab); if(kan.length){ const i=kan[Math.floor(Math.random()*kan.length)]; items[i]=maakItem(items[i].ld,{trede:3,vorm:'sab',bron:'toets'}) } }
+  SES={soort:'toets',titel:'Niveautoets Niveau '+n,niv:n,herk,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now()};
+  volgendeItem();
+}
+// Slaagregel met doortoetsen. Met 6 vragen per domein en 80% in álle domeinen zakte een leerling die 85% echt
+// beheerst in ongeveer 2 van de 3 keer, puur door toeval. Nu: per domein 80% of meer = gehaald; tussen 60% en 80%
+// (bij 6 vragen: 4 goed) = twijfel, dan 4 extra vragen in dat domein en gehaald bij 70% over alle vragen van dat domein.
+// Kans om te slagen (alle 4 domeinen): echte beheersing 70% ≈ 16%, 85% ≈ 76%, 90% ≈ 92% (was 36% en 62%).
+const TOETS_EXTRA = 4, TOETS_TWIJFEL = .6, TOETS_NA_EXTRA = .7;
+function toetsDomeinUitslag(d){
+  const l=SES.antw.filter(a=>a.it.dom===d); const g=l.filter(a=>a.res.goed).length; const p=g/Math.max(1,l.length);
+  const verlengd=(SES.verlengd||[]).includes(d);
+  return {n:l.length,g,p,verlengd,gehaald: verlengd ? p>=TOETS_NA_EXTRA-1e-9 : p>=DREMPEL/100-1e-9, twijfel:!verlengd&&p<DREMPEL/100-1e-9&&p>=TOETS_TWIJFEL-1e-9};
+}
+function toetsVerlengen(){
+  const doms=SES.herk||DOMEINEN.map(d=>d.id); if(SES.verlengd) return false;
+  const twijfel=doms.filter(d=>toetsDomeinUitslag(d).twijfel); SES.verlengd=twijfel; if(!twijfel.length) return false;
+  const extra=[]; twijfel.forEach(d=>{ const gehad=SES.antw.filter(a=>a.it.dom===d).map(a=>a.it.ld); const lds=shuffle(toetsLds(SES.niv,d)).sort((a,b)=>gehad.filter(x=>x===a.id).length-gehad.filter(x=>x===b.id).length);
+    for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); extra.push(it) } });
+  SES.items=SES.items.concat(shuffle(extra)); SES.n=SES.items.length;
+  melding(`Bijna! In ${twijfel.map(d=>DOM[d].naam).join(' en ')} zit je net onder de grens. Je krijgt nog ${extra.length} vragen om het zeker te weten.`,6000);
+  return true;
+}
+function eindeToets(){
+  if(toetsVerlengen()) return _volgendeItem();
+  oefenActief=false; const n=SES.niv; const per={}; const doms=SES.herk||DOMEINEN.map(d=>d.id);
+  const uit={}; doms.forEach(d=>{ uit[d]=toetsDomeinUitslag(d); per[d]=Math.round(100*uit[d].p) });
+  const totaal=Math.round(100*SES.antw.filter(a=>a.res.goed).length/SES.antw.length);
+  const terug=doms.filter(d=>!uit[d].gehaald); const geslaagd=!terug.length;
+  const poging=S.toetsen.filter(t=>t.niveau===n&&t.soort==='Niveautoets').length+1;
+  const t={eid:eid(),tijd:Date.now(),soort:'Niveautoets',niveau:n,poging,totaal,perDomein:per,verlengd:SES.verlengd||[],geslaagd,terug:geslaagd?[]:(terug.length?terug:doms),duurMin:Math.round((Date.now()-SES.start)/60000)};
+  S.toetsen=S.toetsen.concat([t]);
+  // foute toetsvragen gaan de foutenbank in; ook de leerdoelen worden bijgewerkt
+  SES.antw.forEach(a=>verwerkStil(a.it,a.res));
+  if(geslaagd){
+    S.diplomas[n]={tijd:Date.now(),score:totaal,poging};
+    doms.forEach(d=>{ const k=domKey(n,d); S.dom[k]=Object.assign({},S.dom[k]||{},{herk:false,st:'beheerst',u:Date.now()}) });
+    if(S.niv===n&&n<nivMax()){ S.niv=n+1; S.max=Math.max(S.max||0,n+1); S.rec=[]; S.recNiv=n+1 }
+  } else {
+    t.terug.forEach(d=>{ ldsVan(n,d).forEach(l=>{ const x=ldS(l.id); if(x.b>75) S.ld[l.id]=Object.assign({},x,{b:75,u:Date.now()}) }); const k=domKey(n,d); S.dom[k]=Object.assign({},S.dom[k]||{},{herk:true,u:Date.now()}); werkDomBij(n,d) });
+  }
+  event(Object.assign({t:'toets'},t));
+  badgesBijwerken(); bewaar();
+  SES.uitslag=t; toonToetsUitslag();
+}
+function verwerkStil(it,res){ // toetsvraag: beheersing en foutenbank bijwerken zonder feedbackscherm
+  const x=Object.assign({},ldS(it.ld)); x.b=rondaf(x.b+(res.goed?.15:.25)*((res.goed?100:0)-x.b),1); x.n++; x.u=Date.now(); if(x.tr===0) x.tr=res.goed?3:1; S.ld[it.ld]=x;
+  if(!res.goed){ foutenbank(it,res); event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Toets: '+(TREDE_LABEL[it.vorm]||it.vorm),trede:3,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,misc:misTag(res.fb,res.mis)}) }
+  S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
+}
+function toonToetsUitslag(){
+  const t=SES.uitslag, n=t.niveau; const fout=SES.antw.filter(a=>!a.res.goed).length;
+  go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Niveautoets Niveau ${n}</span>
+   <div class="cijfer ${t.geslaagd?'vold':''}">${t.totaal}%</div>
+   <h2>${t.geslaagd?(n<nivMax()?`Gehaald! Je gaat door naar Niveau ${n+1}.`:'Gehaald! Je hebt het hoogste niveau van de app gehaald (4F-niveau).'):'Nog niet gehaald'}</h2>
+   <div style="text-align:left;margin:16px auto;max-width:420px">${Object.keys(t.perDomein).map(d=>`<div class="minirij"><span>${DOM[d].kort}</span>${balk(t.perDomein[d],DOM[d].k)}<b>${t.perDomein[d]}%</b></div>`).join('')}</div>
+   ${(t.verlengd||[]).length?`<p class="zacht klein">Extra vragen gehad in ${t.verlengd.map(d=>DOM[d].naam).join(', ')}. Daar telde 70% over alle vragen van dat domein.</p>`:''}
+   ${t.geslaagd?'':`<p>Je gaat terug naar <b>${t.terug.map(d=>DOM[d].naam).join(', ')}</b>. Staat dat weer op 80%, dan maak je een herkansing met alleen die domeinen.</p>`}
+   ${fout?`<p>Je had ${fout} vragen fout. Bekijk ze nu: per vraag zie je de uitwerking en kies je zelf wat er misging.</p>`:''}
+   <div class="voet" style="justify-content:center">${fout?`<button class="knop" onclick="SES.ri=0;toonReview()">Bekijk je fouten</button>`:`<button class="knop" onclick="go('home')">Naar dashboard</button>`}</div></div></div>`});
+}
+// na de toets: per foute vraag de uitwerking, zelf het fouttype kiezen, daarna 2 spiegelopgaven uit het zwakste onderdeel
+function toonReview(){
+  const fout=SES.antw.filter(a=>!a.res.goed); const a=fout[SES.ri]; if(!a) return naReview();
+  const it=a.it; const d=DOM[it.dom];
+  go('uitslag',{html:`<div class="wrap" id="qz"><div class="top"><h1>Fout ${SES.ri+1} van ${fout.length}</h1></div><div class="kaart" style="--k:${d.k}">
+   <span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(LD[it.ld].naam)}</span>
+   ${it.tekst?`<details><summary>Bekijk de tekst</summary><div class="leestekst">${it.tekst}</div></details>`:''}<div class="vraag">${it.vorm==='sab'?it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?it.tik.vraag:it.vorm==='volgorde'?it.vvraag:it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
+   <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven)}</b>${a.res.zeker===true?' (zeker)':a.res.zeker===false?' (gok)':''}</p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
+   <div class="anders"><span class="eyebrow" style="color:var(--knop)">Uitwerking (kijkwijzer)</span>${uitwerkingHtml(it)||andersHtml(it)}</div>
+   <label class="label">Wat ging er mis? Kies zelf.</label><div class="segment breed">${['Niet geweten','Tijdvakken door elkaar','Niet goed gelezen','Te snel gewerkt'].map(f=>`<button onclick="kiesFouttype('${f}')">${f}</button>`).join('')}</div></div></div>`});
+}
+function kiesFouttype(f){
+  const fout=SES.antw.filter(a=>!a.res.goed); const a=fout[SES.ri]; a.fouttype=f;
+  event({t:'fout',eid:a.it.key+'-ft',niveau:a.it.niv,domein:a.it.dom,leerdoel:a.it.ld,opgave:a.it.key,type:'Fouttypering na toets',trede:3,gegeven:a.res.gegeven,juist:a.res.juist,zeker:a.res.zeker,fouttype:f});
+  SES.ri++; toonReview();
+}
+function naReview(){
+  // zwakste onderdeel: domein met laagste toetsscore, daarbinnen leerdoel met laagste beheersing
+  const t=SES.uitslag; const d=Object.keys(t.perDomein).sort((a,b)=>t.perDomein[a]-t.perDomein[b])[0];
+  const ld=ldsVan(t.niveau,d).sort((a,b)=>ldS(a.id).b-ldS(b.id).b)[0];
+  const ctx={modus:'ld',ld:ld.id,niv:t.niveau};
+  SES={soort:'oefen',ctx,titel:'Gericht oefenen: '+ld.naam,n:2,i:0,res:[],recent:[],start:{b:DOMEINEN.map(x=>domB(t.niveau,x.id))}};
+  melding('Nu 2 gerichte opgaven uit je zwakste onderdeel.');
+  toonItem(maakItem(ld.id,{trede:3,vorm:LD[ld.id].antw?'open':'mc',bron:'oefen'}));
+}
+// toets: na de laatste vraag naar de uitslag
+const _volgendeItem=volgendeItem;
+volgendeItem=function(){ if(SES&&SES.soort==='toets'&&SES.i>=SES.n) return eindeToets(); return _volgendeItem() };
+
+// ===== Tijdflits: ronde van 2 minuten (eeuwen, jaartallen, tijdvakken, feit of mening: snel en foutloos) =====
+// Wie eeuwen en tijdvakken vlot herkent, heeft een stevig kader om nieuwe kennis aan op te hangen.
+// De flits gebruikt korte leerdoelen (vlag flits:true) van het eigen niveau en de twee niveaus eronder.
+const FIT_TIJD = 120;
+let FIT=null;
+function flitsLeerdoelen(niv){ const l=LDS.filter(x=>x.flits&&x.opties&&x.niv<=niv&&x.niv>=niv-2); return l.length?l:LDS.filter(x=>x.flits&&x.opties&&x.niv<=Math.max(niv,3)) }
+function startFit(){
+  const niv=Math.max(1,S.niv||1);
+  FIT={lds:flitsLeerdoelen(niv),start:Date.now(),goed:0,fout:[],n:0,it:null}; oefenActief=true;
+  go('fit'); fitVolgende(); FIT.tik=setInterval(fitTik,250);
+}
+function fitVolgende(){
+  const ld=FIT.lds[Math.floor(Math.random()*FIT.lds.length)]; let it; try{ it=maakItem(ld.id,{trede:3,vorm:'mc',bron:'flits'}) }catch(e){ return fitVolgende() }
+  FIT.it=it; $('#fitSom').innerHTML=it.vraag;
+  $('#fitOpties').innerHTML=it.opties.map((o,i)=>`<button class="optie" onclick="fitAntw(${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('');
+}
+function fitTik(){ const over=Math.max(0,FIT_TIJD-(Date.now()-FIT.start)/1000); const b=$('#fitBalk'); if(!b){ clearInterval(FIT.tik); return } b.style.width=(100*over/FIT_TIJD)+'%'; $('#fitTijd').textContent=Math.ceil(over)+' s'; if(over<=0) fitKlaar() }
+function fitAntw(i){
+  const it=FIT.it; if(!it) return; FIT.n++; laatsteTik=Date.now(); const o=it.opties[i]; const ok=o.goed; const juist=it.opties.find(x=>x.goed).t;
+  if(ok) FIT.goed++; else FIT.fout.push({vraag:zonderHtml(it.vraag),juist:zonderHtml(juist),type:LD[it.ld].naam});
+  const f=$('#fitFb'); f.className='fitfb '+(ok?'g':'f'); f.innerHTML=ok?'Goed!':`Net niet: <b>${juist}</b>`;
+  $('#fitScore').textContent=FIT.goed; fitVolgende();
+}
+function fitKlaar(){
+  clearInterval(FIT.tik); oefenActief=false;
+  const f=S.fit||{best:0,keer:0,hist:[]}; const nieuwRecord=FIT.goed>f.best;
+  S.fit={best:Math.max(f.best,FIT.goed),keer:(f.keer||0)+1,hist:(f.hist||[]).concat([{t:Date.now(),g:FIT.goed,n:FIT.n}]).slice(-30),u:Date.now()};
+  bewaar();
+  const pct=FIT.n?Math.round(100*FIT.goed/FIT.n):0; const types={}; FIT.fout.forEach(x=>types[x.type]=(types[x.type]||0)+1);
+  $('#app').innerHTML=`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Tijdflits</span>
+    <div class="nivbadge">${FIT.goed}</div><h2 style="margin:6px 0">${nieuwRecord?'Nieuw record!':'goed in 2 minuten'}</h2>
+    <p class="zacht">${FIT.n} geprobeerd · ${pct}% goed · jouw record: ${S.fit.best}</p>
+    ${FIT.fout.length?`<div style="text-align:left;max-width:460px;margin:14px auto"><b>Kijk hier nog even naar:</b><ul class="lijst">${FIT.fout.slice(0,8).map(x=>`<li>${esc(x.vraag)} <b>${esc(x.juist)}</b></li>`).join('')}</ul>${Object.keys(types).length?`<p class="klein zacht">Meeste fouten bij: ${esc(Object.entries(types).sort((a,b)=>b[1]-a[1])[0][0])}</p>`:''}</div>`:'<p>Geen enkele fout. Knap!</p>'}
+    <p class="klein">Tip: doe de Tijdflits aan het begin van de les. Een tijdlijn in je hoofd helpt je bij elk nieuw onderwerp.</p>
+    <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('home')">Naar dashboard</button><button class="knop" onclick="startFit()">Nog een ronde</button></div></div></div>`;
+}
+SCHERMEN.fit=()=>`<div class="wrap smal" id="fitScherm"><div class="top"><button class="terug" onclick="clearInterval(FIT&&FIT.tik);go('home')">← Stoppen</button><h1>Tijdflits</h1><span class="chip">Goed: <b id="fitScore">0</b></span><span class="chip" id="fitTijd">120 s</span></div>
+  <div class="fitbalk"><i id="fitBalk"></i></div>
+  <div class="kaart mid fitkaart"><div class="fitsom fitvraag" id="fitSom"></div>
+  <div class="opties" id="fitOpties"></div>
+  <div id="fitFb" class="fitfb"></div></div>
+  <p class="klein zacht mid">Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.</p></div>`;
+
+// ===== Denkfouten: elke fout krijgt een categorie (over leerdoelen heen) =====
+// Een leerdoel kan de categorie zelf meegeven (derde element van een fout of optie: 'dt', 'kofschip', ...).
+// Anders wordt de feedbacktekst herkend. De docent ziet per klas welke denkfouten het vaakst voorkomen, met een tip
+// voor een korte instructie aan de instructietafel.
+const MISCONCEPTIES = [
+  {id:'dt',naam:'Werkwoord tegenwoordige tijd: t vergeten of te veel',re:/stam \+ t|stam plus t|geen t|zonder t|achter de persoonsvorm|t erachter|-dt|dt-|word je|vind je|jij\/je achter/,
+   tip:'Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. Oefen met een werkwoord waarbij je de t hoort (lopen) als controle.'},
+  {id:'kofschip',naam:'Verleden tijd en voltooid deelwoord (\'t kofschip)',re:/kofschip|verleden tijd|voltooid deelwoord|-te\b|-de\b|gefietst|ge\+stam|verleng/,
+   tip:'Laat de stam opschrijven en de laatste letter checken in \'t kofschip (t, k, f, s, ch, p). Let op v en z: kijk naar het hele werkwoord (verhuizen: z, dus verhuisde; leven: v, dus leefde). Verleng het voltooid deelwoord om d of t te horen (verhuisd → de verhuisde kast).'},
+  {id:'klankgroep',naam:'Verdubbelen en verenkelen (klankgroepen)',re:/klankgroep|lettergreep|dubbel|één letter|een letter|verdubbel|verenkel|open|gesloten/,
+   tip:'Klap het woord in klankgroepen. Eindigt de klankgroep op een korte klank, dan komt er een medeklinker bij (bak-ken). Eindigt hij op een lange klank, dan één klinker (ma-nen).'},
+  {id:'klank',naam:'Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)',re:/ei of ij|ei\/ij|au\/ou|au of ou|lange ij|korte ei|langer maken|verlengen|hond|honden|g of ch|klinkt als/,
+   tip:'Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.'},
+  {id:'hoofdletter',naam:'Hoofdletters en leestekens',re:/hoofdletter|leesteken|komma|punt|vraagteken|uitroepteken|aanhalingsteken|apostrof|trema|koppelteken/,
+   tip:'Kies één afspraak per week (bijvoorbeeld hoofdletter bij namen) en laat leerlingen hun eigen tekst daar gericht op nakijken.'},
+  {id:'tussenn',naam:'Tussen-n, samenstellingen en meervoud',re:/tussen-n|samenstelling|aan elkaar|los schrijven|meervoud|-en-|-e-/,
+   tip:'Laat het eerste deel in het meervoud zetten: pannen → pannenkoek. Bespreek de uitzonderingen (zonnebril) apart.'},
+  {id:'letterlijk',naam:'Leesvraag: antwoord niet in de tekst teruggezocht',re:/staat niet in de tekst|lees nog eens|zoek terug|staat er|letterlijk|niet gezegd/,
+   tip:'Modelleer hardop: lees de vraag, onderstreep het kernwoord, zoek dat woord in de tekst en lees twee zinnen ervoor en erna.'},
+  {id:'afleiden',naam:'Leesvraag: niet goed afgeleid of te ver doorgedacht',re:/afleid|aanwijzing|tussen de regels|eigen mening|te ver|niet zeker|kun je niet weten/,
+   tip:'Laat leerlingen bij elk antwoord een bewijs uit de tekst aanwijzen ("Hoe weet je dat?"). Wat je niet kunt aanwijzen, is gegokt.'},
+  {id:'hoofdzaak',naam:'Hoofdzaak en bijzaak verwarren',re:/bijzaak|detail|hoofdgedachte|onderwerp van|te breed|te smal|alleen over|één alinea|deel van de tekst/,
+   tip:'Laat per alinea in een paar woorden opschrijven waar die over gaat. De hoofdgedachte omvat alle alinea\'s; een detail past maar bij één.'},
+  {id:'verband',naam:'Verwijs- en signaalwoorden',re:/verwijs|signaalwoord|tegenstelling|oorzaak|gevolg|reden|conclusie|opsomming|verwijst/,
+   tip:'Maak een kaart met signaalwoorden per soort verband. Laat bij elk signaalwoord de twee delen aanwijzen die het verbindt.'},
+  {id:'mening',naam:'Feit, mening en argumentatie',re:/feit|mening|standpunt|argument|drogreden|overtuig|tekstdoel/,
+   tip:'Feit: kun je controleren. Mening: iemand vindt iets. Laat leerlingen bij een argument altijd de vraag "waarom?" stellen bij het standpunt.'},
+  {id:'woord',naam:'Woordbetekenis niet gekend of uit de context gemist',re:/betekent|betekenis|woord|synoniem|tegengesteld|uitdrukking|figuurlijk|context/,
+   tip:'Viertakt (Verhallen): voorbewerken, betekenis uitleggen met voorbeeld, consolideren (het woord vaak laten gebruiken), controleren. Laat het woord in een eigen zin gebruiken.'},
+  {id:'zinsdeel',naam:'Persoonsvorm, onderwerp en andere zinsdelen',re:/persoonsvorm|onderwerp|lijdend|meewerkend|gezegde|bepaling|zinsdeel|ontleed/,
+   tip:'Gebruik steeds dezelfde proeven: tijdproef en vraagproef voor de persoonsvorm, "wie of wat + pv?" voor het onderwerp.'},
+  {id:'woordsoort',naam:'Woordsoorten',re:/woordsoort|zelfstandig naamwoord|bijvoeglijk|lidwoord|voornaamwoord|bijwoord|voorzetsel|voegwoord|telwoord/,
+   tip:'Laat leerlingen de proef doen (kun je er de/het voor zetten? kun je het vervoegen?) in plaats van te raden op gevoel.'},
+  {id:'stijl',naam:'Formuleren: dubbelop, verkeerde verwijzing of zinsbouw',re:/dubbelop|pleonasme|tautologie|contaminatie|congruentie|enkelvoud|hun|hen|die of dat|samentrekking|zinsbouw|loopt niet|onduidelijk/,
+   tip:'Laat de zin hardop lezen en vragen: kan het korter? Waar verwijst dit woord naar? Klopt enkelvoud of meervoud met het onderwerp?'},
+];
+function misTag(fb,tag){
+  if(tag){ const m=MISCONCEPTIES.find(x=>x.id===tag); if(m) return m.naam }
+  const t=String(fb||'').replace(/<[^>]+>/g,' ').toLowerCase(); if(!t.trim()) return '';
+  const m=MISCONCEPTIES.find(x=>x.re.test(t)); return m?m.naam:'Overige denkfout';
+}
+const misTip = naam => (MISCONCEPTIES.find(m=>m.naam===naam||ontsmet(m.naam)===naam)||{}).tip||'';
+
+// ===== Taalsteun: voorlezen, dictee en een woordenlijst met taalbegrippen =====
+// Voorlezen (stem Roos via de server, of de Nederlandse stem van het apparaat) helpt leerlingen met dyslexie en NT2-leerlingen.
+// Bij leesopgaven op niveau 1-2 leest de app de leestekst niet voor: daar is het zelf lezen de oefening.
+// Taalbegrippen (persoonsvorm, signaalwoord, ...) zijn aan te tikken voor een korte uitleg (begrippenlijst referentiekader).
+const WOORDEN = {
+  'persoonsvorm':'Het werkwoord dat verandert als je de zin in een andere tijd zet. In een vraagzin staat hij vooraan.',
+  'onderwerp':'Wie of wat iets doet (of is) in de zin. Vraag: wie of wat + persoonsvorm?',
+  'lijdend voorwerp':'Wie of wat ondergaat de handeling. Vraag: wie of wat + gezegde + onderwerp?',
+  'meewerkend voorwerp':'Aan wie of voor wie iets gedaan wordt. Vaak kun je er "aan" of "voor" voor zetten.',
+  'gezegde':'Alle werkwoorden in de zin samen (werkwoordelijk gezegde). Bij een koppelwerkwoord (zijn, worden, blijven, lijken) het naamwoordelijk gezegde.',
+  'bijwoordelijke bepaling':'Een zinsdeel dat zegt waar, wanneer, hoe of waarom iets gebeurt.',
+  'zelfstandig naamwoord':'Een woord voor een mens, dier, ding of begrip. Je kunt er de, het of een voor zetten.',
+  'bijvoeglijk naamwoord':'Een woord dat iets zegt over een zelfstandig naamwoord: de grote hond.',
+  'stam':'Het hele werkwoord min -en: lopen → loop, fietsen → fiets, verhuizen → verhuis.',
+  'voltooid deelwoord':'De vorm van het werkwoord na hebben of zijn: ik heb gefietst, het is gebeurd.',
+  'hoofdzin':'Een zin die alleen kan staan.',
+  'bijzin':'Een zin die niet alleen kan staan. Begint vaak met een voegwoord (omdat, als, dat) en de persoonsvorm staat achteraan.',
+  'voegwoord':'Een woord dat zinnen of zinsdelen verbindt: en, maar, want, omdat, als, dat.',
+  'verwijswoord':'Een woord dat verwijst naar iets wat al eerder genoemd is: hij, die, dat, dit, daar, deze.',
+  'signaalwoord':'Een woord dat het verband tussen zinnen aangeeft: maar (tegenstelling), want (reden), daardoor (gevolg), dus (conclusie).',
+  'hoofdgedachte':'Het belangrijkste dat de schrijver in de tekst wil zeggen, in één zin.',
+  'kernzin':'De zin in een alinea met de belangrijkste informatie. Vaak de eerste zin.',
+  'alinea':'Een stukje tekst over één deelonderwerp. Tussen alinea\'s staat een witregel of een inspringing.',
+  'standpunt':'De mening die de schrijver verdedigt.',
+  'tegenargument':'Een argument tegen het standpunt van de schrijver.',
+  'drogreden':'Een argument dat overtuigend lijkt, maar niet deugt.',
+  'synoniem':'Een woord met (bijna) dezelfde betekenis: blij en vrolijk.',
+  'figuurlijk':'Niet echt bedoeld, maar als beeld: "Hij heeft een hart van goud."',
+  'tekstdoel':'Waarom iemand de tekst schreef: informeren, overtuigen, amuseren of instrueren.',
+  'tekstsoort':'Het soort tekst: verhaal, nieuwsbericht, betoog, uitleg, instructie, brief.',
+  'verkleinwoord':'Een woord voor iets kleins: huisje, boompje, bloemetje.',
+  'samenstelling':'Een woord dat uit twee (of meer) woorden bestaat: voetbal + veld = voetbalveld.',
+  'voorvoegsel':'Een stukje voor een woord dat de betekenis verandert: on- (oneerlijk), ver- (verkopen).',
+  'achtervoegsel':'Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).',
+  'klankgroep':'Een stukje van een woord dat je in één keer zegt: ba-naan, bak-ker.',
+};
+const WOORD_RE = new RegExp('\\b('+Object.keys(WOORDEN).sort((a,b)=>b.length-a.length).map(w=>w.replace(/ /g,'\\s')).join('|')+')\\b','i');
+function woordenMarkeren(root){
+  if(!root) return; const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement&&!n.parentElement.closest('button,abbr,.term,svg,input,select,textarea,script')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  const gehad=new Set();
+  nodes.forEach(n=>{ const m=n.nodeValue.match(WOORD_RE); if(!m) return; const k=m[1].toLowerCase().replace(/\s+/g,' '); if(gehad.has(k)||!WOORDEN[k]) return; gehad.add(k);
+    const r=document.createRange(); r.setStart(n,m.index); r.setEnd(n,m.index+m[1].length);
+    const s=document.createElement('button'); s.type='button'; s.className='term'; s.textContent=m[1]; s.title=WOORDEN[k]; s.onclick=e=>{ e.preventDefault(); toonWoord(k) }; r.deleteContents(); r.insertNode(s) });
+}
+function toonWoord(k){ melding(`<b>${esc(k)}</b>: ${esc(WOORDEN[k])}`) }
+// voorlezen: met de stem "Roos" (ElevenLabs, via de server) als die aan staat, anders met de Nederlandse stem van het apparaat.
+// Alleen de opgavetekst gaat naar de server, nooit gegevens van de leerling. Elke zin wordt op het apparaat bewaard, zodat hij maar één keer tekens kost.
+let STEM={uit:false,audio:null,bezig:false,actief:(()=>{ try{ return localStorage.getItem('gon-stem-actief')==='1' }catch(e){ return false } })()};
+function voorleesTekst(){
+  const el=document.querySelector('#qbody'); if(!el) return '';
+  const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l').forEach(x=>x.remove());
+  if(Q&&Q.it&&Q.it.dom==='L'&&Q.it.niv<=2) kloon.querySelectorAll('.leestekst').forEach(x=>x.remove());   // zelf lezen is hier de oefening
+  kloon.querySelectorAll('.optie,.sabstap,li').forEach(o=>{ o.textContent=' '+o.textContent.trim().replace(/[.?!]?$/,'. ') }); kloon.querySelectorAll('p,div,h2,h3').forEach(e=>e.append(' '));
+  return kloon.textContent.replace(/…+|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').trim();
+}
+function stopVoorlezen(){ try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
+const bezigMetVoorlezen=()=>STEM.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
+// dictee: één woord of zin uitspreken (rustig tempo)
+function spreek(t){ stopVoorlezen(); STEM.bezig=true; stemRoos(t).then(ok=>{ if(!ok){ STEM.bezig=false; apparaatStem(t,Math.min(t.length>120?.9:.8,leesTempo())) } }) }
+function voorlezen(){
+  if(bezigMetVoorlezen()){ stopVoorlezen(); return }
+  const t=voorleesTekst(); if(!t) return;
+  STEM.bezig=true;
+  stemRoos(t).then(ok=>{ if(!ok){ STEM.bezig=false; apparaatStem(t) } });
+}
+const STEM_SLEUTEL='gon-stem';
+// ----- stem van het apparaat: altijd een Nederlandse (nl-NL) stem, rustig tempo -----
+// Veel apparaten hebben ook een Vlaamse stem (nl-BE, bv. "Ellen" op iPad/Mac, "Arnaud"/"Dena" in Edge). Die kwam vaak als eerste
+// uit de lijst. We geven daarom elke stem punten en kiezen de beste uit Nederland. Chrome laadt de stemmen pas na een moment in.
+const STEM_VL=/belg|vlaams|flemish|ellen|arnaud|dena\b/i;
+function stemScore(v){
+  const lang=String(v.lang||'').replace('_','-').toLowerCase(), naam=String(v.name||'');
+  if(!/^nl/.test(lang)&&!/dutch|nederlands/i.test(naam)) return -1;
+  let p=10;
+  if(lang==='nl-nl') p+=100; else if(lang!=='nl-be') p+=40;
+  if(lang==='nl-be'||STEM_VL.test(naam)) p-=8;     // Vlaams: alleen als er niets anders is
+  if(/natural|online|neural|premium|enhanced|verbeterd/i.test(naam)) p+=25;     // Edge/Safari: de mooiere stemmen
+  if(/google/i.test(naam)) p+=20;                                               // Chrome en Chromebook: "Google Nederlands"
+  if(/xander|claire|fenna|colette|maarten|laura|frank|hanna|ruben/i.test(naam)) p+=8;
+  return p;
+}
+let _stem=null, _stemGezocht=false;
+function besteStem(){
+  if(!('speechSynthesis' in window)) return null;
+  const lijst=speechSynthesis.getVoices()||[]; if(!lijst.length) return null;
+  let beste=null, top=-1; lijst.forEach(v=>{ const p=stemScore(v); if(p>top){ top=p; beste=v } });
+  _stemGezocht=true; _stem=top>=0?beste:null; return _stem;
+}
+function stemmenKlaar(){
+  return new Promise(ok=>{
+    if(!('speechSynthesis' in window)) return ok(null);
+    if(speechSynthesis.getVoices().length) return ok(besteStem());
+    let klaar=false; const af=()=>{ if(klaar) return; klaar=true; ok(besteStem()) };
+    try{ speechSynthesis.addEventListener('voiceschanged',af,{once:true}) }catch(e){}
+    setTimeout(af,1200);
+  });
+}
+try{ if('speechSynthesis' in window){ speechSynthesis.getVoices(); speechSynthesis.addEventListener('voiceschanged',()=>{ _stem=null; besteStem() }) } }catch(e){}
+// tempo: groep 3–4 (niveau 1–2) het rustigst, daarna iets sneller. Met de knop 🐢 kan het nog langzamer.
+const leesLangzaam=()=>{ try{ if(typeof S!=='undefined'&&S&&S.leesLangzaam!==undefined) return !!S.leesLangzaam; return localStorage.getItem(STEM_SLEUTEL+'-langzaam')==='1' }catch(e){ return false } };
+function zetLeesLangzaam(aan){
+  try{ if(typeof S!=='undefined'&&S){ S.leesLangzaam=aan; bewaar(false) } }catch(e){}
+  try{ localStorage.setItem(STEM_SLEUTEL+'-langzaam',aan?'1':'0') }catch(e){}
+  const b=document.getElementById('tempoKnop'); if(b){ b.textContent=aan?'🐢 Langzaam':'🐇 Gewoon tempo'; b.classList.toggle('aan',aan) }
+  if(bezigMetVoorlezen()){ stopVoorlezen(); setTimeout(()=>{ try{ voorlezen() }catch(e){} },150) }
+}
+function leesNiveau(){ try{ if(typeof Q!=='undefined'&&Q&&Q.it&&Q.it.niv) return Q.it.niv; if(typeof S!=='undefined'&&S&&S.niv) return S.niv }catch(e){} return 6 }
+function leesTempo(){ const n=leesNiveau(); const t=n<=2?.75:n<=4?.85:.95; return leesLangzaam()?Math.round(t*.8*100)/100:t }
+// ElevenLabs-stem: dezelfde verhouding, maar die stem praat van zichzelf al rustiger
+const roosTempo=()=>Math.max(.7,Math.min(1,leesTempo()+.1));
+function zinnen(t){ return String(t).replace(/([.!?])\s+/g,'$1\n').split('\n').map(z=>z.trim()).filter(Boolean) }   // alleen bij punt + spatie: 1.000 blijft heel
+function apparaatStem(t,tempo){
+  if(!('speechSynthesis' in window)){ melding('Voorlezen werkt niet in deze browser.'); return }
+  const s=window.speechSynthesis; s.cancel();
+  const r=tempo||leesTempo();
+  STEM.bezig=true;
+  stemmenKlaar().then(stem=>{
+    if(!STEM.bezig) return;   // intussen gestopt
+    STEM.bezig=false;
+    // zin voor zin: geeft een korte rustpauze en voorkomt dat Chrome lange teksten halverwege afbreekt
+    zinnen(t).forEach(z=>{ const u=new SpeechSynthesisUtterance(z); u.lang=stem?stem.lang:'nl-NL'; if(stem) try{ u.voice=stem }catch(e){} u.rate=r; u.pitch=1; s.speak(u) });
+  });
+}
+async function stemSleutel(t){ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('roos|'+t)); return [...new Uint8Array(b)].slice(0,16).map(x=>x.toString(16).padStart(2,'0')).join('') }
+async function stemRoos(t){
+  if(STEM.uit||!serverModus()||t.length>400||!window.crypto||!crypto.subtle) return false;
+  try{
+    const k=await stemSleutel(t), url='https://stem.geschiedenisopniveau.local/'+k; let blob=null, cache=null;
+    try{ cache=await caches.open('gon-stem'); const hit=await cache.match(url); if(hit) blob=await hit.blob() }catch(e){}
+    if(!blob){
+      const j=await fetch(DATA_ENDPOINT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({actie:'tts',tekst:t})}).then(r=>r.json());
+      if(!j.ok||!j.audio){ if(j.uit||j.op||/Onbekende actie/i.test(j.fout||'')){ STEM.uit=true; if(j.uit){ STEM.actief=false; try{ localStorage.removeItem('gon-stem-actief') }catch(e){} } } return false }
+      const bin=atob(j.audio), u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+      blob=new Blob([u8],{type:j.mime||'audio/mpeg'});
+      try{ if(cache) await cache.put(url,new Response(blob.slice(0),{headers:{'Content-Type':blob.type}})) }catch(e){}
+    }
+    if(!STEM.bezig) return true;   // intussen gestopt
+    const a=new Audio(URL.createObjectURL(blob)); STEM.audio=a; try{ a.preservesPitch=true; a.playbackRate=roosTempo() }catch(e){} a.onended=()=>{ STEM.bezig=false; STEM.audio=null };
+    await a.play(); if(!STEM.actief){ STEM.actief=true; try{ localStorage.setItem('gon-stem-actief','1') }catch(e){} } return true;
+  }catch(e){ return false }
+}
+// ----- docent: voorleesstem aan/uit en verbruik -----
+async function docStem(aan){
+  if(DOC.data&&DOC.data.lokaal){ melding('Dit werkt alleen met de server.'); return }
+  try{ DOC.stem=await api('steminstelling',Object.assign({docentcode:DOC.code},aan===undefined?{}:{aan})); if(aan!==undefined){ STEM.uit=!aan } go('docentStem') }
+  catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
+}
+SCHERMEN.docentStem=function(){
+  const s=DOC.stem||{}; const pct=s.max?Math.round(100*s.gebruikt/s.max):0;
+  return `<div class="wrap smal"><div class="top"><h1>Voorleesstem</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button></div><div class="kaart">
+   <p style="margin-top:0">Status: <b>${!s.ingesteld?'nog niet ingesteld':s.aan?'aan (stem van ElevenLabs)':'uit (stem van het apparaat)'}</b></p>
+   ${s.ingesteld?`<p>Verbruik deze maand: <b>${s.gebruikt} van ${s.max}</b> tekens (${pct}%).</p>${balk(pct,'var(--knop)')}<p class="zacht klein">Is het maximum bereikt, dan leest de app voor met de stem van het apparaat. Een zin die al eens is voorgelezen, kost op hetzelfde apparaat geen tekens meer.</p>`:
+   `<p class="zacht">Vul in Apps Script bij Projectinstellingen › Scripteigenschappen <b>ELEVENLABS_KEY</b> en <b>ELEVENLABS_VOICE</b> in en implementeer opnieuw.</p>`}
+   ${s.fout?`<p class="zacht klein">Laatste melding van ElevenLabs: ${esc(s.fout)}</p>`:''}
+   <div class="voet" style="justify-content:flex-start">${s.ingesteld?(s.aan?`<button class="knop zacht" onclick="docStem(false)">Stem uitzetten</button>`:`<button class="knop" onclick="docStem(true)">Stem aanzetten</button>`):''}<button class="knop zacht" onclick="docStem()">Vernieuwen</button></div></div></div>`;
+};
+
+// ===== Docentendashboard: klassenoverzicht, leerlingdetail, hardnekkige fouten, klasinstellingen en export =====
+let DOC={code:'',data:null,klas:''};
+function metStaat(st,f){ const oud=S; S=Object.assign(nieuweStaat(),st); try{ return f() } finally { S=oud } }
+
+SCHERMEN.docentLogin=function(){
+  if(gsMaster()&&serverModus()&&!DOC.data&&!DOC.masterBezig){ DOC.masterBezig=true; setTimeout(()=>masterIn(gsMasterCode(),true),0) }
+  return `<div class="wrap" style="max-width:520px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Docent</span><h2 style="margin:6px 0 10px">Docentendashboard</h2>
+   ${serverModus()?`<label class="label">Docentcode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop vol" onclick="docentIn()">Inloggen</button></div>`:
+   `<p class="zacht">Testmodus: er is nog geen server ingesteld. Je ziet alleen de leerling op dit apparaat.</p><div class="voet"><button class="knop vol" onclick="docentLokaal()">Bekijk leerling op dit apparaat</button></div>
+   <label class="label">Ontwikkelaarscode</label><input type="password" id="dCode" autocomplete="off" autocapitalize="off" onkeydown="if(event.key==='Enter')docentIn()"><div class="voet"><button class="knop zacht" onclick="docentIn()">Ontgrendel</button></div>`}
+   <div class="voet" style="justify-content:flex-start"><button class="terug" onclick="go(S&&S.naam?'home':'inloggen')">← Terug</button></div></div></div>`;
+};
+async function docentIn(){
+  const code=$('#dCode')?$('#dCode').value.trim():''; if(!code) return;
+  if(/^demo$/i.test(code)) return docentDemo();
+  if(await gsMasterIn(code)) return masterIn(gsMasterCode(),false);
+  try{ const j=await api('overzicht',{docentcode:code}); DOC.code=code; DOC.data=j; go('docent') }catch(e){ melding(esc(e.message)) }
+}
+// master-ontwikkelaarscode (master.js): ontwikkelaarsmodus aan en, als de server de code kent, het docentendashboard
+// auto = vanzelf ingelogd met de opgeslagen code: dan de ontwikkelaarsmodus niet opnieuw aanzetten
+async function masterIn(code,auto){
+  if(!DEV&&!auto){ if(!devZetAan()){ melding('Opslaan lukt niet op dit apparaat.'); return } location.hash=serverModus()?'#docent':''; location.reload(); return }
+  if(!serverModus()) return go(DEV?'dev':'docentLogin');
+  try{ const j=await api('overzicht',{docentcode:code}); DOC.code=code; DOC.data=j; go('docent') }
+  catch(e){ go(DEV?'dev':'docentLogin'); melding((DEV?'Ontwikkelaarsmodus staat aan. ':'')+'Docentendashboard: '+esc(e.message)+' (zet MASTER_CODE in de scripteigenschappen van de server).') }
+}
+// demo voor een presentatie: verzonnen leerlingen (alleen nummers), niets naar een server
+function docentDemo(){
+  let z=17; const rnd=()=>(z=(z*9301+49297)%233280)/233280; const kl=['groep 6','groep 7']; const L=[];
+  kl.forEach(k=>{ const g=+k.split(' ')[1]; for(let i=1;i<=26;i++){ const nr=String(i).padStart(2,'0'), niv=Math.max(1,Math.min(8,g-2+Math.round((rnd()-.45)*3))), pc=()=>Math.round(25+rnd()*72);
+    const r={'Leerling-ID':`G${g}-${nr}`,'Naam':`Groep ${g} nr ${nr}`,'Klas':k,'Herstelcode':'demo','Laatst gezien':Date.now()-Math.floor(rnd()*6)*864e5,'Huidig niveau':niv,'Hoogst ontgrendeld':niv,
+      'Oefentijd totaal (min)':Math.round(60+rnd()*400),'Oefentijd deze week (min)':Math.round(rnd()*75),'Opgaven gemaakt':Math.round(40+rnd()*600),'Open fouten':Math.round(rnd()*12),'Zeker én fout (open)':Math.round(rnd()*4),'Toetsen geslaagd':Math.round(rnd()*2),Signalen:[]};
+    KOLOM.forEach(c=>r[c]=pc()); L.push(r) } });
+  DOC.code='DEMO'; DOC.klas=''; DOC.data={klassen:kl,leerlingen:L,topfouten:[],klasinst:{},lokaal:true,demo:true}; go('docent');
+}
+function docentLokaal(){
+  if(!S||!S.naam){ melding('Er staat geen leerling op dit apparaat.'); return }
+  const r={'Leerling-ID':S.id,'Naam':S.naam,'Klas':S.klas,'Herstelcode':S.code,'Laatst gezien':S.upd,'Huidig niveau':S.niv,'Hoogst ontgrendeld':S.max,'Oefentijd totaal (min)':Math.round(S.tijd/60),'Oefentijd deze week (min)':Math.round((S.week[weekId()]||0)/60),'Opgaven gemaakt':S.aantal,
+    ...Object.fromEntries(DOMEINEN.map(d=>[d.naam+' %',domB(S.niv,d.id)])),'Open fouten':fbOpen().length,'Zeker én fout (open)':fbOpen().filter(([k,f])=>f.zf).length,'Toetsen geslaagd':Object.keys(S.diplomas).length};
+  DOC.data={klassen:KLASSEN,leerlingen:[r],topfouten:[],klasinst:{},lokaal:true}; go('docent');
+}
+async function docentVernieuw(){ if(DOC.data&&DOC.data.lokaal) return docentLokaal(); try{ DOC.data=await api('overzicht',{docentcode:DOC.code}); go('docent') }catch(e){ melding(esc(e.message)) } }
+
+const KOLOM=['Lezen %','Woordenschat %','Spelling %','Grammatica en schrijven %'];
+SCHERMEN.docent=function(){
+  if(!DOC.data) return SCHERMEN.docentLogin();
+  const d=DOC.data; const ll=d.leerlingen.filter(l=>!DOC.klas||l.Klas===DOC.klas).sort((a,b)=>String(a.Klas).localeCompare(String(b.Klas))||String(a.Naam).localeCompare(String(b.Naam)));
+  const pc=v=>v===''||v==null?'<td class="zacht">–</td>':`<td><span class="pctcel ${v>=80?'hoog':v<50?'laag':''}">${v}%</span></td>`;
+  const perNiv={}; ll.forEach(l=>{ const n=l['Huidig niveau']||0; perNiv[n]=(perNiv[n]||0)+1 });
+  const inst=DOC.klas&&d.klasinst?d.klasinst[DOC.klas]:null;
+  return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Effectmeting</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
+   <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
+   <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>
+   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Niveautoets mag automatisch open</label>${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
+   ${serverMeldingHtml()}
+   ${terugblikHtml(d)}
+   ${signaalSamenvatting(ll)}
+   <div class="kaart tabelwrap"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th>${KOLOM.map(k=>`<th>${k.replace(' %','').replace('Grammatica en schrijven','Zinnen')}</th>`).join('')}<th>Open fouten</th><th>Zeker&nbsp;én&nbsp;fout</th><th>Toetsen</th><th>Min. week</th><th>Laatst</th><th>Signalen</th><th>ID / code</th></tr></thead><tbody>
+   ${ll.map(l=>`<tr class="klik" onclick="docentLeerling('${esc(l['Leerling-ID'])}')"><td><b>${esc(l.Naam)}</b></td><td>${esc(l.Klas)}</td><td><b>${l['Huidig niveau']||'–'}</b></td>${KOLOM.map(k=>pc(l[k])).join('')}<td>${l['Open fouten']||0}</td><td>${l['Zeker én fout (open)']?`<b style="color:var(--fout)">${l['Zeker én fout (open)']}</b>`:0}</td><td>${l['Toetsen geslaagd']||0}</td><td>${l['Oefentijd deze week (min)']||0}</td><td>${datumKort(l['Laatst gezien'])}</td><td class="klein">${signalenHtml(l)}</td><td class="zacht klein">${esc(l['Leerling-ID'])}<br>${esc(l.Herstelcode||'')}</td></tr>`).join('')||'<tr><td colspan="13" class="zacht">Nog geen leerlingen.</td></tr>'}
+   </tbody></table></div>
+   ${d.topmisc&&d.topmisc.length?`<h2 class="sectie">Denkfouten${DOC.klas?' in '+esc(DOC.klas):''}</h2><p class="zacht klein">Fouten gegroepeerd per misconceptie, over alle leerdoelen heen. Begin bij de bovenste: die komt bij de meeste leerlingen voor.</p><div class="kaart tabelwrap"><table><thead><tr><th>Denkfout</th><th>Leerlingen</th><th>Keer</th><th>Waarvan zeker</th><th>Komt voor bij</th><th>Tip voor een mini-instructie</th></tr></thead><tbody>${d.topmisc.map(t=>`<tr><td><b>${esc(t.naam)}</b></td><td>${t.leerlingen}</td><td>${t.keer}</td><td>${t.zeker}</td><td class="klein">${t.leerdoelen.map(x=>esc(LD[x]?LD[x].naam:x)).join('<br>')}</td><td class="klein">${esc(misTip(t.naam))}</td></tr>`).join('')}</tbody></table></div>`:''}
+   ${instructieGroepjesHtml(d)}
+   ${d.topfouten&&d.topfouten.length?`<h2 class="sectie">Hardnekkigste fouten${DOC.klas?' in '+esc(DOC.klas):''}</h2><div class="kaart tabelwrap"><table><thead><tr><th>Leerdoel</th><th>Niveau</th><th>Domein</th><th>Keer fout</th><th>Waarvan zeker</th><th>Leerlingen</th></tr></thead><tbody>${d.topfouten.map(t=>`<tr><td>${esc(LD[t.leerdoel]?LD[t.leerdoel].naam:t.leerdoel)}</td><td>${t.niveau}</td><td>${esc(t.domein)}</td><td>${t.keer}</td><td>${t.zeker}</td><td>${t.leerlingen}</td></tr>`).join('')}</tbody></table></div>`:''}
+   </div>`;
+};
+// ---------- signalen: wie oefent niet, wie zit vast, wie klikt zonder te lezen ----------
+function signalenVan(l){ const s=[]; const laatst=+l['Laatst gezien']||0;
+  if(laatst&&Date.now()-laatst>7*DAG) s.push({k:'stil',t:`${Math.floor((Date.now()-laatst)/DAG)} dagen niet geoefend`});
+  (l.Signalen||[]).forEach(x=>{ const t=String(x.tekst||''); s.push({k:/^vastgelopen/.test(t)?'vast':/^snel/.test(t)?'snel':'overig',t:(/^vastgelopen/.test(t)?'Vastgelopen':/^snel/.test(t)?'Klikt snel zonder te lezen':t.split(' · ')[0])+' ('+datumKort(x.tijd)+')'}) });
+  return s }
+function signalenHtml(l){ const s=signalenVan(l); return s.length?s.map(x=>`<span class="chip ${x.k==='stil'?'zacht':'rood'}" title="${esc(x.t)}">${esc(x.t)}</span>`).join(' '):'' }
+function signaalSamenvatting(ll){ const tel=k=>ll.filter(l=>signalenVan(l).some(x=>x.k===k)).length; const a=tel('stil'),b=tel('vast'),c=tel('snel'); if(!a&&!b&&!c) return '';
+  return `<div class="kaart melden" style="margin-bottom:18px"><b>Signalen:</b> ${[b?`${b} leerling(en) vastgelopen (minder dan 40% goed in de laatste 10 opgaven)`:'',c?`${c} leerling(en) klikken snel zonder te lezen`:'',a?`${a} leerling(en) al een week niet geoefend`:''].filter(x=>x).join(' · ')}. Zie de kolom Signalen.</div>` }
+
+// ---------- opdracht klaarzetten voor een klas ----------
+function opdrachtDocentHtml(klas,inst){ const o=inst.opdracht; const nivs=NIVEAUS.map(x=>`<option value="${x.n}">Niveau ${x.n} · ${esc(x.ref)}</option>`).join('');
+  return `<div style="margin-top:12px"><b>Opdracht voor de klas</b> ${o?`<span class="chip">${esc(o.titel)}${o.tot?' · tot '+esc(o.tot):''}</span> <button class="knop zacht klein" onclick="opdrachtOpslaan('${esc(klas)}',null)">Opdracht weghalen</button>`:'<span class="zacht klein">geen</span>'}
+   <div class="opdrachtform" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><select id="oNiv" onchange="opdrachtLeerdoelen()" aria-label="Niveau">${nivs}</select><select id="oDom" onchange="opdrachtLeerdoelen()" aria-label="Domein"><option value="">Alle domeinen</option>${DOMEINEN.map(d=>`<option value="${d.id}">${d.naam}</option>`).join('')}</select><select id="oLd" aria-label="Leerdoel"><option value="">Alle leerdoelen</option></select><input type="number" id="oN" value="10" min="5" max="40" style="width:80px" aria-label="Aantal opgaven"><input type="date" id="oTot" aria-label="Tot en met"><button class="knop klein" onclick="opdrachtOpslaan('${esc(klas)}')">Klaarzetten</button></div>
+   <p class="zacht klein">Leerlingen zien de opdracht bovenaan hun dashboard tot en met de datum. Tip: zet een opdracht klaar bij het blok dat de klas nu in de methode heeft.</p></div>` }
+function opdrachtLeerdoelen(){ const n=+$('#oNiv').value, d=$('#oDom').value; $('#oLd').innerHTML='<option value="">Alle leerdoelen</option>'+LDS.filter(l=>l.niv===n&&(!d||l.dom===d)).map(l=>`<option value="${l.id}">${esc(l.naam)}</option>`).join('') }
+async function opdrachtOpslaan(klas,leeg){
+  let opdracht=null;
+  if(leeg!==null){ const niv=+$('#oNiv').value, dom=$('#oDom').value, ld=$('#oLd').value; const titel=ld?LD[ld].naam:dom?`${DOM[dom].naam} · Niveau ${niv}`:`Niveau ${niv} gemengd`;
+    opdracht={titel,niv,dom:ld?LD[ld].dom:dom||undefined,ld:ld||undefined,n:+$('#oN').value||10,tot:$('#oTot').value||undefined} }
+  try{ const j=await api('klasinstelling',{docentcode:DOC.code,klas,opdracht}); DOC.data.klasinst[klas]=j.klasinst; melding(opdracht?'Opdracht klaargezet.':'Opdracht weggehaald.'); go('docent') }catch(e){ melding(esc(e.message)) }
+}
+async function klasInst(klas,vrij){ try{ const j=await api('klasinstelling',{docentcode:DOC.code,klas,toetsVrij:vrij}); DOC.data.klasinst[klas]=j.klasinst; melding('Opgeslagen') }catch(e){ melding(esc(e.message)) } }
+async function docentLeerling(id){
+  let j;
+  if(DOC.data.demo&&(!S||!S.naam)){ melding('In de demo zijn de leerlingen verzonnen. Kies op de startpagina "Bekijk de demo" om als leerling rond te kijken.',7000); return }
+  if(DOC.data.lokaal) j={leerling:{id:S.id,naam:S.naam,klas:S.klas,code:S.code},staat:S,fouten:[],toetsen:S.toetsen.map(t=>({'Datum/tijd':t.tijd,'Niveau':t.niveau,'Poging':t.poging,'Totaal %':t.totaal,'Geslaagd':t.geslaagd?'ja':'nee','Terug naar domeinen':(t.terug||[]).map(d=>DOM[d].naam).join(', ')}))};
+  else try{ j=await api('leerling',{docentcode:DOC.code,id}) }catch(e){ melding(esc(e.message)); return }
+  DOC.detail=j; go('docentLeerling');
+}
+SCHERMEN.docentLeerling=function(){
+  const j=DOC.detail; const st=j.staat||{};
+  return metStaat(st,()=>{
+    const n=S.niv||1; const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(b[1].keer-a[1].keer));
+    return `<div class="wrap"><div class="top"><button class="terug" onclick="go('docent')">← Klassenoverzicht</button><h1>${esc(j.leerling.naam)}</h1><span class="chip">${esc(j.leerling.klas)}</span><span class="chip">Niveau ${S.niv||'–'}</span><button class="knop zacht klein" onclick="exportLeerling()">JSON</button></div>
+    <p class="zacht">ID ${esc(j.leerling.id)} · herstelcode ${esc(j.leerling.code)} · ${S.aantal||0} opgaven · ${Math.round((S.tijd||0)/60)} minuten · instaptoets: ${S.plaatsing?`Niveau ${S.plaatsing.niv} (${datumKort(S.plaatsing.tijd)})${S.plaatsing.profiel?' · per domein: '+DOMEINEN.map(d=>d.kort+' '+S.plaatsing.profiel[d.id]).join(', '):''}`:'nog niet gemaakt'}</p>
+    ${docentExtraHtml()}
+    <div class="gotdash docent"><aside class="kaart totaal"><h3 class="kaartkop">Niveau ${n}</h3>${ringenSvg(DOMEINEN.map(d=>({b:domB(n,d.id),k:d.k})),nivB(n)+'%')}
+      <div class="legenda">${DOMEINEN.map(d=>`<span><i style="background:${d.k}"></i>${d.kort} ${domB(n,d.id)}%</span>`).join('')}</div></aside>
+     <div class="kaart"><h3 class="kaartkop">Voortgang per niveau</h3><div class="tabelwrap"><table><thead><tr><th>Niveau</th>${DOMEINEN.map(d=>`<th>${d.kort}</th>`).join('')}<th>Toets</th></tr></thead><tbody>${NIVEAUS.filter(x=>x.n<=Math.max(n,S.max||0)).map(x=>`<tr><td><b>${x.n}</b> <small class="zacht">${x.ref}</small></td>${DOMEINEN.map(d=>`<td>${domB(x.n,d.id)}%</td>`).join('')}<td>${S.diplomas[x.n]?'🎓 '+S.diplomas[x.n].score+'%':''}</td></tr>`).join('')}</tbody></table></div>
+      <h3 class="kaartkop" style="margin-top:18px">Onderdelen op Niveau ${n}</h3>${DOMEINEN.map(d=>`<p class="klein" style="margin:4px 0"><b style="color:${d.k}">${d.kort}:</b> ${SUBDOMEINEN[d.id].map(s=>{const b=subB(n,d.id,s.id);return b===null?'':`${esc(s.naam)} ${b}%`}).filter(x=>x).join(' · ')}</p>`).join('')}</div></div>
+    <h2 class="sectie">Foutenbank (open)</h2><div class="kaart tabelwrap"><table><thead><tr><th></th><th>Leerdoel</th><th>Niveau</th><th>Domein</th><th>Keer fout</th><th>Laatste antwoord</th><th>Goed</th><th>Herhaald goed</th></tr></thead><tbody>${open.map(([k,f])=>`<tr><td>${f.zf?'<b style="color:var(--fout)" title="Zeker én fout">!</b>':''}</td><td>${esc(LD[k].naam)}</td><td>${LD[k].niv}</td><td>${DOM[LD[k].dom].kort}</td><td>${f.keer||1}</td><td>${esc(f.gegeven||'')}</td><td>${esc(f.juist||'')}</td><td>${f.rij||0}/${f.nodig}</td></tr>`).join('')||'<tr><td colspan="8" class="zacht">Geen open fouten.</td></tr>'}</tbody></table></div>
+    <h2 class="sectie">Toetsen</h2><div class="kaart tabelwrap"><table><thead><tr><th>Datum</th><th>Soort</th><th>Niveau</th><th>Poging</th><th>Totaal</th><th>Geslaagd</th><th>Terug naar</th></tr></thead><tbody>${(j.toetsen||[]).slice().reverse().map(t=>`<tr><td>${datumKort(t['Datum/tijd'])}</td><td>${esc(t.Soort||'Niveautoets')}</td><td>${t.Niveau}</td><td>${t.Poging||''}</td><td>${t['Totaal %']}%</td><td>${t.Geslaagd}</td><td>${esc(t['Terug naar domeinen']||'')}</td></tr>`).join('')||'<tr><td colspan="7" class="zacht">Nog geen toetsen.</td></tr>'}</tbody></table></div>
+    ${(j.fouten||[]).length?`<h2 class="sectie">Laatste fouten</h2><div class="kaart tabelwrap"><table><thead><tr><th>Datum</th><th>Niveau</th><th>Leerdoel</th><th>Vraagtype</th><th>Antwoord</th><th>Goed</th><th>Zeker/gok</th><th>Fouttype</th></tr></thead><tbody>${j.fouten.slice(-40).reverse().map(f=>`<tr><td>${datumKort(f['Datum/tijd'])}</td><td>${f.Niveau}</td><td>${esc(LD[f.Leerdoel]?LD[f.Leerdoel].naam:f.Leerdoel)}</td><td>${esc(f.Vraagtype)}</td><td>${esc(f['Gegeven antwoord'])}</td><td>${esc(f['Juiste antwoord'])}</td><td>${esc(f['Zeker/gok'])}</td><td>${esc(f.Fouttype)}</td></tr>`).join('')}</tbody></table></div>`:''}
+    </div>`;
+  });
+};
+function download(naam,tekst,type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([tekst],{type})); a.download=naam; document.body.appendChild(a); a.click(); setTimeout(()=>a.remove(),100) }
+function exportCsv(){
+  const ll=DOC.data.leerlingen.filter(l=>!DOC.klas||l.Klas===DOC.klas); if(!ll.length) return;
+  const kop=Object.keys(ll[0]); const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  download('gesniveau-'+(DOC.klas||'alle')+'-'+vandaag()+'.csv','﻿'+[kop.map(q).join(';')].concat(ll.map(l=>kop.map(k=>q(l[k])).join(';'))).join('\n'),'text/csv');
+}
+function exportJson(){ download('gesniveau-'+vandaag()+'.json',JSON.stringify(DOC.data,null,1),'application/json') }
+function exportLeerling(){ download('gesniveau-'+DOC.detail.leerling.id+'.json',JSON.stringify(DOC.detail,null,1),'application/json') }
+
+// ---------- itemanalyse: welke leerdoelen zijn te makkelijk of te moeilijk? ----------
+async function docAnalyse(){
+  let items;
+  if(DOC.data.lokaal){ items=Object.keys(S.ld).filter(k=>S.ld[k].p3).map(k=>({ld:k,pogingen:S.ld[k].p3,goed:S.ld[k].g3||0,zekerFout:S.ld[k].zf3||0,leerlingen:1})) }
+  else try{ items=(await api('analyse',{docentcode:DOC.code,klas:DOC.klas})).items }catch(e){ melding(esc(e.message)); return }
+  DOC.sj=null; if(!DOC.data.lokaal) try{ const j=await api('itemanalyse',{docentcode:DOC.code}); DOC.sj=j.sjablonen||[]; DOC.sjMin=j.min||30 }catch(e){ DOC.sj=null }
+  DOC.analyse=items.filter(x=>LD[x.ld]).map(x=>Object.assign(x,{p:Math.round(100*x.goed/x.pogingen),zf:Math.round(100*x.zekerFout/x.pogingen)})); go('docentAnalyse');
+}
+const signaal = x => x.pogingen<10?['te weinig data','zacht']:x.p>=90?['erg makkelijk: eerder overslaan of naar een lager niveau','groen']:x.p<40?['erg moeilijk: extra instructie of later aanbieden','rood']:x.zf>=25?['veel zeker-fout: hardnekkige misconceptie','rood']:['passend','groen'];
+SCHERMEN.docentAnalyse=function(){
+  const a=(DOC.analyse||[]).slice().sort((x,y)=>LD[x.ld].niv-LD[y.ld].niv||x.p-y.p);
+  return `<div class="wrap"><div class="top"><button class="terug" onclick="go('docent')">← Dashboard</button><h1>Analyse van de vragen${DOC.klas?' · '+esc(DOC.klas):''}</h1><button class="knop zacht klein" onclick="analyseCsv()">CSV</button></div>
+   <p class="zacht">Per leerdoel: het percentage goed bij de <b>eerste zelfstandige poging</b> (p-waarde). Tussen 40% en 90% is een opgave goed op niveau. Gebruik dit om instructie te plannen en om de indeling van leerdoelen over niveaus bij te stellen.</p>
+   ${a.length?`<div class="kaart tabelwrap"><table><thead><tr><th>Leerdoel</th><th>Niveau</th><th>Pogingen</th><th>Leerlingen</th><th>% goed</th><th>% zeker-fout</th><th>Signaal</th></tr></thead><tbody>${a.map(x=>{ const [t,k]=signaal(x); return `<tr><td>${esc(LD[x.ld].naam)}</td><td>${LD[x.ld].niv}</td><td>${x.pogingen}</td><td>${x.leerlingen}</td><td>${balk(x.p)} ${x.p}%</td><td>${x.zf}%</td><td><span class="chip ${k}">${t}</span></td></tr>` }).join('')}</tbody></table></div>`:'<div class="kaart"><p>Nog geen gegevens. Zodra leerlingen oefenen, verschijnt hier per leerdoel hoe moeilijk het is.</p></div>'}${sjabloonHtml()}</div>${VOET()}`;
+};
+function analyseCsv(){ download('itemanalyse-'+vandaag()+'.csv',['leerdoel;niveau;domein;pogingen;leerlingen;% goed;% zeker-fout'].concat((DOC.analyse||[]).map(x=>[x.ld,LD[x.ld].niv,LD[x.ld].dom,x.pogingen,x.leerlingen,x.p,x.zf].join(';'))).join('\n'),'text/csv') }
+
+// ---------- automatische kwaliteitscontrole per opgavesjabloon (leerdoel + vraagvorm) ----------
+const VORMNAAM={open:'Zelf schrijven',mc:'Meerkeuze',sab:'Saboteur',tik:'Woorden aantikken',volgorde:'Volgorde',koppel:'Koppel',v3:'Drie antwoorden',faded1:'Voorbeeld (fase 1)',faded2:'Invuloefening (fase 2)'};
+function sjabloonHtml(){
+  if(DOC.data&&DOC.data.lokaal) return '<div class="kaart"><p class="zacht">De automatische kwaliteitscontrole werkt met de gegevens van alle leerlingen in de Sheet. In de lokale test is die niet beschikbaar.</p></div>';
+  if(!DOC.sj) return '<div class="kaart"><p class="zacht">De kwaliteitscontrole kon niet worden geladen. Staat de nieuwste Code.gs in Apps Script (Implementeren › Nieuwe versie)?</p></div>';
+  const rang={Verdacht:0,Geblokkeerd:1,'Werkt goed':3,Actief:2,'Te weinig gegevens':4};
+  const l=DOC.sj.filter(x=>x.Sjabloon).sort((a,b)=>(rang[a.Status]??4)-(rang[b.Status]??4)||(b.Pogingen||0)-(a.Pogingen||0));
+  const tel=st=>l.filter(x=>x.Status===st).length;
+  const knop=x=>{ const sj=esc(x.Sjabloon); return x.Docent?`<button class="knop zacht klein" onclick="zetSjabloon('${sj}','')">Automatisch</button>`:x.Status==='Geblokkeerd'?`<button class="knop klein" onclick="zetSjabloon('${sj}','vrijgegeven')">Herstel</button>`:`<button class="knop zacht klein" onclick="zetSjabloon('${sj}','geblokkeerd')">Blokkeer</button>` };
+  const chip={Verdacht:'rood',Geblokkeerd:'rood','Werkt goed':'groen',Actief:'groen','Te weinig gegevens':'zacht'};
+  return `<h2 style="margin-top:28px">Automatische kwaliteitscontrole</h2>
+   <p class="zacht">Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of <b>sterke leerlingen</b> hem vaker goed hebben dan zwakke (discriminatie). Vanaf ${DOC.sjMin} pogingen krijgt een sjabloon dat slecht lijkt te werken de status <b>verdacht</b>. Hij wordt dan nog wel aangeboden: bekijk hem zelf (of laat een vakgenoot kijken) en kies <b>Blokkeer</b> als hij echt niet deugt. Automatisch blokkeren staat uit, omdat de aantallen in een pilot klein zijn. Sjablonen die goed onderscheiden krijgen vaker een beurt. Met <b>Herstel</b> zet je een sjabloon terug.</p>
+   <div class="hteller" style="max-width:520px"><div><b>${tel('Verdacht')}</b><small>verdacht</small></div><div><b>${tel('Geblokkeerd')}</b><small>geblokkeerd</small></div><div><b>${tel('Werkt goed')}</b><small>werkt goed</small></div><div><b>${tel('Te weinig gegevens')}</b><small>te weinig gegevens</small></div></div>
+   ${l.length?`<div class="kaart tabelwrap"><table><thead><tr><th>Leerdoel</th><th>Vorm</th><th>Pogingen</th><th>% goed</th><th>Discr.</th><th>Afgehaakt</th><th>Tijd</th><th>Status</th><th></th></tr></thead><tbody>${l.map(x=>{ const ld=LD[x.Leerdoel]; const n=+x.Pogingen||0, sk=+x.Overgeslagen||0;
+     return `<tr><td>${esc(ld?ld.naam:x.Leerdoel)}<br><small class="zacht">Niveau ${ld?ld.niv:x.Niveau} · ${esc(x.Leerdoel)}</small></td><td>${esc(VORMNAAM[x.Vorm]||x.Vorm)}</td><td>${n}</td><td>${n?Math.round(100*(+x.Goed||0)/n)+'%':'–'}</td><td>${x.Discriminatie===''||x.Discriminatie==null?'–':nl(+x.Discriminatie,2)}</td><td>${n+sk?Math.round(100*sk/(n+sk))+'%':'–'}</td><td>${x['Gem. tijd (s)']?x['Gem. tijd (s)']+' s':'–'}</td><td><span class="chip ${chip[x.Status]||'zacht'}">${esc(x.Status||'')}</span>${x.Reden?`<br><small class="zacht">${esc(x.Reden)}</small>`:''}</td><td>${knop(x)}</td></tr>` }).join('')}</tbody></table></div>`:'<div class="kaart"><p class="zacht">Nog geen gegevens. Na elke gemaakte opgave komt er een regel bij in het tabblad Sjablonen van de Sheet.</p></div>'}`;
+}
+async function zetSjabloon(sj,status){
+  try{ await api('sjabloonstatus',{docentcode:DOC.code,sj,status}); const j=await api('itemanalyse',{docentcode:DOC.code}); DOC.sj=j.sjablonen||[]; SJ.t=0; melding(status==='vrijgegeven'?'Sjabloon hersteld: hij wordt weer aangeboden.':status==='geblokkeerd'?'Sjabloon geblokkeerd.':'Sjabloon staat weer op automatisch.'); go('docentAnalyse') }catch(e){ melding(esc(e.message)) }
+}
+
+// Instructiegroepjes: leerlingen met dezelfde denkfout samen, plus per leerling de eigen denkfouten.
+function instructieGroepjesHtml(d){
+  const m=(d.topmisc||[]).filter(t=>t.wie&&t.wie.length);
+  if(!m.length) return d.topmisc&&d.topmisc.length?'<p class="zacht klein">Instructiegroepjes verschijnen zodra Code.gs is bijgewerkt (nieuwe versie implementeren).</p>':'';
+  const groepen=m.filter(t=>t.wie.length>=2).slice(0,6);
+  const perLl={}; m.forEach(t=>t.wie.forEach(w=>{ (perLl[w.id]=perLl[w.id]||{naam:w.naam,mis:[]}).mis.push({naam:t.naam,keer:w.keer}) }));
+  const ll=Object.values(perLl).sort((a,b)=>String(a.naam).localeCompare(String(b.naam)));
+  return `<h2 class="sectie">Voorstel instructiegroepjes${DOC.klas?' in '+esc(DOC.klas):''}</h2><p class="zacht klein">Leerlingen met dezelfde denkfout bij elkaar. Een groepje van 3 tot 6 leerlingen, tien minuten aan de instructietafel, werkt het best. Leerlingen kunnen in meer groepjes staan: begin bij de bovenste.</p>
+   <div class="groepjes">${groepen.length?groepen.map((t,i)=>`<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Groepje ${i+1} · ${t.wie.length} leerlingen</span><h3 style="margin:6px 0">${esc(t.naam)}</h3><p class="klein">${t.wie.slice(0,8).map(w=>esc(w.naam)+` <span class="zacht">(${w.keer}×)</span>`).join(', ')}${t.wie.length>8?` en nog ${t.wie.length-8}`:''}</p><p class="zacht klein">${esc(misTip(t.naam))}</p></div>`).join(''):'<p class="zacht">Nog geen denkfout die bij twee of meer leerlingen voorkomt.</p>'}</div>
+   <details style="margin-top:10px"><summary><b>Denkfouten per leerling</b></summary><div class="kaart tabelwrap"><table><thead><tr><th>Leerling</th><th>Denkfouten (meest voorkomend eerst)</th></tr></thead><tbody>${ll.map(l=>`<tr><td>${esc(l.naam)}</td><td class="klein">${l.mis.sort((a,b)=>b.keer-a.keer).slice(0,4).map(x=>esc(x.naam)+` (${x.keer}×)`).join(' · ')}</td></tr>`).join('')}</tbody></table></div></details>`;
+}
+
+// ---------- terugblik van vandaag: de drie meest gemaakte denkfouten, met een uitlegopgave voor op het bord ----------
+function serverMeldingHtml(){
+  if(!serverModus()||!serverVersie||serverVersie>=SERVER_MIN) return '';
+  return `<div class="kaart servermelding"><b>De server is ouder dan de app.</b> Plak de nieuwe <code>server/Code.gs</code> in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarna bij Projectinstellingen › Scripteigenschappen je docentcode als <code>DOCENT_CODE</code>, dan blijft die bij volgende updates staan. <span class="zacht">(server ${serverVersie}, app vraagt ${SERVER_MIN})</span></div>`;
+}
+function terugblikHtml(d){
+  if(!d.topmiscVandaag) return '';   // oude server
+  const t=d.topmiscVandaag.slice(0,3); const waar=DOC.klas?' in '+esc(DOC.klas):'';
+  if(!t.length) return `<div class="kaart" style="margin-bottom:18px"><h3 class="kaartkop">Terugblik van vandaag</h3><p class="klein zacht" style="margin:0">Vandaag nog geen denkfouten${waar}. Vernieuw aan het eind van de les.</p></div>`;
+  DOC.terug=t;
+  return `<div class="kaart" style="margin-bottom:18px"><h3 class="kaartkop">Terugblik van vandaag${waar}</h3>
+    <p class="klein zacht" style="margin:0 0 8px">De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en toon dan de uitleg met de denkfout ernaast.</p>
+    ${t.map((x,i)=>{ const ld=(x.leerdoelen||[]).find(k=>LD[k]);
+      return `<div class="rij" style="align-items:flex-start;gap:12px"><div style="flex:1"><b>${i+1}. ${esc(x.naam)}</b> <span class="zacht klein">· ${x.leerlingen} leerling${x.leerlingen===1?'':'en'}, ${x.keer} keer${x.zeker?`, ${x.zeker} keer zeker`:''}${ld?` · vooral bij ${esc(LD[ld].naam)}`:''}</span><div class="klein">${esc(misTip(x.naam))}</div></div>${ld?`<button class="knop klein" onclick="bordOpgave('${ld}',${i})">Op het bord</button>`:''}</div>` }).join('')}</div>`;
+}
+function bordOpgave(ldId,i){
+  const ld=LD[ldId]; if(!ld) return;
+  const it=maakItem(ldId,{trede:3,vorm:ld.opties?'mc':'open',bron:'bord'});
+  const juist=it.vorm==='mc'?((it.opties||[]).find(o=>o.goed)||{}).t:(ld.antw?antwTekst(ld,it.v):'');
+  const naam=DOC.terug&&DOC.terug[i]?DOC.terug[i].naam:'';
+  const oud=$('#bord'); if(oud) oud.remove();
+  const el=document.createElement('div'); el.id='bord'; el.className='bord';
+  el.innerHTML=`<div class="wrap"><span class="eyebrow">${esc(naam||'Uitlegopgave')} · Niveau ${ld.niv} · ${esc(ld.naam)}</span>
+    ${it.tekst?`<div class="leestekst">${it.tekst}</div>`:''}<div class="vraag" style="margin-top:12px">${it.vraag}${it.dictee?` <span class="zacht">(dictee: ${esc(it.dictee)})</span>`:''}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
+    ${it.vorm==='mc'?`<ol type="A" class="vraag" style="font-size:clamp(18px,2vw,26px)">${it.opties.map(o=>`<li>${o.t}</li>`).join('')}</ol>`:''}
+    <div id="bordUit" hidden style="margin-top:18px"><div class="fb goed"><b>Antwoord: ${juist||'zie de uitwerking'}</b></div>${uitwerkingHtml(it)||`<p>${ld.uitleg}</p>`}${contrastHtml(it)}</div>
+    <div class="bordvoet"><button class="knop" onclick="const u=$('#bordUit');u.hidden=!u.hidden;this.textContent=u.hidden?'Toon de uitwerking':'Verberg de uitwerking'">Toon de uitwerking</button><button class="knop zacht" onclick="bordOpgave('${ldId}',${i})">Andere opgave</button><button class="knop zacht" onclick="$('#bord').remove()">Sluiten</button></div></div>`;
+  document.body.appendChild(el); try{ toegankelijk(el) }catch(e){}
+}
+
+// ===== Ouderoverzicht: wekelijks rapportje (sterk, moeite, tip voor thuis), te printen of te delen =====
+// Gebruikt alleen wat al op het apparaat staat; er worden geen nieuwe persoonsgegevens verzameld.
+// Tips: samen lezen en praten over wat je leest is thuis het krachtigst (veel en gevarieerd lezen, woorden in context).
+const THUISTIP = {
+  woordlezen:['Lees elke dag tien minuten samen hardop: om de beurt een zin of een bladzijde. Wijs mee met je vinger.','Laat korte teksten in huis lezen: boodschappenlijst, verpakkingen, borden op straat.'],
+  letterlijk:['Stel na het voorlezen een paar vragen: wie, wat, waar, wanneer? Zoek het antwoord samen terug in de tekst.','Lees samen een nieuwsbericht (bijvoorbeeld het Jeugdjournaal of NOS) en laat vertellen wat er precies gebeurde.'],
+  afleiden:['Vraag tijdens het lezen: hoe voelt deze persoon zich? Hoe weet je dat? Het staat er niet letterlijk, maar je kunt het afleiden.','Laat voorspellen: wat gebeurt er hierna, en waarom denk je dat?'],
+  hoofdzaak:['Laat na het lezen in één zin vertellen waar de tekst over ging. Kort samenvatten is lastig en heel leerzaam.','Kijk samen naar de titel en de tussenkopjes vóór het lezen: waar gaat dit over, wat weet je er al van?'],
+  verbanden:['Let samen op woorden als omdat, daardoor, maar en toch. Vraag: wat is hier de oorzaak en wat het gevolg?','Vraag bij woorden als "hij", "dit" of "daar": naar wie of wat verwijst dat?'],
+  kritisch:['Bespreek reclames of filmpjes: wat wil de maker dat je doet of denkt? Is dit een feit of een mening?','Voer samen een kleine discussie aan tafel: wat vind je, en welk argument heb je daarvoor?'],
+  fictie:['Lees samen een boek en praat erover: wie vind je het leukste personage, en waarom? Wat had jij gedaan?','Laat je kind een boek kiezen dat het zelf leuk vindt; plezier in lezen is de beste voorspeller van leesvaardigheid.'],
+  betekenis:['Leg onbekende woorden uit tijdens het voorlezen of het journaal, met een voorbeeld erbij. Gebruik het woord later die week nog eens.','Speel woordraden: één omschrijft een woord, de ander raadt het.'],
+  context:['Vraag bij een onbekend woord in een boek: wat zou het kunnen betekenen, als je naar de rest van de zin kijkt?','Lees gevarieerd: informatieve boeken, strips, tijdschriften. Elke soort tekst heeft eigen woorden.'],
+  relaties:['Zoek samen andere woorden voor "leuk", "zeggen" of "lopen". Wie bedenkt er de meeste?','Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".'],
+  vorming:['Hak lange woorden samen in stukjes: voetbal + veld, on + eerlijk. Wat betekent elk stukje?','Maak samen woordfamilies: lezen, lezer, leesboek, voorlezen.'],
+  figuurlijk:['Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.','Zoek uitdrukkingen in strips of liedjes en praat over waar ze vandaan komen.'],
+  schooltaal:['Vraag na het huiswerk: wat betekent "vergelijk", "verklaar" of "beschrijf" precies in deze opdracht?','Laat je kind uitleggen wat het leerde, met de woorden uit het schoolboek.'],
+  klanken:['Speel "ik zie, ik zie wat jij niet ziet" met klanken: iets dat begint met de /b/.','Hak woorden in klanken: m-aa-n. Laat je kind de klanken weer aan elkaar plakken.'],
+  regels:['Laat bij twijfel het woord langer maken: hond → honden (dus met d). Of klappen: bak-ken.','Schrijf samen een boodschappenlijstje en controleer samen de lastige woorden.'],
+  werkwoorden:['Gebruik bij dt-twijfel een ander werkwoord dat je wel hoort, zoals "lopen": hij loopt, dus hij wordt.','Laat korte appjes of berichtjes eerst nalezen op werkwoorden.'],
+  leestekens:['Lees samen een tekst met dialogen voor: hoe hoor je een vraag of een uitroep?','Laat een kaart of brief schrijven en controleer samen: hoofdletters en punten.'],
+  leenwoorden:['Zoek samen woorden uit het Engels of Frans in een krant of op een verpakking en kijk hoe je ze spelt.','Laat lastige woorden opzoeken in het Groene Boekje of op woordenlijst.org.'],
+  zinsbouw:['Maak van twee korte zinnen samen één lange met "omdat" of "maar".','Laat een zin hardop zeggen en daarna in een andere volgorde: blijft de betekenis hetzelfde?'],
+  woordsoorten:['Speel een woordsoortenspel: noem drie dingen (zelfstandige naamwoorden), drie dingen die je doet (werkwoorden).','Zoek samen in een zin het werkwoord: wat doet iemand?'],
+  zinsdelen:['Vraag in een zin: wie of wat doet iets? Dat is het onderwerp.','Maak een zin in de vraagvorm: welk woord springt dan naar voren? Dat is de persoonsvorm.'],
+  formuleren:['Lees samen een eigen tekst hardop. Wat klinkt raar of dubbel? Hoe kan het korter?','Laat een appje herschrijven voor een opa of oma: welke woorden kies je dan?'],
+  schrijven:['Laat een kort verslag van een uitje schrijven: begin, midden en eind.','Help een tekst plannen: voor wie schrijf je, wat wil je zeggen, in welke volgorde?'],
+};
+// Wat ouders beter niet doen: één zin per onderdeel, in de taal die scholen ook gebruiken.
+const NIET_DOEN = {
+  woordlezen:'Neem het lezen niet over als het traag gaat. Geef tijd, en lees de zin daarna samen nog eens.',
+  letterlijk:'Overhoor niet alleen met moeilijke vragen; begin met wat er letterlijk staat.',
+  afleiden:'Geef niet meteen het antwoord. Vraag: waar in de tekst zie je dat?',
+  hoofdzaak:'Laat niet de hele tekst navertellen; vraag naar het belangrijkste.',
+  verbanden:'Sla de kleine woorden (omdat, toch, dus) niet over; daar zit de betekenis.',
+  kritisch:'Zeg niet wat de goede mening is; vraag naar argumenten.',
+  fictie:'Overhoor niet na elk hoofdstuk; praat over het verhaal zoals je met een volwassene over een film praat.',
+  betekenis:'Laat geen woordenlijstjes stampen zonder voorbeeldzinnen. Woorden blijven hangen als ze vaak in een zin terugkomen.',
+  context:'Pak niet meteen het woordenboek; eerst raden met de zin erbij, dan controleren.',
+  relaties:'Verbeter niet elk woord; prijs het als je kind een nieuw woord probeert.',
+  vorming:'Leer geen losse regels zonder voorbeelden; werk vanuit woorden die je kind kent.',
+  figuurlijk:'Neem uitdrukkingen niet voor lief; vraag of je kind ze echt begrijpt.',
+  schooltaal:'Vertaal opdrachten niet meteen naar gewone taal; laat eerst zelf proberen wat er gevraagd wordt.',
+  klanken:'Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.',
+  regels:'Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.',
+  werkwoorden:'Laat niet op gevoel kiezen tussen d, t en dt; gebruik altijd de vaste stappen.',
+  leestekens:'Corrigeer niet alles tegelijk; kies één ding, bijvoorbeeld hoofdletters.',
+  leenwoorden:'Raad niet; zoek het samen op.',
+  zinsbouw:'Maak zinnen niet langer dan nodig; korte, duidelijke zinnen zijn ook goed.',
+  woordsoorten:'Leer geen definities uit het hoofd zonder voorbeelden.',
+  zinsdelen:'Laat niet gokken; gebruik de vaste vragen (wie of wat?).',
+  formuleren:'Herschrijf de tekst niet zelf; wijs één zin aan en vraag hoe het beter kan.',
+  schrijven:'Begin niet met spelfouten verbeteren; eerst de inhoud en de opbouw.',
+};
+// In woorden in plaats van percentages: ouders zien inzet en groei, geen cijfer dat zorgen geeft.
+const stand = b => b>=80?'stevig':b>=50?'op weg':b>0?'in opbouw':'nog niet geoefend';
+function weekBegin(d=new Date()){ const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()); const dn=t.getDay()||7; t.setDate(t.getDate()-dn+1); return t.getTime() }
+function ouderData(){
+  const wb=weekBegin(); const n=S.niv;
+  const geoefend=Object.entries(S.ld).filter(([id,x])=>LD[id]&&(x.u||x.l||0)>=wb).map(([id,x])=>({ld:LD[id],x}));
+  const subs={}; geoefend.forEach(({ld,x})=>{ const k=ld.dom+'|'+ld.sub; (subs[k]=subs[k]||{dom:ld.dom,sub:ld.sub,b:[],n:0}).b.push(x.b); subs[k].n+=x.n||0 });
+  const lijst=Object.values(subs).map(s=>Object.assign(s,{gem:Math.round(s.b.reduce((a,b)=>a+b,0)/s.b.length)}));
+  const sterk=lijst.filter(s=>s.gem>=70).sort((a,b)=>b.gem-a.gem).slice(0,3);
+  let moeite=lijst.filter(s=>s.gem<55).sort((a,b)=>a.gem-b.gem).slice(0,3);
+  const fbNieuw=fbOpen().filter(([k,f])=>(f.t||0)>=wb);
+  if(!moeite.length){ const m={}; fbOpen().forEach(([k])=>{ const l=LD[k]; const key=l.dom+'|'+l.sub; m[key]=m[key]||{dom:l.dom,sub:l.sub,gem:ldS(k).b,b:[],n:0} }); moeite=Object.values(m).slice(0,2) }
+  const min=Math.round((S.week&&S.week[weekId()]||0)/60);
+  return {n,min,geoefend:geoefend.length,sterk,moeite,fbNieuw:fbNieuw.length,dom:DOMEINEN.map(d=>({d,b:domB(n,d.id)}))};
+}
+function ouderTekst(o){
+  const naam=S.naam.split(' ')[0];
+  const r=[`Geschiedenis op Niveau · weekoverzicht van ${naam} (${S.klas}), week van ${new Date(weekBegin()).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}`,'',
+    `Niveau ${o.n}${NIVEAUS[o.n-1]&&NIVEAUS[o.n-1].ref?' ('+NIVEAUS[o.n-1].ref+')':''}. Deze week ${o.min} minuten geoefend aan ${o.geoefend} onderwerpen.`,
+    'Per domein: '+o.dom.map(x=>`${x.d.naam}: ${stand(x.b)}`).join(', ')+'.',''];
+  r.push('Gaat goed: '+(o.sterk.length?o.sterk.map(s=>subVan(s.dom,s.sub).naam).join(', '):'nog niets duidelijk sterk deze week; meer oefenen helpt.'));
+  r.push('Kost nog moeite: '+(o.moeite.length?o.moeite.map(s=>subVan(s.dom,s.sub).naam).join(', '):'niets opvallends.'));
+  const tip=o.moeite[0]?THUISTIP[o.moeite[0].sub]:null; if(tip) r.push('','Tip voor thuis: '+tip[S.niv<=6?0:1]);
+  const niet=o.moeite[0]?NIET_DOEN[o.moeite[0].sub]:null; if(niet) r.push('Doe liever niet: '+niet);
+  return r.join('\n');
+}
+SCHERMEN.ouders=function(){
+  const o=ouderData(), naam=esc(S.naam.split(' ')[0]);
+  const tip=o.moeite[0]?THUISTIP[o.moeite[0].sub]:null;
+  const chip=s=>`<li><b style="color:${DOM[s.dom].k}">${esc(subVan(s.dom,s.sub).naam)}</b> <span class="zacht">${esc(DOM[s.dom].naam)}</span></li>`;
+  const niet=o.moeite[0]?NIET_DOEN[o.moeite[0].sub]:null;
+  return `<div class="wrap smal ouders"><div class="top"><h1>Voor ouders</h1><span class="chip">Week van ${new Date(weekBegin()).toLocaleDateString('nl-NL',{day:'numeric',month:'long'})}</span></div>
+   <div class="kaart"><p style="margin-top:0">Dit is het weekoverzicht van <b>${naam}</b> (${esc(S.klas)}), nu op <b>niveau ${o.n}</b>${NIVEAUS[o.n-1]&&NIVEAUS[o.n-1].ref?' · '+esc(NIVEAUS[o.n-1].ref):''}.</p>
+    <div class="statstrook"><div><b>${o.min}</b><span>minuten deze week</span></div><div><b>${o.geoefend}</b><span>onderwerpen geoefend</span></div><div><b>${o.fbNieuw}</b><span>nieuwe fouten om te herhalen</span></div></div>
+    <div style="margin-top:14px">${o.dom.map(x=>`<div class="minirij"><span>${esc(x.d.kort||x.d.naam)}</span>${balk(x.b,x.d.k)}<b>${stand(x.b)}</b></div>`).join('')}</div></div>
+   <div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--goed)">Gaat goed</span>${o.sterk.length?`<ul class="ouderlijst">${o.sterk.map(chip).join('')}</ul>`:`<p class="zacht">Deze week nog niets duidelijk sterk. Een paar korte oefenmomenten helpen al.</p>`}
+    <span class="eyebrow" style="color:var(--fout);display:block;margin-top:14px">Kost nog moeite</span>${o.moeite.length?`<ul class="ouderlijst">${o.moeite.map(chip).join('')}</ul>`:`<p class="zacht">Niets opvallends.</p>`}</div>
+   ${tip?`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Tip voor thuis</span><p>${esc(tip[S.niv<=6?0:1])}</p>${niet?`<p><b>Doe liever niet:</b> ${esc(niet)}</p>`:''}<p class="zacht klein">Kort en vaak werkt beter dan lang: tien minuten per dag is genoeg. Samen lezen en erover praten helpt het meest. Vraag vooral: "Hoe weet je dat?" Leert uw kind een regel anders dan u gewend bent? Laat het uitleggen; de school gebruikt vaste stappen.</p></div>`:''}
+   <p class="zacht klein" style="margin-top:14px">Wat de woorden betekenen: <b>stevig</b> = gaat meestal goed, <b>op weg</b> = gaat steeds beter, <b>in opbouw</b> = net begonnen of nog lastig. Het niveau in de app is een indicatie, geen schooloordeel. Wie ziet wat: de docent ziet de voortgang en fouten van de klas; ouders zien alleen dit overzicht op het apparaat van hun kind.</p>
+   <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="window.print()">Printen of als pdf bewaren</button><button class="knop zacht" onclick="ouderKopieer()">Tekst kopiëren</button><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
+};
+function ouderKopieer(){ const t=ouderTekst(ouderData()); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>melding('Gekopieerd. Plak het in een mail of app.')).catch(()=>{ prompt('Kopieer deze tekst:',t) }) }
+
+// ===== Oefentoetsen onder toetsomstandigheden: eindtoets basisschool en toetsen per leerjaar in de onderbouw =====
+// Vaste tijd met klok, geen uitleg of hulp tijdens de toets. De verdeling over de domeinen weegt de kennis van
+// tijdvakken en canon het zwaarst, daarna tijd, begrippen en historisch denken (bronnen en verbanden).
+// Een oefentoets verandert het niveau niet en levert geen diploma op; fouten gaan wel naar de foutenbank.
+const EXAMENS=[
+  {id:'po',naam:'Eindtoets basisschool · alle tijdvakken',ref:'groep 8',niveaus:[6,7,8],n:30,min:45,voor:'Voor groep 7 en 8',info:'Alle tien tijdvakken en de vijftig canonvensters door elkaar, met vragen over tijd, begrippen, bronnen en verbanden. Zo zie je of je klaar bent voor de brugklas.',
+    verdeling:{T:.15,P:.2,C:.3,B:.15,R:.1,V:.1}},
+  {id:'k1',naam:'Toets klas 1 · prehistorie tot middeleeuwen',ref:'klas 1',niveaus:[9],n:30,min:45,voor:'Voor klas 1',info:'Tijdvak 1 tot en met 4 met de kenmerkende aspecten, de vensters uit die tijd, begrippen en bronnen.',verdeling:{T:.15,P:.25,C:.2,B:.15,R:.15,V:.1}},
+  {id:'k2',naam:'Toets klas 2 · de vroegmoderne tijd',ref:'klas 2',niveaus:[10],n:30,min:45,voor:'Voor klas 2',info:'Tijdvak 5 tot en met 7: renaissance, reformatie, de Opstand, de Republiek, absolutisme, verlichting en revoluties.',verdeling:{T:.15,P:.25,C:.2,B:.15,R:.15,V:.1}},
+  {id:'k3',naam:'Toets klas 3 · de moderne tijd en alle tijdvakken',ref:'klas 3',niveaus:[11,12],n:30,min:50,voor:'Voor klas 3',info:'Tijdvak 8 tot en met 10 en alle kenmerkende aspecten door elkaar: een goede voorbereiding op de bovenbouw.',verdeling:{T:.1,P:.3,C:.2,B:.15,R:.15,V:.1}},
+];
+SCHERMEN.oefentoets=function(){
+  const laatste=id=>(S.toetsen||[]).filter(t=>t.soort==='Oefentoets'&&t.examen===id).slice(-1)[0];
+  return `<div class="wrap smal"><div class="top"><h1>Oefentoets</h1></div><p class="zacht">Oefen onder toetsomstandigheden: met een vaste tijd en zonder uitleg tussendoor. De klok is verborgen tot je hem zelf aanzet; in de laatste 5 minuten zie je hem altijd. Na afloop zie je je score per domein en bekijk je je fouten.</p>
+   ${EXAMENS.map(e=>{ const l=laatste(e.id); return `<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">${esc(e.voor)} · ${e.ref}</span><h2 style="margin:6px 0">${esc(e.naam)}</h2><p>${esc(e.info)}</p><p class="zacht klein">${e.n} opgaven · ${Math.round(e.min*(S.rustig?1.5:1))} minuten${S.rustig?' (met extra tijd)':''}${l?` · vorige keer ${l.totaal}% (${datumKort(l.tijd)})`:''}</p><div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startOefentoets('${e.id}')">Start oefentoets</button></div></div>` }).join('')}</div>`;
+};
+// toets volgens de verdeling over de domeinen, met de niveaus door elkaar; liefst toetsopgaven (ld.ctx) en elk leerdoel hooguit één keer
+function maakToetsVolgensWijzer(e,bron){
+  const per={}; let rest=e.n; DOMEINEN.forEach(d=>{ per[d.id]=Math.round(e.n*e.verdeling[d.id]); rest-=per[d.id] }); per.L+=rest;
+  const slots=[]; DOMEINEN.forEach(d=>{ for(let i=0;i<per[d.id];i++) slots.push({dom:d.id,niv:e.niveaus[i%e.niveaus.length]}) });
+  const items=[];
+  const maak=id=>{ let it=maakItem(id,{trede:3,bron}); if(!['open','mc','tik','sab'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron}); return it };
+  slots.forEach(x=>{ const lds=shuffle(LDS.filter(l=>l.niv===x.niv&&l.dom===x.dom&&!l.oefen)).sort((a,b)=>(b.ctx?1:0)-(a.ctx?1:0)); let gekozen=null;
+    const vrij=lds.filter(l=>!items.some(y=>y.ld===l.id)); for(const ld of (vrij.length?vrij:lds)){ try{ gekozen=maak(ld.id); break }catch(err){} }
+    if(gekozen) items.push(gekozen) });
+  return shuffle(items);
+}
+const maakToetsItems=(niveaus,n,bron)=>maakToetsVolgensWijzer({n,niveaus,verdeling:{L:.4,W:.2,S:.2,Z:.2}},bron);
+function startOefentoets(id){
+  const e=EXAMENS.find(x=>x.id===id); const items=maakToetsVolgensWijzer(e,'toets');
+  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items,antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(S.rustig?1.5:1)};
+  toetsKlokStart(); volgendeItem();
+}
+const REF_GRENS=70;   // eigen indicatiegrens per referentieniveau (geen officiële cesuur)
+let toetsKlokTimer=null;
+function toetsKlokStart(){ clearInterval(toetsKlokTimer); toetsKlokTimer=setInterval(toetsKlokTik,1000) }
+function toetsKlokTik(){
+  if(!SES||!SES.eind){ clearInterval(toetsKlokTimer); return }
+  const rest=Math.max(0,SES.eind-Date.now()); const el=$('#toetsKlok');
+  // De klok staat standaard verborgen (tijdsdruk kan toetsangst versterken); de leerling kan hem zelf tonen.
+  // In de laatste 5 minuten is hij altijd zichtbaar.
+  if(el){ const m=Math.floor(rest/60000), s=Math.floor(rest/1000)%60; const zien=S.klokZien||rest<5*60000; el.textContent=zien?`⏱ ${m}:${String(s).padStart(2,'0')}`:'⏱ Toon tijd'; el.title=zien?'Tik om de klok te verbergen':'Tik om de resterende tijd te zien'; el.classList.toggle('bijna',rest<5*60000) }
+  if(rest<=0&&SES.soort==='toets'){ clearInterval(toetsKlokTimer); melding('De tijd is om.');
+    // niet-gemaakte opgaven tellen als fout
+    for(let i=SES.antw.length;i<SES.items.length;i++){ SES.antw.push({it:SES.items[i],res:{goed:false,gegeven:'(niet gemaakt)',juist:'',zeker:null}}); SES.res.push(false) }
+    SES.i=SES.n; eindeToets() }
+}
+const _naRenderToets=naRender;
+naRender=function(){ _naRenderToets(); try{ if(SES&&SES.eind&&SES.soort==='toets'){ const top=$('#qz .top'); if(top&&!$('#toetsKlok')) top.insertAdjacentHTML('beforeend','<button type="button" class="chip toetsklok" id="toetsKlok" onclick="S.klokZien=!S.klokZien;bewaar(false);toetsKlokTik()"></button>'); toetsKlokTik() } }catch(e){} };
+const _eindeToetsGewoon=eindeToets;
+eindeToets=function(){
+  if(!SES||!SES.oefentoets&&!SES.meting) return _eindeToetsGewoon();
+  clearInterval(toetsKlokTimer); oefenActief=false;
+  const e=SES.oefentoets||SES.meting, per={};
+  DOMEINEN.forEach(d=>{ const l=SES.antw.filter(a=>a.it.dom===d.id); if(l.length) per[d.id]=Math.round(100*l.filter(a=>a.res.goed).length/l.length) });
+  const totaal=Math.round(100*SES.antw.filter(a=>a.res.goed).length/Math.max(1,SES.antw.length));
+  const perRef={}; if(e.refNiv) Object.entries(e.refNiv).forEach(([n,ref])=>{ const l=SES.antw.filter(a=>a.it.niv===+n); if(l.length) perRef[ref]=Math.round(100*l.filter(a=>a.res.goed).length/l.length) });
+  const soort=SES.meting?SES.meting.soort:'Oefentoets';
+  const t={eid:eid(),tijd:Date.now(),soort,examen:e.id,niveau:SES.niv,totaal,perDomein:per,geslaagd:totaal>=DREMPEL,duurMin:Math.round((Date.now()-SES.start)/60000),terug:[]}; if(Object.keys(perRef).length) t.perRef=perRef;
+  S.toetsen=S.toetsen.concat([t]); SES.antw.forEach(a=>{ if(a.it&&a.res.gegeven!=='(niet gemaakt)') verwerkStil(a.it,a.res) });
+  event(Object.assign({t:'toets'},t)); bewaar();
+  SES.uitslag=Object.assign({},t,{perDomein:per});
+  const fout=SES.antw.filter(a=>!a.res.goed).length;
+  if(SES.meting) return metingKlaar(t);
+  go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><span class="eyebrow" style="color:var(--knop)">Oefentoets ${esc(e.naam)}</span>
+   <div class="cijfer ${totaal>=DREMPEL?'vold':''}">${totaal}%</div>
+   <h2>${totaal>=80?'Sterk! Op dit niveau ben je klaar voor de echte toets.':totaal>=60?'Bijna. Oefen nog gericht op je zwakste domein.':'Hier valt nog veel te winnen. Begin bij je zwakste domein.'}</h2>
+   <div style="text-align:left;margin:16px auto;max-width:420px">${Object.keys(per).map(d=>`<div class="minirij"><span>${DOM[d].kort}</span>${balk(per[d],DOM[d].k)}<b>${per[d]}%</b></div>`).join('')}</div>
+   ${Object.keys(perRef).length?`<div style="text-align:left;margin:16px auto;max-width:420px"><span class="eyebrow">Per niveau</span>${Object.entries(perRef).map(([r,x])=>`<div class="minirij"><span>${r}</span>${balk(x,'var(--knop)')}<b>${x}%</b></div>`).join('')}<p class="zacht klein">${perRef['2F']>=REF_GRENS?'Je beheerst 1F en zit op 2F-niveau.':perRef['1F']>=REF_GRENS?'Je beheerst 1F. Voor 2F valt nog wat te winnen.':'Oefen eerst verder op 1F-niveau.'} Dit is een indicatie: de echte doorstroomtoets maakt geen grens bekend, wij rekenen met ${REF_GRENS}% goed.</p></div>`:''}
+   <p class="zacht">${SES.antw.length} opgaven in ${t.duurMin} minuten.</p>
+   <div class="voet" style="justify-content:center">${fout?`<button class="knop" onclick="SES.ri=0;toonReview()">Bekijk je fouten</button>`:''}<button class="knop zacht" onclick="go('oefentoets')">Naar oefentoetsen</button></div></div></div>`});
+};
+
+// ===== Effectmeting: voormeting en nameting (zelfde opgavesoorten, andere opgaven) met rapportage =====
+// De voormeting legt vast welke leerdoelen en welk niveau gemeten zijn; de nameting gebruikt precies dezelfde leerdoelen,
+// met nieuwe opgaven. Zo zijn de twee metingen vergelijkbaar. Geen feedback tijdens de meting, wel een tijdslimiet.
+const METING = {n:20, min:30, minDagen:28};
+const metingStaat = () => S.meting||{};
+function startMeting(soort){
+  const m=metingStaat(); let niv, lds;
+  if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&!x.oefen&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) }) }
+  else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
+  const items=lds.map(id=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it });
+  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(S.rustig?1.5:1)};
+  toetsKlokStart(); volgendeItem();
+}
+function metingKlaar(t){
+  const m=Object.assign({},metingStaat()); const reg={tijd:t.tijd,niv:t.niveau,totaal:t.totaal,per:t.perDomein,lds:SES.meting.lds};
+  if(t.soort==='Voormeting') m.voor=reg; else m.na=reg; S.meting=m; bewaar();
+  go('meting');
+}
+SCHERMEN.meting=function(){
+  const m=metingStaat(), dagen=m.voor?Math.floor((Date.now()-m.voor.tijd)/864e5):0;
+  const rij=(x,l)=>x?`<div class="minirij"><span>${l}</span>${balk(x.totaal,'var(--knop)')}<b>${x.totaal}%</b></div>`:'';
+  return `<div class="wrap smal"><div class="top"><h1>Voor- en nameting</h1></div>
+   <div class="kaart"><p style="margin-top:0">Met een voormeting en later een nameting zie je hoeveel je vooruit bent gegaan. Beide metingen hebben ${METING.n} opgaven van dezelfde soort (met andere opgaven) en duren maximaal ${Math.round(METING.min*(S.rustig?1.5:1))} minuten. Tijdens de meting krijg je geen uitleg.</p>
+    ${rij(m.voor,'Voormeting')}${rij(m.na,'Nameting')}
+    ${m.voor&&m.na?`<p><b>${m.na.totaal-m.voor.totaal>=0?'+':''}${m.na.totaal-m.voor.totaal} procentpunt</b> ${m.na.totaal>m.voor.totaal?'vooruit. Goed gedaan!':m.na.totaal===m.voor.totaal?'gelijk gebleven.':'achteruit. Bespreek dit met je docent.'}</p>`:''}
+    <div class="voet" style="justify-content:flex-start">
+     ${!m.voor?`<button class="knop" onclick="startMeting('Voormeting')">Start voormeting (niveau ${S.niv})</button>`:
+       `<button class="knop ${dagen<METING.minDagen?'zacht':''}" onclick="${dagen<METING.minDagen?`if(confirm('De voormeting is pas ${dagen} dagen geleden. Een nameting zegt meer na minstens ${METING.minDagen} dagen. Toch starten?'))`:''}startMeting('Nameting')">Start nameting (niveau ${m.voor.niv})</button>`}
+     <button class="knop zacht" onclick="go('oefentoets')">Terug</button></div>
+    ${m.voor?`<p class="zacht klein">Voormeting gemaakt op ${datumKort(m.voor.tijd)} (${dagen} dagen geleden).</p>`:''}</div></div>`;
+};
+// link vanaf het oefentoetsscherm
+const _oefentoetsScherm=SCHERMEN.oefentoets;
+SCHERMEN.oefentoets=function(){ return _oefentoetsScherm().replace(/<\/div>$/,`<div class="kaart" style="margin-top:14px"><span class="eyebrow" style="color:var(--knop)">Effectmeting</span><h2 style="margin:6px 0">Voor- en nameting</h2><p>Meet waar je nu staat, en kijk na een paar weken oefenen hoeveel je vooruit bent gegaan.</p><div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="go('meting')">Naar de voor- en nameting</button></div></div></div>`) };
+
+// ----- docent: rapportage -----
+async function docEffect(){
+  if(DOC.data&&DOC.data.lokaal){ melding('De rapportage werkt alleen met de server.'); return }
+  try{ DOC.effect=await api('effect',{docentcode:DOC.code,klas:DOC.klas}); go('docentEffect') }catch(e){ melding(/Onbekende actie/i.test(e.message)?'Implementeer eerst de nieuwe versie van Code.gs.':esc(e.message)) }
+}
+SCHERMEN.docentEffect=function(){
+  const e=DOC.effect||{leerlingen:[]}, s=e.stat; const f=x=>x==null?"–":nl(Math.round(x*10)/10);
+  const oordeel=d=>d==null?'':d>=.8?'groot effect':d>=.5?'middelgroot effect':d>=.2?'klein effect':'geen aantoonbaar effect';
+  return `<div class="wrap"><div class="top"><h1>Effectmeting${DOC.klas?' · '+esc(DOC.klas):''}</h1><button class="knop zacht klein" onclick="go('docent')">← Terug</button><button class="knop zacht klein" onclick="exportEffect()">CSV</button></div>
+   <div class="kaart">${s?`<div class="statstrook"><div><span>Leerlingen met voor- én nameting</span><b>${s.n}</b></div><div><span>Gemiddeld bij voormeting</span><b>${f(s.voor)}%</b></div><div><span>Gemiddelde winst</span><b>${s.winst>=0?'+':''}${f(s.winst)} pp</b></div><div><span>Effectgrootte (d)</span><b>${s.d==null?'–':nl(Math.round(s.d*100)/100)}</b></div></div>
+    <p>${s.beter} van de ${s.n} leerlingen gingen vooruit. ${s.d!=null?`Effectgrootte d = ${nl(Math.round(s.d*100)/100)}: <b>${oordeel(s.d)}</b> (gemiddelde winst gedeeld door de spreiding van de voormeting; vanaf 0,2 klein, 0,5 middelgroot, 0,8 groot). Ter vergelijking: een jaar gewoon onderwijs levert vaak al een effect van rond de 0,4 op, dus een groei is pas bijzonder als hij daar duidelijk boven ligt.`:''}</p>
+    <p class="zacht klein">Let op: zonder vergelijkingsgroep laat dit de groei zien, niet alleen het effect van de app. Ook het opnieuw maken van dezelfde soort opgaven geeft al wat winst. Voor een pilot: laat een andere klas dezelfde metingen maken zonder de app, of vergelijk met de groei van vorig jaar.</p>`:'<p class="zacht">Nog geen leerlingen met zowel een voor- als een nameting.</p>'}</div>
+   <div class="kaart tabelwrap" style="margin-top:14px"><table><thead><tr><th>Naam</th><th>Klas</th><th>Niveau</th><th>Voormeting</th><th>Nameting</th><th>Verschil</th></tr></thead><tbody>${e.leerlingen.map(l=>`<tr><td>${esc(l.naam)}</td><td>${esc(l.klas)}</td><td>${l.voor?l.voor.niveau:'–'}</td><td>${l.voor?l.voor.totaal+'% <span class="zacht klein">'+datumKort(l.voor.tijd)+'</span>':'–'}</td><td>${l.na?l.na.totaal+'% <span class="zacht klein">'+datumKort(l.na.tijd)+'</span>':'–'}</td><td>${l.voor&&l.na?`<b>${l.na.totaal-l.voor.totaal>=0?'+':''}${l.na.totaal-l.voor.totaal}</b>`:'–'}</td></tr>`).join('')||'<tr><td colspan="6" class="zacht">Nog geen metingen.</td></tr>'}</tbody></table></div></div>`;
+};
+function exportEffect(){
+  const e=DOC.effect||{leerlingen:[]}; const r=[['Naam','Klas','Niveau','Voormeting %','Datum voor','Nameting %','Datum na','Verschil']].concat(e.leerlingen.map(l=>[l.naam,l.klas,l.voor?l.voor.niveau:'',l.voor?l.voor.totaal:'',l.voor?new Date(l.voor.tijd).toLocaleDateString('nl-NL'):'',l.na?l.na.totaal:'',l.na?new Date(l.na.tijd).toLocaleDateString('nl-NL'):'',l.voor&&l.na?l.na.totaal-l.voor.totaal:'']));
+  const csv=r.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(';')).join('\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'})); a.download='effectmeting.csv'; a.click();
+}
+
+// ===== Ontwikkelaarsmodus: alle niveaus open, elke opgave en elk vraagtype direct bekijken =====
+// Ontgrendelen: Docent › inloggen met de docentcode (de server controleert die) › Ontwikkelaarsmodus,
+// of met de master-ontwikkelaarscode (master.js): dan staat deze modus op dit apparaat meteen aan.
+// Het ontwikkelaarsprofiel staat apart opgeslagen; het gewone leerlingaccount op dit apparaat blijft onaangeroerd.
+// In deze modus gaat er niets naar de server: geen synchronisatie, geen foutenlog, niet in de vraagcontrole.
+function devStaat(niv){ return Object.assign(nieuweStaat(),{naam:'Ontwikkelaar',klas:'klas 6 vwo',niv:niv||12,max:NIVEAUS.length,plaatsing:{niv:niv||12},ver:VER,dev:true}) }
+function devAan(){
+  if(!gsMaster()&&(!DOC.data||DOC.data.lokaal||!DOC.code)){ melding('Log eerst in met de docentcode.'); return }
+  if(!devZetAan()){ melding('Opslaan lukt niet op dit apparaat.'); return }
+  location.hash=''; location.reload();
+}
+function devZetAan(){ try{ localStorage.setItem(DEV_VLAG,'1'); if(!localStorage.getItem(DEV_VLAG+'-staat')) localStorage.setItem(DEV_VLAG+'-staat',JSON.stringify(devStaat(12))); return true }catch(e){ return false } }
+// '0' = bewust uit; met de master-inlog gaat de modus dan niet vanzelf weer aan
+function devUit(){ try{ localStorage.setItem(DEV_VLAG,'0') }catch(e){} location.hash=''; location.reload() }
+function devVergrendel(){ if(!confirm('Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.')) return; gsMasterUit(); try{ localStorage.removeItem(DEV_VLAG) }catch(e){} location.hash=''; location.reload() }
+// via de master-inlog aan, maar nog geen ontwikkelaarsprofiel: maak het aan
+if(DEV){ try{ if(!localStorage.getItem(DEV_VLAG+'-staat')) devZetAan() }catch(e){} }
+function devReset(){ if(!confirm('Voortgang van het ontwikkelaarsprofiel wissen?')) return; S=devStaat(S.niv||12); bewaar(false); melding('Voortgang gewist.'); go('dev') }
+function devNiveau(n){ S.niv=n; S.max=NIVEAUS.length; bewaar(false); go('dev') }
+function devKlas(k){ S.klas=k; bewaar(false); go('dev') }
+const devVormen=ld=>[...new Set(vormen(ld).concat(ld.stappen?['faded1','faded2']:[]))];
+function devItem(id,vorm){
+  const ld=LD[id];
+  SES={soort:'oefen',ctx:{modus:'ld',ld:id,niv:ld.niv},titel:'Ontwikkelaar · '+ld.naam,n:1,i:0,res:[],recent:[],start:{b:DOMEINEN.map(d=>domB(ld.niv,d.id))}};
+  try{ toonItem(maakItem(id,{vorm,trede:vorm==='faded1'?1:vorm==='faded2'?2:3,bron:'oefen'})) }catch(e){ melding('Fout bij maken van '+id+'|'+vorm+': '+esc(e.message)) }
+}
+function devToets(){ startToets(S.niv) }
+function devInstap(){ go('instapIntro'); startInstap() }
+SCHERMEN.dev=function(){
+  if(!DEV) return SCHERMEN.home();
+  const n=S.niv, N=NIVEAUS[n-1];
+  const lds=d=>LDS.filter(l=>l.niv===n&&l.dom===d.id);
+  return `<div class="wrap"><div class="top"><h1>🛠 Ontwikkelaar</h1><span class="chip">Niets gaat naar de server</span></div>
+   <div class="kaart"><span class="eyebrow" style="color:var(--knop)">Niveau kiezen</span>
+    <div class="devniv">${NIVEAUS.map((x,i)=>`<button class="${i+1===n?'aan':''}" onclick="devNiveau(${i+1})">${i+1}</button>`).join('')}</div>
+    <p class="zacht" style="margin:8px 0 0">Niveau ${n}${N&&N.ref?' · '+esc(N.ref):''}${N&&N.titel?' · '+esc(N.titel):''}</p>
+    <div class="voet" style="justify-content:flex-start;flex-wrap:wrap">
+     <button class="knop" onclick="go('home')">Dashboard van niveau ${n}</button>
+     <button class="knop zacht" onclick="devToets()">Niveautoets niveau ${n} starten</button>
+     <button class="knop zacht" onclick="devInstap()">Instaptoets starten</button>
+     <button class="knop zacht" onclick="startFit()">Tijdflits</button>
+    </div>
+    <label class="label">Groep of klas (bepaalt waar de instaptoets begint)</label>${klasSelect('devKlasSel',S.klas)}
+    <div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="devKlas($('#devKlasSel').value)">Klas opslaan</button><button class="knop zacht klein" onclick="devReset()">Voortgang wissen</button><button class="knop zacht klein" onclick="devUit()">Ontwikkelaarsmodus verlaten</button>${gsMaster()?'<button class="knop zacht klein" onclick="devVergrendel()">Master-inlog uitzetten op dit apparaat</button>':''}</div></div>
+   ${DOMEINEN.map(d=>`<div class="kaart" style="--k:${d.k};margin-top:14px"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · niveau ${n} · ${lds(d).length} leerdoelen</span>
+    <table class="devtab">${lds(d).map(l=>`<tr><td><b>${esc(l.naam)}</b><br><small class="zacht">${esc(l.id)} · ${esc(subVan(l.dom,l.sub).naam)}</small></td><td>${devVormen(l).map(v=>`<button class="knop zacht klein" onclick="devItem('${l.id}','${v}')">${esc(TREDE_LABEL[v]||v)}</button>`).join(' ')}</td></tr>`).join('')}</table></div>`).join('')}
+  </div>`;
+};
+// zichtbaar label en waarschuwing bij het vangnet
+if(DEV){
+  document.body.classList.add('devmodus');
+  const _profiel=profiel; profiel=function(){ _profiel(); const p=$('#profiel'); if(p&&!p.querySelector('.devlabel')) p.insertAdjacentHTML('afterbegin','<button class="devlabel" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>') };
+  const _over=opgaveOverslaan; opgaveOverslaan=function(){ try{ melding('Vangnet: '+Q.it.ld+'|'+Q.it.vorm+' rendert niet goed en is overgeslagen.') }catch(e){} return _over() };
+}
+
+// Geschiedenis op Niveau © 2026 Op Niveau. Contactformulier en demofilmpje.
+// Contact: het bericht gaat naar de eigen server (Code.gs, actie 'contact', tabblad Contact). Geen server of een oude
+// server: dan opent het mailprogramma met het bericht al ingevuld (CONTACT_MAIL).
+// Demofilm: een kort filmpje (demo/demo.mp4) in een venster boven de pagina, met ondertiteling (demo/ondertitels.vtt).
+const CONTACT_APP = 'taal';
+const CONTACT_MAIL = 'info@rekenenopniveau.nl';
+const DEMOFILM = null;   // nog geen demofilmpje voor Geschiedenis op Niveau: zet hier {src,poster,vtt,duur} zoals in Rekenen op Niveau
+let contactStart = 0;
+
+SCHERMEN.contact = function(){
+  contactStart = Date.now();
+  const rol = (S&&S.naam)?'leerling':'';
+  const opt = (w,t)=>`<option value="${w}" ${w===rol?'selected':''}>${t}</option>`;
+  return `<section class="foto held klein"><div class="in"><div><span class="eyebrow">Contact</span><h1>Stel je vraag</h1>
+     <p>Een vraag over de app, een idee, of wilt u met uw school meedoen? Laat een bericht achter. U krijgt binnen een paar werkdagen antwoord per e-mail.</p></div></div></section>
+   <div class="wrap" style="max-width:680px"><div class="kaart" id="contactKaart">
+    <form id="contactForm" onsubmit="contactVerstuur(event)" novalidate>
+     <label class="label" for="cRol">Ik ben</label>
+     <select id="cRol">${opt('','Kies…')}${opt('ouder','Ouder of verzorger')}${opt('leerkracht','Leerkracht of docent')}${opt('schoolleiding','Schoolleiding of bestuur')}${opt('leerling','Leerling')}${opt('anders','Iets anders')}</select>
+     <label class="label" for="cNaam">Naam</label><input type="text" id="cNaam" autocomplete="name" maxlength="60" value="${S&&S.naam?esc(S.naam):''}">
+     <label class="label" for="cMail">E-mailadres <span class="zacht">(om u te antwoorden)</span></label><input type="email" id="cMail" autocomplete="email" maxlength="120" inputmode="email">
+     <label class="label" for="cOnderwerp">Onderwerp</label><input type="text" id="cOnderwerp" maxlength="120">
+     <label class="label" for="cBericht">Bericht</label><textarea id="cBericht" rows="6" maxlength="3000"></textarea>
+     <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Laat dit leeg <input type="text" id="cWebsite" tabindex="-1" autocomplete="off"></label></div>
+     <p class="zacht klein" style="margin:12px 0 0">We gebruiken uw naam en e-mailadres alleen om dit bericht te beantwoorden. Na afhandeling worden ze binnen twaalf maanden gewist. Leerlingen: vraag het eerst aan je ouder of leerkracht.</p>
+     <div class="voet"><button class="knop vol" id="cKnop" type="submit">Verstuur bericht</button></div>
+    </form></div>
+    <p class="mid zacht klein" style="margin-top:16px">Liever mailen? <a href="mailto:${CONTACT_MAIL}">${CONTACT_MAIL}</a></p>
+    <p class="mid"><a href="#" onclick="go(S&&S.niv?'home':'welkom');return false">← Terug</a></p></div>${VOET()}`;
+};
+
+function contactMailto(v){
+  const tekst = `${v.bericht}\n\n${v.naam}${v.rol?' ('+v.rol+')':''}`;
+  return `mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(v.onderwerp||'Vraag over Geschiedenis op Niveau')}&body=${encodeURIComponent(tekst)}`;
+}
+async function contactVerstuur(e){
+  if(e) e.preventDefault();
+  const v = { rol:$('#cRol').value, naam:$('#cNaam').value.trim(), email:$('#cMail').value.trim(), onderwerp:$('#cOnderwerp').value.trim(), bericht:$('#cBericht').value.trim() };
+  if(!v.rol){ melding('Kies wie u bent.'); return }
+  if(v.naam.length<2){ melding('Vul uw naam in.'); return }
+  if(!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v.email)){ melding('Vul een geldig e-mailadres in, dan kunnen we u antwoorden.'); return }
+  if(v.bericht.length<5){ melding('Vul uw bericht in.'); return }
+  const knop=$('#cKnop'); knop.disabled=true; knop.textContent='Bezig met versturen…';
+  try{
+    if(!DATA_ENDPOINT_URL) throw new Error('geen server');
+    await api('contact', Object.assign({app:CONTACT_APP, website:$('#cWebsite').value, ms:Date.now()-contactStart}, v), DATA_ENDPOINT_URL);
+    $('#contactKaart').innerHTML=`<div class="mid"><div class="groot">✉️</div><h2 style="margin-top:0">Bedankt voor uw bericht</h2>
+      <p>We hebben het goed ontvangen en antwoorden zo snel mogelijk op <b>${esc(v.email)}</b>.</p>
+      <div class="voet" style="justify-content:center"><button class="knop" onclick="go(S&&S.niv?'home':'welkom')">Terug naar de app</button></div></div>`;
+  }catch(err){
+    knop.disabled=false; knop.textContent='Verstuur bericht';
+    if(/te veel/i.test(err.message||'')){ melding(esc(err.message),6000); return }
+    if(/naam|e-mail|bericht/i.test(err.message||'')&&!/server|verbinding/i.test(err.message)){ melding(esc(err.message)); return }
+    // geen verbinding of de server kent het contactformulier nog niet: via het mailprogramma
+    $('#contactKaart').insertAdjacentHTML('beforeend',`<div class="fb hint" style="margin-top:16px"><b>Versturen lukte nu niet.</b><p>Stuur uw bericht dan per e-mail. Uw tekst staat er al in: <a href="${esc(contactMailto(v))}">open uw mailprogramma</a>, of mail naar ${CONTACT_MAIL}.</p></div>`);
+  }
+}
+
+// ---------- demofilmpje ----------
+function demoFilm(){
+  if(!DEMOFILM||document.getElementById('filmVenster')) return;
+  const d=document.createElement('div'); d.id='filmVenster'; d.className='filmvenster'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-label','Demofilmpje: zo werkt het');
+  d.innerHTML=`<div class="filmkader"><button class="filmsluit" onclick="demoFilmSluit()" aria-label="Sluiten">✕</button>
+    <video id="demoVideo" controls playsinline preload="metadata" poster="${DEMOFILM.poster}"><source src="${DEMOFILM.src}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${DEMOFILM.vtt}" default></video>
+    <p class="filmonder">Noor uit groep 6 laat zien hoe ze oefent. Ondertiteling staat aan; zet hem uit met de knop in de speler.</p></div>`;
+  d.addEventListener('click',e=>{ if(e.target===d) demoFilmSluit() });
+  document.body.appendChild(d); document.addEventListener('keydown',demoFilmToets);
+  const v=$('#demoVideo'); try{ v.play().catch(()=>{}) }catch(e){} v.focus();
+}
+function demoFilmToets(e){ if(e.key==='Escape') demoFilmSluit() }
+function demoFilmSluit(){ const d=document.getElementById('filmVenster'); if(!d) return; try{ $('#demoVideo').pause() }catch(e){} d.remove(); document.removeEventListener('keydown',demoFilmToets) }
+const demoFilmKnop=(licht)=>!DEMOFILM?'':`<button class="knop groot ${licht?'':'filmknop'}" onclick="demoFilm()" type="button">▶ Bekijk hoe het werkt <span style="opacity:.75;font-weight:600">(${DEMOFILM.duur})</span></button>`;
+
+// ===== De tijdlijn die volloopt (dashboard) =====
+// Zoals de kaart bij Topo op Niveau: tien balken (één per tijdvak) die vollopen met wat de leerling beheerst,
+// met per tijdvak een bolletje voor elk canonvenster. Een bolletje kleurt vol als het venster beheerst is
+// (80% of meer), half als er al aan gewerkt is, en is gestippeld als het venster op een hoger niveau pas komt.
+// Een tijdvak is "beheerst" bij 80% (gemiddelde van alle leerdoelen van dat tijdvak tot en met het eigen niveau).
+const tvLds = (k,niv=S.niv) => LDS.filter(l=>l.tv===k&&l.niv<=niv);
+function tvB(k,niv=S.niv){ const l=tvLds(k,niv); if(!l.length) return 0; return Math.round(l.reduce((a,x)=>a+ldS(x.id).b,0)/l.length) }
+const vensterStand = c => { const x=ldS('C.'+c.nr); return c.niv>S.niv?'later':x.b>=DREMPEL?'af':x.n?'bezig':'nog' };
+function tijdlijnKaart(){
+  const n=S.niv; const af=CANON.filter(c=>vensterStand(c)==='af').length; const tvAf=TIJDVAKKEN.filter(t=>tvB(t.nr)>=DREMPEL).length;
+  const rij=t=>{ const b=tvB(t.nr), vs=CANON.filter(c=>c.tv===t.nr), focus=(FOCUS[n]||[]).includes(t.nr);
+    return `<button class="tlrij${b>=DREMPEL?' af':''}${focus?' focus':''}" onclick="go('tijdvak',{tv:${t.nr}})" title="Tijdvak ${t.nr}: ${esc(t.naam)} (${esc(t.jaren)})">
+      <span class="tlnr">${t.nr}</span><span class="tlnaam"><b>${esc(t.naam)}</b><small>${esc(t.jaren)}${focus?' · nu aan de beurt':''}</small></span>
+      <span class="tlbalk"><i style="width:${b}%"></i></span><span class="tlpct">${b>=DREMPEL?'✓':b+'%'}</span>
+      <span class="tlvensters">${vs.map(c=>`<i class="${vensterStand(c)}" title="${c.nr}. ${esc(c.naam)}"></i>`).join('')}</span></button>` };
+  return `<div class="kaart tijdlijn"><div class="tlkop"><h3 class="kaartkop">Jouw tijdlijn</h3><span class="zacht klein">${tvAf} van 10 tijdvakken beheerst · ${af} van 50 canonvensters</span></div>
+    <div class="tlrijen">${TIJDVAKKEN.map(rij).join('')}</div>
+    <p class="tllegenda zacht klein"><span><i class="af"></i>venster beheerst</span><span><i class="bezig"></i>mee bezig</span><span><i class="nog"></i>nog niet geoefend</span><span><i class="later"></i>komt op een hoger niveau</span></p></div>`;
+}
+SCHERMEN.tijdvak=function(p){
+  const k=+p.tv||1, t=TV(k), b=tvB(k), vs=CANON.filter(c=>c.tv===k), n=S.niv;
+  const kas=(typeof KA!=='undefined'?KA:[]).filter(a=>a.tv===k);
+  const venster=c=>{ const st=vensterStand(c), x=ldS('C.'+c.nr);
+    return `<div class="tlvenster ${st}"><span class="vnr">${c.nr}</span><div><b>${esc(c.naam)}</b><small>${esc(String(c.jaar))}${st==='later'?` · komt op niveau ${c.niv}`:x.n?` · ${Math.round(x.b)}%`:''}</small><p>${esc(Cap(c.kern||''))}</p></div>
+      ${st==='later'?'<span class="zacht klein">🔒</span>':`<button class="knop zacht klein" onclick="startOefen({modus:'ld',ld:'C.${c.nr}',niv:${Math.min(n,c.niv)}})">${st==='af'?'Herhaal':'Oefen'}</button>`}</div>` };
+  return `<section class="foto paginakop tvkop" style="border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button>
+     <span class="eyebrow" style="display:block;margin-top:10px">Tijdvak ${k} · ${esc(t.jaren)} · ${b}%</span><h1>${t.ic||''} ${esc(t.naam)}</h1></div></section>
+   <div class="wrap smal">
+    <div class="kaart"><div class="tlbalk groot"><i style="width:${b}%"></i></div>
+     <p class="klein zacht" style="margin:10px 0 14px">${b>=DREMPEL?'Dit tijdvak heb je beheerst. Herhaal af en toe, dan blijft het zitten.':'Bij 80% heb je dit tijdvak beheerst.'}</p>
+     <button class="knop vol" onclick="startOefen({modus:'tijdvak',tv:${k}})">Oefen dit tijdvak</button></div>
+    <h2 class="sectie">Wat je van dit tijdvak weet</h2>
+    <div class="kaart"><ul class="tlkenmerk">${(t.kenmerken||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    ${n>=9&&kas.length?`<h2 class="sectie">Kenmerkende aspecten</h2><div class="kaart"><ol class="tlkenmerk">${kas.map(a=>`<li value="${a.nr}"><b>${esc(a.ka)}</b>${a.uitleg?`<br><span class="zacht klein">${esc(a.uitleg)}</span>`:''}</li>`).join('')}</ol></div>`:''}
+    <h2 class="sectie">Canonvensters (${vs.length})</h2>
+    <div class="tlvensterlijst">${vs.map(venster).join('')||'<p class="zacht">Bij dit tijdvak hoort geen canonvenster.</p>'}</div>
+    <div class="voet" style="justify-content:center;margin-top:24px">${k>1?`<button class="knop rand" onclick="go('tijdvak',{tv:${k-1}})">← Tijdvak ${k-1}</button>`:''}${k<10?`<button class="knop rand" onclick="go('tijdvak',{tv:${k+1}})">Tijdvak ${k+1} →</button>`:''}</div>
+   </div>${VOET()}`;
+};
+
+// ===== Voorpagina en inlogpagina =====
+// Geschiedenis op Niveau opent met een gewone voorpagina: wat is het, voor wie, hoe ziet het eruit.
+// Rechtsboven staat de knop Inloggen. Die opent de inlogpagina (#inloggen) met alle manieren om in te loggen.
+// Leerlingen die al ingelogd zijn gaan meteen naar hun dashboard.
+const VP = {
+  app: 'Geschiedenis op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
+  anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
+  basis: 'https://taalenrekenenopniveau.nl/',
+  kop: 'Geschiedenis die blijft hangen',
+  intro: 'Geschiedenis op Niveau is een online oefenprogramma voor groep 5 tot en met klas 3. Leerlingen leren de tien tijdvakken, de vijftig vensters van de Canon van Nederland en historisch denken, precies op hun eigen niveau, met uitleg bij elke fout. Hun tijdlijn loopt zichtbaar vol.',
+  usp: ['Op jouw niveau', 'Alle 50 canonvensters', 'Een tijdlijn die volloopt'],
+  domeinen: 'Tijd · Tijdvakken · Canon · Begrippen · Bronnen · Verbanden',
+  niveaus: 'Twaalf niveaus: in groep 5 tot en met 8 de hele tijdlijn met alle canonvensters, in klas 1 tot en met 3 nog eens, dieper en met de kenmerkende aspecten.',
+  kenmerken: [
+    ['🎯', 'Op het eigen niveau', 'Een korte instaptoets bepaalt waar je begint. Gaat het goed, dan worden de vragen moeilijker. Gaat het mis, dan makkelijker. Zo oefen je niet te makkelijk en niet te moeilijk.'],
+    ['🗺️', 'Een tijdlijn die volloopt', 'Elk tijdvak kleurt in zodra je het beheerst, en elk canonvenster licht op als je het kent. Zo zie je je kennis van de prehistorie tot nu groeien.'],
+    ['💡', 'Uitleg bij elke fout', 'Bij een fout krijg je het verhaal erachter. De vraag komt later in een andere vorm terug, tot je het echt weet.'],
+    ['🧭', 'Historisch denken', 'Niet alleen jaartallen: ook bronnen lezen, feit en mening, oorzaak en gevolg, en wat het verleden met nu te maken heeft.']
+  ],
+  schermen: [
+    ['dashboard', 'Je eigen tijdlijn', 'Tien tijdvakken die inkleuren en vijftig canonvensters die oplichten.'],
+    ['vraag', 'Vragen één voor één', 'Met aanwijzingen, bronnen, ordenen op de tijdlijn en koppelen. Elke vraag kan worden voorgelezen.'],
+    ['uitleg', 'Uitleg bij een fout', 'Je ziet waarom het fout was en leest het verhaal van het venster. De fout komt later terug.'],
+    ['domein', 'Elk tijdvak apart', 'Wat je van het tijdvak moet weten, de canonvensters erbij en oefenen per tijdvak. Zes domeinen: tijd, tijdvakken, canon, begrippen, bronnen en verbanden.']
+  ],
+  scholenKop: 'Geschiedenis op Niveau in de klas',
+  startKop: 'Al een account?',
+  scholen: 'Scholen kunnen Geschiedenis op Niveau naast hun methode gebruiken. De leerkracht ziet in een dashboard hoe de groep ervoor staat en welke tijdvakken nog wankel zijn. Een proefperiode is gratis. Neem contact op voor de mogelijkheden.'
+};
+
+const vpSchool = () => typeof SCHOOL !== 'undefined' && !!SCHOOL;
+const vpNaarInloggen = () => { try { if (location.hash !== '#inloggen') history.pushState(null, '', '#inloggen') } catch (e) {} go('inloggen') };
+const vpNaarVoorpagina = () => { try { if (location.hash) history.replaceState(null, '', location.pathname + location.search) } catch (e) {} go('welkom') };
+// terugknop van de browser: van de inlogpagina terug naar de voorpagina (en weer vooruit)
+window.addEventListener('popstate', () => {
+  if (S && S.naam) return;
+  if (location.hash === '#inloggen' && scherm !== 'inloggen') go('inloggen');
+  else if (location.hash !== '#inloggen' && scherm === 'inloggen') go('welkom');
+});
+
+SCHERMEN.welkom = function () {
+  if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
+  const ladder = NIVEAUS.map(x => `<li><b>${x.n}</b><span>${esc(x.ref)}</span></li>`).join('');
+  return `<section class="foto held vpheld" style="${foto('start', 1800)}"><div class="in"><div>
+    <span class="eyebrow">${esc(VP.app)} · groep 5 tot en met klas 3</span>
+    <h1>${esc(VP.kop)}</h1>
+    <p>${esc(VP.intro)}</p>
+    <div class="heldknoppen"><button class="knop groot" onclick="vpNaarInloggen()">Inloggen</button>${typeof DEMOFILM !== 'undefined' && DEMOFILM ? demoFilmKnop() : typeof demoStart === 'function' ? '<button class="knop groot filmknop" type="button" onclick="demoStart()">Probeer de demo</button>' : ''}</div>
+    <ul class="usp">${VP.usp.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div></div></section>
+   <main class="vp">
+   <section class="vpblok"><div class="vpin">
+    <span class="eyebrow vpey">Wat is ${esc(VP.app)}?</span>
+    <h2>Eén leerlijn zonder klasgrenzen</h2>
+    <p class="vplead">Niet het niveau van de klas telt, maar dat van de leerling. Wie verder is, gaat door. Wie iets nog lastig vindt, krijgt extra oefening en uitleg. Het werkt in de browser op Chromebook, iPad, laptop en telefoon.</p>
+    <div class="vpkenmerken">${VP.kenmerken.map(([i, t, x]) => `<div class="kaart vpkenmerk"><span class="vpicoon" aria-hidden="true">${i}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div>
+   </div></section>
+   <section class="vpblok vpgrijs"><div class="vpin">
+    <span class="eyebrow vpey">Voor wie?</span>
+    <h2>Van groep 5 tot en met klas 3</h2>
+    <p class="vplead">${esc(VP.niveaus)} Iedere leerling begint op het niveau dat bij hem of haar past. Onderdelen: ${esc(VP.domeinen)}.</p>
+    <ol class="vpladder" aria-label="De twaalf niveaus">${ladder}</ol>
+   </div></section>
+   <section class="vpblok" id="zo-ziet-het-eruit"><div class="vpin">
+    <span class="eyebrow vpey">Zo ziet het eruit</span>
+    <h2>Een kijkje in de app</h2>
+    <div class="vpschermen">${VP.schermen.map(([f, t, x]) => `<figure class="kaart"><img src="voorpagina/${f}.jpg" alt="${esc(t)}" loading="lazy" width="960" height="640"><figcaption><b>${esc(t)}</b>${esc(x)}</figcaption></figure>`).join('')}</div>
+    ${typeof DEMOFILM !== 'undefined' && DEMOFILM ? `<div class="kaart vpfilm"><div><h3>Liever een filmpje?</h3><p class="zacht">${esc(VP.film||'')}</p></div><button class="knop" onclick="demoFilm()" type="button">▶ Speel het filmpje af</button></div>` : ''}
+   </div></section>
+   <section class="vpblok vpgrijs"><div class="vpin"><div class="vptwee">
+    <div class="kaart vpdoel"><span class="eyebrow vpey">Voor ouders</span><h3>Thuis oefenen</h3>
+     <p>Met een ouderaccount oefent uw kind thuis op het eigen niveau. U ziet wat goed gaat en wat nog aandacht nodig heeft. Uw kind heeft geen e-mailadres of wachtwoord nodig: u koppelt het apparaat met een code.</p>
+     <div class="vprij"><a class="knop" href="${VP.basis}account.html?aanmelden=1">Aanmelden</a><a class="knop zacht" href="${VP.basis}prijzen.html">Prijzen</a><a class="vplink" href="${VP.basis}">Meer voor ouders →</a></div></div>
+    <div class="kaart vpdoel"><span class="eyebrow vpey">Voor scholen</span><h3>${esc(VP.scholenKop)}</h3>
+     <p>${esc(VP.scholen)}</p>
+     <div class="vprij"><button class="knop zacht" onclick="go('contact')">Neem contact op</button></div></div>
+   </div></div></section>
+   <section class="vpblok"><div class="vpin">
+    <div class="kaart vpprivacy"><h3>Veilig en zonder reclame</h3><ul>
+     <li>Geen reclame, geen tracking-cookies en geen verkoop van gegevens.</li>
+     <li>Van een leerling bewaren we zo weinig mogelijk: geen foto's, geen adres, geen geboortedatum.</li>
+     ${VP.privacy ? `<li>${esc(VP.privacy)}</li>` : ''}</ul></div>
+    <div class="kaart vpstart"><div><h3>${esc(VP.startKop)}</h3><p class="zacht">Log in en ga verder waar je gebleven was.</p></div><button class="knop" onclick="vpNaarInloggen()">Inloggen</button></div>
+    <div class="kaart zusje vpzus"><div style="flex:1;min-width:220px"><span class="eyebrow vpey">Ook op niveau oefenen</span><h3 style="margin:6px 0 4px">${esc(VP.ander)}</h3><p class="zacht" style="margin:0">${esc(VP.anderTekst)}</p></div><a class="knop zacht" href="${VP.anderUrl}" rel="noopener">Naar ${esc(VP.ander)} →</a></div>
+    ${installLink()}
+   </div></section></main>${VOET()}`;
+};
+
+// Inlogpagina: alle manieren om binnen te komen op één plek.
+SCHERMEN.inloggen = function () {
+  if (vpSchool() && !(S && S.naam)) return SCHERMEN.pilotWelkom();
+  const tegel = (ey, t, x, knop, actie) => `<div class="kaart vptegel"><span class="eyebrow vpey">${ey}</span><h3>${t}</h3><p class="zacht">${x}</p><button class="knop vol" onclick="${actie}">${knop}</button></div>`;
+  const tegels = [
+    typeof PILOTS !== 'undefined' ? tegel('School', 'Ik heb een kaartje van school', 'Log in met de code op je kaartje.', 'Inloggen met kaartje', "go('pilotWelkom')") : '',
+    typeof GEZIN !== 'undefined' && GEZIN.url ? tegel('Thuis', 'Thuis met een ouderaccount', 'Je ouder maakt een koppelcode in het ouderportaal.', 'Koppel dit apparaat', "go('gezinKoppel')") : '',
+    typeof demoStart === 'function' ? tegel('Demo', 'Eerst rondkijken', 'Probeer de app zonder account. Er wordt niets bewaard.', 'Bekijk de demo', 'demoStart()') : ''
+  ].filter(Boolean);
+  return `<div class="wrap vpinlog" style="max-width:1000px">
+   <p class="vpterug"><a href="#" onclick="vpNaarVoorpagina();return false">← Terug naar de voorpagina</a></p>
+   <h1>Inloggen</h1><p class="zacht vplead">Kies hoe je wilt inloggen.</p>
+   ${tegels.length ? `<div class="vptegels">${tegels.join('')}</div>` : ''}
+   <div class="welkom-grid" id="aanmelden" style="margin-top:22px">
+   ${serverModus() ? `<div class="kaart"><span class="eyebrow" style="color:var(--knop)">Terugkomen</span><h3 style="margin:6px 0 0">Ik heb al een account</h3>
+    <p class="zacht" style="margin:6px 0 0;font-size:15px">Nieuw apparaat, of de app opnieuw geopend? Vul je leerling-ID en herstelcode in. Je voortgang komt terug.</p>
+    <label class="label" for="hId">Leerling-ID</label><input type="text" id="hId" autocapitalize="characters" placeholder="bijv. K1-K7QM">
+    <label class="label" for="hCode">Herstelcode (6 cijfers)</label><input type="text" id="hCode" inputmode="numeric" maxlength="6" onkeydown="if(event.key==='Enter')herstelAccount()">
+    <div class="voet"><button class="knop vol" onclick="herstelAccount()">Herstel mijn voortgang</button></div></div>` :
+    `<div class="kaart"><h3 style="margin-top:0">Testmodus</h3><p class="zacht" style="margin:0">Er is nog geen server ingesteld. De voortgang staat alleen op dit apparaat.</p></div>`}
+   <div class="kaart"><span class="eyebrow" style="color:var(--knop)">Eerste keer</span><h3 style="margin:6px 0 0">Ik ben nieuw</h3>
+    <label class="label" for="wNaam">Je voor- en achternaam</label><input type="text" id="wNaam" autocomplete="name">
+    <label class="label" for="wKlas">Je groep of klas</label>${klasSelect('wKlas')}
+    ${serverModus() ? `<label class="label" for="wCode">Inschrijfcode</label><input type="text" id="wCode" autocomplete="off" autocapitalize="characters">
+    <p class="zacht" style="margin:6px 0 0;font-size:14px">Een nieuw account maken kan alleen met een inschrijfcode. Die krijg je van je leerkracht. Thuis oefenen? Dan maakt je ouder een <a href="${VP.basis}">ouderaccount</a>.</p>` : ''}
+    <div class="voet"><button class="knop zacht vol" id="wMaak" onclick="nieuwAccount()">Account maken</button></div></div></div>
+   <p class="mid zacht" style="margin-top:22px">Ben je leerkracht? <a href="#" onclick="go('docentLogin');return false">Log hier in als docent</a>.</p>
+   ${installLink()}</div>${VOET()}`;
+};

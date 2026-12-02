@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Taal op Niveau",
-  "short_name": "Taal op Niveau",
-  "description": "Adaptief taal oefenen: lezen, woordenschat, spelling en grammatica, van groep 3 tot vwo-eindniveau.",
+  "name": "Geschiedenis op Niveau",
+  "short_name": "Geschiedenis",
+  "description": "Adaptief geschiedenis oefenen: tien tijdvakken, Canon van Nederland, begrippen en bronnen, van groep 5 tot klas 3.",
   "lang": "nl",
   "dir": "ltr",
   "start_url": "./",
@@ -13,66 +13,36 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#f4f3f1",
-  "theme_color": "#f08a09",
+  "background_color": "#0C1D48",
+  "theme_color": "#0C1D48",
   "categories": [
     "education",
     "kids"
   ],
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "huisstijl/logo/png/icoon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "huisstijl/logo/png/icoon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-192.png",
+      "src": "huisstijl/logo/png/icoon-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "huisstijl/logo/png/icoon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "screenshots/breed-1.jpg",
-      "sizes": "1280x800",
-      "type": "image/jpeg",
-      "form_factor": "wide",
-      "label": "Welkomstscherm"
-    },
-    {
-      "src": "screenshots/breed-2.jpg",
-      "sizes": "1280x800",
-      "type": "image/jpeg",
-      "form_factor": "wide",
-      "label": "Oefenen op je eigen niveau"
-    },
-    {
-      "src": "screenshots/smal-1.jpg",
-      "sizes": "412x915",
-      "type": "image/jpeg",
-      "form_factor": "narrow",
-      "label": "Welkomstscherm"
-    },
-    {
-      "src": "screenshots/smal-2.jpg",
-      "sizes": "412x915",
-      "type": "image/jpeg",
-      "form_factor": "narrow",
-      "label": "Oefenen op je eigen niveau"
     }
   ]
 }

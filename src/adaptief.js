@@ -108,12 +108,13 @@ const fbOpen = () => Object.entries(S.fb).filter(([k,f])=>!f.opgelost&&LD[k]);
 const fbDue = () => fbOpen().filter(([k,f])=>(f.dueN<=S.aantal)||(f.dueT&&f.dueT<=Date.now()));
 
 // ---------- welke vraag komt nu? ----------
-// ctx: {modus:'slim'|'domein'|'sub'|'ld'|'fouten', niv, dom, sub, ld, recent:[ldIds]}
+// ctx: {modus:'slim'|'domein'|'sub'|'ld'|'tijdvak'|'fouten', niv, tv, dom, sub, ld, recent:[ldIds]}
 function volgende(ctx){
   const niv=ctx.niv||S.niv; const recent=ctx.recent||[];
   const inScope = id => { const l=LD[id]; if(!l) return false;
     if(ctx.modus==='fouten'||ctx.modus==='herhaal') return true;
     if(ctx.modus==='ld') return id===ctx.ld;
+    if(ctx.modus==='tijdvak') return l.tv===ctx.tv&&l.niv<=niv;
     if(l.niv!==niv && !(ctx.modus==='slim'&&l.niv<niv)) return false;
     if(ctx.dom&&l.dom!==ctx.dom) return false; if(ctx.sub&&l.sub!==ctx.sub) return false; return true };
   // 1. foutenbank (Zeker én fout eerst)
@@ -126,6 +127,10 @@ function volgende(ctx){
     if(od.length&&(ctx.modus==='herhaal'||Math.random()<.3)) return maakItem(od[0][0],{trede:3,bron:'onderhoud'}); }
   if(ctx.modus==='herhaal') return null;
   if(ctx.modus==='ld') return itemVoor(ctx.ld);
+  // oefenen per tijdvak (vanuit de tijdlijn): alle leerdoelen van dat tijdvak tot en met het eigen niveau, zwakste eerst
+  if(ctx.modus==='tijdvak'){ const tk=LDS.filter(l=>l.tv===ctx.tv&&l.niv<=niv); if(tk.length){
+    const sc=l=>{ const x=ldS(l.id); return (100-x.b)+(x.tr===0?12:0)+Math.random()*25-(recent.slice(-2).includes(l.id)?40:0)-(x.b>=95?30:0) };
+    tk.sort((a,b)=>sc(b)-sc(a)); return itemVoor(tk[0].id) } }
   // 2. interleaving: na 3 keer hetzelfde leerdoel een verwarbaar leerdoel
   const laatste=recent.slice(-3);
   if(laatste.length===3&&laatste.every(x=>x===laatste[0])){
@@ -178,10 +183,10 @@ const BADGES = [
   {id:'o500',e:'🏋️',naam:'500 opgaven',uit:'500 opgaven gemaakt',test:()=>S.aantal>=500},
   {id:'sab',e:'🕵️',naam:'Saboteur-jager',uit:'10 Saboteurs ontmaskerd (fout in een tekst gevonden en verbeterd)',test:()=>(S.sabGoed||0)>=10},
   {id:'fb10',e:'🧹',naam:'Opruimer',uit:'10 fouten uit je foutenbank opgelost',test:()=>Object.values(S.fb).filter(f=>f.opgelost).length>=10},
-  {id:'zilver4',e:'🎯',naam:'Klaar voor de check',uit:'Alle vier domeinen op zilver',test:()=>S.niv&&DOMEINEN.every(d=>domB(S.niv,d.id)>=80)},
-  {id:'dip1',e:'🎓',naam:'Eerste diploma',uit:'Een taaltoets gehaald',test:()=>Object.keys(S.diplomas).length>=1},
-  {id:'2f',e:'🏅',naam:'Niveau 8 (2F-niveau)',uit:'Taaltoets van Niveau 8 gehaald',test:()=>!!S.diplomas[8]},
-  {id:'3f',e:'🏅',naam:'Niveau 11 (3F-niveau)',uit:'Taaltoets van Niveau 11 gehaald',test:()=>!!S.diplomas[11]},
-  {id:'4f',e:'🏆',naam:'Niveau 12 (4F-niveau)',uit:'Taaltoets van Niveau 12 gehaald',test:()=>!!S.diplomas[12]}
+  {id:'zilver4',e:'🎯',naam:'Klaar voor de check',uit:'Alle zes domeinen op zilver',test:()=>S.niv&&DOMEINEN.every(d=>domB(S.niv,d.id)>=80)},
+  {id:'dip1',e:'🎓',naam:'Eerste diploma',uit:'Een niveautoets gehaald',test:()=>Object.keys(S.diplomas).length>=1},
+  {id:'po',e:'🏅',naam:'Klaar voor de brugklas',uit:'Niveautoets van Niveau 8 gehaald: de hele tijdlijn',test:()=>!!S.diplomas[8]},
+  {id:'k3',e:'🏅',naam:'Moderne tijd',uit:'Niveautoets van Niveau 11 gehaald',test:()=>!!S.diplomas[11]},
+  {id:'alle',e:'🏆',naam:'Alle tijdvakken',uit:'Niveautoets van Niveau 12 gehaald',test:()=>!!S.diplomas[12]}
 ];
 function badgesBijwerken(){ BADGES.forEach(b=>{ if(!S.badges.includes(b.id)&&b.test()){ S.badges=S.badges.concat([b.id]); setTimeout(()=>melding(`${b.e} Badge: ${b.naam}`),600) } }) }
