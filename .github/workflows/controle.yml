@@ -1,0 +1,43 @@
+# Taal op Niveau: automatische controle bij elke push en pull request.
+# Zo komt er geen kapotte versie live op GitHub Pages.
+name: Controle
+on:
+  push:
+  pull_request:
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Alle opgaven (vorm)
+        run: node tools/controleer.js
+      - name: Server (Code.gs) met een nagebootste Sheet
+        run: node tools/servertest.js
+      - name: Beveiliging (server)
+        run: node tools/beveiligingstest.js
+      - name: index.html is opnieuw gebouwd uit src/
+        run: |
+          mkdir -p /tmp/bouw && python3 src/build.py /tmp/bouw/index.html
+          JS=$(cd /tmp/bouw && ls app.*.js)
+          if [ "$(ls app.*.js | wc -l)" != "1" ] || ! cmp -s /tmp/bouw/$JS $JS; then
+            echo "::error::$JS ontbreekt of er staan oude app-bestanden in de map. Draai: python3 src/build.py en voeg $JS toe"
+            exit 1
+          fi
+          if ! cmp -s /tmp/bouw/index.html index.html; then
+            echo "::error::index.html is niet bijgewerkt. Draai: python3 src/build.py"
+            exit 1
+          fi
+      - name: App in de browser
+        run: |
+          npm install --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          sleep 1
+          node tools/apptest.js
+          node tools/installtest.js
+          node tools/xsstest.js
+          node tools/contacttest.js
+          node tools/voorpaginatest.js

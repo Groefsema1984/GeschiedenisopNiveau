@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="nl" data-vak="topo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Voorbeeld · Op Niveau huisstijl</title>
+<link rel="icon" href="logo/icoon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/png/icoon-180.png">
+<meta name="theme-color" content="#0C1D48">
+<link rel="stylesheet" href="op-niveau.css">
+<style>
+  .pagina{max-width:1080px;margin:0 auto;padding:1.5rem max(16px,1.5rem) 2.5rem;display:grid;gap:1.5rem}
+  .held{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:flex-end;justify-content:space-between;padding:1.2rem max(16px,1.5rem) 2rem;position:relative}
+  .held h1{font-size:clamp(1.6rem,3.5vw,2.2rem);margin:.25rem 0}
+  .twee{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1.5rem;align-items:start}
+  .rij{display:grid;grid-template-columns:auto 1fr auto;gap:.45rem .8rem;align-items:center;font-size:.9rem}
+  .kiezer{display:flex;gap:.4rem;flex-wrap:wrap}
+  .kiezer button{font:700 .8rem var(--on-kop);border:1px solid var(--on-lijn);background:var(--on-kaart);color:var(--on-ink);border-radius:999px;padding:.3rem .7rem;cursor:pointer}
+  .kiezer button[aria-pressed="true"]{background:var(--on-vak);border-color:var(--on-vak);color:#fff}
+  .oefen{border:1px solid var(--on-lijn);border-radius:var(--on-radius);overflow:hidden;background:var(--on-bg)}
+  .oefen .in{padding:1.2rem;display:grid;gap:.8rem}
+</style>
+</head>
+<body class="on-body">
+
+<header class="on-banner on-raster">
+  <img class="on-golf" src="logo/golfpijl.svg" alt="">
+  <div class="on-balk">
+    <img class="on-woordmerk" id="wm" src="logo/woordmerk-topo-licht.svg" alt="Topo Op Niveau">
+    <nav style="display:flex;gap:.3rem;flex-wrap:wrap">
+      <a class="on-tab aan" href="#">Dashboard</a><a class="on-tab" href="#">Kaarten</a><a class="on-tab" href="#">Toetsen</a>
+    </nav>
+    <div class="on-rechts"><a href="#">Voor ouders</a><a class="on-knop on-knop-rand" href="#">Inloggen</a></div>
+  </div>
+  <div class="held">
+    <div>
+      <div class="on-label on-banner-vak">Laag 2 · Provincies</div>
+      <h1>De twaalf provincies</h1>
+      <p style="margin:0">Nog vier provincies, dan gaat de toets open.</p>
+    </div>
+    <a class="on-knop on-knop-actie" href="#" style="font-size:1rem;padding:.8rem 1.4rem">Verder oefenen</a>
+  </div>
+</header>
+
+<main class="pagina">
+  <div class="kiezer" role="group" aria-label="Bekijk in de kleur van een vak">
+    <button data-v="rekenen">Rekenen</button><button data-v="taal">Taal</button><button data-v="engels">Engels</button>
+    <button data-v="topo" aria-pressed="true">Topo</button><button data-v="geschiedenis">Geschiedenis</button><button data-v="woordjes">Woordjes</button>
+  </div>
+
+  <div class="on-raster-kaarten">
+    <div class="on-kaart" style="display:grid;gap:.5rem"><span class="on-pil on-pil-vak">Bezig</span><h3>Provincies</h3><div class="on-meter"><i style="--p:66%"></i></div><span class="on-cijfers" style="color:var(--on-zacht);font-size:.9rem">8 van 12 gekend</span><a class="on-knop on-knop-vak" href="#" style="justify-self:start">Oefen</a></div>
+    <div class="on-kaart" style="display:grid;gap:.5rem"><span class="on-pil">Open</span><h3>Hoofdsteden</h3><div class="on-meter"><i style="--p:25%"></i></div><span class="on-cijfers" style="color:var(--on-zacht);font-size:.9rem">3 van 12 gekend</span><a class="on-knop on-knop-rand" href="#" style="justify-self:start">Oefen</a></div>
+    <div class="on-kaart" style="display:grid;gap:.5rem"><span class="on-pil">Open</span><h3>Rivieren</h3><div class="on-meter"><i style="--p:10%"></i></div><span class="on-cijfers" style="color:var(--on-zacht);font-size:.9rem">1 van 10 gekend</span><a class="on-knop on-knop-rand" href="#" style="justify-self:start">Oefen</a></div>
+  </div>
+
+  <div class="twee">
+    <div class="oefen" aria-label="Voorbeeld oefenscherm">
+      <div class="on-oefenbalk"><img class="on-woordmerk" id="wm2" src="logo/woordmerk-topo-licht.svg" alt="Topo Op Niveau"><button class="on-stop">Stoppen</button></div>
+      <div class="on-voortgang" style="--p:40%"><i></i></div>
+      <div class="in">
+        <div class="on-label" style="color:var(--on-vak)">Provincies · vraag 4 van 10</div>
+        <div class="on-opgave">Welke provincie ligt helemaal in het noordoosten van Nederland?</div>
+        <button class="on-optie"><b>A</b>Friesland</button>
+        <button class="on-optie goed"><b>B</b>Groningen</button>
+        <button class="on-optie"><b>C</b>Drenthe</button>
+        <div class="on-uitleg">Groningen grenst aan de Waddenzee en aan Duitsland. De hoofdstad is ook Groningen.</div>
+      </div>
+    </div>
+    <div style="display:grid;gap:1rem">
+      <div class="on-feest"><div class="on-label" style="color:var(--on-geel)">Toets gehaald</div><h2 style="font-size:1.5rem;margin:.3rem 0">Alle provincies gekend!</h2><p style="margin:0;color:var(--on-banner-tekst);max-width:28ch">Hier mogen de logokleuren weer terugkomen.</p></div>
+      <div class="on-kaart"><h3 style="font-size:1rem;margin-bottom:.6rem">Voortgang per categorie</h3>
+        <div class="rij on-cijfers"><span>Provincies</span><div class="on-meter"><i style="--p:66%"></i></div><b>66%</b><span>Hoofdsteden</span><div class="on-meter"><i style="--p:25%"></i></div><b>25%</b><span>Rivieren</span><div class="on-meter"><i style="--p:10%"></i></div><b>10%</b></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="on-onder"><div class="on-in">
+  <img class="on-woordmerk" src="logo/woordmerk-algemeen-licht.svg" alt="Op Niveau" style="height:30px">
+  <span>© 2026 Op Niveau</span>
+  <span style="margin-left:auto;display:flex;gap:1rem;flex-wrap:wrap"><a href="#">Voor ouders</a><a href="#">Privacy</a></span>
+</div></footer>
+
+<script>
+document.querySelectorAll('.kiezer button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var v=b.dataset.v;document.documentElement.dataset.vak=v;
+    document.getElementById('wm').src='logo/woordmerk-'+v+'-licht.svg';
+    document.getElementById('wm2').src='logo/woordmerk-'+v+'-licht.svg';
+    document.querySelectorAll('.kiezer button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  });
+});
+</script>
+</body>
+</html>

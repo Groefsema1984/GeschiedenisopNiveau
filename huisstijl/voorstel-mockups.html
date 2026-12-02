@@ -1,0 +1,453 @@
+<title>Huisstijl Op Niveau</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Lexend:wght@400;600;700&display=swap">
+<style>
+/* Opzet: rustige voorstelpagina; kleur alleen in de banners van de mockups, net als in de huisstijl zelf */
+:root{
+  /* merk (vast, ook in donkere modus) */
+  --navy:#0C1D48; --navy2:#16307A; --oranje:#F28C28; --geel:#F7C948; --teal:#22B8A7; --paars:#7B55D6;
+  /* vakkleuren voor tekst en knoppen op licht (gedempt, goed leesbaar) */
+  --v-reken:#C8651A; --v-taal:#127F76; --v-engels:#6544B8; --v-topo:#9A6B00;
+  /* mockup-ondergrond (vast licht: zo ziet de site eruit) */
+  --m-bg:#F5F6F9; --m-kaart:#FFFFFF; --m-ink:#17213C; --m-zacht:#5B6478; --m-lijn:#E2E5EC; --m-ring:#ECEEF3;
+  /* deze pagina */
+  --bg:#EEF0F5; --fg:#17213C; --zacht:#596278; --vlak:#FFFFFF; --lijn:#DCE0E9;
+  --kop:"Montserrat",system-ui,sans-serif; --tekst:"Lexend",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A1022;--fg:#E8EBF3;--zacht:#A3ABC0;--vlak:#121A33;--lijn:#26304D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0A1022;--fg:#E8EBF3;--zacht:#A3ABC0;--vlak:#121A33;--lijn:#26304D;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--tekst);font-size:17px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--kop);text-wrap:balance;line-height:1.15;margin:0}
+h2{font-size:1.6rem;font-weight:800}
+.sectie{padding-block:3rem;display:grid;gap:1.25rem}
+.sectie>p.lead{max-width:65ch;margin:0;color:var(--zacht)}
+.eyebrow{font-family:var(--kop);font-weight:700;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--zacht)}
+.vlak{background:var(--vlak);border:1px solid var(--lijn);border-radius:14px;padding:1.5rem}
+
+/* ---------- kop van deze pagina ---------- */
+.kop{background:var(--navy);color:#fff;position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.raster{background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px}
+.kop .wrap{padding-block:3rem 2.5rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:2rem;align-items:center}
+.kop h1{font-size:clamp(2rem,4.5vw,3.1rem);font-weight:800}
+.kop h1 em{font-style:normal;color:var(--oranje)}
+.kop p{color:#C9D2EA;max-width:52ch;margin:.75rem 0 0}
+.kop svg.golf{width:100%;height:auto;display:block}
+@media (max-width:760px){.kop .wrap{grid-template-columns:1fr}}
+
+/* ---------- woordmerk ---------- */
+.wm{display:inline-flex;align-items:center;gap:.7em;position:relative;isolation:isolate}
+.wm .ico{width:2.6em;height:2.6em;flex:none}
+.wm .txt{display:flex;flex-direction:column;line-height:1}
+.wm .vak{font-family:var(--kop);font-weight:700;font-size:.62em;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.28em}
+.wm .naam{font-family:var(--kop);font-weight:800;font-size:1.25em;letter-spacing:-.01em}
+.wm.licht .naam{color:#fff}
+.wm.donker .naam{color:var(--navy)}
+.wm .kaartje{position:absolute;z-index:-1;right:-.6em;top:50%;transform:translateY(-50%);height:2.6em;width:auto;opacity:.28}
+.wm.donker .kaartje{opacity:.16}
+.merken{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1rem}
+.tegel{border-radius:14px;padding:1.6rem 1.25rem;display:flex;flex-direction:column;gap:1rem;font-size:21px;min-width:0}
+.tegel.nacht{background:var(--navy)}
+.tegel.dag{background:#fff;border:1px solid var(--m-lijn)}
+.tegel small{font-family:var(--tekst);font-size:.8rem;color:#9FAACB}
+.tegel.dag small{color:var(--m-zacht)}
+.app-iconen{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-end}
+.app-iconen figure{margin:0;display:grid;gap:.4rem;justify-items:center;font-size:.85rem;color:var(--zacht)}
+
+/* ---------- kleuren ---------- */
+.kleuren{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.stalen{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.staal{display:grid;gap:.25rem;font-size:.78rem;color:var(--zacht);width:84px}
+.staal i{display:block;height:52px;border-radius:10px;border:1px solid var(--lijn)}
+.staal b{color:var(--fg);font-weight:700;font-size:.82rem}
+
+/* ---------- browserframe ---------- */
+.browser{border-radius:14px;overflow:hidden;border:1px solid var(--lijn);background:var(--m-bg);color:var(--m-ink);box-shadow:0 18px 40px -24px rgba(12,29,72,.45);font-size:15px}
+.balk{display:flex;align-items:center;gap:.5rem;padding:.55rem .8rem;background:#E4E7EE;border-bottom:1px solid #D3D7E1}
+.balk i{width:10px;height:10px;border-radius:50%;background:#C3C8D4}
+.balk span{margin-left:.6rem;background:#fff;border-radius:6px;padding:.15rem .7rem;font-size:.78rem;color:#56607A;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.schaal{overflow-x:auto}
+.site{min-width:0}
+
+/* banner in de mockups */
+.banner{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;position:relative;overflow:hidden}
+.banner .golven{position:absolute;right:-20px;bottom:-10px;width:min(52%,520px);height:auto;pointer-events:none}
+.nav{display:flex;align-items:center;gap:1.2rem;padding:.9rem 1.5rem;position:relative;flex-wrap:wrap}
+.nav .wm{font-size:16px}
+.nav .menu{margin-left:auto;display:flex;gap:1.2rem;align-items:center;font-weight:700;font-size:.92rem;flex-wrap:wrap}
+.nav .menu a{color:#DCE3F5;text-decoration:none}
+.knop{display:inline-block;font-family:var(--kop);font-weight:700;border-radius:10px;padding:.6rem 1.1rem;text-decoration:none;border:0;font-size:.92rem}
+.knop.oranje{background:var(--oranje);color:#1B1206}
+.knop.rand{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.knop.vol{color:#fff}
+.knop.lijn{background:#fff;border:1.5px solid var(--m-lijn);color:var(--m-ink)}
+.hero{padding:2.2rem 1.5rem 3rem;position:relative;max-width:60%}
+.hero h3{font-size:clamp(1.5rem,3vw,2.3rem);font-weight:800}
+.hero p{color:#C9D2EA;margin:.7rem 0 1.2rem;max-width:44ch}
+.hero .knoppen{display:flex;gap:.7rem;flex-wrap:wrap}
+@media (max-width:700px){.hero{max-width:100%}.banner .golven{opacity:.35;width:90%}}
+
+.onder{background:var(--navy);color:#AEB8D6;font-size:.82rem;position:relative}
+.onder .draad{display:block;width:100%;height:14px}
+.onder .in{display:flex;gap:1rem 2rem;flex-wrap:wrap;align-items:center;padding:1.1rem 1.5rem 1.4rem}
+.onder .wm{font-size:13px}
+.onder .links{display:flex;gap:1rem;flex-wrap:wrap;margin-left:auto}
+
+.inhoud{padding:2rem 1.5rem;display:grid;gap:1.6rem}
+.inhoud h4{font-family:var(--kop);font-weight:800;font-size:1.25rem;margin:0}
+.appkaarten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem}
+.appkaart{background:var(--m-kaart);border:1px solid var(--m-lijn);border-radius:12px;padding:1.1rem;display:grid;gap:.55rem;align-content:start;min-width:0}
+.appkaart .wm{font-size:15px}
+.appkaart p{margin:0;color:var(--m-zacht);font-size:.9rem}
+.appkaart .meer{font-weight:700;font-size:.88rem}
+.label{justify-self:start;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--m-ring);color:var(--m-zacht);padding:.15rem .5rem;border-radius:999px}
+.stappen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1rem;counter-reset:s}
+.stap{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:start}
+.stap::before{counter-increment:s;content:counter(s);grid-row:span 2;font-family:var(--kop);font-weight:800;width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:.9rem}
+.stap b{font-family:var(--kop)}
+.stap span{color:var(--m-zacht);font-size:.9rem}
+
+/* app-dashboard */
+.appbalk{display:flex;align-items:center;gap:1rem;padding:.75rem 1.5rem;flex-wrap:wrap;position:relative}
+.appbalk .wm{font-size:15px}
+.tabs{display:flex;gap:.3rem;flex-wrap:wrap}
+.tabs a{color:#C9D2EA;text-decoration:none;font-weight:700;font-size:.88rem;padding:.4rem .8rem;border-radius:8px}
+.tabs a.aan{background:rgba(255,255,255,.12);color:#fff}
+.chip{margin-left:auto;display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:#DCE3F5}
+.chip b{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--oranje);color:#1B1206;font-family:var(--kop)}
+.niveau{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:flex-end;justify-content:space-between;padding:1.4rem 1.5rem 1.8rem;position:relative}
+.niveau .eyb{font-family:var(--kop);font-size:.72rem;letter-spacing:.14em;font-weight:700;color:var(--geel)}
+.niveau h3{font-size:1.9rem;font-weight:800;margin:.2rem 0}
+.niveau p{margin:0;color:#C9D2EA}
+.blokjes{display:flex;gap:.35rem;margin-top:.8rem;flex-wrap:wrap}
+.blokjes span{width:1.9rem;height:1.9rem;border-radius:7px;display:grid;place-items:center;font-weight:700;font-size:.8rem;background:rgba(255,255,255,.1);color:#AEB8D6}
+.blokjes span.af{background:#2E9C6A;color:#fff}
+.blokjes span.nu{background:var(--oranje);color:#1B1206;outline:2px solid #fff;outline-offset:1px}
+.domeinen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+.domein{background:var(--m-kaart);border:1px solid var(--m-lijn);border-radius:12px;padding:1.1rem;display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;align-items:center;min-width:0}
+.domein svg{grid-row:span 3;width:74px;height:74px}
+.domein h5{margin:0;font-family:var(--kop);font-size:1rem;font-weight:800}
+.domein ul{margin:0;padding:0;list-style:none;font-size:.85rem;color:var(--m-zacht)}
+.domein .knop{justify-self:start;padding:.4rem .8rem;font-size:.82rem}
+.rij2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.blok{background:var(--m-kaart);border:1px solid var(--m-lijn);border-radius:12px;padding:1.1rem;display:grid;gap:.7rem;min-width:0}
+.blok h5{margin:0;font-family:var(--kop);font-size:1rem;font-weight:800}
+.slim{display:flex;justify-content:space-between;align-items:center;gap:1rem;background:var(--m-bg);border:1px solid var(--m-lijn);border-radius:10px;padding:.8rem 1rem}
+.slim b{font-family:var(--kop)}
+.slim span{color:var(--m-zacht);font-size:.85rem;display:block}
+.balkjes{display:grid;grid-template-columns:auto 1fr auto;gap:.45rem .8rem;align-items:center;font-size:.88rem;font-variant-numeric:tabular-nums}
+.balkjes i{height:8px;border-radius:9px;background:var(--m-ring);position:relative;overflow:hidden}
+.balkjes i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--c);border-radius:9px}
+
+/* oefenscherm */
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1.5rem;align-items:start}
+.dunbalk{display:flex;align-items:center;gap:.8rem;padding:.6rem 1rem;position:relative}
+.dunbalk .wm{font-size:13px}
+.dunbalk .stop{margin-left:auto;color:#C9D2EA;font-size:.82rem;font-weight:700}
+.voortgang{height:6px;background:var(--m-ring)}
+.voortgang i{display:block;height:100%;width:60%;background:var(--v-taal)}
+.vraag{padding:1.4rem 1.2rem 1.8rem;display:grid;gap:1rem}
+.vraag .eyb{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--v-taal)}
+.vraag .tekst{background:var(--m-kaart);border:1px solid var(--m-lijn);border-radius:12px;padding:1rem;font-size:1.05rem;line-height:1.6}
+.vraag .tekst u{text-decoration-color:var(--v-taal);text-decoration-thickness:2px;text-underline-offset:3px}
+.opties{display:grid;gap:.55rem}
+.optie{background:var(--m-kaart);border:1.5px solid var(--m-lijn);border-radius:10px;padding:.7rem .9rem;font-weight:700;display:flex;gap:.7rem;align-items:center}
+.optie b{width:1.6rem;height:1.6rem;border-radius:6px;background:var(--m-bg);display:grid;place-items:center;font-size:.8rem;color:var(--m-zacht)}
+.optie.gekozen{border-color:var(--v-taal);background:#EAF6F4}
+.notitie{display:grid;gap:.8rem;align-content:start}
+.notitie ul{margin:0;padding-left:1.1rem;display:grid;gap:.5rem}
+
+/* keuzes en ideeën */
+.keuzes{display:grid;gap:.8rem;counter-reset:k}
+.keuze{display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;align-items:start}
+.keuze::before{counter-increment:k;content:counter(k);grid-row:span 2;font-family:var(--kop);font-weight:800;width:2rem;height:2rem;border-radius:8px;display:grid;place-items:center;background:var(--navy);color:#fff}
+.keuze b{font-family:var(--kop)}
+.keuze span{color:var(--zacht)}
+.ideeen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem}
+.idee{display:grid;gap:.5rem;align-content:start;min-width:0}
+.idee .wm{font-size:17px}
+.idee p{margin:0;color:var(--zacht);font-size:.95rem}
+.idee .tag{justify-self:start;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--lijn);border-radius:999px;padding:.1rem .55rem;color:var(--zacht)}
+.idee.top{border-color:var(--oranje)}
+.voet{padding-block:2rem 3rem;color:var(--zacht);font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.kop svg.golf .pijl{animation:op 1.4s ease-out both}@keyframes op{from{opacity:.0;transform:translate(-14px,14px)}to{opacity:1;transform:none}}}
+</style>
+
+<!-- gedeelde tekeningen -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-warm" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F26B1D"/><stop offset=".55" stop-color="#F28C28"/><stop offset="1" stop-color="#F7C948"/></linearGradient>
+    <linearGradient id="g-teal" x1="0" x2="1"><stop offset="0" stop-color="#1A8FB8"/><stop offset="1" stop-color="#2FD3B8"/></linearGradient>
+    <linearGradient id="g-paars" x1="0" x2="1"><stop offset="0" stop-color="#5A3FC0"/><stop offset="1" stop-color="#A770F0"/></linearGradient>
+    <linearGradient id="g-icoon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18337F"/><stop offset="1" stop-color="#0C1D48"/></linearGradient>
+    <!-- de golvende stijgende pijl -->
+    <symbol id="golfpijl" viewBox="0 0 400 200">
+      <g fill="none" stroke-linecap="round">
+        <g stroke="url(#g-warm)" stroke-width="1.6" opacity=".55">
+          <path d="M0 150 C60 150 80 60 140 75 S220 125 270 85 S330 45 360 40"/>
+          <path d="M0 142 C60 142 82 48 142 63 S222 115 272 75 S332 35 360 30"/>
+          <path d="M0 134 C60 134 84 36 144 51 S224 105 274 65 S334 25 360 20"/>
+        </g>
+        <path d="M0 175 C60 175 90 95 150 108 S230 150 280 112 S340 70 372 60" stroke="url(#g-paars)" stroke-width="14"/>
+        <path d="M0 160 C60 160 86 80 146 94 S226 138 276 98 S336 56 368 46" stroke="url(#g-teal)" stroke-width="14"/>
+        <path class="pijl" d="M0 145 C60 145 82 64 142 79 S222 124 272 84 S330 42 352 34" stroke="url(#g-warm)" stroke-width="16"/>
+      </g>
+      <polygon class="pijl" points="340,14 396,10 372,62" fill="url(#g-warm)"/>
+    </symbol>
+    <!-- algemeen icoon -->
+    <symbol id="icoon" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="15" fill="url(#g-icoon)"/>
+      <g stroke="rgba(255,255,255,.07)" stroke-width="1"><path d="M0 16H64M0 32H64M0 48H64M16 0V64M32 0V64M48 0V64"/></g>
+      <use href="#golfpijl" x="5" y="11" width="54" height="42"/>
+    </symbol>
+    <!-- vereenvoudigd kaartje van Nederland -->
+    <symbol id="nl" viewBox="0 0 100 121.9"><path fill="currentColor" d="M68.7 121.9 62.3 121.5 60.9 120.8 59.5 118.0 59.7 116.9 62.4 113.4 62.4 111.8 64.2 107.7 64.4 106.0 63.6 104.8 58.7 102.9 56.9 101.2 56.1 99.7 55.3 99.2 51.0 100.3 48.5 99.5 45.5 96.6 44.4 92.1 43.7 91.4 41.4 94.1 38.9 94.2 38.3 93.8 38.0 92.1 36.6 90.5 33.4 93.5 32.2 93.4 29.9 91.2 28.3 91.9 26.8 93.2 27.4 95.8 26.6 96.2 24.8 96.0 17.0 92.5 12.3 94.0 8.9 92.2 6.2 92.1 4.4 90.7 2.6 88.4 3.9 86.8 5.1 86.3 10.2 86.0 13.9 87.0 20.6 92.0 24.0 91.3 23.1 89.9 19.0 88.0 17.0 86.0 21.6 85.4 20.4 82.8 15.5 77.0 19.1 69.2 22.4 66.5 26.7 60.6 29.5 55.8 31.5 50.2 34.5 34.6 36.9 29.0 39.9 30.4 44.4 28.2 52.2 22.4 54.4 17.4 56.7 15.2 65.6 10.6 70.4 9.3 90.1 7.8 94.0 12.7 96.4 13.8 100.0 14.6 99.8 26.6 97.8 31.4 96.2 37.3 95.7 41.3 95.2 42.1 88.3 42.0 87.4 42.8 87.2 43.6 87.6 44.6 86.8 46.4 87.1 47.8 88.3 49.2 90.5 50.2 94.0 50.1 95.8 52.8 95.3 57.6 94.3 60.2 91.1 63.1 87.7 65.5 87.5 67.4 89.7 69.8 89.6 70.3 88.1 72.7 82.3 75.1 79.9 74.9 78.1 76.4 76.6 75.2 73.2 74.0 69.0 76.0 67.5 77.3 67.5 79.0 71.2 84.3 71.2 86.0 73.9 90.6 74.0 92.2 73.2 96.3 70.8 101.8 71.0 103.7 72.4 104.4 72.2 105.1 67.3 109.6 65.5 109.4 65.2 110.0 66.1 112.0 69.0 113.4 70.2 115.3 68.7 121.9ZM22.7 94.9 21.4 98.3 18.0 100.8 14.3 102.5 12.5 102.3 10.6 100.5 8.6 99.7 6.0 99.2 3.2 101.1 2.2 100.9 0.7 99.0 0.0 95.3 2.0 94.6 6.3 94.4 9.5 95.7 13.8 96.3 17.2 94.5 19.8 96.0 22.7 94.9ZM77.5 4.9 73.9 6.3 73.0 6.0 73.2 5.6 76.4 4.7 77.5 4.9ZM67.1 7.1 61.9 7.7 59.9 6.8 61.3 6.5 65.7 6.4 67.1 7.1ZM45.7 13.5 40.9 16.6 40.5 16.1 43.6 13.4 45.7 13.5ZM51.4 10.2 48.9 10.5 47.8 9.9 53.7 8.2 58.0 7.9 51.4 10.2ZM39.9 23.6 37.3 26.6 35.4 25.0 36.1 22.7 39.9 18.8 39.9 23.6ZM15.5 80.0 18.1 82.3 18.8 83.8 15.6 84.7 12.2 81.9 9.9 82.6 9.1 81.3 9.1 80.4 11.4 79.7 15.5 80.0ZM87.9 1.8 85.6 2.0 86.2 0.9 88.5 0.0 89.7 0.0 87.9 1.8Z"/></symbol>
+    <symbol id="wereld" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="50" r="46"/><ellipse cx="50" cy="50" rx="20" ry="46"/><path d="M4 50H96M10 28H90M10 72H90"/></g>
+    </symbol>
+    <!-- dunne vierkleurendraad voor onderbanners -->
+    <symbol id="draad" viewBox="0 0 1200 14" preserveAspectRatio="none">
+      <g fill="none" stroke-width="2.2"><path d="M0 4 C300 12 600 0 1200 6" stroke="#F28C28"/><path d="M0 7 C300 13 600 3 1200 9" stroke="#F7C948"/><path d="M0 10 C300 15 600 6 1200 12" stroke="#22B8A7"/><path d="M0 13 C300 16 600 9 1200 14" stroke="#7B55D6"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="kop raster">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:#9FAACB">Huisstijl v1 · 2 december 2026 · nieuwe apps bouwen hiermee, Rekenen en Taal nog niet omgezet</div>
+      <h1>Eén huisstijl voor alles <em>Op Niveau</em></h1>
+      <p>Gebaseerd op jouw logo met de golvende pijl. De kleuren komen alleen terug in de boven- en onderbanners. Alles waar een kind mee werkt blijft rustig: wit, lichtgrijs en per vak één gedempte kleur.</p>
+    </div>
+    <svg class="golf" viewBox="0 0 400 200" role="img" aria-label="Golvende stijgende pijl"><use href="#golfpijl"/></svg>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="sectie">
+  <div class="eyebrow">Stap 1</div>
+  <h2>Het woordmerk: Op Niveau, met het vak erboven</h2>
+  <p class="lead">Overal staat dezelfde naam. Alleen het kleine woord erboven verandert, in de kleur van het vak. Bij Topo ligt een kaartje van Nederland achter de naam. Links het algemene merk voor de basissite en alles wat over meerdere vakken gaat.</p>
+  <div class="merken">
+    <div class="tegel nacht">
+      <div class="wm licht"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:#C9D2EA">Onderwijs</span><span class="naam">Op Niveau</span></div></div>
+      <small>Algemeen merk · basissite, social media</small>
+    </div>
+    <div class="tegel nacht">
+      <div class="wm licht"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--oranje)">Rekenen</span><span class="naam">Op Niveau</span></div></div>
+      <small>rekenenopniveau.nl</small>
+    </div>
+    <div class="tegel nacht">
+      <div class="wm licht"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--teal)">Taal</span><span class="naam">Op Niveau</span></div></div>
+      <small>taal-op-niveau.nl</small>
+    </div>
+    <div class="tegel nacht">
+      <div class="wm licht"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:#A98BF0">Engels</span><span class="naam">Op Niveau</span></div></div>
+      <small>Nieuw · groep 5 t/m brugklas</small>
+    </div>
+    <div class="tegel nacht">
+      <div class="wm licht"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--geel)">Topo</span><span class="naam">Op Niveau</span></div><svg class="kaartje" viewBox="0 0 100 121.9" style="color:var(--geel)"><use href="#nl"/></svg></div>
+      <small>Nederland · Europa · Wereld</small>
+    </div>
+    <div class="tegel dag">
+      <div class="wm donker"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--v-topo)">Topo</span><span class="naam">Op Niveau</span></div><svg class="kaartje" viewBox="0 0 100 100" style="color:var(--v-topo);height:3em"><use href="#wereld"/></svg></div>
+      <small>Variant met wereldbol, op lichte achtergrond</small>
+    </div>
+  </div>
+  <div class="vlak">
+    <div class="eyebrow" style="margin-bottom:.8rem">Eén icoon voor alle apps (telefoon, tabblad, Google Play)</div>
+    <div class="app-iconen">
+      <figure><svg width="112" height="112"><use href="#icoon"/></svg>App-icoon</figure>
+      <figure><svg width="64" height="64"><use href="#icoon"/></svg>Beginscherm</figure>
+      <figure><svg width="32" height="32"><use href="#icoon"/></svg>Tabblad</figure>
+      <figure><svg width="18" height="18"><use href="#icoon"/></svg>16 px</figure>
+    </div>
+    <p style="margin:.9rem 0 0;color:var(--zacht);font-size:.92rem;max-width:65ch">Het icoon heeft geen tekst erin. In jouw voorbeeld staat "Taal &amp; Rekenen" in het icoon; op een telefoon is dat niet te lezen en dan klopt het ook niet meer zodra Engels en Topo erbij komen. De vaknaam staat onder het icoon op het beginscherm.</p>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="eyebrow">Stap 2</div>
+  <h2>Twee soorten kleur: feestelijk in de banner, rustig in de les</h2>
+  <div class="kleuren">
+    <div class="vlak">
+      <h3 style="font-size:1.05rem">Bannerkleuren, uit het logo</h3>
+      <p style="margin:.3rem 0 0;color:var(--zacht);font-size:.92rem">Alleen op de donkerblauwe boven- en onderbalk, in de golvende pijl en op de knop Aanmelden.</p>
+      <div class="stalen">
+        <div class="staal"><i style="background:var(--navy)"></i><b>Nachtblauw</b>#0C1D48</div>
+        <div class="staal"><i style="background:var(--oranje)"></i><b>Oranje</b>#F28C28</div>
+        <div class="staal"><i style="background:var(--geel)"></i><b>Geel</b>#F7C948</div>
+        <div class="staal"><i style="background:var(--teal)"></i><b>Turkoois</b>#22B8A7</div>
+        <div class="staal"><i style="background:var(--paars)"></i><b>Paars</b>#7B55D6</div>
+      </div>
+    </div>
+    <div class="vlak">
+      <h3 style="font-size:1.05rem">Lesomgeving: elk vak één gedempte kleur</h3>
+      <p style="margin:.3rem 0 0;color:var(--zacht);font-size:.92rem">Dezelfde vier tinten, maar donkerder en zonder glans, zodat tekst erop goed leesbaar is. Verder alleen wit en lichtgrijs.</p>
+      <div class="stalen">
+        <div class="staal"><i style="background:var(--v-reken)"></i><b>Rekenen</b>#C8651A</div>
+        <div class="staal"><i style="background:var(--v-taal)"></i><b>Taal</b>#127F76</div>
+        <div class="staal"><i style="background:var(--v-engels)"></i><b>Engels</b>#6544B8</div>
+        <div class="staal"><i style="background:var(--v-topo)"></i><b>Topo</b>#9A6B00</div>
+        <div class="staal"><i style="background:var(--m-bg)"></i><b>Ondergrond</b>#F5F6F9</div>
+      </div>
+    </div>
+  </div>
+  <p class="lead">Letters: <b>Montserrat</b> voor koppen en het woordmerk (die lijkt op de letter in jouw logo) en <b>Lexend</b> voor alle lees- en opgavetekst. Lexend is ontworpen om vlotter te lezen, met ruime letters en gewone cijfers. Dat helpt jonge lezers en kinderen met dyslexie.</p>
+</section>
+
+<section class="sectie">
+  <div class="eyebrow">Stap 3</div>
+  <h2>Zo ziet de basissite voor ouders eruit</h2>
+  <p class="lead">taalenrekenenopniveau.nl. De bovenbanner draagt de golvende pijl, daaronder is alles wit en rustig. De onderbanner krijgt een dun lijntje in de vier kleuren.</p>
+  <div class="browser">
+    <div class="balk"><i></i><i></i><i></i><span>taalenrekenenopniveau.nl</span></div>
+    <div class="site">
+      <div class="banner raster">
+        <svg class="golven" viewBox="0 0 400 200" aria-hidden="true"><use href="#golfpijl"/></svg>
+        <div class="nav">
+          <div class="wm licht"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:#C9D2EA">Taal en Rekenen</span><span class="naam">Op Niveau</span></div></div>
+          <div class="menu"><a href="#">Zo werkt het</a><a href="#">Prijzen</a><a href="#">Inloggen</a><a class="knop oranje" href="#">Aanmelden</a></div>
+        </div>
+        <div class="hero">
+          <h3>Oefenen op het niveau van uw kind</h3>
+          <p>Rekenen en taal voor groep 3 tot en met de brugklas. Elke opgave past bij wat uw kind al kan, met uitleg bij elke fout.</p>
+          <div class="knoppen"><a class="knop oranje" href="#">7 dagen gratis proberen</a><a class="knop rand" href="#">Bekijk het filmpje</a></div>
+        </div>
+      </div>
+      <div class="inhoud">
+        <h4>Kies een programma</h4>
+        <div class="appkaarten">
+          <div class="appkaart"><div class="wm donker"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--v-reken)">Rekenen</span><span class="naam">Op Niveau</span></div></div><p>12 niveaus, van tafels tot 3F. Sluit aan op de doorstroomtoets.</p><span class="meer" style="color:var(--v-reken)">Meer over Rekenen ›</span></div>
+          <div class="appkaart"><div class="wm donker"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--v-taal)">Taal</span><span class="naam">Op Niveau</span></div></div><p>Begrijpend lezen, spelling, grammatica en woordenschat.</p><span class="meer" style="color:var(--v-taal)">Meer over Taal ›</span></div>
+          <div class="appkaart"><div class="wm donker"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--v-topo)">Topo</span><span class="naam">Op Niveau</span></div><svg class="kaartje" viewBox="0 0 100 121.9" style="color:var(--v-topo)"><use href="#nl"/></svg></div><p>Nederland, Europa en de wereld. Kaartjes die vollopen.</p><span class="label">Binnenkort</span></div>
+          <div class="appkaart"><div class="wm donker"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--v-engels)">Engels</span><span class="naam">Op Niveau</span></div></div><p>Woorden, zinnen en luisteren voor groep 5 tot en met de brugklas.</p><span class="label">Binnenkort</span></div>
+        </div>
+        <h4>Zo werkt het</h4>
+        <div class="stappen">
+          <div class="stap"><b>Aanmelden</b><span>Kies het programma en betaal € 0,01 met iDEAL.</span></div>
+          <div class="stap"><b>Instaptoets</b><span>Uw kind maakt een korte toets en start op het juiste niveau.</span></div>
+          <div class="stap"><b>Elke dag 10 minuten</b><span>U ziet in het ouderportaal wat goed gaat en wat nog oefening vraagt.</span></div>
+        </div>
+      </div>
+      <div class="onder">
+        <svg class="draad" aria-hidden="true"><use href="#draad"/></svg>
+        <div class="in">
+          <div class="wm licht"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="naam">Op Niveau</span></div></div>
+          <span>© 2026 Op Niveau</span>
+          <div class="links"><span>Prijzen</span><span>Contact</span><span>Privacy</span><span>Voorwaarden</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="eyebrow">Stap 4</div>
+  <h2>Zo ziet de leeromgeving eruit</h2>
+  <p class="lead">Het dashboard van Rekenen op Niveau. Bovenaan de donkerblauwe banner met het niveau en de knop Verder oefenen. De vier domeinen houden hun eigen kleur, maar gedempt. Taal krijgt precies dezelfde opbouw, met turkoois als vakkleur.</p>
+  <div class="browser">
+    <div class="balk"><i></i><i></i><i></i><span>rekenenopniveau.nl</span></div>
+    <div class="site">
+      <div class="banner raster">
+        <svg class="golven" viewBox="0 0 400 200" aria-hidden="true" style="width:min(36%,360px);opacity:.9"><use href="#golfpijl"/></svg>
+        <div class="appbalk">
+          <div class="wm licht"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--oranje)">Rekenen</span><span class="naam">Op Niveau</span></div></div>
+          <nav class="tabs"><a class="aan" href="#">Dashboard</a><a href="#">Niveaus</a><a href="#">Foutenbank</a><a href="#">Werkbladen</a></nav>
+          <div class="chip">Sam · groep 6 <b>S</b></div>
+        </div>
+        <div class="niveau">
+          <div>
+            <div class="eyb">NIVEAU 6 · GROEP 6</div>
+            <h3>Breuken en kommagetallen</h3>
+            <p>Je bent goed op weg. Nog twee onderdelen tot de niveautoets.</p>
+            <div class="blokjes"><span class="af">1</span><span class="af">2</span><span class="af">3</span><span class="af">4</span><span class="af">5</span><span class="nu">6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+          </div>
+          <a class="knop oranje" href="#" style="font-size:1rem;padding:.8rem 1.4rem">Verder oefenen</a>
+        </div>
+      </div>
+      <div class="inhoud">
+        <div class="domeinen">
+          <div class="domein"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="var(--m-ring)" stroke-width="9"/><circle cx="40" cy="40" r="32" fill="none" stroke="#C8651A" stroke-width="9" stroke-linecap="round" stroke-dasharray="145 201" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="17" fill="#17213C">72%</text></svg><h5 style="color:#C8651A">Getallen</h5><ul><li>Breuken vergelijken</li><li>Kommagetallen</li></ul><a class="knop vol" style="background:#C8651A" href="#">Oefen</a></div>
+          <div class="domein"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="var(--m-ring)" stroke-width="9"/><circle cx="40" cy="40" r="32" fill="none" stroke="#1F6FA8" stroke-width="9" stroke-linecap="round" stroke-dasharray="110 201" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="17" fill="#17213C">55%</text></svg><h5 style="color:#1F6FA8">Verhoudingen</h5><ul><li>Procenten</li><li>Schaal</li></ul><a class="knop vol" style="background:#1F6FA8" href="#">Oefen</a></div>
+          <div class="domein"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="var(--m-ring)" stroke-width="9"/><circle cx="40" cy="40" r="32" fill="none" stroke="#2E7D4F" stroke-width="9" stroke-linecap="round" stroke-dasharray="129 201" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="17" fill="#17213C">64%</text></svg><h5 style="color:#2E7D4F">Meten en meetkunde</h5><ul><li>Oppervlakte</li><li>Inhoud</li></ul><a class="knop vol" style="background:#2E7D4F" href="#">Oefen</a></div>
+          <div class="domein"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="var(--m-ring)" stroke-width="9"/><circle cx="40" cy="40" r="32" fill="none" stroke="#6544B8" stroke-width="9" stroke-linecap="round" stroke-dasharray="80 201" transform="rotate(-90 40 40)"/><text x="40" y="46" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="17" fill="#17213C">40%</text></svg><h5 style="color:#6544B8">Verbanden</h5><ul><li>Tabellen</li><li>Grafieken</li></ul><a class="knop vol" style="background:#6544B8" href="#">Oefen</a></div>
+        </div>
+        <div class="rij2">
+          <div class="blok"><h5>Verder werken</h5><div class="slim"><div><b>Slim oefenen</b><span>10 opgaven, precies wat je nodig hebt</span></div><span style="font-size:1.3rem;color:#C8651A">›</span></div><a class="knop lijn" href="#" style="text-align:center">Foutenbank (3 opgaven)</a></div>
+          <div class="blok"><h5>Jouw niveautoets</h5><span style="color:var(--m-zacht);font-size:.88rem">De toets gaat open als alle vier de domeinen op 80% staan.</span>
+            <div class="balkjes"><span>Getallen</span><i style="--p:72%;--c:#C8651A"></i><b>72%</b><span>Verhoudingen</span><i style="--p:55%;--c:#1F6FA8"></i><b>55%</b><span>Meten</span><i style="--p:64%;--c:#2E7D4F"></i><b>64%</b><span>Verbanden</span><i style="--p:40%;--c:#6544B8"></i><b>40%</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="onder">
+        <svg class="draad" aria-hidden="true"><use href="#draad"/></svg>
+        <div class="in"><div class="wm licht"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="naam">Op Niveau</span></div></div><span>Rekenen op Niveau · niveau 1 t/m 12</span><div class="links"><span>Voor ouders</span><span>Privacy</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="duo">
+    <div class="browser" style="max-width:420px;width:100%">
+      <div class="balk"><i></i><i></i><i></i><span>taal-op-niveau.nl</span></div>
+      <div class="site">
+        <div class="banner dunbalk">
+          <div class="wm licht"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--teal)">Taal</span><span class="naam">Op Niveau</span></div></div>
+          <span class="stop">Stoppen</span>
+        </div>
+        <div class="voortgang"><i></i></div>
+        <div class="vraag">
+          <div class="eyb">Spelling · opgave 6 van 10</div>
+          <div class="tekst">Gisteren <u>______</u> mijn opa ons een kaartje uit Spanje.</div>
+          <div class="opties">
+            <div class="optie"><b>A</b>stuurde</div>
+            <div class="optie gekozen"><b>B</b>stuurden</div>
+            <div class="optie"><b>C</b>stuurt</div>
+          </div>
+          <a class="knop vol" href="#" style="background:var(--v-taal);text-align:center">Controleer</a>
+        </div>
+      </div>
+    </div>
+    <div class="vlak notitie">
+      <h3 style="font-size:1.1rem">Tijdens het oefenen: zo min mogelijk afleiding</h3>
+      <ul>
+        <li>Zodra een kind een opgave maakt, krimpt de banner tot een smalle balk met alleen het woordmerk en Stoppen. De golvende pijl verdwijnt.</li>
+        <li>De opgave staat op wit, in grote, rustige letters. Alleen de vakkleur geeft aan wat gekozen is.</li>
+        <li>Goed en fout blijven groen en rood, maar zacht. Na een fout komt de uitleg in hetzelfde rustige vak.</li>
+        <li>De feestelijke kleuren komen terug als beloning: bij een gehaalde niveautoets of een nieuwe badge.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="eyebrow">Stap 5</div>
+  <h2>Gekozen standaarden (jij kunt ze nog wijzigen)</h2>
+  <div class="vlak keuzes">
+    <div class="keuze"><b>Taal wordt turkoois</b><span>Taal is nu blauw. Het wordt turkoois, zodat de vier vakken precies de vier kleuren uit het logo hebben. Blauw valt weg tegen de donkerblauwe banner. Woordjes krijgt het blauw.</span></div>
+    <div class="keuze"><b>Topo krijgt het kaartje van Nederland</b><span>Dat is meteen herkenbaar. De wereldbol kan als tweede beeld in de app zelf, bij Europa en Wereld.</span></div>
+    <div class="keuze"><b>Het algemene merk heet "Op Niveau"</b><span>Zonder extra woord erboven. "Onderwijs Op Niveau" ligt klaar voor als dat domein lukt.</span></div>
+    <div class="keuze"><b>Scholen houden hun eigen kleur in de banner</b><span>Bij /dekerkuil en andere scholen: de school houdt haar eigen kleur in de banner, met klein "Rekenen Op Niveau" in de onderbanner. De rest van de les ziet er hetzelfde uit.</span></div>
+  </div>
+</section>
+
+<section class="sectie">
+  <div class="eyebrow">Ideeën</div>
+  <h2>Wat kan er nog meer Op Niveau?</h2>
+  <p class="lead">Gerangschikt van wat het meest oplevert naar wat het meeste werk is. Alles gebruikt dezelfde motor die Rekenen en Taal al hebben: instaptoets, niveaus, slim herhalen, foutenbank en het ouderportaal.</p>
+  <div class="ideeen">
+    <div class="vlak idee top"><span class="tag">Advies: eerst</span><div class="wm donker"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--v-engels)">Engels</span><span class="naam">Op Niveau</span></div></div><p>Groep 5 t/m brugklas, op ERK-niveau pre-A1 tot A2. Woorden met plaatje en uitspraak (de voorleesstem kan Engels), zinnen bouwen, luisteren. Engels is verplicht in groep 7 en 8 en veel scholen beginnen eerder, vaak met weinig oefenmateriaal. Ouders zoeken hier actief naar.</p></div>
+    <div class="vlak idee"><span class="tag">Gratis instapper</span><div class="wm donker"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--v-reken)">Tafels</span><span class="naam">Op Niveau</span></div></div><p>Een klein, gratis tafeldiploma voor groep 4 en 5, met een certificaat om te printen. Trekt ouders van jongere kinderen naar de site en is een natuurlijke opstap naar het abonnement op Rekenen. Ook goed voor Google.</p></div>
+    <div class="vlak idee"><span class="tag">Groep 8</span><div class="wm donker"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:#C9D2EA;color:var(--zacht)">Doorstroomtoets</span><span class="naam">Op Niveau</span></div></div><p>Een losse oefenperiode van 8 weken voor februari: rekenen, lezen en taalverzorging door elkaar, als echte toets afgenomen. Seizoensproduct dat ouders van groep 8 graag kopen.</p></div>
+    <div class="vlak idee"><span class="tag">Basisschool</span><div class="wm donker"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:#8A4B2A">Geschiedenis</span><span class="naam">Op Niveau</span></div></div><p>De tien tijdvakken en de vensters van de canon van Nederland, met een tijdlijn die volloopt zoals de kaartjes van Topo. Past in hetzelfde spelidee.</p></div>
+    <div class="vlak idee"><span class="tag">Middelbare school</span><div class="wm donker"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--v-taal)">Rekenen 2F/3F</span><span class="naam">Op Niveau</span></div></div><p>Rekenen gaat al tot 3F. Met een eigen ingang voor vmbo, havo en vwo (bijvoorbeeld een /vo-pagina) en een schoollicentie per sectie kun je VO-scholen benaderen zonder iets nieuws te bouwen.</p></div>
+    <div class="vlak idee"><span class="tag">Middelbare school, later</span><div class="wm donker"><svg class="ico"><use href="#icoon"/></svg><div class="txt"><span class="vak" style="color:var(--v-engels)">Woordjes</span><span class="naam">Op Niveau</span></div></div><p>Woordjes leren voor Engels, Frans en Duits met slim herhalen. De markt is druk (StudyGo, WRTS), dus alleen zinvol als vervolg op Engels Op Niveau voor leerlingen die al klant zijn.</p></div>
+  </div>
+</section>
+
+<section class="sectie"><div class="eyebrow">Klaar voor gebruik</div><h2>Het huisstijlpakket</h2><div class="vlak"><p style="margin:0;max-width:65ch">In de projectmap <b>huisstijl/</b> staat alles om mee te bouwen: het icoon in alle maten (ook voor Google Play en iPhone), de woordmerken voor alle zes vakken op licht en donker, deelplaatjes voor Google en social media, de lettertypen en één stijlbestand. Topo, Engels, Geschiedenis en Woordjes worden hiermee gebouwd.</p></div></section>
+<p class="voet">Rekenen op Niveau, Taal op Niveau en de basissite zijn nog niet omgezet. Dat gebeurt pas als jij zegt dat het goed is.</p>
+</main>
