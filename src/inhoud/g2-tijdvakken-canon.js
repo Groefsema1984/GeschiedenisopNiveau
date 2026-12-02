@@ -20,7 +20,7 @@ const hintBlok = h => `<div class="hintblok"><ol class="hintlijst">${h.map((x,i)
 function tijdvakLD(n,k){
   const t=TV(k), vo=n>=9;
   return MC({id:`P${n}.tv${k}`,niv:n,dom:'P',sub:'tv'+k,tv:k,naam:`Tijdvak ${k}: ${t.naam}${vo?' · kenmerkende aspecten':''}`,open:true,
-    uitleg:`Tijdvak ${k} is de tijd van ${tvKlein(t)} (${t.jaren}). Kenmerkend: ${t.kenmerken.slice(0,3).map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join('; ')}.`,
+    uitleg:`Tijdvak ${k} is de tijd van ${tvKlein(t)} (${t.jaren}). Kenmerkend: ${t.kenmerken.slice(0,3).map(x=>/^(Grieken|Romeinen|Karel|Nederland|Duitsland|Europa|Amerika|Willem)\b/.test(x)?x:x.charAt(0).toLowerCase()+x.slice(1)).join('; ')}.`,
     maak:r=>{
       const vormen=['kenmerk','jaren','naam','venster'].concat(vo?['ka','ka','kavb','kauitleg']:[]);
       let soort=r.pick(vormen); const vs=CANON.filter(c=>c.tv===k); if(soort==='venster'&&!vs.length) soort='kenmerk';

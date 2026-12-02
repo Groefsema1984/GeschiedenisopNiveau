@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1f48faad52';
+const BOUW = 'bc94360fd4';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -1200,7 +1200,7 @@ for(let n=1;n<=12;n++){
   }
   // ---- jaartal → tijdvak ----
   if(n>=2) MC({id:`T${n}.tijdvakjaar`,niv:n,dom:'T',sub:'perioden',naam:'In welk tijdvak valt dit jaar?',flits:true,open:true,
-    uitleg:'Elk tijdvak heeft vaste jaren. Vanaf tijdvak 3 is dat makkelijk: 500–1000, daarna per eeuw (1500–1600 is tijdvak 5), en tijdvak 9 is 1900–1950.',
+    uitleg:'Elk tijdvak heeft vaste jaren. Tijdvak 3 is 500–1000 en tijdvak 4 is 1000–1500. Daarna duurt elk tijdvak een eeuw: 1500–1600 is tijdvak 5, 1600–1700 tijdvak 6, enzovoort. Alleen tijdvak 9 (1900–1950) en tijdvak 10 (1950–nu) zijn anders.',
     maak:r=>{ const max=tvTot(n); let j,t; do{ j = r.ja(.15)&&max>=2 ? -r.int(1,29)*100-r.int(1,99) : r.int(1,2024); t=tvVanJaar(j) }while(t.nr>max||j%50===0);
       return {vraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>?`,openVraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>? <span class="zacht klein">Typ de naam of het nummer van het tijdvak.</span>`,open:t.naam,alt:tvAlt(t.nr),goed:tvNaam(t.nr),fout:TIJDVAKKEN.filter(x=>x.nr!==t.nr&&Math.abs(x.nr-t.nr)<=3).map(x=>tvNaam(x.nr)),
         uitleg:`${jTekst(j)} valt in tijdvak ${t.nr}, de tijd van ${tvKlein(t)} (${t.jaren}).`} },
@@ -1289,7 +1289,7 @@ const hintBlok = h => `<div class="hintblok"><ol class="hintlijst">${h.map((x,i)
 function tijdvakLD(n,k){
   const t=TV(k), vo=n>=9;
   return MC({id:`P${n}.tv${k}`,niv:n,dom:'P',sub:'tv'+k,tv:k,naam:`Tijdvak ${k}: ${t.naam}${vo?' · kenmerkende aspecten':''}`,open:true,
-    uitleg:`Tijdvak ${k} is de tijd van ${tvKlein(t)} (${t.jaren}). Kenmerkend: ${t.kenmerken.slice(0,3).map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join('; ')}.`,
+    uitleg:`Tijdvak ${k} is de tijd van ${tvKlein(t)} (${t.jaren}). Kenmerkend: ${t.kenmerken.slice(0,3).map(x=>/^(Grieken|Romeinen|Karel|Nederland|Duitsland|Europa|Amerika|Willem)\b/.test(x)?x:x.charAt(0).toLowerCase()+x.slice(1)).join('; ')}.`,
     maak:r=>{
       const vormen=['kenmerk','jaren','naam','venster'].concat(vo?['ka','ka','kavb','kauitleg']:[]);
       let soort=r.pick(vormen); const vs=CANON.filter(c=>c.tv===k); if(soort==='venster'&&!vs.length) soort='kenmerk';
