@@ -41,7 +41,7 @@ R.uitgewerkt.push(
           'Wie ontwierp de nieuwe gevel van 1670?|Pieter Minne|Jeroen Bosch|Rembrandt|Jules Dony',
           'Wanneer eindigde het Hollandse bestuur?|In 1794, toen de Fransen kwamen|In 1529|In 1944|Nooit'],
   open:['Hoe heet het gebouw waar de stad bestuurd wordt?','stadhuis','het stadhuis','gemeentehuis'],
-  plek:{naam:'Het stadhuis aan de Markt',waar:'De Markt, in het centrum',let:'Zoek op de gevel de woorden van dank van Belgische vluchtelingen.'},
+  plek:{naam:'Het stadhuis aan de Markt',waar:'De Markt, in het centrum',let:'Kijk vooraf of het stadhuis open is voor bezoek.'},
   doe:[['ab','Kijk naar de gevel. Zie je rechte lijnen, zuilen of beelden?'],['abc','Teken de voorkant van het stadhuis.'],
        ['cd','Waarom was het oneerlijk dat katholieken niet mochten meebesturen?'],['de','Waarom liet het stadsbestuur een deftige gevel bouwen?'],['e','Wie mag nu in de gemeenteraad? Vergelijk met 1670.']],
   klas:{voor:'Bespreek: wie bestuurt jouw gemeente?',na:'Houd een klassenraad waarin iedereen mag stemmen.'}},
