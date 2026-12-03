@@ -697,6 +697,14 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 @media (max-width:560px){.vpblok{padding:44px 0}.vpin{padding:0 16px}.vpladder{grid-template-columns:repeat(4,1fr)}.vpnavlink{display:none}.vplead{font-size:17px}}
 body.th-nacht .vpgrijs{background:var(--kaart)}
 
+/* Socialemediaknoppen in de voettekst (js/sociaal.js); overal hetzelfde: ronde knop, rustige lichte kleur op navy */
+.on-sociaal{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.on-sociaal a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1px solid rgba(220,227,245,.35);color:#DCE3F5;text-decoration:none;transition:background-color .15s,border-color .15s}
+.on-sociaal a:hover{background:rgba(255,255,255,.12);border-color:rgba(220,227,245,.75);color:#fff}
+.on-sociaal a:focus-visible{outline:2px solid #F7C948;outline-offset:2px}
+.on-sociaal svg{display:block;width:18px;height:18px}
+@media print{.on-sociaal{display:none}}
+
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Geschiedenis op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
    één gedempte vakkleur (geschiedenis #8A4B2A op wit, #E39A6B op nachtblauw). Koppen Montserrat, tekst Lexend. */
@@ -818,7 +826,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.988c95ae28.js"></script>
+<script src="app.0644355c38.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
