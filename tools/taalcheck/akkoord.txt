@@ -93,6 +93,7 @@ MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Na de Opstand mochten katholieken hun ge
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Van de Dominicuskerk staat nu alleen nog een toren.
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Wat gebeurde er in 1985 met de Dominicuskerk?
 MORFOLOGIK_RULE_NL_NL | Enric | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
+MORFOLOGIK_RULE_NL_NL | Ermgard | De eerste graaf die zich ‘van Gelre’ noemde, was Gerard de Lange. Hij overleed in 1129. Volgens een oude kroniek kwam zijn familie uit Vlaanderen. In de twaalfd
 MORFOLOGIK_RULE_NL_NL | Esaias | In de zestiende eeuw volgden sommige Rotterdammers een nieuw geloof: dat van de wederdopers. Zij doopten alleen volwassenen. Het geloof was verboden en vanaf 15
 MORFOLOGIK_RULE_NL_NL | Fijenoord | Canon van Rotterdam: Etablissement Fijenoord
 MORFOLOGIK_RULE_NL_NL | Fijenoord | Drie zinnen over het venster Etablissement Fijenoord. Eén zin klopt niet.
@@ -138,6 +139,8 @@ MORFOLOGIK_RULE_NL_NL | Inten | In 1951 kwam het schip Kota Inten aan met Moluks
 MORFOLOGIK_RULE_NL_NL | Inten | Wie kwamen er in 1951 met de Kota Inten aan?
 MORFOLOGIK_RULE_NL_NL | Johannapolder | Halverwege de jaren vijftig was de universiteit verspreid over veel gebouwen in de binnenstad. Er was te weinig ruimte. In de Johannapolder kwam een nieuw terre
 MORFOLOGIK_RULE_NL_NL | Julianahal | Gerrit Rietveld werd in 1888 in Utrecht geboren en leerde het vak in de meubelmakerij van zijn vader. In 1918 ontwierp hij een leunstoel van latten, die hij lat
+MORFOLOGIK_RULE_NL_NL | Kiliaen | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
+MORFOLOGIK_RULE_NL_NL | Kiliaen | Waar lag de kolonie van Kiliaen van Rensselaer?
 MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | Kleinpolder | Lotte Stam-Beese kwam uit Duitsland en leerde het vak bij de beroemde kunstschool Bauhaus. Na de oorlog ging ze werken bij de dienst die Rotterdam opnieuw opbou
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Canon van Rotterdam: Kraspoekol of de slavernij
@@ -157,6 +160,13 @@ MORFOLOGIK_RULE_NL_NL | Leijndie | Mijn kapitein heette Leijndie Smit.
 MORFOLOGIK_RULE_NL_NL | Leijndie | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Canon van Rotterdam: Lloydkade
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Drie zinnen over het venster Lloydkade. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Ludger | De Gelderse canon: Werenfried en Ludger
+MORFOLOGIK_RULE_NL_NL | Ludger | Drie zinnen over het venster Werenfried en Ludger. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Ludger | In 726 schonk Karel Martel, een machtige Frankische leider, land rond Elst aan bisschop Willibrord. De Franken kregen zo grip op het rivierengebied. De Ierse pr
+MORFOLOGIK_RULE_NL_NL | Ludger | Waar werd Ludger in 805 bisschop?
+MORFOLOGIK_RULE_NL_NL | Ludger | Wat wilden Werenfried en Ludger?
+MORFOLOGIK_RULE_NL_NL | Ludger | Welke Duitse stad werd het bisdom van Ludger, waar ook de Achterhoek onder viel?
+MORFOLOGIK_RULE_NL_NL | Ludger | Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | Maliebaanstation | In december 1843 reed de eerste trein van Amsterdam naar Utrecht. Daarna volgden lijnen naar Rotterdam, Den Bosch en Zwolle. Utrecht lag midden in het land en w
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
@@ -187,6 +197,13 @@ MORFOLOGIK_RULE_NL_NL | Oudaen | Een van mij heet Oudaen en staat er nog.
 MORFOLOGIK_RULE_NL_NL | Oudaen | Tot in de twaalfde eeuw waren de meeste huizen in Utrecht van hout. Aan het eind van die eeuw werd baksteen betaalbaarder. Rijke families bouwden toen stenen hu
 MORFOLOGIK_RULE_NL_NL | Oudorperpolder | De graven van Holland voerden lange tijd oorlog tegen de West-Friezen, die ten noorden van Alkmaar woonden. Rond 1254 bouwde graaf Willem II kasteel Torenburg, 
 MORFOLOGIK_RULE_NL_NL | Oudorperpolder | Van welke twee kastelen kun je in de Oudorperpolder nog de fundamenten zien?
+MORFOLOGIK_RULE_NL_NL | Pannerdensch | De Gelderse canon: Het Pannerdensch Kanaal
+MORFOLOGIK_RULE_NL_NL | Pannerdensch | Drie zinnen over het venster Het Pannerdensch Kanaal. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal
+MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal wordt gegraven (1707).
+MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal wordt gegraven (1707). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal wordt gegraven.
+MORFOLOGIK_RULE_NL_NL | Pannerdensch | In de zeventiende eeuw splitste de Rijn zich bij het grensfort Schenkenschans. Het meeste water stroomde de Waal in. De Nederrijn en de IJssel verzandden. Dat w
 MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1039 stierf keizer Koenraad II in Utrecht. Zijn ingewanden werden in de Dom begraven. Zijn zoon, keizer Hendrik III, gaf de Utrechtse kerk daarna veel land. 
 MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1050 verhuisde de Paulusabdij naar Utrecht. Daarna kwamen er steeds meer kloosters, zoals het klooster van Sint-Catharina en het nonnenklooster Oudwijk. Vana
 MORFOLOGIK_RULE_NL_NL | Paushuize | Adriaan Florisz werd in 1459 in Utrecht geboren als zoon van een timmerman. Hij studeerde en werd hoogleraar in Leuven. Vanaf 1507 was hij de leraar van de jong
@@ -205,8 +222,15 @@ MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod verwoestte mijn kerk.
 MORFOLOGIK_RULE_NL_NL | Radbod | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
 MORFOLOGIK_RULE_NL_NL | Reigersberch | Hugo de Groot was een wonderkind en werd een beroemd rechtsgeleerde. Hij was een belangrijk bestuurder van Rotterdam. In 1609 schreef hij dat de zee van niemand
+MORFOLOGIK_RULE_NL_NL | Rensselaerswijck | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
 MORFOLOGIK_RULE_NL_NL | Rhijnauwen | In de zeventiende eeuw werd het buiten de stadsmuren veiliger. Rijke Utrechters bouwden toen zomerhuizen en buitenplaatsen. Elk half jaar verhuisden ze met een 
 MORFOLOGIK_RULE_NL_NL | Rhijnauwen | Na 1815 liet koning Willem I de Nieuwe Hollandse Waterlinie aanleggen. Bij gevaar kon een strook land onder water worden gezet, te diep om te lopen en te ondiep
+MORFOLOGIK_RULE_NL_NL | Riebeeck | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
+MORFOLOGIK_RULE_NL_NL | Riebeeck | Jan van Riebeeck uit Culemborg sticht een post aan de Kaap (1652).
+MORFOLOGIK_RULE_NL_NL | Riebeeck | Jan van Riebeeck uit Culemborg sticht een post aan de Kaap (1652). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Riebeeck | Jan van Riebeeck uit Culemborg sticht een post aan de Kaap.
+MORFOLOGIK_RULE_NL_NL | Riebeeck | Van Riebeeck en Van Rensselaer
+MORFOLOGIK_RULE_NL_NL | Riebeeck | Welke handelscompagnie stuurde Jan van Riebeeck naar de Kaap? (drie letters)
 MORFOLOGIK_RULE_NL_NL | Roentgen | Een Duitse marineofficier, Roentgen, richtte mij op.
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Canon van Rotterdam: Rotterdamgevoel
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Drie zinnen over het venster Rotterdamgevoel. Eén zin klopt niet.
@@ -214,6 +238,7 @@ MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Rotterdam is altijd gebouwd door nieuw
 MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Ik begon in 1868 een eigen blad: De Rotterdamsche Lantaren.
 MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Volgens de grondwet van 1848 mochten alleen mannen stemmen die genoeg belasting betaalden. Schoolmeester Goose van der Voo vond dat alle mannen en vrouwen moest
 MORFOLOGIK_RULE_NL_NL | Salvatorkerk | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
+MORFOLOGIK_RULE_NL_NL | Schenkenschans | In de zeventiende eeuw splitste de Rijn zich bij het grensfort Schenkenschans. Het meeste water stroomde de Waal in. De Nederrijn en de IJssel verzandden. Dat w
 MORFOLOGIK_RULE_NL_NL | Schielandshuis | Canon van Rotterdam: Schielandshuis
 MORFOLOGIK_RULE_NL_NL | Schielandshuis | Drie zinnen over het venster Schielandshuis. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Schielandshuis | Het Hoogheemraadschap van Schieland zorgde voor de dijken, polders en molens. Het oude kantoor aan de Hoogstraat was te klein. Daarom liet dijkgraaf Daniël van 
@@ -226,6 +251,8 @@ MORFOLOGIK_RULE_NL_NL | Schielandshuis | In het Schielandshuis
 MORFOLOGIK_RULE_NL_NL | Schielandshuis | Welk beroemd museum zat vanaf 1849 in het Schielandshuis?
 MORFOLOGIK_RULE_NL_NL | Schielandshuis | Welk waterschap liet het Schielandshuis bouwen? Het Hoogheemraadschap van …
 MORFOLOGIK_RULE_NL_NL | Schielandshuis | Wie logeerde in 1811 in het Schielandshuis?
+MORFOLOGIK_RULE_NL_NL | Scholtengoederen | De Gelderse canon: Scholtengoederen
+MORFOLOGIK_RULE_NL_NL | Scholtengoederen | Drie zinnen over het venster Scholtengoederen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
@@ -251,6 +278,7 @@ MORFOLOGIK_RULE_NL_NL | Traiectum | Rond het jaar 40 bouwden de Romeinen hun eer
 MORFOLOGIK_RULE_NL_NL | Trijn | In 1528 kreeg keizer Karel V de macht over Utrecht. Een jaar later begon hij aan kasteel Vredenburg, ontworpen door Rombout Keldermans. Het was een dwangburcht:
 MORFOLOGIK_RULE_NL_NL | Trijn | Wie leidde volgens het verhaal de sloop van Vredenburg? Trijn van …
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
+MORFOLOGIK_RULE_NL_NL | Valkhofburcht | Sinds 1793 was de Republiek in oorlog met Frankrijk. In oktober 1794 veroverden de Fransen Den Bosch, geholpen door de patriot Herman Willem Daendels uit Hattem
 MORFOLOGIK_RULE_NL_NL | Velox | DOS, Elinkwijk en Velox
 MORFOLOGIK_RULE_NL_NL | Velox | In de jaren dertig was er een economische crisis en waren veel mensen werkloos. Om hen werk te geven, werd Stadion Galgenwaard gebouwd: werkverschaffing. Op 21 
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | In de verlichting vonden mensen dat je met je verstand en met proeven de wereld kon begrijpen. In 1782 richtten twaalf Alkmaarders het genootschap Physica op. Z
@@ -288,7 +316,14 @@ MORFOLOGIK_RULE_NL_NL | Vou | De grote kaart van Rotterdam van De Vou en Romeyn 
 MORFOLOGIK_RULE_NL_NL | Vou | Drie zinnen over het venster Stadsplattegrond van De Vou en Romeyn de Hooghe. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Vou | Stadsplattegrond van De Vou en Romeyn de Hooghe
 MORFOLOGIK_RULE_NL_NL | Vroesen | Rond 1670 liet de Rotterdamse burgemeester Adriaen Vroesen een bewegend model van het zonnestelsel maken, ongeveer zo groot als een mens. Wiskundige Nicolaas St
+MORFOLOGIK_RULE_NL_NL | Warnsborn | In de zeventiende eeuw werden middeleeuwse kastelen op de Veluwezoom verbouwd tot luxe buitenplaatsen. Ze hoefden geen vijand meer tegen te houden. De stadhoude
+MORFOLOGIK_RULE_NL_NL | Werenfried | De Gelderse canon: Werenfried en Ludger
+MORFOLOGIK_RULE_NL_NL | Werenfried | Drie zinnen over het venster Werenfried en Ludger. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Werenfried | In 726 schonk Karel Martel, een machtige Frankische leider, land rond Elst aan bisschop Willibrord. De Franken kregen zo grip op het rivierengebied. De Ierse pr
+MORFOLOGIK_RULE_NL_NL | Werenfried | Wat wilden Werenfried en Ludger?
+MORFOLOGIK_RULE_NL_NL | Werenfried | Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | West-blok | De grens die Europa na 1945 verdeelde in een Oost- en een West-blok.
+MORFOLOGIK_RULE_NL_NL | Widukind | In de achtste eeuw hoorde het latere Gelderland bij het rijk van de Franken. Karel de Grote regeerde van 768 tot 814. Zijn grote doel was de verovering en beker
 MORFOLOGIK_RULE_NL_NL | Wildemanshofje | Rijke Alkmaarders stichtten vroeger hofjes: huisjes rond een binnentuin, voor arme ouderen, vaak voor familie of voor mensen met hetzelfde geloof. Het oudste ho
 MORFOLOGIK_RULE_NL_NL | Zocher | Hoe heet het park dat Zocher langs de singel in Utrecht ontwierp?
 MORFOLOGIK_RULE_NL_NL | Zocher | Zocher ontwierp een park langs mij.
