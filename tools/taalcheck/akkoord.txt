@@ -1,6 +1,9 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
+CAMPER_KAMPER | Kamper | Canon van Overijssel: Het Kamper Raadhuis
+CAMPER_KAMPER | Kamper | Drie zinnen over het venster Het Kamper Raadhuis. Eén zin klopt niet.
+CAMPER_KAMPER | Kamper | Het Kamper Raadhuis
 DEN | den | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
 DER | der | Assen begon als een dorp rond het klooster Maria in Campis. Na 1602 kwamen de kloostergebouwen in handen van het bestuur van Drenthe. Na 1750 werd Assen het bes
 DER | der | Bij de tijd van pruiken en revoluties horen begrippen als abolitionisme, grondrechten, scheiding der machten. Ken je de betekenis, dan begrijp je de verhalen en
@@ -18,10 +21,15 @@ DE_IPV_HET | de | Laat de leerling hardop de vaste stappen doorlopen: zoek de pe
 DE_IPV_HET | de | Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).
 DE_LEESTEKEN | de, | Een woord voor een mens, dier, ding of begrip. Je kunt er de, het of een voor zetten.
 DE_LEESTEKEN | de, | Lidwoorden: de, het, een. Voornaamwoorden: ik, jij, mijn, die, dat, deze.
+DE_WKW | de Wieden | In de kop van Overijssel haalden mensen eeuwenlang turf uit het veen. Zo ontstonden meren en smalle stroken land. Toen de turfwinning stopte, bleef een groot mo
+DE_WKW | de Wieden | Wanneer werden de Weerribben en de Wieden samen één nationaal park?
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
 EE | ee | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
+HARER | onzer | Canon van Overijssel: ‘De levenswijze onzer landlieden’
+HARER | onzer | Drie zinnen over het venster ‘De levenswijze onzer landlieden’. Eén zin klopt niet.
+HARER | onzer | ‘De levenswijze onzer landlieden’
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
@@ -37,6 +45,8 @@ MACHTE | motte | Een vliedberg is een kunstmatige heuvel. In de elfde en twaalfd
 MACHTE | motte | Sittard kreeg in 1243 stadsrechten. In de veertiende eeuw kwam er een stadsmuur omheen en werd Sittard een vestingstad van het hertogdom Gulik. Eerder woonden h
 MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -en- | Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (z
+MORFOLOGIK_RULE_NL_NL | -giften | Canon van Overijssel: Grafheuvels en -giften
+MORFOLOGIK_RULE_NL_NL | -giften | Grafheuvels en -giften
 MORFOLOGIK_RULE_NL_NL | -heid | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -ig | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -kerke | De parochie van ’s-Heer Arendskerke ontstond rond 1200, waarschijnlijk door een heer die Arend heette. Ambachtsheren lieten vaak een kerk bouwen. Dat gaf hun me
@@ -81,11 +91,13 @@ MORFOLOGIK_RULE_NL_NL | Asserbos | Assen begon als een dorp rond het klooster Ma
 MORFOLOGIK_RULE_NL_NL | Asserbos | In het Asserbos
 MORFOLOGIK_RULE_NL_NL | Asserbos | Ongeveer honderd jaar lang werd Drenthe bestuurd door een kleine groep rijke families: het herenbolwerk. Je kreeg een belangrijke baan door wie je was en wie je
 MORFOLOGIK_RULE_NL_NL | Asserbos | Wij kwamen samen in het Asserbos.
+MORFOLOGIK_RULE_NL_NL | Avesnes | Rond 1300 lag er een doorlopende dijk langs de IJssel. In 1308 maakte bisschop Gwijde van Avesnes het dijkrecht van Salland: regels voor het onderhoud. Elke boe
 MORFOLOGIK_RULE_NL_NL | Aytta | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
 MORFOLOGIK_RULE_NL_NL | Aytta | Welke keizer was de baas van Bucho Aytta?
 MORFOLOGIK_RULE_NL_NL | Aytta’s | De Aytta’s
 MORFOLOGIK_RULE_NL_NL | Aytta’s | Drie zinnen over het venster De Aytta’s. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Aytta’s | Fryske Kanon: De Aytta’s
+MORFOLOGIK_RULE_NL_NL | Balderik | In 954 begon bisschop Balderik in Oldenzaal een groep geestelijken, een kapittel. De resten van de heilige Plechelmus werden naar Oldenzaal gebracht. Voor 1150 
 MORFOLOGIK_RULE_NL_NL | Ballumer | Vroeger hadden boeren vaak kleine stukken land die verspreid lagen. Dat kostte veel tijd en werk. De eerste ruilverkaveling van Nederland was in de Ballumer Mie
 MORFOLOGIK_RULE_NL_NL | Barrahuis | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
 MORFOLOGIK_RULE_NL_NL | Bataafsch | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
@@ -97,11 +109,22 @@ MORFOLOGIK_RULE_NL_NL | Beerenbrouck | Drie zinnen over het venster Mathilde Haa
 MORFOLOGIK_RULE_NL_NL | Beerenbrouck | Mathilde Haan en Charles Ruijs de Beerenbrouck
 MORFOLOGIK_RULE_NL_NL | Beerenbrouck | Sinds 1917 mochten vrouwen gekozen worden, en vanaf 1919 mochten ze ook zelf stemmen. In 1919 werd de apotheker Mathilde Haan het eerste vrouwelijke lid van de 
 MORFOLOGIK_RULE_NL_NL | Beerenbrouck | Wat werd Ruijs de Beerenbrouck in 1918?
+MORFOLOGIK_RULE_NL_NL | Beernke | Bisschop Bernhard von Galen van Münster viel in 1665 Overijssel binnen. Zijn soldaten roofden zoveel vee dat hij de bijnaam Beernke de koodief kreeg: Bernard de
+MORFOLOGIK_RULE_NL_NL | Beernke | Canon van Overijssel: ‘Beernke de koodief’
+MORFOLOGIK_RULE_NL_NL | Beernke | Daarom kreeg ik de bijnaam Beernke de koodief.
+MORFOLOGIK_RULE_NL_NL | Beernke | Drie zinnen over het venster ‘Beernke de koodief’. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Beernke | Waarom heette hij Beernke de koodief?
+MORFOLOGIK_RULE_NL_NL | Beernke | ‘Beernke de koodief’
 MORFOLOGIK_RULE_NL_NL | Belvédère-groeve | Bij welke stad ligt de Belvédère-groeve?
 MORFOLOGIK_RULE_NL_NL | Belvédère-groeve | In een groeve bij Maastricht, de Belvédère-groeve, vonden onderzoekers in 1980 op acht meter diepte een mes van vuursteen. De meeste vondsten daar zijn ongeveer
 MORFOLOGIK_RULE_NL_NL | Belvédère-mes | De Nieuwe Canon van Limburg: Het Belvédère-mes
 MORFOLOGIK_RULE_NL_NL | Belvédère-mes | Het Belvédère-mes
 MORFOLOGIK_RULE_NL_NL | Bertken | Bertken werd rond 1426 geboren als buitenechtelijke dochter van een hoge geestelijke. Ze kreeg een goede opleiding, wat bijzonder was voor een meisje. Rond 1457
+MORFOLOGIK_RULE_NL_NL | Beulake | Beulake in de golven verdwenen
+MORFOLOGIK_RULE_NL_NL | Beulake | Canon van Overijssel: Beulake in de golven verdwenen
+MORFOLOGIK_RULE_NL_NL | Beulake | Drie zinnen over het venster Beulake in de golven verdwenen. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Beulake | In de kop van Overijssel haalden mensen eeuwenlang veen uit de grond om turf te maken. Ze baggerden het veen onder water weg. Zo bleven alleen smalle stroken la
+MORFOLOGIK_RULE_NL_NL | Beulakerwijde | In de kop van Overijssel haalden mensen eeuwenlang veen uit de grond om turf te maken. Ze baggerden het veen onder water weg. Zo bleven alleen smalle stroken la
 MORFOLOGIK_RULE_NL_NL | Bible | De Bible Belt
 MORFOLOGIK_RULE_NL_NL | Bible | De Gelderse canon: De Bible Belt
 MORFOLOGIK_RULE_NL_NL | Bible | Drie zinnen over het venster De Bible Belt. Eén zin klopt niet.
@@ -131,6 +154,7 @@ MORFOLOGIK_RULE_NL_NL | Catharijne | Welke gracht werd voor Hoog Catharijne voor
 MORFOLOGIK_RULE_NL_NL | Catharijneklooster | In 1050 verhuisde de Paulusabdij naar Utrecht. Daarna kwamen er steeds meer kloosters, zoals het klooster van Sint-Catharina en het nonnenklooster Oudwijk. Vana
 MORFOLOGIK_RULE_NL_NL | Catharijnepoort | Na de aanleg van de waterlinie waren de middeleeuwse muren en bastions van Utrecht niet meer nodig. Burgemeester Van Asch van Wijk wilde de stad vernieuwen. Lan
 MORFOLOGIK_RULE_NL_NL | Citadellaan | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
+MORFOLOGIK_RULE_NL_NL | Colyn | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
 MORFOLOGIK_RULE_NL_NL | Contact© | Geschiedenis op NiveauDe tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.Contact© 2026 Op Niveau · Alle rechten voorb
 MORFOLOGIK_RULE_NL_NL | Coopstad | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
 MORFOLOGIK_RULE_NL_NL | Coriovallum | Heerlen heette in de Romeinse tijd Coriovallum. Tussen 63 en 73 na Christus bouwden de Romeinen er een badhuis voor soldaten en burgers. Je kon er baden in koud
@@ -152,6 +176,7 @@ MORFOLOGIK_RULE_NL_NL | Demka | Waar komt de naam Demka vandaan?
 MORFOLOGIK_RULE_NL_NL | Demka | Waarom koos Demka voor Zuilen?
 MORFOLOGIK_RULE_NL_NL | Demka | Wat werd er gemaakt in de fabriek van Demka?
 MORFOLOGIK_RULE_NL_NL | Demka | Welke gemeente met de staalfabriek Demka hoort sinds 1954 bij Utrecht?
+MORFOLOGIK_RULE_NL_NL | Dinkelo | Na de oorlog kreeg Oost-Nederland een eigen radio. In 1988 ging de provincie de radio betalen. In 1992 begon Radio Oost met een proef met televisie. De eerste u
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | De bouw van de katholieke Dominicuskerk in Alkmaar begint (1863).
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | De bouw van de katholieke Dominicuskerk in Alkmaar begint (1863). Typ de naam of het nummer van het tijdvak.
@@ -162,6 +187,9 @@ MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Van de Dominicuskerk staat nu alleen nog
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Wat gebeurde er in 1985 met de Dominicuskerk?
 MORFOLOGIK_RULE_NL_NL | Drakestein | Bosch van Drakestein, via zijn testament
 MORFOLOGIK_RULE_NL_NL | Drentsche | Tussen 1769 en 1780 werd de Drentsche Hoofdvaart gegraven, van Assen naar Meppel. Eerder was al de Hoogeveensche Vaart aangelegd. Over de vaarten ging turf, maa
+MORFOLOGIK_RULE_NL_NL | Drienerlo | Ik lig op landgoed Drienerlo.
+MORFOLOGIK_RULE_NL_NL | Drienerlo | In 1961 kreeg Enschede een technische hogeschool. Op landgoed Drienerlo, tussen Hengelo en Enschede, kwam een campus: studenten konden er wonen en studeren. In 
+MORFOLOGIK_RULE_NL_NL | Drostenhuis | Op 14 juli 1858 richtten vijf juristen uit het provinciebestuur de Vereeniging tot beoefening van Overijsselsch Regt en Geschiedenis op: de VORG. Ze wilden de g
 MORFOLOGIK_RULE_NL_NL | Eburonen | De Eburonen
 MORFOLOGIK_RULE_NL_NL | Eburonen | Een schat met munten van de Eburonen (50 voor Christus).
 MORFOLOGIK_RULE_NL_NL | Eburonen | Een schat met munten van de Eburonen (50 voor Christus). Typ de naam of het nummer van het tijdvak.
@@ -302,6 +330,7 @@ MORFOLOGIK_RULE_NL_NL | Grotemarkt | In 2013 vonden archeologen op de bouwplaats
 MORFOLOGIK_RULE_NL_NL | Gruoninga | Canon van Groningen: De Villa Gruoninga: het begin van Stad
 MORFOLOGIK_RULE_NL_NL | Gruoninga | De Villa Gruoninga: het begin van Stad
 MORFOLOGIK_RULE_NL_NL | Gruoninga | Drie zinnen over het venster De Villa Gruoninga: het begin van Stad. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Gwijde | Rond 1300 lag er een doorlopende dijk langs de IJssel. In 1308 maakte bisschop Gwijde van Avesnes het dijkrecht van Salland: regels voor het onderhoud. Elke boe
 MORFOLOGIK_RULE_NL_NL | Gysbert | Drie zinnen over het venster Gysbert Japix. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Gysbert | Fryske Kanon: Gysbert Japix
 MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix
@@ -311,6 +340,8 @@ MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix schrijft gedichten in het Fries.
 MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix werd in 1603 geboren in Bolsward. Hij was onderwijzer, eerst in Witmarsum en later in Bolsward. Hij schreef gedichten en liedjes in het Fries, in 
 MORFOLOGIK_RULE_NL_NL | Gysbert | In welke stad werd Gysbert Japix geboren?
 MORFOLOGIK_RULE_NL_NL | Gysbert | In welke taal schreef Gysbert Japix zijn gedichten?
+MORFOLOGIK_RULE_NL_NL | Haandrik | Al in 1830 waren er plannen voor een kanaal door Overijssel. In 1850 werd een maatschappij opgericht om het aan te leggen. Vanaf 1851 groeven arbeiders vanuit Z
+MORFOLOGIK_RULE_NL_NL | Haersolte | In 1653 benoemde de provincie Rutger van Haersolte tot drost van Twente. Niet iedereen was het daarmee eens. Het bestuur, de Staten, viel uiteen in twee groepen
 MORFOLOGIK_RULE_NL_NL | Haithabu | Tussen ongeveer 450 en 900 waren Friese kooplieden de belangrijkste handelaren van Noordwest-Europa. Hun grote handelsplaats was Dorestad, bij het huidige Wijk 
 MORFOLOGIK_RULE_NL_NL | Hasenberg | Ik ben ontstaan uit een paar oude huizen, zoals huis Hasenberg.
 MORFOLOGIK_RULE_NL_NL | Hasenberg | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
@@ -320,6 +351,8 @@ MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno roepen de onafhankelijkheid va
 MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno roepen de onafhankelijkheid van Indonesië uit.
 MORFOLOGIK_RULE_NL_NL | Hatta | Met welke leider riep Hatta in 1945 de onafhankelijkheid uit?
 MORFOLOGIK_RULE_NL_NL | Hatta | Mohammad Hatta werd in 1902 geboren in Nederlands-Indië. Hij kwam naar Rotterdam om te studeren aan de Nederlandsche Handels-Hoogeschool, de voorloper van de Er
+MORFOLOGIK_RULE_NL_NL | Heemse | Op 10 mei 1940 trokken Duitse soldaten bij Hardenberg de grens over. Overijssel was snel bezet. In april 1943 legden arbeiders van Stork in Hengelo het werk nee
+MORFOLOGIK_RULE_NL_NL | Heemse | Over welk venster uit de Canon van Overijssel gaat dit? Ik was dominee in Heemse.
 MORFOLOGIK_RULE_NL_NL | Hellenburg | De Zeeuwse Canon: Hellenburg Baarland
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Drie zinnen over het venster Hellenburg Baarland. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Hellenburg Baarland
@@ -382,6 +415,7 @@ MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurrese
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurreservaat (1908). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurreservaat.
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Rond 1900 werd natuur bedreigd door fabrieken en ontginningen. Geleerden, jagers, kunstenaars en edelen zochten samen naar manieren om natuur te bewaren. In 190
+MORFOLOGIK_RULE_NL_NL | Kornput | In de Tachtigjarige Oorlog koos Overijssel in 1578 voor de opstand. In oktober 1580 belegerde graaf van Rennenberg Steenwijk met duizenden soldaten. De stad had
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Canon van Rotterdam: Kraspoekol of de slavernij
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Drie zinnen over het venster Kraspoekol of de slavernij. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | In 1780 schreef Willem van Hogendorp, die voor de VOC in Batavia werkte, het verhaal Kraspoekol. Het gaat over een rijke vrouw die haar tot slaaf gemaakte bedie
@@ -403,6 +437,13 @@ MORFOLOGIK_RULE_NL_NL | Lauwerszee | De Lauwerszee wordt afgesloten (1969). Typ 
 MORFOLOGIK_RULE_NL_NL | Lauwerszee | De Lauwerszee wordt afgesloten.
 MORFOLOGIK_RULE_NL_NL | Lauwerszee | Drie zinnen over het venster Afsluiting van de Lauwerszee. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Lauwerszee | In 1969 werd de Lauwerszee met een dijk afgesloten van de Waddenzee. Zo ontstond het Lauwersmeer. Veel Friezen waren voor de afsluiting, voor de veiligheid. Maa
+MORFOLOGIK_RULE_NL_NL | Lebuïnus | Canon van Overijssel: Lebuïnus
+MORFOLOGIK_RULE_NL_NL | Lebuïnus | Drie zinnen over het venster Lebuïnus. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Lebuïnus | In 768 stak de Engelse prediker Lebuïnus de IJssel over. De rivier was toen de grens tussen het rijk van de Franken en het land van de Saksen. Waar nu Deventer 
+MORFOLOGIK_RULE_NL_NL | Lebuïnus | In welke stad bouwde Lebuïnus zijn kerkje?
+MORFOLOGIK_RULE_NL_NL | Lebuïnus | Lebuïnus brengt het christendom naar Deventer (768).
+MORFOLOGIK_RULE_NL_NL | Lebuïnus | Lebuïnus brengt het christendom naar Deventer (768). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Lebuïnus | Lebuïnus brengt het christendom naar Deventer.
 MORFOLOGIK_RULE_NL_NL | Leijndie | Mijn kapitein heette Leijndie Smit.
 MORFOLOGIK_RULE_NL_NL | Leijndie | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
 MORFOLOGIK_RULE_NL_NL | Lemferdinge | Ik woonde op landgoed Lemferdinge.
@@ -436,10 +477,14 @@ MORFOLOGIK_RULE_NL_NL | Ludger | Waar werd Ludger in 805 bisschop?
 MORFOLOGIK_RULE_NL_NL | Ludger | Wat wilden Werenfried en Ludger?
 MORFOLOGIK_RULE_NL_NL | Ludger | Welke Duitse stad werd het bisdom van Ludger, waar ook de Achterhoek onder viel?
 MORFOLOGIK_RULE_NL_NL | Ludger | Werenfried en Ludger
+MORFOLOGIK_RULE_NL_NL | Maas- | In 1906 erkende het stamboek voor koeien het Maas-, Rijn- en IJsselvee als apart ras: roodbonte koeien. Ze waren handig, omdat ze zowel melk als vlees gaven. Oo
 MORFOLOGIK_RULE_NL_NL | Maliebaanstation | In december 1843 reed de eerste trein van Amsterdam naar Utrecht. Daarna volgden lijnen naar Rotterdam, Den Bosch en Zwolle. Utrecht lag midden in het land en w
 MORFOLOGIK_RULE_NL_NL | Malorix | In 1888 vonden arbeiders in Bitgum een steen met een Latijnse tekst. Vissers die voor de Romeinen werkten, hadden hem gemaakt voor de godin Hludana. De Romeinen
 MORFOLOGIK_RULE_NL_NL | Mariëngaarde | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
 MORFOLOGIK_RULE_NL_NL | Markestenen | In Drenthe hoorde elk dorp bij een boermarke: een gebied dat de boeren samen gebruikten. Markestenen gaven de grenzen aan. In de dertiende eeuw kwamen er regels
+MORFOLOGIK_RULE_NL_NL | Mastenbroeker | Canon van Overijssel: De Mastenbroeker polder
+MORFOLOGIK_RULE_NL_NL | Mastenbroeker | De Mastenbroeker polder
+MORFOLOGIK_RULE_NL_NL | Mastenbroeker | Drie zinnen over het venster De Mastenbroeker polder. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Mathenesser | In welke straat in Rotterdam zat de familie Ulreich ondergedoken? De Mathenesser…
@@ -486,6 +531,7 @@ MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | De Zeeuwse Canon: Nehalenniatempel Co
 MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Drie zinnen over het venster Nehalenniatempel Colijnsplaat. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Nehalenniatempel Colijnsplaat
 MORFOLOGIK_RULE_NL_NL | Nellefabriek | Van Nellefabriek
+MORFOLOGIK_RULE_NL_NL | Nole | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
 MORFOLOGIK_RULE_NL_NL | Noorderkade | In de twintigste eeuw verschoof het winkelhart van Alkmaar van de oostkant naar de westkant van de stad. Rond 1904 begonnen er familiebedrijven die later groot 
 MORFOLOGIK_RULE_NL_NL | Noordervaart | Na 1600 investeerden rijke Alkmaarders in droogmakerijen: de Zijpe, de Wieringerwaard en de Beemster. Daarna volgden de Heerhugowaard (1631) en de Schermer (163
 MORFOLOGIK_RULE_NL_NL | Northumbria | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
@@ -499,12 +545,23 @@ MORFOLOGIK_RULE_NL_NL | Ommelanders | De bisschop van Utrecht had in Groningen e
 MORFOLOGIK_RULE_NL_NL | Ommelanders | In 1601 werden de wetten van Fivelingo, Hunsingo en het Westerkwartier samen uitgegeven als het Ommelander Landrecht. Het gold officieel tot 1809 en in de prakt
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
+MORFOLOGIK_RULE_NL_NL | Oonze | Canon van Overijssel: ‘Oonze eigen sproake’
+MORFOLOGIK_RULE_NL_NL | Oonze | Drie zinnen over het venster ‘Oonze eigen sproake’. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Oonze | In Overijssel spreken mensen Nedersaksisch, zoals Twents en Sallands. In de negentiende eeuw moest iedereen Nederlands leren, en op school was dialect verboden.
+MORFOLOGIK_RULE_NL_NL | Oonze | Wie schreef het gedicht Oonze eigen sproake?
+MORFOLOGIK_RULE_NL_NL | Oonze | ‘Oonze eigen sproake’
 MORFOLOGIK_RULE_NL_NL | Oudaen | Een van mij heet Oudaen en staat er nog.
 MORFOLOGIK_RULE_NL_NL | Oudaen | Tot in de twaalfde eeuw waren de meeste huizen in Utrecht van hout. Aan het eind van die eeuw werd baksteen betaalbaarder. Rijke families bouwden toen stenen hu
 MORFOLOGIK_RULE_NL_NL | Oudorperpolder | De graven van Holland voerden lange tijd oorlog tegen de West-Friezen, die ten noorden van Alkmaar woonden. Rond 1254 bouwde graaf Willem II kasteel Torenburg, 
 MORFOLOGIK_RULE_NL_NL | Oudorperpolder | Van welke twee kastelen kun je in de Oudorperpolder nog de fundamenten zien?
+MORFOLOGIK_RULE_NL_NL | Overijsselsch | Op 14 juli 1858 richtten vijf juristen uit het provinciebestuur de Vereeniging tot beoefening van Overijsselsch Regt en Geschiedenis op: de VORG. Ze wilden de g
 MORFOLOGIK_RULE_NL_NL | Overkwartier | In 1701 begon een lange oorlog om de troon van Spanje. Die eindigde in 1713 met de Vrede van Utrecht. Daarna werd het Gelderse Overkwartier, met steden als Roer
 MORFOLOGIK_RULE_NL_NL | Overkwartier | In hoeveel stukken werd het Gelderse Overkwartier verdeeld?
+MORFOLOGIK_RULE_NL_NL | Oversticht | Canon van Overijssel: Het Oversticht
+MORFOLOGIK_RULE_NL_NL | Oversticht | De bisschop van Utrecht had in de middeleeuwen twee soorten macht: hij leidde de kerk en hij bestuurde een groot gebied. Het deel ten oosten van de IJssel heett
+MORFOLOGIK_RULE_NL_NL | Oversticht | Drie zinnen over het venster Het Oversticht. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Oversticht | Het Oversticht
+MORFOLOGIK_RULE_NL_NL | Pafraet | Richard Pafraet maakte mij in Deventer.
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | De Gelderse canon: Het Pannerdensch Kanaal
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | Drie zinnen over het venster Het Pannerdensch Kanaal. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal
@@ -528,6 +585,12 @@ MORFOLOGIK_RULE_NL_NL | Physica | Wat stond er op het dak van het huis van Physi
 MORFOLOGIK_RULE_NL_NL | Picardt | Wie bouwden volgens Picardt de hunebedden?
 MORFOLOGIK_RULE_NL_NL | Pieterskerkhof | Hoe heet de kerk aan het Pieterskerkhof die bij het kerkenkruis hoort?
 MORFOLOGIK_RULE_NL_NL | Pithecanthropus | Eugène Dubois werd in 1858 in Eijsden geboren en ging in Roermond naar school. Hij werd arts, maar wilde vooral weten hoe de mens is ontstaan. Hij reisde naar J
+MORFOLOGIK_RULE_NL_NL | Plechelmus | Ik ben genoemd naar Plechelmus.
+MORFOLOGIK_RULE_NL_NL | Plechelmus | In 954 begon bisschop Balderik in Oldenzaal een groep geestelijken, een kapittel. De resten van de heilige Plechelmus werden naar Oldenzaal gebracht. Voor 1150 
+MORFOLOGIK_RULE_NL_NL | Plechelmus | Naar de heilige Plechelmus
+MORFOLOGIK_RULE_NL_NL | Plechelmusbasiliek | Canon van Overijssel: De Plechelmusbasiliek
+MORFOLOGIK_RULE_NL_NL | Plechelmusbasiliek | De Plechelmusbasiliek
+MORFOLOGIK_RULE_NL_NL | Plechelmusbasiliek | Drie zinnen over het venster De Plechelmusbasiliek. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Plectrudis | In 714 schonken Pepijn II en zijn vrouw Plectrudis een landgoed bij Susteren aan de monnik Willibrord. Daar kwamen een kerk en een klooster. Het is de eerste ab
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Ik kwam uit een Portugees-joodse familie in Amsterdam.
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Typ de naam. Ik kwam uit een Portugees-joodse familie in Amsterdam.
@@ -630,6 +693,8 @@ MORFOLOGIK_RULE_NL_NL | Stichtse | Canon van de stad Utrecht: Stichtse Landbrief
 MORFOLOGIK_RULE_NL_NL | Stichtse | De bisschop van Utrecht was niet alleen geestelijk leider, maar ook landsheer van het Sticht Utrecht. Op 17 mei 1375 beloofde bisschop Arnold van Hoorn in de St
 MORFOLOGIK_RULE_NL_NL | Stichtse | Drie zinnen over het venster Stichtse Landbrief. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Stichtse | Stichtse Landbrief
+MORFOLOGIK_RULE_NL_NL | Stoeveken | Landmeter Frederik van Stoeveken
+MORFOLOGIK_RULE_NL_NL | Stoeveken | Tussen de IJssel, het Zwartewater en de Zuiderzee lag een groot nat gebied van ruim 8600 hectare. Vanaf 1328 maakten boeren, de bisschop en de heer van Voorst e
 MORFOLOGIK_RULE_NL_NL | Struys | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Canon van ’s-Hertogenbosch: Het Stuerghewalt
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Drie zinnen over het venster Het Stuerghewalt. Eén zin klopt niet.
@@ -651,6 +716,7 @@ MORFOLOGIK_RULE_NL_NL | Tsjebbe | In 1951 maakte een kantonrechter in Leeuwarden
 MORFOLOGIK_RULE_NL_NL | Tuyll | Jacob van Tuyll
 MORFOLOGIK_RULE_NL_NL | Tuyll | Rond 1230 werd bij Renesse het eerste kasteel Moermond gebouwd. In 1297 werd het verwoest tijdens een strijd tussen twee machtige Zeeuwse heren. Daarna kwam er 
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
+MORFOLOGIK_RULE_NL_NL | Twentsche | In 1886 werd Alphons Ariëns kapelaan in Enschede. Hij zag veel armoede: textielarbeiders werkten soms wel vijftien uur per dag. In 1889 begon hij een vereniging
 MORFOLOGIK_RULE_NL_NL | Ubbo | In 1614 richtten de Staten van Stad en Lande een universiteit op. Ze wilden goed opgeleide dominees, artsen en bestuurders. De eerste rector was Ubbo Emmius, ee
 MORFOLOGIK_RULE_NL_NL | Ubbo | Mijn eerste rector was Ubbo Emmius.
 MORFOLOGIK_RULE_NL_NL | Ubbo | Ubbo Emmius
@@ -675,6 +741,7 @@ MORFOLOGIK_RULE_NL_NL | Vereeniging | In Rotterdam komt een afdeling van de Vere
 MORFOLOGIK_RULE_NL_NL | Vereeniging | In Rotterdam komt een afdeling van de Vereeniging voor Vrouwenkiesrecht (1894). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Vereeniging | In Rotterdam komt een afdeling van de Vereeniging voor Vrouwenkiesrecht.
 MORFOLOGIK_RULE_NL_NL | Vereeniging | Maria (Mietje) Rutgers-Hoitsema kwam uit Friesland en werd onderwijzeres. In 1873 verhuisde ze naar Rotterdam. Ze werd een leider van de vrouwenbeweging in de s
+MORFOLOGIK_RULE_NL_NL | Vereeniging | Op 14 juli 1858 richtten vijf juristen uit het provinciebestuur de Vereeniging tot beoefening van Overijsselsch Regt en Geschiedenis op: de VORG. Ze wilden de g
 MORFOLOGIK_RULE_NL_NL | Verritus | In 1888 vonden arbeiders in Bitgum een steen met een Latijnse tekst. Vissers die voor de Romeinen werkten, hadden hem gemaakt voor de godin Hludana. De Romeinen
 MORFOLOGIK_RULE_NL_NL | Verschuir | Alkmaar onder Fontein Verschuir
 MORFOLOGIK_RULE_NL_NL | Verschuir | Canon van Alkmaar: Alkmaar onder Fontein Verschuir
@@ -724,6 +791,7 @@ MORFOLOGIK_RULE_NL_NL | Westkappelse | Drie zinnen over het venster Westkappelse
 MORFOLOGIK_RULE_NL_NL | Westkappelse | Westkappelse Zeedijk
 MORFOLOGIK_RULE_NL_NL | Widukind | In de achtste eeuw hoorde het latere Gelderland bij het rijk van de Franken. Karel de Grote regeerde van 768 tot 814. Zijn grote doel was de verovering en beker
 MORFOLOGIK_RULE_NL_NL | Wildemanshofje | Rijke Alkmaarders stichtten vroeger hofjes: huisjes rond een binnentuin, voor arme ouderen, vaak voor familie of voor mensen met hetzelfde geloof. Het oudste ho
+MORFOLOGIK_RULE_NL_NL | Wildspieker | Na de oorlog kreeg Oost-Nederland een eigen radio. In 1988 ging de provincie de radio betalen. In 1992 begon Radio Oost met een proef met televisie. De eerste u
 MORFOLOGIK_RULE_NL_NL | Willehad | Ik heette Willehad.
 MORFOLOGIK_RULE_NL_NL | Willehad | Tot ongeveer 800 geloofden de mensen in Drenthe in Germaanse goden. Daarna kwamen missionarissen uit Engeland, zoals Willehad. Hij ging naar de dorpen en praatt
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | De Zeeuwse Canon: Willibrordusput
@@ -784,6 +852,9 @@ MORFOLOGIK_RULE_NL_NL | gildendemocratie | Ambachtslieden in Utrecht waren georg
 MORFOLOGIK_RULE_NL_NL | hagunnan | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | hagunnan | Wat betekent "Hebban olla vogala nestas hagunnan"?
 MORFOLOGIK_RULE_NL_NL | hinase | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | holting | De holting
+MORFOLOGIK_RULE_NL_NL | holting | In Overijssel deelden boeren eeuwenlang de woeste gronden: heide, bos en weide. Vanaf de dertiende eeuw organiseerden ze zich in een marke. Elke boerderij had e
+MORFOLOGIK_RULE_NL_NL | holting | Op de holting werd over mij beslist.
 MORFOLOGIK_RULE_NL_NL | huus | Het Drents is een streektaal die familie is van het Gronings, het Twents en het Achterhoeks. Al vanaf de middeleeuwen verschilde de taal per dorp: in het ene do
 MORFOLOGIK_RULE_NL_NL | huus | In mijn ene dorp zeg je ‘huus’ en in het andere ‘hoes’.
 MORFOLOGIK_RULE_NL_NL | industriewindmolen | Bakermat van de industriewindmolen
@@ -792,11 +863,21 @@ MORFOLOGIK_RULE_NL_NL | industriewindmolen | Drie zinnen over het venster Bakerm
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
+MORFOLOGIK_RULE_NL_NL | klootschietersbond | Bij klootschieten gooi je een houten bal met lood erin zo ver mogelijk weg. Wie met de minste worpen bij het eind is, wint. In 1883 schreef een krant over het s
 MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
+MORFOLOGIK_RULE_NL_NL | koodief | Bisschop Bernhard von Galen van Münster viel in 1665 Overijssel binnen. Zijn soldaten roofden zoveel vee dat hij de bijnaam Beernke de koodief kreeg: Bernard de
+MORFOLOGIK_RULE_NL_NL | koodief | Canon van Overijssel: ‘Beernke de koodief’
+MORFOLOGIK_RULE_NL_NL | koodief | Daarom kreeg ik de bijnaam Beernke de koodief.
+MORFOLOGIK_RULE_NL_NL | koodief | Drie zinnen over het venster ‘Beernke de koodief’. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | koodief | Waarom heette hij Beernke de koodief?
+MORFOLOGIK_RULE_NL_NL | koodief | ‘Beernke de koodief’
 MORFOLOGIK_RULE_NL_NL | koopman-koning | Ik liet zoveel kanalen graven dat ik de koopman-koning werd genoemd.
 MORFOLOGIK_RULE_NL_NL | koopman-koning | Willem I werd in 1815 de eerste koning van het Verenigd Koninkrijk der Nederlanden, met België erbij. Hij liet kanalen, wegen en fabrieken aanleggen en heette d
 MORFOLOGIK_RULE_NL_NL | langhuis | Eerst jaagde ik, later werd ik boer met een langhuis.
 MORFOLOGIK_RULE_NL_NL | langhuizen | Al zo’n tienduizend jaar geleden trokken jagers en verzamelaars door het rivierenland waar nu Utrecht ligt. Later kwamen er boeren. Ze woonden in langhuizen en 
+MORFOLOGIK_RULE_NL_NL | lantcaerte | Canon van Overijssel: ‘Een perfecte lantcaerte’
+MORFOLOGIK_RULE_NL_NL | lantcaerte | Drie zinnen over het venster ‘Een perfecte lantcaerte’. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | lantcaerte | ‘Een perfecte lantcaerte’
 MORFOLOGIK_RULE_NL_NL | leere | Canon van Groningen: De ‘nije leere’: de opkomst van het protestantisme
 MORFOLOGIK_RULE_NL_NL | leere | De ‘nije leere’: de opkomst van het protestantisme
 MORFOLOGIK_RULE_NL_NL | leere | Drie zinnen over het venster De ‘nije leere’: de opkomst van het protestantisme. Eén zin klopt niet.
@@ -809,6 +890,7 @@ MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klank
 MORFOLOGIK_RULE_NL_NL | marke | Boeren regelen samen hun marke (1250).
 MORFOLOGIK_RULE_NL_NL | marke | Boeren regelen samen hun marke (1250). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | marke | Boeren regelen samen hun marke.
+MORFOLOGIK_RULE_NL_NL | marke | In Overijssel deelden boeren eeuwenlang de woeste gronden: heide, bos en weide. Vanaf de dertiende eeuw organiseerden ze zich in een marke. Elke boerderij had e
 MORFOLOGIK_RULE_NL_NL | marke | Wat gaven de grenzen van een marke aan?
 MORFOLOGIK_RULE_NL_NL | mennisten | De mennisten zijn naar mij genoemd.
 MORFOLOGIK_RULE_NL_NL | mere | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
@@ -943,13 +1025,23 @@ MORFOLOGIK_RULE_NL_NL | say | Canon van Alkmaar: Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | say | Drie zinnen over het venster Say cheese, say Alkmaar. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | say | Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
+MORFOLOGIK_RULE_NL_NL | snelspoel | Ik leerde wevers werken met de snelspoel.
+MORFOLOGIK_RULE_NL_NL | snelspoel | In 1832 kwam de Engelsman Thomas Ainsworth naar Twente. Hij overtuigde een handelsmaatschappij om te investeren in het weven met de snelspoel, een uitvinding wa
+MORFOLOGIK_RULE_NL_NL | snelspoel | Werken met de snelspoel
+MORFOLOGIK_RULE_NL_NL | sproake | Canon van Overijssel: ‘Oonze eigen sproake’
+MORFOLOGIK_RULE_NL_NL | sproake | Drie zinnen over het venster ‘Oonze eigen sproake’. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | sproake | In Overijssel spreken mensen Nedersaksisch, zoals Twents en Sallands. In de negentiende eeuw moest iedereen Nederlands leren, en op school was dialect verboden.
+MORFOLOGIK_RULE_NL_NL | sproake | Wie schreef het gedicht Oonze eigen sproake?
+MORFOLOGIK_RULE_NL_NL | sproake | ‘Oonze eigen sproake’
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | thu | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | torarol | Naast mijn ingang staat een monument in de vorm van een torarol.
 MORFOLOGIK_RULE_NL_NL | traiectum | Wat betekent het woord traiectum?
 MORFOLOGIK_RULE_NL_NL | turfprovincie | Rond 1600 was turf een belangrijke brandstof om te stoken en te koken. Om het veen te kunnen afgraven, moest het eerst droog worden. Daarvoor waren kanalen nodi
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
 MORFOLOGIK_RULE_NL_NL | uu | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+MORFOLOGIK_RULE_NL_NL | vlöggeln | Al in 1846 schreef een journalist over het vlöggeln in Ootmarsum. Dat gebeurt nog elk jaar: met Pasen lopen ongetrouwde jonge mannen, de paaskerels, hand in han
 MORFOLOGIK_RULE_NL_NL | vogala | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | vogala | Canonvenster 6: Hebban olla vogala
 MORFOLOGIK_RULE_NL_NL | vogala | Drie zinnen over Hebban olla vogala. Eén zin klopt niet.
