@@ -73,13 +73,13 @@ const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld
       const f=await p.evaluate(id=>{ const r=REGIO[id], u=r.uitgewerkt, fout=[];
         if(u.length!==r.vensters.length) fout.push(u.length+' van '+r.vensters.length+' uitgewerkt');
         if(new Set(u.map(c=>c.plek.naam)).size!==u.length) fout.push('plekken niet uniek');
-        r.vensters.forEach(v=>{ if(!u.find(c=>c.nr===v.nr)) fout.push('venster '+v.nr+' mist'); if(!/^https:\/\/www\.(canonvannederland\.nl\/nl|zeeuwseankers\.nl)\//.test(regioUrl(r,v.nr))) fout.push('link '+v.nr) });
+        r.vensters.forEach(v=>{ if(!u.find(c=>c.nr===v.nr)) fout.push('venster '+v.nr+' mist'); if(!/^https:\/\/(www\.(canonvannederland\.nl\/nl|zeeuwseankers\.nl)|canoncuracao\.cw)\//.test(regioUrl(r,v.nr))) fout.push('link '+v.nr) });
         u.forEach(c=>{ if(c.vragen.length<4||!c.open||c.hints.length!==3||!c.les.jong||!c.les.oud||!c.doe.length||!c.klas) fout.push('velden '+c.nr); if(!LD[regioLdId(r,c.nr)]) fout.push('leerdoel '+c.nr) });
         return fout },id);
       ok(!f.length,'canon '+id+': compleet uitgewerkt '+f.join(', '));
     }
     ok(await p.evaluate(()=>regioUrl(REGIO['zuid-holland/rotterdam'],1).endsWith('/nl/page/295240/benen-pijlpunten')&&regioUrl(REGIO['noord-holland/alkmaar'],20).endsWith('/alkmaar/venster-20')),'bronlinks: eigen adres per venster (Rotterdam) en venster-nummer (Alkmaar)');
-    ok(await p.evaluate(()=>regioSite(REGIO['zeeland/zeeland'],1)==='zeeuwseankers.nl'&&regioSite(REGIO['noord-holland/alkmaar'],20)==='canonvannederland.nl'),'bronlinks: Zeeuwse vensters noemen zeeuwseankers.nl als bron');
+    ok(await p.evaluate(()=>regioSite(REGIO['zeeland/zeeland'],1)==='zeeuwseankers.nl'&&regioSite(REGIO['noord-holland/alkmaar'],20)==='canonvannederland.nl'&&regioSite(REGIO['caribisch-gebied/curacao'],1)==='canoncuracao.cw'),'bronlinks: Zeeuwse vensters noemen zeeuwseankers.nl, Curaçao canoncuracao.cw als bron');
     ok(await p.evaluate(()=>{ for(let s=1;s<200;s++){ const it=maakItem('G.rotterdam.1',{seed:s*7919+3,trede:3}); if(/-\d{3,}/.test(JSON.stringify(it))) return false } return true }),'prehistorie: jaren voor Christus nooit als min-getal in een vraag');
     await p.evaluate(()=>go('tijdvak',{tv:5})); await p.waitForTimeout(100);
     ok(await p.locator('h2:has-text("In Alkmaar")').isVisible(),'leerling: tijdvak 5 toont de vensters uit Alkmaar');

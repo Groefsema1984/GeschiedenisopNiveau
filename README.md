@@ -59,6 +59,7 @@ Naast de landelijke canon heeft bijna elke streek een eigen canon op [canonvanne
 - **Ook uitgewerkt:** Drenthe: de Onderwijscanon van Drenthe (po) (`g6-regio-drenthe.js` t/m `g6d-regio-drenthe-4.js`), alle 50 vensters.
 - **Ook uitgewerkt:** Overijssel: de Canon van Overijssel (`g6-regio-overijssel.js` t/m `g6d-regio-overijssel-4.js`), alle 50 vensters.
 - **Ook uitgewerkt:** Flevoland: de Canon van Flevoland (`g6-regio-flevoland.js` en `g6b-regio-flevoland-2.js`), alle 16 vensters.
+- **Ook uitgewerkt:** Curaçao: de Canon van Curaçao (`g6-regio-curacao.js` t/m `g6d-regio-curacao-4.js`), alle 50 vensters.
   Vensters met een eigen adres op de canonsite (`/nl/page/<nummer>/<naam>`) krijgen het veld `url`. Jaren voor Christus zijn negatief (`j:-8000`).
 - **Leerdoelen:** `src/inhoud/g7-regio-leerdoelen.js` maakt per uitgewerkt venster een leerdoel (`G.<canon>.<nr>`). Ze staan niet in `LDS`:
   ze tellen niet mee voor de domeinen en toetsen, want niet elke school heeft dezelfde regio. Oefenen gaat via de modus `regio`.
