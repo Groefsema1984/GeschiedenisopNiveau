@@ -25,6 +25,7 @@ DE_WKW | de Wieden | In de kop van Overijssel haalden mensen eeuwenlang turf uit
 DE_WKW | de Wieden | Wanneer werden de Weerribben en de Wieden samen één nationaal park?
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
 EE | ee | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+EIGENNAMEN_PLAATSEN | oude meer | Rond het begin van onze jaartelling wilden de Romeinen steeds meer land veroveren. De grens van hun rijk lag bij de Rijn: de limes. Ten noorden daarvan lag een 
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 HARER | onzer | Canon van Overijssel: ‘De levenswijze onzer landlieden’
@@ -68,6 +69,7 @@ MORFOLOGIK_RULE_NL_NL | Alkmaarsche | Cornelis Willem Bruinvis (1829–1922) was
 MORFOLOGIK_RULE_NL_NL | Alkmaarsche | Hoofdredacteur van de Alkmaarsche Courant
 MORFOLOGIK_RULE_NL_NL | Allecmere | Over welk venster uit de Canon van Alkmaar gaat dit? In oude teksten heette ik Allecmere.
 MORFOLOGIK_RULE_NL_NL | Allecmere | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
+MORFOLOGIK_RULE_NL_NL | Almaere | Van Almaere naar Zuiderzee
 MORFOLOGIK_RULE_NL_NL | Amelberga | Hoe vaak wordt de schrijn van Amelberga rondgedragen?
 MORFOLOGIK_RULE_NL_NL | Amelberga | In 714 schonken Pepijn II en zijn vrouw Plectrudis een landgoed bij Susteren aan de monnik Willibrord. Daar kwamen een kerk en een klooster. Het is de eerste ab
 MORFOLOGIK_RULE_NL_NL | Amelberga | Later woonden hier vrouwen, zoals abdis Amelberga.
@@ -101,6 +103,7 @@ MORFOLOGIK_RULE_NL_NL | Balderik | In 954 begon bisschop Balderik in Oldenzaal e
 MORFOLOGIK_RULE_NL_NL | Ballumer | Vroeger hadden boeren vaak kleine stukken land die verspreid lagen. Dat kostte veel tijd en werk. De eerste ruilverkaveling van Nederland was in de Ballumer Mie
 MORFOLOGIK_RULE_NL_NL | Barrahuis | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
 MORFOLOGIK_RULE_NL_NL | Bataafsch | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
+MORFOLOGIK_RULE_NL_NL | Batavialand | In de Gouden Eeuw was de Zuiderzee een druk verkeersplein. De schepen van de VOC en de WIC voeren erover naar Amsterdam en de andere havens. Vervoer over water 
 MORFOLOGIK_RULE_NL_NL | Bayle | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
 MORFOLOGIK_RULE_NL_NL | Bayle | Waarvoor pleitte Bayle?
 MORFOLOGIK_RULE_NL_NL | Bayle | Welke Franse denker zag Bayle als voorloper?
@@ -218,6 +221,10 @@ MORFOLOGIK_RULE_NL_NL | Fijenoord | Welke machine dreef de schepen van Fijenoord
 MORFOLOGIK_RULE_NL_NL | Fivelingo | De namen Hunsingo en Fivelingo komen uit onze tijd.
 MORFOLOGIK_RULE_NL_NL | Fivelingo | In 1601 werden de wetten van Fivelingo, Hunsingo en het Westerkwartier samen uitgegeven als het Ommelander Landrecht. Het gold officieel tot 1809 en in de prakt
 MORFOLOGIK_RULE_NL_NL | Fivelingo | In 786 stuurde Karel de Grote de missionaris Liudger naar het noorden. Hij moest de mensen christelijk maken. Vanuit Dokkum werkte hij in de gebieden Humsterlan
+MORFOLOGIK_RULE_NL_NL | Flevomeer | De Romeinen varen over het Flevomeer (12).
+MORFOLOGIK_RULE_NL_NL | Flevomeer | De Romeinen varen over het Flevomeer (12). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Flevomeer | De Romeinen varen over het Flevomeer.
+MORFOLOGIK_RULE_NL_NL | Flevomeer | In de middeleeuwen heette het oude Flevomeer Almere. Door overstromingen kwam het via de Waddeneilanden in verbinding met de Noordzee. Het water werd zout en he
 MORFOLOGIK_RULE_NL_NL | Foreest | Pieter van Foreest werd in 1521 in Alkmaar geboren en werd een beroemde arts. Zijn medische boeken werden bijna tweehonderd jaar gebruikt. Hij ligt begraven in 
 MORFOLOGIK_RULE_NL_NL | Foreest | Waar ligt Pieter van Foreest begraven?
 MORFOLOGIK_RULE_NL_NL | Foreest | Wat was het beroep van Pieter van Foreest?
@@ -358,6 +365,10 @@ MORFOLOGIK_RULE_NL_NL | Hellenburg | Drie zinnen over het venster Hellenburg Baa
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Hellenburg Baarland
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Welke familie bouwde de Hellenburg?
 MORFOLOGIK_RULE_NL_NL | Hemmema | Rienck Hemmema was een grote boer in Hitsum, bij Franeker. Van 1569 tot 1573 hield hij een kasboek bij. Daarin staat wat hij verdiende, wat hij uitgaf en welk w
+MORFOLOGIK_RULE_NL_NL | Hendric | Hendric Stevin wil de Zuiderzee droogmaken (1660).
+MORFOLOGIK_RULE_NL_NL | Hendric | Hendric Stevin wil de Zuiderzee droogmaken (1660). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Hendric | Hendric Stevin wil de Zuiderzee droogmaken.
+MORFOLOGIK_RULE_NL_NL | Hendric | In de zeventiende eeuw werden in Noord-Holland meren drooggemalen met windmolens, zoals de Beemster en de Schermer. Hendric Stevin, de zoon van de geleerde Simo
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
 MORFOLOGIK_RULE_NL_NL | Hijkerveld | Heide groeit op schrale zandgrond. Vroeger graasden er overal schapen, die jonge bomen opaten. Zonder begrazing wordt heide vanzelf bos. Rond 1930 wilde natuurk
 MORFOLOGIK_RULE_NL_NL | Hinthamereinde | Door vervuild grondwater en steeds meer inwoners brak er vaak cholera uit. In 1866 stierven 299 Bosschenaren aan deze ziekte. In 1885 besloot de gemeenteraad to
@@ -424,6 +435,11 @@ MORFOLOGIK_RULE_NL_NL | Kraspoekol | Wat betekent de naam Kraspoekol? Harde …
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol (1780).
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol (1780). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol.
+MORFOLOGIK_RULE_NL_NL | Lacus | Canon van Flevoland: Flevo Lacus
+MORFOLOGIK_RULE_NL_NL | Lacus | De Romeinen noemden mij Flevo Lacus.
+MORFOLOGIK_RULE_NL_NL | Lacus | Drie zinnen over het venster Flevo Lacus. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Lacus | Flevo Lacus
+MORFOLOGIK_RULE_NL_NL | Lacus | Rond het begin van onze jaartelling wilden de Romeinen steeds meer land veroveren. De grens van hun rijk lag bij de Rijn: de limes. Ten noorden daarvan lag een 
 MORFOLOGIK_RULE_NL_NL | Lammeken | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Anna Louisa Geertruida Toussaint, Truitje genoemd, werd in 1812 in Alkmaar geboren als dochter van een apotheker. Ze schreef historische romans. Het Huis Lauern
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Ik schreef historische romans, zoals Het Huis Lauernesse.
@@ -480,6 +496,7 @@ MORFOLOGIK_RULE_NL_NL | Ludger | Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | Maas- | In 1906 erkende het stamboek voor koeien het Maas-, Rijn- en IJsselvee als apart ras: roodbonte koeien. Ze waren handig, omdat ze zowel melk als vlees gaven. Oo
 MORFOLOGIK_RULE_NL_NL | Maliebaanstation | In december 1843 reed de eerste trein van Amsterdam naar Utrecht. Daarna volgden lijnen naar Rotterdam, Den Bosch en Zwolle. Utrecht lag midden in het land en w
 MORFOLOGIK_RULE_NL_NL | Malorix | In 1888 vonden arbeiders in Bitgum een steen met een Latijnse tekst. Vissers die voor de Romeinen werkten, hadden hem gemaakt voor de godin Hludana. De Romeinen
+MORFOLOGIK_RULE_NL_NL | Marcnesse | In de middeleeuwen heette het oude Flevomeer Almere. Door overstromingen kwam het via de Waddeneilanden in verbinding met de Noordzee. Het water werd zout en he
 MORFOLOGIK_RULE_NL_NL | Mariëngaarde | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
 MORFOLOGIK_RULE_NL_NL | Markestenen | In Drenthe hoorde elk dorp bij een boermarke: een gebied dat de boeren samen gebruikten. Markestenen gaven de grenzen aan. In de dertiende eeuw kwamen er regels
 MORFOLOGIK_RULE_NL_NL | Mastenbroeker | Canon van Overijssel: De Mastenbroeker polder
@@ -543,6 +560,9 @@ MORFOLOGIK_RULE_NL_NL | Oera | In 1872 verscheen het Oera Linda-boek in druk. He
 MORFOLOGIK_RULE_NL_NL | Ommelanderhuis | In 1601 werden de wetten van Fivelingo, Hunsingo en het Westerkwartier samen uitgegeven als het Ommelander Landrecht. Het gold officieel tot 1809 en in de prakt
 MORFOLOGIK_RULE_NL_NL | Ommelanders | De bisschop van Utrecht had in Groningen een bestuurder, de prefect. In 1251 zetten de Groningers hem, met hulp van de Ommelanders, de stad uit. Daarna bestuurd
 MORFOLOGIK_RULE_NL_NL | Ommelanders | In 1601 werden de wetten van Fivelingo, Hunsingo en het Westerkwartier samen uitgegeven als het Ommelander Landrecht. Het gold officieel tot 1809 en in de prakt
+MORFOLOGIK_RULE_NL_NL | Onderduikersparadijs | Canon van Flevoland: Nederlands Onderduikersparadijs
+MORFOLOGIK_RULE_NL_NL | Onderduikersparadijs | Drie zinnen over het venster Nederlands Onderduikersparadijs. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Onderduikersparadijs | Nederlands Onderduikersparadijs
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Oonze | Canon van Overijssel: ‘Oonze eigen sproake’
@@ -700,6 +720,8 @@ MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Canon van ’s-Hertogenbosch: Het Stuergh
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Drie zinnen over het venster Het Stuerghewalt. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Het Stuerghewalt
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | In de zestiende eeuw voerde Den Bosch oorlog met het hertogdom Gelre. In 1511 maakte de smid Jan Fick uit Keulen een enorm ijzeren kanon voor de stad: het Stuer
+MORFOLOGIK_RULE_NL_NL | Swifterbantcultuur | Canon van Flevoland: Swifterbantcultuur
+MORFOLOGIK_RULE_NL_NL | Swifterbantcultuur | Ongeveer 6000 jaar geleden woonden er al mensen in het gebied waar nu Flevoland ligt. Toen het land werd drooggelegd, vonden archeologen bij Swifterbant hun res
 MORFOLOGIK_RULE_NL_NL | Swinderen | In 1801 kwam er een schoolwet met schoolopzieners die de scholen controleerden. In Groningen waren er vernieuwers: Theodorus van Swinderen bedacht nieuwe lesmet
 MORFOLOGIK_RULE_NL_NL | Teltsjes | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
 MORFOLOGIK_RULE_NL_NL | Thabor | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
@@ -865,6 +887,7 @@ MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het in
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
 MORFOLOGIK_RULE_NL_NL | klootschietersbond | Bij klootschieten gooi je een houten bal met lood erin zo ver mogelijk weg. Wie met de minste worpen bij het eind is, wint. In 1883 schreef een krant over het s
 MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
+MORFOLOGIK_RULE_NL_NL | koggewrakken | In de middeleeuwen voeren koggen van de Hanzesteden over de Zuiderzee. De heren van Kuinre hadden een burcht aan de rivier de Kuinder. Ze namen soms handelssche
 MORFOLOGIK_RULE_NL_NL | koodief | Bisschop Bernhard von Galen van Münster viel in 1665 Overijssel binnen. Zijn soldaten roofden zoveel vee dat hij de bijnaam Beernke de koodief kreeg: Bernard de
 MORFOLOGIK_RULE_NL_NL | koodief | Canon van Overijssel: ‘Beernke de koodief’
 MORFOLOGIK_RULE_NL_NL | koodief | Daarom kreeg ik de bijnaam Beernke de koodief.
@@ -1068,6 +1091,7 @@ NL_CHECKCASE_BATAAFSE_REVOLUTIE | Bataafse revolutie | Het streven naar grondrec
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock was dominee in Ulrum. Hij vond dat de Hervormde Kerk te ver afweek van het oude geloof. In 1833 werd hij geschorst. In 1834 stapte hij met een d
 NL_CHECKCASE_DE_COCK | de Cock | In 1834 stapten sommige protestanten uit de Hervormde Kerk, omdat ze vonden dat die te veel was veranderd. Dat heet de Afscheiding. In Groningen deed dominee He
+NL_CHECKCASE_DE_COCK | de Cock | Na de opstand tegen Spanje werd het protestantse geloof in de Republiek het belangrijkste. Op Schokland bleven toch veel mensen katholiek, maar op Urk werden de
 NL_CHECKCASE_DE_KEYSER | de Keyser | Erasmus werd tussen 1466 en 1469 in Rotterdam geboren, als zoon van een priester. Hij ging naar school in onder andere Deventer en studeerde theologie in Parijs
 NL_CHECKCASE_DE_SCHEPPER | de schepper | Canon van de stad Utrecht: Dick Bruna, de schepper van nijntje
 NL_CHECKCASE_DE_SCHEPPER | de schepper | Dick Bruna, de schepper van nijntje
