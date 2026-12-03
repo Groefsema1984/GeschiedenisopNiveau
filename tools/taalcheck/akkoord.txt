@@ -1,6 +1,7 @@
 # Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
+DEN | den | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
 DER | der | Bij de tijd van pruiken en revoluties horen begrippen als abolitionisme, grondrechten, scheiding der machten. Ken je de betekenis, dan begrijp je de verhalen en
 DER | der | De tuin der lusten
 DER | der | Jeroen Bosch schildert De tuin der lusten
@@ -29,11 +30,13 @@ JAREN_APO_80 | jaren '60 | Sociaal-culturele veranderingen en toenemende plurifo
 KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je het verhaal erachter. De vraag komt later in een andere vorm terug, tot je het echt weet.
+MACHTE | motte | Een vliedberg is een kunstmatige heuvel. In de elfde en twaalfde eeuw waren er in Zeeland honderden. Er stond meestal een houten of stenen toren op van een amba
 MACHTE | motte | Sittard kreeg in 1243 stadsrechten. In de veertiende eeuw kwam er een stadsmuur omheen en werd Sittard een vestingstad van het hertogdom Gulik. Eerder woonden h
 MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -en- | Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (z
 MORFOLOGIK_RULE_NL_NL | -heid | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -ig | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
+MORFOLOGIK_RULE_NL_NL | -kerke | De parochie van ’s-Heer Arendskerke ontstond rond 1200, waarschijnlijk door een heer die Arend heette. Ambachtsheren lieten vaak een kerk bouwen. Dat gaf hun me
 MORFOLOGIK_RULE_NL_NL | -lijk | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -lijk | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: auto's, pyjama's (met apostrof). Na een stomme e geen apostrof: tafels.
@@ -52,6 +55,11 @@ MORFOLOGIK_RULE_NL_NL | Allecmere | Rond 925 had de abdij van Egmond al twee boe
 MORFOLOGIK_RULE_NL_NL | Amelberga | Hoe vaak wordt de schrijn van Amelberga rondgedragen?
 MORFOLOGIK_RULE_NL_NL | Amelberga | In 714 schonken Pepijn II en zijn vrouw Plectrudis een landgoed bij Susteren aan de monnik Willibrord. Daar kwamen een kerk en een klooster. Het is de eerste ab
 MORFOLOGIK_RULE_NL_NL | Amelberga | Later woonden hier vrouwen, zoals abdis Amelberga.
+MORFOLOGIK_RULE_NL_NL | Arendskerke | De Zeeuwse Canon: Kerktoren ’s-Heer Arendskerke
+MORFOLOGIK_RULE_NL_NL | Arendskerke | De parochie van ’s-Heer Arendskerke ontstond rond 1200, waarschijnlijk door een heer die Arend heette. Ambachtsheren lieten vaak een kerk bouwen. Dat gaf hun me
+MORFOLOGIK_RULE_NL_NL | Arendskerke | Drie zinnen over het venster Kerktoren ’s-Heer Arendskerke. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Arendskerke | Kerktoren ’s-Heer Arendskerke
+MORFOLOGIK_RULE_NL_NL | Arendskerke | Wat betekent de naam ’s-Heer Arendskerke?
 MORFOLOGIK_RULE_NL_NL | Arentsz | Canon van Alkmaar: Jan Arentsz. en Cornelis Cooltuyn
 MORFOLOGIK_RULE_NL_NL | Arentsz | Drie zinnen over het venster Jan Arentsz. en Cornelis Cooltuyn. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Arentsz | In de zestiende eeuw wilden steeds meer mensen de kerk hervormen. Cornelis Cooltuyn was een priester die kritiek had op de kerk van Rome. Hij moest vluchten en 
@@ -87,6 +95,7 @@ MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgema
 MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgemaal gebouwd (1787). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgemaal gebouwd.
 MORFOLOGIK_RULE_NL_NL | Blijdorpse | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
+MORFOLOGIK_RULE_NL_NL | Borselen | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn (1333).
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn (1333). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn.
@@ -99,6 +108,11 @@ MORFOLOGIK_RULE_NL_NL | Contact© | Geschiedenis op NiveauDe tien tijdvakken en 
 MORFOLOGIK_RULE_NL_NL | Coopstad | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
 MORFOLOGIK_RULE_NL_NL | Coriovallum | Heerlen heette in de Romeinse tijd Coriovallum. Tussen 63 en 73 na Christus bouwden de Romeinen er een badhuis voor soldaten en burgers. Je kon er baden in koud
 MORFOLOGIK_RULE_NL_NL | Coriovallum | Over welk venster uit De Nieuwe Canon van Limburg gaat dit? Ik werd gebouwd voor soldaten en burgers van Coriovallum.
+MORFOLOGIK_RULE_NL_NL | Cronyk | De Cronyk van Zeeland
+MORFOLOGIK_RULE_NL_NL | Cronyk | De Zeeuwse Canon: De Cronyk van Zeeland
+MORFOLOGIK_RULE_NL_NL | Cronyk | Drie zinnen over het venster De Cronyk van Zeeland. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Cronyk | Hoe heette de schrijver van de Nieuwe Cronyk van Zeeland?
+MORFOLOGIK_RULE_NL_NL | Cronyk | Mattheus Smallegange uit Goes begon in 1682 aan een groot boek over de geschiedenis van Zeeland: de Nieuwe Cronyk van Zeeland. In 1696 was het klaar. Maar stede
 MORFOLOGIK_RULE_NL_NL | Demka | Canon van de stad Utrecht: Demka
 MORFOLOGIK_RULE_NL_NL | Demka | Drie zinnen over het venster Demka. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Demka | Fabrieken als Demka en Werkspoor zochten werknemers in het buitenland.
@@ -142,6 +156,7 @@ MORFOLOGIK_RULE_NL_NL | Foreest | Waar ligt Pieter van Foreest begraven?
 MORFOLOGIK_RULE_NL_NL | Foreest | Wat was het beroep van Pieter van Foreest?
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
 MORFOLOGIK_RULE_NL_NL | Fresenburg | Tot in de twaalfde eeuw waren de meeste huizen in Utrecht van hout. Aan het eind van die eeuw werd baksteen betaalbaarder. Rijke families bouwden toen stenen hu
+MORFOLOGIK_RULE_NL_NL | Gentsepoort | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Canon van de stad Utrecht: Gertrudiskapel
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Drie zinnen over het venster Gertrudiskapel. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Katholieken komen samen in de verborgen Gertrudiskapel (1645).
@@ -161,6 +176,10 @@ MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno roepen de onafhankelijkheid va
 MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno roepen de onafhankelijkheid van Indonesië uit.
 MORFOLOGIK_RULE_NL_NL | Hatta | Met welke leider riep Hatta in 1945 de onafhankelijkheid uit?
 MORFOLOGIK_RULE_NL_NL | Hatta | Mohammad Hatta werd in 1902 geboren in Nederlands-Indië. Hij kwam naar Rotterdam om te studeren aan de Nederlandsche Handels-Hoogeschool, de voorloper van de Er
+MORFOLOGIK_RULE_NL_NL | Hellenburg | De Zeeuwse Canon: Hellenburg Baarland
+MORFOLOGIK_RULE_NL_NL | Hellenburg | Drie zinnen over het venster Hellenburg Baarland. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Hellenburg | Hellenburg Baarland
+MORFOLOGIK_RULE_NL_NL | Hellenburg | Welke familie bouwde de Hellenburg?
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
 MORFOLOGIK_RULE_NL_NL | Hinthamereinde | Door vervuild grondwater en steeds meer inwoners brak er vaak cholera uit. In 1866 stierven 299 Bosschenaren aan deze ziekte. In 1885 besloot de gemeenteraad to
 MORFOLOGIK_RULE_NL_NL | Honingerdijk | In den Rustwat werd rond 1597 gebouwd als herberg aan de Honingerdijk, buiten de stad, aan de weg naar Dordrecht. Het gebouw had vaak last van water. In 1896 ko
@@ -177,6 +196,7 @@ MORFOLOGIK_RULE_NL_NL | Inten | In 1951 kwam het schip Kota Inten aan met Moluks
 MORFOLOGIK_RULE_NL_NL | Inten | Wie kwamen er in 1951 met de Kota Inten aan?
 MORFOLOGIK_RULE_NL_NL | Johannapolder | Halverwege de jaren vijftig was de universiteit verspreid over veel gebouwen in de binnenstad. Er was te weinig ruimte. In de Johannapolder kwam een nieuw terre
 MORFOLOGIK_RULE_NL_NL | Julianahal | Gerrit Rietveld werd in 1888 in Utrecht geboren en leerde het vak in de meubelmakerij van zijn vader. In 1918 ontwierp hij een leunstoel van latten, die hij lat
+MORFOLOGIK_RULE_NL_NL | Keuredag | In 1242 gaf gravin Johanna van Constantinopel de Vier Ambachten een keur. Dat was een document met regels voor bestuur, rechtspraak en de dijken. De Vier Ambach
 MORFOLOGIK_RULE_NL_NL | Kiliaen | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
 MORFOLOGIK_RULE_NL_NL | Kiliaen | Waar lag de kolonie van Kiliaen van Rensselaer?
 MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
@@ -193,6 +213,7 @@ MORFOLOGIK_RULE_NL_NL | Kraspoekol | Wat betekent de naam Kraspoekol? Harde …
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol (1780).
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol (1780). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol.
+MORFOLOGIK_RULE_NL_NL | Lammeken | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Anna Louisa Geertruida Toussaint, Truitje genoemd, werd in 1812 in Alkmaar geboren als dochter van een apotheker. Ze schreef historische romans. Het Huis Lauern
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Ik schreef historische romans, zoals Het Huis Lauernesse.
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Truitje Bosboom-Toussaint schrijft Het Huis Lauernesse (1840).
@@ -203,6 +224,7 @@ MORFOLOGIK_RULE_NL_NL | Leijndie | Nederlandse schepen vervoerden ongeveer zesho
 MORFOLOGIK_RULE_NL_NL | Lindanus | In 1559 werd het bisdom Roermond opgericht. Een bisdom is een gebied met kerken onder één bisschop. De eerste bisschop, Wilhelmus Lindanus, kwam in 1569 naar Ro
 MORFOLOGIK_RULE_NL_NL | Lindanus | Mijn eerste bisschop heette Lindanus.
 MORFOLOGIK_RULE_NL_NL | Lindanus | Wat wilde Lindanus?
+MORFOLOGIK_RULE_NL_NL | Lipperhey | In 1608 liet de Middelburgse brillenmaker Hans Lipperhey in Den Haag een kijker zien aan prins Maurits en de Staten-Generaal. Met twee lenzen in een buis zag je
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Canon van Rotterdam: Lloydkade
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Drie zinnen over het venster Lloydkade. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Ludger | De Gelderse canon: Werenfried en Ludger
@@ -217,7 +239,14 @@ MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? D
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Mathenesser | In welke straat in Rotterdam zat de familie Ulreich ondergedoken? De Mathenesser…
 MORFOLOGIK_RULE_NL_NL | Michaëlskapel | In januari 1730 vertelde de koster van de Domtoren dat hij twee mannen samen had betrapt in de Michaëlskapel van de toren. Het werd het begin van de grootste ve
+MORFOLOGIK_RULE_NL_NL | Middelburgsche | De Middelburgsche Commercie Compagnie
+MORFOLOGIK_RULE_NL_NL | Middelburgsche | Henriëtte van der Meij werd in 1850 geboren en was eerst lerares in Goes. Van 1885 tot 1896 werkte ze bij de Middelburgsche Courant. Ze was de eerste vrouw in N
+MORFOLOGIK_RULE_NL_NL | Middelburgsche | In de zeventiende en achttiende eeuw speelden Zeeuwen een grote rol in de slavenhandel. Schepen van de WIC, van de Middelburgsche Commercie Compagnie en van and
+MORFOLOGIK_RULE_NL_NL | Middelburgsche | Over welk venster uit De Zeeuwse Canon gaat dit? Ik werkte bij de Middelburgsche Courant.
 MORFOLOGIK_RULE_NL_NL | Miralles | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
+MORFOLOGIK_RULE_NL_NL | Molukkerkamp | De Zeeuwse Canon: Molukkerkamp in Westkapelle
+MORFOLOGIK_RULE_NL_NL | Molukkerkamp | Drie zinnen over het venster Molukkerkamp in Westkapelle. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Molukkerkamp | Molukkerkamp in Westkapelle
 MORFOLOGIK_RULE_NL_NL | Monulfus | Bisschop Monulfus
 MORFOLOGIK_RULE_NL_NL | Monulfus | Volgens oude verhalen was Servatius in de vierde eeuw bisschop van Tongeren en vertrok hij naar Maastricht. Hij werd begraven op een oud Romeins grafveld buiten
 MORFOLOGIK_RULE_NL_NL | Murmellius | Canon van Alkmaar: De school van Murmellius
@@ -235,6 +264,13 @@ MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij 
 MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij wordt opgericht.
 MORFOLOGIK_RULE_NL_NL | Nederlandsche | Koning Willem I wilde dat Nederland stoomschepen kreeg. De Duitse marineofficier Gerhard Moritz Roentgen richtte in 1823 met anderen de Nederlandsche Stoomboot 
 MORFOLOGIK_RULE_NL_NL | Nederlandsche | Mohammad Hatta werd in 1902 geboren in Nederlands-Indië. Hij kwam naar Rotterdam om te studeren aan de Nederlandsche Handels-Hoogeschool, de voorloper van de Er
+MORFOLOGIK_RULE_NL_NL | Nehalennia | In de Romeinse tijd voeren schippers vanuit Zeeland met koopwaar naar Engeland. Voor een veilige reis vroegen ze hulp aan de godin Nehalennia. Als de reis goed 
+MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia (200).
+MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia (200). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia.
+MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | De Zeeuwse Canon: Nehalenniatempel Colijnsplaat
+MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Drie zinnen over het venster Nehalenniatempel Colijnsplaat. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Nehalenniatempel Colijnsplaat
 MORFOLOGIK_RULE_NL_NL | Nellefabriek | Van Nellefabriek
 MORFOLOGIK_RULE_NL_NL | Noorderkade | In de twintigste eeuw verschoof het winkelhart van Alkmaar van de oostkant naar de westkant van de stad. Rond 1904 begonnen er familiebedrijven die later groot 
 MORFOLOGIK_RULE_NL_NL | Noordervaart | Na 1600 investeerden rijke Alkmaarders in droogmakerijen: de Zijpe, de Wieringerwaard en de Beemster. Daarna volgden de Heerhugowaard (1631) en de Schermer (163
@@ -280,6 +316,7 @@ MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod verwoestte mijn kerk.
 MORFOLOGIK_RULE_NL_NL | Radbod | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
 MORFOLOGIK_RULE_NL_NL | Reigersberch | Hugo de Groot was een wonderkind en werd een beroemd rechtsgeleerde. Hij was een belangrijk bestuurder van Rotterdam. In 1609 schreef hij dat de zee van niemand
 MORFOLOGIK_RULE_NL_NL | Rensselaerswijck | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
+MORFOLOGIK_RULE_NL_NL | Reynaertstad | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
 MORFOLOGIK_RULE_NL_NL | Rhijnauwen | In de zeventiende eeuw werd het buiten de stadsmuren veiliger. Rijke Utrechters bouwden toen zomerhuizen en buitenplaatsen. Elk half jaar verhuisden ze met een 
 MORFOLOGIK_RULE_NL_NL | Rhijnauwen | Na 1815 liet koning Willem I de Nieuwe Hollandse Waterlinie aanleggen. Bij gevaar kon een strook land onder water worden gezet, te diep om te lopen en te ondiep
 MORFOLOGIK_RULE_NL_NL | Riebeeck | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
@@ -299,6 +336,9 @@ MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Drie zinnen over het venster Rotterdam
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Rotterdam is altijd gebouwd door nieuwkomers. Rond 1900 kwamen veel mensen uit Zeeland en Brabant in de haven werken. Ze woonden op Zuid. Later kwamen er Kaapve
 MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Ik begon in 1868 een eigen blad: De Rotterdamsche Lantaren.
 MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Volgens de grondwet van 1848 mochten alleen mannen stemmen die genoeg belasting betaalden. Schoolmeester Goose van der Voo vond dat alle mannen en vrouwen moest
+MORFOLOGIK_RULE_NL_NL | Saeftinghe | Al ongeveer zesduizend jaar geleden woonden er mensen in Zeeland. In het Land van Saeftinghe vonden onderzoekers aardewerk, vuursteen en houtskool uit die tijd.
+MORFOLOGIK_RULE_NL_NL | Saeftinghe | De Zeeuwse Canon: Land van Saeftinghe
+MORFOLOGIK_RULE_NL_NL | Saeftinghe | Land van Saeftinghe
 MORFOLOGIK_RULE_NL_NL | Salvatorkerk | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
 MORFOLOGIK_RULE_NL_NL | Sanderbout | Bij mij hoort het fort Sanderbout.
 MORFOLOGIK_RULE_NL_NL | Sanderbout | Sittard kreeg in 1243 stadsrechten. In de veertiende eeuw kwam er een stadsmuur omheen en werd Sittard een vestingstad van het hertogdom Gulik. Eerder woonden h
@@ -336,6 +376,10 @@ MORFOLOGIK_RULE_NL_NL | Settela | Edith Stein en Settela Steinbach worden vermoo
 MORFOLOGIK_RULE_NL_NL | Settela | Edith Stein en Settela Steinbach worden vermoord.
 MORFOLOGIK_RULE_NL_NL | Settela | Settela was een meisje van de Sinti uit Buchten.
 MORFOLOGIK_RULE_NL_NL | Settela | Uit welk dorp kwam Settela Steinbach?
+MORFOLOGIK_RULE_NL_NL | Sloedam | Over de Sloedam
+MORFOLOGIK_RULE_NL_NL | Sloedam | Tussen 1866 en 1873 werden op Walcheren een kanaal en een spoorlijn aangelegd. De trein reed vanaf Roosendaal over de Sloedam naar Vlissingen. Het kanaal verbon
+MORFOLOGIK_RULE_NL_NL | Sloegebied | Vanaf de jaren zestig kwam er veel industrie in het Sloegebied bij Vlissingen, zoals een aluminiumfabriek. Daar was veel stroom voor nodig. Daarom werd vanaf 19
+MORFOLOGIK_RULE_NL_NL | Sloegebied | Voor de industrie in het Sloegebied
 MORFOLOGIK_RULE_NL_NL | Sonoy | Cornelis Willem Bruinvis (1829–1922) was apotheker en werd in 1874 hoofdredacteur van de Alkmaarsche Courant. Hij schreef meer dan driehonderd artikelen en boek
 MORFOLOGIK_RULE_NL_NL | Sonoy | Dankzij mij werd de toren van het Hof van Sonoy niet afgebroken.
 MORFOLOGIK_RULE_NL_NL | Sonoy | De toren van het Hof van Sonoy
@@ -354,15 +398,22 @@ MORFOLOGIK_RULE_NL_NL | Stichtse | Canon van de stad Utrecht: Stichtse Landbrief
 MORFOLOGIK_RULE_NL_NL | Stichtse | De bisschop van Utrecht was niet alleen geestelijk leider, maar ook landsheer van het Sticht Utrecht. Op 17 mei 1375 beloofde bisschop Arnold van Hoorn in de St
 MORFOLOGIK_RULE_NL_NL | Stichtse | Drie zinnen over het venster Stichtse Landbrief. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Stichtse | Stichtse Landbrief
+MORFOLOGIK_RULE_NL_NL | Struys | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Canon van ’s-Hertogenbosch: Het Stuerghewalt
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Drie zinnen over het venster Het Stuerghewalt. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Het Stuerghewalt
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | In de zestiende eeuw voerde Den Bosch oorlog met het hertogdom Gelre. In 1511 maakte de smid Jan Fick uit Keulen een enorm ijzeren kanon voor de stad: het Stuer
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tijdflits · 2 minutenEeuwen, tijdvakken en bronnen, vlot en foutloos 3›
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tip: doe de Tijdflits aan het begin van de les. Een tijdlijn in je hoofd helpt je bij elk nieuw onderwerp.
+MORFOLOGIK_RULE_NL_NL | Toorenvliedt | De Zeeuwse Canon: Het buiten Toorenvliedt
+MORFOLOGIK_RULE_NL_NL | Toorenvliedt | Drie zinnen over het venster Het buiten Toorenvliedt. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Toorenvliedt | Het buiten Toorenvliedt
+MORFOLOGIK_RULE_NL_NL | Toorenvliedt | Rijke kooplieden uit Middelburg lieten in de achttiende eeuw buitenplaatsen bouwen: grote huizen met een park buiten de stad. Toorenvliedt kreeg rond 1726 zijn 
 MORFOLOGIK_RULE_NL_NL | Traiectum | Rond het jaar 40 bouwden de Romeinen hun eerste forten langs de Rijn bij Utrecht: bij de Hoge Woerd in De Meern en op de plek van het huidige Domplein. Dat laat
 MORFOLOGIK_RULE_NL_NL | Trijn | In 1528 kreeg keizer Karel V de macht over Utrecht. Een jaar later begon hij aan kasteel Vredenburg, ontworpen door Rombout Keldermans. Het was een dwangburcht:
 MORFOLOGIK_RULE_NL_NL | Trijn | Wie leidde volgens het verhaal de sloop van Vredenburg? Trijn van …
+MORFOLOGIK_RULE_NL_NL | Tuyll | Jacob van Tuyll
+MORFOLOGIK_RULE_NL_NL | Tuyll | Rond 1230 werd bij Renesse het eerste kasteel Moermond gebouwd. In 1297 werd het verwoest tijdens een strijd tussen twee machtige Zeeuwse heren. Daarna kwam er 
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | Valkhofburcht | Sinds 1793 was de Republiek in oorlog met Frankrijk. In oktober 1794 veroverden de Fransen Den Bosch, geholpen door de patriot Herman Willem Daendels uit Hattem
 MORFOLOGIK_RULE_NL_NL | Veldeke | De Nieuwe Canon van Limburg: Hendrik van Veldeke
@@ -413,6 +464,7 @@ MORFOLOGIK_RULE_NL_NL | Vou | De grote kaart van Rotterdam van De Vou en Romeyn 
 MORFOLOGIK_RULE_NL_NL | Vou | Drie zinnen over het venster Stadsplattegrond van De Vou en Romeyn de Hooghe. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Vou | Stadsplattegrond van De Vou en Romeyn de Hooghe
 MORFOLOGIK_RULE_NL_NL | Vroesen | Rond 1670 liet de Rotterdamse burgemeester Adriaen Vroesen een bewegend model van het zonnestelsel maken, ongeveer zo groot als een mens. Wiskundige Nicolaas St
+MORFOLOGIK_RULE_NL_NL | Walichrum | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
 MORFOLOGIK_RULE_NL_NL | Warnardus | Johannes Warnardus Bilders
 MORFOLOGIK_RULE_NL_NL | Warnsborn | In de zeventiende eeuw werden middeleeuwse kastelen op de Veluwezoom verbouwd tot luxe buitenplaatsen. Ze hoefden geen vijand meer tegen te houden. De stadhoude
 MORFOLOGIK_RULE_NL_NL | Welshbrug | Op 22 oktober 1944 begon de 53e Welsh Divisie van het Britse leger aan de bevrijding van Den Bosch. De stad werd zwaar beschoten met tienduizenden granaten. Op 
@@ -422,12 +474,26 @@ MORFOLOGIK_RULE_NL_NL | Werenfried | In 726 schonk Karel Martel, een machtige Fr
 MORFOLOGIK_RULE_NL_NL | Werenfried | Wat wilden Werenfried en Ludger?
 MORFOLOGIK_RULE_NL_NL | Werenfried | Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | West-blok | De grens die Europa na 1945 verdeelde in een Oost- en een West-blok.
+MORFOLOGIK_RULE_NL_NL | Westkappelse | Bij Westkapelle sloeg de zee in de vijftiende eeuw steeds meer van de duinen weg. Daarom bouwden de mensen er een zeedijk, die nu ongeveer vijfhonderd jaar oud 
+MORFOLOGIK_RULE_NL_NL | Westkappelse | De Zeeuwse Canon: Westkappelse Zeedijk
+MORFOLOGIK_RULE_NL_NL | Westkappelse | Drie zinnen over het venster Westkappelse Zeedijk. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Westkappelse | Westkappelse Zeedijk
 MORFOLOGIK_RULE_NL_NL | Widukind | In de achtste eeuw hoorde het latere Gelderland bij het rijk van de Franken. Karel de Grote regeerde van 768 tot 814. Zijn grote doel was de verovering en beker
 MORFOLOGIK_RULE_NL_NL | Wildemanshofje | Rijke Alkmaarders stichtten vroeger hofjes: huisjes rond een binnentuin, voor arme ouderen, vaak voor familie of voor mensen met hetzelfde geloof. Het oudste ho
+MORFOLOGIK_RULE_NL_NL | Willibrordusput | De Zeeuwse Canon: Willibrordusput
+MORFOLOGIK_RULE_NL_NL | Willibrordusput | Drie zinnen over het venster Willibrordusput. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Willibrordusput | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
+MORFOLOGIK_RULE_NL_NL | Zeeuwsch | De Zeeuwse Canon: Zeeuwsch Genootschap der Wetenschappen
+MORFOLOGIK_RULE_NL_NL | Zeeuwsch | Drie zinnen over het venster Zeeuwsch Genootschap der Wetenschappen. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Zeeuwsch | In 1769 werd in Vlissingen het Zeeuwsch Genootschap der Wetenschappen opgericht. De leden wilden samen kennis verzamelen en delen, zoals dat in de tijd van de V
+MORFOLOGIK_RULE_NL_NL | Zeeuwsch | Zeeuwsch Genootschap der Wetenschappen
 MORFOLOGIK_RULE_NL_NL | Zesmannen | Roermond kreeg in 1232 stadsrechten. De belangrijke papieren van de stad lagen in een stadskist met drie sloten. Elk slot had een eigen sleutel. Eén was voor he
 MORFOLOGIK_RULE_NL_NL | Zocher | Hoe heet het park dat Zocher langs de singel in Utrecht ontwierp?
 MORFOLOGIK_RULE_NL_NL | Zocher | Zocher ontwierp een park langs mij.
 MORFOLOGIK_RULE_NL_NL | Zocherpark | Na de aanleg van de waterlinie waren de middeleeuwse muren en bastions van Utrecht niet meer nodig. Burgemeester Van Asch van Wijk wilde de stad vernieuwen. Lan
+MORFOLOGIK_RULE_NL_NL | Zoutzieden | De Zeeuwse Canon: Zoutzieden bij Zierikzee
+MORFOLOGIK_RULE_NL_NL | Zoutzieden | Drie zinnen over het venster Zoutzieden bij Zierikzee. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Zoutzieden | Zoutzieden bij Zierikzee
 MORFOLOGIK_RULE_NL_NL | Zuidblaak | Aan de Zuidblaak
 MORFOLOGIK_RULE_NL_NL | Zuidblaak | Johan Vlaanderen Oldenzeel begon met een boekwinkel en verkocht vanaf 1875 ook kunst. Zijn kunsthandel aan de Zuidblaak toonde nieuwe, omstreden kunst. In 1891 
 MORFOLOGIK_RULE_NL_NL | Zuidblaak | Over welk venster uit de Canon van Rotterdam gaat dit? Ik was een kunsthandel aan de Zuidblaak.
@@ -443,6 +509,7 @@ MORFOLOGIK_RULE_NL_NL | cheese | Drie zinnen over het venster Say cheese, say Al
 MORFOLOGIK_RULE_NL_NL | cheese | Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
 MORFOLOGIK_RULE_NL_NL | dt-twijfel | Gebruik bij dt-twijfel een ander werkwoord dat je wel hoort, zoals "lopen": hij loopt, dus hij wordt.
+MORFOLOGIK_RULE_NL_NL | dwarsdeelschuur | Vanaf de zeventiende eeuw werd landbouw steeds belangrijker in Zeeland. Rijke boeren bouwden grote schuren, soms wel 35 tot 50 meter lang. De deuren zaten in de
 MORFOLOGIK_RULE_NL_NL | d’Ansembourg | In 1931 richtte Anton Mussert de NSB op. In 1935 kreeg die partij in Limburg bijna twaalf procent van de stemmen, meer dan in de rest van het land. In de oorlog
 MORFOLOGIK_RULE_NL_NL | d’Ansembourg | Op welk kasteel woonde graaf De Marchant et d’Ansembourg?
 MORFOLOGIK_RULE_NL_NL | enda | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
@@ -492,10 +559,17 @@ MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarspr
 MORFOLOGIK_RULE_NL_NL | oo | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 MORFOLOGIK_RULE_NL_NL | oranjegevoel | Bij het WK voetbal van 1974 trok het Nederlands elftal massa's supporters in het oranje. Sindsdien kleuren straten oranje bij grote toernooien en op Koningsdag.
+MORFOLOGIK_RULE_NL_NL | oranjegezinden | De oranjegezinden
+MORFOLOGIK_RULE_NL_NL | oranjegezinden | Rond 1780 waren er in de Republiek twee groepen. De patriotten wilden meer invloed voor burgers en minder macht voor stadhouder Willem V. De oranjegezinden steu
 MORFOLOGIK_RULE_NL_NL | ou | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
+MORFOLOGIK_RULE_NL_NL | s-Heer | De Zeeuwse Canon: Kerktoren ’s-Heer Arendskerke
+MORFOLOGIK_RULE_NL_NL | s-Heer | De parochie van ’s-Heer Arendskerke ontstond rond 1200, waarschijnlijk door een heer die Arend heette. Ambachtsheren lieten vaak een kerk bouwen. Dat gaf hun me
+MORFOLOGIK_RULE_NL_NL | s-Heer | Drie zinnen over het venster Kerktoren ’s-Heer Arendskerke. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | s-Heer | Kerktoren ’s-Heer Arendskerke
+MORFOLOGIK_RULE_NL_NL | s-Heer | Wat betekent de naam ’s-Heer Arendskerke?
 MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Barbara Disquis
 MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Belgische vluchtelingen
 MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Boeren langs de Maas
@@ -616,6 +690,7 @@ NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Drie zinnen over het venster Vluchten
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Vluchten voor de grote oorlog
+NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Rijke kooplieden uit Middelburg lieten in de achttiende eeuw buitenplaatsen bouwen: grote huizen met een park buiten de stad. Toorenvliedt kreeg rond 1726 zijn 
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Canon van de stad Utrecht: Middeleeuwse kloosters
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse kloosters. Eén zin klopt niet.
 NL_CHECKCASE_MOEDER | Moeder | Barbara Disquis was een buitenechtelijke dochter van keizer Maximiliaan I. In 1497, toen ze vijftien was, werd ze non in het Sint-Geertruiklooster in Den Bosch.
@@ -630,6 +705,10 @@ NL_CHECKCASE_MOEDER | Moeder | In welk jaar kwam de Zoete Moeder terug naar de S
 NL_CHECKCASE_MOEDER | Moeder | Na de verovering van 1629 werd het beeld van de Zoete Moeder in het geheim naar België gesmokkeld. Daar bleef het meer dan tweehonderd jaar. In 1853 kreeg Den B
 NL_CHECKCASE_MOEDER | Moeder | Rond 1220 stond er een kerk in romaanse stijl. In 1350 begon de bouw van de gotische Sint-Jan. Dat duurde zo’n 150 jaar. Rond 1380 werd een houten Mariabeeld ge
 NL_CHECKCASE_MOEDER | Moeder | Wat is de Zoete Moeder?
+NL_CHECKCASE_VAN_DALE | van Dale | De Zeeuwse Canon: Johan Hendrik van Dale
+NL_CHECKCASE_VAN_DALE | van Dale | Drie zinnen over het venster Johan Hendrik van Dale. Eén zin klopt niet.
+NL_CHECKCASE_VAN_DALE | van Dale | Johan Hendrik van Dale
+NL_CHECKCASE_VAN_DALE | van Dale | Johan Hendrik van Dale werd in 1828 in Sluis geboren. Hij werd hoofd van een school en ook stadsarchivaris. Vijf jaar lang werkte hij aan een nieuwe versie van 
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Canon van de stad Utrecht: Industrie langs de Vaartse Rijn
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Drie zinnen over het venster Industrie langs de Vaartse Rijn. Eén zin klopt niet.
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Industrie langs de Vaartse Rijn

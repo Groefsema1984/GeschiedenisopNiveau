@@ -14,8 +14,8 @@ const leeftijdNu = () => (S&&S.klas)?leeftijdVanKlas(S.klas):(opstapStaat().lt||
 const lesVoor = (c,lt) => ['a','b'].includes(lt)?c.les.jong:c.les.oud;
 const doeVoor = (c,lt) => c.doe.filter(([l])=>l.includes(lt)).map(x=>x[1]);
 const vensterVan = (rid,nr) => (REGIO[rid]?REGIO[rid].uitgewerkt:[]).find(c=>c.nr===+nr);
-const regioLink = (r,nr,tekst) => `<a href="${esc(regioUrl(r,nr))}" target="_blank" rel="noopener">${esc(tekst||'Lees dit venster op canonvannederland.nl')}</a>`;
-const bronRegel = (r,c) => `<p class="klein zacht bronregel">Bron: ${esc(r.naam)}, venster ${c.nr} “${esc(c.titel)}”, ${regioLink(r,c.nr,'canonvannederland.nl')}. Les, vragen en opdrachten zijn eigen teksten van Op Niveau.</p>`;
+const regioLink = (r,nr,tekst) => `<a href="${esc(regioUrl(r,nr))}" target="_blank" rel="noopener">${esc(tekst||'Lees dit venster op '+regioSite(r,nr))}</a>`;
+const bronRegel = (r,c) => `<p class="klein zacht bronregel">Bron: ${esc(r.naam)}, venster ${c.nr} “${esc(c.titel)}”, ${regioLink(r,c.nr,regioSite(r,c.nr))}. Les, vragen en opdrachten zijn eigen teksten van Op Niveau.</p>`;
 const leeftijdKeuze = (lt,fn) => `<div class="nivkeuze lkeuze" role="group" aria-label="Leeftijd">${LEEFTIJDEN.map(x=>`<button class="${x.id===lt?'aan':''}" onclick="${fn}('${x.id}')">${esc(x.kort)}</button>`).join('')}</div>`;
 
 // ---------- regio kiezen (provincie, dan canon) ----------
@@ -51,7 +51,7 @@ SCHERMEN.regio=function(p={}){
      ${r.uitgewerkt.length?`<p class="klein zacht">${af} van ${r.uitgewerkt.length} vensters beheerst.</p><button class="knop vol" onclick="startOefen({modus:'regio',regio:'${r.id}'})">Oefen mijn regio</button>`:`<p>Voor deze regio maken we de lessen nog. Je kunt de vensters wel al lezen op ${regioLink(r,0,'canonvannederland.nl')}.</p>`}
      <p class="klein zacht" style="margin-top:12px">${school?'Je school heeft deze regio gekozen.':`<a href="#" onclick="go('regio',{kies:1});return false">Andere regio kiezen</a>`}</p></div>
     ${r.uitgewerkt.length?`<h2 class="sectie">Vensters met les en opdrachten (${r.uitgewerkt.length})</h2><div class="tlvensterlijst">${r.uitgewerkt.slice().sort((a,b)=>a.j-b.j).map(kaart).join('')}</div>`:''}
-    ${overig.length?`<h2 class="sectie">Meer vensters uit deze canon</h2><div class="kaart"><ul class="regiolijst">${overig.map(v=>`<li><span class="zacht klein">${esc(v.periode)}</span> ${regioLink(r,v.nr,v.titel)}</li>`).join('')}</ul><p class="klein zacht">Deze vensters staan op canonvannederland.nl. Lessen en opdrachten volgen.</p></div>`:''}
+    ${overig.length?`<h2 class="sectie">Meer vensters uit deze canon</h2><div class="kaart"><ul class="regiolijst">${overig.map(v=>`<li><span class="zacht klein">${esc(v.periode)}</span> ${regioLink(r,v.nr,v.titel)}</li>`).join('')}</ul><p class="klein zacht">Deze vensters staan op ${esc(regioSite(r,overig[0].nr))}. Lessen en opdrachten volgen.</p></div>`:''}
   </div>${VOET()}`;
 };
 SCHERMEN.regioVenster=function(p){
