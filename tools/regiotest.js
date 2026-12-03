@@ -17,7 +17,7 @@ const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld
     await p.goto(URL+'#opstap'); await p.waitForTimeout(600);
     ok(await p.locator('h1',{hasText:'Beleef de geschiedenis'}).isVisible(),'op stap: opent zonder account via #opstap');
     await p.click('button:has-text("Alkmaar")'); await p.waitForTimeout(150);
-    ok(await p.locator('.tlvenster').count()===14,'op stap: Alkmaar toont 14 plekken');
+    ok(await p.locator('.tlvenster').count()===40,'op stap: Alkmaar toont 40 plekken');
     await p.click('.lkeuze button:has-text("6–8 jaar")'); await p.waitForTimeout(150);
     await p.click('.tlvenster:has-text("De Waag en het Waagplein") button'); await p.waitForTimeout(150);
     const jong=await p.locator('.regioles').innerText();
@@ -51,8 +51,8 @@ const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld
     await p.selectOption('#rgProv','Noord-Holland'); await p.waitForTimeout(100);
     ok(await p.locator('#rgCanon option').count()===25,'leerling: Noord-Holland heeft 25 regiocanons');
     await p.selectOption('#rgCanon','noord-holland/alkmaar'); await p.click('button:has-text("Kiezen")'); await p.waitForTimeout(150);
-    ok(await p.locator('.tlvenster').count()===14,'leerling: 14 vensters met les');
-    ok(await p.locator('.regiolijst a').count()===26,'leerling: de andere 26 vensters linken naar de canonsite');
+    ok(await p.locator('.tlvenster').count()===40,'leerling: alle 40 vensters met les');
+    ok(await p.locator('.regiolijst a').count()===0,'leerling: geen losse links meer: alle vensters uitgewerkt');
     await foto(p,'leerling-regio');
     await p.click('.tlvenster:has-text("Van Alkmaar de victorie") button'); await p.waitForTimeout(150);
     ok(/21 augustus 1573/.test(await p.locator('.regioles').innerText()),'leerling: groep 7 krijgt de uitgebreide les');
@@ -67,7 +67,7 @@ const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld
     ok(await p.evaluate(()=>/^G\.alkmaar\./.test(Q.it.ld)),'leerling: Oefen mijn regio geeft regiovragen');
     ok(/Mijn regio/i.test(await p.locator('.qkop .eyebrow').innerText()),'leerling: vraag staat onder Mijn regio');
     await foto(p,'leerling-vraag');
-    ok(await p.evaluate(()=>LDS.every(l=>!l.regio)&&REGIO_LDS.length===14),'leerling: regioleerdoelen tellen niet mee voor domeinen en toetsen');
+    ok(await p.evaluate(()=>LDS.every(l=>!l.regio)&&REGIO_LDS.length===40),'leerling: regioleerdoelen tellen niet mee voor domeinen en toetsen');
     await p.evaluate(()=>go('tijdvak',{tv:5})); await p.waitForTimeout(100);
     ok(await p.locator('h2:has-text("In Alkmaar")').isVisible(),'leerling: tijdvak 5 toont de vensters uit Alkmaar');
     await p.evaluate(()=>go('werkblad',{regio:'noord-holland/alkmaar',nr:3,lt:'c'})); await p.waitForTimeout(100);
@@ -83,7 +83,7 @@ const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld
     await p.goto(URL); await p.waitForTimeout(600);
     await p.evaluate(()=>{ docentDemo(); DOC.klas=DOC.data.klassen.find(k=>/groep 6/.test(k))||DOC.data.klassen[0]; go('regioDocent') }); await p.waitForTimeout(150);
     await p.selectOption('#rgProv','Noord-Holland'); await p.waitForTimeout(80); await p.selectOption('#rgCanon','noord-holland/alkmaar'); await p.click('button:has-text("Kiezen")'); await p.waitForTimeout(150);
-    ok(await p.locator('button:has-text("Lesbrief en uitje")').count()===14,'docent: per venster een werkblad en een lesbrief');
+    ok(await p.locator('button:has-text("Lesbrief en uitje")').count()===40,'docent: per venster een werkblad en een lesbrief');
     await foto(p,'docent-regio');
     await p.locator('button:has-text("Lesbrief en uitje")').first().click(); await p.waitForTimeout(150);
     ok(await p.locator('.wbblok h3:has-text("Voor de leerkracht")').isVisible()&&await p.locator('.wbantw').isVisible(),'docent: lesbrief met uitje en antwoorden');
