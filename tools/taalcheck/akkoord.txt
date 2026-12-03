@@ -29,6 +29,7 @@ JAREN_APO_80 | jaren '60 | Sociaal-culturele veranderingen en toenemende plurifo
 KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je het verhaal erachter. De vraag komt later in een andere vorm terug, tot je het echt weet.
+MACHTE | motte | Sittard kreeg in 1243 stadsrechten. In de veertiende eeuw kwam er een stadsmuur omheen en werd Sittard een vestingstad van het hertogdom Gulik. Eerder woonden h
 MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -en- | Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (z
 MORFOLOGIK_RULE_NL_NL | -heid | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
@@ -37,6 +38,9 @@ MORFOLOGIK_RULE_NL_NL | -lijk | -ig klinkt als /ug/ (aardig), -lijk klinkt als /
 MORFOLOGIK_RULE_NL_NL | -lijk | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: auto's, pyjama's (met apostrof). Na een stomme e geen apostrof: tafels.
 MORFOLOGIK_RULE_NL_NL | Agnietenklooster | Maria Duijst van Voorhout, vrouwe van Renswoude, liet in 1754 haar vermogen na aan de weeshuizen van Utrecht, Delft en Den Haag. Met het geld moesten slimme wee
+MORFOLOGIK_RULE_NL_NL | Alcuinus | Ik haalde geleerden zoals Alcuinus naar mijn hof.
+MORFOLOGIK_RULE_NL_NL | Alcuinus | Karel de Grote werd in 768 koning van de Franken. In het jaar 800 kroonde de paus hem tot keizer. Zijn hof lag in Aken, waar hij een paleiskapel liet bouwen. Ka
+MORFOLOGIK_RULE_NL_NL | Aldengoor | Karel Lodewijk van Keverberg werd in 1768 geboren en gedoopt in kasteel Aldengoor in Haelen. Onder de Fransen was hij onder meer burgemeester van Haelen en best
 MORFOLOGIK_RULE_NL_NL | Alfger | Al in de vroege middeleeuwen lagen er dorpen op de zandruggen bij de Maas en de Dieze: Empel, Engelen, Orthen en Rosmalen. Rond 815 schonk een rijke man, Alfger
 MORFOLOGIK_RULE_NL_NL | Alkmaarderhout | In 1954 werd in Nederland betaald voetbal toegestaan. Alkmaar ’54 speelde op 14 augustus 1954 de allereerste profwedstrijd van Nederland en won met 3-0 van Venl
 MORFOLOGIK_RULE_NL_NL | Alkmaarderhout | Naar welke dieren kun je kijken in de Alkmaarderhout?
@@ -45,6 +49,9 @@ MORFOLOGIK_RULE_NL_NL | Alkmaarsche | Cornelis Willem Bruinvis (1829–1922) was
 MORFOLOGIK_RULE_NL_NL | Alkmaarsche | Hoofdredacteur van de Alkmaarsche Courant
 MORFOLOGIK_RULE_NL_NL | Allecmere | Over welk venster uit de Canon van Alkmaar gaat dit? In oude teksten heette ik Allecmere.
 MORFOLOGIK_RULE_NL_NL | Allecmere | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
+MORFOLOGIK_RULE_NL_NL | Amelberga | Hoe vaak wordt de schrijn van Amelberga rondgedragen?
+MORFOLOGIK_RULE_NL_NL | Amelberga | In 714 schonken Pepijn II en zijn vrouw Plectrudis een landgoed bij Susteren aan de monnik Willibrord. Daar kwamen een kerk en een klooster. Het is de eerste ab
+MORFOLOGIK_RULE_NL_NL | Amelberga | Later woonden hier vrouwen, zoals abdis Amelberga.
 MORFOLOGIK_RULE_NL_NL | Arentsz | Canon van Alkmaar: Jan Arentsz. en Cornelis Cooltuyn
 MORFOLOGIK_RULE_NL_NL | Arentsz | Drie zinnen over het venster Jan Arentsz. en Cornelis Cooltuyn. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Arentsz | In de zestiende eeuw wilden steeds meer mensen de kerk hervormen. Cornelis Cooltuyn was een priester die kritiek had op de kerk van Rome. Hij moest vluchten en 
@@ -53,11 +60,21 @@ MORFOLOGIK_RULE_NL_NL | Arentsz | Jan Arentsz roept in Alkmaar een synode bijeen
 MORFOLOGIK_RULE_NL_NL | Arentsz | Jan Arentsz roept in Alkmaar een synode bijeen om de kerk in Holland te hervormen.
 MORFOLOGIK_RULE_NL_NL | Arentsz | Jan Arentsz. en Cornelis Cooltuyn
 MORFOLOGIK_RULE_NL_NL | Arentsz | Wat werd Jan Arentsz na 1572?
+MORFOLOGIK_RULE_NL_NL | Arnt | Aan het eind van de middeleeuwen werkten in het Maasland knappe beeldsnijders. Ze maakten houten beelden en altaren voor kerken. Meester Arnt werkte vooral in K
 MORFOLOGIK_RULE_NL_NL | Arrahma | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
 MORFOLOGIK_RULE_NL_NL | Bataafsch | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
 MORFOLOGIK_RULE_NL_NL | Bayle | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
 MORFOLOGIK_RULE_NL_NL | Bayle | Waarvoor pleitte Bayle?
 MORFOLOGIK_RULE_NL_NL | Bayle | Welke Franse denker zag Bayle als voorloper?
+MORFOLOGIK_RULE_NL_NL | Beerenbrouck | De Nieuwe Canon van Limburg: Mathilde Haan en Charles Ruijs de Beerenbrouck
+MORFOLOGIK_RULE_NL_NL | Beerenbrouck | Drie zinnen over het venster Mathilde Haan en Charles Ruijs de Beerenbrouck. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Beerenbrouck | Mathilde Haan en Charles Ruijs de Beerenbrouck
+MORFOLOGIK_RULE_NL_NL | Beerenbrouck | Sinds 1917 mochten vrouwen gekozen worden, en vanaf 1919 mochten ze ook zelf stemmen. In 1919 werd de apotheker Mathilde Haan het eerste vrouwelijke lid van de 
+MORFOLOGIK_RULE_NL_NL | Beerenbrouck | Wat werd Ruijs de Beerenbrouck in 1918?
+MORFOLOGIK_RULE_NL_NL | Belvédère-groeve | Bij welke stad ligt de Belvédère-groeve?
+MORFOLOGIK_RULE_NL_NL | Belvédère-groeve | In een groeve bij Maastricht, de Belvédère-groeve, vonden onderzoekers in 1980 op acht meter diepte een mes van vuursteen. De meeste vondsten daar zijn ongeveer
+MORFOLOGIK_RULE_NL_NL | Belvédère-mes | De Nieuwe Canon van Limburg: Het Belvédère-mes
+MORFOLOGIK_RULE_NL_NL | Belvédère-mes | Het Belvédère-mes
 MORFOLOGIK_RULE_NL_NL | Bertken | Bertken werd rond 1426 geboren als buitenechtelijke dochter van een hoge geestelijke. Ze kreeg een goede opleiding, wat bijzonder was voor een meisje. Rond 1457
 MORFOLOGIK_RULE_NL_NL | Bible | De Bible Belt
 MORFOLOGIK_RULE_NL_NL | Bible | De Gelderse canon: De Bible Belt
@@ -80,6 +97,8 @@ MORFOLOGIK_RULE_NL_NL | Catharijnepoort | Na de aanleg van de waterlinie waren d
 MORFOLOGIK_RULE_NL_NL | Citadellaan | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
 MORFOLOGIK_RULE_NL_NL | Contact© | Geschiedenis op NiveauDe tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.Contact© 2026 Op Niveau · Alle rechten voorb
 MORFOLOGIK_RULE_NL_NL | Coopstad | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
+MORFOLOGIK_RULE_NL_NL | Coriovallum | Heerlen heette in de Romeinse tijd Coriovallum. Tussen 63 en 73 na Christus bouwden de Romeinen er een badhuis voor soldaten en burgers. Je kon er baden in koud
+MORFOLOGIK_RULE_NL_NL | Coriovallum | Over welk venster uit De Nieuwe Canon van Limburg gaat dit? Ik werd gebouwd voor soldaten en burgers van Coriovallum.
 MORFOLOGIK_RULE_NL_NL | Demka | Canon van de stad Utrecht: Demka
 MORFOLOGIK_RULE_NL_NL | Demka | Drie zinnen over het venster Demka. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Demka | Fabrieken als Demka en Werkspoor zochten werknemers in het buitenland.
@@ -101,6 +120,15 @@ MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Na de Opstand mochten katholieken hun ge
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Van de Dominicuskerk staat nu alleen nog een toren.
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Wat gebeurde er in 1985 met de Dominicuskerk?
 MORFOLOGIK_RULE_NL_NL | Drakestein | Bosch van Drakestein, via zijn testament
+MORFOLOGIK_RULE_NL_NL | Eburonen | De Eburonen
+MORFOLOGIK_RULE_NL_NL | Eburonen | Een schat met munten van de Eburonen (50 voor Christus).
+MORFOLOGIK_RULE_NL_NL | Eburonen | Een schat met munten van de Eburonen (50 voor Christus). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Eburonen | Een schat met munten van de Eburonen.
+MORFOLOGIK_RULE_NL_NL | Eburonen | Hoe heette de leider van de Eburonen die een Romeins leger versloeg?
+MORFOLOGIK_RULE_NL_NL | Eburonen | In 2008 vonden hobbyzoekers met een metaaldetector munten op een akker in Amby, een wijk van Maastricht. Uiteindelijk kwamen er ongeveer 120 munten van goud en 
+MORFOLOGIK_RULE_NL_NL | Eburonen | Mijn munten horen bij de Eburonen, een volk dat tegen de Romeinen vocht.
+MORFOLOGIK_RULE_NL_NL | Eburonen | Wie schreef over de Eburonen?
+MORFOLOGIK_RULE_NL_NL | Eneasroman | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij voor mensen in Maastricht de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor g
 MORFOLOGIK_RULE_NL_NL | Enric | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
 MORFOLOGIK_RULE_NL_NL | Ermgard | De eerste graaf die zich ‘van Gelre’ noemde, was Gerard de Lange. Hij overleed in 1129. Volgens een oude kroniek kwam zijn familie uit Vlaanderen. In de twaalfd
 MORFOLOGIK_RULE_NL_NL | Esaias | In de zestiende eeuw volgden sommige Rotterdammers een nieuw geloof: dat van de wederdopers. Zij doopten alleen volwassenen. Het geloof was verboden en vanaf 15
@@ -172,6 +200,9 @@ MORFOLOGIK_RULE_NL_NL | Lauernesse | Truitje Bosboom-Toussaint schrijft Het Huis
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Truitje Bosboom-Toussaint schrijft Het Huis Lauernesse.
 MORFOLOGIK_RULE_NL_NL | Leijndie | Mijn kapitein heette Leijndie Smit.
 MORFOLOGIK_RULE_NL_NL | Leijndie | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
+MORFOLOGIK_RULE_NL_NL | Lindanus | In 1559 werd het bisdom Roermond opgericht. Een bisdom is een gebied met kerken onder één bisschop. De eerste bisschop, Wilhelmus Lindanus, kwam in 1569 naar Ro
+MORFOLOGIK_RULE_NL_NL | Lindanus | Mijn eerste bisschop heette Lindanus.
+MORFOLOGIK_RULE_NL_NL | Lindanus | Wat wilde Lindanus?
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Canon van Rotterdam: Lloydkade
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Drie zinnen over het venster Lloydkade. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Ludger | De Gelderse canon: Werenfried en Ludger
@@ -187,12 +218,15 @@ MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Mathenesser | In welke straat in Rotterdam zat de familie Ulreich ondergedoken? De Mathenesser…
 MORFOLOGIK_RULE_NL_NL | Michaëlskapel | In januari 1730 vertelde de koster van de Domtoren dat hij twee mannen samen had betrapt in de Michaëlskapel van de toren. Het werd het begin van de grootste ve
 MORFOLOGIK_RULE_NL_NL | Miralles | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
+MORFOLOGIK_RULE_NL_NL | Monulfus | Bisschop Monulfus
+MORFOLOGIK_RULE_NL_NL | Monulfus | Volgens oude verhalen was Servatius in de vierde eeuw bisschop van Tongeren en vertrok hij naar Maastricht. Hij werd begraven op een oud Romeins grafveld buiten
 MORFOLOGIK_RULE_NL_NL | Murmellius | Canon van Alkmaar: De school van Murmellius
 MORFOLOGIK_RULE_NL_NL | Murmellius | De geleerde Murmellius wordt rector van de Latijnse school in Alkmaar (1513).
 MORFOLOGIK_RULE_NL_NL | Murmellius | De geleerde Murmellius wordt rector van de Latijnse school in Alkmaar (1513). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Murmellius | De geleerde Murmellius wordt rector van de Latijnse school in Alkmaar.
 MORFOLOGIK_RULE_NL_NL | Murmellius | De school van Murmellius
 MORFOLOGIK_RULE_NL_NL | Murmellius | Drie zinnen over het venster De school van Murmellius. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Murmellius | Hoe heet het bekende schoolboek van Murmellius?
 MORFOLOGIK_RULE_NL_NL | Murmellius | In 1513 kwam de geleerde Johannes Murmellius uit Münster naar Alkmaar om rector te worden van de Latijnse school. Hij was een humanist: hij vond dat leerlingen 
 MORFOLOGIK_RULE_NL_NL | Murmellius | Johannes Murmellius
 MORFOLOGIK_RULE_NL_NL | Murmellius | Waarom vertrok Murmellius in 1517?
@@ -211,6 +245,8 @@ MORFOLOGIK_RULE_NL_NL | Oudaen | Een van mij heet Oudaen en staat er nog.
 MORFOLOGIK_RULE_NL_NL | Oudaen | Tot in de twaalfde eeuw waren de meeste huizen in Utrecht van hout. Aan het eind van die eeuw werd baksteen betaalbaarder. Rijke families bouwden toen stenen hu
 MORFOLOGIK_RULE_NL_NL | Oudorperpolder | De graven van Holland voerden lange tijd oorlog tegen de West-Friezen, die ten noorden van Alkmaar woonden. Rond 1254 bouwde graaf Willem II kasteel Torenburg, 
 MORFOLOGIK_RULE_NL_NL | Oudorperpolder | Van welke twee kastelen kun je in de Oudorperpolder nog de fundamenten zien?
+MORFOLOGIK_RULE_NL_NL | Overkwartier | In 1701 begon een lange oorlog om de troon van Spanje. Die eindigde in 1713 met de Vrede van Utrecht. Daarna werd het Gelderse Overkwartier, met steden als Roer
+MORFOLOGIK_RULE_NL_NL | Overkwartier | In hoeveel stukken werd het Gelderse Overkwartier verdeeld?
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | De Gelderse canon: Het Pannerdensch Kanaal
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | Drie zinnen over het venster Het Pannerdensch Kanaal. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal
@@ -221,6 +257,8 @@ MORFOLOGIK_RULE_NL_NL | Pannerdensch | In de zeventiende eeuw splitste de Rijn z
 MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1039 stierf keizer Koenraad II in Utrecht. Zijn ingewanden werden in de Dom begraven. Zijn zoon, keizer Hendrik III, gaf de Utrechtse kerk daarna veel land. 
 MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1050 verhuisde de Paulusabdij naar Utrecht. Daarna kwamen er steeds meer kloosters, zoals het klooster van Sint-Catharina en het nonnenklooster Oudwijk. Vana
 MORFOLOGIK_RULE_NL_NL | Paushuize | Adriaan Florisz werd in 1459 in Utrecht geboren als zoon van een timmerman. Hij studeerde en werd hoogleraar in Leuven. Vanaf 1507 was hij de leraar van de jong
+MORFOLOGIK_RULE_NL_NL | Petruskerk | De Petruskerk
+MORFOLOGIK_RULE_NL_NL | Petruskerk | In Sittard was al in 1299 een Latijnse school bij de Petruskerk. Jongens leerden er lezen, schrijven, rekenen, godsdienst en vooral Latijn, de taal van de kerk 
 MORFOLOGIK_RULE_NL_NL | Physica | Canon van Alkmaar: Physica en het Nut
 MORFOLOGIK_RULE_NL_NL | Physica | Drie zinnen over het venster Physica en het Nut. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Physica | In de verlichting vonden mensen dat je met je verstand en met proeven de wereld kon begrijpen. In 1782 richtten twaalf Alkmaarders het genootschap Physica op. Z
@@ -230,8 +268,13 @@ MORFOLOGIK_RULE_NL_NL | Physica | Twaalf Alkmaarders richten het genootschap Phy
 MORFOLOGIK_RULE_NL_NL | Physica | Twaalf Alkmaarders richten het genootschap Physica op.
 MORFOLOGIK_RULE_NL_NL | Physica | Wat stond er op het dak van het huis van Physica?
 MORFOLOGIK_RULE_NL_NL | Pieterskerkhof | Hoe heet de kerk aan het Pieterskerkhof die bij het kerkenkruis hoort?
+MORFOLOGIK_RULE_NL_NL | Pithecanthropus | Eugène Dubois werd in 1858 in Eijsden geboren en ging in Roermond naar school. Hij werd arts, maar wilde vooral weten hoe de mens is ontstaan. Hij reisde naar J
+MORFOLOGIK_RULE_NL_NL | Plectrudis | In 714 schonken Pepijn II en zijn vrouw Plectrudis een landgoed bij Susteren aan de monnik Willibrord. Daar kwamen een kerk en een klooster. Het is de eerste ab
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Ik kwam uit een Portugees-joodse familie in Amsterdam.
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Typ de naam. Ik kwam uit een Portugees-joodse familie in Amsterdam.
+MORFOLOGIK_RULE_NL_NL | Puerorum | Joannes Murmellius werd in 1480 in Roermond geboren. Hij studeerde in Deventer en Keulen. Hij was een humanist: iemand die de oude Griekse en Latijnse schrijver
+MORFOLOGIK_RULE_NL_NL | Puerorum | Mijn bekendste schoolboek heet Pappa Puerorum.
+MORFOLOGIK_RULE_NL_NL | Puerorum | Pappa Puerorum
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod verwoestte mijn kerk.
 MORFOLOGIK_RULE_NL_NL | Radbod | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
@@ -246,12 +289,19 @@ MORFOLOGIK_RULE_NL_NL | Riebeeck | Jan van Riebeeck uit Culemborg sticht een pos
 MORFOLOGIK_RULE_NL_NL | Riebeeck | Van Riebeeck en Van Rensselaer
 MORFOLOGIK_RULE_NL_NL | Riebeeck | Welke handelscompagnie stuurde Jan van Riebeeck naar de Kaap? (drie letters)
 MORFOLOGIK_RULE_NL_NL | Roentgen | Een Duitse marineofficier, Roentgen, richtte mij op.
+MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat (1104).
+MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat (1104). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat.
+MORFOLOGIK_RULE_NL_NL | Rolduc | Daar ontstond de abdij Rolduc.
+MORFOLOGIK_RULE_NL_NL | Rolduc | Tussen ongeveer 1000 en 1300 werden in Limburg veel bossen en woeste gronden ontgonnen. Zo kwam er meer akkerland, en er ontstond een netwerk van dorpen en sted
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Canon van Rotterdam: Rotterdamgevoel
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Drie zinnen over het venster Rotterdamgevoel. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Rotterdam is altijd gebouwd door nieuwkomers. Rond 1900 kwamen veel mensen uit Zeeland en Brabant in de haven werken. Ze woonden op Zuid. Later kwamen er Kaapve
 MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Ik begon in 1868 een eigen blad: De Rotterdamsche Lantaren.
 MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Volgens de grondwet van 1848 mochten alleen mannen stemmen die genoeg belasting betaalden. Schoolmeester Goose van der Voo vond dat alle mannen en vrouwen moest
 MORFOLOGIK_RULE_NL_NL | Salvatorkerk | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
+MORFOLOGIK_RULE_NL_NL | Sanderbout | Bij mij hoort het fort Sanderbout.
+MORFOLOGIK_RULE_NL_NL | Sanderbout | Sittard kreeg in 1243 stadsrechten. In de veertiende eeuw kwam er een stadsmuur omheen en werd Sittard een vestingstad van het hertogdom Gulik. Eerder woonden h
 MORFOLOGIK_RULE_NL_NL | Schenkenschans | De Liemers, met plaatsen als Zevenaar, Duiven, Huissen en Wehl, en dorpen als Lobith en Kekerdom, hoorden eeuwenlang bij het hertogdom Kleef en later bij Pruise
 MORFOLOGIK_RULE_NL_NL | Schenkenschans | De vesting Schenkenschans en een stuk land
 MORFOLOGIK_RULE_NL_NL | Schenkenschans | In de zeventiende eeuw splitste de Rijn zich bij het grensfort Schenkenschans. Het meeste water stroomde de Waal in. De Nederrijn en de IJssel verzandden. Dat w
@@ -273,6 +323,19 @@ MORFOLOGIK_RULE_NL_NL | Schovenhorst | In de negentiende eeuw wilde men de woest
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
+MORFOLOGIK_RULE_NL_NL | Servaaskerk | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij voor mensen in Maastricht de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor g
+MORFOLOGIK_RULE_NL_NL | Servaaslegende | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij voor mensen in Maastricht de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor g
+MORFOLOGIK_RULE_NL_NL | Servaaslegende | Rond welk jaar schreef Hendrik van Veldeke de Servaaslegende?
+MORFOLOGIK_RULE_NL_NL | Servaaslegende | Volgens oude verhalen was Servatius in de vierde eeuw bisschop van Tongeren en vertrok hij naar Maastricht. Hij werd begraven op een oud Romeins grafveld buiten
+MORFOLOGIK_RULE_NL_NL | Settela | De Nieuwe Canon van Limburg: Edith Stein en Settela Steinbach
+MORFOLOGIK_RULE_NL_NL | Settela | De nazi’s vervolgden in de Tweede Wereldoorlog Joden, Sinti en Roma. Edith Stein was Joods geboren en werd later non. Vanaf 1938 woonde ze in het klooster in Ec
+MORFOLOGIK_RULE_NL_NL | Settela | Drie zinnen over het venster Edith Stein en Settela Steinbach. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Settela | Edith Stein en Settela Steinbach
+MORFOLOGIK_RULE_NL_NL | Settela | Edith Stein en Settela Steinbach worden vermoord (1942).
+MORFOLOGIK_RULE_NL_NL | Settela | Edith Stein en Settela Steinbach worden vermoord (1942). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Settela | Edith Stein en Settela Steinbach worden vermoord.
+MORFOLOGIK_RULE_NL_NL | Settela | Settela was een meisje van de Sinti uit Buchten.
+MORFOLOGIK_RULE_NL_NL | Settela | Uit welk dorp kwam Settela Steinbach?
 MORFOLOGIK_RULE_NL_NL | Sonoy | Cornelis Willem Bruinvis (1829–1922) was apotheker en werd in 1874 hoofdredacteur van de Alkmaarsche Courant. Hij schreef meer dan driehonderd artikelen en boek
 MORFOLOGIK_RULE_NL_NL | Sonoy | Dankzij mij werd de toren van het Hof van Sonoy niet afgebroken.
 MORFOLOGIK_RULE_NL_NL | Sonoy | De toren van het Hof van Sonoy
@@ -282,6 +345,8 @@ MORFOLOGIK_RULE_NL_NL | Sphaera | Canon van Rotterdam: De Leidse Sphaera
 MORFOLOGIK_RULE_NL_NL | Sphaera | De Leidse Sphaera
 MORFOLOGIK_RULE_NL_NL | Sphaera | Drie zinnen over het venster De Leidse Sphaera. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Sphaera | Waar staat de Sphaera nu?
+MORFOLOGIK_RULE_NL_NL | Steffeswert | Aan het eind van de middeleeuwen werkten in het Maasland knappe beeldsnijders. Ze maakten houten beelden en altaren voor kerken. Meester Arnt werkte vooral in K
+MORFOLOGIK_RULE_NL_NL | Steffeswert | In welke stad werkte Jan van Steffeswert?
 MORFOLOGIK_RULE_NL_NL | Stichtse | Bisschop en Staten sluiten de Stichtse Landbrief (1375).
 MORFOLOGIK_RULE_NL_NL | Stichtse | Bisschop en Staten sluiten de Stichtse Landbrief (1375). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Stichtse | Bisschop en Staten sluiten de Stichtse Landbrief.
@@ -300,6 +365,15 @@ MORFOLOGIK_RULE_NL_NL | Trijn | In 1528 kreeg keizer Karel V de macht over Utrec
 MORFOLOGIK_RULE_NL_NL | Trijn | Wie leidde volgens het verhaal de sloop van Vredenburg? Trijn van …
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | Valkhofburcht | Sinds 1793 was de Republiek in oorlog met Frankrijk. In oktober 1794 veroverden de Fransen Den Bosch, geholpen door de patriot Herman Willem Daendels uit Hattem
+MORFOLOGIK_RULE_NL_NL | Veldeke | De Nieuwe Canon van Limburg: Hendrik van Veldeke
+MORFOLOGIK_RULE_NL_NL | Veldeke | Drie zinnen over het venster Hendrik van Veldeke. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke
+MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij voor mensen in Maastricht de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor g
+MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke schrijft over Servatius (1170).
+MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke schrijft over Servatius (1170). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke schrijft over Servatius.
+MORFOLOGIK_RULE_NL_NL | Veldeke | Rond welk jaar schreef Hendrik van Veldeke de Servaaslegende?
+MORFOLOGIK_RULE_NL_NL | Veldeke | Volgens oude verhalen was Servatius in de vierde eeuw bisschop van Tongeren en vertrok hij naar Maastricht. Hij werd begraven op een oud Romeins grafveld buiten
 MORFOLOGIK_RULE_NL_NL | Velox | DOS, Elinkwijk en Velox
 MORFOLOGIK_RULE_NL_NL | Velox | In de jaren dertig was er een economische crisis en waren veel mensen werkloos. Om hen werk te geven, werd Stadion Galgenwaard gebouwd: werkverschaffing. Op 21 
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | In de verlichting vonden mensen dat je met je verstand en met proeven de wereld kon begrijpen. In 1782 richtten twaalf Alkmaarders het genootschap Physica op. Z
@@ -350,6 +424,7 @@ MORFOLOGIK_RULE_NL_NL | Werenfried | Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | West-blok | De grens die Europa na 1945 verdeelde in een Oost- en een West-blok.
 MORFOLOGIK_RULE_NL_NL | Widukind | In de achtste eeuw hoorde het latere Gelderland bij het rijk van de Franken. Karel de Grote regeerde van 768 tot 814. Zijn grote doel was de verovering en beker
 MORFOLOGIK_RULE_NL_NL | Wildemanshofje | Rijke Alkmaarders stichtten vroeger hofjes: huisjes rond een binnentuin, voor arme ouderen, vaak voor familie of voor mensen met hetzelfde geloof. Het oudste ho
+MORFOLOGIK_RULE_NL_NL | Zesmannen | Roermond kreeg in 1232 stadsrechten. De belangrijke papieren van de stad lagen in een stadskist met drie sloten. Elk slot had een eigen sleutel. Eén was voor he
 MORFOLOGIK_RULE_NL_NL | Zocher | Hoe heet het park dat Zocher langs de singel in Utrecht ontwierp?
 MORFOLOGIK_RULE_NL_NL | Zocher | Zocher ontwierp een park langs mij.
 MORFOLOGIK_RULE_NL_NL | Zocherpark | Na de aanleg van de waterlinie waren de middeleeuwse muren en bastions van Utrecht niet meer nodig. Burgemeester Van Asch van Wijk wilde de stad vernieuwen. Lan
@@ -368,7 +443,12 @@ MORFOLOGIK_RULE_NL_NL | cheese | Drie zinnen over het venster Say cheese, say Al
 MORFOLOGIK_RULE_NL_NL | cheese | Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
 MORFOLOGIK_RULE_NL_NL | dt-twijfel | Gebruik bij dt-twijfel een ander werkwoord dat je wel hoort, zoals "lopen": hij loopt, dus hij wordt.
+MORFOLOGIK_RULE_NL_NL | d’Ansembourg | In 1931 richtte Anton Mussert de NSB op. In 1935 kreeg die partij in Limburg bijna twaalf procent van de stemmen, meer dan in de rest van het land. In de oorlog
+MORFOLOGIK_RULE_NL_NL | d’Ansembourg | Op welk kasteel woonde graaf De Marchant et d’Ansembourg?
 MORFOLOGIK_RULE_NL_NL | enda | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | erectus | Eugène Dubois werd in 1858 in Eijsden geboren en ging in Roermond naar school. Hij werd arts, maar wilde vooral weten hoe de mens is ontstaan. Hij reisde naar J
+MORFOLOGIK_RULE_NL_NL | et | In 1931 richtte Anton Mussert de NSB op. In 1935 kreeg die partij in Limburg bijna twaalf procent van de stemmen, meer dan in de rest van het land. In de oorlog
+MORFOLOGIK_RULE_NL_NL | et | Op welk kasteel woonde graaf De Marchant et d’Ansembourg?
 MORFOLOGIK_RULE_NL_NL | eu | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | geoefendkomt | venster beheerstmee bezignog niet geoefendkomt op een hoger niveau
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
@@ -574,6 +654,9 @@ PUNT_UITR | .? | In welke eeuw ligt het jaar 768 v.Chr.?
 PUNT_UITR | .? | Wat betekent v.Chr.?
 PUNT_UITR | .? | Welk tijdvak loopt tot 3000 v.Chr.?
 PUNT_UITR | .? | Welk tijdvak loopt tot 3000 v.Chr.? Typ de naam of het nummer van het tijdvak.
+SINT_X | Sint Cecilia | De Nieuwe Canon van Limburg: Harmonie Sint Cecilia uit Mheer
+SINT_X | Sint Cecilia | Drie zinnen over het venster Harmonie Sint Cecilia uit Mheer. Eén zin klopt niet.
+SINT_X | Sint Cecilia | Harmonie Sint Cecilia uit Mheer
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 T | t | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
