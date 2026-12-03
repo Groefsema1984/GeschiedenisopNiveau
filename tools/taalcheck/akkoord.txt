@@ -1,0 +1,155 @@
+# Goedgekeurde taalcheck-meldingen: nagekeken, geen fout (bijv. eigennaam, vakterm of bewust foute zin in een oefening).
+# Elke regel: regel | gemarkeerd woord | tekst
+AFKO_PUNT | nr | Groep 3 nr 3
+DER | der | Bij de tijd van pruiken en revoluties horen begrippen als abolitionisme, grondrechten, scheiding der machten. Ken je de betekenis, dan begrijp je de verhalen en
+DER | der | Jeroen Bosch schildert De tuin der lusten
+DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. Aletta Jacobs gaat als eerste vrouw naar de universiteit in 1871. Hoeveel jaar zit daartussen?
+DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. Christiaan Huygens vindt het slingeruurwerk uit in 1656. Hoeveel jaar zit daartussen?
+DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. De Beemster wordt drooggemalen in 1612. Hoeveel jaar zit daartussen?
+DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. De eerste verhaaltjes van Jip en Janneke verschijnen in 1952. Hoeveel jaar zit daartussen?
+DER | der | Karel de Grote wordt tot keizer gekroond in 800. Jeroen Bosch schildert De tuin der lusten in 1500. Hoeveel jaar zit daartussen?
+DER | der | Maria van Bourgondië tekent het Groot Privilege in 1477. Jeroen Bosch schildert De tuin der lusten in 1500. Hoeveel jaar zit daartussen?
+DER | der | Mijn bekendste schilderij heet De tuin der lusten.
+DE_IPV_HET | de | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
+DE_IPV_HET | de | Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).
+DE_LEESTEKEN | de, | Een woord voor een mens, dier, ding of begrip. Je kunt er de, het of een voor zetten.
+DE_LEESTEKEN | de, | Lidwoorden: de, het, een. Voornaamwoorden: ik, jij, mijn, die, dat, deze.
+DUBBEL_WOORD | puntje puntje | puntje puntje puntje
+EE | ee | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
+EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
+HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
+HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
+IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
+IN_DE_RIJ | stonden werklozen in de rij voor | In de jaren dertig stonden werklozen in de rij voor steun.
+JAREN_APO_80 | jaren '60 | Sociaal-culturele veranderingen en toenemende pluriformiteit vanaf de jaren '60
+JAREN_APO_80 | jaren '60 | Sociaal-culturele veranderingen en toenemende pluriformiteit vanaf de jaren '60.
+KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.
+LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
+LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je het verhaal erachter. De vraag komt later in een andere vorm terug, tot je het echt weet.
+MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
+MORFOLOGIK_RULE_NL_NL | -en- | Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (z
+MORFOLOGIK_RULE_NL_NL | -heid | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
+MORFOLOGIK_RULE_NL_NL | -ig | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
+MORFOLOGIK_RULE_NL_NL | -lijk | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
+MORFOLOGIK_RULE_NL_NL | -lijk | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
+MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: auto's, pyjama's (met apostrof). Na een stomme e geen apostrof: tafels.
+MORFOLOGIK_RULE_NL_NL | Contact© | Geschiedenis op NiveauDe tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.Contact© 2026 Op Niveau · Alle rechten voorb
+MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
+MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
+MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
+MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
+MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
+MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
+MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
+MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
+MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Ik kwam uit een Portugees-joodse familie in Amsterdam.
+MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Typ de naam. Ik kwam uit een Portugees-joodse familie in Amsterdam.
+MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
+MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
+MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
+MORFOLOGIK_RULE_NL_NL | Sovjet-affiche | Een Sovjet-affiche uit 1935 toont een glimlachende Stalin tussen blije arbeiders voor een nieuwe fabriek.
+MORFOLOGIK_RULE_NL_NL | Tijdflits | Tijdflits · 2 minutenEeuwen, tijdvakken en bronnen, vlot en foutloos 3›
+MORFOLOGIK_RULE_NL_NL | Tijdflits | Tip: doe de Tijdflits aan het begin van de les. Een tijdlijn in je hoofd helpt je bij elk nieuw onderwerp.
+MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
+MORFOLOGIK_RULE_NL_NL | West-blok | De grens die Europa na 1945 verdeelde in een Oost- en een West-blok.
+MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
+MORFOLOGIK_RULE_NL_NL | bak-ker | Een stukje van een woord dat je in één keer zegt: ba-naan, bak-ker.
+MORFOLOGIK_RULE_NL_NL | bee | Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.
+MORFOLOGIK_RULE_NL_NL | beheerstmee | venster beheerstmee bezignog niet geoefendkomt op een hoger niveau
+MORFOLOGIK_RULE_NL_NL | bezignog | venster beheerstmee bezignog niet geoefendkomt op een hoger niveau
+MORFOLOGIK_RULE_NL_NL | ch | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
+MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
+MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
+MORFOLOGIK_RULE_NL_NL | dt-twijfel | Gebruik bij dt-twijfel een ander werkwoord dat je wel hoort, zoals "lopen": hij loopt, dus hij wordt.
+MORFOLOGIK_RULE_NL_NL | enda | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | eu | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
+MORFOLOGIK_RULE_NL_NL | geoefendkomt | venster beheerstmee bezignog niet geoefendkomt op een hoger niveau
+MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
+MORFOLOGIK_RULE_NL_NL | hagunnan | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | hagunnan | Wat betekent "Hebban olla vogala nestas hagunnan"?
+MORFOLOGIK_RULE_NL_NL | hinase | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
+MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
+MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
+MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
+MORFOLOGIK_RULE_NL_NL | koopman-koning | Ik liet zoveel kanalen graven dat ik de koopman-koning werd genoemd.
+MORFOLOGIK_RULE_NL_NL | koopman-koning | Willem I werd in 1815 de eerste koning van het Verenigd Koninkrijk der Nederlanden, met België erbij. Hij liet kanalen, wegen en fabrieken aanleggen en heette d
+MORFOLOGIK_RULE_NL_NL | ma-nen | Klap het woord in klankgroepen. Eindigt de klankgroep op een korte klank, dan komt er een medeklinker bij (bak-ken). Eindigt hij op een lange klank, dan één kli
+MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.
+MORFOLOGIK_RULE_NL_NL | nestas | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | nestas | Wat betekent "Hebban olla vogala nestas hagunnan"?
+MORFOLOGIK_RULE_NL_NL | oefenvoortgang | Je huidige niveau wordt vervangen door de uitslag van deze toets. Je oefenvoortgang blijft bewaard.
+MORFOLOGIK_RULE_NL_NL | olla | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | olla | Canonvenster 6: Hebban olla vogala
+MORFOLOGIK_RULE_NL_NL | olla | Drie zinnen over Hebban olla vogala. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala"
+MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" in 1100. De Opstand tegen de Spaanse koning begint in 1568. Hoeveel jaar zit daartussen?
+MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Handelssteden zoals Deventer en Kampen werken samen in de Hanze in 1356. Hoeveel jaar zit daartussen?
+MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Maria van Bourgondië tekent het Groot Privilege in 1477. Hoeveel jaar zit daartussen?
+MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Willem van Oranje wordt vermoord in Delft in 1584. Hoeveel jaar zit daartussen?
+MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala
+MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala? Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | olla | In welke grote periode hoort Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | olla | Wat betekent "Hebban olla vogala nestas hagunnan"?
+MORFOLOGIK_RULE_NL_NL | olla | Welke jaartallen horen bij Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | olla | Wie of wat was Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
+MORFOLOGIK_RULE_NL_NL | oo | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
+MORFOLOGIK_RULE_NL_NL | oranjegevoel | Bij het WK voetbal van 1974 trok het Nederlands elftal massa's supporters in het oranje. Sindsdien kleuren straten oranje bij grote toernooien en op Koningsdag.
+MORFOLOGIK_RULE_NL_NL | ou | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
+MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
+MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
+MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
+MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
+MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
+MORFOLOGIK_RULE_NL_NL | thu | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
+MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
+MORFOLOGIK_RULE_NL_NL | uu | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+MORFOLOGIK_RULE_NL_NL | vogala | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | vogala | Canonvenster 6: Hebban olla vogala
+MORFOLOGIK_RULE_NL_NL | vogala | Drie zinnen over Hebban olla vogala. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala"
+MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala" in 1100. De Opstand tegen de Spaanse koning begint in 1568. Hoeveel jaar zit daartussen?
+MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Handelssteden zoals Deventer en Kampen werken samen in de Hanze in 1356. Hoeveel jaar zit daartussen?
+MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Maria van Bourgondië tekent het Groot Privilege in 1477. Hoeveel jaar zit daartussen?
+MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Willem van Oranje wordt vermoord in Delft in 1584. Hoeveel jaar zit daartussen?
+MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala
+MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala? Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | vogala | In welke grote periode hoort Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | vogala | Wat betekent "Hebban olla vogala nestas hagunnan"?
+MORFOLOGIK_RULE_NL_NL | vogala | Welke jaartallen horen bij Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | vogala | Wie of wat was Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | woordsoortenspel | Speel een woordsoortenspel: noem drie dingen (zelfstandige naamwoorden), drie dingen die je doet (werkwoorden).
+MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
+MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
+MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
+NL_CHECKCASE_BATAAFSE_REVOLUTIE | Bataafse revolutie | Het streven naar grondrechten en naar politieke invloed van de burgerij in de Franse en Bataafse revolutie.
+NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef
+NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef.
+NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
+NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
+NL_SIMPLE_REPLACE_SAMEN_MET_ELKAAR | samen met elkaar | Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.
+PUNT_UITR | .? | In welk tijdvak valt het jaar 1205 v.Chr.?
+PUNT_UITR | .? | In welk tijdvak valt het jaar 1205 v.Chr.? Typ de naam of het nummer van het tijdvak.
+PUNT_UITR | .? | In welk tijdvak valt het jaar 2225 v.Chr.?
+PUNT_UITR | .? | In welk tijdvak valt het jaar 2225 v.Chr.? Typ de naam of het nummer van het tijdvak.
+PUNT_UITR | .? | In welk tijdvak valt het jaar 2462 v.Chr.?
+PUNT_UITR | .? | In welk tijdvak valt het jaar 2462 v.Chr.? Typ de naam of het nummer van het tijdvak.
+PUNT_UITR | .? | In welke eeuw ligt het jaar 1282 v.Chr.?
+PUNT_UITR | .? | In welke eeuw ligt het jaar 2231 v.Chr.?
+PUNT_UITR | .? | In welke eeuw ligt het jaar 2540 v.Chr.?
+PUNT_UITR | .? | In welke eeuw ligt het jaar 768 v.Chr.?
+PUNT_UITR | .? | Wat betekent v.Chr.?
+PUNT_UITR | .? | Welk tijdvak loopt tot 3000 v.Chr.?
+PUNT_UITR | .? | Welk tijdvak loopt tot 3000 v.Chr.? Typ de naam of het nummer van het tijdvak.
+T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
+T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
+T | t | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
+T | t | Werkwoord tegenwoordige tijd: t vergeten of te veel
+T2 | 't | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
+VINDT_IK | Staat | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
