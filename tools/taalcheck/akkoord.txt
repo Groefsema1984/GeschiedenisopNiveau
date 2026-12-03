@@ -70,6 +70,14 @@ MORFOLOGIK_RULE_NL_NL | Arentsz | Jan Arentsz. en Cornelis Cooltuyn
 MORFOLOGIK_RULE_NL_NL | Arentsz | Wat werd Jan Arentsz na 1572?
 MORFOLOGIK_RULE_NL_NL | Arnt | Aan het eind van de middeleeuwen werkten in het Maasland knappe beeldsnijders. Ze maakten houten beelden en altaren voor kerken. Meester Arnt werkte vooral in K
 MORFOLOGIK_RULE_NL_NL | Arrahma | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
+MORFOLOGIK_RULE_NL_NL | Arumer | Pier Gerlofs Donia was een boer uit Kimswerd. Op 29 januari 1515 brandden soldaten zijn boerderij en de kerk van het dorp plat. Daarna werd hij leider van een g
+MORFOLOGIK_RULE_NL_NL | Aytta | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
+MORFOLOGIK_RULE_NL_NL | Aytta | Welke keizer was de baas van Bucho Aytta?
+MORFOLOGIK_RULE_NL_NL | Aytta’s | De Aytta’s
+MORFOLOGIK_RULE_NL_NL | Aytta’s | Drie zinnen over het venster De Aytta’s. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Aytta’s | Fryske Kanon: De Aytta’s
+MORFOLOGIK_RULE_NL_NL | Ballumer | Vroeger hadden boeren vaak kleine stukken land die verspreid lagen. Dat kostte veel tijd en werk. De eerste ruilverkaveling van Nederland was in de Ballumer Mie
+MORFOLOGIK_RULE_NL_NL | Barrahuis | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
 MORFOLOGIK_RULE_NL_NL | Bataafsch | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
 MORFOLOGIK_RULE_NL_NL | Bayle | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
 MORFOLOGIK_RULE_NL_NL | Bayle | Waarvoor pleitte Bayle?
@@ -88,6 +96,7 @@ MORFOLOGIK_RULE_NL_NL | Bible | De Bible Belt
 MORFOLOGIK_RULE_NL_NL | Bible | De Gelderse canon: De Bible Belt
 MORFOLOGIK_RULE_NL_NL | Bible | Drie zinnen over het venster De Bible Belt. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Bible | Hoe heet de Bible Belt in het Nederlands?
+MORFOLOGIK_RULE_NL_NL | Bildts | Het Fries ontstond in de vroege middeleeuwen. In de late middeleeuwen schreven Friezen hun wetten en brieven in het Oudfries. In de zestiende eeuw werd er bijna
 MORFOLOGIK_RULE_NL_NL | Blijdorpsche | Canon van Rotterdam: Stoomgemaal Blijdorpsche polder
 MORFOLOGIK_RULE_NL_NL | Blijdorpsche | Drie zinnen over het venster Stoomgemaal Blijdorpsche polder. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Blijdorpsche | Stoomgemaal Blijdorpsche polder
@@ -96,6 +105,9 @@ MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgema
 MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgemaal gebouwd.
 MORFOLOGIK_RULE_NL_NL | Blijdorpse | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
 MORFOLOGIK_RULE_NL_NL | Borselen | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
+MORFOLOGIK_RULE_NL_NL | Bucho | Hoe familie waren Bucho en Viglius?
+MORFOLOGIK_RULE_NL_NL | Bucho | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
+MORFOLOGIK_RULE_NL_NL | Bucho | Welke keizer was de baas van Bucho Aytta?
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn (1333).
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn (1333). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn.
@@ -156,6 +168,88 @@ MORFOLOGIK_RULE_NL_NL | Foreest | Waar ligt Pieter van Foreest begraven?
 MORFOLOGIK_RULE_NL_NL | Foreest | Wat was het beroep van Pieter van Foreest?
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
 MORFOLOGIK_RULE_NL_NL | Fresenburg | Tot in de twaalfde eeuw waren de meeste huizen in Utrecht van hout. Aan het eind van die eeuw werd baksteen betaalbaarder. Rijke families bouwden toen stenen hu
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Abe Lenstra
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Anna Maria van Schurman
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Boter
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: De Afsluitdijk
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: De Aytta’s
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: De Elfstedentocht
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: De Friese vrijheid
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: De Hludana-steen
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: De Koe
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: De Universiteit in Franeker
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: De calculerende boer
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: De melkstaking
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: De ruilverkaveling
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Domela en Piter Jelles
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Douwe Kalma
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Edzard Cirksena
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Eise Eisinga
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Friesland als kloosterland
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Gerrit Benner
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Grote Pier
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Gysbert Japix
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Hendrik Algra
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Het Fries
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Het Oera Linda-boek
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Het Oudfriese recht
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Het gouden oorijzer
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Hogebeintum
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Industrialisatie
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Joast Hiddes Halbertsma
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Kneppelfreed
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Margaretha Geertruida Zelle
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Maria Louise van Hessen-Kassel
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Menno Simons
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Naar het ‘lân fan dream en winsken’
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Radboud en Bonifatius
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Schippers en kooplieden
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Sicco van Goslinga
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Titus Brandsma
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Toerisme op het Wad
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Van republiek naar eenheidsstaat
+MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Water
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Bij mij ruilden boeren stukken land met elkaar.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? De Friezen noemden mij Marijke Meu.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik begon op 30 april 1943.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik ben een heuvel die door mensen is gemaakt.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik ben een lange dijk tussen Noord-Holland en Friesland.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik ben een schaatstocht langs elf steden.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik ben een sieraad dat je op je hoofd draagt.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik ben een steen met letters erop.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik ben een taal die al meer dan duizend jaar bestaat.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik ben een van de vier Friese Waddeneilanden.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik ben een verzameling regels.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik ben overal in Friesland: in meren, vaarten en de zee.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik gebeurde op een vrijdag in november 1951.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik leek een heel oud Fries boek.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik was een boer uit Kimswerd.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik was een boerenzoon uit Boksum.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik was een rijke boer bij Franeker.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik was eerst priester in Witmarsum.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik was er al voordat er Friezen waren.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik was grietman van Franekeradeel.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik was koning van de Friezen.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik was onderwijzer in Bolsward.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik was onderwijzer, schrijver en politicus.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik was voetballer bij Heerenveen.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik was wolkammer in Franeker.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik werd graaf van Oost-Friesland.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik werd in 1789 in Grou geboren.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik werd in 1876 in Leeuwarden geboren.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik werd in 1881 geboren bij Bolsward.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik werd in Leeuwarden geboren en was eerst huisschilder.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik werd opgericht in 1585.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik woonde als kind in Franeker.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Ik zorgde dat er in Friesland fabrieken kwamen.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Mensen maken mij van room.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Patriotten probeerden in 1787 in Franeker de macht te grijpen.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Rond 1500 waren er ongeveer vijftig van ons in Friesland.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Wij hadden geen graaf en geen hertog.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Wij kwamen op voor arbeiders en arme mensen.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Wij vertrokken met de boot naar een ver land.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Wij voeren met onze schepen naar Engeland en Denemarken.
+MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Wij waren een oom en een neef uit Friesland.
 MORFOLOGIK_RULE_NL_NL | Gentsepoort | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Canon van de stad Utrecht: Gertrudiskapel
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Drie zinnen over het venster Gertrudiskapel. Eén zin klopt niet.
@@ -168,6 +262,16 @@ MORFOLOGIK_RULE_NL_NL | Gildendemocratie | Drie zinnen over het venster Gildende
 MORFOLOGIK_RULE_NL_NL | Gisbertus | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 MORFOLOGIK_RULE_NL_NL | Godebald | Bisschop Godebald wilde de Kromme Rijn afdammen. De kooplieden waren boos, want die rivier was hun handelsroute. Daarom liet de bisschop een nieuw kanaal graven
 MORFOLOGIK_RULE_NL_NL | Grotemarkt | In 2013 vonden archeologen op de bouwplaats van het Timmerhuis een leren schoen met 482 zilveren munten. De munten waren geslagen tussen 1472 en 1592. De schat 
+MORFOLOGIK_RULE_NL_NL | Gysbert | Drie zinnen over het venster Gysbert Japix. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Gysbert | Fryske Kanon: Gysbert Japix
+MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix
+MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix schrijft gedichten in het Fries (1640).
+MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix schrijft gedichten in het Fries (1640). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix schrijft gedichten in het Fries.
+MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix werd in 1603 geboren in Bolsward. Hij was onderwijzer, eerst in Witmarsum en later in Bolsward. Hij schreef gedichten en liedjes in het Fries, in 
+MORFOLOGIK_RULE_NL_NL | Gysbert | In welke stad werd Gysbert Japix geboren?
+MORFOLOGIK_RULE_NL_NL | Gysbert | In welke taal schreef Gysbert Japix zijn gedichten?
+MORFOLOGIK_RULE_NL_NL | Haithabu | Tussen ongeveer 450 en 900 waren Friese kooplieden de belangrijkste handelaren van Noordwest-Europa. Hun grote handelsplaats was Dorestad, bij het huidige Wijk 
 MORFOLOGIK_RULE_NL_NL | Hasenberg | Ik ben ontstaan uit een paar oude huizen, zoals huis Hasenberg.
 MORFOLOGIK_RULE_NL_NL | Hasenberg | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
 MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno riepen de onafhankelijkheid van Indonesië uit
@@ -180,8 +284,16 @@ MORFOLOGIK_RULE_NL_NL | Hellenburg | De Zeeuwse Canon: Hellenburg Baarland
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Drie zinnen over het venster Hellenburg Baarland. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Hellenburg Baarland
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Welke familie bouwde de Hellenburg?
+MORFOLOGIK_RULE_NL_NL | Hemmema | Rienck Hemmema was een grote boer in Hitsum, bij Franeker. Van 1569 tot 1573 hield hij een kasboek bij. Daarin staat wat hij verdiende, wat hij uitgaf en welk w
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
 MORFOLOGIK_RULE_NL_NL | Hinthamereinde | Door vervuild grondwater en steeds meer inwoners brak er vaak cholera uit. In 1866 stierven 299 Bosschenaren aan deze ziekte. In 1885 besloot de gemeenteraad to
+MORFOLOGIK_RULE_NL_NL | Hitsum | Rienck Hemmema was een grote boer in Hitsum, bij Franeker. Van 1569 tot 1573 hield hij een kasboek bij. Daarin staat wat hij verdiende, wat hij uitgaf en welk w
+MORFOLOGIK_RULE_NL_NL | Hludana | Ik ben gemaakt voor de godin Hludana.
+MORFOLOGIK_RULE_NL_NL | Hludana | In 1888 vonden arbeiders in Bitgum een steen met een Latijnse tekst. Vissers die voor de Romeinen werkten, hadden hem gemaakt voor de godin Hludana. De Romeinen
+MORFOLOGIK_RULE_NL_NL | Hludana | Voor de godin Hludana
+MORFOLOGIK_RULE_NL_NL | Hludana-steen | De Hludana-steen
+MORFOLOGIK_RULE_NL_NL | Hludana-steen | Drie zinnen over het venster De Hludana-steen. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Hludana-steen | Fryske Kanon: De Hludana-steen
 MORFOLOGIK_RULE_NL_NL | Honingerdijk | In den Rustwat werd rond 1597 gebouwd als herberg aan de Honingerdijk, buiten de stad, aan de weg naar Dordrecht. Het gebouw had vaak last van water. In 1896 ko
 MORFOLOGIK_RULE_NL_NL | Houttil | In de jaren zestig kregen jongeren meer vrije tijd en geld. Ze luisterden naar beatmuziek: in 1964 speelden de Beatles in de veilinghal van Blokker. In Alkmaar 
 MORFOLOGIK_RULE_NL_NL | Houttil | Op welke oude dijk liggen de Langestraat en de Houttil? Typ het woord dat ontbreekt: een oude …
@@ -194,13 +306,33 @@ MORFOLOGIK_RULE_NL_NL | Indonesia | Mohammad Hatta werd in 1902 geboren in Neder
 MORFOLOGIK_RULE_NL_NL | Indonesia | Wat betekent Indonesia Merdeka?
 MORFOLOGIK_RULE_NL_NL | Inten | In 1951 kwam het schip Kota Inten aan met Molukse soldaten en hun gezinnen.
 MORFOLOGIK_RULE_NL_NL | Inten | Wie kwamen er in 1951 met de Kota Inten aan?
+MORFOLOGIK_RULE_NL_NL | Japix | Drie zinnen over het venster Gysbert Japix. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Japix | Fryske Kanon: Gysbert Japix
+MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix
+MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix schrijft gedichten in het Fries (1640).
+MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix schrijft gedichten in het Fries (1640). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix schrijft gedichten in het Fries.
+MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix werd in 1603 geboren in Bolsward. Hij was onderwijzer, eerst in Witmarsum en later in Bolsward. Hij schreef gedichten en liedjes in het Fries, in 
+MORFOLOGIK_RULE_NL_NL | Japix | In welke stad werd Gysbert Japix geboren?
+MORFOLOGIK_RULE_NL_NL | Japix | In welke taal schreef Gysbert Japix zijn gedichten?
+MORFOLOGIK_RULE_NL_NL | Joast | Drie zinnen over het venster Joast Hiddes Halbertsma. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Joast | Fryske Kanon: Joast Hiddes Halbertsma
+MORFOLOGIK_RULE_NL_NL | Joast | Joast Hiddes Halbertsma
+MORFOLOGIK_RULE_NL_NL | Joast | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
 MORFOLOGIK_RULE_NL_NL | Johannapolder | Halverwege de jaren vijftig was de universiteit verspreid over veel gebouwen in de binnenstad. Er was te weinig ruimte. In de Johannapolder kwam een nieuw terre
+MORFOLOGIK_RULE_NL_NL | Jongfryske | Douwe Kalma werd in 1896 in Boksum geboren. In 1915 richtte hij de Jongfryske Mienskip op, een groep jonge Friezen die het Fries een moderne taal wilden maken. 
 MORFOLOGIK_RULE_NL_NL | Julianahal | Gerrit Rietveld werd in 1888 in Utrecht geboren en leerde het vak in de meubelmakerij van zijn vader. In 1918 ontwierp hij een leunstoel van latten, die hij lat
 MORFOLOGIK_RULE_NL_NL | Keuredag | In 1242 gaf gravin Johanna van Constantinopel de Vier Ambachten een keur. Dat was een document met regels voor bestuur, rechtspraak en de dijken. De Vier Ambach
 MORFOLOGIK_RULE_NL_NL | Kiliaen | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
 MORFOLOGIK_RULE_NL_NL | Kiliaen | Waar lag de kolonie van Kiliaen van Rensselaer?
+MORFOLOGIK_RULE_NL_NL | Klaaifrysk | Het Fries ontstond in de vroege middeleeuwen. In de late middeleeuwen schreven Friezen hun wetten en brieven in het Oudfries. In de zestiende eeuw werd er bijna
+MORFOLOGIK_RULE_NL_NL | Klaaifrysk | Ik heb streektalen zoals Wâldfrysk en Klaaifrysk.
 MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | Kleinpolder | Lotte Stam-Beese kwam uit Duitsland en leerde het vak bij de beroemde kunstschool Bauhaus. Na de oorlog ging ze werken bij de dienst die Rotterdam opnieuw opbou
+MORFOLOGIK_RULE_NL_NL | Kneppelfreed | Drie zinnen over het venster Kneppelfreed. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Kneppelfreed | Fryske Kanon: Kneppelfreed
+MORFOLOGIK_RULE_NL_NL | Kneppelfreed | In 1951 maakte een kantonrechter in Leeuwarden een verdachte belachelijk omdat die Fries sprak. De journalisten Fedde Schurer en Tsjebbe de Jong schreven daar s
+MORFOLOGIK_RULE_NL_NL | Kneppelfreed | In welke stad gebeurde Kneppelfreed?
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurreservaat (1908).
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurreservaat (1908). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurreservaat.
@@ -221,10 +353,16 @@ MORFOLOGIK_RULE_NL_NL | Lauernesse | Truitje Bosboom-Toussaint schrijft Het Huis
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Truitje Bosboom-Toussaint schrijft Het Huis Lauernesse.
 MORFOLOGIK_RULE_NL_NL | Leijndie | Mijn kapitein heette Leijndie Smit.
 MORFOLOGIK_RULE_NL_NL | Leijndie | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
+MORFOLOGIK_RULE_NL_NL | Lidlum | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
+MORFOLOGIK_RULE_NL_NL | Linda-boek | Drie zinnen over het venster Het Oera Linda-boek. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Linda-boek | Fryske Kanon: Het Oera Linda-boek
+MORFOLOGIK_RULE_NL_NL | Linda-boek | Het Oera Linda-boek
+MORFOLOGIK_RULE_NL_NL | Linda-boek | In 1872 verscheen het Oera Linda-boek in druk. Het leek een eeuwenoude familiekroniek met verhalen over de oude Friezen. Een geleerde, dr. Ottema, verklaarde da
 MORFOLOGIK_RULE_NL_NL | Lindanus | In 1559 werd het bisdom Roermond opgericht. Een bisdom is een gebied met kerken onder één bisschop. De eerste bisschop, Wilhelmus Lindanus, kwam in 1569 naar Ro
 MORFOLOGIK_RULE_NL_NL | Lindanus | Mijn eerste bisschop heette Lindanus.
 MORFOLOGIK_RULE_NL_NL | Lindanus | Wat wilde Lindanus?
 MORFOLOGIK_RULE_NL_NL | Lipperhey | In 1608 liet de Middelburgse brillenmaker Hans Lipperhey in Den Haag een kijker zien aan prins Maurits en de Staten-Generaal. Met twee lenzen in een buis zag je
+MORFOLOGIK_RULE_NL_NL | Liudger | Rond 700 was Radboud koning van de Friezen. In 689 verloor hij een strijd tegen de Franken. Volgens een bekend verhaal stond hij al klaar om gedoopt te worden, 
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Canon van Rotterdam: Lloydkade
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Drie zinnen over het venster Lloydkade. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Ludger | De Gelderse canon: Werenfried en Ludger
@@ -235,6 +373,8 @@ MORFOLOGIK_RULE_NL_NL | Ludger | Wat wilden Werenfried en Ludger?
 MORFOLOGIK_RULE_NL_NL | Ludger | Welke Duitse stad werd het bisdom van Ludger, waar ook de Achterhoek onder viel?
 MORFOLOGIK_RULE_NL_NL | Ludger | Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | Maliebaanstation | In december 1843 reed de eerste trein van Amsterdam naar Utrecht. Daarna volgden lijnen naar Rotterdam, Den Bosch en Zwolle. Utrecht lag midden in het land en w
+MORFOLOGIK_RULE_NL_NL | Malorix | In 1888 vonden arbeiders in Bitgum een steen met een Latijnse tekst. Vissers die voor de Romeinen werkten, hadden hem gemaakt voor de godin Hludana. De Romeinen
+MORFOLOGIK_RULE_NL_NL | Mariëngaarde | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Mathenesser | In welke straat in Rotterdam zat de familie Ulreich ondergedoken? De Mathenesser…
@@ -243,6 +383,8 @@ MORFOLOGIK_RULE_NL_NL | Middelburgsche | De Middelburgsche Commercie Compagnie
 MORFOLOGIK_RULE_NL_NL | Middelburgsche | Henriëtte van der Meij werd in 1850 geboren en was eerst lerares in Goes. Van 1885 tot 1896 werkte ze bij de Middelburgsche Courant. Ze was de eerste vrouw in N
 MORFOLOGIK_RULE_NL_NL | Middelburgsche | In de zeventiende en achttiende eeuw speelden Zeeuwen een grote rol in de slavenhandel. Schepen van de WIC, van de Middelburgsche Commercie Compagnie en van and
 MORFOLOGIK_RULE_NL_NL | Middelburgsche | Over welk venster uit De Zeeuwse Canon gaat dit? Ik werkte bij de Middelburgsche Courant.
+MORFOLOGIK_RULE_NL_NL | Mieden | Vroeger hadden boeren vaak kleine stukken land die verspreid lagen. Dat kostte veel tijd en werk. De eerste ruilverkaveling van Nederland was in de Ballumer Mie
+MORFOLOGIK_RULE_NL_NL | Mienskip | Douwe Kalma werd in 1896 in Boksum geboren. In 1915 richtte hij de Jongfryske Mienskip op, een groep jonge Friezen die het Fries een moderne taal wilden maken. 
 MORFOLOGIK_RULE_NL_NL | Miralles | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
 MORFOLOGIK_RULE_NL_NL | Molukkerkamp | De Zeeuwse Canon: Molukkerkamp in Westkapelle
 MORFOLOGIK_RULE_NL_NL | Molukkerkamp | Drie zinnen over het venster Molukkerkamp in Westkapelle. Eén zin klopt niet.
@@ -275,6 +417,11 @@ MORFOLOGIK_RULE_NL_NL | Nellefabriek | Van Nellefabriek
 MORFOLOGIK_RULE_NL_NL | Noorderkade | In de twintigste eeuw verschoof het winkelhart van Alkmaar van de oostkant naar de westkant van de stad. Rond 1904 begonnen er familiebedrijven die later groot 
 MORFOLOGIK_RULE_NL_NL | Noordervaart | Na 1600 investeerden rijke Alkmaarders in droogmakerijen: de Zijpe, de Wieringerwaard en de Beemster. Daarna volgden de Heerhugowaard (1631) en de Schermer (163
 MORFOLOGIK_RULE_NL_NL | Northumbria | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
+MORFOLOGIK_RULE_NL_NL | Oegeklooster | Titus Brandsma werd in 1881 geboren in Oegeklooster bij Bolsward. Hij werd karmeliet en in 1905 priester. Later werd hij hoogleraar in Nijmegen. Hij zette zich 
+MORFOLOGIK_RULE_NL_NL | Oera | Drie zinnen over het venster Het Oera Linda-boek. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Oera | Fryske Kanon: Het Oera Linda-boek
+MORFOLOGIK_RULE_NL_NL | Oera | Het Oera Linda-boek
+MORFOLOGIK_RULE_NL_NL | Oera | In 1872 verscheen het Oera Linda-boek in druk. Het leek een eeuwenoude familiekroniek met verhalen over de oude Friezen. Een geleerde, dr. Ottema, verklaarde da
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus verlaten
 MORFOLOGIK_RULE_NL_NL | Oudaen | Een van mij heet Oudaen en staat er nog.
@@ -325,6 +472,9 @@ MORFOLOGIK_RULE_NL_NL | Riebeeck | Jan van Riebeeck uit Culemborg sticht een pos
 MORFOLOGIK_RULE_NL_NL | Riebeeck | Jan van Riebeeck uit Culemborg sticht een post aan de Kaap.
 MORFOLOGIK_RULE_NL_NL | Riebeeck | Van Riebeeck en Van Rensselaer
 MORFOLOGIK_RULE_NL_NL | Riebeeck | Welke handelscompagnie stuurde Jan van Riebeeck naar de Kaap? (drie letters)
+MORFOLOGIK_RULE_NL_NL | Rienck | Bij welke stad woonde Rienck?
+MORFOLOGIK_RULE_NL_NL | Rienck | Rienck Hemmema was een grote boer in Hitsum, bij Franeker. Van 1569 tot 1573 hield hij een kasboek bij. Daarin staat wat hij verdiende, wat hij uitgaf en welk w
+MORFOLOGIK_RULE_NL_NL | Rimen | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
 MORFOLOGIK_RULE_NL_NL | Roentgen | Een Duitse marineofficier, Roentgen, richtte mij op.
 MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat (1104).
 MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat (1104). Typ de naam of het nummer van het tijdvak.
@@ -403,6 +553,8 @@ MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Canon van ’s-Hertogenbosch: Het Stuergh
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Drie zinnen over het venster Het Stuerghewalt. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Het Stuerghewalt
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | In de zestiende eeuw voerde Den Bosch oorlog met het hertogdom Gelre. In 1511 maakte de smid Jan Fick uit Keulen een enorm ijzeren kanon voor de stad: het Stuer
+MORFOLOGIK_RULE_NL_NL | Teltsjes | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
+MORFOLOGIK_RULE_NL_NL | Thabor | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tijdflits · 2 minutenEeuwen, tijdvakken en bronnen, vlot en foutloos 3›
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tip: doe de Tijdflits aan het begin van de les. Een tijdlijn in je hoofd helpt je bij elk nieuw onderwerp.
 MORFOLOGIK_RULE_NL_NL | Toorenvliedt | De Zeeuwse Canon: Het buiten Toorenvliedt
@@ -412,6 +564,7 @@ MORFOLOGIK_RULE_NL_NL | Toorenvliedt | Rijke kooplieden uit Middelburg lieten in
 MORFOLOGIK_RULE_NL_NL | Traiectum | Rond het jaar 40 bouwden de Romeinen hun eerste forten langs de Rijn bij Utrecht: bij de Hoge Woerd in De Meern en op de plek van het huidige Domplein. Dat laat
 MORFOLOGIK_RULE_NL_NL | Trijn | In 1528 kreeg keizer Karel V de macht over Utrecht. Een jaar later begon hij aan kasteel Vredenburg, ontworpen door Rombout Keldermans. Het was een dwangburcht:
 MORFOLOGIK_RULE_NL_NL | Trijn | Wie leidde volgens het verhaal de sloop van Vredenburg? Trijn van …
+MORFOLOGIK_RULE_NL_NL | Tsjebbe | In 1951 maakte een kantonrechter in Leeuwarden een verdachte belachelijk omdat die Fries sprak. De journalisten Fedde Schurer en Tsjebbe de Jong schreven daar s
 MORFOLOGIK_RULE_NL_NL | Tuyll | Jacob van Tuyll
 MORFOLOGIK_RULE_NL_NL | Tuyll | Rond 1230 werd bij Renesse het eerste kasteel Moermond gebouwd. In 1297 werd het verwoest tijdens een strijd tussen twee machtige Zeeuwse heren. Daarna kwam er 
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
@@ -435,6 +588,7 @@ MORFOLOGIK_RULE_NL_NL | Vereeniging | In Rotterdam komt een afdeling van de Vere
 MORFOLOGIK_RULE_NL_NL | Vereeniging | In Rotterdam komt een afdeling van de Vereeniging voor Vrouwenkiesrecht (1894). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Vereeniging | In Rotterdam komt een afdeling van de Vereeniging voor Vrouwenkiesrecht.
 MORFOLOGIK_RULE_NL_NL | Vereeniging | Maria (Mietje) Rutgers-Hoitsema kwam uit Friesland en werd onderwijzeres. In 1873 verhuisde ze naar Rotterdam. Ze werd een leider van de vrouwenbeweging in de s
+MORFOLOGIK_RULE_NL_NL | Verritus | In 1888 vonden arbeiders in Bitgum een steen met een Latijnse tekst. Vissers die voor de Romeinen werkten, hadden hem gemaakt voor de godin Hludana. De Romeinen
 MORFOLOGIK_RULE_NL_NL | Verschuir | Alkmaar onder Fontein Verschuir
 MORFOLOGIK_RULE_NL_NL | Verschuir | Canon van Alkmaar: Alkmaar onder Fontein Verschuir
 MORFOLOGIK_RULE_NL_NL | Verschuir | Drie zinnen over het venster Alkmaar onder Fontein Verschuir. Eén zin klopt niet.
@@ -446,6 +600,9 @@ MORFOLOGIK_RULE_NL_NL | Verschuir | Hoe bestuurde Fontein Verschuir de stad?
 MORFOLOGIK_RULE_NL_NL | Verschuir | In welk jaar werd Fontein Verschuir burgemeester van Alkmaar?
 MORFOLOGIK_RULE_NL_NL | Viehoff | In 1909 organiseerde een sportbond een wandeltocht van vier dagen, naar een idee van luitenant C.D. Viehoff. Lopers moesten fit zijn, net als soldaten. In Gelde
 MORFOLOGIK_RULE_NL_NL | Viehoff | Luitenant C.D. Viehoff
+MORFOLOGIK_RULE_NL_NL | Viglius | Hoe familie waren Bucho en Viglius?
+MORFOLOGIK_RULE_NL_NL | Viglius | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
+MORFOLOGIK_RULE_NL_NL | Viglius | Wat was Viglius van beroep?
 MORFOLOGIK_RULE_NL_NL | Voetius | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 MORFOLOGIK_RULE_NL_NL | Voo | Canon van Rotterdam: Goose van der Voo
 MORFOLOGIK_RULE_NL_NL | Voo | Drie zinnen over het venster Goose van der Voo. Eén zin klopt niet.
@@ -483,6 +640,9 @@ MORFOLOGIK_RULE_NL_NL | Wildemanshofje | Rijke Alkmaarders stichtten vroeger hof
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | De Zeeuwse Canon: Willibrordusput
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Drie zinnen over het venster Willibrordusput. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
+MORFOLOGIK_RULE_NL_NL | Woudagemaal | Water is altijd belangrijk geweest in Friesland. Van ongeveer 600 voor Christus tot ongeveer 1000 woonden mensen op terpen. Vanaf ongeveer 1500 groeven ze kanal
+MORFOLOGIK_RULE_NL_NL | Wâldfrysk | Het Fries ontstond in de vroege middeleeuwen. In de late middeleeuwen schreven Friezen hun wetten en brieven in het Oudfries. In de zestiende eeuw werd er bijna
+MORFOLOGIK_RULE_NL_NL | Wâldfrysk | Ik heb streektalen zoals Wâldfrysk en Klaaifrysk.
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | De Zeeuwse Canon: Zeeuwsch Genootschap der Wetenschappen
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | Drie zinnen over het venster Zeeuwsch Genootschap der Wetenschappen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | In 1769 werd in Vlissingen het Zeeuwsch Genootschap der Wetenschappen opgericht. De leden wilden samen kennis verzamelen en delen, zoals dat in de tijd van de V
@@ -508,6 +668,9 @@ MORFOLOGIK_RULE_NL_NL | cheese | Canon van Alkmaar: Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | cheese | Drie zinnen over het venster Say cheese, say Alkmaar. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | cheese | Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
+MORFOLOGIK_RULE_NL_NL | dream | Drie zinnen over het venster Naar het ‘lân fan dream en winsken’. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | dream | Fryske Kanon: Naar het ‘lân fan dream en winsken’
+MORFOLOGIK_RULE_NL_NL | dream | Naar het ‘lân fan dream en winsken’
 MORFOLOGIK_RULE_NL_NL | dt-twijfel | Gebruik bij dt-twijfel een ander werkwoord dat je wel hoort, zoals "lopen": hij loopt, dus hij wordt.
 MORFOLOGIK_RULE_NL_NL | dwarsdeelschuur | Vanaf de zeventiende eeuw werd landbouw steeds belangrijker in Zeeland. Rijke boeren bouwden grote schuren, soms wel 35 tot 50 meter lang. De deuren zaten in de
 MORFOLOGIK_RULE_NL_NL | d’Ansembourg | In 1931 richtte Anton Mussert de NSB op. In 1935 kreeg die partij in Limburg bijna twaalf procent van de stemmen, meer dan in de rest van het land. In de oorlog
@@ -534,8 +697,12 @@ MORFOLOGIK_RULE_NL_NL | koopman-koning | Ik liet zoveel kanalen graven dat ik de
 MORFOLOGIK_RULE_NL_NL | koopman-koning | Willem I werd in 1815 de eerste koning van het Verenigd Koninkrijk der Nederlanden, met België erbij. Hij liet kanalen, wegen en fabrieken aanleggen en heette d
 MORFOLOGIK_RULE_NL_NL | langhuis | Eerst jaagde ik, later werd ik boer met een langhuis.
 MORFOLOGIK_RULE_NL_NL | langhuizen | Al zo’n tienduizend jaar geleden trokken jagers en verzamelaars door het rivierenland waar nu Utrecht ligt. Later kwamen er boeren. Ze woonden in langhuizen en 
+MORFOLOGIK_RULE_NL_NL | lân | Drie zinnen over het venster Naar het ‘lân fan dream en winsken’. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | lân | Fryske Kanon: Naar het ‘lân fan dream en winsken’
+MORFOLOGIK_RULE_NL_NL | lân | Naar het ‘lân fan dream en winsken’
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klap het woord in klankgroepen. Eindigt de klankgroep op een korte klank, dan komt er een medeklinker bij (bak-ken). Eindigt hij op een lange klank, dan één kli
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.
+MORFOLOGIK_RULE_NL_NL | mennisten | De mennisten zijn naar mij genoemd.
 MORFOLOGIK_RULE_NL_NL | mere | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
 MORFOLOGIK_RULE_NL_NL | nestas | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | nestas | Wat betekent "Hebban olla vogala nestas hagunnan"?
@@ -676,6 +843,9 @@ MORFOLOGIK_RULE_NL_NL | vogala | In welke grote periode hoort Hebban olla vogala
 MORFOLOGIK_RULE_NL_NL | vogala | Wat betekent "Hebban olla vogala nestas hagunnan"?
 MORFOLOGIK_RULE_NL_NL | vogala | Welke jaartallen horen bij Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | vogala | Wie of wat was Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | winsken | Drie zinnen over het venster Naar het ‘lân fan dream en winsken’. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | winsken | Fryske Kanon: Naar het ‘lân fan dream en winsken’
+MORFOLOGIK_RULE_NL_NL | winsken | Naar het ‘lân fan dream en winsken’
 MORFOLOGIK_RULE_NL_NL | woordsoortenspel | Speel een woordsoortenspel: noem drie dingen (zelfstandige naamwoorden), drie dingen die je doet (werkwoorden).
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
@@ -712,10 +882,19 @@ NL_CHECKCASE_VAN_DALE | van Dale | Johan Hendrik van Dale werd in 1828 in Sluis 
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Canon van de stad Utrecht: Industrie langs de Vaartse Rijn
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Drie zinnen over het venster Industrie langs de Vaartse Rijn. Eén zin klopt niet.
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Industrie langs de Vaartse Rijn
+NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Anna Maria van Schurman
+NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Anna Maria van Schurman studeert als eerste vrouw (1638).
+NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Anna Maria van Schurman studeert als eerste vrouw (1638). Typ de naam of het nummer van het tijdvak.
+NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Anna Maria van Schurman studeert als eerste vrouw.
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Anna Maria van Schurman volgde bij mij lessen achter een gordijn.
+NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Anna Maria van Schurman woonde vanaf 1623 met haar vader in Franeker en later in Utrecht. Ze kende veel talen en was een goede kunstenaar. Ze was de eerste vrou
+NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Drie zinnen over het venster Anna Maria van Schurman. Eén zin klopt niet.
+NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Fryske Kanon: Anna Maria van Schurman
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Hoe heette de eerste vrouw in Nederland die colleges mocht volgen? Anna Maria van …
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Waar zat Anna Maria van Schurman tijdens de colleges?
+NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Waarachter zat Anna Maria van Schurman tijdens de lessen?
+NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Wat vond Anna Maria van Schurman?
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Wat was bijzonder aan Anna Maria van Schurman?
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
