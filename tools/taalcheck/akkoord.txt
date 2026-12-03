@@ -73,6 +73,7 @@ MORFOLOGIK_RULE_NL_NL | Almaere | Van Almaere naar Zuiderzee
 MORFOLOGIK_RULE_NL_NL | Amelberga | Hoe vaak wordt de schrijn van Amelberga rondgedragen?
 MORFOLOGIK_RULE_NL_NL | Amelberga | In 714 schonken Pepijn II en zijn vrouw Plectrudis een landgoed bij Susteren aan de monnik Willibrord. Daar kwamen een kerk en een klooster. Het is de eerste ab
 MORFOLOGIK_RULE_NL_NL | Amelberga | Later woonden hier vrouwen, zoals abdis Amelberga.
+MORFOLOGIK_RULE_NL_NL | Andruw | Curaçao heeft veel bekende sporters voortgebracht. Ergilio Hato was een beroemde voetbalkeeper. Zwemster Enith Brigitha won in 1976 twee bronzen medailles op de
 MORFOLOGIK_RULE_NL_NL | Arendskerke | De Zeeuwse Canon: Kerktoren ’s-Heer Arendskerke
 MORFOLOGIK_RULE_NL_NL | Arendskerke | De parochie van ’s-Heer Arendskerke ontstond rond 1200, waarschijnlijk door een heer die Arend heette. Ambachtsheren lieten vaak een kerk bouwen. Dat gaf hun me
 MORFOLOGIK_RULE_NL_NL | Arendskerke | Drie zinnen over het venster Kerktoren ’s-Heer Arendskerke. Eén zin klopt niet.
@@ -101,12 +102,16 @@ MORFOLOGIK_RULE_NL_NL | Aytta’s | Drie zinnen over het venster De Aytta’s. E
 MORFOLOGIK_RULE_NL_NL | Aytta’s | Fryske Kanon: De Aytta’s
 MORFOLOGIK_RULE_NL_NL | Balderik | In 954 begon bisschop Balderik in Oldenzaal een groep geestelijken, een kapittel. De resten van de heilige Plechelmus werden naar Oldenzaal gebracht. Voor 1150 
 MORFOLOGIK_RULE_NL_NL | Ballumer | Vroeger hadden boeren vaak kleine stukken land die verspreid lagen. Dat kostte veel tijd en werk. De eerste ruilverkaveling van Nederland was in de Ballumer Mie
+MORFOLOGIK_RULE_NL_NL | Bandabou | Ik lig bijvoorbeeld in Bandabou.
+MORFOLOGIK_RULE_NL_NL | Bandabou | Na 1634 kwamen er overal op het eiland plantages. Daar woonden tot slaaf gemaakten in kleine huisjes van leem en maïsstengels. Na de afschaffing van de slaverni
 MORFOLOGIK_RULE_NL_NL | Barrahuis | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
 MORFOLOGIK_RULE_NL_NL | Bataafsch | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
 MORFOLOGIK_RULE_NL_NL | Batavialand | In de Gouden Eeuw was de Zuiderzee een druk verkeersplein. De schepen van de VOC en de WIC voeren erover naar Amsterdam en de andere havens. Vervoer over water 
 MORFOLOGIK_RULE_NL_NL | Bayle | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
 MORFOLOGIK_RULE_NL_NL | Bayle | Waarvoor pleitte Bayle?
 MORFOLOGIK_RULE_NL_NL | Bayle | Welke Franse denker zag Bayle als voorloper?
+MORFOLOGIK_RULE_NL_NL | Beekenburg | De Nederlanders verdedigden de Sint Annabaai met Fort Amsterdam en later met het Riffort en het Waterfort. Andere forten, zoals Fort Beekenburg, beschermden de 
+MORFOLOGIK_RULE_NL_NL | Beekenburg | Luis Brion en Manuel Piar werden allebei geboren in Otrobanda. In 1806 verjoeg Brion als bevelhebber van Fort Beekenburg de Engelsen. Later werd hij admiraal in
 MORFOLOGIK_RULE_NL_NL | Beerenbrouck | De Nieuwe Canon van Limburg: Mathilde Haan en Charles Ruijs de Beerenbrouck
 MORFOLOGIK_RULE_NL_NL | Beerenbrouck | Drie zinnen over het venster Mathilde Haan en Charles Ruijs de Beerenbrouck. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Beerenbrouck | Mathilde Haan en Charles Ruijs de Beerenbrouck
@@ -153,9 +158,16 @@ MORFOLOGIK_RULE_NL_NL | Bulgersteijn | In de middeleeuwen stonden er in de stree
 MORFOLOGIK_RULE_NL_NL | Campis | Assen begon als een dorp rond het klooster Maria in Campis. Na 1602 kwamen de kloostergebouwen in handen van het bestuur van Drenthe. Na 1750 werd Assen het bes
 MORFOLOGIK_RULE_NL_NL | Campis | In welke Drentse stad stond het klooster Maria in Campis?
 MORFOLOGIK_RULE_NL_NL | Campis | Na de strijd van 1227 moesten de Drenten als straf een klooster bouwen. Het stond eerst bij Coevorden, later in Assen: Maria in Campis. Er woonden ongeveer tien
+MORFOLOGIK_RULE_NL_NL | Caquetío | In 1634, tijdens de Tachtigjarige Oorlog tegen Spanje, veroverde de West-Indische Compagnie (WIC) Curaçao. Johan van Walbeeck nam het eiland met weinig strijd i
+MORFOLOGIK_RULE_NL_NL | Caquetío | Ongeveer 3400 voor Christus kwamen de eerste mensen per kano naar Curaçao, vanaf het vasteland waar nu Venezuela en Colombia liggen. Sporen van hen zijn gevonde
+MORFOLOGIK_RULE_NL_NL | Caquetío | Toen de Spanjaarden kwamen, heetten wij de Caquetío.
+MORFOLOGIK_RULE_NL_NL | Cassard | De Franse kaper Cassard
+MORFOLOGIK_RULE_NL_NL | Cassard | De Nederlanders verdedigden de Sint Annabaai met Fort Amsterdam en later met het Riffort en het Waterfort. Andere forten, zoals Fort Beekenburg, beschermden de 
 MORFOLOGIK_RULE_NL_NL | Catharijne | Welke gracht werd voor Hoog Catharijne voor een deel gedempt en later weer opengegraven? (Catharijne…)
 MORFOLOGIK_RULE_NL_NL | Catharijneklooster | In 1050 verhuisde de Paulusabdij naar Utrecht. Daarna kwamen er steeds meer kloosters, zoals het klooster van Sint-Catharina en het nonnenklooster Oudwijk. Vana
 MORFOLOGIK_RULE_NL_NL | Catharijnepoort | Na de aanleg van de waterlinie waren de middeleeuwse muren en bastions van Utrecht niet meer nodig. Burgemeester Van Asch van Wijk wilde de stad vernieuwen. Lan
+MORFOLOGIK_RULE_NL_NL | Centro | Centro Pro Arte
+MORFOLOGIK_RULE_NL_NL | Centro | Na 30 mei 1969 kregen de eigen kunst, muziek en taal van Curaçao veel meer aandacht. Jongeren organiseerden festivals met deelnemers van alle eilanden. In 1971 
 MORFOLOGIK_RULE_NL_NL | Citadellaan | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
 MORFOLOGIK_RULE_NL_NL | Colyn | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
 MORFOLOGIK_RULE_NL_NL | Contact© | Geschiedenis op NiveauDe tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.Contact© 2026 Op Niveau · Alle rechten voorb
@@ -201,11 +213,17 @@ MORFOLOGIK_RULE_NL_NL | Eburonen | Hoe heette de leider van de Eburonen die een 
 MORFOLOGIK_RULE_NL_NL | Eburonen | In 2008 vonden hobbyzoekers met een metaaldetector munten op een akker in Amby, een wijk van Maastricht. Uiteindelijk kwamen er ongeveer 120 munten van goud en 
 MORFOLOGIK_RULE_NL_NL | Eburonen | Mijn munten horen bij de Eburonen, een volk dat tegen de Romeinen vocht.
 MORFOLOGIK_RULE_NL_NL | Eburonen | Wie schreef over de Eburonen?
+MORFOLOGIK_RULE_NL_NL | Emmabrug | Koningin Emmabrug
+MORFOLOGIK_RULE_NL_NL | Emmabrug | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
 MORFOLOGIK_RULE_NL_NL | Emmius | In 1614 richtten de Staten van Stad en Lande een universiteit op. Ze wilden goed opgeleide dominees, artsen en bestuurders. De eerste rector was Ubbo Emmius, ee
 MORFOLOGIK_RULE_NL_NL | Emmius | Mijn eerste rector was Ubbo Emmius.
 MORFOLOGIK_RULE_NL_NL | Emmius | Ubbo Emmius
 MORFOLOGIK_RULE_NL_NL | Eneasroman | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij voor mensen in Maastricht de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor g
+MORFOLOGIK_RULE_NL_NL | Enith | Curaçao heeft veel bekende sporters voortgebracht. Ergilio Hato was een beroemde voetbalkeeper. Zwemster Enith Brigitha won in 1976 twee bronzen medailles op de
+MORFOLOGIK_RULE_NL_NL | Enith | Wat won Enith Brigitha in 1976?
 MORFOLOGIK_RULE_NL_NL | Enric | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
+MORFOLOGIK_RULE_NL_NL | Ergilio | Curaçao heeft veel bekende sporters voortgebracht. Ergilio Hato was een beroemde voetbalkeeper. Zwemster Enith Brigitha won in 1976 twee bronzen medailles op de
+MORFOLOGIK_RULE_NL_NL | Ergilio | Ergilio Hato
 MORFOLOGIK_RULE_NL_NL | Ermgard | De eerste graaf die zich ‘van Gelre’ noemde, was Gerard de Lange. Hij overleed in 1129. Volgens een oude kroniek kwam zijn familie uit Vlaanderen. In de twaalfd
 MORFOLOGIK_RULE_NL_NL | Esaias | In de zestiende eeuw volgden sommige Rotterdammers een nieuw geloof: dat van de wederdopers. Zij doopten alleen volwassenen. Het geloof was verboden en vanaf 15
 MORFOLOGIK_RULE_NL_NL | Etstoel | Boeren spreken recht in de Etstoel (1450).
@@ -372,6 +390,7 @@ MORFOLOGIK_RULE_NL_NL | Hendric | In de zeventiende eeuw werden in Noord-Holland
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
 MORFOLOGIK_RULE_NL_NL | Hijkerveld | Heide groeit op schrale zandgrond. Vroeger graasden er overal schapen, die jonge bomen opaten. Zonder begrazing wordt heide vanzelf bos. Rond 1930 wilde natuurk
 MORFOLOGIK_RULE_NL_NL | Hinthamereinde | Door vervuild grondwater en steeds meer inwoners brak er vaak cholera uit. In 1866 stierven 299 Bosschenaren aan deze ziekte. In 1885 besloot de gemeenteraad to
+MORFOLOGIK_RULE_NL_NL | Hipolito | Van de eerste bewoners zijn alleen rotstekeningen bewaard. De eerste bekende kunstenaars werkten in de negentiende eeuw. In de twintigste eeuw waren er schilder
 MORFOLOGIK_RULE_NL_NL | Hitsum | Rienck Hemmema was een grote boer in Hitsum, bij Franeker. Van 1569 tot 1573 hield hij een kasboek bij. Daarin staat wat hij verdiende, wat hij uitgaf en welk w
 MORFOLOGIK_RULE_NL_NL | Hludana | Ik ben gemaakt voor de godin Hludana.
 MORFOLOGIK_RULE_NL_NL | Hludana | In 1888 vonden arbeiders in Bitgum een steen met een Latijnse tekst. Vissers die voor de Romeinen werkten, hadden hem gemaakt voor de godin Hludana. De Romeinen
@@ -392,6 +411,8 @@ MORFOLOGIK_RULE_NL_NL | Illustre | In 1634 richtte het stadsbestuur een Illustre
 MORFOLOGIK_RULE_NL_NL | Illustre | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
 MORFOLOGIK_RULE_NL_NL | Indonesia | Mohammad Hatta werd in 1902 geboren in Nederlands-Indië. Hij kwam naar Rotterdam om te studeren aan de Nederlandsche Handels-Hoogeschool, de voorloper van de Er
 MORFOLOGIK_RULE_NL_NL | Indonesia | Wat betekent Indonesia Merdeka?
+MORFOLOGIK_RULE_NL_NL | Instituto | Instituto Buena Bista
+MORFOLOGIK_RULE_NL_NL | Instituto | Van de eerste bewoners zijn alleen rotstekeningen bewaard. De eerste bekende kunstenaars werkten in de negentiende eeuw. In de twintigste eeuw waren er schilder
 MORFOLOGIK_RULE_NL_NL | Inten | In 1951 kwam het schip Kota Inten aan met Molukse soldaten en hun gezinnen.
 MORFOLOGIK_RULE_NL_NL | Inten | Wie kwamen er in 1951 met de Kota Inten aan?
 MORFOLOGIK_RULE_NL_NL | Japix | Drie zinnen over het venster Gysbert Japix. Eén zin klopt niet.
@@ -535,6 +556,7 @@ MORFOLOGIK_RULE_NL_NL | Murmellius | Hoe heet het bekende schoolboek van Murmell
 MORFOLOGIK_RULE_NL_NL | Murmellius | In 1513 kwam de geleerde Johannes Murmellius uit Münster naar Alkmaar om rector te worden van de Latijnse school. Hij was een humanist: hij vond dat leerlingen 
 MORFOLOGIK_RULE_NL_NL | Murmellius | Johannes Murmellius
 MORFOLOGIK_RULE_NL_NL | Murmellius | Waarom vertrok Murmellius in 1517?
+MORFOLOGIK_RULE_NL_NL | Nanzi | Tot slaaf gemaakten verzetten zich op veel manieren: ziek doen, werk weigeren, dingen kapotmaken of weglopen. Er waren ook opstanden, zoals in 1716 en in 1750 o
 MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij wordt opgericht (1823).
 MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij wordt opgericht (1823). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij wordt opgericht.
@@ -548,6 +570,8 @@ MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | De Zeeuwse Canon: Nehalenniatempel Co
 MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Drie zinnen over het venster Nehalenniatempel Colijnsplaat. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Nehalenniatempel Colijnsplaat
 MORFOLOGIK_RULE_NL_NL | Nellefabriek | Van Nellefabriek
+MORFOLOGIK_RULE_NL_NL | Niewindt | Bisschop Niewindt
+MORFOLOGIK_RULE_NL_NL | Niewindt | Na 1634 kwamen er overal op het eiland plantages. Daar woonden tot slaaf gemaakten in kleine huisjes van leem en maïsstengels. Na de afschaffing van de slaverni
 MORFOLOGIK_RULE_NL_NL | Nole | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
 MORFOLOGIK_RULE_NL_NL | Noorderkade | In de twintigste eeuw verschoof het winkelhart van Alkmaar van de oostkant naar de westkant van de stad. Rond 1904 begonnen er familiebedrijven die later groot 
 MORFOLOGIK_RULE_NL_NL | Noordervaart | Na 1600 investeerden rijke Alkmaarders in droogmakerijen: de Zijpe, de Wieringerwaard en de Beemster. Daarna volgden de Heerhugowaard (1631) en de Schermer (163
@@ -570,6 +594,18 @@ MORFOLOGIK_RULE_NL_NL | Oonze | Drie zinnen over het venster ‘Oonze eigen spro
 MORFOLOGIK_RULE_NL_NL | Oonze | In Overijssel spreken mensen Nedersaksisch, zoals Twents en Sallands. In de negentiende eeuw moest iedereen Nederlands leren, en op school was dialect verboden.
 MORFOLOGIK_RULE_NL_NL | Oonze | Wie schreef het gedicht Oonze eigen sproake?
 MORFOLOGIK_RULE_NL_NL | Oonze | ‘Oonze eigen sproake’
+MORFOLOGIK_RULE_NL_NL | Otrobanda | Arbeiders van een bedrijf dat voor Shell werkte, kregen minder loon dan Shell-arbeiders voor hetzelfde werk. Op 30 mei 1969 liepen ongeveer 5000 stakers in een 
+MORFOLOGIK_RULE_NL_NL | Otrobanda | De WIC begon in 1635 met Fort Amsterdam bij de Sint Annabaai. Daaromheen groeide het stadje Willemstad, dat aan drie kanten een stadsmuur kreeg. Rond 1700 werd 
+MORFOLOGIK_RULE_NL_NL | Otrobanda | Het carnaval wordt in 1872 voor het eerst op papier genoemd. In 1945 trokken werknemers van de raffinaderij voor het eerst met steelbandmuziek door de straten. 
+MORFOLOGIK_RULE_NL_NL | Otrobanda | Hoe heet het fort in Otrobanda waar nu winkels in zitten?
+MORFOLOGIK_RULE_NL_NL | Otrobanda | Luis Brion en Manuel Piar werden allebei geboren in Otrobanda. In 1806 verjoeg Brion als bevelhebber van Fort Beekenburg de Engelsen. Later werd hij admiraal in
+MORFOLOGIK_RULE_NL_NL | Otrobanda | Moises Frumencio da Costa Gomez werd in 1907 geboren in Otrobanda. Hij studeerde rechten in Nijmegen. In 1935 schreef hij een proefschrift waarin hij als eerste
+MORFOLOGIK_RULE_NL_NL | Otrobanda | Na de Britse bezetting kwamen er in Otrobanda en Punda scholen van de overheid. Kinderen van tot slaaf gemaakten mochten tot 1857 niet naar school. Vanaf 1842 s
+MORFOLOGIK_RULE_NL_NL | Otrobanda | Over welk venster uit de Canon van Curaçao gaat dit? Ik werd in 1907 in Otrobanda geboren.
+MORFOLOGIK_RULE_NL_NL | Otrobanda | Over welk venster uit de Canon van Curaçao gaat dit? Wij werden allebei geboren in Otrobanda.
+MORFOLOGIK_RULE_NL_NL | Otrobanda | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
+MORFOLOGIK_RULE_NL_NL | Otrobanda | Voor een eiland zijn schepen onmisbaar. De zuidkust van Curaçao heeft rustig water en diepe baaien. In de tijd van de WIC was de Sint Annabaai een basis voor ka
+MORFOLOGIK_RULE_NL_NL | Otrobanda | Wat gebeurde er in Punda en Otrobanda?
 MORFOLOGIK_RULE_NL_NL | Oudaen | Een van mij heet Oudaen en staat er nog.
 MORFOLOGIK_RULE_NL_NL | Oudaen | Tot in de twaalfde eeuw waren de meeste huizen in Utrecht van hout. Aan het eind van die eeuw werd baksteen betaalbaarder. Rijke families bouwden toen stenen hu
 MORFOLOGIK_RULE_NL_NL | Oudorperpolder | De graven van Holland voerden lange tijd oorlog tegen de West-Friezen, die ten noorden van Alkmaar woonden. Rond 1254 bouwde graaf Willem II kasteel Torenburg, 
@@ -589,6 +625,14 @@ MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal wordt gegraven (1
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal wordt gegraven (1707). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal wordt gegraven.
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | In de zeventiende eeuw splitste de Rijn zich bij het grensfort Schenkenschans. Het meeste water stroomde de Waal in. De Nederrijn en de IJssel verzandden. Dat w
+MORFOLOGIK_RULE_NL_NL | Papiamentu | Canon van Curaçao: Papiamentu
+MORFOLOGIK_RULE_NL_NL | Papiamentu | Drie zinnen over het venster Papiamentu. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Papiamentu | Het Papiamentu is de taal die de meeste mensen op Curaçao elke dag spreken. Het ontstond uit Portugees, Afrikaanse talen, Spaans, Nederlands en later ook Engels
+MORFOLOGIK_RULE_NL_NL | Papiamentu | Hoe heet 30 mei 1969 in het Papiamentu?
+MORFOLOGIK_RULE_NL_NL | Papiamentu | In het Papiamentu heet ik Trinta di Mei.
+MORFOLOGIK_RULE_NL_NL | Papiamentu | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
+MORFOLOGIK_RULE_NL_NL | Papiamentu | Ook het Papiamentu werd meer gewaardeerd.
+MORFOLOGIK_RULE_NL_NL | Papiamentu | Uit welke talen ontstond het Papiamentu onder meer?
 MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1039 stierf keizer Koenraad II in Utrecht. Zijn ingewanden werden in de Dom begraven. Zijn zoon, keizer Hendrik III, gaf de Utrechtse kerk daarna veel land. 
 MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1050 verhuisde de Paulusabdij naar Utrecht. Daarna kwamen er steeds meer kloosters, zoals het klooster van Sint-Catharina en het nonnenklooster Oudwijk. Vana
 MORFOLOGIK_RULE_NL_NL | Paushuize | Adriaan Florisz werd in 1459 in Utrecht geboren als zoon van een timmerman. Hij studeerde en werd hoogleraar in Leuven. Vanaf 1507 was hij de leraar van de jong
@@ -603,6 +647,7 @@ MORFOLOGIK_RULE_NL_NL | Physica | Twaalf Alkmaarders richten het genootschap Phy
 MORFOLOGIK_RULE_NL_NL | Physica | Twaalf Alkmaarders richten het genootschap Physica op.
 MORFOLOGIK_RULE_NL_NL | Physica | Wat stond er op het dak van het huis van Physica?
 MORFOLOGIK_RULE_NL_NL | Picardt | Wie bouwden volgens Picardt de hunebedden?
+MORFOLOGIK_RULE_NL_NL | Pietermaai | De WIC begon in 1635 met Fort Amsterdam bij de Sint Annabaai. Daaromheen groeide het stadje Willemstad, dat aan drie kanten een stadsmuur kreeg. Rond 1700 werd 
 MORFOLOGIK_RULE_NL_NL | Pieterskerkhof | Hoe heet de kerk aan het Pieterskerkhof die bij het kerkenkruis hoort?
 MORFOLOGIK_RULE_NL_NL | Pithecanthropus | Eugène Dubois werd in 1858 in Eijsden geboren en ging in Roermond naar school. Hij werd arts, maar wilde vooral weten hoe de mens is ontstaan. Hij reisde naar J
 MORFOLOGIK_RULE_NL_NL | Plechelmus | Ik ben genoemd naar Plechelmus.
@@ -617,6 +662,11 @@ MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Typ de naam. Ik kw
 MORFOLOGIK_RULE_NL_NL | Puerorum | Joannes Murmellius werd in 1480 in Roermond geboren. Hij studeerde in Deventer en Keulen. Hij was een humanist: iemand die de oude Griekse en Latijnse schrijver
 MORFOLOGIK_RULE_NL_NL | Puerorum | Mijn bekendste schoolboek heet Pappa Puerorum.
 MORFOLOGIK_RULE_NL_NL | Puerorum | Pappa Puerorum
+MORFOLOGIK_RULE_NL_NL | Punda | Arbeiders van een bedrijf dat voor Shell werkte, kregen minder loon dan Shell-arbeiders voor hetzelfde werk. Op 30 mei 1969 liepen ongeveer 5000 stakers in een 
+MORFOLOGIK_RULE_NL_NL | Punda | De WIC begon in 1635 met Fort Amsterdam bij de Sint Annabaai. Daaromheen groeide het stadje Willemstad, dat aan drie kanten een stadsmuur kreeg. Rond 1700 werd 
+MORFOLOGIK_RULE_NL_NL | Punda | Hoe heet de kade in Punda met de bekende gekleurde huizen?
+MORFOLOGIK_RULE_NL_NL | Punda | Na de Britse bezetting kwamen er in Otrobanda en Punda scholen van de overheid. Kinderen van tot slaaf gemaakten mochten tot 1857 niet naar school. Vanaf 1842 s
+MORFOLOGIK_RULE_NL_NL | Punda | Wat gebeurde er in Punda en Otrobanda?
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod verwoestte mijn kerk.
 MORFOLOGIK_RULE_NL_NL | Radbod | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
@@ -637,6 +687,12 @@ MORFOLOGIK_RULE_NL_NL | Riebeeck | Van Riebeeck en Van Rensselaer
 MORFOLOGIK_RULE_NL_NL | Riebeeck | Welke handelscompagnie stuurde Jan van Riebeeck naar de Kaap? (drie letters)
 MORFOLOGIK_RULE_NL_NL | Rienck | Bij welke stad woonde Rienck?
 MORFOLOGIK_RULE_NL_NL | Rienck | Rienck Hemmema was een grote boer in Hitsum, bij Franeker. Van 1569 tot 1573 hield hij een kasboek bij. Daarin staat wat hij verdiende, wat hij uitgaf en welk w
+MORFOLOGIK_RULE_NL_NL | Riffort | De Nederlanders verdedigden de Sint Annabaai met Fort Amsterdam en later met het Riffort en het Waterfort. Andere forten, zoals Fort Beekenburg, beschermden de 
+MORFOLOGIK_RULE_NL_NL | Riffort | Een draadloze zender op het Riffort (1908).
+MORFOLOGIK_RULE_NL_NL | Riffort | Een draadloze zender op het Riffort (1908). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Riffort | Een draadloze zender op het Riffort.
+MORFOLOGIK_RULE_NL_NL | Riffort | In 1887 werd Curaçao via een Franse kabel aangesloten op het telegraafnet van de wereld. In 1908 bouwde men op het Riffort een draadloze zender, omdat er spanni
+MORFOLOGIK_RULE_NL_NL | Riffort | Op het Riffort
 MORFOLOGIK_RULE_NL_NL | Rimen | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
 MORFOLOGIK_RULE_NL_NL | Roentgen | Een Duitse marineofficier, Roentgen, richtte mij op.
 MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat (1104).
@@ -672,6 +728,13 @@ MORFOLOGIK_RULE_NL_NL | Schielandshuis | Welk waterschap liet het Schielandshuis
 MORFOLOGIK_RULE_NL_NL | Schielandshuis | Wie logeerde in 1811 in het Schielandshuis?
 MORFOLOGIK_RULE_NL_NL | Scholtengoederen | De Gelderse canon: Scholtengoederen
 MORFOLOGIK_RULE_NL_NL | Scholtengoederen | Drie zinnen over het venster Scholtengoederen. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Schottegat | Het Schottegat
+MORFOLOGIK_RULE_NL_NL | Schottegat | Het eiland is ongeveer 87 miljoen jaar oud. Na de komst van de Spanjaarden in 1499 en de Nederlanders in 1634 veranderde het landschap sterk. Het eiland werd ve
+MORFOLOGIK_RULE_NL_NL | Schottegat | Ik lig aan het Schottegat.
+MORFOLOGIK_RULE_NL_NL | Schottegat | In 1912 kreeg Shell het recht om olie te winnen in Venezuela. In 1915 besloot Shell op Curaçao een raffinaderij te bouwen, aan het Schottegat. Daar werd ruwe ol
+MORFOLOGIK_RULE_NL_NL | Schottegat | Over welk venster uit de Canon van Curaçao gaat dit? Ik ben een grote fabriek aan het Schottegat.
+MORFOLOGIK_RULE_NL_NL | Schottegat | Voor een eiland zijn schepen onmisbaar. De zuidkust van Curaçao heeft rustig water en diepe baaien. In de tijd van de WIC was de Sint Annabaai een basis voor ka
+MORFOLOGIK_RULE_NL_NL | Schottegat | Wat maakte het Schottegat vies?
 MORFOLOGIK_RULE_NL_NL | Schovenhorst | In de negentiende eeuw wilde men de woeste heide nuttig maken. In 1848 kocht een advocaat uit Utrecht, J.H. Schober, tachtig hectare heide bij Putten. Hij begon
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
@@ -691,6 +754,10 @@ MORFOLOGIK_RULE_NL_NL | Settela | Edith Stein en Settela Steinbach worden vermoo
 MORFOLOGIK_RULE_NL_NL | Settela | Edith Stein en Settela Steinbach worden vermoord.
 MORFOLOGIK_RULE_NL_NL | Settela | Settela was een meisje van de Sinti uit Buchten.
 MORFOLOGIK_RULE_NL_NL | Settela | Uit welk dorp kwam Settela Steinbach?
+MORFOLOGIK_RULE_NL_NL | Shell-arbeiders | Arbeiders van een bedrijf dat voor Shell werkte, kregen minder loon dan Shell-arbeiders voor hetzelfde werk. Op 30 mei 1969 liepen ongeveer 5000 stakers in een 
+MORFOLOGIK_RULE_NL_NL | Shell-raffinaderij | Door de Shell-raffinaderij kwamen er veel nieuwe mensen naar Curaçao. Arbeiders kwamen van de andere Antilliaanse eilanden, uit Suriname, Venezuela, Colombia, a
+MORFOLOGIK_RULE_NL_NL | Slavernijverzet | Canon van Curaçao: Slavernijverzet
+MORFOLOGIK_RULE_NL_NL | Slavernijverzet | Drie zinnen over het venster Slavernijverzet. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Sloedam | Over de Sloedam
 MORFOLOGIK_RULE_NL_NL | Sloedam | Tussen 1866 en 1873 werden op Walcheren een kanaal en een spoorlijn aangelegd. De trein reed vanaf Roosendaal over de Sloedam naar Vlissingen. Het kanaal verbon
 MORFOLOGIK_RULE_NL_NL | Sloegebied | Vanaf de jaren zestig kwam er veel industrie in het Sloegebied bij Vlissingen, zoals een aluminiumfabriek. Daar was veel stroom voor nodig. Daarom werd vanaf 19
@@ -713,6 +780,7 @@ MORFOLOGIK_RULE_NL_NL | Stichtse | Canon van de stad Utrecht: Stichtse Landbrief
 MORFOLOGIK_RULE_NL_NL | Stichtse | De bisschop van Utrecht was niet alleen geestelijk leider, maar ook landsheer van het Sticht Utrecht. Op 17 mei 1375 beloofde bisschop Arnold van Hoorn in de St
 MORFOLOGIK_RULE_NL_NL | Stichtse | Drie zinnen over het venster Stichtse Landbrief. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Stichtse | Stichtse Landbrief
+MORFOLOGIK_RULE_NL_NL | Stinapa | Het eiland is ongeveer 87 miljoen jaar oud. Na de komst van de Spanjaarden in 1499 en de Nederlanders in 1634 veranderde het landschap sterk. Het eiland werd ve
 MORFOLOGIK_RULE_NL_NL | Stoeveken | Landmeter Frederik van Stoeveken
 MORFOLOGIK_RULE_NL_NL | Stoeveken | Tussen de IJssel, het Zwartewater en de Zuiderzee lag een groot nat gebied van ruim 8600 hectare. Vanaf 1328 maakten boeren, de bisschop en de heer van Voorst e
 MORFOLOGIK_RULE_NL_NL | Struys | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
@@ -727,10 +795,15 @@ MORFOLOGIK_RULE_NL_NL | Teltsjes | Joast Hiddes Halbertsma werd in 1789 in Grou 
 MORFOLOGIK_RULE_NL_NL | Thabor | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tijdflits · 2 minutenEeuwen, tijdvakken en bronnen, vlot en foutloos 3›
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tip: doe de Tijdflits aan het begin van de les. Een tijdlijn in je hoofd helpt je bij elk nieuw onderwerp.
+MORFOLOGIK_RULE_NL_NL | Tirzo | Hoe heet de kunstschool van Tirzo Martha en David Bade?
+MORFOLOGIK_RULE_NL_NL | Tirzo | Van de eerste bewoners zijn alleen rotstekeningen bewaard. De eerste bekende kunstenaars werkten in de negentiende eeuw. In de twintigste eeuw waren er schilder
 MORFOLOGIK_RULE_NL_NL | Toorenvliedt | De Zeeuwse Canon: Het buiten Toorenvliedt
 MORFOLOGIK_RULE_NL_NL | Toorenvliedt | Drie zinnen over het venster Het buiten Toorenvliedt. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Toorenvliedt | Het buiten Toorenvliedt
 MORFOLOGIK_RULE_NL_NL | Toorenvliedt | Rijke kooplieden uit Middelburg lieten in de achttiende eeuw buitenplaatsen bouwen: grote huizen met een park buiten de stad. Toorenvliedt kreeg rond 1726 zijn 
+MORFOLOGIK_RULE_NL_NL | Tourism | Canon van Curaçao: Van ‘Oil as King’ tot ‘Tourism as King’
+MORFOLOGIK_RULE_NL_NL | Tourism | Drie zinnen over het venster Van ‘Oil as King’ tot ‘Tourism as King’. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Tourism | Van ‘Oil as King’ tot ‘Tourism as King’
 MORFOLOGIK_RULE_NL_NL | Traiectum | Rond het jaar 40 bouwden de Romeinen hun eerste forten langs de Rijn bij Utrecht: bij de Hoge Woerd in De Meern en op de plek van het huidige Domplein. Dat laat
 MORFOLOGIK_RULE_NL_NL | Trijn | In 1528 kreeg keizer Karel V de macht over Utrecht. Een jaar later begon hij aan kasteel Vredenburg, ontworpen door Rombout Keldermans. Het was een dwangburcht:
 MORFOLOGIK_RULE_NL_NL | Trijn | Wie leidde volgens het verhaal de sloop van Vredenburg? Trijn van …
@@ -797,6 +870,8 @@ MORFOLOGIK_RULE_NL_NL | Vou | De grote kaart van Rotterdam van De Vou en Romeyn 
 MORFOLOGIK_RULE_NL_NL | Vou | Drie zinnen over het venster Stadsplattegrond van De Vou en Romeyn de Hooghe. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Vou | Stadsplattegrond van De Vou en Romeyn de Hooghe
 MORFOLOGIK_RULE_NL_NL | Vroesen | Rond 1670 liet de Rotterdamse burgemeester Adriaen Vroesen een bewegend model van het zonnestelsel maken, ongeveer zo groot als een mens. Wiskundige Nicolaas St
+MORFOLOGIK_RULE_NL_NL | Walbeeck | In 1499 kwamen Spanjaarden onder leiding van Alonso de Ojeda op Curaçao. Zij noemden Curaçao het eiland van de reuzen. In 1513 verklaarden de Spanjaarden Curaça
+MORFOLOGIK_RULE_NL_NL | Walbeeck | In 1634, tijdens de Tachtigjarige Oorlog tegen Spanje, veroverde de West-Indische Compagnie (WIC) Curaçao. Johan van Walbeeck nam het eiland met weinig strijd i
 MORFOLOGIK_RULE_NL_NL | Walichrum | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
 MORFOLOGIK_RULE_NL_NL | Warnardus | Johannes Warnardus Bilders
 MORFOLOGIK_RULE_NL_NL | Warnsborn | In de zeventiende eeuw werden middeleeuwse kastelen op de Veluwezoom verbouwd tot luxe buitenplaatsen. Ze hoefden geen vijand meer tegen te houden. De stadhoude
@@ -851,6 +926,9 @@ MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van zwakke werkwoorden: zit de laatst
 MORFOLOGIK_RULE_NL_NL | cheese | Canon van Alkmaar: Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | cheese | Drie zinnen over het venster Say cheese, say Alkmaar. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | cheese | Say cheese, say Alkmaar
+MORFOLOGIK_RULE_NL_NL | chikí | Er groeide vooral sorghum, maishi chikí.
+MORFOLOGIK_RULE_NL_NL | chikí | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
+MORFOLOGIK_RULE_NL_NL | chikí | Sorghum (maishi chikí)
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
 MORFOLOGIK_RULE_NL_NL | dream | Drie zinnen over het venster Naar het ‘lân fan dream en winsken’. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | dream | Fryske Kanon: Naar het ‘lân fan dream en winsken’
@@ -910,6 +988,9 @@ MORFOLOGIK_RULE_NL_NL | lân | Fryske Kanon: Naar het ‘lân fan dream en winsk
 MORFOLOGIK_RULE_NL_NL | lân | Naar het ‘lân fan dream en winsken’
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klap het woord in klankgroepen. Eindigt de klankgroep op een korte klank, dan komt er een medeklinker bij (bak-ken). Eindigt hij op een lange klank, dan één kli
 MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.
+MORFOLOGIK_RULE_NL_NL | maishi | Er groeide vooral sorghum, maishi chikí.
+MORFOLOGIK_RULE_NL_NL | maishi | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
+MORFOLOGIK_RULE_NL_NL | maishi | Sorghum (maishi chikí)
 MORFOLOGIK_RULE_NL_NL | marke | Boeren regelen samen hun marke (1250).
 MORFOLOGIK_RULE_NL_NL | marke | Boeren regelen samen hun marke (1250). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | marke | Boeren regelen samen hun marke.
@@ -954,6 +1035,7 @@ MORFOLOGIK_RULE_NL_NL | ou | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan h
 MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
+MORFOLOGIK_RULE_NL_NL | ponchi's | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
 MORFOLOGIK_RULE_NL_NL | romanogotiek | Vanaf de twaalfde eeuw kregen Groninger dorpen kerken van baksteen in plaats van hout of tufsteen. De oudste kerken hebben ronde bogen: dat heet romaans. Later,
 MORFOLOGIK_RULE_NL_NL | romanogotische | Canon van Groningen: Romaanse en romanogotische kerkenbouw
 MORFOLOGIK_RULE_NL_NL | romanogotische | Drie zinnen over het venster Romaanse en romanogotische kerkenbouw. Eén zin klopt niet.
@@ -1056,10 +1138,13 @@ MORFOLOGIK_RULE_NL_NL | sproake | Drie zinnen over het venster ‘Oonze eigen sp
 MORFOLOGIK_RULE_NL_NL | sproake | In Overijssel spreken mensen Nedersaksisch, zoals Twents en Sallands. In de negentiende eeuw moest iedereen Nederlands leren, en op school was dialect verboden.
 MORFOLOGIK_RULE_NL_NL | sproake | Wie schreef het gedicht Oonze eigen sproake?
 MORFOLOGIK_RULE_NL_NL | sproake | ‘Oonze eigen sproake’
+MORFOLOGIK_RULE_NL_NL | steelbandmuziek | Het carnaval wordt in 1872 voor het eerst op papier genoemd. In 1945 trokken werknemers van de raffinaderij voor het eerst met steelbandmuziek door de straten. 
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | thu | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | torarol | Naast mijn ingang staat een monument in de vorm van een torarol.
 MORFOLOGIK_RULE_NL_NL | traiectum | Wat betekent het woord traiectum?
+MORFOLOGIK_RULE_NL_NL | tumbafestival | In 1971 begon het tumbafestival.
+MORFOLOGIK_RULE_NL_NL | tumbafestival | Na 30 mei 1969 kregen de eigen kunst, muziek en taal van Curaçao veel meer aandacht. Jongeren organiseerden festivals met deelnemers van alle eilanden. In 1971 
 MORFOLOGIK_RULE_NL_NL | turfprovincie | Rond 1600 was turf een belangrijke brandstof om te stoken en te koken. Om het veen te kunnen afgraven, moest het eerst droog worden. Daarvoor waren kanalen nodi
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
@@ -1088,6 +1173,8 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
 NL_CHECKCASE_BATAAFSE_REVOLUTIE | Bataafse revolutie | Het streven naar grondrechten en naar politieke invloed van de burgerij in de Franse en Bataafse revolutie.
+NL_CHECKCASE_CARNAVAL | Carnaval | Canon van Curaçao: Carnaval
+NL_CHECKCASE_CARNAVAL | Carnaval | Drie zinnen over het venster Carnaval. Eén zin klopt niet.
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock was dominee in Ulrum. Hij vond dat de Hervormde Kerk te ver afweek van het oude geloof. In 1833 werd hij geschorst. In 1834 stapte hij met een d
 NL_CHECKCASE_DE_COCK | de Cock | In 1834 stapten sommige protestanten uit de Hervormde Kerk, omdat ze vonden dat die te veel was veranderd. Dat heet de Afscheiding. In Groningen deed dominee He
@@ -1096,11 +1183,14 @@ NL_CHECKCASE_DE_KEYSER | de Keyser | Erasmus werd tussen 1466 en 1469 in Rotterd
 NL_CHECKCASE_DE_SCHEPPER | de schepper | Canon van de stad Utrecht: Dick Bruna, de schepper van nijntje
 NL_CHECKCASE_DE_SCHEPPER | de schepper | Dick Bruna, de schepper van nijntje
 NL_CHECKCASE_DE_SCHEPPER | de schepper | Drie zinnen over het venster Dick Bruna, de schepper van nijntje. Eén zin klopt niet.
+NL_CHECKCASE_DR_ | Dr. | Canon van Curaçao: Dr. M.F. da Costa Gomez
+NL_CHECKCASE_DR_ | Dr. | Drie zinnen over het venster Dr. M.F. da Costa Gomez. Eén zin klopt niet.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Canon van Rotterdam: Vluchten voor de grote oorlog
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Drie zinnen over het venster Vluchten voor de grote oorlog. Eén zin klopt niet.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Vluchten voor de grote oorlog
+NL_CHECKCASE_KONINGIN | Koningin | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
 NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Rijke kooplieden uit Middelburg lieten in de achttiende eeuw buitenplaatsen bouwen: grote huizen met een park buiten de stad. Toorenvliedt kreeg rond 1726 zijn 
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Canon van de stad Utrecht: Middeleeuwse kloosters
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse kloosters. Eén zin klopt niet.
@@ -1120,6 +1210,9 @@ NL_CHECKCASE_VAN_DALE | van Dale | De Zeeuwse Canon: Johan Hendrik van Dale
 NL_CHECKCASE_VAN_DALE | van Dale | Drie zinnen over het venster Johan Hendrik van Dale. Eén zin klopt niet.
 NL_CHECKCASE_VAN_DALE | van Dale | Johan Hendrik van Dale
 NL_CHECKCASE_VAN_DALE | van Dale | Johan Hendrik van Dale werd in 1828 in Sluis geboren. Hij werd hoofd van een school en ook stadsarchivaris. Vijf jaar lang werkte hij aan een nieuwe versie van 
+NL_MULTITOKEN_SPELLING_TWO | Buena Bista | Instituto Buena Bista
+NL_MULTITOKEN_SPELLING_TWO | Buena Bista | Van de eerste bewoners zijn alleen rotstekeningen bewaard. De eerste bekende kunstenaars werkten in de negentiende eeuw. In de twintigste eeuw waren er schilder
+NL_MULTITOKEN_SPELLING_TWO | John Godden | Op Curaçao werden vooral zout en fosfaat gewonnen. Zout kwam uit zoutpannen bij binnenbaaien, zoals bij Sint Marie en Santa Martha. In 1871 vond John Godden een
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Canon van de stad Utrecht: Industrie langs de Vaartse Rijn
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Drie zinnen over het venster Industrie langs de Vaartse Rijn. Eén zin klopt niet.
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Industrie langs de Vaartse Rijn
@@ -1161,13 +1254,50 @@ PUNT_UITR | .? | In welke eeuw ligt het jaar 768 v.Chr.?
 PUNT_UITR | .? | Wat betekent v.Chr.?
 PUNT_UITR | .? | Welk tijdvak loopt tot 3000 v.Chr.?
 PUNT_UITR | .? | Welk tijdvak loopt tot 3000 v.Chr.? Typ de naam of het nummer van het tijdvak.
+SAMENSTELLING_EIGENNAAM | Shell zeewater | Curaçao ligt in een droog gebied, dus zoet water is schaars. De eerste bewoners haalden water uit bronnen, bijvoorbeeld bij Hato en San Pedro. Later groeven Spa
+SINT_X | Sint Annabaai | De Nederlanders verdedigden de Sint Annabaai met Fort Amsterdam en later met het Riffort en het Waterfort. Andere forten, zoals Fort Beekenburg, beschermden de 
+SINT_X | Sint Annabaai | De WIC begon in 1635 met Fort Amsterdam bij de Sint Annabaai. Daaromheen groeide het stadje Willemstad, dat aan drie kanten een stadsmuur kreeg. Rond 1700 werd 
+SINT_X | Sint Annabaai | Een drijvende brug over de Sint Annabaai (1888).
+SINT_X | Sint Annabaai | Een drijvende brug over de Sint Annabaai (1888). Typ de naam of het nummer van het tijdvak.
+SINT_X | Sint Annabaai | Een drijvende brug over de Sint Annabaai.
+SINT_X | Sint Annabaai | Hoe heet de drijvende brug over de Sint Annabaai?
+SINT_X | Sint Annabaai | Hoe heet het grote binnenwater achter de Sint Annabaai?
+SINT_X | Sint Annabaai | In 1634, tijdens de Tachtigjarige Oorlog tegen Spanje, veroverde de West-Indische Compagnie (WIC) Curaçao. Johan van Walbeeck nam het eiland met weinig strijd i
+SINT_X | Sint Annabaai | Mijn kleurrijke huizen staan aan de Sint Annabaai.
+SINT_X | Sint Annabaai | Over welk venster uit de Canon van Curaçao gaat dit? Ik ben een fort aan de ingang van de Sint Annabaai.
+SINT_X | Sint Annabaai | Schepen varen door de Sint Annabaai naar mij toe.
+SINT_X | Sint Annabaai | Sint Annabaai
+SINT_X | Sint Annabaai | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
+SINT_X | Sint Annabaai | Voor een eiland zijn schepen onmisbaar. De zuidkust van Curaçao heeft rustig water en diepe baaien. In de tijd van de WIC was de Sint Annabaai een basis voor ka
 SINT_X | Sint Cecilia | De Nieuwe Canon van Limburg: Harmonie Sint Cecilia uit Mheer
 SINT_X | Sint Cecilia | Drie zinnen over het venster Harmonie Sint Cecilia uit Mheer. Eén zin klopt niet.
 SINT_X | Sint Cecilia | Harmonie Sint Cecilia uit Mheer
+SINT_X | Sint Eustatius | Bonaire, Sint Eustatius en Saba
+SINT_X | Sint Eustatius | Het eerste saluut van Sint Eustatius (1776).
+SINT_X | Sint Eustatius | Het eerste saluut van Sint Eustatius (1776). Typ de naam of het nummer van het tijdvak.
+SINT_X | Sint Eustatius | Het eerste saluut van Sint Eustatius.
+SINT_X | Sint Eustatius | Kort na Curaçao veroverden de Nederlanders Bonaire en Aruba, zodat Spanje die eilanden niet tegen Curaçao kon gebruiken. Sint Eustatius werd een rijke handelspl
+SINT_X | Sint Eustatius | Na het Statuut van 1954 vormden Curaçao, Aruba, Bonaire, Sint Maarten, Sint Eustatius en Saba samen de Nederlandse Antillen. Aruba wilde een eigen status en kre
+SINT_X | Sint Eustatius | Op 15 december 1954 werd in de Ridderzaal in Den Haag het Statuut ondertekend. Nederland, Suriname en de Nederlandse Antillen werden daarmee landen binnen één K
+SINT_X | Sint Jorisbaai | Ongeveer 3400 voor Christus kwamen de eerste mensen per kano naar Curaçao, vanaf het vasteland waar nu Venezuela en Colombia liggen. Sporen van hen zijn gevonde
+SINT_X | Sint Maarten | Kort na Curaçao veroverden de Nederlanders Bonaire en Aruba, zodat Spanje die eilanden niet tegen Curaçao kon gebruiken. Sint Eustatius werd een rijke handelspl
+SINT_X | Sint Maarten | Met welk land deelt Nederland het eiland Sint Maarten?
+SINT_X | Sint Maarten | Met welk land wordt Sint Maarten gedeeld?
+SINT_X | Sint Maarten | Na het Statuut van 1954 vormden Curaçao, Aruba, Bonaire, Sint Maarten, Sint Eustatius en Saba samen de Nederlandse Antillen. Aruba wilde een eigen status en kre
+SINT_X | Sint Maarten | Op 15 december 1954 werd in de Ridderzaal in Den Haag het Statuut ondertekend. Nederland, Suriname en de Nederlandse Antillen werden daarmee landen binnen één K
+SINT_X | Sint Marie | Op Curaçao werden vooral zout en fosfaat gewonnen. Zout kwam uit zoutpannen bij binnenbaaien, zoals bij Sint Marie en Santa Martha. In 1871 vond John Godden een
+SINT_X | Sint Michielsbaai | Bij de Sint Michielsbaai
+SINT_X | Sint Michielsbaai | Na de Franse Revolutie grepen ook op Curaçao in 1796 patriotten de macht. De gouverneur werd afgezet. Vrije Afro-Curaçaoënaars mochten nu bij de burgerwacht. In
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 T | t | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
 T | t | Werkwoord tegenwoordige tijd: t vergeten of te veel
 T2 | 't | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
 VINDT_IK | Staat | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
+WEEKDAGEN_MAANDEN | Mei | Arbeiders van een bedrijf dat voor Shell werkte, kregen minder loon dan Shell-arbeiders voor hetzelfde werk. Op 30 mei 1969 liepen ongeveer 5000 stakers in een 
+WEEKDAGEN_MAANDEN | Mei | Canon van Curaçao: Trinta di Mei
+WEEKDAGEN_MAANDEN | Mei | Drie zinnen over het venster Trinta di Mei. Eén zin klopt niet.
+WEEKDAGEN_MAANDEN | Mei | In het Papiamentu heet ik Trinta di Mei.
+WEEKDAGEN_MAANDEN | Mei | Trinta di Mei
 XXX_DING | AZ landskampioen | In 1954 werd in Nederland betaald voetbal toegestaan. Alkmaar ’54 speelde op 14 augustus 1954 de allereerste profwedstrijd van Nederland en won met 3-0 van Venl
+XXX_DING | WIC plantages | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
