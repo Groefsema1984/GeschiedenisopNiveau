@@ -115,6 +115,8 @@ function volgende(ctx){
     if(ctx.modus==='fouten'||ctx.modus==='herhaal') return true;
     if(ctx.modus==='ld') return id===ctx.ld;
     if(ctx.modus==='tijdvak') return l.tv===ctx.tv&&l.niv<=niv;
+    if(ctx.modus==='regio') return l.regio===ctx.regio;
+    if(l.regio) return false;   // regiovensters alleen in de modus 'regio', de foutenbank en herhalen
     if(l.niv!==niv && !(ctx.modus==='slim'&&l.niv<niv)) return false;
     if(ctx.dom&&l.dom!==ctx.dom) return false; if(ctx.sub&&l.sub!==ctx.sub) return false; return true };
   // 1. foutenbank (Zeker én fout eerst)
@@ -127,6 +129,10 @@ function volgende(ctx){
     if(od.length&&(ctx.modus==='herhaal'||Math.random()<.3)) return maakItem(od[0][0],{trede:3,bron:'onderhoud'}); }
   if(ctx.modus==='herhaal') return null;
   if(ctx.modus==='ld') return itemVoor(ctx.ld);
+  // oefenen met de regiocanon (Mijn regio): de vensters van de gekozen regio, zwakste eerst
+  if(ctx.modus==='regio'){ const tk=REGIO_LDS.filter(l=>l.regio===ctx.regio); if(!tk.length) return null;
+    const sc=l=>{ const x=ldS(l.id); return (100-x.b)+(x.tr===0?12:0)+Math.random()*25-(recent.slice(-2).includes(l.id)?40:0)-(x.b>=95?30:0) };
+    tk.sort((a,b)=>sc(b)-sc(a)); return itemVoor(tk[0].id) }
   // oefenen per tijdvak (vanuit de tijdlijn): alle leerdoelen van dat tijdvak tot en met het eigen niveau, zwakste eerst
   if(ctx.modus==='tijdvak'){ const tk=LDS.filter(l=>l.tv===ctx.tv&&l.niv<=niv); if(tk.length){
     const sc=l=>{ const x=ldS(l.id); return (100-x.b)+(x.tr===0?12:0)+Math.random()*25-(recent.slice(-2).includes(l.id)?40:0)-(x.b>=95?30:0) };

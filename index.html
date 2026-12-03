@@ -795,6 +795,28 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
 /* hele zinnen aantikken */
 .tikzinnen{display:grid;gap:8px}
 .tikzinnen .tikwoord{text-align:left;font-size:17px;line-height:1.4;padding:12px 14px}
+/* ===== Mijn regio, Op stap en werkbladen ===== */
+.regiokop{background:linear-gradient(120deg,#0C1D48,#0f5f58)}
+.regiokop .eyebrow{color:#9fe0d6}
+.tlvenster.bezig .vnr{background:color-mix(in srgb,var(--knop) 22%,transparent)}
+.regiolijst{margin:0;padding-left:18px;columns:2 260px}.regiolijst li{margin:4px 0;break-inside:avoid}
+.regioles{font-size:17px;line-height:1.6}
+.doelijst li,.vinklijst li{margin:8px 0}.vinklijst{list-style:none;padding:0}.vinklijst input{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.lkeuze{margin-bottom:12px}
+.osvraag{margin:14px 0;padding-top:10px;border-top:1px solid var(--lijn)}.osvraag:first-of-type{border-top:0}
+.osopties{display:grid;gap:8px}.osopties .optie{text-align:left}
+.osopties .optie.goed{border-color:var(--goed);background:color-mix(in srgb,var(--goed) 14%,transparent)}
+.osopties .optie.fout{border-color:var(--fout);background:color-mix(in srgb,var(--fout) 12%,transparent)}
+.bronregel{margin-top:18px}
+.werkblad h1{margin:6px 0}
+.wbkop{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:6px;font:700 13px var(--kop)}
+.wbblok{border:1px solid var(--lijn);border-radius:10px;padding:12px 16px;margin:12px 0;break-inside:avoid;background:var(--kaart)}
+.wbblok h3{margin:0 0 6px;font-size:16px}
+.wbkeuze{list-style:none;padding-left:4px;margin:4px 0 10px}.wbkeuze li{margin:3px 0}
+.wblijnen i{display:block;height:28px;border-bottom:1px solid #9aa3b5}
+.wbteken{height:200px;border:1px dashed #9aa3b5;border-radius:8px}
+.wbantw{font-size:13px;color:var(--zacht);border-top:1px dashed var(--lijn);margin-top:16px;padding-top:6px}
+@media print{.noprint,.topnav,#menu,#profiel,.voettekst{display:none!important}.werkblad{max-width:none;padding:0}.wbblok{border-color:#bbb}body{background:#fff}}
 
 </style>
 </head>
@@ -804,7 +826,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.e8e5c669f7.js"></script>
+<script src="app.0644355c38.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
