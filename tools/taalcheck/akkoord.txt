@@ -57,6 +57,9 @@ MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: a
 MORFOLOGIK_RULE_NL_NL | Academia | Canon van Groningen: De Academia Groningana
 MORFOLOGIK_RULE_NL_NL | Academia | De Academia Groningana
 MORFOLOGIK_RULE_NL_NL | Academia | Drie zinnen over het venster De Academia Groningana. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Adelbert | Rond 690 versloeg de Frankische vorst Pepijn de Friese koning Radboud. Na de dood van Radboud in 719 kregen de Franken hier definitief de macht. De monnik Willi
+MORFOLOGIK_RULE_NL_NL | Adelbert | Waar stierf Adelbert?
+MORFOLOGIK_RULE_NL_NL | Adelbert | Willibrord werd in 695 in Rome bisschop van de Friezen. Rond 720 trok hij door Kennemerland. Volgens een legende ontstond er bij Heiloo een bron, waar hij een h
 MORFOLOGIK_RULE_NL_NL | Agnietenklooster | Maria Duijst van Voorhout, vrouwe van Renswoude, liet in 1754 haar vermogen na aan de weeshuizen van Utrecht, Delft en Den Haag. Met het geld moesten slimme wee
 MORFOLOGIK_RULE_NL_NL | Alcuinus | Ik haalde geleerden zoals Alcuinus naar mijn hof.
 MORFOLOGIK_RULE_NL_NL | Alcuinus | Karel de Grote werd in 768 koning van de Franken. In het jaar 800 kroonde de paus hem tot keizer. Zijn hof lag in Aken, waar hij een paleiskapel liet bouwen. Ka
@@ -110,6 +113,7 @@ MORFOLOGIK_RULE_NL_NL | Batavialand | In de Gouden Eeuw was de Zuiderzee een dru
 MORFOLOGIK_RULE_NL_NL | Bayle | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
 MORFOLOGIK_RULE_NL_NL | Bayle | Waarvoor pleitte Bayle?
 MORFOLOGIK_RULE_NL_NL | Bayle | Welke Franse denker zag Bayle als voorloper?
+MORFOLOGIK_RULE_NL_NL | Beeckestijn | Bij het beleg van Haarlem en Alkmaar in 1572 en 1573 werden veel kastelen verwoest. In de zeventiende eeuw kochten rijke kooplieden en regenten oude kastelen of
 MORFOLOGIK_RULE_NL_NL | Beekenburg | De Nederlanders verdedigden de Sint Annabaai met Fort Amsterdam en later met het Riffort en het Waterfort. Andere forten, zoals Fort Beekenburg, beschermden de 
 MORFOLOGIK_RULE_NL_NL | Beekenburg | Luis Brion en Manuel Piar werden allebei geboren in Otrobanda. In 1806 verjoeg Brion als bevelhebber van Fort Beekenburg de Engelsen. Later werd hij admiraal in
 MORFOLOGIK_RULE_NL_NL | Beerenbrouck | De Nieuwe Canon van Limburg: Mathilde Haan en Charles Ruijs de Beerenbrouck
@@ -243,6 +247,9 @@ MORFOLOGIK_RULE_NL_NL | Flevomeer | De Romeinen varen over het Flevomeer (12).
 MORFOLOGIK_RULE_NL_NL | Flevomeer | De Romeinen varen over het Flevomeer (12). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Flevomeer | De Romeinen varen over het Flevomeer.
 MORFOLOGIK_RULE_NL_NL | Flevomeer | In de middeleeuwen heette het oude Flevomeer Almere. Door overstromingen kwam het via de Waddeneilanden in verbinding met de Noordzee. Het water werd zout en he
+MORFOLOGIK_RULE_NL_NL | Flevum | Het fort Flevum wordt aangevallen (28).
+MORFOLOGIK_RULE_NL_NL | Flevum | Het fort Flevum wordt aangevallen (28). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Flevum | Het fort Flevum wordt aangevallen.
 MORFOLOGIK_RULE_NL_NL | Flevum | Rond 250 voor Christus kwamen er meer bewoners, ook in het veen achter de strandwallen. Ze groeven sloten om het land droog te maken. De Romeinse keizer Augustu
 MORFOLOGIK_RULE_NL_NL | Foreest | Agatha van Foreest wordt geboren (1733).
 MORFOLOGIK_RULE_NL_NL | Foreest | Agatha van Foreest wordt geboren (1733). Typ de naam of het nummer van het tijdvak.
@@ -347,6 +354,7 @@ MORFOLOGIK_RULE_NL_NL | Gildendemocratie | Drie zinnen over het venster Gildende
 MORFOLOGIK_RULE_NL_NL | Gisbertus | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 MORFOLOGIK_RULE_NL_NL | Godebald | Bisschop Godebald wilde de Kromme Rijn afdammen. De kooplieden waren boos, want die rivier was hun handelsroute. Daarom liet de bisschop een nieuw kanaal graven
 MORFOLOGIK_RULE_NL_NL | Goejanverwellesluis | Na 1780 kwamen veel mensen in verzet tegen het bestuur. De patriotten wilden meer invloed voor de burgers. De prinsgezinden steunden de stadhouder. In 1787 werd
+MORFOLOGIK_RULE_NL_NL | Goltzius | Hier werkten schilders als Goltzius.
 MORFOLOGIK_RULE_NL_NL | Gorecht | In 1615 werd besloten de stad Groningen flink uit te breiden, vooral naar het noorden en oosten. De stad werd bijna twee keer zo groot. Er kwamen nieuwe vesting
 MORFOLOGIK_RULE_NL_NL | Grollo | Drie zinnen over het venster Groeten uit Grollo. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Grollo | Groeten uit Grollo
@@ -371,6 +379,7 @@ MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix werd in 1603 geboren in Bolsward
 MORFOLOGIK_RULE_NL_NL | Gysbert | In welke stad werd Gysbert Japix geboren?
 MORFOLOGIK_RULE_NL_NL | Gysbert | In welke taal schreef Gysbert Japix zijn gedichten?
 MORFOLOGIK_RULE_NL_NL | Haandrik | Al in 1830 waren er plannen voor een kanaal door Overijssel. In 1850 werd een maatschappij opgericht om het aan te leggen. Vanaf 1851 groeven arbeiders vanuit Z
+MORFOLOGIK_RULE_NL_NL | Haarlemsche | Op 1 maart 1888 werd op de Leidsevaart tussen Haarlem en Leiden de eerste internationale schaatswedstrijd voor amateurs gereden. De 21-jarige Klaas Pander uit H
 MORFOLOGIK_RULE_NL_NL | Haersolte | In 1653 benoemde de provincie Rutger van Haersolte tot drost van Twente. Niet iedereen was het daarmee eens. Het bestuur, de Staten, viel uiteen in twee groepen
 MORFOLOGIK_RULE_NL_NL | Haithabu | Tussen ongeveer 450 en 900 waren Friese kooplieden de belangrijkste handelaren van Noordwest-Europa. Hun grote handelsplaats was Dorestad, bij het huidige Wijk 
 MORFOLOGIK_RULE_NL_NL | Hasenberg | Ik ben ontstaan uit een paar oude huizen, zoals huis Hasenberg.
@@ -461,6 +470,8 @@ MORFOLOGIK_RULE_NL_NL | Kraspoekol | Wat betekent de naam Kraspoekol? Harde …
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol (1780).
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol (1780). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol.
+MORFOLOGIK_RULE_NL_NL | Kurzaal | De Kurzaal
+MORFOLOGIK_RULE_NL_NL | Kurzaal | Vanaf ongeveer 1880 werd de kust populair. In 1881 opende in Zandvoort de Kurzaal, en er kwam een overdekte winkelstraat. Er reed zelfs een trein vanuit Zwitser
 MORFOLOGIK_RULE_NL_NL | Lacus | Canon van Flevoland: Flevo Lacus
 MORFOLOGIK_RULE_NL_NL | Lacus | De Romeinen noemden mij Flevo Lacus.
 MORFOLOGIK_RULE_NL_NL | Lacus | Drie zinnen over het venster Flevo Lacus. Eén zin klopt niet.
@@ -719,6 +730,7 @@ MORFOLOGIK_RULE_NL_NL | Sanderbout | Sittard kreeg in 1243 stadsrechten. In de v
 MORFOLOGIK_RULE_NL_NL | Schenkenschans | De Liemers, met plaatsen als Zevenaar, Duiven, Huissen en Wehl, en dorpen als Lobith en Kekerdom, hoorden eeuwenlang bij het hertogdom Kleef en later bij Pruise
 MORFOLOGIK_RULE_NL_NL | Schenkenschans | De vesting Schenkenschans en een stuk land
 MORFOLOGIK_RULE_NL_NL | Schenkenschans | In de zeventiende eeuw splitste de Rijn zich bij het grensfort Schenkenschans. Het meeste water stroomde de Waal in. De Nederrijn en de IJssel verzandden. Dat w
+MORFOLOGIK_RULE_NL_NL | Schepelenberg | In 1272 kwamen boeren uit Kennemerland in opstand, na een mislukte veldtocht tegen de West-Friezen. Ze verwoestten kastelen van edelen en belegerden Haarlem. Gr
 MORFOLOGIK_RULE_NL_NL | Schielandshuis | Canon van Rotterdam: Schielandshuis
 MORFOLOGIK_RULE_NL_NL | Schielandshuis | Drie zinnen over het venster Schielandshuis. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Schielandshuis | Het Hoogheemraadschap van Schieland zorgde voor de dijken, polders en molens. Het oude kantoor aan de Hoogstraat was te klein. Daarom liet dijkgraaf Daniël van 
@@ -813,6 +825,8 @@ MORFOLOGIK_RULE_NL_NL | Traiectum | Rond het jaar 40 bouwden de Romeinen hun eer
 MORFOLOGIK_RULE_NL_NL | Trijn | In 1528 kreeg keizer Karel V de macht over Utrecht. Een jaar later begon hij aan kasteel Vredenburg, ontworpen door Rombout Keldermans. Het was een dwangburcht:
 MORFOLOGIK_RULE_NL_NL | Trijn | Wie leidde volgens het verhaal de sloop van Vredenburg? Trijn van …
 MORFOLOGIK_RULE_NL_NL | Tsjebbe | In 1951 maakte een kantonrechter in Leeuwarden een verdachte belachelijk omdat die Fries sprak. De journalisten Fedde Schurer en Tsjebbe de Jong schreven daar s
+MORFOLOGIK_RULE_NL_NL | Tulpenmania | Canon van Kennemerland: Tulpenmania
+MORFOLOGIK_RULE_NL_NL | Tulpenmania | Drie zinnen over het venster Tulpenmania. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Tuyll | Jacob van Tuyll
 MORFOLOGIK_RULE_NL_NL | Tuyll | Rond 1230 werd bij Renesse het eerste kasteel Moermond gebouwd. In 1297 werd het verwoest tijdens een strijd tussen twee machtige Zeeuwse heren. Daarna kwam er 
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
@@ -887,8 +901,20 @@ MORFOLOGIK_RULE_NL_NL | Werenfried | In 726 schonk Karel Martel, een machtige Fr
 MORFOLOGIK_RULE_NL_NL | Werenfried | Wat wilden Werenfried en Ludger?
 MORFOLOGIK_RULE_NL_NL | Werenfried | Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | West-blok | De grens die Europa na 1945 verdeelde in een Oost- en een West-blok.
+MORFOLOGIK_RULE_NL_NL | Westfries | Al sinds de strijd tegen de graven van Holland zijn West-Friezen trots op hun vrijheid. Rond 1850 kregen mensen meer oog voor wat typisch West-Fries was, juist 
+MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap (1924).
+MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap (1924). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap.
+MORFOLOGIK_RULE_NL_NL | Westfries | Wanneer werd het Westfries Genootschap opgericht?
+MORFOLOGIK_RULE_NL_NL | Westfriese | Canon van West-Friesland: Het Westfriese karakter
 MORFOLOGIK_RULE_NL_NL | Westfriese | De bouw van de Westfriese Omringdijk begon tussen 1000 en 1100. Vanaf ongeveer 1200 was de dijk de grens van West-Friesland, langs plaatsen als Enkhuizen, Hoorn
+MORFOLOGIK_RULE_NL_NL | Westfriese | De tuinbouw is al eeuwen belangrijk in West-Friesland. Bij Andijk en Enkhuizen werden zaden gekweekt. In de Bangert was er al voor 1500 fruitteelt. Langedijk wa
+MORFOLOGIK_RULE_NL_NL | Westfriese | Drie zinnen over het venster Het Westfriese karakter. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Westfriese | Het Westfriese karakter
 MORFOLOGIK_RULE_NL_NL | Westfriese | Westfriese Omringdijk
+MORFOLOGIK_RULE_NL_NL | Westfriezen | Canon van West-Friesland: Nieuwe Westfriezen
+MORFOLOGIK_RULE_NL_NL | Westfriezen | Drie zinnen over het venster Nieuwe Westfriezen. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Westfriezen | Nieuwe Westfriezen
 MORFOLOGIK_RULE_NL_NL | Westkappelse | Bij Westkapelle sloeg de zee in de vijftiende eeuw steeds meer van de duinen weg. Daarom bouwden de mensen er een zeedijk, die nu ongeveer vijfhonderd jaar oud 
 MORFOLOGIK_RULE_NL_NL | Westkappelse | De Zeeuwse Canon: Westkappelse Zeedijk
 MORFOLOGIK_RULE_NL_NL | Westkappelse | Drie zinnen over het venster Westkappelse Zeedijk. Eén zin klopt niet.
@@ -1219,6 +1245,7 @@ NL_CHECKCASE_VAN_DALE | van Dale | Johan Hendrik van Dale
 NL_CHECKCASE_VAN_DALE | van Dale | Johan Hendrik van Dale werd in 1828 in Sluis geboren. Hij werd hoofd van een school en ook stadsarchivaris. Vijf jaar lang werkte hij aan een nieuwe versie van 
 NL_MULTITOKEN_SPELLING_TWO | Buena Bista | Instituto Buena Bista
 NL_MULTITOKEN_SPELLING_TWO | Buena Bista | Van de eerste bewoners zijn alleen rotstekeningen bewaard. De eerste bekende kunstenaars werkten in de negentiende eeuw. In de twintigste eeuw waren er schilder
+NL_MULTITOKEN_SPELLING_TWO | Hendrick Goltzius | Nadat Antwerpen in 1585 door de Spanjaarden was ingenomen, vluchtten veel protestanten naar het noorden. Het aantal inwoners van Haarlem werd in korte tijd drie
 NL_MULTITOKEN_SPELLING_TWO | John Godden | Op Curaçao werden vooral zout en fosfaat gewonnen. Zout kwam uit zoutpannen bij binnenbaaien, zoals bij Sint Marie en Santa Martha. In 1871 vond John Godden een
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Canon van de stad Utrecht: Industrie langs de Vaartse Rijn
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Drie zinnen over het venster Industrie langs de Vaartse Rijn. Eén zin klopt niet.
