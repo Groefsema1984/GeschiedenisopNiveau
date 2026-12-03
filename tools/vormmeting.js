@@ -15,7 +15,7 @@ vm.createContext(ctx);
 const dir=fs.existsSync(path.join(src,'inhoud'))?'inhoud':'niveaus';
 const pre=['core.js','svg.js','vraag.js','adaptief.js'].filter(f=>fs.existsSync(path.join(src,f)));
 const files=pre.map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,dir)).filter(f=>/\.js$/.test(f)).sort().map(f=>path.join(src,dir,f)));
-vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS;globalThis.vormen=vormen;',ctx,{filename:'alles.js'});
+vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.LDS=LDS.concat(typeof REGIO_LDS!=="undefined"?REGIO_LDS:[]);globalThis.vormen=vormen;',ctx,{filename:'alles.js'});
 const {LDS,vormen}=ctx;
 const tel={}, mee=LDS.filter(l=>!UITGEZONDERD.includes(l.dom));
 let alleen=[], mcAandeel=0;

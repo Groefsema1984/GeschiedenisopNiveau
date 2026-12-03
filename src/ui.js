@@ -2,7 +2,7 @@
 // Paginakoppen: geen foto's meer (huisstijl Op Niveau: nachtblauwe banner, geen externe verbinding met een fotodienst).
 // foto(k) bestaat nog zodat oude aanroepen blijven werken; de kleur komt uit .foto in huisstijl-app.css.
 const foto=()=>'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><b>Geschiedenis op <span class="o">Niveau</span></b><span>De tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><b>Geschiedenis op <span class="o">Niveau</span></b><span>De tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.</span><a href="#opstap" onclick="go('opstap');return false">Op stap in de stad</a><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
 
 let scherm='welkom', param={};
 function go(naam,p={}){
@@ -32,7 +32,7 @@ function toegankelijk(root){
 function menu(){
   const m=$('#menu'); if(!m) return;
   if(!S||!S.naam||!S.niv){ m.innerHTML=''; return }
-  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']];
+  const items=[['home','Dashboard'],['niveaus','Niveaus'],['regio','Mijn regio'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']];
   if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
   m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
     `<button onclick="go('docentLogin')" style="margin-left:auto">Docent</button>`;
@@ -114,6 +114,7 @@ home(){
    ${omlaagNu?`<div class="kaart melden"><b>We zijn een niveau teruggegaan.</b> De laatste opgaven op Niveau ${n+1} gingen nog lastig. Op Niveau ${n} maak je de basis eerst sterker. Haal de niveautoets van Niveau ${n} en je gaat weer omhoog.</div>`:''}
    ${opdrachtKaart()}
    ${tijdlijnKaart()}
+   ${typeof regioKaart==='function'?regioKaart():''}
    <div class="gotdash">
     <aside class="kaart totaal"><h3 class="kaartkop">Totaaloverzicht</h3>
       ${ringenSvg(DOMEINEN.map(d=>({b:domB(n,d.id),k:d.k})),totaal+'%')}
@@ -192,7 +193,7 @@ uitslag(p){ return p.html },
 let SES=null;
 function startOefen(ctx){
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
-  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Tijdvak '+ctx.tv+': '+TV(ctx.tv).naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
+  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Tijdvak '+ctx.tv+': '+TV(ctx.tv).naam : ctx.modus==='regio'?REGIO[ctx.regio].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
   SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
   volgendeItem();
 }
@@ -381,6 +382,7 @@ function start(){
   if(location.hash==='#docent') return go('docentLogin');
   if(GEZIN_KOPPEL&&GEZIN.url) return go('gezinKoppel');
   if(location.hash==='#installeren') return go('installeren');
+  if(location.hash==='#opstap') return go('opstap');   // Op stap: stadsopdrachten voor ouders, zonder account
   if(!S||!S.naam) return go(location.hash==='#inloggen'?'inloggen':'welkom');
   if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
   if(!S.niv) return go('instapIntro');

@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'bcdac9ba7c';
+const BOUW = '988c95ae28';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -706,6 +706,8 @@ function volgende(ctx){
     if(ctx.modus==='fouten'||ctx.modus==='herhaal') return true;
     if(ctx.modus==='ld') return id===ctx.ld;
     if(ctx.modus==='tijdvak') return l.tv===ctx.tv&&l.niv<=niv;
+    if(ctx.modus==='regio') return l.regio===ctx.regio;
+    if(l.regio) return false;   // regiovensters alleen in de modus 'regio', de foutenbank en herhalen
     if(l.niv!==niv && !(ctx.modus==='slim'&&l.niv<niv)) return false;
     if(ctx.dom&&l.dom!==ctx.dom) return false; if(ctx.sub&&l.sub!==ctx.sub) return false; return true };
   // 1. foutenbank (Zeker én fout eerst)
@@ -718,6 +720,10 @@ function volgende(ctx){
     if(od.length&&(ctx.modus==='herhaal'||Math.random()<.3)) return maakItem(od[0][0],{trede:3,bron:'onderhoud'}); }
   if(ctx.modus==='herhaal') return null;
   if(ctx.modus==='ld') return itemVoor(ctx.ld);
+  // oefenen met de regiocanon (Mijn regio): de vensters van de gekozen regio, zwakste eerst
+  if(ctx.modus==='regio'){ const tk=REGIO_LDS.filter(l=>l.regio===ctx.regio); if(!tk.length) return null;
+    const sc=l=>{ const x=ldS(l.id); return (100-x.b)+(x.tr===0?12:0)+Math.random()*25-(recent.slice(-2).includes(l.id)?40:0)-(x.b>=95?30:0) };
+    tk.sort((a,b)=>sc(b)-sc(a)); return itemVoor(tk[0].id) }
   // oefenen per tijdvak (vanuit de tijdlijn): alle leerdoelen van dat tijdvak tot en met het eigen niveau, zwakste eerst
   if(ctx.modus==='tijdvak'){ const tk=LDS.filter(l=>l.tv===ctx.tv&&l.niv<=niv); if(tk.length){
     const sc=l=>{ const x=ldS(l.id); return (100-x.b)+(x.tr===0?12:0)+Math.random()*25-(recent.slice(-2).includes(l.id)?40:0)-(x.b>=95?30:0) };
@@ -1628,6 +1634,307 @@ for(let n=1;n<=12;n++){
     koppel:(v,r)=>({vraag:'Koppel wat je nu ziet aan waar het vandaan komt.',paren:r.shuffle(HEDEN_KOPPEL).slice(0,4)}) });
 }
 
+// ===== Mijn regio: de regiocanons van canonvannederland.nl =====
+// Naast de landelijke Canon van Nederland hebben provincies, streken en steden een eigen canon (canonvannederland.nl/nl/regiocanons).
+// Een school kiest één regiocanon (instelling van de school of klas, nooit van een leerling). Thuis kiest de ouder er een.
+// Auteursrecht: de teksten en beelden op canonvannederland.nl zijn van de makers van elke regiocanon. Wij nemen niets over:
+// lessen, vragen en opdrachten zijn eigen teksten op basis van de feiten, met een link naar het venster als bron.
+// Velden van een regiocanon: id, naam, pad (achter canonvannederland.nl), vensters (lijst van de canon zelf: nr, titel, periode),
+// uitgewerkt (de vensters met les, vragen, werkblad en uitje; zie g6-…).
+const CANON_SITE = 'https://www.canonvannederland.nl';
+const PROVINCIES = [
+ ['drenthe','Drenthe',[['Onderwijscanon van Drenthe (po)','drenthe-po'],['Onderwijscanon van Drenthe (vo)','drenthe-vo'],['Canon van Borger-Odoorn (groep 5 en 6)','borger-odoorn-groep-5-6'],['Canon van Borger-Odoorn (groep 7 en 8)','borger-odoorn-groep-7-8'],['Canon van Coevorden','coevorden'],['Canon van Hoogeveen','hoogeveen'],['Canon van Meppel','meppel'],['Canon van Noordenveld','noordenveld'],['Canon van Tynaarlo','tynaarlo'],['Canon van Zuidwolde','zuidwolde']]],
+ ['flevoland','Flevoland',[['Canon van Flevoland','flevoland']]],
+ ['fryslan','Friesland',[['Fryske Kanon','fryslan'],['Canon van Ameland','ameland'],['Canon van Leeuwarden','leeuwarden']]],
+ ['gelderland','Gelderland',[['De Gelderse canon','gelderland'],['Canon van Arnhem','arnhem'],['Canon van Barneveld','barneveld'],['Canon van Buren','buren'],['Canon van Culemborg','culemborg'],['Canon van Doetinchem','doetinchem'],['Canon van Ede','ede'],['Canon van Ermelo','ermelo'],['Canon van Groesbeek','groesbeek'],['Canon van Harderwijk','harderwijk'],['Canon van Hattem','hattem'],['Canon van Lingewaard','lingewaard'],['Canon van Lochem','lochem'],['Verhaal tussen Maas en Waal','maas-en-waal'],['Canon van Nijkerk','nijkerk'],['Canon van Nijmegen','nijmegen'],['Canon van Putten','putten'],['Canon van Rheden','rheden'],['Canon van Ruurlo','ruurlo'],['Canon van Tiel','tiel'],['Canon van West Betuwe','west-betuwe']]],
+ ['groningen','Groningen',[['Onderwijscanon van Groningen','groningen-onderwijs'],['Canon van Groningen','groningen'],['Canon van het Oldambt','oldambt'],['Canon van het Westerkwartier','westerkwartier'],['Onderwijscanon van het Westerkwartier','onderwijs-westerkwartier'],['Canon van Westerwolde','westerwolde'],['Onderwijscanon van Westerwolde','ter-apel']]],
+ ['limburg','Limburg',[['De Nieuwe Canon van Limburg','limburg-nieuw'],['Canon van Gennep','gennep']]],
+ ['noord-brabant','Noord-Brabant',[['Blikken op Brabant','blikken-op-brabant'],['De Canon van Lammers','de-canon-van-lammers'],['Canon van Altena','altena'],['Canon van Oost-, West- en Middelbeers','oost-west-middelbeers'],['Canon van Best','best'],['Canon van Eindhoven','eindhoven'],['Canon van Gemert-Bakel','gemert-bakel'],['Canon van Gilze en Rijen','gilze-rijen'],['Canon van Grave','grave'],['Canon van ’s-Hertogenbosch','s-hertogenbosch'],['Canon van het Bossche water','bossche-water'],['Canon van Hilvarenbeek','hilvarenbeek'],['Canon van Hoeven','hoeven'],['Canon van De Kempen','kempen'],['Canon van Meierijstad','meierijstad'],['Tachtigjarige Oorlog en boerenverdriet in de Meierij','80-jaar-oorlog-en-boerenverdriet-meierij'],['Canon van Moerdijk','moerdijk'],['Canon van Nuenen, Gerwen en Nederwetten','nuenen-gerwen-nederwetten'],['Canon van Oirschot','oirschot'],['Canon van Rosmalen','rosmalen'],['Canon van Waalre','waalre'],['Canon van Waalwijk','waalwijk']]],
+ ['noord-holland','Noord-Holland',[['Canon van Alkmaar','alkmaar'],['Canon van Amstelland en de Meerlanden','amstelland-en-meerlanden'],['Onderwijscanon Amstelland en de Meerlanden','onderwijscanon-amstelland-en-de-meerlanden'],['Onderwijscanon van Amsterdam','amsterdam'],['Canon van Diemen','diemen'],['Onderwijscanon van Diemen','onderwijscanon-van-diemen'],['Onderwijscanon van Gooi en Vechtstreek','onderwijscanon-gooi'],['Canon van Haarlem','haarlem'],['Canon van Heemstede en Bennebroek','heemstede-en-bennebroek'],['Canon van Hollands Kroon','hollands-kroon'],['Canon van Huizen','huizen'],['Canon van Kennemerland','kennemerland'],['Onderwijscanon van Kennemerland','onderwijscanon-kennemerland'],['Canon van de Noordkop','noordkop'],['Onderwijscanon van de Noordkop','onderwijscanon-noordkop'],['Canon van Velsen','velsen'],['Onderwijscanon Velsen','onderwijscanon-velsen'],['Canon van Waterland','waterland'],['Onderwijscanon Waterland','onderwijscanon-waterland'],['Canon van West-Friesland','west-friesland'],['Onderwijscanon West-Friesland','onderwijscanon-west-friesland'],['Canon van de Zaanstreek','zaanstreek'],['Onderwijscanon Zaanstreek','onderwijscanon-zaanstreek'],['Canon van de Zijpe','zijpe'],['Canon van de Noord-Hollandse archeologie','noord-holland-archeologie']]],
+ ['overijssel','Overijssel',[['Canon van Overijssel','overijssel'],['Canon van Overijssel in de klas','overijssel-in-de-klas'],['Land van Vollenhove','land-van-vollenhove'],['Salland','salland'],['Twente','twente']]],
+ ['utrecht','Utrecht',[['Regio Noordwest','regio-noordwest'],['Regio Eemland','regio-eemland'],['Stad Utrecht','utrecht'],['Regio Zuidwest','regio-zuidwest'],['Regio Zuidoost','regio-zuidoost']]],
+ ['zeeland','Zeeland',[['De Zeeuwse Canon','zeeland'],['Vensters op Zeeuws erfgoed','vensters-op-zeeuws-erfgoed'],['Canon van Vlissingen','vlissingen']]],
+ ['zuid-holland','Zuid-Holland',[['Canon van Zuid-Holland','zuid-holland'],['Archeologie in Zuid-Holland','zuid-holland-archeologie'],['Water en wegen in Zuid-Holland','zuid-holland-water-en-wegen'],['Canon van de Oude Hollandse Waterlinie','oude-hollandse-waterlinie-zh'],['Canon van Alblasserwaard en Vijfheerenlanden','alblasserwaard-vijfheerenlanden'],['Canon van Alphen aan den Rijn','alphen-aan-den-rijn'],['Canon van Benthuizen, Hazerswoude en Koudekerk aan den Rijn','benthuizen-hazerswoude-koudekerk'],['Canon van Boskoop','boskoop'],['Canon van Capelle aan den IJssel','capelle-aan-den-ijssel'],['Canon van Delft','delft'],['Canon van Dordrecht','dordrecht'],['Canon van Gouda','gouda'],['Molukkers in Krimpen aan den IJssel','molukkers-in-krimpen-aan-den-ijssel'],['Canon van Leidschendam-Voorburg','leidschendam-voorburg'],['Canon van Leiderdorp','leiderdorp'],['Canon van Maassluis','maassluis'],['Canon van Rijnland','rijnland'],['Canon van Rotterdam','rotterdam'],['Canon van Schiedam','schiedam'],['Canon van Vlaardingen','vlaardingen'],['Canon van Voorne-Putten en Rozenburg','voorne-putten-en-rozenburg'],['Canon van Voorschoten','voorschoten'],['Canon van Wateringen-Kwintsheul','wateringen-kwintsheul'],['Canon van Zoetermeer','zoetermeer'],['Canon van de Zwijndrechtse Waard','zwijndrechtse-waard'],['De Goudse Sint-Jan','goudse-sint-jan'],['Buitenmuseum Den Haag','den-haag-buitenmuseum']]],
+ ['caribisch-gebied','Caribisch gebied',[['Canon van Curaçao','curacao']]]
+];
+// REGIOS: alle regiocanons als lijst; REGIO[id] zoekt er een op (id = 'provincie/canon', bijvoorbeeld 'noord-holland/alkmaar')
+const REGIOS = [], REGIO = {};
+PROVINCIES.forEach(([pid,pnaam,lijst])=>lijst.forEach(([naam,slug])=>{ const r={id:pid+'/'+slug,provincie:pnaam,naam,pad:`/nl/${pid}/${slug}`,vensters:[],uitgewerkt:[]}; REGIOS.push(r); REGIO[r.id]=r }));
+const regioUrl = (r,nr) => CANON_SITE+r.pad+(nr?'/venster-'+nr:'');
+// Leeftijdsgroepen voor de stadsopdrachten (ouders kiezen alleen een leeftijd, nooit een naam) en voor de klas (groep of klas)
+const LEEFTIJDEN = [
+ {id:'a',naam:'6 tot 8 jaar',kort:'6–8 jaar',groep:'groep 3 en 4'},
+ {id:'b',naam:'8 tot 10 jaar',kort:'8–10 jaar',groep:'groep 5 en 6'},
+ {id:'c',naam:'10 tot 12 jaar',kort:'10–12 jaar',groep:'groep 7 en 8'},
+ {id:'d',naam:'12 tot 15 jaar',kort:'12–15 jaar',groep:'klas 1 tot en met 3'},
+ {id:'e',naam:'15 tot 18 jaar',kort:'15–18 jaar',groep:'klas 4 tot en met 6'}
+];
+// leeftijdsgroep bij een groep of klas (voor de leerling in de app)
+const leeftijdVanKlas = k => { const g=String(k||'').match(/^groep (\d)/); if(g) return +g[1]<=4?'a':+g[1]<=6?'b':'c'; return /^klas [1-3]/.test(String(k||''))?'d':'c' };
+
+// ===== Regiocanon uitgewerkt: Canon van Alkmaar (canonvannederland.nl/nl/noord-holland/alkmaar) =====
+// Eigen teksten op basis van de feiten in de vensters (gecontroleerd 3-12-2026). Niets overgenomen: elk venster linkt naar de bron.
+// Velden van een uitgewerkt venster:
+//   nr, titel (titel van het venster op de canonsite), periode, j (jaartal voor de tijdlijn), g (gebeurtenis bij dat jaar), tv (tijdvak)
+//   kern (wat het is, in één zin zonder de titel), hints (drie aanwijzingen voor "Wat ben ik?", moeilijk naar makkelijk)
+//   les.jong (6 tot 10 jaar), les.oud (vanaf 10 jaar): uitleg in eigen woorden
+//   vragen: 'vraag|goed|fout|fout|fout' (meerkeuze, ook op het werkblad), open: [vraag, antwoord, ...andere goede antwoorden]
+//   plek: {naam, waar, let} de plek die je in het echt kunt bezoeken (let = waar je op moet letten: open, rustig zijn)
+//   doe: [[leeftijden, opdracht]] opdrachten op de plek; leeftijden = letters uit LEEFTIJDEN (a 6–8 … e 15–18)
+//   klas: {voor, na} voor de leerkracht: voorbereiden in de klas en verwerken na het bezoek
+(function(){
+const R = REGIO['noord-holland/alkmaar'];
+// alle veertig vensters van de Canon van Alkmaar, in de volgorde van de canon (titel en periode zoals op de canonsite)
+R.vensters = [[1,'900–1200','Van villa tot forum'],[2,'1100–1400','Kasteel Torenburg'],[3,'1200–1300','Alkmaar wordt stad'],[4,'1200–1600','Dichter bij God'],
+ [5,'1350–1550','De commotie van het kaas- en broodvolk'],[6,'1400–1600','Het sieraad van onze stad: de Grote Kerk'],[7,'1500–1600','Kunst in de kerk'],[8,'1513–1517','De school van Murmellius'],
+ [9,'1550–1600','Tweemaal omwald'],[10,'1550–1600','Dijken, molens en droogmakerijen'],[11,'1550–1600','Jan Arentsz. en Cornelis Cooltuyn'],[12,'1500–1600','Van Alkmaar de victorie!'],
+ [14,'1550–1600','Bakermat van de industriewindmolen'],[13,'1650–1700','Alkmaar hofjesstad'],[15,'1600–1650','Alkmaar pakt nieuw land'],[16,'1600–1650','Schutterij bestormt stadhuis'],
+ [17,'1650–1700','Alkmaars Gouden Eeuw'],[18,'1600–1650','Kennis met praktisch nut'],[20,'1650–1700','Waar de kaas ter markt komt'],[19,'1700–1800','De Alkmaarder Hout'],
+ [21,'1750–1800','Physica en het Nut'],[22,'1780–1800','Revolutie in Alkmaar'],[23,'1813–1838','Alkmaar onder Fontein Verschuir'],[24,'1800–1850','Een kanaal door de stad'],
+ [25,'1800–1850','De trein komt!'],[26,'1850–1900','Cornelis Bosman'],[27,'1850–1900','Het rijke roomse leven'],[28,'1850–1900','De dame van het borstbeeld'],
+ [29,'1850–1900','Alkmaar is mij de liefste plek op aarde'],[30,'1900–1910','Alkmaar winkelstad'],[31,'1890–1910','Harde koppen zijn dat hier!'],[33,'1900–nu','Van Gasthuis tot MCA'],
+ [34,'1940–1945','Vijf donkere jaren'],[32,'1950–nu','Say cheese, say Alkmaar'],[35,'1958–nu','Stadshart hing aan zijden draad'],[36,'1960–nu','Welkom in Alkmaar'],
+ [37,'1960–1969','De roerige jaren zestig'],[38,'1972–nu','Groeikern Alkmaar'],[39,'1563–1992','Het Gulden Vlies'],[40,'1954–nu','We make history, AZ']].map(([nr,periode,titel])=>({nr,periode,titel}));
+R.kort = 'Alkmaar';
+R.intro = 'Alkmaar is een van de oudste steden van Noord-Holland. De stad groeide op een strook zand tussen veen en water, werd beroemd door het beleg van 1573 en door de kaasmarkt, en ligt midden in een land van molens en droogmakerijen.';
+R.uitgewerkt = [
+ {nr:1,titel:'Van villa tot forum',periode:'900–1200',j:1132,g:'Alkmaar wordt in een oude tekst een marktplaats genoemd',tv:4,
+  kern:'hoe Alkmaar ontstond: van een paar boerderijen bij het water tot een marktplaats',
+  hints:['In oude teksten heette ik Allecmere.','Rond het jaar 925 had de abdij van Egmond hier al boerderijen.','In 1132 werd ik al een marktplaats genoemd.'],
+  les:{jong:'Lang geleden was Alkmaar nog geen stad. Er stonden een paar boerderijen op een strook zand, met veel water en moeras eromheen. Het water kwam vaak over het land. Daarom bouwden de mensen een dijk. Later kwamen er een kerk en een markt. Zo werd het dorp steeds groter.',
+       oud:'Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarlijk: in de middeleeuwen liep het land vaak onder. Rond 1200 kwam er een dijk. De Langestraat en de Houttil liggen nog steeds hoger, omdat ze op die oude dijk liggen. In 1132 werd Alkmaar in een oude tekst een forum genoemd: een marktplaats. Waar de naam Alkmaar vandaan komt, weten we niet zeker. Het tweede deel, mere, betekent water.'},
+  vragen:['Hoe heette Alkmaar in oude teksten?|Allecmere|Alcmaria Victrix|Allemaal Meer|Alkenburg',
+          'Waarom liggen de Langestraat en de Houttil hoger dan de straten eromheen?|Ze liggen op een oude dijk|Er lag vroeger een berg|Ze zijn later opgehoogd voor de auto’s|Er ligt een kasteel onder',
+          'Wat betekent het woord forum in een tekst uit 1132?|Marktplaats|Kasteel|Kerk|Haven',
+          'Welke abdij had rond 925 al boerderijen in Alkmaar?|De abdij van Egmond|De abdij van Rome|De abdij van Utrecht|De abdij van Haarlem'],
+  open:['Op welke oude dijk liggen de Langestraat en de Houttil? Typ het woord dat ontbreekt: een oude …','dijk','dijken','de dijk'],
+  plek:{naam:'Langestraat en Houttil',waar:'In het centrum van Alkmaar, tussen de Grote Kerk en de Waag',let:'Een winkelstraat: blijf bij elkaar en let op fietsers.'},
+  doe:[['ab','Loop over de Langestraat. Kijk naar de zijstraten. Gaan die omhoog of omlaag?'],['abc','Zoek de laagste en de hoogste plek die je kunt vinden. Waar zou het water vroeger het eerst komen?'],
+       ['cde','Een dijk is lang en smal. Kijk op een plattegrond: welke lange straat in het centrum zou op de oude dijk liggen?'],['de','Waarom zou een handelsplaats juist hier, tussen zand en water, ontstaan? Noem twee redenen.'],['e','Op de canonsite staat dat de herkomst van de naam niet zeker is. Hoe zou een historicus kunnen uitzoeken wat een plaatsnaam betekent?']],
+  klas:{voor:'Laat een oude en een nieuwe plattegrond van Alkmaar zien. Waar is water, waar is land?',na:'Teken samen een tijdlijn: boerderijen, dijk, markt, stad.'}},
+ {nr:2,titel:'Kasteel Torenburg',periode:'1100–1400',j:1289,g:'De West-Friezen onderwerpen zich bij kasteel Torenburg aan graaf Floris V',tv:4,
+  kern:'het kasteel van de graven van Holland bij Alkmaar, van waaruit ze tegen de West-Friezen vochten',
+  hints:['Ik stond net buiten Alkmaar, aan de oostkant.','Graaf Willem II bouwde mij rond 1254 of maakte mij groter.','In 1289 kwamen de West-Friezen bij mij om zich over te geven aan Floris V.'],
+  les:{jong:'Bij Alkmaar stonden vroeger drie kastelen van de graaf van Holland. De graaf wilde het land van de West-Friezen hebben. Vanuit zijn kastelen vocht hij tegen hen. De kastelen zijn er nu niet meer. Van twee kastelen kun je nog zien waar de muren stonden.',
+       oud:'De graven van Holland voerden lange tijd oorlog tegen de West-Friezen, die ten noorden van Alkmaar woonden. Rond 1254 bouwde graaf Willem II kasteel Torenburg, of hij maakte een ouder kasteel groter. In 1289 onderwierpen de West-Friezen zich daar aan graaf Floris V. In de veertiende eeuw werd Torenburg afgebroken. Waar het stond, loopt nu het Noordhollandsch Kanaal. Er stonden nog twee kastelen: de Middelburg en de Nieuwburg. Die werden in 1525 verwoest. Hun fundamenten zijn in de Oudorperpolder met metselwerk zichtbaar gemaakt.'},
+  vragen:['Tegen wie vochten de graven van Holland vanuit kasteel Torenburg?|De West-Friezen|De Romeinen|De Spanjaarden|De Vikingen',
+          'Wat loopt er nu over de plek waar Torenburg stond?|Het Noordhollandsch Kanaal|De snelweg A9|De spoorlijn naar Amsterdam|De Langestraat',
+          'Van welke twee kastelen kun je in de Oudorperpolder nog de fundamenten zien?|De Middelburg en de Nieuwburg|Het Muiderslot en Slot Loevestein|Torenburg en de Waag|De Burcht van Leiden en het Binnenhof',
+          'Welke graaf ontving in 1289 bij Torenburg de overgave van de West-Friezen?|Floris V|Karel de Grote|Willem van Oranje|Napoleon'],
+  open:['Hoe heet het kasteel bij Alkmaar waar de West-Friezen zich in 1289 overgaven?','Torenburg','kasteel Torenburg','de Torenburg'],
+  plek:{naam:'De resten van de Middelburg en de Nieuwburg',waar:'Oudorperpolder, te zien vanaf de Munnikenweg (Alkmaar-Oudorp)',let:'Het is een wandel- of fietstocht door de polder. Neem een kaart mee.'},
+  doe:[['abc','Zoek de plek waar de muren van een kasteel stonden. Loop eromheen. Is het kasteel groot of klein?'],['ab','Teken hoe het kasteel er volgens jou uitzag, met torens en een gracht.'],
+       ['cd','Waarom bouwde de graaf zijn kastelen juist hier, aan de rand van het land van de West-Friezen?'],['de','Kijk over de polder. Wat zie je nu, en wat zou je in 1300 hebben gezien?'],['e','Een kasteel is een machtssymbool. Leg uit hoe een graaf met kastelen een gebied in handen kon houden.']],
+  klas:{voor:'Bespreek wat een graaf was en wie de West-Friezen waren. Laat zien waar West-Friesland ligt.',na:'Maak een strip van vier plaatjes: bouw, strijd, overgave, sloop.'}},
+ {nr:3,titel:'Alkmaar wordt stad',periode:'1200–1300',j:1254,g:'Alkmaar krijgt stadsrechten van graaf Willem II',tv:4,
+  kern:'het moment in 1254 dat Alkmaar stadsrechten kreeg van graaf Willem II',
+  hints:['Het gebeurde in juni 1254.','Een graaf zette er zijn zegel onder, in Leiden.','Sindsdien mag Alkmaar zich een stad noemen.'],
+  les:{jong:'In 1254 kreeg Alkmaar stadsrechten van de graaf. Dat waren regels en voordelen voor de stad. De mensen mochten bijvoorbeeld zonder tol te betalen handelen. Alkmaar kreeg ook een eigen wapen: een zilveren burcht op een rode achtergrond. Dat wapen zie je nog steeds in de stad.',
+       oud:'In mei 1254 versloeg graaf Willem II de West-Friezen. Kort daarna, op 11 juni 1254, gaf hij Alkmaar stadsrechten. Dat waren afspraken over bestuur, rechtspraak en handel. Een belangrijk voordeel: inwoners hoefden in Holland en Zeeland geen tol te betalen. Het originele stuk is verloren gegaan. Er bestaat wel een officiële kopie uit 1325, die in het Regionaal Archief Alkmaar ligt. Het stadswapen, een zilveren burcht op rood, gebruikt Alkmaar nog altijd.'},
+  vragen:['In welk jaar kreeg Alkmaar stadsrechten?|1254|1573|1132|1824',
+          'Wie gaf Alkmaar stadsrechten?|Graaf Willem II|Koning Willem I|Karel de Grote|Willem van Oranje',
+          'Welk voordeel kregen de inwoners door de stadsrechten?|Ze hoefden in Holland en Zeeland geen tol te betalen|Ze hoefden nooit meer belasting te betalen|Ze kregen allemaal een eigen huis|Ze mochten de graaf kiezen',
+          'Wat staat er op het wapen van Alkmaar?|Een zilveren burcht op rood|Een gouden leeuw op blauw|Een kaas op geel|Drie kruisjes op zwart'],
+  open:['In welk jaar kreeg Alkmaar stadsrechten?','1254'],
+  plek:{naam:'Het stadswapen in de stad',waar:'Overal in het centrum: op gebouwen, bruggen, paaltjes en bij het stadhuis aan de Langestraat',let:'Een speurtocht door de binnenstad.'},
+  doe:[['abcde','Zoek het wapen van Alkmaar: een burcht op een rode achtergrond. Hoeveel keer vind je het?'],['ab','Teken het wapen na. Welke kleuren gebruik je?'],
+       ['bc','Kijk bij het stadhuis aan de Langestraat. Wie bestuurt de stad nu, en wie deed dat in 1254?'],['cd','Bedenk drie regels die jij in een stadsrecht zou zetten. Waarom juist die?'],['de','Waarom was vrijstelling van tol zo belangrijk voor een stad van handelaren?'],['e','Het originele stuk is weg. Hoe weten we dan wat erin stond? Leg uit wat een officiële kopie is.']],
+  klas:{voor:'Bespreek: wat is het verschil tussen een dorp en een stad in de middeleeuwen?',na:'Ontwerp in groepjes een eigen stadswapen voor de klas en schrijf er drie stadsrechten bij.'}},
+ {nr:6,titel:'Het sieraad van onze stad: de Grote Kerk',periode:'1400–1600',j:1520,g:'De Grote Kerk van Alkmaar is af',tv:5,
+  kern:'de Grote of Sint-Laurenskerk, rond 1520 af na ongeveer vijftig jaar bouwen',
+  hints:['Na een ingestorte toren in 1468 werd ik helemaal opnieuw gebouwd.','Ik ben vernoemd naar Laurentius, die op een rooster werd gemarteld.','Binnen staan twee beroemde orgels, één met enorme beschilderde luiken.'],
+  les:{jong:'De Grote Kerk is het grootste gebouw in de oude stad. Het bouwen duurde ongeveer vijftig jaar. De kerk is genoemd naar Laurentius, een heilige. In de kerk staan twee orgels. Het grote orgel heeft deuren die zijn beschilderd. Vroeger was het een katholieke kerk, later een protestantse. Nu zijn er ook concerten en feesten.',
+       oud:'In 1468 stortte de nieuwe toren van de oude kerk in. Daarna besloot de stad een veel grotere kerk te bouwen. Het werk duurde ongeveer vijftig jaar; rond 1520 was de kerk af. Bouwmeesters uit Mechelen hadden het ontwerp gemaakt. De kerk is gewijd aan Laurentius. Na de Beeldenstorm en de Opstand werd ze in 1572 protestants, en de beelden verdwenen. In de kerk staan twee bijzondere orgels: een klein orgel uit het begin van de zestiende eeuw, een van de oudste orgels in Nederland dat nog speelt, en een groot orgel met reusachtige beschilderde luiken. Tegenwoordig is de kerk vooral een plek voor concerten en evenementen.'},
+  vragen:['Naar welke heilige is de Grote Kerk van Alkmaar genoemd?|Laurentius|Nicolaas|Willibrord|Bonifatius',
+          'Hoelang duurde het ongeveer om de Grote Kerk te bouwen?|Vijftig jaar|Vijf jaar|Een jaar|Vijfhonderd jaar',
+          'Waarom werd er een nieuwe kerk gebouwd?|De nieuwe toren van de oude kerk was in 1468 ingestort|De oude kerk was verbrand door de Spanjaarden|De oude kerk was te klein voor de kaasmarkt|De graaf wilde er een kasteel van maken',
+          'Wat gebeurde er in 1572 met de kerk?|Ze werd protestants en de beelden verdwenen|Ze werd afgebroken|Ze werd een kaaspakhuis|Ze kreeg een nieuwe toren'],
+  open:['Naar welke heilige is de Grote Kerk genoemd?','Laurentius','Sint-Laurentius','Sint Laurens','Laurens'],
+  plek:{naam:'De Grote of Sint-Laurenskerk',waar:'Kerkplein, aan het einde van de Langestraat',let:'De kerk is niet elke dag open. Kijk vooraf op de website van de kerk wanneer je naar binnen kunt.'},
+  doe:[['abc','Loop een keer helemaal om de kerk heen. Tel je stappen. Hoeveel stappen zijn het?'],['abcde','Zoek aan de buitenkant Laurentius met het rooster. Waar zit hij?'],
+       ['ab','Binnen: zoek het orgel met de grote beschilderde deuren. Wat zie je op de schilderingen?'],['bcd','Kijk naar de ramen en de pilaren. Waaraan zie je dat dit een gotische kerk is?'],
+       ['de','In 1572 verdwenen de beelden uit de kerk. Zoek een plek waar vroeger iets gestaan moet hebben.'],['e','Een kerk vertelt over geloof, maar ook over rijkdom en macht in de stad. Leg dat uit met wat je hier ziet.']],
+  klas:{voor:'Bespreek wat de Beeldenstorm was. Laat een plaatje zien van een gotische kerk: spitsbogen, steunberen, grote ramen.',na:'Laat de kinderen een raam ontwerpen in gotische stijl.'}},
+ {nr:9,titel:'Tweemaal omwald',periode:'1550–1600',j:1551,g:'De nieuwe stadsmuur van Alkmaar is klaar',tv:5,
+  kern:'hoe Alkmaar twee keer muren en wallen kreeg: de vesting van keizer Karel V en de bolwerken uit de tijd van het beleg',
+  hints:['In 1492 moest de stad haar muren afbreken als straf.','Na een overval in 1517 liet keizer Karel V nieuwe muren bouwen.','Je ziet mijn vorm nog in de singels rond de oude stad.'],
+  les:{jong:'Vroeger had Alkmaar een muur om de stad, met poorten en torens. Zo bleven vijanden buiten. Om de muur lag water: de gracht. De muren zijn bijna allemaal weg. Maar het water ligt er nog. Dat noemen we nu de singel.',
+       oud:'Na een opstand in 1492 moest Alkmaar als straf zijn middeleeuwse muren afbreken. Daardoor kon een leger van Grote Pier in 1517 de stad makkelijk overvallen en een deel in brand steken. Keizer Karel V liet daarna een nieuwe vesting bouwen, met zes poorten en elf torens. In 1551 was die klaar. Tijdens de Opstand werden er aarden wallen met bolwerken bij gemaakt. Die hielpen in 1573 tijdens het beleg. De muren zijn later afgebroken, maar de singels rond de binnenstad hebben nog de vorm van de vesting.'},
+  vragen:['Waarom moest Alkmaar in 1492 zijn muren afbreken?|Als straf na een opstand|Omdat de stad te klein werd|Omdat de muren waren ingestort door de zee|Omdat de graaf er een kasteel van wilde maken',
+          'Wie liet na de overval van 1517 een nieuwe vesting bouwen?|Keizer Karel V|Koning Lodewijk Napoleon|Graaf Floris V|Willem van Oranje',
+          'Hoeveel poorten had de vesting van Karel V?|Zes|Twee|Twaalf|Twintig',
+          'Wat zie je nog van de oude vesting?|De vorm van de singels rond de binnenstad|De hele stadsmuur|Alle zes de poorten|Het kasteel van Karel V'],
+  open:['Hoe heet het water rond de binnenstad dat nog de vorm van de oude vesting heeft?','singel','de singel','singels','de singels'],
+  plek:{naam:'De singels en bolwerken',waar:'Rondom de binnenstad, bijvoorbeeld bij het Canadaplein en langs de Kennemersingel',let:'Een wandeling langs het water: blijf van de kant af met jonge kinderen.'},
+  doe:[['ab','Loop een stukje langs de singel. Zoek een punt die in het water steekt: een bolwerk.'],['abc','Bekijk een plattegrond van de binnenstad. Welke vorm heeft de singel? Teken hem na.'],
+       ['cd','Waarom maakten bouwers punten (bolwerken) en geen rechte muur? Denk aan kanonnen.'],['de','Zoek een straatnaam die aan de oude vesting doet denken, zoals een naam met bolwerk, poort of wal.'],['e','Vergelijk de vesting van 1551 met de wallen uit 1573. Wat veranderde er door de komst van kanonnen?']],
+  klas:{voor:'Bekijk samen een luchtfoto van Alkmaar. Laat de kinderen de stervorm van de singels zoeken.',na:'Bouw in groepjes een vesting van karton of klei met bolwerken.'}},
+ {nr:10,titel:'Dijken, molens en droogmakerijen',periode:'1550–1600',j:1612,g:'De Beemster is drooggemalen',tv:6,
+  kern:'hoe de meren rond Alkmaar met windmolens werden drooggemalen tot polders',
+  hints:['Rond 1408 stond bij Alkmaar al de oudste bekende watermolen van Holland.','In 1533 werd hier het Achtermeer drooggemaakt.','Daarna volgden de Beemster en de Schermer.'],
+  les:{jong:'Rond Alkmaar lag vroeger veel water: grote meren. Mensen wilden daar land van maken. Ze bouwden een dijk om het meer. Daarna pompten windmolens het water eruit. Zo ontstond een polder, met land om op te boeren.',
+       oud:'Al rond 1408 stond bij Alkmaar de oudste bekende windmolen van Holland die water wegmaalde. In 1533 werd het Achtermeer drooggemaakt: de eerste droogmakerij waarvan we het zeker weten. Daarna volgden steeds grotere meren, zoals de Beemster in 1612 en later de Schermer. Je bouwde eerst een dijk om het meer. Daarna maalden molens het water over de dijk naar een vaart. Zo kreeg Noord-Holland veel nieuw land voor boeren. Daar kwam veel melk en kaas vandaan.'},
+  vragen:['Wat is een droogmakerij?|Een meer dat is drooggemaakt en nu land is|Een fabriek waar kleren drogen|Een molen die graan maalt|Een dijk langs de zee',
+          'Wat deden de windmolens bij een droogmakerij?|Ze maalden het water uit het meer|Ze maakten meel van graan|Ze zaagden hout|Ze maakten wind voor de schepen',
+          'Welk meer werd in 1612 drooggemalen?|De Beemster|Het IJsselmeer|De Waddenzee|Het Haarlemmermeer',
+          'Wat bouwde je eerst als je een meer wilde droogmaken?|Een dijk om het meer|Een kerk in het midden|Een brug over het meer|Een stad op het water'],
+  open:['Hoe heet land dat vroeger een meer was en nu droog is gemaakt? Typ het woord.','polder','een polder','droogmakerij','een droogmakerij'],
+  plek:{naam:'Een poldermolen in de Schermer',waar:'Bijvoorbeeld de Museummolen in Schermerhorn, ongeveer tien kilometer van Alkmaar',let:'Kijk vooraf op de website van de molen wanneer hij open is.'},
+  doe:[['ab','Kijk naar de wieken. Draaien ze? Waar komt de wind vandaan?'],['abc','Ga op de dijk staan. Kijk naar de polder en naar het water ernaast. Wat ligt hoger?'],
+       ['bcd','Vraag of kijk hoe de molen het water omhoog brengt. Teken het in drie stappen.'],['cde','Waarom was een droogmakerij een goede investering voor rijke kooplieden? Wat leverde het land op?'],['e','Wat zijn de risico’s van wonen onder zeeniveau, toen en nu? Noem er twee.']],
+  klas:{voor:'Proef in de klas: een bak met water, een dijk van klei en een bekertje als molen.',na:'Teken een polder van bovenaf: dijk, molen, vaart, sloten en boerderijen.'}},
+ {nr:12,titel:'Van Alkmaar de victorie!',periode:'1500–1600',j:1573,g:'Het Spaanse leger stopt het beleg van Alkmaar',tv:5,
+  kern:'het beleg van Alkmaar in 1573: de stad hield stand tegen het Spaanse leger',
+  hints:['Het begon op 21 augustus 1573.','Op 18 september werd de stad bestormd, maar de verdedigers hielden stand.','Op 8 oktober trok het leger weg. Dat wordt nog elk jaar gevierd.'],
+  les:{jong:'In 1573 lag er een groot Spaans leger rond Alkmaar. De Spanjaarden wilden de stad veroveren. De mensen in de stad vochten terug, ook vrouwen en kinderen. Op 8 oktober trokken de Spanjaarden weg. Alkmaar had gewonnen! Daarom is er elk jaar op 8 oktober feest in Alkmaar.',
+       oud:'In 1572 koos Alkmaar de kant van de Opstand tegen de Spaanse koning. In juli 1573 viel Haarlem na zeven maanden beleg. Daarna was Alkmaar aan de beurt: op 21 augustus 1573 sloot het Spaanse leger de stad in. Op 18 september volgde een grote aanval op de noordkant van de stad. De verdedigers, ook vrouwen en kinderen, sloegen die af. Er werd ook gedreigd de dijken door te steken, zodat het land rond de stad onder water zou lopen. Op 8 oktober 1573 trok het Spaanse leger weg. Het was een van de eerste overwinningen van de Opstand. Op 8 oktober is er in Alkmaar nog altijd feest, met vlaggen, klokken en vuurwerk.'},
+  vragen:['Welke dag vieren ze in Alkmaar het einde van het beleg?|8 oktober|5 mei|27 april|11 juni',
+          'Tegen welk leger verdedigde Alkmaar zich in 1573?|Het Spaanse leger|Het Franse leger|Het Duitse leger|Het Engelse leger',
+          'Welke stad was in juli 1573 na een lang beleg gevallen?|Haarlem|Leiden|Amsterdam|Den Helder',
+          'Wie hielpen er mee met de verdediging van de stad?|Ook vrouwen en kinderen|Alleen soldaten uit Engeland|Alleen de graaf en zijn ridders|Niemand, de poorten bleven dicht'],
+  open:['In welk jaar was het beleg van Alkmaar?','1573'],
+  plek:{naam:'Stedelijk Museum Alkmaar en de noordkant van de stad',waar:'Stedelijk Museum aan het Canadaplein; de aanval van 18 september was op de noordkant van de binnenstad',let:'Kijk vooraf op de website van het museum naar de openingstijden en de lessen voor scholen.'},
+  doe:[['ab','Zoek in het museum een schilderij of voorwerp over het beleg. Wat zie je?'],['abc','Welke wapens hadden de verdedigers? Teken er één.'],
+       ['bcd','Loop naar de noordkant van de binnenstad. Waarom zou het leger juist hier hebben aangevallen?'],['cde','Waarom was het voor de Opstand zo belangrijk dat Alkmaar het volhield, juist na de val van Haarlem?'],
+       ['de','Verhalen over Trijn Rembrands en andere helden zijn pas veel later opgeschreven. Kun je die verhalen vertrouwen? Leg uit.']],
+  klas:{voor:'Bespreek de Opstand: wie was Willem van Oranje, wie was de Spaanse koning?',na:'Schrijf een brief alsof je in 1573 in de belegerde stad woont.'}},
+ {nr:13,titel:'Alkmaar hofjesstad',periode:'1650–1700',j:1650,g:'Rijke Alkmaarders stichten steeds meer hofjes',tv:6,
+  kern:'de hofjes: huisjes rond een binnentuin, door rijke mensen gesticht voor arme ouderen',
+  hints:['Ik ben een groepje huisjes rond een tuin.','Rijke mensen stichtten mij voor arme ouderen, vaak vrouwen.','Het oudste van ons in Alkmaar is het Huis van Zessen uit 1510.'],
+  les:{jong:'Een hofje is een groepje kleine huizen rond een tuin. Rijke mensen lieten hofjes bouwen voor oude mensen die weinig geld hadden. Daar konden ze gratis wonen. In Alkmaar zijn nog veel hofjes. Er wonen nog steeds mensen. Daarom moet je er stil zijn.',
+       oud:'Rijke Alkmaarders stichtten vroeger hofjes: huisjes rond een binnentuin, voor arme ouderen, vaak voor familie of voor mensen met hetzelfde geloof. Het oudste hofje is het Huis van Zessen uit 1510 in de Schoutenstraat. In de zeventiende eeuw kwamen er veel bij. Een groep regenten bestuurde zo’n hofje en hield de regels in de gaten. Bekende hofjes zijn het Hof van Sonoy, het Wildemanshofje en het Hofje van Splinter. Er wonen nog steeds mensen.'},
+  vragen:['Wat is een hofje?|Huisjes rond een binnentuin voor arme ouderen|Een kleine boerderij in de polder|Een tuin bij een kasteel|Een markt voor kaas',
+          'Wie lieten de hofjes bouwen?|Rijke inwoners van de stad|De Spaanse koning|De kaasdragers|Kinderen van de stad',
+          'Wat is het oudste hofje van Alkmaar?|Het Huis van Zessen|De Waag|Het Hof van Sonoy|De Grote Kerk',
+          'Waarom moet je stil zijn in een hofje?|Er wonen nog steeds mensen|Het is een kerk|Er slapen vleermuizen|Er wordt kaas gemaakt'],
+  open:['Hoe heet een groepje huisjes rond een binnentuin, gesticht voor arme ouderen?','hofje','een hofje','hofjes'],
+  plek:{naam:'De hofjes van Alkmaar',waar:'Bijvoorbeeld het Hof van Sonoy (ingang aan de Nieuwesloot) en het Wildemanshofje',let:'Er wonen mensen: ga met een klein groepje naar binnen, wees stil en volg de regels bij de ingang.'},
+  doe:[['ab','Tel de huisjes rond de tuin. Hoeveel zijn het?'],['abc','Zoek de poort of de ingang. Staat er een jaartal of een naam bij? Schrijf het op.'],
+       ['bc','Teken de plattegrond van het hofje: de huisjes, de tuin en de poort.'],['cde','Waarom zou een rijk persoon een hofje stichten? Bedenk twee redenen.'],['de','Wie zorgt er nu voor arme ouderen? Vergelijk dat met de tijd van de hofjes.']],
+  klas:{voor:'Bespreek: hoe zorg je voor elkaar zonder pensioen of zorgverzekering?',na:'Ontwerp een eigen hofje: wie mag er wonen en welke regels gelden er?'}},
+ {nr:20,titel:'Waar de kaas ter markt komt',periode:'1650–1700',j:1582,g:'De bouw van de Waag in Alkmaar begint',tv:5,
+  kern:'de Waag en de kaasmarkt, die Alkmaar groot maakten in de handel in kaas',
+  hints:['In 1582 begon de bouw van mij, in een oud gasthuis.','Ik kreeg mijn inkomsten als beloning voor het beleg van 1573.','Op het plein voor mij wordt kaas gewogen.'],
+  les:{jong:'In de polders rond Alkmaar liepen veel koeien. Van hun melk maakten boeren kaas. Die kaas brachten ze naar de markt in Alkmaar. In de Waag werd de kaas gewogen. Kaasdragers droegen de kazen op een berrie. Dat kun je nog steeds zien op de kaasmarkt.',
+       oud:'Door de droogmakerijen kwam er rond Alkmaar veel land voor koeien. Alkmaar werd de belangrijkste markt voor kaas in Noord-Holland. In 1581 kreeg de stad als beloning voor het beleg de inkomsten van de Waag. Een jaar later begon de bouw van de Waag die er nog staat. Kaas werd daar gewogen, en de stad verdiende aan elke weging. In 1679 werd in twee dagen een half miljoen kilo kaas gewogen. Kaas uit Alkmaar ging tot ver in het buitenland, vooral naar Frankrijk. In de Waag zit nu het Hollands Kaasmuseum.'},
+  vragen:['Wat gebeurde er in de Waag?|De kaas werd gewogen|De kaas werd gemaakt|De koeien werden gemolken|Er werd brood gebakken',
+          'Waarom kreeg Alkmaar de inkomsten van de Waag?|Als beloning voor het beleg van 1573|Omdat de stad de meeste koeien had|Omdat de graaf dat in 1254 beloofde|Omdat Napoleon het wilde',
+          'Waarom was er rond Alkmaar zoveel melk?|Door de droogmakerijen kwam er veel weiland voor koeien|Omdat er veel bergen waren|Omdat de melk uit Frankrijk kwam|Omdat er een melkfabriek in de kerk zat',
+          'Wat zit er nu in de Waag van Alkmaar?|Het Hollands Kaasmuseum|Het stadhuis|Een zwembad|Het station'],
+  open:['Hoe heet het gebouw waar de kaas gewogen werd?','Waag','de Waag','waaggebouw','het waaggebouw'],
+  plek:{naam:'De Waag en het Waagplein',waar:'Waagplein in het centrum; in de Waag zit het Hollands Kaasmuseum',let:'Kaasmarkt is er in het voorjaar en de zomer op vrijdagochtend. Kijk vooraf naar de data.'},
+  doe:[['ab','Zoek de klok en het torentje van de Waag. Wat gebeurt er als de klok slaat?'],['abc','Kijk naar de kaasdragers en hun hoeden. Welke kleuren zie je?'],
+       ['bcd','Hoeveel kazen liggen er op één berrie? Schat hoeveel kilo dat samen is.'],['cde','Waarom verdiende de stad geld aan het wegen van kaas? Leg uit hoe dat werkte.'],['e','Zoek in het museum hoe kaas werd vervoerd. Welke rol speelde het water rond Alkmaar daarbij?']],
+  klas:{voor:'Proef verschillende soorten kaas en bespreek: van melk tot kaas.',na:'Speel de kaasmarkt na: wegen, prijs bepalen, handjeklap.'}},
+ {nr:24,titel:'Een kanaal door de stad',periode:'1800–1850',j:1824,g:'Het Noordhollandsch Kanaal bij Alkmaar is klaar',tv:8,
+  kern:'het Noordhollandsch Kanaal van Amsterdam naar Den Helder, dwars door Alkmaar',
+  hints:['Met mijn graven begon men in 1821 in Alkmaar.','Ik liep van Amsterdam naar Den Helder.','Ik was toen een van de grootste kanalen ter wereld.'],
+  les:{jong:'Grote schepen konden vroeger moeilijk van Amsterdam naar zee varen. Daarom groeven mensen een kanaal: een gegraven rivier. Het kanaal ging van Amsterdam naar Den Helder, dwars door Alkmaar. Er waren nog geen grote machines. Veel werk werd met de hand gedaan.',
+       oud:'Grote zeeschepen konden Amsterdam via de Zuiderzee steeds moeilijker bereiken. Daarom werd het Noordhollandsch Kanaal gegraven, van Amsterdam naar Den Helder. In 1821 begon het werk bij Alkmaar en in december 1824 passeerden daar twee grote zeeschepen elkaar. Het kanaal was voor die tijd enorm breed en diep. Het sneed wel een stuk van de stad af, en er verdwenen een poort en een brug. Voor de handel in Alkmaar viel het tegen: veel schepen voeren gewoon door. Na 1876 nam het Noordzeekanaal de rol van het kanaal over. Nu varen er vooral plezierboten en vrachtschepen met zand.'},
+  vragen:['Waar liep het Noordhollandsch Kanaal naartoe?|Van Amsterdam naar Den Helder|Van Alkmaar naar Haarlem|Van Den Helder naar Texel|Van Amsterdam naar Rotterdam',
+          'Waarom werd het kanaal gegraven?|Zeeschepen konden Amsterdam moeilijk bereiken|Om de polders droog te maken|Om kaas te koelen|Om de Spanjaarden tegen te houden',
+          'Welk kanaal nam na 1876 de rol van het Noordhollandsch Kanaal over?|Het Noordzeekanaal|Het Amsterdam-Rijnkanaal|Het Kanaal van Suez|Het Twentekanaal',
+          'Wat was een nadeel van het kanaal voor Alkmaar?|Het sneed een stuk van de stad af|Alle huizen kwamen onder water|De kaasmarkt moest sluiten|De Grote Kerk werd afgebroken'],
+  open:['Hoe heet het kanaal dat van Amsterdam naar Den Helder door Alkmaar loopt?','Noordhollandsch Kanaal','Noord-Hollands Kanaal','Noordhollands Kanaal','het Noordhollandsch Kanaal'],
+  plek:{naam:'Het Noordhollandsch Kanaal',waar:'Aan de oostkant van de binnenstad, bijvoorbeeld bij de Friesebrug',let:'Blijf van de kant af. Er varen grote schepen.'},
+  doe:[['abc','Hoe breed is het kanaal? Tel je stappen op een brug om het te schatten.'],['ab','Welke boten zie je? Teken er één.'],
+       ['bcd','Kijk of er een brug open moet voor een schip. Wat gebeurt er dan met het verkeer?'],['cde','Waarom was dit kanaal geen succes voor de handel in Alkmaar zelf?'],['e','Het kanaal kwam er in de tijd van koning Willem I. Waarom vond hij kanalen zo belangrijk voor het land?']],
+  klas:{voor:'Bekijk de kaart van Noord-Holland: waar ligt Amsterdam, waar Den Helder, waar de Zuiderzee?',na:'Bereken: hoelang doe je over de route met een schip van 5 km per uur?'}},
+ {nr:25,titel:'De trein komt!',periode:'1800–1850',j:1865,g:'De eerste trein rijdt van Den Helder naar Alkmaar',tv:8,
+  kern:'de komst van de trein naar Alkmaar in 1865',
+  hints:['Mijn eerste rit naar Alkmaar was in december 1865.','Ik reed eerst tussen Den Helder en Alkmaar.','Het station werd een stuk buiten het centrum gebouwd en staat er nog.'],
+  les:{jong:'In 1865 kwam de eerste trein naar Alkmaar. Het was een stoomtrein, met een grote schoorsteen en veel rook. Eerst reed hij van Den Helder naar Alkmaar. Later kon je ook met de trein naar Haarlem en Amsterdam. Het station staat er nog steeds.',
+       oud:'In 1865 reed de eerste trein van Den Helder naar Alkmaar. De spoorlijn was aangelegd door de staat. Het station kwam ongeveer vijfhonderd meter buiten het oude centrum te staan, en dat gebouw staat er nog. In 1867 werd de lijn naar Haarlem geopend, via Castricum en Uitgeest, en in 1898 kwam er een lijn naar Hoorn. Over het kanaal kwam een brug die open kon. Eerst reden er stoomtreinen. Vanaf 1931 reden er elektrische treinen tussen Amsterdam en Alkmaar.'},
+  vragen:['In welk jaar reed de eerste trein naar Alkmaar?|1865|1573|1954|1824',
+          'Van waar reed de eerste trein naar Alkmaar?|Den Helder|Groningen|Maastricht|Utrecht',
+          'Waarop reden de eerste treinen?|Op stoom|Op elektriciteit|Op benzine|Op paarden',
+          'Waar kwam het station van Alkmaar te staan?|Een stuk buiten het oude centrum|Midden op het Waagplein|In de Grote Kerk|Op een eiland in het kanaal'],
+  open:['In welk jaar reed de eerste trein naar Alkmaar?','1865'],
+  plek:{naam:'Station Alkmaar',waar:'Stationsplein, ten westen van de binnenstad',let:'Een druk station: blijf bij elkaar en achter de lijnen op het perron.'},
+  doe:[['ab','Kijk naar het oude stationsgebouw. Wat is er oud en wat is er nieuw?'],['abc','Zoek op het bord naar welke plaatsen je vanaf hier kunt reizen. Noem er drie.'],
+       ['bcd','Loop van het station naar de Waag. Hoelang duurt het? Waarom bouwde men het station zo ver van het centrum?'],['cde','Wat veranderde de trein voor kaashandelaren, boeren en dagjesmensen?'],['e','Vergelijk de reistijd naar Amsterdam met de trekschuit vroeger en de trein nu.']],
+  klas:{voor:'Bespreek de stoommachine: hoe werkt het en wat veranderde er in de negentiende eeuw?',na:'Maak een reisplan voor een uitstapje met de trein vanuit Alkmaar.'}},
+ {nr:34,titel:'Vijf donkere jaren',periode:'1940–1945',j:1942,g:'Alle Joodse inwoners moeten Alkmaar verlaten',tv:9,
+  kern:'Alkmaar in de Tweede Wereldoorlog: bezetting, vervolging, verzet en bevrijding',
+  hints:['Het begon in mei 1940 met een bombardement op het vliegveld bij Bergen.','In maart 1942 moesten alle Joodse inwoners de stad verlaten.','In mei 1945 kwamen Britse en Canadese soldaten de stad bevrijden.'],
+  les:{jong:'Van 1940 tot 1945 was het oorlog. Duitse soldaten waren de baas in Nederland, ook in Alkmaar. Er was weinig eten. Joodse mensen werden weggehaald. Sommige mensen hielpen anderen om zich te verstoppen. In mei 1945 werd Alkmaar bevrijd. Elk jaar herdenken we de oorlog op 4 mei en vieren we de vrijheid op 5 mei.',
+       oud:'Op 10 mei 1940 bombardeerden Duitse vliegtuigen het vliegveld bij Bergen. Vier dagen later gaf Nederland zich over. In 1941 werden vijftig Alkmaarders met linkse ideeën opgesloten in kamp Schoorl; de helft kwam nooit terug. Op 5 maart 1942 moesten alle Joodse inwoners de stad verlaten. Meer dan tweehonderd van hen werden weggevoerd en ruim honderdveertig werden vermoord in Auschwitz of Sobibor. In Alkmaar was ook verzet: mensen hielpen onderduikers aan een adres en aan bonnen voor eten. Begin mei 1945 werden bij Bergen voedselpakketten uit vliegtuigen gegooid. Op 8 mei kwamen Britse en Canadese soldaten de stad binnen.'},
+  vragen:['Wat gebeurde er op 10 mei 1940 bij Bergen?|Duitse vliegtuigen bombardeerden het vliegveld|De kaasmarkt begon|Er kwam een nieuwe trein|De Spanjaarden vielen aan',
+          'Wat moesten de Joodse inwoners van Alkmaar in maart 1942?|De stad verlaten|Een nieuwe kerk bouwen|In het leger gaan|Kaas inleveren',
+          'Wat deden verzetsmensen in Alkmaar?|Ze hielpen onderduikers aan een adres en eten|Ze verkochten kaas aan Duitse soldaten|Ze bouwden een nieuwe Waag|Ze trokken naar Spanje',
+          'Wie bevrijdden Alkmaar in mei 1945?|Britse en Canadese soldaten|Spaanse soldaten|Franse soldaten|Romeinse soldaten'],
+  open:['Op welke datum herdenken we in Nederland de oorlog? Typ de datum, bijvoorbeeld 1 januari.','4 mei','vier mei'],
+  plek:{naam:'Een oorlogsmonument in Alkmaar',waar:'Zoek een monument in de buurt via de lijst van oorlogsmonumenten op 4en5mei.nl',let:'Een monument is een plek om te herdenken: wees rustig en respectvol.'},
+  doe:[['ab','Wat zie je bij het monument: een beeld, een steen, namen? Vertel wat je ziet.'],['abc','Staan er namen of een jaartal op? Schrijf er één op.'],
+       ['cd','Voor wie is dit monument gemaakt? Zoek het op en vertel het aan een ander.'],['de','Waarom vinden we het belangrijk om ieder jaar op 4 mei te herdenken?'],['e','Wat kun je over een gebeurtenis leren uit een monument, en wat juist niet? Vergelijk met een archiefstuk.']],
+  klas:{voor:'Bereid het bezoek rustig voor. Bespreek met jonge kinderen vooral de bevrijding en wat vrijheid betekent.',na:'Schrijf een kort gedicht of een gedachte voor 4 mei.'}},
+ {nr:32,titel:'Say cheese, say Alkmaar',periode:'1950–nu',j:1965,g:'Een recordaantal toeristen bezoekt de kaasmarkt',tv:10,
+  kern:'hoe de kaasmarkt na de Tweede Wereldoorlog een toeristische trekpleister werd',
+  hints:['Na de oorlog was ik eigenlijk niet meer nodig voor de handel.','In 1946 begon ik weer, vooral voor bezoekers.','In 1965 kwamen er bijna 238.000 mensen naar mij kijken.'],
+  les:{jong:'Vroeger werd op de kaasmarkt echt kaas verkocht. Nu gaat dat anders. Toch is er nog kaasmarkt. Mensen uit de hele wereld komen kijken naar de kaasdragers en de kazen. Zo leren ze over de geschiedenis van Alkmaar.',
+       oud:'Al in de negentiende eeuw kwamen er bezoekers naar de kaasmarkt kijken. In 1896 werd een vereniging opgericht om meer toeristen naar Alkmaar te halen. Na de Tweede Wereldoorlog was de markt niet meer nodig voor de handel: kaas werd anders verkocht. Toch begon de kaasmarkt in 1946 weer, nu als voorstelling voor bezoekers. In 1965 kwamen er bijna 238.000 mensen kijken. Nu zijn het er ieder jaar ongeveer honderdduizend. De markt is een stukje levende geschiedenis geworden.'},
+  vragen:['Waarom is er nu nog kaasmarkt in Alkmaar?|Om bezoekers te laten zien hoe het vroeger ging|Omdat alle kaas van Nederland daar verkocht moet worden|Omdat er geen winkels zijn|Omdat de koning dat wil',
+          'In welk jaar begon de kaasmarkt na de Tweede Wereldoorlog weer?|1946|1573|1865|2009',
+          'Hoeveel bezoekers komen er nu ongeveer per jaar naar de kaasmarkt?|Ongeveer honderdduizend|Ongeveer honderd|Ongeveer tien miljoen|Ongeveer duizend',
+          'Wat betekent toerisme?|Mensen reizen naar een plek om die te bekijken|Mensen maken kaas|Mensen werken in een fabriek|Mensen gaan naar school'],
+  open:['Hoe noem je mensen die op vakantie of een dagje uit een plek bekijken?','toeristen','toerist','bezoekers','dagjesmensen'],
+  plek:{naam:'De kaasmarkt op het Waagplein',waar:'Waagplein, op vrijdagochtend in het voorjaar en de zomer',let:'Het is druk. Spreek een vaste plek af om elkaar terug te vinden.'},
+  doe:[['ab','Zoek een kaasdrager. Wat heeft hij aan? Teken zijn hoed.'],['abc','Hoor je andere talen om je heen? Welke herken je?'],
+       ['bcd','Tel in vijf minuten hoeveel mensen foto’s maken. Wat zegt dat over de kaasmarkt nu?'],['cde','Is de kaasmarkt van nu echte geschiedenis of een toneelstuk? Bedenk argumenten voor allebei.'],['e','Wat levert het toerisme de stad op, en wat kost het? Denk aan winkels, bewoners en drukte.']],
+  klas:{voor:'Bespreek: wat is erfgoed? Waarom bewaren we oude gewoontes?',na:'Maak een poster die toeristen uitnodigt, met een feit uit de geschiedenis van Alkmaar.'}},
+ {nr:40,titel:'We make history, AZ',periode:'1954–nu',j:1954,g:'Alkmaar ’54 speelt de eerste profwedstrijd van Nederland',tv:10,
+  kern:'de voetbalclub AZ, die begon als Alkmaar ’54 en twee keer landskampioen werd',
+  hints:['Op 14 augustus 1954 speelde ik de eerste profwedstrijd van Nederland.','In 1967 ging ik samen met een club uit de Zaanstreek.','Ik werd landskampioen in 1981 en in 2009.'],
+  les:{jong:'AZ is de voetbalclub van Alkmaar. De club begon in 1954. AZ is twee keer kampioen van Nederland geworden: in 1981 en in 2009. Duizenden mensen gaan naar de wedstrijden kijken.',
+       oud:'In 1954 werd in Nederland betaald voetbal toegestaan. Alkmaar ’54 speelde op 14 augustus 1954 de allereerste profwedstrijd van Nederland en won met 3-0 van Venlo. In 1967 ging de club samen met FC Zaanstreek: zo ontstond AZ’67. Een rijke familie van ondernemers zorgde daarna voor geld en goede spelers. In 1981 werd AZ landskampioen, als eerste club in jaren die niet Ajax, Feyenoord of PSV heette. In 2006 verhuisde AZ van het oude stadion in de Alkmaarderhout naar een nieuw stadion. In 2009 werd AZ voor de tweede keer kampioen.'},
+  vragen:['In welke jaren werd AZ landskampioen?|1981 en 2009|1954 en 1967|1573 en 1865|2000 en 2020',
+          'Wat was er bijzonder aan de wedstrijd van Alkmaar ’54 op 14 augustus 1954?|Het was de eerste profwedstrijd van Nederland|Het was de eerste wedstrijd op televisie|Het was de eerste wedstrijd in de Grote Kerk|Het was de eerste wedstrijd met vrouwen',
+          'Hoe ontstond AZ’67?|Alkmaar ’54 ging samen met FC Zaanstreek|De kaasdragers richtten een club op|De gemeente kocht Ajax|Spelers uit Venlo verhuisden naar Alkmaar',
+          'Waar speelde AZ tot 2006?|In het stadion in de Alkmaarderhout|Op het Waagplein|In Den Helder|In Amsterdam'],
+  open:['Hoe heet de voetbalclub van Alkmaar? Typ de afkorting.','AZ','A.Z.','AZ’67','AZ 67'],
+  plek:{naam:'Het stadion van AZ en de Alkmaarderhout',waar:'Het stadion ligt aan de zuidkant van Alkmaar; het oude veld lag in het park de Alkmaarderhout',let:'Op wedstrijddagen is het erg druk. Een rondleiding moet je vooraf boeken.'},
+  doe:[['ab','Zoek het logo en de kleuren van AZ. Welke kleuren zijn het?'],['abc','Hoeveel mensen passen er in het stadion, denk je? Zoek het daarna op.'],
+       ['bcd','Loop door de Alkmaarderhout. Kun je zien waar vroeger het oude stadion lag?'],['cde','Waarom was het in 1954 nieuw dat voetballers betaald kregen?'],['e','Hoe kan een sportclub de identiteit van een stad mee bepalen? Geef een voorbeeld uit Alkmaar.']],
+  klas:{voor:'Bespreek: wat is een amateur en wat is een prof?',na:'Maak een tijdlijn van AZ van 1954 tot nu.'}}
+];
+})();
+
+// ===== Mijn regio: leerdoelen bij de uitgewerkte vensters van een regiocanon =====
+// Eén leerdoel per uitgewerkt venster (id G.<canon>.<nr>). Deze leerdoelen staan in LD (zodat oefenen, foutenbank en
+// herhalen werken), maar NIET in LDS: ze tellen niet mee voor de domeinen, de niveautoets en de instaptoets, want niet
+// elke school heeft dezelfde regio. Oefenen gaat via de modus 'regio' (adaptief.js).
+const REGIO_LDS = [];
+DOM.G = {id:'G',naam:'Mijn regio',kort:'Regio',k:'#0f8a7e',ic:'📍'};
+SUBDOMEINEN.G = REGIOS.filter(r=>r.uitgewerkt.length).map(r=>({id:r.id,naam:r.naam}));
+const regioLdId = (r,nr) => `G.${r.id.split('/')[1]}.${nr}`;
+const regioVan = id => REGIOS.find(r=>r.uitgewerkt.length&&r.id.split('/')[1]===String(id).split('.')[1]);
+function regioVensterLD(r,c){
+  const extra=c.vragen.map(lijstMC), t=TV(c.tv);
+  const anderen=()=>r.uitgewerkt.filter(x=>x.nr!==c.nr);
+  const ld=MC({id:regioLdId(r,c.nr),niv:5,dom:'G',sub:r.id,tv:c.tv,regio:r.id,venster:c.nr,naam:`${r.naam}: ${c.titel}`,open:true,
+    uitleg:c.les.oud,
+    maak:rr=>{
+      const soorten=['hints','kern','jaar','tijdvak','open','extra','extra','extra','extra'];
+      const s=rr.pick(soorten), a=anderen();
+      if(s==='hints') return {vraag:`<b>Over welk venster uit de ${esc(r.naam)} gaat dit?</b>${hintBlok(c.hints)}`,goed:c.titel,fout:a.map(x=>x.titel),uitleg:`Het gaat over het venster ${c.titel} (${c.periode}): ${c.kern}.`};
+      if(s==='kern') return {vraag:`Welk venster uit de ${esc(r.naam)} gaat hierover?<br><i>${Cap(c.kern)}.</i>`,goed:c.titel,fout:a.map(x=>x.titel),uitleg:`${c.titel}: ${c.kern}.`};
+      if(s==='jaar') return {vraag:`In welk jaar gebeurde dit?<br><i>${c.g}.</i>`,openVraag:`In welk jaar gebeurde dit? Typ het jaartal.<br><i>${c.g}.</i>`,open:String(c.j),alt:[],goed:String(c.j),fout:a.map(x=>String(x.j)).filter(x=>x!==String(c.j)),uitleg:`${c.g} in ${c.j}.`};
+      if(s==='tijdvak') return {vraag:`In welk tijdvak hoort dit?<br><i>${c.g} (${c.j}).</i>`,openVraag:`In welk tijdvak hoort dit?<br><i>${c.g} (${c.j}).</i>${TYP_TV}`,open:t.naam,alt:tvAlt(c.tv),goed:tvNaam(c.tv),fout:buren(c.tv).map(x=>tvNaam(x.nr)),uitleg:`${c.j} valt in tijdvak ${c.tv}, de tijd van ${tvKlein(t)} (${t.jaren}).`};
+      if(s==='open'){ const [vraag,goed,...alt]=c.open; return {vraag,openVraag:vraag,open:goed,alt,goed,fout:a.map(x=>x.open[1]).filter(x=>x.toLowerCase()!==goed.toLowerCase()),uitleg:`Het goede antwoord is: ${goed}. ${c.titel}: ${c.kern}.`} }
+      const q=rr.pick(extra); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||`${c.titel}: ${c.kern}.`});
+    },
+    volgMaak:rr=>{ const s=rr.shuffle(anderen().filter(x=>Math.abs(x.j-c.j)>=25)).slice(0,2).concat([c]).sort((a,b)=>a.j-b.j); if(s.length<3) return null;
+      return {vraag:'Zet deze gebeurtenissen op de tijdlijn: de oudste bovenaan.',delen:s.map(x=>x.g+'.'),uitleg:s.map(x=>`${x.j}: ${x.g}`).join(' · ')} },
+    sabMaak:rr=>{ const o=rr.pick(anderen().filter(x=>Math.abs(x.j-c.j)>=50)); if(!o) return null;
+      const goedZ=[`${c.titel}: ${c.kern}.`,`Je kunt het zien bij: ${c.plek.naam}.`], pos=rr.int(0,2), z=goedZ.slice(); z.splice(pos,0,`${c.g} in ${o.j}.`);
+      return {intro:`Drie zinnen over het venster <b>${esc(c.titel)}</b>. Eén zin klopt niet.`,stappen:z,fout:pos,vraag:'Welk jaartal moet het zijn? Typ het jaartal.',juist:String(c.j),alt:[],uitleg:`${c.g} in ${c.j}, niet in ${o.j}.`} },
+    koppel:(v,rr)=>{ const ks=rr.shuffle(anderen()).slice(0,3).concat([c]); return {vraag:'Koppel elk venster aan de plek waar je het in het echt kunt zien.',paren:rr.shuffle(ks).map(x=>[x.titel,x.plek.naam])} }
+  });
+  const i=LDS.indexOf(ld); if(i>=0) LDS.splice(i,1);   // niet in LDS: telt niet mee voor domeinen en toetsen
+  REGIO_LDS.push(ld); return ld;
+}
+REGIOS.forEach(r=>r.uitgewerkt.forEach(c=>regioVensterLD(r,c)));
+
 // ===== Taaldidactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
 // Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij taal is dat de regel of de
 // strategie: na een fout op trede 3 staat bij de volgende opgave van dat leerdoel de regel er meteen bij
@@ -1720,7 +2027,7 @@ function opdrachtBijwerken(){
 // Paginakoppen: geen foto's meer (huisstijl Op Niveau: nachtblauwe banner, geen externe verbinding met een fotodienst).
 // foto(k) bestaat nog zodat oude aanroepen blijven werken; de kleur komt uit .foto in huisstijl-app.css.
 const foto=()=>'';
-const VOET=()=>`<footer class="voettekst"><div class="in"><b>Geschiedenis op <span class="o">Niveau</span></b><span>De tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.</span><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
+const VOET=()=>`<footer class="voettekst"><div class="in"><b>Geschiedenis op <span class="o">Niveau</span></b><span>De tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.</span><a href="#opstap" onclick="go('opstap');return false">Op stap in de stad</a><a href="#" onclick="go('contact');return false">Contact</a><span style="margin-left:auto">© 2026 Op Niveau · Alle rechten voorbehouden${typeof STEM!=='undefined'&&STEM.actief?' · Voorleesstem: ElevenLabs':''}</span></div></footer>`;
 
 let scherm='welkom', param={};
 function go(naam,p={}){
@@ -1750,7 +2057,7 @@ function toegankelijk(root){
 function menu(){
   const m=$('#menu'); if(!m) return;
   if(!S||!S.naam||!S.niv){ m.innerHTML=''; return }
-  const items=[['home','Dashboard'],['niveaus','Niveaus'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']];
+  const items=[['home','Dashboard'],['niveaus','Niveaus'],['regio','Mijn regio'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']];
   if(DEV) items.push(['dev','🛠 Ontwikkelaar']);
   m.innerHTML=items.map(([k,t])=>`<button class="${scherm===k||(k==='home'&&scherm==='domein')?'aan':''}" onclick="go('${k}')">${t}</button>`).join('')+
     `<button onclick="go('docentLogin')" style="margin-left:auto">Docent</button>`;
@@ -1832,6 +2139,7 @@ home(){
    ${omlaagNu?`<div class="kaart melden"><b>We zijn een niveau teruggegaan.</b> De laatste opgaven op Niveau ${n+1} gingen nog lastig. Op Niveau ${n} maak je de basis eerst sterker. Haal de niveautoets van Niveau ${n} en je gaat weer omhoog.</div>`:''}
    ${opdrachtKaart()}
    ${tijdlijnKaart()}
+   ${typeof regioKaart==='function'?regioKaart():''}
    <div class="gotdash">
     <aside class="kaart totaal"><h3 class="kaartkop">Totaaloverzicht</h3>
       ${ringenSvg(DOMEINEN.map(d=>({b:domB(n,d.id),k:d.k})),totaal+'%')}
@@ -1910,7 +2218,7 @@ uitslag(p){ return p.html },
 let SES=null;
 function startOefen(ctx){
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
-  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Tijdvak '+ctx.tv+': '+TV(ctx.tv).naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
+  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Tijdvak '+ctx.tv+': '+TV(ctx.tv).naam : ctx.modus==='regio'?REGIO[ctx.regio].naam : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
   SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
   volgendeItem();
 }
@@ -2099,6 +2407,7 @@ function start(){
   if(location.hash==='#docent') return go('docentLogin');
   if(GEZIN_KOPPEL&&GEZIN.url) return go('gezinKoppel');
   if(location.hash==='#installeren') return go('installeren');
+  if(location.hash==='#opstap') return go('opstap');   // Op stap: stadsopdrachten voor ouders, zonder account
   if(!S||!S.naam) return go(location.hash==='#inloggen'?'inloggen':'welkom');
   if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
   if(!S.niv) return go('instapIntro');
@@ -2936,7 +3245,7 @@ SCHERMEN.docent=function(){
   return `<div class="wrap"><div class="top"><h1>Docentendashboard</h1><button class="knop zacht klein" onclick="docentVernieuw()">↻ Vernieuwen</button><button class="knop zacht klein" onclick="docAnalyse()">Analyse van de vragen</button><button class="knop zacht klein" onclick="docEffect()">Effectmeting</button><button class="knop zacht klein" onclick="docStem()">Voorleesstem</button><button class="knop zacht klein" onclick="exportCsv()">CSV</button><button class="knop zacht klein" onclick="exportJson()">JSON</button>${d.lokaal?'':(DEV?'<button class="knop zacht klein" onclick="go(\'dev\')">🛠 Ontwikkelaar</button>':'<button class="knop zacht klein" onclick="devAan()">🛠 Ontwikkelaarsmodus</button>')}</div>
    <div class="nivkeuze klassen"><button class="${!DOC.klas?'aan':''}" onclick="DOC.klas='';go('docent')">Alle klassen</button>${d.klassen.map(k=>`<button class="${DOC.klas===k?'aan':''}" onclick="DOC.klas='${esc(k)}';go('docent')">${esc(k)}</button>`).join('')}</div>
    <div class="statstrook" style="margin:16px 0 22px"><div><small>Leerlingen</small><span class="getal">${ll.length}</span></div><div><small>Gemiddeld niveau</small><span class="getal">${ll.length?nl(ll.reduce((s,l)=>s+(+l['Huidig niveau']||0),0)/ll.length,1):'–'}</span></div><div><small>Opgaven deze selectie</small><span class="getal">${ll.reduce((s,l)=>s+(+l['Opgaven gemaakt']||0),0)}</span></div><div><small>Verdeling niveaus</small><span class="klein">${Object.keys(perNiv).sort().map(n=>`N${n}: ${perNiv[n]}`).join(' · ')||'–'}</span></div></div>
-   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Niveautoets mag automatisch open</label>${opdrachtDocentHtml(DOC.klas,inst)}</div>`:''}
+   ${inst?`<div class="kaart" style="margin-bottom:18px"><b>Instellingen ${esc(DOC.klas)}</b> <label style="margin-left:16px"><input type="checkbox" ${inst.toetsVrij?'checked':''} onchange="klasInst('${esc(DOC.klas)}',this.checked)"> Niveautoets mag automatisch open</label>${opdrachtDocentHtml(DOC.klas,inst)}${klasRegioHtml(DOC.klas,inst)}</div>`:''}
    ${serverMeldingHtml()}
    ${terugblikHtml(d)}
    ${signaalSamenvatting(ll)}
@@ -3470,9 +3779,184 @@ SCHERMEN.tijdvak=function(p){
     ${n>=9&&kas.length?`<h2 class="sectie">Kenmerkende aspecten</h2><div class="kaart"><ol class="tlkenmerk">${kas.map(a=>`<li value="${a.nr}"><b>${esc(a.ka)}</b>${a.uitleg?`<br><span class="zacht klein">${esc(a.uitleg)}</span>`:''}</li>`).join('')}</ol></div>`:''}
     <h2 class="sectie">Canonvensters (${vs.length})</h2>
     <div class="tlvensterlijst">${vs.map(venster).join('')||'<p class="zacht">Bij dit tijdvak hoort geen canonvenster.</p>'}</div>
+    ${typeof regioBijTijdvak==='function'?regioBijTijdvak(k):''}
     <div class="voet" style="justify-content:center;margin-top:24px">${k>1?`<button class="knop rand" onclick="go('tijdvak',{tv:${k-1}})">← Tijdvak ${k-1}</button>`:''}${k<10?`<button class="knop rand" onclick="go('tijdvak',{tv:${k+1}})">Tijdvak ${k+1} →</button>`:''}</div>
    </div>${VOET()}`;
 };
+
+// ===== Mijn regio en Op stap: de regiocanon in de klas, op papier en in het echt =====
+// - Leerling: menu "Mijn regio" met de vensters van de regiocanon van de school, een les per venster, oefenen en een werkblad.
+// - Docent: kiest per klas de regiocanon (klasinstelling, nooit per leerling) en print werkbladen en een lesbrief voor het uitje.
+// - Ouders: "Op stap" (#opstap) werkt zonder account. Kies een stad en een leeftijd; les, vragen, opdrachten en werkblad
+//   passen zich aan. Er wordt niets verstuurd en niets over het kind bewaard: alleen de gekozen stad, leeftijd en afgevinkte
+//   opdrachten blijven op dit apparaat (localStorage), zonder naam.
+const OPSTAP_KEY = 'gesniveau-opstap';
+function opstapStaat(){ try{ return JSON.parse(localStorage.getItem(OPSTAP_KEY)||'{}')||{} }catch(e){ return {} } }
+function opstapBewaar(x){ try{ localStorage.setItem(OPSTAP_KEY,JSON.stringify(Object.assign(opstapStaat(),x))) }catch(e){} }
+// welke regiocanon geldt? De keuze van de school (klasinstelling) gaat voor; anders de eigen keuze op dit apparaat.
+const regioSchool = () => (S&&S.klasinst&&S.klasinst.regio&&REGIO[S.klasinst.regio])?S.klasinst.regio:'';
+const regioNu = () => regioSchool()||(S&&S.regio&&REGIO[S.regio]?S.regio:'');
+const leeftijdNu = () => (S&&S.klas)?leeftijdVanKlas(S.klas):(opstapStaat().lt||'c');
+const lesVoor = (c,lt) => ['a','b'].includes(lt)?c.les.jong:c.les.oud;
+const doeVoor = (c,lt) => c.doe.filter(([l])=>l.includes(lt)).map(x=>x[1]);
+const vensterVan = (rid,nr) => (REGIO[rid]?REGIO[rid].uitgewerkt:[]).find(c=>c.nr===+nr);
+const regioLink = (r,nr,tekst) => `<a href="${esc(regioUrl(r,nr))}" target="_blank" rel="noopener">${esc(tekst||'Lees dit venster op canonvannederland.nl')}</a>`;
+const bronRegel = (r,c) => `<p class="klein zacht bronregel">Bron: ${esc(r.naam)}, venster ${c.nr} “${esc(c.titel)}”, ${regioLink(r,c.nr,'canonvannederland.nl')}. Les, vragen en opdrachten zijn eigen teksten van Op Niveau.</p>`;
+const leeftijdKeuze = (lt,fn) => `<div class="nivkeuze lkeuze" role="group" aria-label="Leeftijd">${LEEFTIJDEN.map(x=>`<button class="${x.id===lt?'aan':''}" onclick="${fn}('${x.id}')">${esc(x.kort)}</button>`).join('')}</div>`;
+
+// ---------- regio kiezen (provincie, dan canon) ----------
+function regioKiezerHtml(doel,gekozen){
+  const prov=[...new Set(REGIOS.map(r=>r.provincie))];
+  return `<label class="klein" for="rgProv">Provincie</label><select id="rgProv" onchange="regioProvGekozen('${doel}')"><option value="">Kies een provincie</option>${prov.map(p=>`<option ${gekozen&&REGIO[gekozen].provincie===p?'selected':''}>${esc(p)}</option>`).join('')}</select>
+    <div id="rgCanons">${gekozen?regioCanonsHtml(REGIO[gekozen].provincie,doel,gekozen):''}</div>`;
+}
+function regioCanonsHtml(p,doel,gekozen){
+  const rs=REGIOS.filter(r=>r.provincie===p).sort((a,b)=>(b.uitgewerkt.length-a.uitgewerkt.length)||a.naam.localeCompare(b.naam,'nl'));
+  return `<label class="klein" for="rgCanon">Regiocanon</label><select id="rgCanon">${rs.map(r=>`<option value="${esc(r.id)}" ${r.id===gekozen?'selected':''}>${esc(r.naam)}${r.uitgewerkt.length?' ✓ met lessen':''}</option>`).join('')}</select>
+    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="regioOpslaan('${doel}')">Kiezen</button></div>`;
+}
+function regioProvGekozen(doel){ const p=$('#rgProv').value; $('#rgCanons').innerHTML=p?regioCanonsHtml(p,doel,''):'' }
+function regioOpslaan(doel){
+  const id=$('#rgCanon')&&$('#rgCanon').value; if(!REGIO[id]) return melding('Kies een regiocanon.');
+  if(doel==='docent') return klasRegio(DOC.klas,id);
+  S.regio=id; bewaar(); go('regio');
+}
+
+// ---------- leerling: Mijn regio ----------
+SCHERMEN.regio=function(p={}){
+  const rid=regioNu(), r=REGIO[rid], school=!!regioSchool();
+  const kop=`<section class="foto paginakop regiokop" style="border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="display:block;margin-top:10px">Mijn regio${r?' · '+esc(r.provincie):''}</span><h1>📍 ${r?esc(r.naam):'Kies je regio'}</h1></div></section>`;
+  if(!r||p.kies) return `${kop}<div class="wrap smal"><div class="kaart"><p>Naast de Canon van Nederland heeft bijna elke streek een eigen canon: de geschiedenis van jouw eigen omgeving. Kies de regio waar je woont of naar school gaat.</p>${regioKiezerHtml('leerling',rid)}</div></div>${VOET()}`;
+  const st=c=>{ const x=ldS(regioLdId(r,c.nr)); return x.b>=DREMPEL?'af':x.n?'bezig':'nog' };
+  const kaart=c=>{ const x=ldS(regioLdId(r,c.nr)); return `<div class="tlvenster ${st(c)}"><span class="vnr">${c.nr}</span><div><b>${esc(c.titel)}</b><small>${esc(c.periode)} · tijdvak ${c.tv}${x.n?` · ${Math.round(x.b)}%`:''}</small><p>${esc(Cap(c.kern))}</p></div>
+      <button class="knop zacht klein" onclick="go('regioVenster',{regio:'${r.id}',nr:${c.nr}})">Bekijk</button></div>` };
+  const af=r.uitgewerkt.filter(c=>st(c)==='af').length, uitNrs=new Set(r.uitgewerkt.map(c=>c.nr));
+  const overig=r.vensters.filter(v=>!uitNrs.has(v.nr));
+  return `${kop}<div class="wrap smal">
+    <div class="kaart">${r.intro?`<p>${esc(r.intro)}</p>`:''}
+     ${r.uitgewerkt.length?`<p class="klein zacht">${af} van ${r.uitgewerkt.length} vensters beheerst.</p><button class="knop vol" onclick="startOefen({modus:'regio',regio:'${r.id}'})">Oefen mijn regio</button>`:`<p>Voor deze regio maken we de lessen nog. Je kunt de vensters wel al lezen op ${regioLink(r,0,'canonvannederland.nl')}.</p>`}
+     <p class="klein zacht" style="margin-top:12px">${school?'Je school heeft deze regio gekozen.':`<a href="#" onclick="go('regio',{kies:1});return false">Andere regio kiezen</a>`}</p></div>
+    ${r.uitgewerkt.length?`<h2 class="sectie">Vensters met les en opdrachten (${r.uitgewerkt.length})</h2><div class="tlvensterlijst">${r.uitgewerkt.slice().sort((a,b)=>a.j-b.j).map(kaart).join('')}</div>`:''}
+    ${overig.length?`<h2 class="sectie">Meer vensters uit deze canon</h2><div class="kaart"><ul class="regiolijst">${overig.map(v=>`<li><span class="zacht klein">${esc(v.periode)}</span> ${regioLink(r,v.nr,v.titel)}</li>`).join('')}</ul><p class="klein zacht">Deze vensters staan op canonvannederland.nl. Lessen en opdrachten volgen.</p></div>`:''}
+  </div>${VOET()}`;
+};
+SCHERMEN.regioVenster=function(p){
+  const r=REGIO[p.regio], c=vensterVan(p.regio,p.nr); if(!c) return SCHERMEN.regio();
+  const lt=p.lt||leeftijdNu(), doe=doeVoor(c,lt), t=TV(c.tv);
+  return `<section class="foto paginakop regiokop" style="border-radius:0;min-height:200px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('regio')">← ${esc(r.naam)}</button>
+     <span class="eyebrow" style="display:block;margin-top:10px">Venster ${c.nr} · ${esc(c.periode)} · tijdvak ${c.tv}: ${esc(t.naam)}</span><h1>${esc(c.titel)}</h1></div></section>
+   <div class="wrap smal">
+    <div class="kaart"><h3 class="kaartkop">De les</h3><p class="regioles">${esc(lesVoor(c,lt))}</p>
+     <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startOefen({modus:'ld',ld:'${regioLdId(r,c.nr)}'})">Oefen dit venster</button><button class="knop zacht" onclick="go('werkblad',{regio:'${r.id}',nr:${c.nr},lt:'${lt}'})">Werkblad (papier)</button></div></div>
+    <div class="kaart"><h3 class="kaartkop">In het echt: ${esc(c.plek.naam)}</h3><p class="klein"><b>Waar:</b> ${esc(c.plek.waar)}</p><p class="klein zacht">${esc(c.plek.let)}</p>
+     <ol class="doelijst">${doe.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>
+    ${bronRegel(r,c)}
+   </div>${VOET()}`;
+};
+
+// ---------- werkblad op papier (leerling, ouder of leerkracht) ----------
+// wie: 'leerling' (zonder antwoorden), 'ouder' (antwoorden onderaan), 'docent' (lesbrief: voorbereiden, uitje, verwerken en antwoorden)
+SCHERMEN.werkblad=function(p){
+  const r=REGIO[p.regio], c=vensterVan(p.regio,p.nr); if(!c) return SCHERMEN.regio();
+  const lt=p.lt||'c', L=LEEFTIJDEN.find(x=>x.id===lt), wie=p.wie||'leerling', jong=['a','b'].includes(lt);
+  const vragen=c.vragen.map(lijstMC).slice(0,jong?2:3);
+  const terug=wie==='leerling'?`go('regioVenster',{regio:'${r.id}',nr:${c.nr}})`:wie==='docent'?`go('regioDocent')`:`go('opstapVenster',{regio:'${r.id}',nr:${c.nr}})`;
+  const r2=RNG(c.nr*31+lt.charCodeAt(0)), opties=q=>r2.shuffle([q.goed].concat(q.fout));
+  const lijnen=n=>`<div class="wblijnen">${'<i></i>'.repeat(n)}</div>`;
+  const antwoorden=`<div class="wbantw"><h3>Antwoorden</h3><ol>${vragen.map(q=>`<li>${esc(q.goed)}</li>`).join('')}<li>${esc(c.open[1])}</li></ol></div>`;
+  return `<div class="wrap smal werkblad"><div class="noprint top"><button class="terug" onclick="${terug}">← Terug</button><button class="knop" onclick="window.print()">🖨 Printen</button></div>
+   <div class="wbkop"><span>Geschiedenis op Niveau · ${esc(r.naam)}</span><span>${esc(L.kort)} (${esc(L.groep)})</span></div>
+   <h1>${esc(c.titel)}</h1><p class="klein zacht">Venster ${c.nr} · ${esc(c.periode)} · tijdvak ${c.tv}: ${esc(TV(c.tv).naam)}</p>
+   ${wie==='docent'?`<div class="wbblok"><h3>Voor de leerkracht</h3><p><b>Voorbereiden in de klas:</b> ${esc(c.klas.voor)}</p><p><b>Het uitje:</b> ${esc(c.plek.naam)}. ${esc(c.plek.waar)}. ${esc(c.plek.let)}</p><p><b>Terug in de klas:</b> ${esc(c.klas.na)}</p></div>`:''}
+   <div class="wbblok"><h3>Lees</h3><p>${esc(lesVoor(c,lt))}</p></div>
+   <div class="wbblok"><h3>Kruis het goede antwoord aan</h3><ol>${vragen.map(q=>`<li><p>${q.vraag}</p><ul class="wbkeuze">${opties(q).map(o=>`<li>☐ ${esc(o)}</li>`).join('')}</ul></li>`).join('')}
+     <li><p>${c.open[0]}</p>${lijnen(1)}</li></ol></div>
+   <div class="wbblok"><h3>Op pad: ${esc(c.plek.naam)}</h3><p class="klein">${esc(c.plek.waar)}</p><ol>${doeVoor(c,lt).map(x=>`<li><p>${esc(x)}</p>${lijnen(jong?1:2)}</li>`).join('')}</ol></div>
+   <div class="wbblok"><h3>${jong?'Teken wat je hebt gezien':'Wat wist je nog niet? Schrijf of teken het op'}</h3><div class="wbteken"></div></div>
+   ${wie!=='leerling'?antwoorden:''}
+   ${bronRegel(r,c)}</div>`;
+};
+
+// ---------- docent: regio per klas, werkbladen en uitjes ----------
+const klasRegioHtml = (klas,inst) => `<div style="margin-top:12px"><b>Regiocanon van ${esc(klas)}:</b> ${inst.regio&&REGIO[inst.regio]?esc(REGIO[inst.regio].naam):'<span class="zacht">nog niet gekozen</span>'}
+  <button class="knop zacht klein" onclick="go('regioDocent')">${inst.regio?'Lessen, werkbladen en uitjes':'Regio kiezen'}</button></div>`;
+async function klasRegio(klas,regio){
+  if(DOC.data&&DOC.data.lokaal){ DOC.data.klasinst[klas]=Object.assign({},DOC.data.klasinst[klas]||{},{regio}); melding('Opgeslagen'); return go('regioDocent') }
+  try{ const j=await api('klasinstelling',{docentcode:DOC.code,klas,regio}); DOC.data.klasinst[klas]=j.klasinst; melding('Regio opgeslagen'); go('regioDocent') }catch(e){ melding(esc(e.message)) }
+}
+SCHERMEN.regioDocent=function(p={}){
+  if(!DOC.data) return SCHERMEN.docentLogin();
+  const klas=DOC.klas, inst=(klas&&DOC.data.klasinst&&DOC.data.klasinst[klas])||{}, r=REGIO[inst.regio];
+  const lt=leeftijdVanKlas(klas);
+  const kop=`<div class="wrap smal"><div class="top"><button class="terug" onclick="go('docent')">← Docentendashboard</button><h1>Mijn regio${klas?' · '+esc(klas):''}</h1></div>`;
+  if(!klas) return kop+`<div class="kaart"><p>Kies eerst een klas in het dashboard voor docenten. De regio stel je per klas in.</p></div></div>`;
+  if(!r||p.kies) return kop+`<div class="kaart"><p>Kies de regiocanon die bij uw school past. Al uw leerlingen in ${esc(klas)} zien dan dezelfde regio. Er wordt niets over leerlingen opgeslagen.</p>${regioKiezerHtml('docent',inst.regio)}</div></div>`;
+  return kop+`<div class="kaart"><p><b>${esc(r.naam)}</b> (${esc(r.provincie)}) · <a href="#" onclick="go('regioDocent',{kies:1});return false">andere regio</a></p>
+    ${r.uitgewerkt.length?`<p class="klein zacht">Per venster: een werkblad voor de leerlingen (niveau van ${esc(klas)}) en een lesbrief met het uitje en de antwoorden. De leerlingen oefenen in de app onder Mijn regio.</p>`:`<p>Voor deze regio maken we de lessen nog. De vensters staan op ${regioLink(r,0,'canonvannederland.nl')}.</p>`}</div>
+    ${r.uitgewerkt.slice().sort((a,b)=>a.j-b.j).map(c=>`<div class="kaart rij"><div style="flex:1"><b>${esc(c.titel)}</b><br><small class="zacht">${esc(c.periode)} · uitje: ${esc(c.plek.naam)}</small></div>
+      <button class="knop zacht klein" onclick="go('werkblad',{regio:'${r.id}',nr:${c.nr},lt:'${lt}',wie:'leerling'})">Werkblad</button><button class="knop zacht klein" onclick="go('werkblad',{regio:'${r.id}',nr:${c.nr},lt:'${lt}',wie:'docent'})">Lesbrief en uitje</button></div>`).join('')}</div>${VOET()}`;
+};
+
+// ---------- ouders: Op stap in de stad (zonder account) ----------
+const opstapRegios = () => REGIOS.filter(r=>r.uitgewerkt.length);
+function opstapLeeftijd(lt){ opstapBewaar({lt}); go(scherm,Object.assign({},param,{lt})) }
+function opstapStad(id){ opstapBewaar({regio:id}); go('opstap') }
+SCHERMEN.opstap=function(){
+  const o=opstapStaat(), rs=opstapRegios(), r=REGIO[o.regio]&&REGIO[o.regio].uitgewerkt.length?REGIO[o.regio]:null, lt=o.lt||'c';
+  const terug=S&&S.naam?`<button class="terug" onclick="go('home')">← Dashboard</button>`:`<button class="terug" onclick="vpNaarVoorpagina()">← Geschiedenis op Niveau</button>`;
+  return `<section class="foto paginakop regiokop" style="border-radius:0;min-height:220px"><div class="wrap" style="width:100%;padding-bottom:0">${terug}<span class="eyebrow" style="display:block;margin-top:10px">Op stap · voor ouders en kinderen</span><h1>📍 Beleef de geschiedenis van de stad</h1></div></section>
+   <div class="wrap smal">
+    <div class="kaart"><p>Kies een stad en de leeftijd van uw kind. Bij elke plek krijgt u een korte uitleg en vragen om samen te beantwoorden. Er zijn ook opdrachten om op de plek zelf te doen en een werkblad om te printen. U hebt geen account nodig en we bewaren niets over uw kind.</p>
+     <h3 class="kaartkop">Stad</h3><div class="nivkeuze">${rs.map(x=>`<button class="${r&&x.id===r.id?'aan':''}" onclick="opstapStad('${x.id}')">${esc(x.kort||x.naam)}</button>`).join('')}</div>
+     <p class="klein zacht">Meer steden volgen. De regiocanons van heel Nederland staan op ${regioLink({pad:'/nl/regiocanons'},0,'canonvannederland.nl')}.</p>
+     <h3 class="kaartkop">Leeftijd</h3>${leeftijdKeuze(lt,'opstapLeeftijd')}</div>
+    ${r?`<h2 class="sectie">${esc(r.kort||r.naam)}: ${r.uitgewerkt.length} plekken</h2><p class="klein zacht">Van oud naar nieuw. Kies er een paar uit voor een middag.</p><div class="tlvensterlijst">${r.uitgewerkt.slice().sort((a,b)=>a.j-b.j).map(c=>{ const k=(o.af||{})[r.id+'.'+c.nr]||0, n=doeVoor(c,lt).length;
+      return `<div class="tlvenster ${k>=n?'af':k?'bezig':'nog'}"><span class="vnr">${c.nr}</span><div><b>${esc(c.plek.naam)}</b><small>${esc(c.titel)} · ${esc(c.periode)}${k?` · ${Math.min(k,n)} van ${n} opdrachten`:''}</small><p>${esc(c.plek.waar)}</p></div><button class="knop zacht klein" onclick="go('opstapVenster',{regio:'${r.id}',nr:${c.nr}})">Open</button></div>` }).join('')}</div>`:''}
+   </div>${VOET()}`;
+};
+SCHERMEN.opstapVenster=function(p){
+  const r=REGIO[p.regio], c=vensterVan(p.regio,p.nr); if(!c) return SCHERMEN.opstap();
+  const o=opstapStaat(), lt=p.lt||o.lt||'c', doe=doeVoor(c,lt), sleutel=r.id+'.'+c.nr, gedaan=(o.vink||{})[sleutel]||[];
+  const vragen=c.vragen.map(lijstMC).slice(0,['a','b'].includes(lt)?2:4), r2=RNG(c.nr*17+lt.charCodeAt(0));
+  return `<section class="foto paginakop regiokop" style="border-radius:0;min-height:200px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('opstap')">← Alle plekken</button>
+     <span class="eyebrow" style="display:block;margin-top:10px">${esc(c.titel)} · ${esc(c.periode)}</span><h1>${esc(c.plek.naam)}</h1></div></section>
+   <div class="wrap smal">
+    <div class="kaart">${leeftijdKeuze(lt,'opstapLeeftijd')}<p class="klein"><b>Waar:</b> ${esc(c.plek.waar)}</p><p class="klein zacht">${esc(c.plek.let)}</p></div>
+    <div class="kaart"><h3 class="kaartkop">Lees samen</h3><p class="regioles">${esc(lesVoor(c,lt))}</p><button class="rmknop" onclick="opstapVoorlezen(this)">🔊 Lees voor</button></div>
+    <div class="kaart"><h3 class="kaartkop">Weet je het?</h3>${vragen.map((q,i)=>`<div class="osvraag" data-i="${i}"><p><b>${i+1}.</b> ${q.vraag}</p><div class="osopties">${r2.shuffle([q.goed].concat(q.fout)).map(x=>`<button class="optie" data-goed="${x===q.goed?1:0}" onclick="opstapAntwoord(this)">${esc(x)}</button>`).join('')}</div><p class="osuitleg klein" hidden>${esc(q.uitleg||Cap(c.kern)+".")}</p></div>`).join('')}</div>
+    <div class="kaart"><h3 class="kaartkop">Doe het op de plek zelf</h3><ul class="vinklijst">${doe.map((x,i)=>`<li><label><input type="checkbox" ${gedaan.includes(i)?'checked':''} onchange="opstapVink('${sleutel}',${i},this.checked)"> ${esc(x)}</label></li>`).join('')}</ul></div>
+    <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go('werkblad',{regio:'${r.id}',nr:${c.nr},lt:'${lt}',wie:'ouder'})">Werkblad printen</button></div>
+    ${bronRegel(r,c)}
+   </div>${VOET()}`;
+};
+function opstapAntwoord(b){
+  const blok=b.closest('.osvraag'); if(blok.dataset.klaar) return; blok.dataset.klaar='1';
+  const goed=b.dataset.goed==='1'; b.classList.add(goed?'goed':'fout');
+  $$('.optie',blok).forEach(x=>{ x.disabled=true; if(x.dataset.goed==='1') x.classList.add('goed') });
+  const u=$('.osuitleg',blok); u.hidden=false; u.insertAdjacentHTML('afterbegin',goed?'<b>Goed zo!</b> ':'<b>Bijna.</b> ');
+}
+function opstapVink(sleutel,i,aan){
+  const o=opstapStaat(), v=Object.assign({},o.vink||{}), l=new Set(v[sleutel]||[]); aan?l.add(i):l.delete(i); v[sleutel]=[...l];
+  const af=Object.assign({},o.af||{}); af[sleutel]=l.size; opstapBewaar({vink:v,af});
+}
+function opstapVoorlezen(b){
+  const t=$('.regioles',b.closest('.kaart')); if(!t||!('speechSynthesis' in window)) return melding('Voorlezen werkt niet in deze browser.');
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.textContent); u.lang='nl-NL'; u.rate=.9; speechSynthesis.speak(u) }catch(e){}
+}
+
+// ---------- de regio in het scherm van een tijdvak ----------
+function regioBijTijdvak(k){
+  const r=REGIO[regioNu()]; if(!r) return '';
+  const vs=r.uitgewerkt.filter(c=>c.tv===k); if(!vs.length) return '';
+  return `<h2 class="sectie">In ${esc(r.kort||r.naam)}</h2><div class="tlvensterlijst">${vs.map(c=>`<div class="tlvenster"><span class="vnr">📍</span><div><b>${esc(c.titel)}</b><small>${esc(c.periode)}</small><p>${esc(Cap(c.kern))}</p></div><button class="knop zacht klein" onclick="go('regioVenster',{regio:'${r.id}',nr:${c.nr}})">Bekijk</button></div>`).join('')}</div>`;
+}
+// ---------- kaart op het dashboard ----------
+function regioKaart(){
+  const r=REGIO[regioNu()];
+  if(!r) return `<div class="kaart regiokaart"><h3 class="kaartkop">📍 Mijn regio</h3><p class="klein">Leer ook de geschiedenis van je eigen omgeving: kies je regiocanon.</p><button class="knop zacht klein" onclick="go('regio')">Kies je regio</button></div>`;
+  const af=r.uitgewerkt.filter(c=>ldS(regioLdId(r,c.nr)).b>=DREMPEL).length;
+  return `<div class="kaart regiokaart"><h3 class="kaartkop">📍 ${esc(r.naam)}</h3><p class="klein zacht">${r.uitgewerkt.length?`${af} van ${r.uitgewerkt.length} vensters beheerst`:'Lessen volgen nog'}</p><div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="go('regio')">Bekijk mijn regio</button>${r.uitgewerkt.length?`<button class="knop zacht klein" onclick="startOefen({modus:'regio',regio:'${r.id}'})">Oefen</button>`:''}</div></div>`;
+}
 
 // ===== Voorpagina en inlogpagina =====
 // Geschiedenis op Niveau opent met een gewone voorpagina: wat is het, voor wie, hoe ziet het eruit.
