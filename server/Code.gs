@@ -481,6 +481,10 @@ function verwerkEvents_(r, events) {
     } else if (ev.t === 'niveau') {
       logRij.push([new Date(), r.id, r.naam, r.klas, 'niveau', 'van ' + num_(ev.van) + ' naar ' + num_(ev.naar) + (ev.reden ? ' (' + tekst_(ev.reden) + ')' : '')]);
       ok.push(eid);
+    } else if (ev.t === 'melding') {
+      // "Klopt deze vraag niet?" in de app (zie KWALITEIT.md): in het logboek, zodat de docent en de maandcontrole hem zien
+      logRij.push([new Date(), r.id, r.naam, r.klas, 'melding', ('Twijfelvraag (' + tekst_(ev.reden) + ') ' + tekst_(ev.sj) + ' ' + tekst_(ev.vc) + ': ' + tekst_(ev.vraag)).slice(0, 500)]);
+      ok.push(eid);
     } else {
       ok.push(eid);   // onbekend soort event: bevestigen zodat het niet blijft hangen
     }
