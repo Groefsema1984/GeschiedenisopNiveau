@@ -391,7 +391,8 @@ function leerling_(d) {
 
 /**
  * Instelling per klas: startniveau, hoogst toegestane niveau, regelkaart-modus en of de toets vrij is.
- * { actie:'klasinstelling', docentcode, klas, start:3, max:8, toetsVrij:true, opdracht?:{titel, niv, dom?, sub?, ld?, tot} | null }
+ * { actie:'klasinstelling', docentcode, klas, start:3, max:8, toetsVrij:true, opdracht?:{titel, niv, dom?, sub?, ld?, tot} | null, regio?:'provincie/canon' | '' }
+ * regio = de regiocanon van de klas (canonvannederland.nl); een instelling van de school, nooit van een leerling.
  */
 function klasinstelling_(d) {
   checkDocent_(d);
@@ -402,7 +403,8 @@ function klasinstelling_(d) {
   const max = NIVEAUS.indexOf(Number(d.max)) >= 0 ? Math.max(Number(d.max), start) : Math.max(oud.max, start);
   const toetsVrij = d.toetsVrij === undefined ? oud.toetsVrij : d.toetsVrij !== false;
   const opdracht = d.opdracht === undefined ? (oud.opdracht || null) : schoonOpdracht_(d.opdracht);
-  alle[d.klas] = { start: start, max: max, toetsVrij: toetsVrij, opdracht: opdracht };
+  const regio = d.regio === undefined ? (oud.regio || '') : schoonRegio_(d.regio);
+  alle[d.klas] = { start: start, max: max, toetsVrij: toetsVrij, opdracht: opdracht, regio: regio };
   PropertiesService.getScriptProperties().setProperty('KLASINST', JSON.stringify(alle));
   log_('', '', d.klas, 'klasinstelling', JSON.stringify(alle[d.klas]));
   return { ok: true, klasinst: alle[d.klas] };
@@ -429,12 +431,14 @@ function schoonOpdracht_(o) {
   r.n = Math.max(5, Math.min(40, Number(o.n) || 10));
   return r;
 }
+// regiocanon: alleen 'provincie/canon' met kleine letters, cijfers en streepjes (bijvoorbeeld 'noord-holland/alkmaar')
+function schoonRegio_(x) { const s = String(x || '').toLowerCase().slice(0, 80); return /^[a-z-]+\/[a-z0-9-]+$/.test(s) ? s : ''; }
 function leesKlasInst_() {
   try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('KLASINST') || '{}'); } catch (e) { return {}; }
 }
 function klasInst_(klas) {
   const k = leesKlasInst_()[klas] || {};
-  return { start: k.start || startNiveau_(klas), max: k.max || 12, toetsVrij: k.toetsVrij !== false, opdracht: k.opdracht || null };
+  return { start: k.start || startNiveau_(klas), max: k.max || 12, toetsVrij: k.toetsVrij !== false, opdracht: k.opdracht || null, regio: k.regio || '' };
 }
 
 // =====================================================================

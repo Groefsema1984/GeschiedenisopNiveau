@@ -92,7 +92,7 @@ if (INHOUD) {
   const SRC = path.join(ROOT, 'src');
   const files = ['core.js', 'svg.js', 'vraag.js', 'adaptief.js'].filter(f => fs.existsSync(path.join(SRC, f))).map(f => path.join(SRC, f))
     .concat(fs.readdirSync(path.join(ROOT, INHOUD)).filter(f => /\.js$/.test(f)).sort().map(f => path.join(ROOT, INHOUD, f)));
-  vm.runInContext(files.map(f => fs.readFileSync(f, 'utf8')).join('\n') + '\n;globalThis.LDS=LDS;globalThis.maakItem=maakItem;globalThis.vormen=typeof vormen!=="undefined"?vormen:null;globalThis.TEKSTEN=typeof TEKSTEN!=="undefined"?TEKSTEN:null;', ctx);
+  vm.runInContext(files.map(f => fs.readFileSync(f, 'utf8')).join('\n') + '\n;globalThis.LDS=LDS.concat(typeof REGIO_LDS!=="undefined"?REGIO_LDS:[]);globalThis.maakItem=maakItem;globalThis.vormen=typeof vormen!=="undefined"?vormen:null;globalThis.TEKSTEN=typeof TEKSTEN!=="undefined"?TEKSTEN:null;', ctx);
   const { LDS, maakItem, vormen, TEKSTEN } = ctx;
   const zaden = cfg.zaden || 6;
   for (const ld of LDS) {

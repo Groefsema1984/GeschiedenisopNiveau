@@ -5,7 +5,7 @@ r=lambda f:open(os.path.join(d,f),encoding='utf-8').read()
 # volgorde: kern, vraagmodel, engine, dan de vragenbanken (b*) en leerdoelen (l*), dan de schermen
 basis=['master.js','core.js','vraag.js','adaptief.js','grafiek.js']
 inhoud=sorted(glob.glob(os.path.join(d,'inhoud','*.js')))
-app=['didactiek.js','opdracht.js','ui.js','gezin.js','installeren.js','jong.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','flits.js','misconcepties.js','steun.js','docent.js','ouders.js','oefentoets.js','meting.js','dev.js','contact.js','tijdlijn.js','voorpagina.js']
+app=['didactiek.js','opdracht.js','ui.js','gezin.js','installeren.js','jong.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','flits.js','misconcepties.js','steun.js','docent.js','ouders.js','oefentoets.js','meting.js','dev.js','contact.js','tijdlijn.js','regio.js','voorpagina.js']
 js='\n'.join([r(f) for f in basis]+[open(f,encoding='utf-8').read() for f in inhoud]+[r(f) for f in app])
 css=r('app-basis.css')+'\n'+r('app.css')+'\n'+r('huisstijl-app.css')
 shell=r('shell.html').replace('/*CSS*/',css)

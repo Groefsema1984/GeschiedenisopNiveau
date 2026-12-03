@@ -34,6 +34,7 @@ SCHERMEN.tijdvak=function(p){
     ${n>=9&&kas.length?`<h2 class="sectie">Kenmerkende aspecten</h2><div class="kaart"><ol class="tlkenmerk">${kas.map(a=>`<li value="${a.nr}"><b>${esc(a.ka)}</b>${a.uitleg?`<br><span class="zacht klein">${esc(a.uitleg)}</span>`:''}</li>`).join('')}</ol></div>`:''}
     <h2 class="sectie">Canonvensters (${vs.length})</h2>
     <div class="tlvensterlijst">${vs.map(venster).join('')||'<p class="zacht">Bij dit tijdvak hoort geen canonvenster.</p>'}</div>
+    ${typeof regioBijTijdvak==='function'?regioBijTijdvak(k):''}
     <div class="voet" style="justify-content:center;margin-top:24px">${k>1?`<button class="knop rand" onclick="go('tijdvak',{tv:${k-1}})">← Tijdvak ${k-1}</button>`:''}${k<10?`<button class="knop rand" onclick="go('tijdvak',{tv:${k+1}})">Tijdvak ${k+1} →</button>`:''}</div>
    </div>${VOET()}`;
 };
