@@ -2,6 +2,7 @@
 # Elke regel: regel | gemarkeerd woord | tekst
 AFKO_PUNT | nr | Groep 3 nr 3
 DER | der | Bij de tijd van pruiken en revoluties horen begrippen als abolitionisme, grondrechten, scheiding der machten. Ken je de betekenis, dan begrijp je de verhalen en
+DER | der | De tuin der lusten
 DER | der | Jeroen Bosch schildert De tuin der lusten
 DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. Aletta Jacobs gaat als eerste vrouw naar de universiteit in 1871. Hoeveel jaar zit daartussen?
 DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. Christiaan Huygens vindt het slingeruurwerk uit in 1656. Hoeveel jaar zit daartussen?
@@ -36,6 +37,7 @@ MORFOLOGIK_RULE_NL_NL | -lijk | -ig klinkt als /ug/ (aardig), -lijk klinkt als /
 MORFOLOGIK_RULE_NL_NL | -lijk | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: auto's, pyjama's (met apostrof). Na een stomme e geen apostrof: tafels.
 MORFOLOGIK_RULE_NL_NL | Agnietenklooster | Maria Duijst van Voorhout, vrouwe van Renswoude, liet in 1754 haar vermogen na aan de weeshuizen van Utrecht, Delft en Den Haag. Met het geld moesten slimme wee
+MORFOLOGIK_RULE_NL_NL | Alfger | Al in de vroege middeleeuwen lagen er dorpen op de zandruggen bij de Maas en de Dieze: Empel, Engelen, Orthen en Rosmalen. Rond 815 schonk een rijke man, Alfger
 MORFOLOGIK_RULE_NL_NL | Alkmaarderhout | In 1954 werd in Nederland betaald voetbal toegestaan. Alkmaar ’54 speelde op 14 augustus 1954 de allereerste profwedstrijd van Nederland en won met 3-0 van Venl
 MORFOLOGIK_RULE_NL_NL | Alkmaarderhout | Naar welke dieren kun je kijken in de Alkmaarderhout?
 MORFOLOGIK_RULE_NL_NL | Alkmaarderhout | Welke dieren kun je in de Alkmaarderhout bekijken?
@@ -51,6 +53,7 @@ MORFOLOGIK_RULE_NL_NL | Arentsz | Jan Arentsz roept in Alkmaar een synode bijeen
 MORFOLOGIK_RULE_NL_NL | Arentsz | Jan Arentsz roept in Alkmaar een synode bijeen om de kerk in Holland te hervormen.
 MORFOLOGIK_RULE_NL_NL | Arentsz | Jan Arentsz. en Cornelis Cooltuyn
 MORFOLOGIK_RULE_NL_NL | Arentsz | Wat werd Jan Arentsz na 1572?
+MORFOLOGIK_RULE_NL_NL | Arrahma | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
 MORFOLOGIK_RULE_NL_NL | Bataafsch | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
 MORFOLOGIK_RULE_NL_NL | Bayle | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
 MORFOLOGIK_RULE_NL_NL | Bayle | Waarvoor pleitte Bayle?
@@ -74,6 +77,7 @@ MORFOLOGIK_RULE_NL_NL | Bulgersteijn | In de middeleeuwen stonden er in de stree
 MORFOLOGIK_RULE_NL_NL | Catharijne | Welke gracht werd voor Hoog Catharijne voor een deel gedempt en later weer opengegraven? (Catharijne…)
 MORFOLOGIK_RULE_NL_NL | Catharijneklooster | In 1050 verhuisde de Paulusabdij naar Utrecht. Daarna kwamen er steeds meer kloosters, zoals het klooster van Sint-Catharina en het nonnenklooster Oudwijk. Vana
 MORFOLOGIK_RULE_NL_NL | Catharijnepoort | Na de aanleg van de waterlinie waren de middeleeuwse muren en bastions van Utrecht niet meer nodig. Burgemeester Van Asch van Wijk wilde de stad vernieuwen. Lan
+MORFOLOGIK_RULE_NL_NL | Citadellaan | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
 MORFOLOGIK_RULE_NL_NL | Contact© | Geschiedenis op NiveauDe tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.Contact© 2026 Op Niveau · Alle rechten voorb
 MORFOLOGIK_RULE_NL_NL | Coopstad | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
 MORFOLOGIK_RULE_NL_NL | Demka | Canon van de stad Utrecht: Demka
@@ -96,6 +100,7 @@ MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Hoe heet de architect van de Dominicuske
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Na de Opstand mochten katholieken hun geloof lang niet openlijk vieren. In de negentiende eeuw veranderde dat. Rond 1850 was ongeveer 41 procent van de Alkmaard
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Van de Dominicuskerk staat nu alleen nog een toren.
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Wat gebeurde er in 1985 met de Dominicuskerk?
+MORFOLOGIK_RULE_NL_NL | Drakestein | Bosch van Drakestein, via zijn testament
 MORFOLOGIK_RULE_NL_NL | Enric | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
 MORFOLOGIK_RULE_NL_NL | Ermgard | De eerste graaf die zich ‘van Gelre’ noemde, was Gerard de Lange. Hij overleed in 1129. Volgens een oude kroniek kwam zijn familie uit Vlaanderen. In de twaalfd
 MORFOLOGIK_RULE_NL_NL | Esaias | In de zestiende eeuw volgden sommige Rotterdammers een nieuw geloof: dat van de wederdopers. Zij doopten alleen volwassenen. Het geloof was verboden en vanaf 15
@@ -129,6 +134,7 @@ MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno roepen de onafhankelijkheid va
 MORFOLOGIK_RULE_NL_NL | Hatta | Met welke leider riep Hatta in 1945 de onafhankelijkheid uit?
 MORFOLOGIK_RULE_NL_NL | Hatta | Mohammad Hatta werd in 1902 geboren in Nederlands-Indië. Hij kwam naar Rotterdam om te studeren aan de Nederlandsche Handels-Hoogeschool, de voorloper van de Er
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
+MORFOLOGIK_RULE_NL_NL | Hinthamereinde | Door vervuild grondwater en steeds meer inwoners brak er vaak cholera uit. In 1866 stierven 299 Bosschenaren aan deze ziekte. In 1885 besloot de gemeenteraad to
 MORFOLOGIK_RULE_NL_NL | Honingerdijk | In den Rustwat werd rond 1597 gebouwd als herberg aan de Honingerdijk, buiten de stad, aan de weg naar Dordrecht. Het gebouw had vaak last van water. In 1896 ko
 MORFOLOGIK_RULE_NL_NL | Houttil | In de jaren zestig kregen jongeren meer vrije tijd en geld. Ze luisterden naar beatmuziek: in 1964 speelden de Beatles in de veilinghal van Blokker. In Alkmaar 
 MORFOLOGIK_RULE_NL_NL | Houttil | Op welke oude dijk liggen de Langestraat en de Houttil? Typ het woord dat ontbreekt: een oude …
@@ -283,6 +289,10 @@ MORFOLOGIK_RULE_NL_NL | Stichtse | Canon van de stad Utrecht: Stichtse Landbrief
 MORFOLOGIK_RULE_NL_NL | Stichtse | De bisschop van Utrecht was niet alleen geestelijk leider, maar ook landsheer van het Sticht Utrecht. Op 17 mei 1375 beloofde bisschop Arnold van Hoorn in de St
 MORFOLOGIK_RULE_NL_NL | Stichtse | Drie zinnen over het venster Stichtse Landbrief. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Stichtse | Stichtse Landbrief
+MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Canon van ’s-Hertogenbosch: Het Stuerghewalt
+MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Drie zinnen over het venster Het Stuerghewalt. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Het Stuerghewalt
+MORFOLOGIK_RULE_NL_NL | Stuerghewalt | In de zestiende eeuw voerde Den Bosch oorlog met het hertogdom Gelre. In 1511 maakte de smid Jan Fick uit Keulen een enorm ijzeren kanon voor de stad: het Stuer
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tijdflits · 2 minutenEeuwen, tijdvakken en bronnen, vlot en foutloos 3›
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tip: doe de Tijdflits aan het begin van de les. Een tijdlijn in je hoofd helpt je bij elk nieuw onderwerp.
 MORFOLOGIK_RULE_NL_NL | Traiectum | Rond het jaar 40 bouwden de Romeinen hun eerste forten langs de Rijn bij Utrecht: bij de Hoge Woerd in De Meern en op de plek van het huidige Domplein. Dat laat
@@ -331,6 +341,7 @@ MORFOLOGIK_RULE_NL_NL | Vou | Stadsplattegrond van De Vou en Romeyn de Hooghe
 MORFOLOGIK_RULE_NL_NL | Vroesen | Rond 1670 liet de Rotterdamse burgemeester Adriaen Vroesen een bewegend model van het zonnestelsel maken, ongeveer zo groot als een mens. Wiskundige Nicolaas St
 MORFOLOGIK_RULE_NL_NL | Warnardus | Johannes Warnardus Bilders
 MORFOLOGIK_RULE_NL_NL | Warnsborn | In de zeventiende eeuw werden middeleeuwse kastelen op de Veluwezoom verbouwd tot luxe buitenplaatsen. Ze hoefden geen vijand meer tegen te houden. De stadhoude
+MORFOLOGIK_RULE_NL_NL | Welshbrug | Op 22 oktober 1944 begon de 53e Welsh Divisie van het Britse leger aan de bevrijding van Den Bosch. De stad werd zwaar beschoten met tienduizenden granaten. Op 
 MORFOLOGIK_RULE_NL_NL | Werenfried | De Gelderse canon: Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | Werenfried | Drie zinnen over het venster Werenfried en Ludger. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Werenfried | In 726 schonk Karel Martel, een machtige Frankische leider, land rond Elst aan bisschop Willibrord. De Franken kregen zo grip op het rivierengebied. De Ierse pr
@@ -405,6 +416,87 @@ MORFOLOGIK_RULE_NL_NL | ou | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan h
 MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Barbara Disquis
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Belgische vluchtelingen
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Boeren langs de Maas
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Bolwoningen
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Bossche stadsrechten
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Cornelis van Lanschot
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De Beeldenstorm
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De Binnendieze
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De Bossche haven
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De Drakenfontein
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De Lakenmarkt
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De Sint-Jan
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De Watertoren
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De Zuid-Willemsvaart
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De bevrijding van ’s-Hertogenbosch
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De eerste moskee
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De muiterij van het garnizoen
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De overstroming van de A2
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De tempel van Empel
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De terugkeer van de Zoete Moeder
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: De veemarkt
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Empel verplaatst
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Fanny Philips
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Het Geefhuis
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Het Stuerghewalt
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Het beleg van ’s-Hertogenbosch
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Het stadhuis
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Hoofdstad van Brabant
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Jeroen Bosch
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Kasteel Bokhoven
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Mammoetjagers
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Munten in het moeras
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Oeteldonk
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Sigarenmakers
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Snoepje van de week
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Stadion De Vliert
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Canon van ’s-Hertogenbosch: Station ’s-Hertogenbosch
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | De bevrijding van ’s-Hertogenbosch
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Drie zinnen over het venster De bevrijding van ’s-Hertogenbosch. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Drie zinnen over het venster Het beleg van ’s-Hertogenbosch. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Drie zinnen over het venster Station ’s-Hertogenbosch. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Het beleg van ’s-Hertogenbosch
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Bij mij stoppen treinen.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Bij mij werden koeien en varkens verhandeld.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben de grootste kerk van Den Bosch.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben de naam van Den Bosch tijdens carnaval.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een dag waarop beelden kapot werden geslagen.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een dorp bij de Maas.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een enorm kanon.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een fontein met een gouden draak.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een gebedshuis voor moslims.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een hoge toren vol water.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een houten beeld.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een huis in de vorm van een bal.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een kanaal.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een lijst met rechten voor een stad.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een schat van zilver.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een schilderij van een markt.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben een voetbalstadion.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik ben water dat onder huizen door stroomt.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik bleef op één plek wonen.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik duurde vier maanden.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik gebeurde in januari 1995.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik gebeurde in oktober 1944.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik leefde hier lang voordat er een stad was.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik sta aan de Markt.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik was een Joods meisje uit Den Bosch.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik was een fabriek in Den Bosch.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik was een haven in Den Bosch.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik was een kasteel bij de Maas.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik was een koopman in Den Bosch.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik was een schilder.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik was een soort voedselbank in de middeleeuwen.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik was een tempel bij de Maas.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Ik was een winkelketen uit Den Bosch.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? In mijn tijd kwamen de Fransen.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Mijn vader was keizer.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Soldaten in Den Bosch kwamen in opstand.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Over welk venster uit de Canon van ’s-Hertogenbosch gaat dit? Wij vluchtten in 1914 uit België.
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Station ’s-Hertogenbosch
+MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Waar komt de naam ’s-Hertogenbosch vandaan?
 MORFOLOGIK_RULE_NL_NL | say | Canon van Alkmaar: Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | say | Drie zinnen over het venster Say cheese, say Alkmaar. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | say | Say cheese, say Alkmaar
@@ -446,6 +538,18 @@ NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Ned
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Vluchten voor de grote oorlog
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Canon van de stad Utrecht: Middeleeuwse kloosters
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse kloosters. Eén zin klopt niet.
+NL_CHECKCASE_MOEDER | Moeder | Barbara Disquis was een buitenechtelijke dochter van keizer Maximiliaan I. In 1497, toen ze vijftien was, werd ze non in het Sint-Geertruiklooster in Den Bosch.
+NL_CHECKCASE_MOEDER | Moeder | Canon van ’s-Hertogenbosch: De terugkeer van de Zoete Moeder
+NL_CHECKCASE_MOEDER | Moeder | De terugkeer van de Zoete Moeder
+NL_CHECKCASE_MOEDER | Moeder | Drie zinnen over het venster De terugkeer van de Zoete Moeder. Eén zin klopt niet.
+NL_CHECKCASE_MOEDER | Moeder | Het beeld van de Zoete Moeder keert terug naar de Sint-Jan (1853).
+NL_CHECKCASE_MOEDER | Moeder | Het beeld van de Zoete Moeder keert terug naar de Sint-Jan (1853). Typ de naam of het nummer van het tijdvak.
+NL_CHECKCASE_MOEDER | Moeder | Het beeld van de Zoete Moeder keert terug naar de Sint-Jan.
+NL_CHECKCASE_MOEDER | Moeder | In mij staat de Zoete Moeder.
+NL_CHECKCASE_MOEDER | Moeder | In welk jaar kwam de Zoete Moeder terug naar de Sint-Jan?
+NL_CHECKCASE_MOEDER | Moeder | Na de verovering van 1629 werd het beeld van de Zoete Moeder in het geheim naar België gesmokkeld. Daar bleef het meer dan tweehonderd jaar. In 1853 kreeg Den B
+NL_CHECKCASE_MOEDER | Moeder | Rond 1220 stond er een kerk in romaanse stijl. In 1350 begon de bouw van de gotische Sint-Jan. Dat duurde zo’n 150 jaar. Rond 1380 werd een houten Mariabeeld ge
+NL_CHECKCASE_MOEDER | Moeder | Wat is de Zoete Moeder?
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Canon van de stad Utrecht: Industrie langs de Vaartse Rijn
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Drie zinnen over het venster Industrie langs de Vaartse Rijn. Eén zin klopt niet.
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Industrie langs de Vaartse Rijn
