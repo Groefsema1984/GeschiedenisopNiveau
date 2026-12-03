@@ -243,6 +243,11 @@ MORFOLOGIK_RULE_NL_NL | Flevomeer | De Romeinen varen over het Flevomeer (12).
 MORFOLOGIK_RULE_NL_NL | Flevomeer | De Romeinen varen over het Flevomeer (12). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Flevomeer | De Romeinen varen over het Flevomeer.
 MORFOLOGIK_RULE_NL_NL | Flevomeer | In de middeleeuwen heette het oude Flevomeer Almere. Door overstromingen kwam het via de Waddeneilanden in verbinding met de Noordzee. Het water werd zout en he
+MORFOLOGIK_RULE_NL_NL | Flevum | Rond 250 voor Christus kwamen er meer bewoners, ook in het veen achter de strandwallen. Ze groeven sloten om het land droog te maken. De Romeinse keizer Augustu
+MORFOLOGIK_RULE_NL_NL | Foreest | Agatha van Foreest wordt geboren (1733).
+MORFOLOGIK_RULE_NL_NL | Foreest | Agatha van Foreest wordt geboren (1733). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Foreest | Agatha van Foreest wordt geboren.
+MORFOLOGIK_RULE_NL_NL | Foreest | Met wie trouwde Agatha van Foreest?
 MORFOLOGIK_RULE_NL_NL | Foreest | Pieter van Foreest werd in 1521 in Alkmaar geboren en werd een beroemde arts. Zijn medische boeken werden bijna tweehonderd jaar gebruikt. Hij ligt begraven in 
 MORFOLOGIK_RULE_NL_NL | Foreest | Waar ligt Pieter van Foreest begraven?
 MORFOLOGIK_RULE_NL_NL | Foreest | Wat was het beroep van Pieter van Foreest?
@@ -882,6 +887,8 @@ MORFOLOGIK_RULE_NL_NL | Werenfried | In 726 schonk Karel Martel, een machtige Fr
 MORFOLOGIK_RULE_NL_NL | Werenfried | Wat wilden Werenfried en Ludger?
 MORFOLOGIK_RULE_NL_NL | Werenfried | Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | West-blok | De grens die Europa na 1945 verdeelde in een Oost- en een West-blok.
+MORFOLOGIK_RULE_NL_NL | Westfriese | De bouw van de Westfriese Omringdijk begon tussen 1000 en 1100. Vanaf ongeveer 1200 was de dijk de grens van West-Friesland, langs plaatsen als Enkhuizen, Hoorn
+MORFOLOGIK_RULE_NL_NL | Westfriese | Westfriese Omringdijk
 MORFOLOGIK_RULE_NL_NL | Westkappelse | Bij Westkapelle sloeg de zee in de vijftiende eeuw steeds meer van de duinen weg. Daarom bouwden de mensen er een zeedijk, die nu ongeveer vijfhonderd jaar oud 
 MORFOLOGIK_RULE_NL_NL | Westkappelse | De Zeeuwse Canon: Westkappelse Zeedijk
 MORFOLOGIK_RULE_NL_NL | Westkappelse | Drie zinnen over het venster Westkappelse Zeedijk. Eén zin klopt niet.
