@@ -24,7 +24,8 @@ const PROVINCIES = [
 // REGIOS: alle regiocanons als lijst; REGIO[id] zoekt er een op (id = 'provincie/canon', bijvoorbeeld 'noord-holland/alkmaar')
 const REGIOS = [], REGIO = {};
 PROVINCIES.forEach(([pid,pnaam,lijst])=>lijst.forEach(([naam,slug])=>{ const r={id:pid+'/'+slug,provincie:pnaam,naam,pad:`/nl/${pid}/${slug}`,vensters:[],uitgewerkt:[]}; REGIOS.push(r); REGIO[r.id]=r }));
-const regioUrl = (r,nr) => CANON_SITE+r.pad+(nr?'/venster-'+nr:'');
+// Een venster heeft meestal het adres …/venster-<nr>; sommige canons gebruiken /nl/page/<nummer>/<naam>, dat staat dan in venster.url
+const regioUrl = (r,nr) => { if(!nr) return CANON_SITE+r.pad; const v=(r.vensters||[]).find(v=>v.nr===nr); return CANON_SITE+(v&&v.url?v.url:r.pad+'/venster-'+nr) };
 // Leeftijdsgroepen voor de stadsopdrachten (ouders kiezen alleen een leeftijd, nooit een naam) en voor de klas (groep of klas)
 const LEEFTIJDEN = [
  {id:'a',naam:'6 tot 8 jaar',kort:'6–8 jaar',groep:'groep 3 en 4'},

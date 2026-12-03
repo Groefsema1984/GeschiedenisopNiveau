@@ -48,6 +48,8 @@ Naast de landelijke canon heeft bijna elke streek een eigen canon op [canonvanne
 - **Alle regio's:** `src/inhoud/g5-regio.js` bevat alle 12 provincies en het Caribisch gebied met hun regiocanons (bronlinks).
 - **Uitgewerkt:** de Canon van Alkmaar (`src/inhoud/g6-regio-alkmaar.js` en `g6b-regio-alkmaar-2.js`): alle 40 vensters met een les voor jong en oud, vragen,
   opdrachten op de plek per leeftijd (6–8, 8–10, 10–12, 12–15 en 15–18 jaar) en een uitje voor de klas.
+- **Ook uitgewerkt:** Zuid-Holland: de Canon van Rotterdam (`g6-regio-rotterdam.js` en `g6b-regio-rotterdam-2.js`), alle 52 vensters.
+  Vensters met een eigen adres op de canonsite (`/nl/page/<nummer>/<naam>`) krijgen het veld `url`. Jaren voor Christus zijn negatief (`j:-8000`).
 - **Leerdoelen:** `src/inhoud/g7-regio-leerdoelen.js` maakt per uitgewerkt venster een leerdoel (`G.<canon>.<nr>`). Ze staan niet in `LDS`:
   ze tellen niet mee voor de domeinen en toetsen, want niet elke school heeft dezelfde regio. Oefenen gaat via de modus `regio`.
 - **Schermen:** `src/regio.js`: Mijn regio (leerling), werkblad om te printen, lesbrief en uitje (docent), de regio per klas (klasinstelling,

@@ -49,7 +49,23 @@ MORFOLOGIK_RULE_NL_NL | Arentsz | Jan Arentsz roept in Alkmaar een synode bijeen
 MORFOLOGIK_RULE_NL_NL | Arentsz | Jan Arentsz roept in Alkmaar een synode bijeen om de kerk in Holland te hervormen.
 MORFOLOGIK_RULE_NL_NL | Arentsz | Jan Arentsz. en Cornelis Cooltuyn
 MORFOLOGIK_RULE_NL_NL | Arentsz | Wat werd Jan Arentsz na 1572?
+MORFOLOGIK_RULE_NL_NL | Bataafsch | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
+MORFOLOGIK_RULE_NL_NL | Bayle | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
+MORFOLOGIK_RULE_NL_NL | Bayle | Waarvoor pleitte Bayle?
+MORFOLOGIK_RULE_NL_NL | Bayle | Welke Franse denker zag Bayle als voorloper?
+MORFOLOGIK_RULE_NL_NL | Blijdorpsche | Canon van Rotterdam: Stoomgemaal Blijdorpsche polder
+MORFOLOGIK_RULE_NL_NL | Blijdorpsche | Drie zinnen over het venster Stoomgemaal Blijdorpsche polder. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Blijdorpsche | Stoomgemaal Blijdorpsche polder
+MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgemaal gebouwd (1787).
+MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgemaal gebouwd (1787). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgemaal gebouwd.
+MORFOLOGIK_RULE_NL_NL | Blijdorpse | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
+MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn (1333).
+MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn (1333). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn.
+MORFOLOGIK_RULE_NL_NL | Bulgersteijn | In de middeleeuwen stonden er in de streek rond de Maasmond ongeveer vierenveertig kastelen. De eerste waren van hout, vanaf ongeveer 1200 bouwde men stenen tor
 MORFOLOGIK_RULE_NL_NL | Contact© | Geschiedenis op NiveauDe tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.Contact© 2026 Op Niveau · Alle rechten voorb
+MORFOLOGIK_RULE_NL_NL | Coopstad | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
 MORFOLOGIK_RULE_NL_NL | Docentendashboard | Docent Docentendashboard
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | De bouw van de katholieke Dominicuskerk in Alkmaar begint (1863).
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | De bouw van de katholieke Dominicuskerk in Alkmaar begint (1863). Typ de naam of het nummer van het tijdvak.
@@ -58,23 +74,57 @@ MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Hoe heet de architect van de Dominicuske
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Na de Opstand mochten katholieken hun geloof lang niet openlijk vieren. In de negentiende eeuw veranderde dat. Rond 1850 was ongeveer 41 procent van de Alkmaard
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Van de Dominicuskerk staat nu alleen nog een toren.
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Wat gebeurde er in 1985 met de Dominicuskerk?
+MORFOLOGIK_RULE_NL_NL | Esaias | In de zestiende eeuw volgden sommige Rotterdammers een nieuw geloof: dat van de wederdopers. Zij doopten alleen volwassenen. Het geloof was verboden en vanaf 15
+MORFOLOGIK_RULE_NL_NL | Fijenoord | Canon van Rotterdam: Etablissement Fijenoord
+MORFOLOGIK_RULE_NL_NL | Fijenoord | Drie zinnen over het venster Etablissement Fijenoord. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Fijenoord | Etablissement Fijenoord
+MORFOLOGIK_RULE_NL_NL | Fijenoord | Koning Willem I wilde dat Nederland stoomschepen kreeg. De Duitse marineofficier Gerhard Moritz Roentgen richtte in 1823 met anderen de Nederlandsche Stoomboot 
+MORFOLOGIK_RULE_NL_NL | Fijenoord | Welke machine dreef de schepen van Fijenoord aan? De stoom…
 MORFOLOGIK_RULE_NL_NL | Foreest | Pieter van Foreest werd in 1521 in Alkmaar geboren en werd een beroemde arts. Zijn medische boeken werden bijna tweehonderd jaar gebruikt. Hij ligt begraven in 
 MORFOLOGIK_RULE_NL_NL | Foreest | Waar ligt Pieter van Foreest begraven?
 MORFOLOGIK_RULE_NL_NL | Foreest | Wat was het beroep van Pieter van Foreest?
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
+MORFOLOGIK_RULE_NL_NL | Grotemarkt | In 2013 vonden archeologen op de bouwplaats van het Timmerhuis een leren schoen met 482 zilveren munten. De munten waren geslagen tussen 1472 en 1592. De schat 
+MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno riepen de onafhankelijkheid van Indonesië uit
+MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno roepen de onafhankelijkheid van Indonesië uit (1945).
+MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno roepen de onafhankelijkheid van Indonesië uit (1945). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno roepen de onafhankelijkheid van Indonesië uit.
+MORFOLOGIK_RULE_NL_NL | Hatta | Met welke leider riep Hatta in 1945 de onafhankelijkheid uit?
+MORFOLOGIK_RULE_NL_NL | Hatta | Mohammad Hatta werd in 1902 geboren in Nederlands-Indië. Hij kwam naar Rotterdam om te studeren aan de Nederlandsche Handels-Hoogeschool, de voorloper van de Er
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
+MORFOLOGIK_RULE_NL_NL | Honingerdijk | In den Rustwat werd rond 1597 gebouwd als herberg aan de Honingerdijk, buiten de stad, aan de weg naar Dordrecht. Het gebouw had vaak last van water. In 1896 ko
 MORFOLOGIK_RULE_NL_NL | Houttil | In de jaren zestig kregen jongeren meer vrije tijd en geld. Ze luisterden naar beatmuziek: in 1964 speelden de Beatles in de veilinghal van Blokker. In Alkmaar 
 MORFOLOGIK_RULE_NL_NL | Houttil | Op welke oude dijk liggen de Langestraat en de Houttil? Typ het woord dat ontbreekt: een oude …
 MORFOLOGIK_RULE_NL_NL | Houttil | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
 MORFOLOGIK_RULE_NL_NL | Houttil | Waarom liggen de Langestraat en de Houttil hoger dan de straten eromheen?
+MORFOLOGIK_RULE_NL_NL | Illustre | Ik werd hoogleraar aan de Illustre School van Rotterdam.
+MORFOLOGIK_RULE_NL_NL | Illustre | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
+MORFOLOGIK_RULE_NL_NL | Indonesia | Mohammad Hatta werd in 1902 geboren in Nederlands-Indië. Hij kwam naar Rotterdam om te studeren aan de Nederlandsche Handels-Hoogeschool, de voorloper van de Er
+MORFOLOGIK_RULE_NL_NL | Indonesia | Wat betekent Indonesia Merdeka?
+MORFOLOGIK_RULE_NL_NL | Inten | In 1951 kwam het schip Kota Inten aan met Molukse soldaten en hun gezinnen.
+MORFOLOGIK_RULE_NL_NL | Inten | Wie kwamen er in 1951 met de Kota Inten aan?
 MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
+MORFOLOGIK_RULE_NL_NL | Kleinpolder | Lotte Stam-Beese kwam uit Duitsland en leerde het vak bij de beroemde kunstschool Bauhaus. Na de oorlog ging ze werken bij de dienst die Rotterdam opnieuw opbou
+MORFOLOGIK_RULE_NL_NL | Kraspoekol | Canon van Rotterdam: Kraspoekol of de slavernij
+MORFOLOGIK_RULE_NL_NL | Kraspoekol | Drie zinnen over het venster Kraspoekol of de slavernij. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Kraspoekol | In 1780 schreef Willem van Hogendorp, die voor de VOC in Batavia werkte, het verhaal Kraspoekol. Het gaat over een rijke vrouw die haar tot slaaf gemaakte bedie
+MORFOLOGIK_RULE_NL_NL | Kraspoekol | Kraspoekol of de slavernij
+MORFOLOGIK_RULE_NL_NL | Kraspoekol | Wat betekent de naam Kraspoekol? Harde …
+MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol (1780).
+MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol (1780). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol.
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Anna Louisa Geertruida Toussaint, Truitje genoemd, werd in 1812 in Alkmaar geboren als dochter van een apotheker. Ze schreef historische romans. Het Huis Lauern
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Ik schreef historische romans, zoals Het Huis Lauernesse.
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Truitje Bosboom-Toussaint schrijft Het Huis Lauernesse (1840).
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Truitje Bosboom-Toussaint schrijft Het Huis Lauernesse (1840). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Truitje Bosboom-Toussaint schrijft Het Huis Lauernesse.
+MORFOLOGIK_RULE_NL_NL | Leijndie | Mijn kapitein heette Leijndie Smit.
+MORFOLOGIK_RULE_NL_NL | Leijndie | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
+MORFOLOGIK_RULE_NL_NL | Lloydkade | Canon van Rotterdam: Lloydkade
+MORFOLOGIK_RULE_NL_NL | Lloydkade | Drie zinnen over het venster Lloydkade. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
+MORFOLOGIK_RULE_NL_NL | Mathenesser | In welke straat in Rotterdam zat de familie Ulreich ondergedoken? De Mathenesser…
 MORFOLOGIK_RULE_NL_NL | Murmellius | Canon van Alkmaar: De school van Murmellius
 MORFOLOGIK_RULE_NL_NL | Murmellius | De geleerde Murmellius wordt rector van de Latijnse school in Alkmaar (1513).
 MORFOLOGIK_RULE_NL_NL | Murmellius | De geleerde Murmellius wordt rector van de Latijnse school in Alkmaar (1513). Typ de naam of het nummer van het tijdvak.
@@ -84,6 +134,12 @@ MORFOLOGIK_RULE_NL_NL | Murmellius | Drie zinnen over het venster De school van 
 MORFOLOGIK_RULE_NL_NL | Murmellius | In 1513 kwam de geleerde Johannes Murmellius uit Münster naar Alkmaar om rector te worden van de Latijnse school. Hij was een humanist: hij vond dat leerlingen 
 MORFOLOGIK_RULE_NL_NL | Murmellius | Johannes Murmellius
 MORFOLOGIK_RULE_NL_NL | Murmellius | Waarom vertrok Murmellius in 1517?
+MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij wordt opgericht (1823).
+MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij wordt opgericht (1823). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij wordt opgericht.
+MORFOLOGIK_RULE_NL_NL | Nederlandsche | Koning Willem I wilde dat Nederland stoomschepen kreeg. De Duitse marineofficier Gerhard Moritz Roentgen richtte in 1823 met anderen de Nederlandsche Stoomboot 
+MORFOLOGIK_RULE_NL_NL | Nederlandsche | Mohammad Hatta werd in 1902 geboren in Nederlands-Indië. Hij kwam naar Rotterdam om te studeren aan de Nederlandsche Handels-Hoogeschool, de voorloper van de Er
+MORFOLOGIK_RULE_NL_NL | Nellefabriek | Van Nellefabriek
 MORFOLOGIK_RULE_NL_NL | Noorderkade | In de twintigste eeuw verschoof het winkelhart van Alkmaar van de oostkant naar de westkant van de stad. Rond 1904 begonnen er familiebedrijven die later groot 
 MORFOLOGIK_RULE_NL_NL | Noordervaart | Na 1600 investeerden rijke Alkmaarders in droogmakerijen: de Zijpe, de Wieringerwaard en de Beemster. Daarna volgden de Heerhugowaard (1631) en de Schermer (163
 MORFOLOGIK_RULE_NL_NL | Ontwikkelaarsmodus | Ontwikkelaarsmodus staat aan.
@@ -100,6 +156,25 @@ MORFOLOGIK_RULE_NL_NL | Physica | Twaalf Alkmaarders richten het genootschap Phy
 MORFOLOGIK_RULE_NL_NL | Physica | Wat stond er op het dak van het huis van Physica?
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Ik kwam uit een Portugees-joodse familie in Amsterdam.
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Typ de naam. Ik kwam uit een Portugees-joodse familie in Amsterdam.
+MORFOLOGIK_RULE_NL_NL | Reigersberch | Hugo de Groot was een wonderkind en werd een beroemd rechtsgeleerde. Hij was een belangrijk bestuurder van Rotterdam. In 1609 schreef hij dat de zee van niemand
+MORFOLOGIK_RULE_NL_NL | Roentgen | Een Duitse marineofficier, Roentgen, richtte mij op.
+MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Canon van Rotterdam: Rotterdamgevoel
+MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Drie zinnen over het venster Rotterdamgevoel. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Rotterdam is altijd gebouwd door nieuwkomers. Rond 1900 kwamen veel mensen uit Zeeland en Brabant in de haven werken. Ze woonden op Zuid. Later kwamen er Kaapve
+MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Ik begon in 1868 een eigen blad: De Rotterdamsche Lantaren.
+MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Volgens de grondwet van 1848 mochten alleen mannen stemmen die genoeg belasting betaalden. Schoolmeester Goose van der Voo vond dat alle mannen en vrouwen moest
+MORFOLOGIK_RULE_NL_NL | Schielandshuis | Canon van Rotterdam: Schielandshuis
+MORFOLOGIK_RULE_NL_NL | Schielandshuis | Drie zinnen over het venster Schielandshuis. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Schielandshuis | Het Hoogheemraadschap van Schieland zorgde voor de dijken, polders en molens. Het oude kantoor aan de Hoogstraat was te klein. Daarom liet dijkgraaf Daniël van 
+MORFOLOGIK_RULE_NL_NL | Schielandshuis | Het Schielandshuis, het gebouw van het waterschap, is klaar (1665).
+MORFOLOGIK_RULE_NL_NL | Schielandshuis | Het Schielandshuis, het gebouw van het waterschap, is klaar (1665). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Schielandshuis | Het Schielandshuis, het gebouw van het waterschap, is klaar.
+MORFOLOGIK_RULE_NL_NL | Schielandshuis | Ik logeerde in het Schielandshuis.
+MORFOLOGIK_RULE_NL_NL | Schielandshuis | In 1810 maakte keizer Napoleon Nederland een deel van Frankrijk. Van 25 tot 27 oktober 1811 bezocht hij Rotterdam, samen met zijn vrouw Marie-Louise. De stad ma
+MORFOLOGIK_RULE_NL_NL | Schielandshuis | In het Schielandshuis
+MORFOLOGIK_RULE_NL_NL | Schielandshuis | Welk beroemd museum zat vanaf 1849 in het Schielandshuis?
+MORFOLOGIK_RULE_NL_NL | Schielandshuis | Welk waterschap liet het Schielandshuis bouwen? Het Hoogheemraadschap van …
+MORFOLOGIK_RULE_NL_NL | Schielandshuis | Wie logeerde in 1811 in het Schielandshuis?
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
@@ -108,6 +183,10 @@ MORFOLOGIK_RULE_NL_NL | Sonoy | Dankzij mij werd de toren van het Hof van Sonoy 
 MORFOLOGIK_RULE_NL_NL | Sonoy | De toren van het Hof van Sonoy
 MORFOLOGIK_RULE_NL_NL | Sonoy | Rijke Alkmaarders stichtten vroeger hofjes: huisjes rond een binnentuin, voor arme ouderen, vaak voor familie of voor mensen met hetzelfde geloof. Het oudste ho
 MORFOLOGIK_RULE_NL_NL | Sovjet-affiche | Een Sovjet-affiche uit 1935 toont een glimlachende Stalin tussen blije arbeiders voor een nieuwe fabriek.
+MORFOLOGIK_RULE_NL_NL | Sphaera | Canon van Rotterdam: De Leidse Sphaera
+MORFOLOGIK_RULE_NL_NL | Sphaera | De Leidse Sphaera
+MORFOLOGIK_RULE_NL_NL | Sphaera | Drie zinnen over het venster De Leidse Sphaera. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Sphaera | Waar staat de Sphaera nu?
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tijdflits · 2 minutenEeuwen, tijdvakken en bronnen, vlot en foutloos 3›
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tip: doe de Tijdflits aan het begin van de les. Een tijdlijn in je hoofd helpt je bij elk nieuw onderwerp.
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
@@ -115,6 +194,10 @@ MORFOLOGIK_RULE_NL_NL | Verdronkenoord | In de verlichting vonden mensen dat je 
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | Na de Opstand mochten katholieken hun geloof lang niet openlijk vieren. In de negentiende eeuw veranderde dat. Rond 1850 was ongeveer 41 procent van de Alkmaard
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | Na de oorlog kwamen er steeds meer auto’s. In 1958 lag er een plan van de stadsontwerper om grachten in de binnenstad te dempen en een ringweg aan te leggen. Gr
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | Op het dak van mijn huis aan het Verdronkenoord stond een sterrenwacht.
+MORFOLOGIK_RULE_NL_NL | Vereeniging | In Rotterdam komt een afdeling van de Vereeniging voor Vrouwenkiesrecht (1894).
+MORFOLOGIK_RULE_NL_NL | Vereeniging | In Rotterdam komt een afdeling van de Vereeniging voor Vrouwenkiesrecht (1894). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Vereeniging | In Rotterdam komt een afdeling van de Vereeniging voor Vrouwenkiesrecht.
+MORFOLOGIK_RULE_NL_NL | Vereeniging | Maria (Mietje) Rutgers-Hoitsema kwam uit Friesland en werd onderwijzeres. In 1873 verhuisde ze naar Rotterdam. Ze werd een leider van de vrouwenbeweging in de s
 MORFOLOGIK_RULE_NL_NL | Verschuir | Alkmaar onder Fontein Verschuir
 MORFOLOGIK_RULE_NL_NL | Verschuir | Canon van Alkmaar: Alkmaar onder Fontein Verschuir
 MORFOLOGIK_RULE_NL_NL | Verschuir | Drie zinnen over het venster Alkmaar onder Fontein Verschuir. Eén zin klopt niet.
@@ -124,8 +207,28 @@ MORFOLOGIK_RULE_NL_NL | Verschuir | Gijsbert Fontein Verschuir wordt burgemeeste
 MORFOLOGIK_RULE_NL_NL | Verschuir | Gijsbert Fontein Verschuir wordt burgemeester van Alkmaar.
 MORFOLOGIK_RULE_NL_NL | Verschuir | Hoe bestuurde Fontein Verschuir de stad?
 MORFOLOGIK_RULE_NL_NL | Verschuir | In welk jaar werd Fontein Verschuir burgemeester van Alkmaar?
+MORFOLOGIK_RULE_NL_NL | Voo | Canon van Rotterdam: Goose van der Voo
+MORFOLOGIK_RULE_NL_NL | Voo | Drie zinnen over het venster Goose van der Voo. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Voo | Goose van der Voo
+MORFOLOGIK_RULE_NL_NL | Voo | Goose van der Voo begint een blad voor algemeen kiesrecht (1868).
+MORFOLOGIK_RULE_NL_NL | Voo | Goose van der Voo begint een blad voor algemeen kiesrecht (1868). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Voo | Goose van der Voo begint een blad voor algemeen kiesrecht.
+MORFOLOGIK_RULE_NL_NL | Voo | Volgens de grondwet van 1848 mochten alleen mannen stemmen die genoeg belasting betaalden. Schoolmeester Goose van der Voo vond dat alle mannen en vrouwen moest
+MORFOLOGIK_RULE_NL_NL | Voo | Waarvoor kwam Goose van der Voo op?
+MORFOLOGIK_RULE_NL_NL | Voo | Wat was het beroep van Goose van der Voo?
+MORFOLOGIK_RULE_NL_NL | Vou | Canon van Rotterdam: Stadsplattegrond van De Vou en Romeyn de Hooghe
+MORFOLOGIK_RULE_NL_NL | Vou | De bestuurders van Rotterdam wilden een kaart die net zo mooi was als die van Amsterdam en Den Haag. In 1690 gaven ze de opdracht. Schilder Johannes de Vou teke
+MORFOLOGIK_RULE_NL_NL | Vou | De grote kaart van Rotterdam van De Vou en Romeyn de Hooghe is af (1694).
+MORFOLOGIK_RULE_NL_NL | Vou | De grote kaart van Rotterdam van De Vou en Romeyn de Hooghe is af (1694). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Vou | De grote kaart van Rotterdam van De Vou en Romeyn de Hooghe is af.
+MORFOLOGIK_RULE_NL_NL | Vou | Drie zinnen over het venster Stadsplattegrond van De Vou en Romeyn de Hooghe. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Vou | Stadsplattegrond van De Vou en Romeyn de Hooghe
+MORFOLOGIK_RULE_NL_NL | Vroesen | Rond 1670 liet de Rotterdamse burgemeester Adriaen Vroesen een bewegend model van het zonnestelsel maken, ongeveer zo groot als een mens. Wiskundige Nicolaas St
 MORFOLOGIK_RULE_NL_NL | West-blok | De grens die Europa na 1945 verdeelde in een Oost- en een West-blok.
 MORFOLOGIK_RULE_NL_NL | Wildemanshofje | Rijke Alkmaarders stichtten vroeger hofjes: huisjes rond een binnentuin, voor arme ouderen, vaak voor familie of voor mensen met hetzelfde geloof. Het oudste ho
+MORFOLOGIK_RULE_NL_NL | Zuidblaak | Aan de Zuidblaak
+MORFOLOGIK_RULE_NL_NL | Zuidblaak | Johan Vlaanderen Oldenzeel begon met een boekwinkel en verkocht vanaf 1875 ook kunst. Zijn kunsthandel aan de Zuidblaak toonde nieuwe, omstreden kunst. In 1891 
+MORFOLOGIK_RULE_NL_NL | Zuidblaak | Over welk venster uit de Canon van Rotterdam gaat dit? Ik was een kunsthandel aan de Zuidblaak.
 MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
 MORFOLOGIK_RULE_NL_NL | bak-ker | Een stukje van een woord dat je in één keer zegt: ba-naan, bak-ker.
 MORFOLOGIK_RULE_NL_NL | bee | Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.
@@ -212,8 +315,12 @@ MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
 NL_CHECKCASE_BATAAFSE_REVOLUTIE | Bataafse revolutie | Het streven naar grondrechten en naar politieke invloed van de burgerij in de Franse en Bataafse revolutie.
+NL_CHECKCASE_DE_KEYSER | de Keyser | Erasmus werd tussen 1466 en 1469 in Rotterdam geboren, als zoon van een priester. Hij ging naar school in onder andere Deventer en studeerde theologie in Parijs
+NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Canon van Rotterdam: Vluchten voor de grote oorlog
+NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Drie zinnen over het venster Vluchten voor de grote oorlog. Eén zin klopt niet.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef.
+NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Vluchten voor de grote oorlog
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_SAMEN_MET_ELKAAR | samen met elkaar | Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.
