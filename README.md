@@ -53,6 +53,7 @@ Naast de landelijke canon heeft bijna elke streek een eigen canon op [canonvanne
 - **Ook uitgewerkt:** Gelderland: De Gelderse canon (`g6-regio-gelderland.js` t/m `g6d-regio-gelderland-4.js`), alle 50 vensters.
 - **Ook uitgewerkt:** Noord-Brabant: de Canon van ’s-Hertogenbosch (`g6-regio-den-bosch.js` t/m `g6c-regio-den-bosch-3.js`), alle 37 vensters.
 - **Ook uitgewerkt:** Limburg: De Nieuwe Canon van Limburg (`g6-regio-limburg.js` t/m `g6e-regio-limburg-5.js`), alle 54 vensters.
+- **Ook uitgewerkt:** Zeeland: De Zeeuwse Canon (`g6-regio-zeeland.js` t/m `g6d-regio-zeeland-4.js`), alle 50 vensters; de vensters staan op zeeuwseankers.nl.
   Vensters met een eigen adres op de canonsite (`/nl/page/<nummer>/<naam>`) krijgen het veld `url`. Jaren voor Christus zijn negatief (`j:-8000`).
 - **Leerdoelen:** `src/inhoud/g7-regio-leerdoelen.js` maakt per uitgewerkt venster een leerdoel (`G.<canon>.<nr>`). Ze staan niet in `LDS`:
   ze tellen niet mee voor de domeinen en toetsen, want niet elke school heeft dezelfde regio. Oefenen gaat via de modus `regio`.
