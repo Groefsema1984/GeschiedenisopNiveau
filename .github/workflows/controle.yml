@@ -23,6 +23,8 @@ jobs:
           node tools/taalcheck/taalcheck.mjs
       - name: Alle opgaven (vorm)
         run: node tools/controleer.js
+      - name: Afwisseling in vraagvormen (standaardroutine)
+        run: node tools/vormmeting.js
       - name: Server (Code.gs) met een nagebootste Sheet
         run: node tools/servertest.js
       - name: Beveiliging (server)
