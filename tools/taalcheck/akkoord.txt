@@ -31,6 +31,14 @@ EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij 
 HARER | onzer | Canon van Overijssel: ‘De levenswijze onzer landlieden’
 HARER | onzer | Drie zinnen over het venster ‘De levenswijze onzer landlieden’. Eén zin klopt niet.
 HARER | onzer | ‘De levenswijze onzer landlieden’
+HET_FIETS | Het Haarlemmermeer | Het Haarlemmermeer wordt drooggemalen (1840).
+HET_FIETS | Het Haarlemmermeer | Het Haarlemmermeer wordt drooggemalen (1840). Typ de naam of het nummer van het tijdvak.
+HET_FIETS | Het Haarlemmermeer | Het Haarlemmermeer wordt drooggemalen.
+HET_FIETS | het Haarlemmermeer | Canon van Amstelland en de Meerlanden: De slag op het Haarlemmermeer
+HET_FIETS | het Haarlemmermeer | De slag op het Haarlemmermeer
+HET_FIETS | het Haarlemmermeer | Drie zinnen over het venster De slag op het Haarlemmermeer. Eén zin klopt niet.
+HET_FIETS | het Haarlemmermeer | In de Tachtigjarige Oorlog belegerden de Spanjaarden Haarlem. Over het Haarlemmermeer kon de stad nog worden bevoorraad. Omdat Amsterdam toen voor Spanje koos, 
+HET_FIETS | het Haarlemmermeer | Op het Haarlemmermeer
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
@@ -64,6 +72,10 @@ MORFOLOGIK_RULE_NL_NL | Adalbert | Willibrord en Adalbert brengen het christendo
 MORFOLOGIK_RULE_NL_NL | Adelbert | Rond 690 versloeg de Frankische vorst Pepijn de Friese koning Radboud. Na de dood van Radboud in 719 kregen de Franken hier definitief de macht. De monnik Willi
 MORFOLOGIK_RULE_NL_NL | Adelbert | Waar stierf Adelbert?
 MORFOLOGIK_RULE_NL_NL | Adelbert | Willibrord werd in 695 in Rome bisschop van de Friezen. Rond 720 trok hij door Kennemerland. Volgens een legende ontstond er bij Heiloo een bron, waar hij een h
+MORFOLOGIK_RULE_NL_NL | Aemstel | De heren van Aemstel waren de baas over Amstelland. Hun naam komt al voor in een oorkonde uit 1105. Hun kasteel stond op een kunstmatige heuvel in Ouderkerk. In
+MORFOLOGIK_RULE_NL_NL | Aemstel | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? De heren van Aemstel woonden in een kasteel in Ouderkerk.
+MORFOLOGIK_RULE_NL_NL | Aemstel | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? De heren van Aemstel woonden in een kasteel in Ouderkerk.
+MORFOLOGIK_RULE_NL_NL | Aemstel | Van Aemstel
 MORFOLOGIK_RULE_NL_NL | Agnietenklooster | Maria Duijst van Voorhout, vrouwe van Renswoude, liet in 1754 haar vermogen na aan de weeshuizen van Utrecht, Delft en Den Haag. Met het geld moesten slimme wee
 MORFOLOGIK_RULE_NL_NL | Agriport | De Noordkop is het deel van Noord-Holland boven de Westfriese Omringdijk, samen met Texel. Hier ligt het oudste en het nieuwste land van de provincie. De keilee
 MORFOLOGIK_RULE_NL_NL | Alcuinus | Ik haalde geleerden zoals Alcuinus naar mijn hof.
@@ -81,6 +93,12 @@ MORFOLOGIK_RULE_NL_NL | Almaere | Van Almaere naar Zuiderzee
 MORFOLOGIK_RULE_NL_NL | Amelberga | Hoe vaak wordt de schrijn van Amelberga rondgedragen?
 MORFOLOGIK_RULE_NL_NL | Amelberga | In 714 schonken Pepijn II en zijn vrouw Plectrudis een landgoed bij Susteren aan de monnik Willibrord. Daar kwamen een kerk en een klooster. Het is de eerste ab
 MORFOLOGIK_RULE_NL_NL | Amelberga | Later woonden hier vrouwen, zoals abdis Amelberga.
+MORFOLOGIK_RULE_NL_NL | Amersfoordt | Boeren in de Haarlemmermeer moesten hun oogst eerst naar de ringvaart brengen. Dat ging traag. Daarom kwam burgemeester Jacob Paulus Amersfoordt in 1863 met een
+MORFOLOGIK_RULE_NL_NL | Amersfoordt | In 1854 kocht de Amsterdamse advocaat Jacob Paulus Amersfoordt ruim tweehonderd hectare in de nieuwe Haarlemmermeerpolder. Zijn boerderij kreeg de naam De Badho
+MORFOLOGIK_RULE_NL_NL | Amestelle | Canon van Amstelland en de Meerlanden: Pioniers vestigen zich in Amestelle
+MORFOLOGIK_RULE_NL_NL | Amestelle | Drie zinnen over het venster Pioniers vestigen zich in Amestelle. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Amestelle | Na de laatste ijstijd steeg de zee. Achter de duinen ontstond een moeras met riet en zegge, waar een dikke laag veen groeide. In het Diemerbos zijn eiken gevond
+MORFOLOGIK_RULE_NL_NL | Amestelle | Pioniers vestigen zich in Amestelle
 MORFOLOGIK_RULE_NL_NL | Andruw | Curaçao heeft veel bekende sporters voortgebracht. Ergilio Hato was een beroemde voetbalkeeper. Zwemster Enith Brigitha won in 1976 twee bronzen medailles op de
 MORFOLOGIK_RULE_NL_NL | Arendskerke | De Zeeuwse Canon: Kerktoren ’s-Heer Arendskerke
 MORFOLOGIK_RULE_NL_NL | Arendskerke | De parochie van ’s-Heer Arendskerke ontstond rond 1200, waarschijnlijk door een heer die Arend heette. Ambachtsheren lieten vaak een kerk bouwen. Dat gaf hun me
@@ -108,6 +126,11 @@ MORFOLOGIK_RULE_NL_NL | Aytta | Welke keizer was de baas van Bucho Aytta?
 MORFOLOGIK_RULE_NL_NL | Aytta’s | De Aytta’s
 MORFOLOGIK_RULE_NL_NL | Aytta’s | Drie zinnen over het venster De Aytta’s. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Aytta’s | Fryske Kanon: De Aytta’s
+MORFOLOGIK_RULE_NL_NL | Badhoeve | Canon van Amstelland en de Meerlanden: De Badhoeve trekt internationaal bekijks
+MORFOLOGIK_RULE_NL_NL | Badhoeve | De Badhoeve trekt internationaal bekijks
+MORFOLOGIK_RULE_NL_NL | Badhoeve | Drie zinnen over het venster De Badhoeve trekt internationaal bekijks. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Badhoeve | Hoe heet het dorp dat rond De Badhoeve ontstond?
+MORFOLOGIK_RULE_NL_NL | Badhoeve | In 1854 kocht de Amsterdamse advocaat Jacob Paulus Amersfoordt ruim tweehonderd hectare in de nieuwe Haarlemmermeerpolder. Zijn boerderij kreeg de naam De Badho
 MORFOLOGIK_RULE_NL_NL | Balderik | In 954 begon bisschop Balderik in Oldenzaal een groep geestelijken, een kapittel. De resten van de heilige Plechelmus werden naar Oldenzaal gebracht. Voor 1150 
 MORFOLOGIK_RULE_NL_NL | Ballumer | Vroeger hadden boeren vaak kleine stukken land die verspreid lagen. Dat kostte veel tijd en werk. De eerste ruilverkaveling van Nederland was in de Ballumer Mie
 MORFOLOGIK_RULE_NL_NL | Bandabou | Ik lig bijvoorbeeld in Bandabou.
@@ -141,6 +164,15 @@ MORFOLOGIK_RULE_NL_NL | Belvédère-groeve | Bij welke stad ligt de Belvédère-
 MORFOLOGIK_RULE_NL_NL | Belvédère-groeve | In een groeve bij Maastricht, de Belvédère-groeve, vonden onderzoekers in 1980 op acht meter diepte een mes van vuursteen. De meeste vondsten daar zijn ongeveer
 MORFOLOGIK_RULE_NL_NL | Belvédère-mes | De Nieuwe Canon van Limburg: Het Belvédère-mes
 MORFOLOGIK_RULE_NL_NL | Belvédère-mes | Het Belvédère-mes
+MORFOLOGIK_RULE_NL_NL | Benningh | Canon van Amstelland en de Meerlanden: Jan Benningh stapt naar de keizer
+MORFOLOGIK_RULE_NL_NL | Benningh | Drie zinnen over het venster Jan Benningh stapt naar de keizer. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Benningh | Het water in Amstelland kwam steeds hoger door de stijgende zee, het zakkende veen en water dat boeren uit het Sticht Utrecht op de Amstel loosden. Hollanders l
+MORFOLOGIK_RULE_NL_NL | Benningh | In de Gouden Eeuw stonk Amsterdam in de zomer flink. Wie het kon betalen, trok naar buiten. Eerst kochten rijke stedelingen een boerderij met een mooie kamer vo
+MORFOLOGIK_RULE_NL_NL | Benningh | Jan Benningh liet dammen bouwen.
+MORFOLOGIK_RULE_NL_NL | Benningh | Jan Benningh stapt naar de keizer
+MORFOLOGIK_RULE_NL_NL | Benningh | Naar wie ging Jan Benningh?
+MORFOLOGIK_RULE_NL_NL | Benningh | Onderwijscanon Amstelland en de Meerlanden: Jan Benningh stapt naar de keizer
+MORFOLOGIK_RULE_NL_NL | Benningh | Wat liet Jan Benningh bouwen?
 MORFOLOGIK_RULE_NL_NL | Bertken | Bertken werd rond 1426 geboren als buitenechtelijke dochter van een hoge geestelijke. Ze kreeg een goede opleiding, wat bijzonder was voor een meisje. Rond 1457
 MORFOLOGIK_RULE_NL_NL | Beulake | Beulake in de golven verdwenen
 MORFOLOGIK_RULE_NL_NL | Beulake | Canon van Overijssel: Beulake in de golven verdwenen
@@ -168,6 +200,7 @@ MORFOLOGIK_RULE_NL_NL | Bloys | In welke kerk hangt het zwaard van Bloys van Tre
 MORFOLOGIK_RULE_NL_NL | Bloys | Onderwijscanon van de Noordkop: Het zwaard van Bloys van Treslong
 MORFOLOGIK_RULE_NL_NL | Bloys | Wat liet Bloys van Treslong als teken achter?
 MORFOLOGIK_RULE_NL_NL | Borselen | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
+MORFOLOGIK_RULE_NL_NL | Bossu | In de Tachtigjarige Oorlog belegerden de Spanjaarden Haarlem. Over het Haarlemmermeer kon de stad nog worden bevoorraad. Omdat Amsterdam toen voor Spanje koos, 
 MORFOLOGIK_RULE_NL_NL | Bourtangerveen | In de prehistorie waren er geen verharde wegen, alleen zandpaden. In het natte veen kon je bijna niet lopen. Daarom legden mensen wegen van boomstammen of gevlo
 MORFOLOGIK_RULE_NL_NL | Bruntingerhof | Tot in de achttiende eeuw woonden Drentse boeren in een los hoes: een boerderij waarin mens en vee onder één dak leefden, zonder muur ertussen. Dat hield het hu
 MORFOLOGIK_RULE_NL_NL | Bruynzeelkeuken | Lange tijd was er in de Zaanstreek weinig geld voor kunst. Grote schilders zoals Pieter Saenredam trokken naar de steden. Tot ver in de 20e eeuw was kunst iets 
@@ -184,6 +217,9 @@ MORFOLOGIK_RULE_NL_NL | Campis | Na de strijd van 1227 moesten de Drenten als st
 MORFOLOGIK_RULE_NL_NL | Caquetío | In 1634, tijdens de Tachtigjarige Oorlog tegen Spanje, veroverde de West-Indische Compagnie (WIC) Curaçao. Johan van Walbeeck nam het eiland met weinig strijd i
 MORFOLOGIK_RULE_NL_NL | Caquetío | Ongeveer 3400 voor Christus kwamen de eerste mensen per kano naar Curaçao, vanaf het vasteland waar nu Venezuela en Colombia liggen. Sporen van hen zijn gevonde
 MORFOLOGIK_RULE_NL_NL | Caquetío | Toen de Spanjaarden kwamen, heetten wij de Caquetío.
+MORFOLOGIK_RULE_NL_NL | Carsjensboot | Canon van Amstelland en de Meerlanden: De Carsjensboot
+MORFOLOGIK_RULE_NL_NL | Carsjensboot | De Carsjensboot
+MORFOLOGIK_RULE_NL_NL | Carsjensboot | Drie zinnen over het venster De Carsjensboot. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Cassard | De Franse kaper Cassard
 MORFOLOGIK_RULE_NL_NL | Cassard | De Nederlanders verdedigden de Sint Annabaai met Fort Amsterdam en later met het Riffort en het Waterfort. Andere forten, zoals Fort Beekenburg, beschermden de 
 MORFOLOGIK_RULE_NL_NL | Catharijne | Welke gracht werd voor Hoog Catharijne voor een deel gedempt en later weer opengegraven? (Catharijne…)
@@ -223,6 +259,11 @@ MORFOLOGIK_RULE_NL_NL | Demka | Waar komt de naam Demka vandaan?
 MORFOLOGIK_RULE_NL_NL | Demka | Waarom koos Demka voor Zuilen?
 MORFOLOGIK_RULE_NL_NL | Demka | Wat werd er gemaakt in de fabriek van Demka?
 MORFOLOGIK_RULE_NL_NL | Demka | Welke gemeente met de staalfabriek Demka hoort sinds 1954 bij Utrecht?
+MORFOLOGIK_RULE_NL_NL | Diemerbos | Na de laatste ijstijd steeg de zee. Achter de duinen ontstond een moeras met riet en zegge, waar een dikke laag veen groeide. In het Diemerbos zijn eiken gevond
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | In 1632 groeven Haarlem en Amsterdam een rechte trekvaart via Halfweg. In 1639 kwam er een trekvaart via Diemen naar Weesp, als deel van de route naar Duitsland
+MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | Canon van Amstelland en de Meerlanden: Hoogheemraadschap versterkt de Diemerzeedijk
+MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | Drie zinnen over het venster Hoogheemraadschap versterkt de Diemerzeedijk. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | Hoogheemraadschap versterkt de Diemerzeedijk
 MORFOLOGIK_RULE_NL_NL | Dijkgatbos | Op 17 april 1945, drie weken voor de bevrijding, bliezen de Duitsers de dijk van de Wieringermeer op twee plaatsen op. Ze wilden waarschijnlijk voorkomen dat de
 MORFOLOGIK_RULE_NL_NL | Dijksgatsweide | Op 6 september 2007 zag een kraanmachinist in het natuurgebied Dijksgatsweide in de Wieringermeer oud hout opduiken. Het bleek een boomstamkano van ruim 7 meter
 MORFOLOGIK_RULE_NL_NL | Dinkelo | Na de oorlog kreeg Oost-Nederland een eigen radio. In 1988 ging de provincie de radio betalen. In 1992 begon Radio Oost met een proef met televisie. De eerste u
@@ -488,6 +529,7 @@ MORFOLOGIK_RULE_NL_NL | Houttil | In de jaren zestig kregen jongeren meer vrije 
 MORFOLOGIK_RULE_NL_NL | Houttil | Op welke oude dijk liggen de Langestraat en de Houttil? Typ het woord dat ontbreekt: een oude …
 MORFOLOGIK_RULE_NL_NL | Houttil | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
 MORFOLOGIK_RULE_NL_NL | Houttil | Waarom liggen de Langestraat en de Houttil hoger dan de straten eromheen?
+MORFOLOGIK_RULE_NL_NL | Huigsloterdijk | In 1920 ploegde boer Krijger zijn land aan de Huigsloterdijk in de Haarlemmermeer. Daarbij vond hij 12.389 Romeinse munten, de meeste van brons en een paar van 
 MORFOLOGIK_RULE_NL_NL | Illustre | Ik werd hoogleraar aan de Illustre School van Rotterdam.
 MORFOLOGIK_RULE_NL_NL | Illustre | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 MORFOLOGIK_RULE_NL_NL | Illustre | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
@@ -620,6 +662,78 @@ MORFOLOGIK_RULE_NL_NL | Mastenbroeker | Drie zinnen over het venster De Mastenbr
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Mathenesser | In welke straat in Rotterdam zat de familie Ulreich ondergedoken? De Mathenesser…
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Aalsmeer groeit over zijn grenzen heen
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Afgelegen weilandje wordt speerpunt van de economie
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Amstelland ligt in de frontlinie
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Amsterdam kruipt veilig achter de Stelling
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Comfortabel en snel reizen met de trekschuit
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: De Badhoeve trekt internationaal bekijks
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: De Carsjensboot
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: De Haarlemmermeer spoorlijn
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: De slag op het Haarlemmermeer
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: De stinkende stad ontvluchten
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Het meer is droog, maar sinds wanneer?
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Hoogheemraadschap versterkt de Diemerzeedijk
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Jan Benningh stapt naar de keizer
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Kasteel van Van Aemstel gaat in vlammen op
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Nieuwer-Amstel raakt geamputeerd
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Nu en toen
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Pionieren in de polder van Dik Trom
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Pioniers vestigen zich in Amestelle
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Portugese joden kopen grond voor Beth Haim
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Rijkswegenplan trekt lijnen door het land
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Romeinse muntenvondst in Haarlemmermeer
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Veenpolders gaan in rook op
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Vrolijk fluitend tuffen door de polder
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Waterwolf na eeuwen definitief bedwongen
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Met de stoomboot door de Meerlanden (1857).
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Met de stoomboot door de Meerlanden (1857). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Met de stoomboot door de Meerlanden.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Na de Tweede Wereldoorlog groeide Amstelland en de Meerlanden enorm. Amstelveen was in de jaren zestig de snelst groeiende stad, met het overdekte winkelcentrum
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Onderwijscanon Amstelland en de Meerlanden: Aalsmeer groeit over zijn grenzen heen
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Onderwijscanon Amstelland en de Meerlanden: Afgelegen weilandje wordt speerpunt van de economie
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Onderwijscanon Amstelland en de Meerlanden: Amstelland ligt in de frontlinie
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Onderwijscanon Amstelland en de Meerlanden: Amsterdam kruipt veilig achter de Stelling
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Onderwijscanon Amstelland en de Meerlanden: De stinkende stad ontvluchten
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Onderwijscanon Amstelland en de Meerlanden: Jan Benningh stapt naar de keizer
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Onderwijscanon Amstelland en de Meerlanden: Kasteel van Van Aemstel gaat in vlammen op
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Onderwijscanon Amstelland en de Meerlanden: Veenpolders gaan in rook op
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Onderwijscanon Amstelland en de Meerlanden: Vrolijk fluitend tuffen door de polder
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Onderwijscanon Amstelland en de Meerlanden: Waterwolf na eeuwen definitief bedwongen
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Amstelveen groeide in de jaren zestig het snelst.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Amsterdam groeide over zijn grenzen heen.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Bij gevaar zou het land rond Amsterdam onder water gaan.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? De boot voer op stoom.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? De heren van Aemstel woonden in een kasteel in Ouderkerk.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? De schrijver van Dik Trom werd in Hoofddorp geboren.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Diemen lag direct aan het water.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Duizenden arbeiders groeven de ringvaart.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Een advocaat kocht een groot stuk polder.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Een boer vond de munten bij het ploegen.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Een paard trok de boot langs de oever.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Eerst kweekte Aalsmeer veel aardbeien.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Er kwamen steeds meer auto's.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Haarlem werd belegerd door de Spanjaarden.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Het gebied was een groot moeras met veen.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Het meer slokte steeds meer land op.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? In 1672 vielen de Fransen het land binnen.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? In 1912 reed de eerste trein naar Hoofddorp.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? In 1916 landden de eerste vliegtuigen op een weiland.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? In de zomer stonk het in Amsterdam.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Joden mochten in Amsterdam geen begraafplaats hebben.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Turf was de brandstof van de Gouden Eeuw.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Utrechtse boeren loosden hun water op de Amstel.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? Vervoer van de oogst ging te traag.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? Bij gevaar zou het land rond Amsterdam onder water gaan.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? De heren van Aemstel woonden in een kasteel in Ouderkerk.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? Eerst kweekte Aalsmeer veel aardbeien.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? Het meer slokte steeds meer land op.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? In 1672 vielen de Fransen het land binnen.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? In 1912 reed de eerste trein naar Hoofddorp.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? In 1916 landden de eerste vliegtuigen op een weiland.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? In de zomer stonk het in Amsterdam.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? Turf was de brandstof van de Gouden Eeuw.
+MORFOLOGIK_RULE_NL_NL | Meerlanden | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? Utrechtse boeren loosden hun water op de Amstel.
 MORFOLOGIK_RULE_NL_NL | Mensinge | Drie zinnen over het venster Mensinge. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Mensinge | Havezaten waren grote landhuizen van rijke families. De eigenaren hadden bijzondere rechten, bijvoorbeeld om belasting van boeren te innen. Mensinge in Roden we
 MORFOLOGIK_RULE_NL_NL | Mensinge | In welk dorp ligt Mensinge?
@@ -1123,6 +1237,7 @@ MORFOLOGIK_RULE_NL_NL | Werenfried | Wat wilden Werenfried en Ludger?
 MORFOLOGIK_RULE_NL_NL | Werenfried | Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | West-blok | De grens die Europa na 1945 verdeelde in een Oost- en een West-blok.
 MORFOLOGIK_RULE_NL_NL | Westbroekplas | Bij het graven van de Westbroekplas in 1990 vond stadsarcheoloog Wim Bosman na weken zoeken een pijlpunt, potscherven en ploegsporen van een akker. De vondsten 
+MORFOLOGIK_RULE_NL_NL | Westeinderplassen | In de Gouden Eeuw was hout schaars en was turf de belangrijkste brandstof. In de zomer voeren elke dag tientallen turfschepen naar Amsterdam. In Amstelland lag 
 MORFOLOGIK_RULE_NL_NL | Westfries | Al sinds de strijd tegen de graven van Holland zijn West-Friezen trots op hun vrijheid. Rond 1850 kregen mensen meer oog voor wat typisch West-Fries was, juist 
 MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap (1924).
 MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap (1924). Typ de naam of het nummer van het tijdvak.
