@@ -50,6 +50,7 @@ MORFOLOGIK_RULE_NL_NL | -giften | Canon van Overijssel: Grafheuvels en -giften
 MORFOLOGIK_RULE_NL_NL | -giften | Grafheuvels en -giften
 MORFOLOGIK_RULE_NL_NL | -heid | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -ig | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
+MORFOLOGIK_RULE_NL_NL | -is | Vanaf 1806 bepaalde Frankrijk wat er in ons land gebeurde. Handel met Engeland werd verboden. Daardoor gingen de scheepsbouw en de walvisvaart ten onder. Er kwa
 MORFOLOGIK_RULE_NL_NL | -kerke | De parochie van ’s-Heer Arendskerke ontstond rond 1200, waarschijnlijk door een heer die Arend heette. Ambachtsheren lieten vaak een kerk bouwen. Dat gaf hun me
 MORFOLOGIK_RULE_NL_NL | -lijk | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -lijk | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
@@ -169,6 +170,7 @@ MORFOLOGIK_RULE_NL_NL | Bloys | Wat liet Bloys van Treslong als teken achter?
 MORFOLOGIK_RULE_NL_NL | Borselen | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
 MORFOLOGIK_RULE_NL_NL | Bourtangerveen | In de prehistorie waren er geen verharde wegen, alleen zandpaden. In het natte veen kon je bijna niet lopen. Daarom legden mensen wegen van boomstammen of gevlo
 MORFOLOGIK_RULE_NL_NL | Bruntingerhof | Tot in de achttiende eeuw woonden Drentse boeren in een los hoes: een boerderij waarin mens en vee onder één dak leefden, zonder muur ertussen. Dat hield het hu
+MORFOLOGIK_RULE_NL_NL | Bruynzeelkeuken | Lange tijd was er in de Zaanstreek weinig geld voor kunst. Grote schilders zoals Pieter Saenredam trokken naar de steden. Tot ver in de 20e eeuw was kunst iets 
 MORFOLOGIK_RULE_NL_NL | Bucho | Hoe familie waren Bucho en Viglius?
 MORFOLOGIK_RULE_NL_NL | Bucho | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
 MORFOLOGIK_RULE_NL_NL | Bucho | Welke keizer was de baas van Bucho Aytta?
@@ -199,6 +201,7 @@ MORFOLOGIK_RULE_NL_NL | Contact© | Geschiedenis op NiveauDe tien tijdvakken en 
 MORFOLOGIK_RULE_NL_NL | Coopstad | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
 MORFOLOGIK_RULE_NL_NL | Coriovallum | Heerlen heette in de Romeinse tijd Coriovallum. Tussen 63 en 73 na Christus bouwden de Romeinen er een badhuis voor soldaten en burgers. Je kon er baden in koud
 MORFOLOGIK_RULE_NL_NL | Coriovallum | Over welk venster uit De Nieuwe Canon van Limburg gaat dit? Ik werd gebouwd voor soldaten en burgers van Coriovallum.
+MORFOLOGIK_RULE_NL_NL | Corneliszoon | Na de Opstand groeide Amsterdam snel en was er veel hout nodig. Boomstammen werden nog met de hand verzaagd. In 1594 bouwde Cornelis Corneliszoon van Uitgeest e
 MORFOLOGIK_RULE_NL_NL | Cronyk | De Cronyk van Zeeland
 MORFOLOGIK_RULE_NL_NL | Cronyk | De Zeeuwse Canon: De Cronyk van Zeeland
 MORFOLOGIK_RULE_NL_NL | Cronyk | Drie zinnen over het venster De Cronyk van Zeeland. Eén zin klopt niet.
@@ -408,6 +411,9 @@ MORFOLOGIK_RULE_NL_NL | Grotemarkt | In 2013 vonden archeologen op de bouwplaats
 MORFOLOGIK_RULE_NL_NL | Gruoninga | Canon van Groningen: De Villa Gruoninga: het begin van Stad
 MORFOLOGIK_RULE_NL_NL | Gruoninga | De Villa Gruoninga: het begin van Stad
 MORFOLOGIK_RULE_NL_NL | Gruoninga | Drie zinnen over het venster De Villa Gruoninga: het begin van Stad. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Guisveld | Eind jaren zestig groeide de Zaanstreek snel, met nieuwe wijken verder van de Zaan. Volgens plannen uit 1966 en 1968 moesten ook groene polders worden bebouwd, 
+MORFOLOGIK_RULE_NL_NL | Guisveld | Het Guisveld
+MORFOLOGIK_RULE_NL_NL | Guisveld | In 1979 werd het bouwplan voor het Guisveld geschrapt.
 MORFOLOGIK_RULE_NL_NL | Gwijde | Rond 1300 lag er een doorlopende dijk langs de IJssel. In 1308 maakte bisschop Gwijde van Avesnes het dijkrecht van Salland: regels voor het onderhoud. Elke boe
 MORFOLOGIK_RULE_NL_NL | Gysbert | Drie zinnen over het venster Gysbert Japix. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Gysbert | Fryske Kanon: Gysbert Japix
@@ -448,7 +454,10 @@ MORFOLOGIK_RULE_NL_NL | Hellenburg | De Zeeuwse Canon: Hellenburg Baarland
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Drie zinnen over het venster Hellenburg Baarland. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Hellenburg Baarland
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Welke familie bouwde de Hellenburg?
+MORFOLOGIK_RULE_NL_NL | Hembrug | De Hembrug
+MORFOLOGIK_RULE_NL_NL | Hembrug | Rond 1800 ging bijna al het vervoer over water. Met de opening van het Noordzeekanaal in 1876 konden grote zeeschepen de Zaanstreek bereiken. Er kwamen nieuwe h
 MORFOLOGIK_RULE_NL_NL | Hemmema | Rienck Hemmema was een grote boer in Hitsum, bij Franeker. Van 1569 tot 1573 hield hij een kasboek bij. Daarin staat wat hij verdiende, wat hij uitgaf en welk w
+MORFOLOGIK_RULE_NL_NL | Hemspoortunnel | Rond 1800 ging bijna al het vervoer over water. Met de opening van het Noordzeekanaal in 1876 konden grote zeeschepen de Zaanstreek bereiken. Er kwamen nieuwe h
 MORFOLOGIK_RULE_NL_NL | Hendric | Hendric Stevin wil de Zuiderzee droogmaken (1660).
 MORFOLOGIK_RULE_NL_NL | Hendric | Hendric Stevin wil de Zuiderzee droogmaken (1660). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Hendric | Hendric Stevin wil de Zuiderzee droogmaken.
@@ -499,6 +508,7 @@ MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix werd in 1603 geboren in Bolsward. 
 MORFOLOGIK_RULE_NL_NL | Japix | In welke stad werd Gysbert Japix geboren?
 MORFOLOGIK_RULE_NL_NL | Japix | In welke taal schreef Gysbert Japix zijn gedichten?
 MORFOLOGIK_RULE_NL_NL | Jemgum | In 1567 kwam de hertog van Alva naar de Nederlanden en begon hij mensen met een ander geloof te vervolgen. Willem van Oranje leidde de opstand. In 1568 versloeg
+MORFOLOGIK_RULE_NL_NL | Jisperveld | In de 9e en 10e eeuw woonden er steeds meer mensen in de duinen. Er was te weinig land, dus boeren trokken het lege moeras in. Rond 950 vestigden de eerste Zaan
 MORFOLOGIK_RULE_NL_NL | Joast | Drie zinnen over het venster Joast Hiddes Halbertsma. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Joast | Fryske Kanon: Joast Hiddes Halbertsma
 MORFOLOGIK_RULE_NL_NL | Joast | Joast Hiddes Halbertsma
@@ -506,6 +516,7 @@ MORFOLOGIK_RULE_NL_NL | Joast | Joast Hiddes Halbertsma werd in 1789 in Grou geb
 MORFOLOGIK_RULE_NL_NL | Johannapolder | Halverwege de jaren vijftig was de universiteit verspreid over veel gebouwen in de binnenstad. Er was te weinig ruimte. In de Johannapolder kwam een nieuw terre
 MORFOLOGIK_RULE_NL_NL | Jongfryske | Douwe Kalma werd in 1896 in Boksum geboren. In 1915 richtte hij de Jongfryske Mienskip op, een groep jonge Friezen die het Fries een moderne taal wilden maken. 
 MORFOLOGIK_RULE_NL_NL | Julianahal | Gerrit Rietveld werd in 1888 in Utrecht geboren en leerde het vak in de meubelmakerij van zijn vader. In 1918 ontwierp hij een leunstoel van latten, die hij lat
+MORFOLOGIK_RULE_NL_NL | Kalverpolder | Eind jaren zestig groeide de Zaanstreek snel, met nieuwe wijken verder van de Zaan. Volgens plannen uit 1966 en 1968 moesten ook groene polders worden bebouwd, 
 MORFOLOGIK_RULE_NL_NL | Keuredag | In 1242 gaf gravin Johanna van Constantinopel de Vier Ambachten een keur. Dat was een document met regels voor bestuur, rechtspraak en de dijken. De Vier Ambach
 MORFOLOGIK_RULE_NL_NL | Kiliaen | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
 MORFOLOGIK_RULE_NL_NL | Kiliaen | Waar lag de kolonie van Kiliaen van Rensselaer?
@@ -911,6 +922,7 @@ MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Volgens de grondwet van 1848 mochten all
 MORFOLOGIK_RULE_NL_NL | Saeftinghe | Al ongeveer zesduizend jaar geleden woonden er mensen in Zeeland. In het Land van Saeftinghe vonden onderzoekers aardewerk, vuursteen en houtskool uit die tijd.
 MORFOLOGIK_RULE_NL_NL | Saeftinghe | De Zeeuwse Canon: Land van Saeftinghe
 MORFOLOGIK_RULE_NL_NL | Saeftinghe | Land van Saeftinghe
+MORFOLOGIK_RULE_NL_NL | Saendelft | Eind jaren zestig groeide de Zaanstreek snel, met nieuwe wijken verder van de Zaan. Volgens plannen uit 1966 en 1968 moesten ook groene polders worden bebouwd, 
 MORFOLOGIK_RULE_NL_NL | Salvatorkerk | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
 MORFOLOGIK_RULE_NL_NL | Sanderbout | Bij mij hoort het fort Sanderbout.
 MORFOLOGIK_RULE_NL_NL | Sanderbout | Sittard kreeg in 1243 stadsrechten. In de veertiende eeuw kwam er een stadsmuur omheen en werd Sittard een vestingstad van het hertogdom Gulik. Eerder woonden h
@@ -1086,6 +1098,7 @@ MORFOLOGIK_RULE_NL_NL | Voo | Goose van der Voo begint een blad voor algemeen ki
 MORFOLOGIK_RULE_NL_NL | Voo | Volgens de grondwet van 1848 mochten alleen mannen stemmen die genoeg belasting betaalden. Schoolmeester Goose van der Voo vond dat alle mannen en vrouwen moest
 MORFOLOGIK_RULE_NL_NL | Voo | Waarvoor kwam Goose van der Voo op?
 MORFOLOGIK_RULE_NL_NL | Voo | Wat was het beroep van Goose van der Voo?
+MORFOLOGIK_RULE_NL_NL | Voorzaan | In de steden hielden de gilden de zaagmolen tegen, maar op het platteland niet. Daardoor konden Zaanse scheepsbouwers veel goedkoper werken. Binnen twintig jaar
 MORFOLOGIK_RULE_NL_NL | Vou | Canon van Rotterdam: Stadsplattegrond van De Vou en Romeyn de Hooghe
 MORFOLOGIK_RULE_NL_NL | Vou | De bestuurders van Rotterdam wilden een kaart die net zo mooi was als die van Amsterdam en Den Haag. In 1690 gaven ze de opdracht. Schilder Johannes de Vou teke
 MORFOLOGIK_RULE_NL_NL | Vou | De grote kaart van Rotterdam van De Vou en Romeyn de Hooghe is af (1694).
@@ -1133,6 +1146,7 @@ MORFOLOGIK_RULE_NL_NL | Westkappelse | Bij Westkapelle sloeg de zee in de vijfti
 MORFOLOGIK_RULE_NL_NL | Westkappelse | De Zeeuwse Canon: Westkappelse Zeedijk
 MORFOLOGIK_RULE_NL_NL | Westkappelse | Drie zinnen over het venster Westkappelse Zeedijk. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Westkappelse | Westkappelse Zeedijk
+MORFOLOGIK_RULE_NL_NL | Westzijderveld | In de 9e en 10e eeuw woonden er steeds meer mensen in de duinen. Er was te weinig land, dus boeren trokken het lege moeras in. Rond 950 vestigden de eerste Zaan
 MORFOLOGIK_RULE_NL_NL | Widukind | In de achtste eeuw hoorde het latere Gelderland bij het rijk van de Franken. Karel de Grote regeerde van 768 tot 814. Zijn grote doel was de verovering en beker
 MORFOLOGIK_RULE_NL_NL | Wieringers | In de Waddenzee groeiden grote velden zeegras, ook wel wier genoemd. Wiervissers haalden er elk jaar zo’n 2000 ton van op. Het wier werd gedroogd, in zoet water
 MORFOLOGIK_RULE_NL_NL | Wildemanshofje | Rijke Alkmaarders stichtten vroeger hofjes: huisjes rond een binnentuin, voor arme ouderen, vaak voor familie of voor mensen met hetzelfde geloof. Het oudste ho
@@ -1145,9 +1159,16 @@ MORFOLOGIK_RULE_NL_NL | Willibrordusput | De Zeeuwse Canon: Willibrordusput
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Drie zinnen over het venster Willibrordusput. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
 MORFOLOGIK_RULE_NL_NL | Winsumerdiep | Aan het eind van de negende eeuw begonnen boeren het veen aan de randen te ontginnen. Ze groeven sloten om het water af te voeren en verdeelden het land in lang
+MORFOLOGIK_RULE_NL_NL | Wormer- | In de 9e en 10e eeuw woonden er steeds meer mensen in de duinen. Er was te weinig land, dus boeren trokken het lege moeras in. Rond 950 vestigden de eerste Zaan
 MORFOLOGIK_RULE_NL_NL | Woudagemaal | Water is altijd belangrijk geweest in Friesland. Van ongeveer 600 voor Christus tot ongeveer 1000 woonden mensen op terpen. Vanaf ongeveer 1500 groeven ze kanal
 MORFOLOGIK_RULE_NL_NL | Wâldfrysk | Het Fries ontstond in de vroege middeleeuwen. In de late middeleeuwen schreven Friezen hun wetten en brieven in het Oudfries. In de zestiende eeuw werd er bijna
 MORFOLOGIK_RULE_NL_NL | Wâldfrysk | Ik heb streektalen zoals Wâldfrysk en Klaaifrysk.
+MORFOLOGIK_RULE_NL_NL | Zaangemeenten | Canon van de Zaanstreek: De drie Zaangemeenten
+MORFOLOGIK_RULE_NL_NL | Zaangemeenten | De drie Zaangemeenten
+MORFOLOGIK_RULE_NL_NL | Zaangemeenten | Drie zinnen over het venster De drie Zaangemeenten. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Zaanlanden | Eeuwenlang was de Zaanstreek een verzameling losse dorpen. Arbeiders kwamen er zelden buiten, en de dorpen hadden vaak ruzie. In Amsterdam noemde men de Zaanse 
+MORFOLOGIK_RULE_NL_NL | Zaanlanden | Wie schreef in 1849 over de geschiedenis van de Zaanlanden?
+MORFOLOGIK_RULE_NL_NL | Zaanlands | Eeuwenlang was de Zaanstreek een verzameling losse dorpen. Arbeiders kwamen er zelden buiten, en de dorpen hadden vaak ruzie. In Amsterdam noemde men de Zaanse 
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | De Zeeuwse Canon: Zeeuwsch Genootschap der Wetenschappen
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | Drie zinnen over het venster Zeeuwsch Genootschap der Wetenschappen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | In 1769 werd in Vlissingen het Zeeuwsch Genootschap der Wetenschappen opgericht. De leden wilden samen kennis verzamelen en delen, zoals dat in de tijd van de V
@@ -1213,6 +1234,9 @@ MORFOLOGIK_RULE_NL_NL | gildendemocratie | Ambachtslieden in Utrecht waren georg
 MORFOLOGIK_RULE_NL_NL | hagunnan | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | hagunnan | Wat betekent "Hebban olla vogala nestas hagunnan"?
 MORFOLOGIK_RULE_NL_NL | hinase | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | hollander | De hollander
+MORFOLOGIK_RULE_NL_NL | hollander | Een Zaanse uitvinding heet in het buitenland de hollander.
+MORFOLOGIK_RULE_NL_NL | hollander | Kort na 1600 kwam de eerste papiermolen in de Zaanstreek. Eind 17e eeuw waren er al 36. Papier werd gemaakt van lompen en oude zeilen. Die werden fijngemalen in
 MORFOLOGIK_RULE_NL_NL | holting | De holting
 MORFOLOGIK_RULE_NL_NL | holting | In Overijssel deelden boeren eeuwenlang de woeste gronden: heide, bos en weide. Vanaf de dertiende eeuw organiseerden ze zich in een marke. Elke boerderij had e
 MORFOLOGIK_RULE_NL_NL | holting | Op de holting werd over mij beslist.
@@ -1260,7 +1284,11 @@ MORFOLOGIK_RULE_NL_NL | marke | Boeren regelen samen hun marke (1250). Typ de na
 MORFOLOGIK_RULE_NL_NL | marke | Boeren regelen samen hun marke.
 MORFOLOGIK_RULE_NL_NL | marke | In Overijssel deelden boeren eeuwenlang de woeste gronden: heide, bos en weide. Vanaf de dertiende eeuw organiseerden ze zich in een marke. Elke boerderij had e
 MORFOLOGIK_RULE_NL_NL | marke | Wat gaven de grenzen van een marke aan?
+MORFOLOGIK_RULE_NL_NL | mennisten | Canon van de Zaanstreek: Wederdopers, mennisten en doopsgezinden
 MORFOLOGIK_RULE_NL_NL | mennisten | De mennisten zijn naar mij genoemd.
+MORFOLOGIK_RULE_NL_NL | mennisten | Drie zinnen over het venster Wederdopers, mennisten en doopsgezinden. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | mennisten | Onderwijscanon Zaanstreek: Wederdopers, mennisten en doopsgezinden
+MORFOLOGIK_RULE_NL_NL | mennisten | Wederdopers, mennisten en doopsgezinden
 MORFOLOGIK_RULE_NL_NL | mere | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
 MORFOLOGIK_RULE_NL_NL | nestas | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | nestas | Wat betekent "Hebban olla vogala nestas hagunnan"?
@@ -1291,6 +1319,7 @@ MORFOLOGIK_RULE_NL_NL | onderduikershol | Hoe werd het onderduikershol bij Dieve
 MORFOLOGIK_RULE_NL_NL | onderduikershol | In de oorlog moesten Joden en anderen die gezocht werden zich verbergen. Ze doken onder in schuren, achter dubbele wanden of in zelfgegraven holen in het bos. J
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | oo | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+MORFOLOGIK_RULE_NL_NL | op-en-neerbeweging | Na de Opstand groeide Amsterdam snel en was er veel hout nodig. Boomstammen werden nog met de hand verzaagd. In 1594 bouwde Cornelis Corneliszoon van Uitgeest e
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 MORFOLOGIK_RULE_NL_NL | oranjegevoel | Bij het WK voetbal van 1974 trok het Nederlands elftal massa's supporters in het oranje. Sindsdien kleuren straten oranje bij grote toernooien en op Koningsdag.
 MORFOLOGIK_RULE_NL_NL | oranjegezinden | De oranjegezinden
@@ -1299,6 +1328,7 @@ MORFOLOGIK_RULE_NL_NL | ou | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan h
 MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
+MORFOLOGIK_RULE_NL_NL | peerd | Zaanse kooplieden die naar de beurs in Amsterdam gingen, klonken daar boers. Ze zeiden bijvoorbeeld peerd in plaats van paard, en hun zinnen gingen aan het eind
 MORFOLOGIK_RULE_NL_NL | ponchi's | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
 MORFOLOGIK_RULE_NL_NL | romanogotiek | Vanaf de twaalfde eeuw kregen Groninger dorpen kerken van baksteen in plaats van hout of tufsteen. De oudste kerken hebben ronde bogen: dat heet romaans. Later,
 MORFOLOGIK_RULE_NL_NL | romanogotische | Canon van Groningen: Romaanse en romanogotische kerkenbouw
@@ -1433,6 +1463,7 @@ MORFOLOGIK_RULE_NL_NL | vogala | Wie of wat was Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | winsken | Drie zinnen over het venster Naar het ‘lân fan dream en winsken’. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | winsken | Fryske Kanon: Naar het ‘lân fan dream en winsken’
 MORFOLOGIK_RULE_NL_NL | winsken | Naar het ‘lân fan dream en winsken’
+MORFOLOGIK_RULE_NL_NL | witpapiermolen | Kort na 1600 kwam de eerste papiermolen in de Zaanstreek. Eind 17e eeuw waren er al 36. Papier werd gemaakt van lompen en oude zeilen. Die werden fijngemalen in
 MORFOLOGIK_RULE_NL_NL | woordsoortenspel | Speel een woordsoortenspel: noem drie dingen (zelfstandige naamwoorden), drie dingen die je doet (werkwoorden).
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
@@ -1508,6 +1539,10 @@ NL_SIMPLE_REPLACE_CUBY_AND_THE_BLIZZARDS | Cuby and the Blizzards | Cuby and the
 NL_SIMPLE_REPLACE_CUBY_AND_THE_BLIZZARDS | Cuby and the Blizzards | Cuby and the Blizzards.
 NL_SIMPLE_REPLACE_CUBY_AND_THE_BLIZZARDS | Cuby and the Blizzards | In de jaren zestig werd de band Cuby and the Blizzards populair met bluesmuziek. Zanger Harry Muskee bedacht de naam. De band maakte de plaat Groeten uit Grollo
 NL_SIMPLE_REPLACE_CUBY_AND_THE_BLIZZARDS | Cuby and the Blizzards | Wie was de zanger van Cuby and the Blizzards?
+NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Canon van de Zaanstreek: Van heinde en ver
+NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Drie zinnen over het venster Van heinde en ver. Eén zin klopt niet.
+NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Onderwijscanon Zaanstreek: Van heinde en ver
+NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Van heinde en ver
 NL_SIMPLE_REPLACE_NIEUWE_NIEDORP | Nieuwe Niedorp | Op 30 oktober 1898 reed de eerste stoomtram van Schagen via Barsingerhorn, Winkel en Nieuwe Niedorp naar Wognum. Op 1 maart 1912 kwam er een tweede lijn van Sch
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
