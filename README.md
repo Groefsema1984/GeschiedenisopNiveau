@@ -69,6 +69,7 @@ Naast de landelijke canon heeft bijna elke streek een eigen canon op [canonvanne
 - **Ook uitgewerkt:** Noord-Holland: Canon van Waterland (23 vensters) en Onderwijscanon Waterland (10 vensters, uitgewerkt met de vensters uit de Canon van Waterland).
 - **Ook uitgewerkt:** Noord-Holland: Canon van de Zaanstreek (27 vensters) en Onderwijscanon Zaanstreek (10 vensters, uitgewerkt met de vensters uit de Canon van de Zaanstreek).
 - **Ook uitgewerkt:** Noord-Holland: Canon van Amstelland en de Meerlanden (24 vensters) en Onderwijscanon Amstelland en de Meerlanden (10 vensters, uitgewerkt met de vensters uit de Canon van Amstelland en de Meerlanden).
+- **Ook uitgewerkt:** Noord-Holland: Canon van Diemen (28 vensters) en Onderwijscanon van Diemen (10 vensters, uitgewerkt met de vensters uit de Canon van Diemen)
   Vensters met een eigen adres op de canonsite (`/nl/page/<nummer>/<naam>`) krijgen het veld `url`. Jaren voor Christus zijn negatief (`j:-8000`).
 - **Leerdoelen:** `src/inhoud/g7-regio-leerdoelen.js` maakt per uitgewerkt venster een leerdoel (`G.<canon>.<nr>`). Ze staan niet in `LDS`:
   ze tellen niet mee voor de domeinen en toetsen, want niet elke school heeft dezelfde regio. Oefenen gaat via de modus `regio`.
