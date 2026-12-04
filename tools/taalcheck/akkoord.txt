@@ -111,6 +111,9 @@ MORFOLOGIK_RULE_NL_NL | Almaere | Van Almaere naar Zuiderzee
 MORFOLOGIK_RULE_NL_NL | Almère | De eerste nieuwkomers in Huizen waren Molukkers, oud-soldaten van het Nederlandse leger in Indië. In 1951 kwamen ze met hun gezinnen in Kamp Almère. Ze zouden e
 MORFOLOGIK_RULE_NL_NL | Almère | Kamp Almère
 MORFOLOGIK_RULE_NL_NL | Almère | Over welk venster uit de Canon van Huizen gaat dit? In 1951 kwamen Molukse gezinnen naar Kamp Almère.
+MORFOLOGIK_RULE_NL_NL | Ambla | De oudste vermelding van Ameland komt uit het begin van de negende eeuw. Een edelman, Reginmunt, schonk toen bezit op het eiland aan de abdij van Fulda in Duits
+MORFOLOGIK_RULE_NL_NL | Ambla | Over welk venster uit de Canon van Ameland gaat dit? In de oudste oorkonde heet het eiland Ambla.
+MORFOLOGIK_RULE_NL_NL | Amelandia | Voetbal was waarschijnlijk de eerste sport op Ameland die in clubs werd gespeeld. In 1928 werd in Hollum de eerste voetbalvereniging opgericht, en in 1934 krege
 MORFOLOGIK_RULE_NL_NL | Amelberga | Hoe vaak wordt de schrijn van Amelberga rondgedragen?
 MORFOLOGIK_RULE_NL_NL | Amelberga | In 714 schonken Pepijn II en zijn vrouw Plectrudis een landgoed bij Susteren aan de monnik Willibrord. Daar kwamen een kerk en een klooster. Het is de eerste ab
 MORFOLOGIK_RULE_NL_NL | Amelberga | Later woonden hier vrouwen, zoals abdis Amelberga.
@@ -213,6 +216,7 @@ MORFOLOGIK_RULE_NL_NL | Bildts | Het Fries ontstond in de vroege middeleeuwen. I
 MORFOLOGIK_RULE_NL_NL | Blekersvaart | Aan het eind van de zestiende eeuw kwam de eerste blekerij aan de Blekersvaart. Na 1585 kwamen veel Vlaamse ondernemers naar Haarlem, en het bleken van linnen g
 MORFOLOGIK_RULE_NL_NL | Blekersvaart | Adriaan Pauw werd op zijn 25e pensionaris van Amsterdam, een belangrijke bestuurder. In 1620 kocht hij de heerlijkheid Heemstede met het slot. Hij liet een pold
 MORFOLOGIK_RULE_NL_NL | Blekersvaart | Na de Tweede Wereldoorlog was er grote woningnood. Nederland groeide van 8,8 miljoen inwoners in 1940 naar 12,3 miljoen in 1965. In Heemstede kwamen nieuwe wijk
+MORFOLOGIK_RULE_NL_NL | Blieke | Ameland heeft vier dorpen: Hollum in het westen, dan Ballum, dan Nes en helemaal in het oosten Buren. Elk dorp heeft een eigen karakter, maar ze hebben ook veel
 MORFOLOGIK_RULE_NL_NL | Blijdorpsche | Canon van Rotterdam: Stoomgemaal Blijdorpsche polder
 MORFOLOGIK_RULE_NL_NL | Blijdorpsche | Drie zinnen over het venster Stoomgemaal Blijdorpsche polder. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Blijdorpsche | Stoomgemaal Blijdorpsche polder
@@ -243,10 +247,16 @@ MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn.
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | In de middeleeuwen stonden er in de streek rond de Maasmond ongeveer vierenveertig kastelen. De eerste waren van hout, vanaf ongeveer 1200 bouwde men stenen tor
 MORFOLOGIK_RULE_NL_NL | Burmaniahuis | Op 11 mei 1940 kwamen de eerste Duitse soldaten in Leeuwarden. In het begin leek er weinig te veranderen: kinderen gingen naar school en in 1941 werd zelfs een 
+MORFOLOGIK_RULE_NL_NL | Cammingha | Ameland was lange tijd een vrije heerlijkheid: het eiland viel niet onder Friesland, maar had een eigen heer. Eeuwenlang was dat de familie Cammingha, die in Ba
+MORFOLOGIK_RULE_NL_NL | Cammingha | De familie Cammingha woonde in Ballum.
+MORFOLOGIK_RULE_NL_NL | Cammingha | De oudste vermelding van Ameland komt uit het begin van de negende eeuw. Een edelman, Reginmunt, schonk toen bezit op het eiland aan de abdij van Fulda in Duits
+MORFOLOGIK_RULE_NL_NL | Cammingha | Naar wie stuurde Watze van Cammingha in 1654 twee eilanders?
 MORFOLOGIK_RULE_NL_NL | Cammingha | Rond 1200 wordt de familie Cammingha voor het eerst genoemd. Ze waren een van de rijkste adellijke families van Leeuwarden en hadden honderden jaren veel macht.
+MORFOLOGIK_RULE_NL_NL | Cammingha | Wanneer stierf de familie Cammingha uit?
 MORFOLOGIK_RULE_NL_NL | Cammingha's | Canon van Leeuwarden: De Cammingha's
 MORFOLOGIK_RULE_NL_NL | Cammingha's | De Cammingha's
 MORFOLOGIK_RULE_NL_NL | Cammingha's | Drie zinnen over het venster De Cammingha's. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Cammingha's | Waarom vertelden de Cammingha's over een klooster uit 866?
 MORFOLOGIK_RULE_NL_NL | Camminghaburen | Rond 1200 wordt de familie Cammingha voor het eerst genoemd. Ze waren een van de rijkste adellijke families van Leeuwarden en hadden honderden jaren veel macht.
 MORFOLOGIK_RULE_NL_NL | Camminghaburgh | Rond 1200 wordt de familie Cammingha voor het eerst genoemd. Ze waren een van de rijkste adellijke families van Leeuwarden en hadden honderden jaren veel macht.
 MORFOLOGIK_RULE_NL_NL | Campis | Assen begon als een dorp rond het klooster Maria in Campis. Na 1602 kwamen de kloostergebouwen in handen van het bestuur van Drenthe. Na 1750 werd Assen het bes
@@ -525,6 +535,7 @@ MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit?
 MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Wij waren een oom en een neef uit Friesland.
 MORFOLOGIK_RULE_NL_NL | Gawijzend | Vanaf de dertiende eeuw verbonden de bewoners losse dijken tot één grote ring om West-Friesland: de Westfriese Omringdijk. Hij is 126 kilometer lang en loopt la
 MORFOLOGIK_RULE_NL_NL | Gentsepoort | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
+MORFOLOGIK_RULE_NL_NL | Gerbrandus | Ameland was lange tijd een vrije heerlijkheid: het eiland viel niet onder Friesland, maar had een eigen heer. Eeuwenlang was dat de familie Cammingha, die in Ba
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Canon van de stad Utrecht: Gertrudiskapel
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Drie zinnen over het venster Gertrudiskapel. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Katholieken komen samen in de verborgen Gertrudiskapel (1645).
@@ -929,6 +940,9 @@ MORFOLOGIK_RULE_NL_NL | Murmellius | In 1513 kwam de geleerde Johannes Murmelliu
 MORFOLOGIK_RULE_NL_NL | Murmellius | Johannes Murmellius
 MORFOLOGIK_RULE_NL_NL | Murmellius | Waarom vertrok Murmellius in 1517?
 MORFOLOGIK_RULE_NL_NL | Nanzi | Tot slaaf gemaakten verzetten zich op veel manieren: ziek doen, werk weigeren, dingen kapotmaken of weglopen. Er waren ook opstanden, zoals in 1716 en in 1750 o
+MORFOLOGIK_RULE_NL_NL | Nassau's | Camminga's en Nassau's
+MORFOLOGIK_RULE_NL_NL | Nassau's | Canon van Ameland: Camminga's en Nassau's
+MORFOLOGIK_RULE_NL_NL | Nassau's | Drie zinnen over het venster Camminga's en Nassau's. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij wordt opgericht (1823).
 MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij wordt opgericht (1823). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij wordt opgericht.
@@ -1069,6 +1083,14 @@ MORFOLOGIK_RULE_NL_NL | Oera | Drie zinnen over het venster Het Oera Linda-boek.
 MORFOLOGIK_RULE_NL_NL | Oera | Fryske Kanon: Het Oera Linda-boek
 MORFOLOGIK_RULE_NL_NL | Oera | Het Oera Linda-boek
 MORFOLOGIK_RULE_NL_NL | Oera | In 1872 verscheen het Oera Linda-boek in druk. Het leek een eeuwenoude familiekroniek met verhalen over de oude Friezen. Een geleerde, dr. Ottema, verklaarde da
+MORFOLOGIK_RULE_NL_NL | Oerd | Ameland heeft vier dorpen: Hollum in het westen, dan Ballum, dan Nes en helemaal in het oosten Buren. Elk dorp heeft een eigen karakter, maar ze hebben ook veel
+MORFOLOGIK_RULE_NL_NL | Oerd | Ameland ligt in het Waddengebied, een van de bijzonderste natuurgebieden van Europa. Het eiland heeft een lang strand met duinen erachter. Het strand is ook een
+MORFOLOGIK_RULE_NL_NL | Oerd | De bekendste sage gaat over Rixt van 't Oerd.
+MORFOLOGIK_RULE_NL_NL | Oerd | De oudste vermelding van Ameland komt uit het begin van de negende eeuw. Een edelman, Reginmunt, schonk toen bezit op het eiland aan de abdij van Fulda in Duits
+MORFOLOGIK_RULE_NL_NL | Oerd | Hoe wordt Rixt van 't Oerd ook wel genoemd?
+MORFOLOGIK_RULE_NL_NL | Oerd | Langs de hele Noordzeekust gaan verhalen over de eilanden. Vroeger waren mensen bijgelovig, en 's avonds bij weinig licht werden spannende sagen verteld. Bij el
+MORFOLOGIK_RULE_NL_NL | Oerd | Op het Oerd vind je duinen en kwelders.
+MORFOLOGIK_RULE_NL_NL | Oerdheks | Langs de hele Noordzeekust gaan verhalen over de eilanden. Vroeger waren mensen bijgelovig, en 's avonds bij weinig licht werden spannende sagen verteld. Bij el
 MORFOLOGIK_RULE_NL_NL | Ommelanderhuis | In 1601 werden de wetten van Fivelingo, Hunsingo en het Westerkwartier samen uitgegeven als het Ommelander Landrecht. Het gold officieel tot 1809 en in de prakt
 MORFOLOGIK_RULE_NL_NL | Ommelanders | De bisschop van Utrecht had in Groningen een bestuurder, de prefect. In 1251 zetten de Groningers hem, met hulp van de Ommelanders, de stad uit. Daarna bestuurd
 MORFOLOGIK_RULE_NL_NL | Ommelanders | In 1601 werden de wetten van Fivelingo, Hunsingo en het Westerkwartier samen uitgegeven als het Ommelander Landrecht. Het gold officieel tot 1809 en in de prakt
@@ -1183,6 +1205,8 @@ MORFOLOGIK_RULE_NL_NL | Reformatoir | Canon van Groningen: Het Reglement Reforma
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Drie zinnen over het venster Het Reglement Reformatoir. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Het Reglement Reformatoir
 MORFOLOGIK_RULE_NL_NL | Reformatoir | In 1747 en 1748 kwamen mensen in opstand tegen de regenten, de rijke families die het bestuur in handen hadden. In het Oldambt waren ze bovendien al lang boos o
+MORFOLOGIK_RULE_NL_NL | Reginmunt | Aan wie schonk Reginmunt bezit op het eiland?
+MORFOLOGIK_RULE_NL_NL | Reginmunt | De oudste vermelding van Ameland komt uit het begin van de negende eeuw. Een edelman, Reginmunt, schonk toen bezit op het eiland aan de abdij van Fulda in Duits
 MORFOLOGIK_RULE_NL_NL | Reigersberch | Hugo de Groot was een wonderkind en werd een beroemd rechtsgeleerde. Hij was een belangrijk bestuurder van Rotterdam. In 1609 schreef hij dat de zee van niemand
 MORFOLOGIK_RULE_NL_NL | Rembrandtstad | Drie zinnen over het venster Rembrandtstad. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Rembrandtstad | Onderwijscanon van Amsterdam: Rembrandtstad
@@ -1314,6 +1338,8 @@ MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Canon van ’s-Hertogenbosch: Het Stuergh
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Drie zinnen over het venster Het Stuerghewalt. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Het Stuerghewalt
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | In de zestiende eeuw voerde Den Bosch oorlog met het hertogdom Gelre. In 1511 maakte de smid Jan Fick uit Keulen een enorm ijzeren kanon voor de stad: het Stuer
+MORFOLOGIK_RULE_NL_NL | Swartwoude | Ameland heeft vier dorpen: Hollum in het westen, dan Ballum, dan Nes en helemaal in het oosten Buren. Elk dorp heeft een eigen karakter, maar ze hebben ook veel
+MORFOLOGIK_RULE_NL_NL | Swartwoude | De oudste vermelding van Ameland komt uit het begin van de negende eeuw. Een edelman, Reginmunt, schonk toen bezit op het eiland aan de abdij van Fulda in Duits
 MORFOLOGIK_RULE_NL_NL | Swifterbantcultuur | Canon van Flevoland: Swifterbantcultuur
 MORFOLOGIK_RULE_NL_NL | Swifterbantcultuur | Ongeveer 6000 jaar geleden woonden er al mensen in het gebied waar nu Flevoland ligt. Toen het land werd drooggelegd, vonden archeologen bij Swifterbant hun res
 MORFOLOGIK_RULE_NL_NL | Swinderen | In 1801 kwam er een schoolwet met schoolopzieners die de scholen controleerden. In Groningen waren er vernieuwers: Theodorus van Swinderen bedacht nieuwe lesmet
@@ -1431,6 +1457,7 @@ MORFOLOGIK_RULE_NL_NL | Walbeeck | In 1634, tijdens de Tachtigjarige Oorlog tege
 MORFOLOGIK_RULE_NL_NL | Walichrum | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
 MORFOLOGIK_RULE_NL_NL | Warnardus | Johannes Warnardus Bilders
 MORFOLOGIK_RULE_NL_NL | Warnsborn | In de zeventiende eeuw werden middeleeuwse kastelen op de Veluwezoom verbouwd tot luxe buitenplaatsen. Ze hoefden geen vijand meer tegen te houden. De stadhoude
+MORFOLOGIK_RULE_NL_NL | Watze | Naar wie stuurde Watze van Cammingha in 1654 twee eilanders?
 MORFOLOGIK_RULE_NL_NL | Wederdopersoproer | Drie zinnen over het venster Wederdopersoproer. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Wederdopersoproer | Onderwijscanon van Amsterdam: Wederdopersoproer
 MORFOLOGIK_RULE_NL_NL | Welshbrug | Op 22 oktober 1944 begon de 53e Welsh Divisie van het Britse leger aan de bevrijding van Den Bosch. De stad werd zwaar beschoten met tienduizenden granaten. Op 
@@ -1575,6 +1602,9 @@ MORFOLOGIK_RULE_NL_NL | d’Ansembourg | In 1931 richtte Anton Mussert de NSB op
 MORFOLOGIK_RULE_NL_NL | d’Ansembourg | Op welk kasteel woonde graaf De Marchant et d’Ansembourg?
 MORFOLOGIK_RULE_NL_NL | eene | Geesje Feddes woonde in Leeuwarden, was getrouwd met een notaris en had elf kinderen. In 1870 verscheen haar pamflet Gelijk recht voor allen!, voor 30 cent te k
 MORFOLOGIK_RULE_NL_NL | eene | Over welk venster uit de Canon van Leeuwarden gaat dit? Ze schreef onder de naam eene vrouw.
+MORFOLOGIK_RULE_NL_NL | eilandtaal | Een eigen eilandtaal (1900).
+MORFOLOGIK_RULE_NL_NL | eilandtaal | Een eigen eilandtaal (1900). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | eilandtaal | Een eigen eilandtaal.
 MORFOLOGIK_RULE_NL_NL | enda | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | erectus | Eugène Dubois werd in 1858 in Eijsden geboren en ging in Roermond naar school. Hij werd arts, maar wilde vooral weten hoe de mens is ontstaan. Hij reisde naar J
 MORFOLOGIK_RULE_NL_NL | et | In 1931 richtte Anton Mussert de NSB op. In 1935 kreeg die partij in Limburg bijna twaalf procent van de stemmen, meer dan in de rest van het land. In de oorlog
@@ -1706,6 +1736,8 @@ MORFOLOGIK_RULE_NL_NL | ou | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan h
 MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
 MORFOLOGIK_RULE_NL_NL | ou | ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.
+MORFOLOGIK_RULE_NL_NL | oud-Amelanders | Ameland is een muzikaal eiland, met muziekkorpsen, koren en veel bandjes. De toneelvereniging speelt in de winter, en jarenlang reisde de toneelploeg naar Amste
+MORFOLOGIK_RULE_NL_NL | oud-Amelanders | Voor oud-Amelanders
 MORFOLOGIK_RULE_NL_NL | overwegwachteres | De eerste Nederlandse trein reed in 1839 tussen Amsterdam en Haarlem. Den Helder was belangrijk voor schepen, maar grote schepen konden het kanaal niet goed doo
 MORFOLOGIK_RULE_NL_NL | overwegwachteres | Wat deed een overwegwachteres?
 MORFOLOGIK_RULE_NL_NL | peerd | Zaanse kooplieden die naar de beurs in Amsterdam gingen, klonken daar boers. Ze zeiden bijvoorbeeld peerd in plaats van paard, en hun zinnen gingen aan het eind
@@ -1967,6 +1999,10 @@ PUNT_UITR | .? | In welke eeuw ligt het jaar 768 v.Chr.?
 PUNT_UITR | .? | Wat betekent v.Chr.?
 PUNT_UITR | .? | Welk tijdvak loopt tot 3000 v.Chr.?
 PUNT_UITR | .? | Welk tijdvak loopt tot 3000 v.Chr.? Typ de naam of het nummer van het tijdvak.
+SAGEN_ZAGEN | Sagen | Canon van Ameland: Sagen en legenden
+SAGEN_ZAGEN | Sagen | Drie zinnen over het venster Sagen en legenden. Eén zin klopt niet.
+SAGEN_ZAGEN | Sagen | Sagen en legenden
+SAGEN_ZAGEN | sagen | Wanneer werden sagen vaak verteld?
 SAMENSTELLING_EIGENNAAM | Shell zeewater | Curaçao ligt in een droog gebied, dus zoet water is schaars. De eerste bewoners haalden water uit bronnen, bijvoorbeeld bij Hato en San Pedro. Later groeven Spa
 SINT_X | Sint Annabaai | De Nederlanders verdedigden de Sint Annabaai met Fort Amsterdam en later met het Riffort en het Waterfort. Andere forten, zoals Fort Beekenburg, beschermden de 
 SINT_X | Sint Annabaai | De WIC begon in 1635 met Fort Amsterdam bij de Sint Annabaai. Daaromheen groeide het stadje Willemstad, dat aan drie kanten een stadsmuur kreeg. Rond 1700 werd 
