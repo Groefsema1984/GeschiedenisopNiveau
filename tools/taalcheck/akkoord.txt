@@ -405,6 +405,7 @@ MORFOLOGIK_RULE_NL_NL | Frankendael | Frankendael bestaat nog.
 MORFOLOGIK_RULE_NL_NL | Frankendael | In de achttiende eeuw stonk Amsterdam: de grachten waren een open riool, en leerlooierijen en suikerfabrieken gaven een vieze lucht. In de zomer braken ziektes 
 MORFOLOGIK_RULE_NL_NL | Fransche | De eerste koffiehuizen in Amsterdam kwamen rond 1663. Rond 1706 kwamen koffieplantjes van Java naar Amsterdam en werden in de Hortus gekweekt. Rond 1700 waren e
 MORFOLOGIK_RULE_NL_NL | Fresenburg | Tot in de twaalfde eeuw waren de meeste huizen in Utrecht van hout. Aan het eind van die eeuw werd baksteen betaalbaarder. Rijke families bouwden toen stenen hu
+MORFOLOGIK_RULE_NL_NL | Frija | Rond het begin van onze jaartelling woonden er Germaanse stammen in Noord-Holland. De Friezen waren de bekendste. Ze hielden vee, woonden verspreid en vereerden
 MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Abe Lenstra
 MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Anna Maria van Schurman
 MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Boter
@@ -495,6 +496,7 @@ MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Katholieken komen samen in de verborgen
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Katholieken komen samen in de verborgen Gertrudiskapel (1645). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Katholieken komen samen in de verborgen Gertrudiskapel.
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Na het verbod van 1580 namen de protestanten de kerken over. Veel Utrechters bleven katholiek, ongeveer een derde van de stad. Eerst kwamen ze in het geheim sam
+MORFOLOGIK_RULE_NL_NL | Gerulf | Rond 400 woonde er bijna niemand meer aan de kust, maar vanaf ongeveer 475 kwamen er weer mensen. Noord-Holland hoorde bij Frisia. Men sprak een vroege vorm van
 MORFOLOGIK_RULE_NL_NL | Gildendemocratie | Canon van de stad Utrecht: Gildendemocratie
 MORFOLOGIK_RULE_NL_NL | Gildendemocratie | Drie zinnen over het venster Gildendemocratie. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Gisbertus | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
@@ -1379,7 +1381,9 @@ MORFOLOGIK_RULE_NL_NL | Westfriese | Drie zinnen over het venster Het Westfriese
 MORFOLOGIK_RULE_NL_NL | Westfriese | Het Westfriese karakter
 MORFOLOGIK_RULE_NL_NL | Westfriese | Kolhorn was een havenplaatsje aan de Westfriese Omringdijk. Rond 1480 voeren er al schepen van Schagen naar de Rijn. Van de zestiende tot de negentiende eeuw kw
 MORFOLOGIK_RULE_NL_NL | Westfriese | Over welk venster uit de Canon van Hollands Kroon gaat dit? Kolhorn ligt aan de Westfriese Omringdijk.
+MORFOLOGIK_RULE_NL_NL | Westfriese | Over welk venster uit de Canon van de Noord-Hollandse archeologie gaat dit? Rond 1000 begon de aanleg van de Westfriese Omringdijk.
 MORFOLOGIK_RULE_NL_NL | Westfriese | Rond het jaar 700 kon je nog over land van Huisduinen naar Vlieland lopen. Vanaf de achtste eeuw begonnen mensen vanuit Texel, Wieringen en de duinen het veen t
+MORFOLOGIK_RULE_NL_NL | Westfriese | Tussen 1000 en 1200 werd bijna al het veen ontgonnen. Daardoor zakte de bodem, verdwenen stukken land in het water en werden Texel en Wieringen eilanden. Rond 1
 MORFOLOGIK_RULE_NL_NL | Westfriese | Vanaf de dertiende eeuw verbonden de bewoners losse dijken tot één grote ring om West-Friesland: de Westfriese Omringdijk. Hij is 126 kilometer lang en loopt la
 MORFOLOGIK_RULE_NL_NL | Westfriese | Westfriese Omringdijk
 MORFOLOGIK_RULE_NL_NL | Westfriezen | Canon van West-Friesland: Nieuwe Westfriezen
@@ -1779,6 +1783,7 @@ NL_MULTITOKEN_SPELLING_TWO | Buena Bista | Instituto Buena Bista
 NL_MULTITOKEN_SPELLING_TWO | Buena Bista | Van de eerste bewoners zijn alleen rotstekeningen bewaard. De eerste bekende kunstenaars werkten in de negentiende eeuw. In de twintigste eeuw waren er schilder
 NL_MULTITOKEN_SPELLING_TWO | Hendrick Goltzius | Nadat Antwerpen in 1585 door de Spanjaarden was ingenomen, vluchtten veel protestanten naar het noorden. Het aantal inwoners van Haarlem werd in korte tijd drie
 NL_MULTITOKEN_SPELLING_TWO | John Godden | Op Curaçao werden vooral zout en fosfaat gewonnen. Zout kwam uit zoutpannen bij binnenbaaien, zoals bij Sint Marie en Santa Martha. In 1871 vond John Godden een
+NL_MULTITOKEN_SPELLING_TWO | Noord-Hollandsch Kanaal | In de negentiende eeuw veranderde de industriële revolutie het land. Stadswallen werden gesloopt en de steden groeiden. Amsterdam kreeg het Noord-Hollandsch Kan
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Canon van de stad Utrecht: Industrie langs de Vaartse Rijn
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Drie zinnen over het venster Industrie langs de Vaartse Rijn. Eén zin klopt niet.
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Industrie langs de Vaartse Rijn
