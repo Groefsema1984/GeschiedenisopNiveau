@@ -245,6 +245,9 @@ MORFOLOGIK_RULE_NL_NL | Bertken | Bertken werd rond 1426 geboren als buitenechte
 MORFOLOGIK_RULE_NL_NL | Beschryvinghe | Canon van Culemborg: Historische Beschryvinghe van Culemborg
 MORFOLOGIK_RULE_NL_NL | Beschryvinghe | Drie zinnen over het venster Historische Beschryvinghe van Culemborg. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Beschryvinghe | Historische Beschryvinghe van Culemborg
+MORFOLOGIK_RULE_NL_NL | Betuwsche | Betuwsche Stoomtramweg Maatschappij
+MORFOLOGIK_RULE_NL_NL | Betuwsche | Canon van Lingewaard: Betuwsche Stoomtramweg Maatschappij
+MORFOLOGIK_RULE_NL_NL | Betuwsche | Drie zinnen over het venster Betuwsche Stoomtramweg Maatschappij. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Beulake | Beulake in de golven verdwenen
 MORFOLOGIK_RULE_NL_NL | Beulake | Canon van Overijssel: Beulake in de golven verdwenen
 MORFOLOGIK_RULE_NL_NL | Beulake | Drie zinnen over het venster Beulake in de golven verdwenen. Eén zin klopt niet.
@@ -522,6 +525,7 @@ MORFOLOGIK_RULE_NL_NL | Ermelosche | Hoeveel grafheuvels liggen er op de Ermelos
 MORFOLOGIK_RULE_NL_NL | Ermelosche | Op de Ermelosche Heide ligt een aarden wal die ruim 9 hectare omsluit. Het is een Romeins marskamp, waar een legeronderdeel waarschijnlijk één nacht verbleef, r
 MORFOLOGIK_RULE_NL_NL | Ermgard | De eerste graaf die zich ‘van Gelre’ noemde, was Gerard de Lange. Hij overleed in 1129. Volgens een oude kroniek kwam zijn familie uit Vlaanderen. In de twaalfd
 MORFOLOGIK_RULE_NL_NL | Esaias | In de zestiende eeuw volgden sommige Rotterdammers een nieuw geloof: dat van de wederdopers. Zij doopten alleen volwassenen. Het geloof was verboden en vanaf 15
+MORFOLOGIK_RULE_NL_NL | Essenpas | Na de Tweede Wereldoorlog was er een groot tekort aan woningen. Ook omdat gezinnen kleiner werden en ouderen langer zelfstandig woonden, was er steeds meer vraa
 MORFOLOGIK_RULE_NL_NL | Esserheem | Veenhuizen begon als kolonie van de Maatschappij van Weldadigheid, waar arme mensen werden opgevangen. Ze moesten er werken op het land. De Maatschappij had te 
 MORFOLOGIK_RULE_NL_NL | Esvelderbeek | In de ijzertijd was de Gelderse Vallei nat en drassig. Boeren woonden daarom op droge zandruggen, bijvoorbeeld langs de Esvelderbeek bij Harselaar. Daar vonden 
 MORFOLOGIK_RULE_NL_NL | Etstoel | Boeren spreken recht in de Etstoel (1450).
@@ -850,6 +854,8 @@ MORFOLOGIK_RULE_NL_NL | Hohowart | In 772 schonk graaf Hohowart twee boerderijen
 MORFOLOGIK_RULE_NL_NL | Holdeurn | Bij de Holdeurn bakte men dakpannen.
 MORFOLOGIK_RULE_NL_NL | Holdeurn | In het latere Nijmegen bouwden de Romeinen een grote legerplaats om de noordgrens van hun rijk te bewaken. Ruim vierhonderd jaar waren er Romeinen in de streek.
 MORFOLOGIK_RULE_NL_NL | Holdeurn | Wat werd er bij de Holdeurn gebakken?
+MORFOLOGIK_RULE_NL_NL | Holenoever | De Holenoever
+MORFOLOGIK_RULE_NL_NL | Holenoever | Vanaf 1850 werd op de rivieren op zalm gevist met zegennetten: netten zo lang als de rivier breed was, met stenen onderaan en kurk bovenaan. De zalm zwom tegen 
 MORFOLOGIK_RULE_NL_NL | Hollandsche | In 1750 kocht graaf Albert Dominicus van Limburg Stirum het landhuis Vriesenlust in het Hollandsche Veld. Daar werd in 1758 zijn zoon Leopold geboren. Leopold k
 MORFOLOGIK_RULE_NL_NL | Hollandsche | Na 1850 kwam de stoommachine naar Waterland. In Wormer groeide de papierfabriek van Van Gelder Zonen uit tot een groot bedrijf: in 1889 draaiden er acht stoomma
 MORFOLOGIK_RULE_NL_NL | Holy | Heemstede ontstond als een dorp met akkers op de strandwal, die geest werd genoemd. Op een kaart uit 1622 staan nog de Grote en Kleine Geest. In 1245 gaf graaf 
@@ -1097,6 +1103,7 @@ MORFOLOGIK_RULE_NL_NL | Liudger | Welke koning stuurde Liudger naar Groningen?
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Canon van Rotterdam: Lloydkade
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Drie zinnen over het venster Lloydkade. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Loodsmansduin | Vanaf het begin van de zeventiende eeuw moesten schepen bij Texel een loods aan boord nemen. Rond 1780 stonden er op Texel meer dan 250 loodsen ingeschreven, en
+MORFOLOGIK_RULE_NL_NL | Loovelden | Na de Tweede Wereldoorlog was er een groot tekort aan woningen. Ook omdat gezinnen kleiner werden en ouderen langer zelfstandig woonden, was er steeds meer vraa
 MORFOLOGIK_RULE_NL_NL | Lozenoord | Fokko Kortlang (1856-1927) was architect toen hij in 1890 de eerste directeur werd van 's Heeren Loo, een instelling voor mensen met een verstandelijke beperkin
 MORFOLOGIK_RULE_NL_NL | Lozenoord | Naast Veldwijk en 's Heeren Loo kwamen er in de twintigste eeuw nieuwe instellingen. Groot-Emaus begon in 1907 en helpt nog steeds jongeren met een lichte verst
 MORFOLOGIK_RULE_NL_NL | Ludger | De Gelderse canon: Werenfried en Ludger
@@ -1493,13 +1500,18 @@ MORFOLOGIK_RULE_NL_NL | Palmbosch | Canon van Ermelo: Palmbosch
 MORFOLOGIK_RULE_NL_NL | Palmbosch | De boerderij Palmbosch in buurtschap Horst gaf haar naam aan het gebied. Rond 1920 liep de Zeeweg naar de Zuiderzee. Aan het eind lag een aanlegsteiger, waar sc
 MORFOLOGIK_RULE_NL_NL | Palmbosch | Drie zinnen over het venster Palmbosch. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Palmbosch | Over welk venster uit de Canon van Ermelo gaat dit? Palmbosch was een boerderij.
+MORFOLOGIK_RULE_NL_NL | Pannerdensch | Canon van Lingewaard: Pannerdensch kanaal
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | De Gelderse canon: Het Pannerdensch Kanaal
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | Drie zinnen over het venster Het Pannerdensch Kanaal. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Pannerdensch | Drie zinnen over het venster Pannerdensch kanaal. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Pannerdensch | Fort Pannerden werd tussen 1869 en 1871 gebouwd op de dam bij de splitsing van Waal en Pannerdensch Kanaal. Het moest voorkomen dat een vijand de Rijn afdamde, 
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal wordt gegraven (1707).
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal wordt gegraven (1707). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | Het Pannerdensch Kanaal wordt gegraven.
 MORFOLOGIK_RULE_NL_NL | Pannerdensch | In de zeventiende eeuw splitste de Rijn zich bij het grensfort Schenkenschans. Het meeste water stroomde de Waal in. De Nederrijn en de IJssel verzandden. Dat w
+MORFOLOGIK_RULE_NL_NL | Pannerdensch | Pannerdensch kanaal
+MORFOLOGIK_RULE_NL_NL | Pannerdensch | Waarom is het Pannerdensch Kanaal nu nog belangrijk?
 MORFOLOGIK_RULE_NL_NL | Papeloze | Bij Jimmingveen en Waterveen, in de buurt van Oosterhesselen, zijn werktuigen gevonden van rendierjagers die hier meer dan 13.000 jaar geleden rondtrokken. Ruim
 MORFOLOGIK_RULE_NL_NL | Papeloze | De Papeloze kerk
 MORFOLOGIK_RULE_NL_NL | Papeloze | Eén hunebed heet de Papeloze kerk.
@@ -1587,6 +1599,7 @@ MORFOLOGIK_RULE_NL_NL | Punda | Hoe heet de kade in Punda met de bekende gekleur
 MORFOLOGIK_RULE_NL_NL | Punda | Na de Britse bezetting kwamen er in Otrobanda en Punda scholen van de overheid. Kinderen van tot slaaf gemaakten mochten tot 1857 niet naar school. Vanaf 1842 s
 MORFOLOGIK_RULE_NL_NL | Punda | Wat gebeurde er in Punda en Otrobanda?
 MORFOLOGIK_RULE_NL_NL | Quellinus | In 1648, het jaar van de Vrede van Münster, begon de bouw van een nieuw stadhuis op de Dam. Architect Jacob van Campen ontwierp het in klassieke stijl, en beeld
+MORFOLOGIK_RULE_NL_NL | Quietus | De Romeinen kozen de Rijn als noordgrens van hun rijk. Langs de zuidoever legden ze forten en een weg aan: de Limes. Die weg stond in verbinding met Nijmegen, w
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod verwoestte mijn kerk.
 MORFOLOGIK_RULE_NL_NL | Radbod | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
@@ -1639,6 +1652,7 @@ MORFOLOGIK_RULE_NL_NL | Riffort | In 1887 werd Curaçao via een Franse kabel aan
 MORFOLOGIK_RULE_NL_NL | Riffort | Op het Riffort
 MORFOLOGIK_RULE_NL_NL | Rijkswald | Later heette het bos Rijkswald.
 MORFOLOGIK_RULE_NL_NL | Rijkswald | Na het einde van het West-Romeinse Rijk woonden er nog maar weinig mensen in de streek. Het bos groeide uit tot een enorm woud, van Nijmegen tot voorbij Kleef: 
+MORFOLOGIK_RULE_NL_NL | Rijnarm | In 2000 vond een lid van de historische kring van Huissen een bijna complete bronzen kokerbijl. Hij lag zo'n twee meter diep in een poel. Onderzoekers schatten 
 MORFOLOGIK_RULE_NL_NL | Rijnverlegging | Canon van Arnhem: Rijnverlegging
 MORFOLOGIK_RULE_NL_NL | Rijnverlegging | Drie zinnen over het venster Rijnverlegging. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Rimen | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
@@ -1655,6 +1669,7 @@ MORFOLOGIK_RULE_NL_NL | Rolduc | Daar ontstond de abdij Rolduc.
 MORFOLOGIK_RULE_NL_NL | Rolduc | Tussen ongeveer 1000 en 1300 werden in Limburg veel bossen en woeste gronden ontgonnen. Zo kwam er meer akkerland, en er ontstond een netwerk van dorpen en sted
 MORFOLOGIK_RULE_NL_NL | Rorik | Bij Westerklief op Wieringen zijn twee Vikingschatten gevonden. De eerste, uit 1996, is de grootste Vikingschat van Nederland: in een aardewerken potje zaten ar
 MORFOLOGIK_RULE_NL_NL | Rorik | Mijn eigenaren hoorden misschien bij de Viking Rorik.
+MORFOLOGIK_RULE_NL_NL | Rorik | Na de dood van Karel de Grote werd zijn rijk zwakker. Tussen 800 en 1000 plunderden Noormannen uit Scandinavië de streken langs de rivieren. In 847 verwoestten 
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Canon van Rotterdam: Rotterdamgevoel
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Drie zinnen over het venster Rotterdamgevoel. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Rotterdam is altijd gebouwd door nieuwkomers. Rond 1900 kwamen veel mensen uit Zeeland en Brabant in de haven werken. Ze woonden op Zuid. Later kwamen er Kaapve
@@ -1808,6 +1823,7 @@ MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Canon van ’s-Hertogenbosch: Het Stuergh
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Drie zinnen over het venster Het Stuerghewalt. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Het Stuerghewalt
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | In de zestiende eeuw voerde Den Bosch oorlog met het hertogdom Gelre. In 1511 maakte de smid Jan Fick uit Keulen een enorm ijzeren kanon voor de stad: het Stuer
+MORFOLOGIK_RULE_NL_NL | Stuitbos | Na de Tweede Wereldoorlog was er een groot tekort aan woningen. Ook omdat gezinnen kleiner werden en ouderen langer zelfstandig woonden, was er steeds meer vraa
 MORFOLOGIK_RULE_NL_NL | Suthwalda | Canon van Zuidwolde: Suthwalda op de kaart
 MORFOLOGIK_RULE_NL_NL | Suthwalda | Drie zinnen over het venster Suthwalda op de kaart. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Suthwalda | Suthwalda op de kaart
@@ -1888,6 +1904,7 @@ MORFOLOGIK_RULE_NL_NL | Ullerberg | Canon van Ermelo: Landgoed Ullerberg
 MORFOLOGIK_RULE_NL_NL | Ullerberg | Drie zinnen over het venster Landgoed Ullerberg. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Ullerberg | Landgoed Ullerberg
 MORFOLOGIK_RULE_NL_NL | Ullerberg | Landgoed Ullerberg in de Leuvenumse bossen kreeg in 1910 zijn naam. Vanaf 1911 werd er een landhuis gebouwd. Na een faillissement kwam het landgoed in 1920 in h
+MORFOLOGIK_RULE_NL_NL | Ulpius | De Romeinen kozen de Rijn als noordgrens van hun rijk. Langs de zuidoever legden ze forten en een weg aan: de Limes. Die weg stond in verbinding met Nijmegen, w
 MORFOLOGIK_RULE_NL_NL | Umme | Canon van Groesbeek: Umme!
 MORFOLOGIK_RULE_NL_NL | Umme | Drie zinnen over het venster Umme!. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Umme | Over welk venster uit de Canon van Groesbeek gaat dit? Umme is een typisch Groesbeeks woordje.
@@ -2346,6 +2363,7 @@ MORFOLOGIK_RULE_NL_NL | ma-nen | Klinkt de klank lang aan het eind van een klank
 MORFOLOGIK_RULE_NL_NL | magistraatsleden | Canon van Hattem: In Hattem geen magistraatsleden vervangen
 MORFOLOGIK_RULE_NL_NL | magistraatsleden | Drie zinnen over het venster In Hattem geen magistraatsleden vervangen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | magistraatsleden | In Hattem geen magistraatsleden vervangen
+MORFOLOGIK_RULE_NL_NL | mairies | De Fransen maakten mairies.
 MORFOLOGIK_RULE_NL_NL | maishi | Er groeide vooral sorghum, maishi chikí.
 MORFOLOGIK_RULE_NL_NL | maishi | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
 MORFOLOGIK_RULE_NL_NL | maishi | Sorghum (maishi chikí)
@@ -2610,6 +2628,7 @@ MORFOLOGIK_RULE_NL_NL | winsken | Fryske Kanon: Naar het ‘lân fan dream en wi
 MORFOLOGIK_RULE_NL_NL | winsken | Naar het ‘lân fan dream en winsken’
 MORFOLOGIK_RULE_NL_NL | witpapiermolen | Kort na 1600 kwam de eerste papiermolen in de Zaanstreek. Eind 17e eeuw waren er al 36. Papier werd gemaakt van lompen en oude zeilen. Die werden fijngemalen in
 MORFOLOGIK_RULE_NL_NL | woordsoortenspel | Speel een woordsoortenspel: noem drie dingen (zelfstandige naamwoorden), drie dingen die je doet (werkwoorden).
+MORFOLOGIK_RULE_NL_NL | zegennetten | Vanaf 1850 werd op de rivieren op zalm gevist met zegennetten: netten zo lang als de rivier breed was, met stenen onderaan en kurk bovenaan. De zalm zwom tegen 
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
@@ -2674,6 +2693,9 @@ NL_CHECKCASE_MOEDER | Moeder | In welk jaar kwam de Zoete Moeder terug naar de S
 NL_CHECKCASE_MOEDER | Moeder | Na de verovering van 1629 werd het beeld van de Zoete Moeder in het geheim naar België gesmokkeld. Daar bleef het meer dan tweehonderd jaar. In 1853 kreeg Den B
 NL_CHECKCASE_MOEDER | Moeder | Rond 1220 stond er een kerk in romaanse stijl. In 1350 begon de bouw van de gotische Sint-Jan. Dat duurde zo’n 150 jaar. Rond 1380 werd een houten Mariabeeld ge
 NL_CHECKCASE_MOEDER | Moeder | Wat is de Zoete Moeder?
+NL_CHECKCASE_TACHTIGJARIGE_OORLOG | Tachtigjarige oorlog | Canon van Lingewaard: Tachtigjarige oorlog
+NL_CHECKCASE_TACHTIGJARIGE_OORLOG | Tachtigjarige oorlog | Drie zinnen over het venster Tachtigjarige oorlog. Eén zin klopt niet.
+NL_CHECKCASE_TACHTIGJARIGE_OORLOG | Tachtigjarige oorlog | Tachtigjarige oorlog
 NL_CHECKCASE_TANTE | Tante | In de jaren vijftig en zestig werden Amsterdammers steeds trotser op hun stad, vooral in de Jordaan, de bekendste volkswijk. De gemeente wilde de oude huizen ee
 NL_CHECKCASE_VAL_VAN_ANTWERPEN | val van Antwerpen | Na de val van Antwerpen in oktober 1914 vluchtten ongeveer een miljoen Belgen naar Nederland. De regering bouwde vluchtoorden voor wie geen geld had, onder meer
 NL_CHECKCASE_VAN_DALE | van Dale | De Zeeuwse Canon: Johan Hendrik van Dale
