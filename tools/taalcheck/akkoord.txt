@@ -223,6 +223,7 @@ MORFOLOGIK_RULE_NL_NL | Benningh | Wat liet Jan Benningh bouwen?
 MORFOLOGIK_RULE_NL_NL | Bentheim | In 1843 en 1844 verscheen een boek over Drenthe, bedoeld om de rest van Nederland een ander beeld te geven dan alleen armoede. Het werd in verband gebracht met 
 MORFOLOGIK_RULE_NL_NL | Bentheim | Johan Picardt werd in 1600 geboren in Bentheim, net over de grens. Hij werd dominee, en mocht zich ook arts noemen. Omdat hij in Holland niet allebei mocht zijn
 MORFOLOGIK_RULE_NL_NL | Bentinckslaan | Vanaf de jaren vijftig kwamen Indische Nederlanders naar Hoogeveen. In 1962 volgde een grotere groep Molukkers, die eerst in opvangkampen hadden gewoond, zoals 
+MORFOLOGIK_RULE_NL_NL | Bergsham | Rond vierduizend jaar geleden begroeven de boeren op de Veluwe hun doden onder grafheuvels. Op de Bergsham bij Garderen, op het Sol en langs de Houtbeek liggen 
 MORFOLOGIK_RULE_NL_NL | Bertken | Bertken werd rond 1426 geboren als buitenechtelijke dochter van een hoge geestelijke. Ze kreeg een goede opleiding, wat bijzonder was voor een meisje. Rond 1457
 MORFOLOGIK_RULE_NL_NL | Beulake | Beulake in de golven verdwenen
 MORFOLOGIK_RULE_NL_NL | Beulake | Canon van Overijssel: Beulake in de golven verdwenen
@@ -460,6 +461,7 @@ MORFOLOGIK_RULE_NL_NL | Ergilio | Ergilio Hato
 MORFOLOGIK_RULE_NL_NL | Ermgard | De eerste graaf die zich ‘van Gelre’ noemde, was Gerard de Lange. Hij overleed in 1129. Volgens een oude kroniek kwam zijn familie uit Vlaanderen. In de twaalfd
 MORFOLOGIK_RULE_NL_NL | Esaias | In de zestiende eeuw volgden sommige Rotterdammers een nieuw geloof: dat van de wederdopers. Zij doopten alleen volwassenen. Het geloof was verboden en vanaf 15
 MORFOLOGIK_RULE_NL_NL | Esserheem | Veenhuizen begon als kolonie van de Maatschappij van Weldadigheid, waar arme mensen werden opgevangen. Ze moesten er werken op het land. De Maatschappij had te 
+MORFOLOGIK_RULE_NL_NL | Esvelderbeek | In de ijzertijd was de Gelderse Vallei nat en drassig. Boeren woonden daarom op droge zandruggen, bijvoorbeeld langs de Esvelderbeek bij Harselaar. Daar vonden 
 MORFOLOGIK_RULE_NL_NL | Etstoel | Boeren spreken recht in de Etstoel (1450).
 MORFOLOGIK_RULE_NL_NL | Etstoel | Boeren spreken recht in de Etstoel (1450). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Etstoel | Boeren spreken recht in de Etstoel.
@@ -836,6 +838,7 @@ MORFOLOGIK_RULE_NL_NL | Kneppelfreed | Over welk venster uit de Canon van Leeuwa
 MORFOLOGIK_RULE_NL_NL | Kneppelfreed | Wat betekent Kneppelfreed in het Nederlands?
 MORFOLOGIK_RULE_NL_NL | Koeienkerk | Na de Hervorming waren katholieke diensten verboden. Vanaf 1583 woonden tussen ’t Veld en Zijdewind ongeveer tien klopjes en twee begijnen bij een meertje. Klop
 MORFOLOGIK_RULE_NL_NL | Kolhornerdiep | De Zijpe viel in 1597 droog en de Wieringerwaard in 1610, maar het slik bij Kolhorn bleef nog lang buitendijks. In de herfst van 1844 begon de bouw van een schu
+MORFOLOGIK_RULE_NL_NL | Kootkazerne | Tussen 1941 en 1943 legden de Duitsers tussen Garderen en Stroe een grote opslagplaats voor munitie aan, met bunkers verstopt in de bossen. Kort voor de bevrijd
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurreservaat (1908).
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurreservaat (1908). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurreservaat.
@@ -940,6 +943,8 @@ MORFOLOGIK_RULE_NL_NL | Maliebaanstation | In december 1843 reed de eerste trein
 MORFOLOGIK_RULE_NL_NL | Malorix | Aan het begin van onze jaartelling bouwden de Romeinen bij Velsen een fort aan het Oer-IJ: Castellum Flevum. De Friezen moesten belasting betalen in de vorm van
 MORFOLOGIK_RULE_NL_NL | Malorix | De Friese leiders Malorix en Verritus
 MORFOLOGIK_RULE_NL_NL | Malorix | In 1888 vonden arbeiders in Bitgum een steen met een Latijnse tekst. Vissers die voor de Romeinen werkten, hadden hem gemaakt voor de godin Hludana. De Romeinen
+MORFOLOGIK_RULE_NL_NL | Maluku | In De Lors staat Rumah Maluku.
+MORFOLOGIK_RULE_NL_NL | Maluku | Molukse soldaten hadden in het Nederlandse leger in Indië gediend. Toen Indonesië onafhankelijk werd, konden velen niet terug naar huis. In 1951 kwamen zij met 
 MORFOLOGIK_RULE_NL_NL | Mandelanden | Zo'n 150.000 jaar geleden lag Drenthe onder een ijslaag van wel een kilometer dik. Het ijs liet heuvels en dalen achter, zoals de Hondsrug. Op de kale toendra j
 MORFOLOGIK_RULE_NL_NL | Manpad | Amsterdamse kooplieden kochten langs de Herenweg en de Glip boerderijen en maakten er buitenplaatsen van. In Heemstede en Bennebroek lagen er ooit ongeveer dert
 MORFOLOGIK_RULE_NL_NL | Manpad | De Hartekamp en Huis te Manpad bestaan nog.
@@ -1069,6 +1074,7 @@ MORFOLOGIK_RULE_NL_NL | Molukkerkamp | Molukkerkamp in Westkapelle
 MORFOLOGIK_RULE_NL_NL | Monulfus | Bisschop Monulfus
 MORFOLOGIK_RULE_NL_NL | Monulfus | Volgens oude verhalen was Servatius in de vierde eeuw bisschop van Tongeren en vertrok hij naar Maastricht. Hij werd begraven op een oud Romeins grafveld buiten
 MORFOLOGIK_RULE_NL_NL | Muiderpoort | Amsterdam was eeuwenlang een belangrijke stad voor Joden. In 1940 woonden er ongeveer 80.000. Na de Duitse inval moesten Joden zich laten registreren en kwamen 
+MORFOLOGIK_RULE_NL_NL | Mulderkazerne | Tussen 1941 en 1943 legden de Duitsers tussen Garderen en Stroe een grote opslagplaats voor munitie aan, met bunkers verstopt in de bossen. Kort voor de bevrijd
 MORFOLOGIK_RULE_NL_NL | Murmellius | Canon van Alkmaar: De school van Murmellius
 MORFOLOGIK_RULE_NL_NL | Murmellius | De geleerde Murmellius wordt rector van de Latijnse school in Alkmaar (1513).
 MORFOLOGIK_RULE_NL_NL | Murmellius | De geleerde Murmellius wordt rector van de Latijnse school in Alkmaar (1513). Typ de naam of het nummer van het tijdvak.
@@ -1079,6 +1085,10 @@ MORFOLOGIK_RULE_NL_NL | Murmellius | Hoe heet het bekende schoolboek van Murmell
 MORFOLOGIK_RULE_NL_NL | Murmellius | In 1513 kwam de geleerde Johannes Murmellius uit Münster naar Alkmaar om rector te worden van de Latijnse school. Hij was een humanist: hij vond dat leerlingen 
 MORFOLOGIK_RULE_NL_NL | Murmellius | Johannes Murmellius
 MORFOLOGIK_RULE_NL_NL | Murmellius | Waarom vertrok Murmellius in 1517?
+MORFOLOGIK_RULE_NL_NL | Nairac | Aan het eind van de laatste ijstijd trokken kleine groepen rendierjagers door het gebied. Ze sloegen hun kamp op langs de Houtbeek en sliepen in tenten van huid
+MORFOLOGIK_RULE_NL_NL | Nairac | Burgemeester Nairac haalde de vereniging in 1845 terug.
+MORFOLOGIK_RULE_NL_NL | Nairac | De Maatschappij tot Nut van 't Algemeen werd in 1784 opgericht. De leden wilden dat gewone mensen beter onderwijs kregen, goedkope boeken konden lezen en betere
+MORFOLOGIK_RULE_NL_NL | Nairac | Rond vierduizend jaar geleden begroeven de boeren op de Veluwe hun doden onder grafheuvels. Op de Bergsham bij Garderen, op het Sol en langs de Houtbeek liggen 
 MORFOLOGIK_RULE_NL_NL | Nanzi | Tot slaaf gemaakten verzetten zich op veel manieren: ziek doen, werk weigeren, dingen kapotmaken of weglopen. Er waren ook opstanden, zoals in 1716 en in 1750 o
 MORFOLOGIK_RULE_NL_NL | Nassau's | Camminga's en Nassau's
 MORFOLOGIK_RULE_NL_NL | Nassau's | Canon van Ameland: Camminga's en Nassau's
@@ -1098,6 +1108,7 @@ MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Drie zinnen over het venster Nehalenn
 MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Nehalenniatempel Colijnsplaat
 MORFOLOGIK_RULE_NL_NL | Nellefabriek | Van Nellefabriek
 MORFOLOGIK_RULE_NL_NL | Nieuwestad | Vanaf de zeventiende eeuw trokken Duitse handelaren door Friesland. Ze verkochten vooral textiel, zoals linnen, en kregen daarom de bijnaam lapkepoepen. In de n
+MORFOLOGIK_RULE_NL_NL | Nievelt | In 1852 liet baron Van Zuylen van Nievelt het buitenhuis De Schaffelaar bouwen. Het lijkt op een kasteel uit de middeleeuwen, met torentjes en spitse ramen. Het
 MORFOLOGIK_RULE_NL_NL | Niewindt | Bisschop Niewindt
 MORFOLOGIK_RULE_NL_NL | Niewindt | Na 1634 kwamen er overal op het eiland plantages. Daar woonden tot slaaf gemaakten in kleine huisjes van leem en maïsstengels. Na de afschaffing van de slaverni
 MORFOLOGIK_RULE_NL_NL | Nolderveld | Lange tijd liepen er schapen op de heide. Hun mest werd met heideplaggen gemengd om de akkers vruchtbaar te houden. Aan het eind van de negentiende eeuw kwam ku
@@ -1421,6 +1432,8 @@ MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Drie zinnen over het venster Rotterdam
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Rotterdam is altijd gebouwd door nieuwkomers. Rond 1900 kwamen veel mensen uit Zeeland en Brabant in de haven werken. Ze woonden op Zuid. Later kwamen er Kaapve
 MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Ik begon in 1868 een eigen blad: De Rotterdamsche Lantaren.
 MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Volgens de grondwet van 1848 mochten alleen mannen stemmen die genoeg belasting betaalden. Schoolmeester Goose van der Voo vond dat alle mannen en vrouwen moest
+MORFOLOGIK_RULE_NL_NL | Rumah | In De Lors staat Rumah Maluku.
+MORFOLOGIK_RULE_NL_NL | Rumah | Molukse soldaten hadden in het Nederlandse leger in Indië gediend. Toen Indonesië onafhankelijk werd, konden velen niet terug naar huis. In 1951 kwamen zij met 
 MORFOLOGIK_RULE_NL_NL | Ruytenburgh | In de veertiende eeuw liet graaf Willem V een Mariakapel bouwen op de plek van het huidige Wilhelminaplein. Bij het beleg van Haarlem in 1573 werd de kapel verw
 MORFOLOGIK_RULE_NL_NL | Sabelspoort | Alleen de Sabelspoort bleef staan.
 MORFOLOGIK_RULE_NL_NL | Sabelspoort | De Sabelspoort
@@ -1622,6 +1635,12 @@ MORFOLOGIK_RULE_NL_NL | Velserend | Natuurbad Velserend (1935).
 MORFOLOGIK_RULE_NL_NL | Velserend | Natuurbad Velserend (1935). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Velserend | Natuurbad Velserend.
 MORFOLOGIK_RULE_NL_NL | Velserend | Welke kampioen groeide op bij Velserend?
+MORFOLOGIK_RULE_NL_NL | Veluanus | Canon van Barneveld: Joannes Anastasius Veluanus
+MORFOLOGIK_RULE_NL_NL | Veluanus | Drie zinnen over het venster Joannes Anastasius Veluanus. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Veluanus | In de zestiende eeuw dachten steeds meer mensen anders over het geloof dan de katholieke kerk. Jan Gerritsz Versteghe, pastoor in Garderen, preekte kritisch ove
+MORFOLOGIK_RULE_NL_NL | Veluanus | Joannes Anastasius Veluanus
+MORFOLOGIK_RULE_NL_NL | Veluanus | Waar komt de naam Veluanus vandaan?
+MORFOLOGIK_RULE_NL_NL | Veluanus | Zijn schuilnaam was Veluanus, naar de Veluwe.
 MORFOLOGIK_RULE_NL_NL | Venendal | In 1967 ging aan de Hoofdstraat theater De Tamboer open. De naam verwijst naar de trommelslager, een oude Hoogeveense traditie. In 1997 werd het theater flink v
 MORFOLOGIK_RULE_NL_NL | Venendal | In het veen stonden huizen van hout en riet, en een brand was snel gebeurd. In 1647 besloot de compagnie vijftig brandemmers te bestellen, elk met de letters HV
 MORFOLOGIK_RULE_NL_NL | Venesluis | Canon van Hoogeveen: De eerste Molukkers in de Venesluis
@@ -1655,6 +1674,7 @@ MORFOLOGIK_RULE_NL_NL | Verschuir | Gijsbert Fontein Verschuir wordt burgemeeste
 MORFOLOGIK_RULE_NL_NL | Verschuir | Gijsbert Fontein Verschuir wordt burgemeester van Alkmaar.
 MORFOLOGIK_RULE_NL_NL | Verschuir | Hoe bestuurde Fontein Verschuir de stad?
 MORFOLOGIK_RULE_NL_NL | Verschuir | In welk jaar werd Fontein Verschuir burgemeester van Alkmaar?
+MORFOLOGIK_RULE_NL_NL | Versteghe | In de zestiende eeuw dachten steeds meer mensen anders over het geloof dan de katholieke kerk. Jan Gerritsz Versteghe, pastoor in Garderen, preekte kritisch ove
 MORFOLOGIK_RULE_NL_NL | Vetkopers | In 1487 waren er in Friesland twee groepen die elkaar bestreden: de Schieringers, met adel en kerk, en de Vetkopers, rijke burgers die meer macht wilden. Er gol
 MORFOLOGIK_RULE_NL_NL | Vetkopers | Schieringers en Vetkopers
 MORFOLOGIK_RULE_NL_NL | Viehoff | In 1909 organiseerde een sportbond een wandeltocht van vier dagen, naar een idee van luitenant C.D. Viehoff. Lopers moesten fit zijn, net als soldaten. In Gelde
@@ -1814,6 +1834,7 @@ MORFOLOGIK_RULE_NL_NL | Zeeuwsch | Drie zinnen over het venster Zeeuwsch Genoots
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | In 1769 werd in Vlissingen het Zeeuwsch Genootschap der Wetenschappen opgericht. De leden wilden samen kennis verzamelen en delen, zoals dat in de tijd van de V
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | Zeeuwsch Genootschap der Wetenschappen
 MORFOLOGIK_RULE_NL_NL | Zesmannen | Roermond kreeg in 1232 stadsrechten. De belangrijke papieren van de stad lagen in een stadskist met drie sloten. Elk slot had een eigen sleutel. Eén was voor he
+MORFOLOGIK_RULE_NL_NL | Zeumeren | Voorthuizen lag al vroeg aan een belangrijke route. Toen er een station kwam en later een spoorlijn tussen Ede en Nijkerk, konden mensen uit de stad er makkelij
 MORFOLOGIK_RULE_NL_NL | Zijpegebied | Canon van de Zijpe: De oostelijke en zuidelijke begrenzing van het Zijpegebied
 MORFOLOGIK_RULE_NL_NL | Zijpegebied | De oostelijke en zuidelijke begrenzing van het Zijpegebied
 MORFOLOGIK_RULE_NL_NL | Zijpegebied | Drie zinnen over het venster De oostelijke en zuidelijke begrenzing van het Zijpegebied. Eén zin klopt niet.
