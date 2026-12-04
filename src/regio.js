@@ -48,7 +48,7 @@ SCHERMEN.regio=function(p={}){
   const overig=r.vensters.filter(v=>!uitNrs.has(v.nr));
   return `${kop}<div class="wrap smal">
     <div class="kaart">${r.intro?`<p>${esc(r.intro)}</p>`:''}
-     ${r.uitgewerkt.length?`<p class="klein zacht">${af} van ${r.uitgewerkt.length} vensters beheerst.</p><button class="knop vol" onclick="startOefen({modus:'regio',regio:'${r.id}'})">Oefen mijn regio</button>`:`<p>Voor deze regio maken we de lessen nog. Je kunt de vensters wel al lezen op ${regioLink(r,0,'canonvannederland.nl')}.</p>`}
+     ${r.uitgewerkt.length?`<p class="klein zacht">${af} van ${r.uitgewerkt.length} vensters beheerst.</p><button class="knop vol" onclick="startOefen({modus:'regio',regio:'${r.id}'})">Oefen mijn regio</button>`:`<p>Voor deze regio maken we de lessen nog. Je kunt de vensters wel al lezen op ${regioLink(r,null,'canonvannederland.nl')}.</p>`}
      <p class="klein zacht" style="margin-top:12px">${school?'Je school heeft deze regio gekozen.':`<a href="#" onclick="go('regio',{kies:1});return false">Andere regio kiezen</a>`}</p></div>
     ${r.uitgewerkt.length?`<h2 class="sectie">Vensters met les en opdrachten (${r.uitgewerkt.length})</h2><div class="tlvensterlijst">${r.uitgewerkt.slice().sort((a,b)=>a.j-b.j).map(kaart).join('')}</div>`:''}
     ${overig.length?`<h2 class="sectie">Meer vensters uit deze canon</h2><div class="kaart"><ul class="regiolijst">${overig.map(v=>`<li><span class="zacht klein">${esc(v.periode)}</span> ${regioLink(r,v.nr,v.titel)}</li>`).join('')}</ul><p class="klein zacht">Deze vensters staan op ${esc(regioSite(r,overig[0].nr))}. Lessen en opdrachten volgen.</p></div>`:''}
@@ -106,7 +106,7 @@ SCHERMEN.regioDocent=function(p={}){
   if(!klas) return kop+`<div class="kaart"><p>Kies eerst een klas in het dashboard voor docenten. De regio stel je per klas in.</p></div></div>`;
   if(!r||p.kies) return kop+`<div class="kaart"><p>Kies de regiocanon die bij uw school past. Al uw leerlingen in ${esc(klas)} zien dan dezelfde regio. Er wordt niets over leerlingen opgeslagen.</p>${regioKiezerHtml('docent',inst.regio)}</div></div>`;
   return kop+`<div class="kaart"><p><b>${esc(r.naam)}</b> (${esc(r.provincie)}) · <a href="#" onclick="go('regioDocent',{kies:1});return false">andere regio</a></p>
-    ${r.uitgewerkt.length?`<p class="klein zacht">Per venster: een werkblad voor de leerlingen (niveau van ${esc(klas)}) en een lesbrief met het uitje en de antwoorden. De leerlingen oefenen in de app onder Mijn regio.</p>`:`<p>Voor deze regio maken we de lessen nog. De vensters staan op ${regioLink(r,0,'canonvannederland.nl')}.</p>`}</div>
+    ${r.uitgewerkt.length?`<p class="klein zacht">Per venster: een werkblad voor de leerlingen (niveau van ${esc(klas)}) en een lesbrief met het uitje en de antwoorden. De leerlingen oefenen in de app onder Mijn regio.</p>`:`<p>Voor deze regio maken we de lessen nog. De vensters staan op ${regioLink(r,null,'canonvannederland.nl')}.</p>`}</div>
     ${r.uitgewerkt.slice().sort((a,b)=>a.j-b.j).map(c=>`<div class="kaart rij"><div style="flex:1"><b>${esc(c.titel)}</b><br><small class="zacht">${esc(c.periode)} · uitje: ${esc(c.plek.naam)}</small></div>
       <button class="knop zacht klein" onclick="go('werkblad',{regio:'${r.id}',nr:${c.nr},lt:'${lt}',wie:'leerling'})">Werkblad</button><button class="knop zacht klein" onclick="go('werkblad',{regio:'${r.id}',nr:${c.nr},lt:'${lt}',wie:'docent'})">Lesbrief en uitje</button></div>`).join('')}</div>${VOET()}`;
 };
@@ -122,7 +122,7 @@ SCHERMEN.opstap=function(){
    <div class="wrap smal">
     <div class="kaart"><p>Kies een stad en de leeftijd van uw kind. Bij elke plek krijgt u een korte uitleg en vragen om samen te beantwoorden. Er zijn ook opdrachten om op de plek zelf te doen en een werkblad om te printen. U hebt geen account nodig en we bewaren niets over uw kind.</p>
      <h3 class="kaartkop">Stad</h3><div class="nivkeuze">${rs.map(x=>`<button class="${r&&x.id===r.id?'aan':''}" onclick="opstapStad('${x.id}')">${esc(x.kort||x.naam)}</button>`).join('')}</div>
-     <p class="klein zacht">Meer steden volgen. De regiocanons van heel Nederland staan op ${regioLink({pad:'/nl/regiocanons'},0,'canonvannederland.nl')}.</p>
+     <p class="klein zacht">Meer steden volgen. De regiocanons van heel Nederland staan op ${regioLink({pad:'/nl/regiocanons'},null,'canonvannederland.nl')}.</p>
      <h3 class="kaartkop">Leeftijd</h3>${leeftijdKeuze(lt,'opstapLeeftijd')}</div>
     ${r?`<h2 class="sectie">${esc(r.kort||r.naam)}: ${r.uitgewerkt.length} plekken</h2><p class="klein zacht">Van oud naar nieuw. Kies er een paar uit voor een middag.</p><div class="tlvensterlijst">${r.uitgewerkt.slice().sort((a,b)=>a.j-b.j).map(c=>{ const k=(o.af||{})[r.id+'.'+c.nr]||0, n=doeVoor(c,lt).length;
       return `<div class="tlvenster ${k>=n?'af':k?'bezig':'nog'}"><span class="vnr">${c.nr}</span><div><b>${esc(c.plek.naam)}</b><small>${esc(c.titel)} · ${esc(c.periode)}${k?` · ${Math.min(k,n)} van ${n} opdrachten`:''}</small><p>${esc(c.plek.waar)}</p></div><button class="knop zacht klein" onclick="go('opstapVenster',{regio:'${r.id}',nr:${c.nr}})">Open</button></div>` }).join('')}</div>`:''}

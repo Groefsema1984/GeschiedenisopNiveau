@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'e3de652864';
+const BOUW = '5f03aaa26c';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -1698,7 +1698,7 @@ const REGIOS = [], REGIO = {};
 PROVINCIES.forEach(([pid,pnaam,lijst])=>lijst.forEach(([naam,slug])=>{ const r={id:pid+'/'+slug,provincie:pnaam,naam,pad:`/nl/${pid}/${slug}`,vensters:[],uitgewerkt:[]}; REGIOS.push(r); REGIO[r.id]=r }));
 // Een venster heeft meestal het adres …/venster-<nr>; sommige canons gebruiken /nl/page/<nummer>/<naam>, dat staat dan in venster.url.
 // Een paar canons (zoals De Zeeuwse Canon) linken hun vensters naar een andere site; dan staat het volledige https-adres in venster.url
-const regioUrl = (r,nr) => { if(!nr) return CANON_SITE+r.pad; const v=(r.vensters||[]).find(v=>v.nr===nr); if(v&&/^https:\/\//.test(v.url||'')) return v.url; return CANON_SITE+(v&&v.url?v.url:r.pad+'/venster-'+nr) };
+const regioUrl = (r,nr) => { if(nr==null) return CANON_SITE+r.pad; const v=(r.vensters||[]).find(v=>v.nr===nr); if(v&&/^https:\/\//.test(v.url||'')) return v.url; return CANON_SITE+(v&&v.url?v.url:r.pad+'/venster-'+nr) };
 // regioSite: de naam van de site waar het venster staat (meestal canonvannederland.nl)
 const regioSite = (r,nr) => regioUrl(r,nr).replace(/^https:\/\/(www\.)?/,'').split('/')[0];
 // Leeftijdsgroepen voor de stadsopdrachten (ouders kiezen alleen een leeftijd, nooit een naam) en voor de klas (groep of klas)
@@ -29790,11 +29790,11 @@ R.uitgewerkt.push(
   doe:[['ab','Teken een kerk die eruitziet als een huis.'],['abc','Zoek in je dorp of stad naar verschillende soorten kerken.'],
        ['cd','Wat betekent gedogen?'],['de','Zoek uit wat doopsgezinden nu nog belangrijk vinden.'],['e','Waarom werden doopsgezinden vroeger tegengewerkt? Leg uit.']],
   klas:{voor:'Wat weet je over verschillende geloven?',na:'Bespreek samen: hoe gaan we om met mensen die iets anders geloven?'}},
-{nr:26,titel:'Veldwachtermoord in de gemeente Grootegast',periode:'1933',j:1929,g:'Een drama in Lucaswolde',tv:9,
-  kern:'hoe in 1929 vier veldwachters omkwamen toen ze in Lucaswolde iemand moesten ophalen, en hoe heel Nederland daarvan schrok',
+{nr:26,titel:'Veldwachtermoord in de gemeente Grootegast',periode:'1933',j:1929,g:'Een drama in Grootegast',tv:9,
+  kern:'hoe in 1929 vier veldwachters in de gemeente Grootegast omkwamen toen ze iemand moesten ophalen, en hoe heel Nederland daarvan schrok',
   hints:['Het gebeurde in januari 1929.','Een veldwachter was een politieagent op het platteland.','De dader kreeg een zware straf.'],
-  les:{jong:'Een veldwachter was een politieagent in een dorp. In 1929 gingen vier veldwachters naar een huis in Lucaswolde. Ze moesten iemand ophalen. Een man in het huis schoot op hen. Alle vier kwamen om. Heel Nederland schrok ervan. De man kreeg een zware straf.',
-       oud:'In januari 1929 gingen vier veldwachters naar een huis in Lucaswolde, in de gemeente Grootegast. Ze moesten een vrouw ophalen die niet bij de rechtbank was verschenen. De man die er woonde, schoot de vier veldwachters dood en stak zijn huis in brand. Daarna werd hij gearresteerd. De rechtbank in Groningen gaf hem levenslang. In hoger beroep werd dat twintig jaar. De begrafenis van de veldwachters was een gebeurtenis voor het hele land. In Grootegast herinnert een gedenkplaat aan hen.'},
+  les:{jong:'Een veldwachter was een politieagent in een dorp. In 1929 gingen vier veldwachters naar een huis in de gemeente Grootegast. Ze moesten iemand ophalen. Een man in het huis schoot op hen. Alle vier kwamen om. Heel Nederland schrok ervan. De man kreeg een zware straf.',
+       oud:'In januari 1929 gingen vier veldwachters naar een huis in de gemeente Grootegast. Ze moesten een vrouw ophalen die niet bij de rechtbank was verschenen. De man die er woonde, schoot de vier veldwachters dood en stak zijn huis in brand. Daarna werd hij gearresteerd. De rechtbank in Groningen gaf hem levenslang. In hoger beroep werd dat twintig jaar. De begrafenis van de veldwachters was een gebeurtenis voor het hele land. In Grootegast herinnert een gedenkplaat aan hen.'},
   vragen:['Wat was een veldwachter?|Een politieagent op het platteland|Een boer|Een soldaat|Een brandweerman',
           'In welk jaar gebeurde dit?|1929|1568|1813|2001',
           'Waarom gingen de veldwachters naar het huis?|Ze moesten iemand ophalen|Ze kwamen op visite|Ze brachten post|Ze kwamen helpen met de oogst',
@@ -36040,7 +36040,7 @@ SCHERMEN.regio=function(p={}){
   const overig=r.vensters.filter(v=>!uitNrs.has(v.nr));
   return `${kop}<div class="wrap smal">
     <div class="kaart">${r.intro?`<p>${esc(r.intro)}</p>`:''}
-     ${r.uitgewerkt.length?`<p class="klein zacht">${af} van ${r.uitgewerkt.length} vensters beheerst.</p><button class="knop vol" onclick="startOefen({modus:'regio',regio:'${r.id}'})">Oefen mijn regio</button>`:`<p>Voor deze regio maken we de lessen nog. Je kunt de vensters wel al lezen op ${regioLink(r,0,'canonvannederland.nl')}.</p>`}
+     ${r.uitgewerkt.length?`<p class="klein zacht">${af} van ${r.uitgewerkt.length} vensters beheerst.</p><button class="knop vol" onclick="startOefen({modus:'regio',regio:'${r.id}'})">Oefen mijn regio</button>`:`<p>Voor deze regio maken we de lessen nog. Je kunt de vensters wel al lezen op ${regioLink(r,null,'canonvannederland.nl')}.</p>`}
      <p class="klein zacht" style="margin-top:12px">${school?'Je school heeft deze regio gekozen.':`<a href="#" onclick="go('regio',{kies:1});return false">Andere regio kiezen</a>`}</p></div>
     ${r.uitgewerkt.length?`<h2 class="sectie">Vensters met les en opdrachten (${r.uitgewerkt.length})</h2><div class="tlvensterlijst">${r.uitgewerkt.slice().sort((a,b)=>a.j-b.j).map(kaart).join('')}</div>`:''}
     ${overig.length?`<h2 class="sectie">Meer vensters uit deze canon</h2><div class="kaart"><ul class="regiolijst">${overig.map(v=>`<li><span class="zacht klein">${esc(v.periode)}</span> ${regioLink(r,v.nr,v.titel)}</li>`).join('')}</ul><p class="klein zacht">Deze vensters staan op ${esc(regioSite(r,overig[0].nr))}. Lessen en opdrachten volgen.</p></div>`:''}
@@ -36098,7 +36098,7 @@ SCHERMEN.regioDocent=function(p={}){
   if(!klas) return kop+`<div class="kaart"><p>Kies eerst een klas in het dashboard voor docenten. De regio stel je per klas in.</p></div></div>`;
   if(!r||p.kies) return kop+`<div class="kaart"><p>Kies de regiocanon die bij uw school past. Al uw leerlingen in ${esc(klas)} zien dan dezelfde regio. Er wordt niets over leerlingen opgeslagen.</p>${regioKiezerHtml('docent',inst.regio)}</div></div>`;
   return kop+`<div class="kaart"><p><b>${esc(r.naam)}</b> (${esc(r.provincie)}) · <a href="#" onclick="go('regioDocent',{kies:1});return false">andere regio</a></p>
-    ${r.uitgewerkt.length?`<p class="klein zacht">Per venster: een werkblad voor de leerlingen (niveau van ${esc(klas)}) en een lesbrief met het uitje en de antwoorden. De leerlingen oefenen in de app onder Mijn regio.</p>`:`<p>Voor deze regio maken we de lessen nog. De vensters staan op ${regioLink(r,0,'canonvannederland.nl')}.</p>`}</div>
+    ${r.uitgewerkt.length?`<p class="klein zacht">Per venster: een werkblad voor de leerlingen (niveau van ${esc(klas)}) en een lesbrief met het uitje en de antwoorden. De leerlingen oefenen in de app onder Mijn regio.</p>`:`<p>Voor deze regio maken we de lessen nog. De vensters staan op ${regioLink(r,null,'canonvannederland.nl')}.</p>`}</div>
     ${r.uitgewerkt.slice().sort((a,b)=>a.j-b.j).map(c=>`<div class="kaart rij"><div style="flex:1"><b>${esc(c.titel)}</b><br><small class="zacht">${esc(c.periode)} · uitje: ${esc(c.plek.naam)}</small></div>
       <button class="knop zacht klein" onclick="go('werkblad',{regio:'${r.id}',nr:${c.nr},lt:'${lt}',wie:'leerling'})">Werkblad</button><button class="knop zacht klein" onclick="go('werkblad',{regio:'${r.id}',nr:${c.nr},lt:'${lt}',wie:'docent'})">Lesbrief en uitje</button></div>`).join('')}</div>${VOET()}`;
 };
@@ -36114,7 +36114,7 @@ SCHERMEN.opstap=function(){
    <div class="wrap smal">
     <div class="kaart"><p>Kies een stad en de leeftijd van uw kind. Bij elke plek krijgt u een korte uitleg en vragen om samen te beantwoorden. Er zijn ook opdrachten om op de plek zelf te doen en een werkblad om te printen. U hebt geen account nodig en we bewaren niets over uw kind.</p>
      <h3 class="kaartkop">Stad</h3><div class="nivkeuze">${rs.map(x=>`<button class="${r&&x.id===r.id?'aan':''}" onclick="opstapStad('${x.id}')">${esc(x.kort||x.naam)}</button>`).join('')}</div>
-     <p class="klein zacht">Meer steden volgen. De regiocanons van heel Nederland staan op ${regioLink({pad:'/nl/regiocanons'},0,'canonvannederland.nl')}.</p>
+     <p class="klein zacht">Meer steden volgen. De regiocanons van heel Nederland staan op ${regioLink({pad:'/nl/regiocanons'},null,'canonvannederland.nl')}.</p>
      <h3 class="kaartkop">Leeftijd</h3>${leeftijdKeuze(lt,'opstapLeeftijd')}</div>
     ${r?`<h2 class="sectie">${esc(r.kort||r.naam)}: ${r.uitgewerkt.length} plekken</h2><p class="klein zacht">Van oud naar nieuw. Kies er een paar uit voor een middag.</p><div class="tlvensterlijst">${r.uitgewerkt.slice().sort((a,b)=>a.j-b.j).map(c=>{ const k=(o.af||{})[r.id+'.'+c.nr]||0, n=doeVoor(c,lt).length;
       return `<div class="tlvenster ${k>=n?'af':k?'bezig':'nog'}"><span class="vnr">${c.nr}</span><div><b>${esc(c.plek.naam)}</b><small>${esc(c.titel)} · ${esc(c.periode)}${k?` · ${Math.min(k,n)} van ${n} opdrachten`:''}</small><p>${esc(c.plek.waar)}</p></div><button class="knop zacht klein" onclick="go('opstapVenster',{regio:'${r.id}',nr:${c.nr}})">Open</button></div>` }).join('')}</div>`:''}

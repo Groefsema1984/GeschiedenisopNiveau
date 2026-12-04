@@ -26,7 +26,7 @@ const REGIOS = [], REGIO = {};
 PROVINCIES.forEach(([pid,pnaam,lijst])=>lijst.forEach(([naam,slug])=>{ const r={id:pid+'/'+slug,provincie:pnaam,naam,pad:`/nl/${pid}/${slug}`,vensters:[],uitgewerkt:[]}; REGIOS.push(r); REGIO[r.id]=r }));
 // Een venster heeft meestal het adres …/venster-<nr>; sommige canons gebruiken /nl/page/<nummer>/<naam>, dat staat dan in venster.url.
 // Een paar canons (zoals De Zeeuwse Canon) linken hun vensters naar een andere site; dan staat het volledige https-adres in venster.url
-const regioUrl = (r,nr) => { if(!nr) return CANON_SITE+r.pad; const v=(r.vensters||[]).find(v=>v.nr===nr); if(v&&/^https:\/\//.test(v.url||'')) return v.url; return CANON_SITE+(v&&v.url?v.url:r.pad+'/venster-'+nr) };
+const regioUrl = (r,nr) => { if(nr==null) return CANON_SITE+r.pad; const v=(r.vensters||[]).find(v=>v.nr===nr); if(v&&/^https:\/\//.test(v.url||'')) return v.url; return CANON_SITE+(v&&v.url?v.url:r.pad+'/venster-'+nr) };
 // regioSite: de naam van de site waar het venster staat (meestal canonvannederland.nl)
 const regioSite = (r,nr) => regioUrl(r,nr).replace(/^https:\/\/(www\.)?/,'').split('/')[0];
 // Leeftijdsgroepen voor de stadsopdrachten (ouders kiezen alleen een leeftijd, nooit een naam) en voor de klas (groep of klas)
