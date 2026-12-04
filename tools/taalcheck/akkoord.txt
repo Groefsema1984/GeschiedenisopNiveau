@@ -410,6 +410,7 @@ MORFOLOGIK_RULE_NL_NL | Buria | Villa Buria in pago Testrebenti
 MORFOLOGIK_RULE_NL_NL | Buria | Villa Buria teruggevonden?
 MORFOLOGIK_RULE_NL_NL | Buria | Waarom kunnen archeologen niet zeker zeggen dat dit Villa Buria is?
 MORFOLOGIK_RULE_NL_NL | Burmaniahuis | Op 11 mei 1940 kwamen de eerste Duitse soldaten in Leeuwarden. In het begin leek er weinig te veranderen: kinderen gingen naar school en in 1941 werd zelfs een 
+MORFOLOGIK_RULE_NL_NL | Butterflies | Eind jaren vijftig zochten jongeren een eigen plek, zoals de oude boerderij 't Krotje, waar ze naar rock-'n-roll luisterden. Little Ritz and his Rocking Butterf
 MORFOLOGIK_RULE_NL_NL | Calluna | Na de splitsing groeide Ermelo snel. In 1975 kwam sportcomplex Calluna en daarna winkelcentrum De Enk. In 1978 werd een nieuw gemeentehuis gebouwd. Er was wonin
 MORFOLOGIK_RULE_NL_NL | Cammingha | Ameland was lange tijd een vrije heerlijkheid: het eiland viel niet onder Friesland, maar had een eigen heer. Eeuwenlang was dat de familie Cammingha, die in Ba
 MORFOLOGIK_RULE_NL_NL | Cammingha | De familie Cammingha woonde in Ballum.
@@ -600,6 +601,7 @@ MORFOLOGIK_RULE_NL_NL | Ekelenberg | Lange tijd liepen er schapen op de heide. H
 MORFOLOGIK_RULE_NL_NL | Ekelenberg | Over welk venster uit de Canon van Zuidwolde gaat dit? In 1898 vonden arbeiders een urn op de Ekelenberg.
 MORFOLOGIK_RULE_NL_NL | Emmabrug | Koningin Emmabrug
 MORFOLOGIK_RULE_NL_NL | Emmabrug | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
+MORFOLOGIK_RULE_NL_NL | Emmius | De universiteit van Groningen werd in 1614 opgericht. Ubbo Emmius was de eerste rector. Het eerste jaar waren er 82 studenten, en de voertaal was Latijn. Na een
 MORFOLOGIK_RULE_NL_NL | Emmius | In 1614 richtten de Staten van Stad en Lande een universiteit op. Ze wilden goed opgeleide dominees, artsen en bestuurders. De eerste rector was Ubbo Emmius, ee
 MORFOLOGIK_RULE_NL_NL | Emmius | Mijn eerste rector was Ubbo Emmius.
 MORFOLOGIK_RULE_NL_NL | Emmius | Ubbo Emmius
@@ -644,6 +646,7 @@ MORFOLOGIK_RULE_NL_NL | Etstoel | Van ongeveer 1400 tot 1800 had Drenthe een eig
 MORFOLOGIK_RULE_NL_NL | Everskamp | Ruurlo werd nooit een industriedorp, zoals Neede. Er waren wel klompenmakers, een boterfabriek en een houtzagerij. Vanaf de jaren zestig groeide de kleine indus
 MORFOLOGIK_RULE_NL_NL | Ewaldenkerk | De bekende architect Pierre Cuypers ontwierp de Ewaldenkerk in Druten. Om genoeg stenen te hebben, liet hij eerst een steenfabriek bouwen. Na de bouw ging die v
 MORFOLOGIK_RULE_NL_NL | Ewsum | Casper van Ewsum
+MORFOLOGIK_RULE_NL_NL | Ewsum | In de Ommelanden bestuurden hoofdelingen en jonkers zelf. Vanaf de zestiende eeuw bouwden ze hun steenhuizen om tot luxe borgen. Sommige borgheren verdienden ge
 MORFOLOGIK_RULE_NL_NL | Ewsum | In de veertiende eeuw was Ter Heyl een bezit van het klooster van Aduard, in Groningen. De monniken wonnen er klei en turf. Monniken die zich niet aan de regels
 MORFOLOGIK_RULE_NL_NL | Falieberg | In Zuidwolde wordt Zuidwest-Drents gesproken, een streektaal die bij het Nedersaksisch hoort. Een kenmerk is de e aan het begin van een voltooid deelwoord: in p
 MORFOLOGIK_RULE_NL_NL | Falieberg | Lange tijd liepen er schapen op de heide. Hun mest werd met heideplaggen gemengd om de akkers vruchtbaar te houden. Aan het eind van de negentiende eeuw kwam ku
@@ -697,6 +700,8 @@ MORFOLOGIK_RULE_NL_NL | Friesche | Friesche Adelaar
 MORFOLOGIK_RULE_NL_NL | Friesche | Hij kreeg de bijnaam Friesche Adelaar.
 MORFOLOGIK_RULE_NL_NL | Friesche | Wybrand de Geest werd in 1592 in Leeuwarden geboren als zoon van een glasschilder. Op zijn 21e liep hij naar Rome, waar hij oude Italiaanse schilderijen naboots
 MORFOLOGIK_RULE_NL_NL | Frija | Rond het begin van onze jaartelling woonden er Germaanse stammen in Noord-Holland. De Friezen waren de bekendste. Ze hielden vee, woonden verspreid en vereerden
+MORFOLOGIK_RULE_NL_NL | Frija | Rond het jaar nul vereerden de mensen Germaanse goden, zoals Donar, Wodan en Frija. Langs de kust woonden Friezen, Saksen en Franken. Zendelingen kwamen het chr
+MORFOLOGIK_RULE_NL_NL | Frija | Welke dag is naar Frija genoemd?
 MORFOLOGIK_RULE_NL_NL | Frisii | De Romeinen noemden de bewoners Frisii.
 MORFOLOGIK_RULE_NL_NL | Frisii | Waar Leeuwarden nu ligt, was vroeger een kwelder die vaak overstroomde. Rond 800 voor Christus gingen mensen er langer wonen. Ze wierpen heuvels op, terpen, om 
 MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Abe Lenstra
@@ -866,6 +871,10 @@ MORFOLOGIK_RULE_NL_NL | Gronspech | Drie zinnen over het venster Gronspech. Eén
 MORFOLOGIK_RULE_NL_NL | Gronspech | Op 27 mei 1040 werd een oorkonde geschreven: een officieel stuk waarin de Duitse koning een grote hoeve met veel grond schonk aan Sindicho, een bosopzichter. In
 MORFOLOGIK_RULE_NL_NL | Grotemarkt | In 2013 vonden archeologen op de bouwplaats van het Timmerhuis een leren schoen met 482 zilveren munten. De munten waren geslagen tussen 1472 en 1592. De schat 
 MORFOLOGIK_RULE_NL_NL | Gruitpoort | Kort nadat Doetinchem stadsrechten kreeg, begon de bouw van een stadsmuur. Er kwamen vier poorten: de Gruitpoort, de Heezenpoort, de Homburgerpoort en de Waterp
+MORFOLOGIK_RULE_NL_NL | Grunnegs | Grunnegs en eigen gewoonten (1918).
+MORFOLOGIK_RULE_NL_NL | Grunnegs | Grunnegs en eigen gewoonten (1918). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Grunnegs | Grunnegs en eigen gewoonten.
+MORFOLOGIK_RULE_NL_NL | Grunnegs | In 1918 werd de Groninger Beweging opgericht om de streektaal en gewoonten te bewaren. In 1929 verscheen het Nieuwe Groninger Woordenboek van Kornelis ter Laan.
 MORFOLOGIK_RULE_NL_NL | Gruoninga | Canon van Groningen: De Villa Gruoninga: het begin van Stad
 MORFOLOGIK_RULE_NL_NL | Gruoninga | De Villa Gruoninga: het begin van Stad
 MORFOLOGIK_RULE_NL_NL | Gruoninga | Drie zinnen over het venster De Villa Gruoninga: het begin van Stad. Eén zin klopt niet.
@@ -1291,10 +1300,12 @@ MORFOLOGIK_RULE_NL_NL | Liudger | Liudger brengt het christendom naar Groningen.
 MORFOLOGIK_RULE_NL_NL | Liudger | Liudger kreeg veel land op de Veluwe.
 MORFOLOGIK_RULE_NL_NL | Liudger | Liudger, missionaris
 MORFOLOGIK_RULE_NL_NL | Liudger | Rond 700 was Radboud koning van de Friezen. In 689 verloor hij een strijd tegen de Franken. Volgens een bekend verhaal stond hij al klaar om gedoopt te worden, 
+MORFOLOGIK_RULE_NL_NL | Liudger | Rond het jaar nul vereerden de mensen Germaanse goden, zoals Donar, Wodan en Frija. Langs de kust woonden Friezen, Saksen en Franken. Zendelingen kwamen het chr
 MORFOLOGIK_RULE_NL_NL | Liudger | Waar lag de proosdij van Liudger?
 MORFOLOGIK_RULE_NL_NL | Liudger | Waarvan werd Liudger in 805 bisschop?
 MORFOLOGIK_RULE_NL_NL | Liudger | Wat moest Liudger doen?
 MORFOLOGIK_RULE_NL_NL | Liudger | Welke koning stuurde Liudger naar Groningen?
+MORFOLOGIK_RULE_NL_NL | Liudger | Zendelingen als Liudger kwamen het christendom brengen.
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Canon van Rotterdam: Lloydkade
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Drie zinnen over het venster Lloydkade. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Loodsmansduin | Vanaf het begin van de zeventiende eeuw moesten schepen bij Texel een loods aan boord nemen. Rond 1780 stonden er op Texel meer dan 250 loodsen ingeschreven, en
@@ -1876,6 +1887,7 @@ MORFOLOGIK_RULE_NL_NL | Quarles | Door de ringdijk kon het water in het westen v
 MORFOLOGIK_RULE_NL_NL | Quarles | Na de oorlog wilde de regering de landbouw moderniseren. Door de ruilverkavelingswet van 1954 moesten alle eigenaren meedoen. Het plan kwam van Johannes de Leeu
 MORFOLOGIK_RULE_NL_NL | Quellinus | In 1648, het jaar van de Vrede van Münster, begon de bouw van een nieuw stadhuis op de Dam. Architect Jacob van Campen ontwierp het in klassieke stijl, en beeld
 MORFOLOGIK_RULE_NL_NL | Quietus | De Romeinen kozen de Rijn als noordgrens van hun rijk. Langs de zuidoever legden ze forten en een weg aan: de Limes. Die weg stond in verbinding met Nijmegen, w
+MORFOLOGIK_RULE_NL_NL | Rabenhaupt | In 1672 vielen Frankrijk, Engeland, Münster en Keulen de Republiek aan. Bisschop Bernhard von Galen uit Münster, Bommen Berend, trok op naar Groningen. Coevorde
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod verwoestte mijn kerk.
 MORFOLOGIK_RULE_NL_NL | Radbod | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
@@ -1950,6 +1962,7 @@ MORFOLOGIK_RULE_NL_NL | Rijsselt | In 1851 richtte de Amsterdammer Willem Hendri
 MORFOLOGIK_RULE_NL_NL | Rikkelder | Jan Dimmendaal stond aan het hoofd van een verzetsgroep in Ruurlo. Hij stierf op 11 april 1945 in Duitse gevangenschap, terwijl Ruurlo al bevrijd was. Gerrit Sp
 MORFOLOGIK_RULE_NL_NL | Rimen | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
 MORFOLOGIK_RULE_NL_NL | Ritmeestersveen | Grensruzies zijn in Hoogeveen al heel oud: in 1411 maakten twee marken ruzie over een beekje, het Oude Diepje, waar nu de wijk De Weide ligt. Vanaf 1631 tekende
+MORFOLOGIK_RULE_NL_NL | Ritz and | Eind jaren vijftig zochten jongeren een eigen plek, zoals de oude boerderij 't Krotje, waar ze naar rock-'n-roll luisterden. Little Ritz and his Rocking Butterf
 MORFOLOGIK_RULE_NL_NL | Roderlo | Canon van Ruurlo: Kerspel Roderlo en Dorpskerk
 MORFOLOGIK_RULE_NL_NL | Roderlo | Canon van Ruurlo: Roderlo op landkaarten
 MORFOLOGIK_RULE_NL_NL | Roderlo | Canon van Ruurlo: Roderlo verlaten in tachtigjarige oorlog
@@ -2065,6 +2078,7 @@ MORFOLOGIK_RULE_NL_NL | Scorel | De Zijpe, ongeveer 6600 hectare, werd de groots
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
+MORFOLOGIK_RULE_NL_NL | Seeratt | Op Kerstavond 1717 trof een zware stormvloed het hele Noordzeegebied. De dijken bezweken. In Groningen verdronken 2276 mensen en meer dan 30.000 dieren. Mensen 
 MORFOLOGIK_RULE_NL_NL | Seeratt | Rond Kerstmis 1717 brak een zware stormvloed de dijken langs de Waddenkust door. Het water kwam tot aan de stad Groningen. Meer dan 2100 mensen verdronken, onge
 MORFOLOGIK_RULE_NL_NL | Seeratt | Thomas van Seeratt
 MORFOLOGIK_RULE_NL_NL | Servaaskerk | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij voor mensen in Maastricht de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor g
@@ -2260,6 +2274,7 @@ MORFOLOGIK_RULE_NL_NL | Tuyll | Jacob van Tuyll
 MORFOLOGIK_RULE_NL_NL | Tuyll | Rond 1230 werd bij Renesse het eerste kasteel Moermond gebouwd. In 1297 werd het verwoest tijdens een strijd tussen twee machtige Zeeuwse heren. Daarna kwam er 
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | Twentsche | In 1886 werd Alphons Ariëns kapelaan in Enschede. Hij zag veel armoede: textielarbeiders werkten soms wel vijftien uur per dag. In 1889 begon hij een vereniging
+MORFOLOGIK_RULE_NL_NL | Ubbo | De universiteit van Groningen werd in 1614 opgericht. Ubbo Emmius was de eerste rector. Het eerste jaar waren er 82 studenten, en de voertaal was Latijn. Na een
 MORFOLOGIK_RULE_NL_NL | Ubbo | In 1614 richtten de Staten van Stad en Lande een universiteit op. Ze wilden goed opgeleide dominees, artsen en bestuurders. De eerste rector was Ubbo Emmius, ee
 MORFOLOGIK_RULE_NL_NL | Ubbo | Mijn eerste rector was Ubbo Emmius.
 MORFOLOGIK_RULE_NL_NL | Ubbo | Ubbo Emmius
@@ -2754,6 +2769,9 @@ MORFOLOGIK_RULE_NL_NL | hollander | Kort na 1600 kwam de eerste papiermolen in d
 MORFOLOGIK_RULE_NL_NL | holting | De holting
 MORFOLOGIK_RULE_NL_NL | holting | In Overijssel deelden boeren eeuwenlang de woeste gronden: heide, bos en weide. Vanaf de dertiende eeuw organiseerden ze zich in een marke. Elke boerderij had e
 MORFOLOGIK_RULE_NL_NL | holting | Op de holting werd over mij beslist.
+MORFOLOGIK_RULE_NL_NL | hoofdelingen | In 1040 schonk keizer Hendrik III Groningen aan de bisschop van Utrecht. In 1251 maakten de Stadjers een eind aan zijn bestuur en kreeg de stad eigen munten, ee
+MORFOLOGIK_RULE_NL_NL | hoofdelingen | In de Ommelanden bestuurden hoofdelingen en jonkers zelf. Vanaf de zestiende eeuw bouwden ze hun steenhuizen om tot luxe borgen. Sommige borgheren verdienden ge
+MORFOLOGIK_RULE_NL_NL | hoofdelingen | Op het platteland bouwden hoofdelingen steenhuizen.
 MORFOLOGIK_RULE_NL_NL | huus | Het Drents is een streektaal die familie is van het Gronings, het Twents en het Achterhoeks. Al vanaf de middeleeuwen verschilde de taal per dorp: in het ene do
 MORFOLOGIK_RULE_NL_NL | huus | In mijn ene dorp zeg je ‘huus’ en in het andere ‘hoes’.
 MORFOLOGIK_RULE_NL_NL | industriewindmolen | Bakermat van de industriewindmolen
@@ -2815,6 +2833,7 @@ MORFOLOGIK_RULE_NL_NL | mairies | De Fransen maakten mairies.
 MORFOLOGIK_RULE_NL_NL | maishi | Er groeide vooral sorghum, maishi chikí.
 MORFOLOGIK_RULE_NL_NL | maishi | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
 MORFOLOGIK_RULE_NL_NL | maishi | Sorghum (maishi chikí)
+MORFOLOGIK_RULE_NL_NL | malariagolf | In 1826 zorgden een dijkdoorbraak en een warme zomer voor een malariagolf, de Groninger ziekte. Duizenden mensen werden ziek. In 1866 kwam cholera en in 1871 po
 MORFOLOGIK_RULE_NL_NL | marke | Boeren regelen samen hun marke (1250).
 MORFOLOGIK_RULE_NL_NL | marke | Boeren regelen samen hun marke (1250). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | marke | Boeren regelen samen hun marke.
@@ -2860,6 +2879,9 @@ MORFOLOGIK_RULE_NL_NL | mere | Rond 925 had de abdij van Egmond al twee boerderi
 MORFOLOGIK_RULE_NL_NL | meule | Canon van Zuidwolde: Over molens en de meule
 MORFOLOGIK_RULE_NL_NL | meule | Drie zinnen over het venster Over molens en de meule. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | meule | Over molens en de meule
+MORFOLOGIK_RULE_NL_NL | midwintervloed | Drie zinnen over het venster Kerst- of midwintervloed. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | midwintervloed | Kerst- of midwintervloed
+MORFOLOGIK_RULE_NL_NL | midwintervloed | Onderwijscanon van Groningen: Kerst- of midwintervloed
 MORFOLOGIK_RULE_NL_NL | mienskip | Het grote woord van het jaar was mienskip.
 MORFOLOGIK_RULE_NL_NL | mienskip | In 2013 hoorde Leeuwarden dat het de titel Culturele Hoofdstad van Europa voor 2018 had gewonnen, boven onder meer Eindhoven en Maastricht. Op 27 januari 2018 b
 MORFOLOGIK_RULE_NL_NL | mienskip | Wat betekent mienskip?
@@ -3330,6 +3352,8 @@ T | t | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, he
 T | t | Werkwoord tegenwoordige tijd: t vergeten of te veel
 T2 | 't | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
 VINDT_IK | Staat | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
+VROUWELIJK_FUNCTIE | vrouwelijke studenten | De universiteit van Groningen werd in 1614 opgericht. Ubbo Emmius was de eerste rector. Het eerste jaar waren er 82 studenten, en de voertaal was Latijn. Na een
+VROUWELIJK_FUNCTIE | vrouwelijke studenten | Wie was een van de eerste vrouwelijke studenten?
 WEEKDAGEN_MAANDEN | Dinsdag | Canon van Culemborg: Dinsdag marktdag
 WEEKDAGEN_MAANDEN | Dinsdag | Drie zinnen over het venster Dinsdag marktdag. Eén zin klopt niet.
 WEEKDAGEN_MAANDEN | Mei | Arbeiders van een bedrijf dat voor Shell werkte, kregen minder loon dan Shell-arbeiders voor hetzelfde werk. Op 30 mei 1969 liepen ongeveer 5000 stakers in een 
