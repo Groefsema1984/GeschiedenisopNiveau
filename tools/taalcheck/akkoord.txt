@@ -122,6 +122,9 @@ MORFOLOGIK_RULE_NL_NL | Beeckestijn | Bij het beleg van Haarlem en Alkmaar in 15
 MORFOLOGIK_RULE_NL_NL | Beeckestijn | Rijke kooplieden uit Amsterdam en Haarlem lieten in Velsen buitenplaatsen bouwen: grote huizen met tuinen waar ze ’s zomers woonden. Op zijn hoogtepunt had Vels
 MORFOLOGIK_RULE_NL_NL | Beekenburg | De Nederlanders verdedigden de Sint Annabaai met Fort Amsterdam en later met het Riffort en het Waterfort. Andere forten, zoals Fort Beekenburg, beschermden de 
 MORFOLOGIK_RULE_NL_NL | Beekenburg | Luis Brion en Manuel Piar werden allebei geboren in Otrobanda. In 1806 verjoeg Brion als bevelhebber van Fort Beekenburg de Engelsen. Later werd hij admiraal in
+MORFOLOGIK_RULE_NL_NL | Beemstermeer | De Beemster was de eerste grote droogmakerij van Waterland. In 1612 viel het Beemstermeer van ruim 70 vierkante kilometer droog, met de kracht van windmolens. D
+MORFOLOGIK_RULE_NL_NL | Beemstermeer | Over welk venster uit de Canon van Waterland gaat dit? In 1612 viel het Beemstermeer droog.
+MORFOLOGIK_RULE_NL_NL | Beemstermeer | Over welk venster uit de Onderwijscanon Waterland gaat dit? In 1612 viel het Beemstermeer droog.
 MORFOLOGIK_RULE_NL_NL | Beerenbrouck | De Nieuwe Canon van Limburg: Mathilde Haan en Charles Ruijs de Beerenbrouck
 MORFOLOGIK_RULE_NL_NL | Beerenbrouck | Drie zinnen over het venster Mathilde Haan en Charles Ruijs de Beerenbrouck. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Beerenbrouck | Mathilde Haan en Charles Ruijs de Beerenbrouck
@@ -187,6 +190,9 @@ MORFOLOGIK_RULE_NL_NL | Catharijnepoort | Na de aanleg van de waterlinie waren d
 MORFOLOGIK_RULE_NL_NL | Centro | Centro Pro Arte
 MORFOLOGIK_RULE_NL_NL | Centro | Na 30 mei 1969 kregen de eigen kunst, muziek en taal van Curaçao veel meer aandacht. Jongeren organiseerden festivals met deelnemers van alle eilanden. In 1971 
 MORFOLOGIK_RULE_NL_NL | Citadellaan | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
+MORFOLOGIK_RULE_NL_NL | Claesdochter | Uit welke stad kwam Wendelmoet Claesdochter?
+MORFOLOGIK_RULE_NL_NL | Claesdochter | Wendelmoet Claesdochter
+MORFOLOGIK_RULE_NL_NL | Claesdochter | Wendelmoet Claesdochter werd om haar geloof gedood.
 MORFOLOGIK_RULE_NL_NL | Colyn | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
 MORFOLOGIK_RULE_NL_NL | Commandementsgebouw | In 1780 kwam het plan om bij Den Helder een haven aan te leggen. In 1782 kwam er in het Nieuwe Diep een oorlogshaven. Napoleon liet ingenieur Jan Blanken er van
 MORFOLOGIK_RULE_NL_NL | Contact© | Geschiedenis op NiveauDe tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.Contact© 2026 Op Niveau · Alle rechten voorb
@@ -458,6 +464,7 @@ MORFOLOGIK_RULE_NL_NL | Hludana | Voor de godin Hludana
 MORFOLOGIK_RULE_NL_NL | Hludana-steen | De Hludana-steen
 MORFOLOGIK_RULE_NL_NL | Hludana-steen | Drie zinnen over het venster De Hludana-steen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Hludana-steen | Fryske Kanon: De Hludana-steen
+MORFOLOGIK_RULE_NL_NL | Hollandsche | Na 1850 kwam de stoommachine naar Waterland. In Wormer groeide de papierfabriek van Van Gelder Zonen uit tot een groot bedrijf: in 1889 draaiden er acht stoomma
 MORFOLOGIK_RULE_NL_NL | Homankanaal | Het Linthorst Homankanaal
 MORFOLOGIK_RULE_NL_NL | Homankanaal | In de jaren twintig verloren veel veenarbeiders hun werk, omdat steenkool goedkoper was dan turf. Na de crisis van 1929 werd het nog erger. De overheid liet wer
 MORFOLOGIK_RULE_NL_NL | Hondsbossche | Bij de Sint-Elisabethsvloed van 1421 verdween het dorp Petten. Daarna begon men met de Hondsbossche Zeewering. Vanaf 1506 kwamen er strandhoofden, en in 1555 ee
@@ -475,6 +482,7 @@ MORFOLOGIK_RULE_NL_NL | Houttil | Waarom liggen de Langestraat en de Houttil hog
 MORFOLOGIK_RULE_NL_NL | Illustre | Ik werd hoogleraar aan de Illustre School van Rotterdam.
 MORFOLOGIK_RULE_NL_NL | Illustre | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 MORFOLOGIK_RULE_NL_NL | Illustre | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
+MORFOLOGIK_RULE_NL_NL | Ilp | Er liepen kleine riviertjes doorheen, zoals de Ilp.
 MORFOLOGIK_RULE_NL_NL | Indonesia | Mohammad Hatta werd in 1902 geboren in Nederlands-Indië. Hij kwam naar Rotterdam om te studeren aan de Nederlandsche Handels-Hoogeschool, de voorloper van de Er
 MORFOLOGIK_RULE_NL_NL | Indonesia | Wat betekent Indonesia Merdeka?
 MORFOLOGIK_RULE_NL_NL | Instituto | Instituto Buena Bista
@@ -952,6 +960,7 @@ MORFOLOGIK_RULE_NL_NL | Settela | Settela was een meisje van de Sinti uit Buchte
 MORFOLOGIK_RULE_NL_NL | Settela | Uit welk dorp kwam Settela Steinbach?
 MORFOLOGIK_RULE_NL_NL | Shell-arbeiders | Arbeiders van een bedrijf dat voor Shell werkte, kregen minder loon dan Shell-arbeiders voor hetzelfde werk. Op 30 mei 1969 liepen ongeveer 5000 stakers in een 
 MORFOLOGIK_RULE_NL_NL | Shell-raffinaderij | Door de Shell-raffinaderij kwamen er veel nieuwe mensen naar Curaçao. Arbeiders kwamen van de andere Antilliaanse eilanden, uit Suriname, Venezuela, Colombia, a
+MORFOLOGIK_RULE_NL_NL | Signac | In de 19e eeuw ontdekten toeristen Waterland. Eerst Broek in Waterland, waar zelfs keizer Napoleon kwam kijken. Rond 1900 werden Marken en Volendam populair van
 MORFOLOGIK_RULE_NL_NL | Simonsdochter | Toen Holland in opstand kwam tegen koning Filips II, belegerden de Spanjaarden Haarlem van december 1572 tot juli 1573. De stad gaf zich uiteindelijk over door 
 MORFOLOGIK_RULE_NL_NL | Slavernijverzet | Canon van Curaçao: Slavernijverzet
 MORFOLOGIK_RULE_NL_NL | Slavernijverzet | Drie zinnen over het venster Slavernijverzet. Eén zin klopt niet.
@@ -1091,6 +1100,9 @@ MORFOLOGIK_RULE_NL_NL | Walichrum | Rond 690 kwam de Engelse zendeling Willibror
 MORFOLOGIK_RULE_NL_NL | Warnardus | Johannes Warnardus Bilders
 MORFOLOGIK_RULE_NL_NL | Warnsborn | In de zeventiende eeuw werden middeleeuwse kastelen op de Veluwezoom verbouwd tot luxe buitenplaatsen. Ze hoefden geen vijand meer tegen te houden. De stadhoude
 MORFOLOGIK_RULE_NL_NL | Welshbrug | Op 22 oktober 1944 begon de 53e Welsh Divisie van het Britse leger aan de bevrijding van Den Bosch. De stad werd zwaar beschoten met tienduizenden granaten. Op 
+MORFOLOGIK_RULE_NL_NL | Wendelmoet | Uit welke stad kwam Wendelmoet Claesdochter?
+MORFOLOGIK_RULE_NL_NL | Wendelmoet | Wendelmoet Claesdochter
+MORFOLOGIK_RULE_NL_NL | Wendelmoet | Wendelmoet Claesdochter werd om haar geloof gedood.
 MORFOLOGIK_RULE_NL_NL | Werenfried | De Gelderse canon: Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | Werenfried | Drie zinnen over het venster Werenfried en Ludger. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Werenfried | In 726 schonk Karel Martel, een machtige Frankische leider, land rond Elst aan bisschop Willibrord. De Franken kregen zo grip op het rivierengebied. De Ierse pr
@@ -1124,6 +1136,8 @@ MORFOLOGIK_RULE_NL_NL | Westkappelse | Westkappelse Zeedijk
 MORFOLOGIK_RULE_NL_NL | Widukind | In de achtste eeuw hoorde het latere Gelderland bij het rijk van de Franken. Karel de Grote regeerde van 768 tot 814. Zijn grote doel was de verovering en beker
 MORFOLOGIK_RULE_NL_NL | Wieringers | In de Waddenzee groeiden grote velden zeegras, ook wel wier genoemd. Wiervissers haalden er elk jaar zo’n 2000 ton van op. Het wier werd gedroogd, in zoet water
 MORFOLOGIK_RULE_NL_NL | Wildemanshofje | Rijke Alkmaarders stichtten vroeger hofjes: huisjes rond een binnentuin, voor arme ouderen, vaak voor familie of voor mensen met hetzelfde geloof. Het oudste ho
+MORFOLOGIK_RULE_NL_NL | Wildernisse | Canon van Waterland: Wildernisse
+MORFOLOGIK_RULE_NL_NL | Wildernisse | Drie zinnen over het venster Wildernisse. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Wildspieker | Na de oorlog kreeg Oost-Nederland een eigen radio. In 1988 ging de provincie de radio betalen. In 1992 begon Radio Oost met een proef met televisie. De eerste u
 MORFOLOGIK_RULE_NL_NL | Willehad | Ik heette Willehad.
 MORFOLOGIK_RULE_NL_NL | Willehad | Tot ongeveer 800 geloofden de mensen in Drenthe in Germaanse goden. Daarna kwamen missionarissen uit Engeland, zoals Willehad. Hij ging naar de dorpen en praatt
