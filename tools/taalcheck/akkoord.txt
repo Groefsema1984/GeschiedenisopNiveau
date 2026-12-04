@@ -61,6 +61,7 @@ MORFOLOGIK_RULE_NL_NL | Adelbert | Rond 690 versloeg de Frankische vorst Pepijn 
 MORFOLOGIK_RULE_NL_NL | Adelbert | Waar stierf Adelbert?
 MORFOLOGIK_RULE_NL_NL | Adelbert | Willibrord werd in 695 in Rome bisschop van de Friezen. Rond 720 trok hij door Kennemerland. Volgens een legende ontstond er bij Heiloo een bron, waar hij een h
 MORFOLOGIK_RULE_NL_NL | Agnietenklooster | Maria Duijst van Voorhout, vrouwe van Renswoude, liet in 1754 haar vermogen na aan de weeshuizen van Utrecht, Delft en Den Haag. Met het geld moesten slimme wee
+MORFOLOGIK_RULE_NL_NL | Agriport | De Noordkop is het deel van Noord-Holland boven de Westfriese Omringdijk, samen met Texel. Hier ligt het oudste en het nieuwste land van de provincie. De keilee
 MORFOLOGIK_RULE_NL_NL | Alcuinus | Ik haalde geleerden zoals Alcuinus naar mijn hof.
 MORFOLOGIK_RULE_NL_NL | Alcuinus | Karel de Grote werd in 768 koning van de Franken. In het jaar 800 kroonde de paus hem tot keizer. Zijn hof lag in Aken, waar hij een paleiskapel liet bouwen. Ka
 MORFOLOGIK_RULE_NL_NL | Aldengoor | Karel Lodewijk van Keverberg werd in 1768 geboren en gedoopt in kasteel Aldengoor in Haelen. Onder de Fransen was hij onder meer burgemeester van Haelen en best
@@ -149,6 +150,10 @@ MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgema
 MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgemaal gebouwd (1787). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgemaal gebouwd.
 MORFOLOGIK_RULE_NL_NL | Blijdorpse | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
+MORFOLOGIK_RULE_NL_NL | Bloys | Canon van de Noordkop: Het zwaard van Bloys van Treslong
+MORFOLOGIK_RULE_NL_NL | Bloys | Drie zinnen over het venster Het zwaard van Bloys van Treslong. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Bloys | Het zwaard van Bloys van Treslong
+MORFOLOGIK_RULE_NL_NL | Bloys | Onderwijscanon van de Noordkop: Het zwaard van Bloys van Treslong
 MORFOLOGIK_RULE_NL_NL | Borselen | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
 MORFOLOGIK_RULE_NL_NL | Bourtangerveen | In de prehistorie waren er geen verharde wegen, alleen zandpaden. In het natte veen kon je bijna niet lopen. Daarom legden mensen wegen van boomstammen of gevlo
 MORFOLOGIK_RULE_NL_NL | Bruntingerhof | Tot in de achttiende eeuw woonden Drentse boeren in een los hoes: een boerderij waarin mens en vee onder één dak leefden, zonder muur ertussen. Dat hield het hu
@@ -174,6 +179,7 @@ MORFOLOGIK_RULE_NL_NL | Centro | Centro Pro Arte
 MORFOLOGIK_RULE_NL_NL | Centro | Na 30 mei 1969 kregen de eigen kunst, muziek en taal van Curaçao veel meer aandacht. Jongeren organiseerden festivals met deelnemers van alle eilanden. In 1971 
 MORFOLOGIK_RULE_NL_NL | Citadellaan | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
 MORFOLOGIK_RULE_NL_NL | Colyn | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
+MORFOLOGIK_RULE_NL_NL | Commandementsgebouw | In 1780 kwam het plan om bij Den Helder een haven aan te leggen. In 1782 kwam er in het Nieuwe Diep een oorlogshaven. Napoleon liet ingenieur Jan Blanken er van
 MORFOLOGIK_RULE_NL_NL | Contact© | Geschiedenis op NiveauDe tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.Contact© 2026 Op Niveau · Alle rechten voorb
 MORFOLOGIK_RULE_NL_NL | Coopstad | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
 MORFOLOGIK_RULE_NL_NL | Coriovallum | Heerlen heette in de Romeinse tijd Coriovallum. Tussen 63 en 73 na Christus bouwden de Romeinen er een badhuis voor soldaten en burgers. Je kon er baden in koud
@@ -183,6 +189,8 @@ MORFOLOGIK_RULE_NL_NL | Cronyk | De Zeeuwse Canon: De Cronyk van Zeeland
 MORFOLOGIK_RULE_NL_NL | Cronyk | Drie zinnen over het venster De Cronyk van Zeeland. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Cronyk | Hoe heette de schrijver van de Nieuwe Cronyk van Zeeland?
 MORFOLOGIK_RULE_NL_NL | Cronyk | Mattheus Smallegange uit Goes begon in 1682 aan een groot boek over de geschiedenis van Zeeland: de Nieuwe Cronyk van Zeeland. In 1696 was het klaar. Maar stede
+MORFOLOGIK_RULE_NL_NL | Cuyck | Pieter van Cuyck
+MORFOLOGIK_RULE_NL_NL | Cuyck | Rond 12 voor Christus kwamen de Romeinen tot aan de grote rivieren. Hun grens lag bij Katwijk. In het jaar 28 kwamen de Friezen in opstand en vielen ze het Rome
 MORFOLOGIK_RULE_NL_NL | Demka | Canon van de stad Utrecht: Demka
 MORFOLOGIK_RULE_NL_NL | Demka | Drie zinnen over het venster Demka. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Demka | Fabrieken als Demka en Werkspoor zochten werknemers in het buitenland.
@@ -250,6 +258,7 @@ MORFOLOGIK_RULE_NL_NL | Flevomeer | In de middeleeuwen heette het oude Flevomeer
 MORFOLOGIK_RULE_NL_NL | Flevum | Het fort Flevum wordt aangevallen (28).
 MORFOLOGIK_RULE_NL_NL | Flevum | Het fort Flevum wordt aangevallen (28). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Flevum | Het fort Flevum wordt aangevallen.
+MORFOLOGIK_RULE_NL_NL | Flevum | Rond 12 voor Christus kwamen de Romeinen tot aan de grote rivieren. Hun grens lag bij Katwijk. In het jaar 28 kwamen de Friezen in opstand en vielen ze het Rome
 MORFOLOGIK_RULE_NL_NL | Flevum | Rond 250 voor Christus kwamen er meer bewoners, ook in het veen achter de strandwallen. Ze groeven sloten om het land droog te maken. De Romeinse keizer Augustu
 MORFOLOGIK_RULE_NL_NL | Foreest | Agatha van Foreest wordt geboren (1733).
 MORFOLOGIK_RULE_NL_NL | Foreest | Agatha van Foreest wordt geboren (1733). Typ de naam of het nummer van het tijdvak.
@@ -414,6 +423,12 @@ MORFOLOGIK_RULE_NL_NL | Hludana-steen | Drie zinnen over het venster De Hludana-
 MORFOLOGIK_RULE_NL_NL | Hludana-steen | Fryske Kanon: De Hludana-steen
 MORFOLOGIK_RULE_NL_NL | Homankanaal | Het Linthorst Homankanaal
 MORFOLOGIK_RULE_NL_NL | Homankanaal | In de jaren twintig verloren veel veenarbeiders hun werk, omdat steenkool goedkoper was dan turf. Na de crisis van 1929 werd het nog erger. De overheid liet wer
+MORFOLOGIK_RULE_NL_NL | Hondsbossche | Bij de Sint-Elisabethsvloed van 1421 verdween het dorp Petten. Daarna begon men met de Hondsbossche Zeewering. Vanaf 1506 kwamen er strandhoofden, en in 1555 ee
+MORFOLOGIK_RULE_NL_NL | Hondsbossche | Canon van de Noordkop: De Hondsbossche Zeewering
+MORFOLOGIK_RULE_NL_NL | Hondsbossche | De Hondsbossche Duinen
+MORFOLOGIK_RULE_NL_NL | Hondsbossche | De Hondsbossche Zeewering
+MORFOLOGIK_RULE_NL_NL | Hondsbossche | Drie zinnen over het venster De Hondsbossche Zeewering. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Hondsbossche | Hondsbossche Zeewering
 MORFOLOGIK_RULE_NL_NL | Honingerdijk | In den Rustwat werd rond 1597 gebouwd als herberg aan de Honingerdijk, buiten de stad, aan de weg naar Dordrecht. Het gebouw had vaak last van water. In 1896 ko
 MORFOLOGIK_RULE_NL_NL | Hoogeveensche | Tussen 1769 en 1780 werd de Drentsche Hoofdvaart gegraven, van Assen naar Meppel. Eerder was al de Hoogeveensche Vaart aangelegd. Over de vaarten ging turf, maa
 MORFOLOGIK_RULE_NL_NL | Houttil | In de jaren zestig kregen jongeren meer vrije tijd en geld. Ze luisterden naar beatmuziek: in 1964 speelden de Beatles in de veilinghal van Blokker. In Alkmaar 
@@ -501,6 +516,7 @@ MORFOLOGIK_RULE_NL_NL | Leijndie | Mijn kapitein heette Leijndie Smit.
 MORFOLOGIK_RULE_NL_NL | Leijndie | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
 MORFOLOGIK_RULE_NL_NL | Lemferdinge | Ik woonde op landgoed Lemferdinge.
 MORFOLOGIK_RULE_NL_NL | Lemferdinge | Vanaf ongeveer 1870 kwamen vrouwen op voor meer rechten. Ze wilden studeren en meedoen in de samenleving. Gezina Bähler-Boerma, geboren in 1874 in Assen, woonde
+MORFOLOGIK_RULE_NL_NL | Lichterschippers | Vanaf het begin van de zeventiende eeuw moesten schepen bij Texel een loods aan boord nemen. Rond 1780 stonden er op Texel meer dan 250 loodsen ingeschreven, en
 MORFOLOGIK_RULE_NL_NL | Lidlum | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
 MORFOLOGIK_RULE_NL_NL | Linda-boek | Drie zinnen over het venster Het Oera Linda-boek. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Linda-boek | Fryske Kanon: Het Oera Linda-boek
@@ -523,6 +539,7 @@ MORFOLOGIK_RULE_NL_NL | Liudger | Wat moest Liudger doen?
 MORFOLOGIK_RULE_NL_NL | Liudger | Welke koning stuurde Liudger naar Groningen?
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Canon van Rotterdam: Lloydkade
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Drie zinnen over het venster Lloydkade. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Loodsmansduin | Vanaf het begin van de zeventiende eeuw moesten schepen bij Texel een loods aan boord nemen. Rond 1780 stonden er op Texel meer dan 250 loodsen ingeschreven, en
 MORFOLOGIK_RULE_NL_NL | Ludger | De Gelderse canon: Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | Ludger | Drie zinnen over het venster Werenfried en Ludger. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Ludger | In 726 schonk Karel Martel, een machtige Frankische leider, land rond Elst aan bisschop Willibrord. De Franken kregen zo grip op het rivierengebied. De Ierse pr
@@ -591,6 +608,107 @@ MORFOLOGIK_RULE_NL_NL | Niewindt | Na 1634 kwamen er overal op het eiland planta
 MORFOLOGIK_RULE_NL_NL | Nole | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
 MORFOLOGIK_RULE_NL_NL | Noorderkade | In de twintigste eeuw verschoof het winkelhart van Alkmaar van de oostkant naar de westkant van de stad. Rond 1904 begonnen er familiebedrijven die later groot 
 MORFOLOGIK_RULE_NL_NL | Noordervaart | Na 1600 investeerden rijke Alkmaarders in droogmakerijen: de Zijpe, de Wieringerwaard en de Beemster. Daarna volgden de Heerhugowaard (1631) en de Schermer (163
+MORFOLOGIK_RULE_NL_NL | Noordkop | Bollenvelden in de Noordkop (1925).
+MORFOLOGIK_RULE_NL_NL | Noordkop | Bollenvelden in de Noordkop (1925). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Bollenvelden in de Noordkop.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Admiraal VerHuell en de stelling Den Helder
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Atoomonderzoek in Petten
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: De Engels-Russische invasie
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: De Hondsbossche Zeewering
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: De Noordkop in bloei
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: De Noordkop onder vuur
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: De Rede van Texel
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: De Wieringermeer
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: De Zijpe heroverd op de zee
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: De Zijpe: ruisende rokken in de polder
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: De drie Pettens
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: De ontginning van het veen
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Den Helder zee- en marinehaven
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Dorus Rijkers
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Het Noordhollandsch Kanaal
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Het zwaard van Bloys van Treslong
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Huisduinen en Egmond
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Leven met de zee
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Naar zee, strand en duinen
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Nieuwe samenwerkingsverbanden
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Noordkoppers en Romeinen
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Paalworm ondermijnt de zeedijken
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Pionieren in de Anna Paulownapolder
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Texelaar krijgt Engelse genen
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Trechterbekervolk in de Noordkop
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Vikingschatten op Wieringen
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Walvisvaarders
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Willibrord en de kerk van Petten
+MORFOLOGIK_RULE_NL_NL | Noordkop | Canon van de Noordkop: Zuiderzeewerken
+MORFOLOGIK_RULE_NL_NL | Noordkop | De Noordkop in bloei
+MORFOLOGIK_RULE_NL_NL | Noordkop | De Noordkop is het deel van Noord-Holland boven de Westfriese Omringdijk, samen met Texel. Hier ligt het oudste en het nieuwste land van de provincie. De keilee
+MORFOLOGIK_RULE_NL_NL | Noordkop | De Noordkop onder vuur
+MORFOLOGIK_RULE_NL_NL | Noordkop | Drie zinnen over het venster De Noordkop in bloei. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Drie zinnen over het venster De Noordkop onder vuur. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Onderwijscanon van de Noordkop: Atoomonderzoek in Petten
+MORFOLOGIK_RULE_NL_NL | Noordkop | Onderwijscanon van de Noordkop: De Engels-Russische invasie
+MORFOLOGIK_RULE_NL_NL | Noordkop | Onderwijscanon van de Noordkop: De Rede van Texel
+MORFOLOGIK_RULE_NL_NL | Noordkop | Onderwijscanon van de Noordkop: De Wieringermeer
+MORFOLOGIK_RULE_NL_NL | Noordkop | Onderwijscanon van de Noordkop: Het Noord-Hollands Kanaal
+MORFOLOGIK_RULE_NL_NL | Noordkop | Onderwijscanon van de Noordkop: Het zwaard van Bloys van Treslong
+MORFOLOGIK_RULE_NL_NL | Noordkop | Onderwijscanon van de Noordkop: Huisduinen en Egmond
+MORFOLOGIK_RULE_NL_NL | Noordkop | Onderwijscanon van de Noordkop: Noordkoppers en Romeinen
+MORFOLOGIK_RULE_NL_NL | Noordkop | Onderwijscanon van de Noordkop: Trechterbekervolk in de Noordkop
+MORFOLOGIK_RULE_NL_NL | Noordkop | Onderwijscanon van de Noordkop: Vikingschatten op Wieringen
+MORFOLOGIK_RULE_NL_NL | Noordkop | Oorlog in de Noordkop (1940).
+MORFOLOGIK_RULE_NL_NL | Noordkop | Oorlog in de Noordkop (1940). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Oorlog in de Noordkop.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Bij mij wachtten schepen op goede wind.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Den Helder had een marinehaven en een vliegveld.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Het onderzoekscentrum kwam in 1957 in de duinen bij Petten.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik ben bijna 80 kilometer lang.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik ben drie keer verdwenen.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik ben klein, maar ik bracht de dijken in gevaar.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik bracht schepen veilig door het zeegat.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik viel droog in 1846 en 1847.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik viel in 1930 droog.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik voer naar het poolgebied om walvissen te vangen.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik was eerst een vissersdorp.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik was schipper van de reddingboot van Den Helder.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik werd in 695 in Rome bisschop van de Friezen.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik woonde ruim 5000 jaar geleden op een hoger stuk land.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik woonde ten noorden van de grens van de Romeinen.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Ik zat in maart 1572 met drie schepen vast in het ijs.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? In 1916 brak de dijk op elf plaatsen door.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? In de lente kleur ik rood, geel en paars.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Jan van Scorel maakte in 1552 een plan voor mij.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Mijn naam komt al voor in het jaar 886.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Mijn zilver werd op Wieringen begraven.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Na de vloed van 1421 werd ik aangelegd.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Napoleon liet mij bouwen.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Op 26 augustus 1799 kwamen soldaten bij Groote Keeten aan land.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Op Texel en Wieringen ligt land uit de ijstijd.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Rond 1660 stonden er zo'n negentig buitenplaatsen bij mij.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Rond 1800 waren er op Texel tienduizenden van mij.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Rond 1900 kwamen er steeds meer toeristen naar mij toe.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Canon van de Noordkop gaat dit? Rond 700 kon je nog van Huisduinen naar Vlieland lopen.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Onderwijscanon van de Noordkop gaat dit? Bij mij wachtten schepen op goede wind.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Onderwijscanon van de Noordkop gaat dit? Het onderzoekscentrum kwam in 1957 in de duinen bij Petten.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Onderwijscanon van de Noordkop gaat dit? Ik ben bijna 80 kilometer lang.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Onderwijscanon van de Noordkop gaat dit? Ik viel in 1930 droog.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Onderwijscanon van de Noordkop gaat dit? Ik woonde ruim 5000 jaar geleden op een hoger stuk land.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Onderwijscanon van de Noordkop gaat dit? Ik woonde ten noorden van de grens van de Romeinen.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Onderwijscanon van de Noordkop gaat dit? Ik zat in maart 1572 met drie schepen vast in het ijs.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Onderwijscanon van de Noordkop gaat dit? Mijn naam komt al voor in het jaar 886.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Onderwijscanon van de Noordkop gaat dit? Mijn zilver werd op Wieringen begraven.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Over welk venster uit de Onderwijscanon van de Noordkop gaat dit? Op 26 augustus 1799 kwamen soldaten bij Groote Keeten aan land.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Rond 3500 voor Christus vestigden de eerste vaste bewoners zich op de hogere gronden van de Noordkop. Ze worden het Trechterbekervolk genoemd, naar hun potten i
+MORFOLOGIK_RULE_NL_NL | Noordkop | Rond het jaar 700 kon je nog over land van Huisduinen naar Vlieland lopen. Vanaf de achtste eeuw begonnen mensen vanuit Texel, Wieringen en de duinen het veen t
+MORFOLOGIK_RULE_NL_NL | Noordkop | Trechterbekervolk in de Noordkop
+MORFOLOGIK_RULE_NL_NL | Noordkop | Vanaf ongeveer 1880 werd er in de Noordkop met bloembollen geëxperimenteerd. In de jaren twintig begon de echte bollenteelt. De Zijpe, de Anna Paulownapolder en
+MORFOLOGIK_RULE_NL_NL | Noordkop | Wat maakt de Noordkop één? (2010).
+MORFOLOGIK_RULE_NL_NL | Noordkop | Wat maakt de Noordkop één? (2010). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Wat maakt de Noordkop één?.
+MORFOLOGIK_RULE_NL_NL | Noordkop | Welke polder in de Noordkop is pas in 1930 drooggevallen?
+MORFOLOGIK_RULE_NL_NL | Noordkoppers | Canon van de Noordkop: Noordkoppers en Romeinen
+MORFOLOGIK_RULE_NL_NL | Noordkoppers | Drie zinnen over het venster Noordkoppers en Romeinen. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Noordkoppers | Noordkoppers en Romeinen
+MORFOLOGIK_RULE_NL_NL | Noordkoppers | Onderwijscanon van de Noordkop: Noordkoppers en Romeinen
 MORFOLOGIK_RULE_NL_NL | Northumbria | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
 MORFOLOGIK_RULE_NL_NL | Oegeklooster | Titus Brandsma werd in 1881 geboren in Oegeklooster bij Bolsward. Hij werd karmeliet en in 1905 priester. Later werd hij hoogleraar in Nijmegen. Hij zette zich 
 MORFOLOGIK_RULE_NL_NL | Oera | Drie zinnen over het venster Het Oera Linda-boek. Eén zin klopt niet.
@@ -691,6 +809,7 @@ MORFOLOGIK_RULE_NL_NL | Reformatoir | Drie zinnen over het venster Het Reglement
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Het Reglement Reformatoir
 MORFOLOGIK_RULE_NL_NL | Reformatoir | In 1747 en 1748 kwamen mensen in opstand tegen de regenten, de rijke families die het bestuur in handen hadden. In het Oldambt waren ze bovendien al lang boos o
 MORFOLOGIK_RULE_NL_NL | Reigersberch | Hugo de Groot was een wonderkind en werd een beroemd rechtsgeleerde. Hij was een belangrijk bestuurder van Rotterdam. In 1609 schreef hij dat de zee van niemand
+MORFOLOGIK_RULE_NL_NL | Renown | Van 1886 tot 1911 was Dorus Rijkers schipper van de roeireddingboot van Den Helder. In die 25 jaar redde hij meer dan 500 drenkelingen. Zijn zwaarste redding wa
 MORFOLOGIK_RULE_NL_NL | Rensselaerswijck | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
 MORFOLOGIK_RULE_NL_NL | Reynaertstad | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
 MORFOLOGIK_RULE_NL_NL | Rhijnauwen | In de zeventiende eeuw werd het buiten de stadsmuren veiliger. Rijke Utrechters bouwden toen zomerhuizen en buitenplaatsen. Elk half jaar verhuisden ze met een 
@@ -716,6 +835,7 @@ MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaa
 MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat.
 MORFOLOGIK_RULE_NL_NL | Rolduc | Daar ontstond de abdij Rolduc.
 MORFOLOGIK_RULE_NL_NL | Rolduc | Tussen ongeveer 1000 en 1300 werden in Limburg veel bossen en woeste gronden ontgonnen. Zo kwam er meer akkerland, en er ontstond een netwerk van dorpen en sted
+MORFOLOGIK_RULE_NL_NL | Rorik | Mijn eigenaren hoorden misschien bij de Viking Rorik.
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Canon van Rotterdam: Rotterdamgevoel
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Drie zinnen over het venster Rotterdamgevoel. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Rotterdam is altijd gebouwd door nieuwkomers. Rond 1900 kwamen veel mensen uit Zeeland en Brabant in de haven werken. Ze woonden op Zuid. Later kwamen er Kaapve
@@ -907,10 +1027,12 @@ MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap (1924). Typ de naa
 MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap.
 MORFOLOGIK_RULE_NL_NL | Westfries | Wanneer werd het Westfries Genootschap opgericht?
 MORFOLOGIK_RULE_NL_NL | Westfriese | Canon van West-Friesland: Het Westfriese karakter
+MORFOLOGIK_RULE_NL_NL | Westfriese | De Noordkop is het deel van Noord-Holland boven de Westfriese Omringdijk, samen met Texel. Hier ligt het oudste en het nieuwste land van de provincie. De keilee
 MORFOLOGIK_RULE_NL_NL | Westfriese | De bouw van de Westfriese Omringdijk begon tussen 1000 en 1100. Vanaf ongeveer 1200 was de dijk de grens van West-Friesland, langs plaatsen als Enkhuizen, Hoorn
 MORFOLOGIK_RULE_NL_NL | Westfriese | De tuinbouw is al eeuwen belangrijk in West-Friesland. Bij Andijk en Enkhuizen werden zaden gekweekt. In de Bangert was er al voor 1500 fruitteelt. Langedijk wa
 MORFOLOGIK_RULE_NL_NL | Westfriese | Drie zinnen over het venster Het Westfriese karakter. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Westfriese | Het Westfriese karakter
+MORFOLOGIK_RULE_NL_NL | Westfriese | Rond het jaar 700 kon je nog over land van Huisduinen naar Vlieland lopen. Vanaf de achtste eeuw begonnen mensen vanuit Texel, Wieringen en de duinen het veen t
 MORFOLOGIK_RULE_NL_NL | Westfriese | Westfriese Omringdijk
 MORFOLOGIK_RULE_NL_NL | Westfriezen | Canon van West-Friesland: Nieuwe Westfriezen
 MORFOLOGIK_RULE_NL_NL | Westfriezen | Drie zinnen over het venster Nieuwe Westfriezen. Eén zin klopt niet.
@@ -946,6 +1068,8 @@ MORFOLOGIK_RULE_NL_NL | Zuidblaak | Aan de Zuidblaak
 MORFOLOGIK_RULE_NL_NL | Zuidblaak | Johan Vlaanderen Oldenzeel begon met een boekwinkel en verkocht vanaf 1875 ook kunst. Zijn kunsthandel aan de Zuidblaak toonde nieuwe, omstreden kunst. In 1891 
 MORFOLOGIK_RULE_NL_NL | Zuidblaak | Over welk venster uit de Canon van Rotterdam gaat dit? Ik was een kunsthandel aan de Zuidblaak.
 MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
+MORFOLOGIK_RULE_NL_NL | badtent | Vanaf het eind van de negentiende eeuw kwamen er steeds meer dagjesmensen en vakantiegangers naar de kust. In 1889 kwam er in Callantsoog een badtent op het dui
+MORFOLOGIK_RULE_NL_NL | badtent | Waar kwam in 1889 een badtent?
 MORFOLOGIK_RULE_NL_NL | bak-ker | Een stukje van een woord dat je in één keer zegt: ba-naan, bak-ker.
 MORFOLOGIK_RULE_NL_NL | bee | Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.
 MORFOLOGIK_RULE_NL_NL | beheerstmee | venster beheerstmee bezignog niet geoefendkomt op een hoger niveau
@@ -996,6 +1120,7 @@ MORFOLOGIK_RULE_NL_NL | industriewindmolen | Drie zinnen over het venster Bakerm
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon (een scherm met een pijltje), of open het menu ⋮ en kies Casten, opslaan en delen › Pagina installeren (soms
 MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het installeer-icoon, of open het menu en kies App installeren (Edge: Apps › Deze site als app installeren).
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
+MORFOLOGIK_RULE_NL_NL | keileembulten | De Noordkop is het deel van Noord-Holland boven de Westfriese Omringdijk, samen met Texel. Hier ligt het oudste en het nieuwste land van de provincie. De keilee
 MORFOLOGIK_RULE_NL_NL | klootschietersbond | Bij klootschieten gooi je een houten bal met lood erin zo ver mogelijk weg. Wie met de minste worpen bij het eind is, wint. In 1883 schreef een krant over het s
 MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
 MORFOLOGIK_RULE_NL_NL | koggewrakken | In de middeleeuwen voeren koggen van de Hanzesteden over de Zuiderzee. De heren van Kuinre hadden een burcht aan de rivier de Kuinder. Ze namen soms handelssche
@@ -1016,6 +1141,8 @@ MORFOLOGIK_RULE_NL_NL | leere | Canon van Groningen: De ‘nije leere’: de opk
 MORFOLOGIK_RULE_NL_NL | leere | De ‘nije leere’: de opkomst van het protestantisme
 MORFOLOGIK_RULE_NL_NL | leere | Drie zinnen over het venster De ‘nije leere’: de opkomst van het protestantisme. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | leere | In de zestiende eeuw kwamen er nieuwe ideeën over het geloof: de ‘nije leere’. In 1528 kwam een groep wederdopers in ’t Zandt in actie, maar ze werden verslagen
+MORFOLOGIK_RULE_NL_NL | lichterschippers | Ingenieur Jan Blanken ontwierp het bijna 80 kilometer lange kanaal van Amsterdam naar Den Helder. Vanaf 1819 groeven zo'n vijfduizend arbeiders, bijna alles met
+MORFOLOGIK_RULE_NL_NL | lichterschippers | Waardoor verdween het werk van de lichterschippers?
 MORFOLOGIK_RULE_NL_NL | lân | Drie zinnen over het venster Naar het ‘lân fan dream en winsken’. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | lân | Fryske Kanon: Naar het ‘lân fan dream en winsken’
 MORFOLOGIK_RULE_NL_NL | lân | Naar het ‘lân fan dream en winsken’
@@ -1179,6 +1306,7 @@ MORFOLOGIK_RULE_NL_NL | traiectum | Wat betekent het woord traiectum?
 MORFOLOGIK_RULE_NL_NL | tumbafestival | In 1971 begon het tumbafestival.
 MORFOLOGIK_RULE_NL_NL | tumbafestival | Na 30 mei 1969 kregen de eigen kunst, muziek en taal van Curaçao veel meer aandacht. Jongeren organiseerden festivals met deelnemers van alle eilanden. In 1971 
 MORFOLOGIK_RULE_NL_NL | turfprovincie | Rond 1600 was turf een belangrijke brandstof om te stoken en te koken. Om het veen te kunnen afgraven, moest het eerst droog worden. Daarvoor waren kanalen nodi
+MORFOLOGIK_RULE_NL_NL | tuunwallen | Rond 1800 liepen er op Texel 30.000 tot 40.000 schapen. Het eiland was bekend om zijn schapenkaas. In 1846 mochten er weer schapen uit het buitenland worden ing
 MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
 MORFOLOGIK_RULE_NL_NL | uu | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
