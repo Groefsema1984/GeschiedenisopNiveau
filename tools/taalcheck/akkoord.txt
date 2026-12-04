@@ -47,6 +47,9 @@ HET_FIETS | het Haarlemmermeer | In de Tachtigjarige Oorlog belegerden de Spanja
 HET_FIETS | het Haarlemmermeer | Op het Haarlemmermeer
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 (op de iPad rechtsboven, op de iPhone onderin). Zie je het niet? Tik dan eerst op de drie puntjes ⋯ naast het adres.
 HET_FIETS | het deel-icoon | Tik op het deel-icoon 3 in de adresbalk of in het menu.
+HET_ZNW_DE_ZNW_HET | het koloniaal verleden | Canon van Leeuwarden: Jacobus Baljée en het koloniaal verleden
+HET_ZNW_DE_ZNW_HET | het koloniaal verleden | Drie zinnen over het venster Jacobus Baljée en het koloniaal verleden. Eén zin klopt niet.
+HET_ZNW_DE_ZNW_HET | het koloniaal verleden | Jacobus Baljée en het koloniaal verleden
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 IN_DE_RIJ | stonden werklozen in de rij voor | In de jaren dertig stonden werklozen in de rij voor steun.
 JAREN_APO_80 | jaren '60 | Sociaal-culturele veranderingen en toenemende pluriformiteit vanaf de jaren '60
@@ -76,6 +79,10 @@ MORFOLOGIK_RULE_NL_NL | Aardjesberg | In het Gooi en de Vechtstreek zijn sporen 
 MORFOLOGIK_RULE_NL_NL | Academia | Canon van Groningen: De Academia Groningana
 MORFOLOGIK_RULE_NL_NL | Academia | De Academia Groningana
 MORFOLOGIK_RULE_NL_NL | Academia | Drie zinnen over het venster De Academia Groningana. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Achmeatoren | Canon van Leeuwarden: De Achmeatoren
+MORFOLOGIK_RULE_NL_NL | Achmeatoren | De Achmeatoren
+MORFOLOGIK_RULE_NL_NL | Achmeatoren | De Achmeatoren is een zwarte toren van 115 meter, vlak bij het station van Leeuwarden. Architect Abe Bonnema uit Stiens ontwierp hem. De bouw begon in 1999 en i
+MORFOLOGIK_RULE_NL_NL | Achmeatoren | Drie zinnen over het venster De Achmeatoren. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Adalbert | Drie zinnen over het venster Willibrord en Adalbert brengen het christendom. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Adalbert | Onderwijscanon van Kennemerland: Willibrord en Adalbert brengen het christendom
 MORFOLOGIK_RULE_NL_NL | Adalbert | Willibrord en Adalbert brengen het christendom
@@ -147,6 +154,9 @@ MORFOLOGIK_RULE_NL_NL | Badhoeve | Drie zinnen over het venster De Badhoeve trek
 MORFOLOGIK_RULE_NL_NL | Badhoeve | Hoe heet het dorp dat rond De Badhoeve ontstond?
 MORFOLOGIK_RULE_NL_NL | Badhoeve | In 1854 kocht de Amsterdamse advocaat Jacob Paulus Amersfoordt ruim tweehonderd hectare in de nieuwe Haarlemmermeerpolder. Zijn boerderij kreeg de naam De Badho
 MORFOLOGIK_RULE_NL_NL | Balderik | In 954 begon bisschop Balderik in Oldenzaal een groep geestelijken, een kapittel. De resten van de heilige Plechelmus werden naar Oldenzaal gebracht. Voor 1150 
+MORFOLOGIK_RULE_NL_NL | Baljée | In welke stad op Java werd Baljée rijk?
+MORFOLOGIK_RULE_NL_NL | Baljée | Jacobus Baljée werd in 1752 in Leeuwarden geboren. Zijn ouders stierven jong, en hij groeide op in het Stadsweeshuis. Hij werd chirurg en voer als scheepsarts m
+MORFOLOGIK_RULE_NL_NL | Baljée | Over welk venster uit de Canon van Leeuwarden gaat dit? Baljée groeide op in het Stadsweeshuis.
 MORFOLOGIK_RULE_NL_NL | Ballumer | Vroeger hadden boeren vaak kleine stukken land die verspreid lagen. Dat kostte veel tijd en werk. De eerste ruilverkaveling van Nederland was in de Ballumer Mie
 MORFOLOGIK_RULE_NL_NL | Bandabou | Ik lig bijvoorbeeld in Bandabou.
 MORFOLOGIK_RULE_NL_NL | Bandabou | Na 1634 kwamen er overal op het eiland plantages. Daar woonden tot slaaf gemaakten in kleine huisjes van leem en maïsstengels. Na de afschaffing van de slaverni
@@ -218,6 +228,8 @@ MORFOLOGIK_RULE_NL_NL | Bloys | Het zwaard van Bloys van Treslong
 MORFOLOGIK_RULE_NL_NL | Bloys | In welke kerk hangt het zwaard van Bloys van Treslong?
 MORFOLOGIK_RULE_NL_NL | Bloys | Onderwijscanon van de Noordkop: Het zwaard van Bloys van Treslong
 MORFOLOGIK_RULE_NL_NL | Bloys | Wat liet Bloys van Treslong als teken achter?
+MORFOLOGIK_RULE_NL_NL | Boorndiep | Leeuwarden lag honderden jaren aan de Middelzee, een zeearm midden in Friesland, ook wel Boorndiep genoemd. In de vroege middeleeuwen bloeide de handel: schepen
+MORFOLOGIK_RULE_NL_NL | Boorndiep | Over welk venster uit de Canon van Leeuwarden gaat dit? De Middelzee heette ook Boorndiep.
 MORFOLOGIK_RULE_NL_NL | Borselen | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
 MORFOLOGIK_RULE_NL_NL | Bossu | In de Tachtigjarige Oorlog belegerden de Spanjaarden Haarlem. Over het Haarlemmermeer kon de stad nog worden bevoorraad. Omdat Amsterdam toen voor Spanje koos, 
 MORFOLOGIK_RULE_NL_NL | Bourtangerveen | In de prehistorie waren er geen verharde wegen, alleen zandpaden. In het natte veen kon je bijna niet lopen. Daarom legden mensen wegen van boomstammen of gevlo
@@ -230,6 +242,13 @@ MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn (1333). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn.
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | In de middeleeuwen stonden er in de streek rond de Maasmond ongeveer vierenveertig kastelen. De eerste waren van hout, vanaf ongeveer 1200 bouwde men stenen tor
+MORFOLOGIK_RULE_NL_NL | Burmaniahuis | Op 11 mei 1940 kwamen de eerste Duitse soldaten in Leeuwarden. In het begin leek er weinig te veranderen: kinderen gingen naar school en in 1941 werd zelfs een 
+MORFOLOGIK_RULE_NL_NL | Cammingha | Rond 1200 wordt de familie Cammingha voor het eerst genoemd. Ze waren een van de rijkste adellijke families van Leeuwarden en hadden honderden jaren veel macht.
+MORFOLOGIK_RULE_NL_NL | Cammingha's | Canon van Leeuwarden: De Cammingha's
+MORFOLOGIK_RULE_NL_NL | Cammingha's | De Cammingha's
+MORFOLOGIK_RULE_NL_NL | Cammingha's | Drie zinnen over het venster De Cammingha's. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Camminghaburen | Rond 1200 wordt de familie Cammingha voor het eerst genoemd. Ze waren een van de rijkste adellijke families van Leeuwarden en hadden honderden jaren veel macht.
+MORFOLOGIK_RULE_NL_NL | Camminghaburgh | Rond 1200 wordt de familie Cammingha voor het eerst genoemd. Ze waren een van de rijkste adellijke families van Leeuwarden en hadden honderden jaren veel macht.
 MORFOLOGIK_RULE_NL_NL | Campis | Assen begon als een dorp rond het klooster Maria in Campis. Na 1602 kwamen de kloostergebouwen in handen van het bestuur van Drenthe. Na 1750 werd Assen het bes
 MORFOLOGIK_RULE_NL_NL | Campis | In welke Drentse stad stond het klooster Maria in Campis?
 MORFOLOGIK_RULE_NL_NL | Campis | Na de strijd van 1227 moesten de Drenten als straf een klooster bouwen. Het stond eerst bij Coevorden, later in Assen: Maria in Campis. Er woonden ongeveer tien
@@ -283,6 +302,7 @@ MORFOLOGIK_RULE_NL_NL | Demka | Waar komt de naam Demka vandaan?
 MORFOLOGIK_RULE_NL_NL | Demka | Waarom koos Demka voor Zuilen?
 MORFOLOGIK_RULE_NL_NL | Demka | Wat werd er gemaakt in de fabriek van Demka?
 MORFOLOGIK_RULE_NL_NL | Demka | Welke gemeente met de staalfabriek Demka hoort sinds 1954 bij Utrecht?
+MORFOLOGIK_RULE_NL_NL | Deshima | Over welk venster uit de Canon van Leeuwarden gaat dit? Ze reisde mee naar de handelspost Deshima.
 MORFOLOGIK_RULE_NL_NL | Diamantbewerkersbond | Algemene Nederlandse Diamantbewerkersbond
 MORFOLOGIK_RULE_NL_NL | Diamantbewerkersbond | Drie zinnen over het venster Algemene Nederlandse Diamantbewerkersbond. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Diamantbewerkersbond | Onderwijscanon van Amsterdam: Algemene Nederlandse Diamantbewerkersbond
@@ -348,6 +368,9 @@ MORFOLOGIK_RULE_NL_NL | Eburonen | Mijn munten horen bij de Eburonen, een volk d
 MORFOLOGIK_RULE_NL_NL | Eburonen | Wie schreef over de Eburonen?
 MORFOLOGIK_RULE_NL_NL | Eeghen | Tussen 1832 en 1867 waren er vier cholera-epidemieën, waarbij duizenden mensen stierven. In 1839 begonnen katholieke zusters zieken te verplegen. In 1843 richtt
 MORFOLOGIK_RULE_NL_NL | Eeghen | Van Eeghen schonk de stad het Vondelpark.
+MORFOLOGIK_RULE_NL_NL | Eene | Eene vrouw
+MORFOLOGIK_RULE_NL_NL | Eewal | De Eewal
+MORFOLOGIK_RULE_NL_NL | Eewal | Leeuwarden lag honderden jaren aan de Middelzee, een zeearm midden in Friesland, ook wel Boorndiep genoemd. In de vroege middeleeuwen bloeide de handel: schepen
 MORFOLOGIK_RULE_NL_NL | Emmabrug | Koningin Emmabrug
 MORFOLOGIK_RULE_NL_NL | Emmabrug | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
 MORFOLOGIK_RULE_NL_NL | Emmius | In 1614 richtten de Staten van Stad en Lande een universiteit op. Ze wilden goed opgeleide dominees, artsen en bestuurders. De eerste rector was Ubbo Emmius, ee
@@ -412,7 +435,12 @@ MORFOLOGIK_RULE_NL_NL | Frankendael | Frankendael bestaat nog.
 MORFOLOGIK_RULE_NL_NL | Frankendael | In de achttiende eeuw stonk Amsterdam: de grachten waren een open riool, en leerlooierijen en suikerfabrieken gaven een vieze lucht. In de zomer braken ziektes 
 MORFOLOGIK_RULE_NL_NL | Fransche | De eerste koffiehuizen in Amsterdam kwamen rond 1663. Rond 1706 kwamen koffieplantjes van Java naar Amsterdam en werden in de Hortus gekweekt. Rond 1700 waren e
 MORFOLOGIK_RULE_NL_NL | Fresenburg | Tot in de twaalfde eeuw waren de meeste huizen in Utrecht van hout. Aan het eind van die eeuw werd baksteen betaalbaarder. Rijke families bouwden toen stenen hu
+MORFOLOGIK_RULE_NL_NL | Friesche | Friesche Adelaar
+MORFOLOGIK_RULE_NL_NL | Friesche | Hij kreeg de bijnaam Friesche Adelaar.
+MORFOLOGIK_RULE_NL_NL | Friesche | Wybrand de Geest werd in 1592 in Leeuwarden geboren als zoon van een glasschilder. Op zijn 21e liep hij naar Rome, waar hij oude Italiaanse schilderijen naboots
 MORFOLOGIK_RULE_NL_NL | Frija | Rond het begin van onze jaartelling woonden er Germaanse stammen in Noord-Holland. De Friezen waren de bekendste. Ze hielden vee, woonden verspreid en vereerden
+MORFOLOGIK_RULE_NL_NL | Frisii | De Romeinen noemden de bewoners Frisii.
+MORFOLOGIK_RULE_NL_NL | Frisii | Waar Leeuwarden nu ligt, was vroeger een kwelder die vaak overstroomde. Rond 800 voor Christus gingen mensen er langer wonen. Ze wierpen heuvels op, terpen, om 
 MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Abe Lenstra
 MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Anna Maria van Schurman
 MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Boter
@@ -670,10 +698,14 @@ MORFOLOGIK_RULE_NL_NL | Klaaifrysk | Het Fries ontstond in de vroege middeleeuwe
 MORFOLOGIK_RULE_NL_NL | Klaaifrysk | Ik heb streektalen zoals Wâldfrysk en Klaaifrysk.
 MORFOLOGIK_RULE_NL_NL | Klank-tekenkoppeling | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | Kleinpolder | Lotte Stam-Beese kwam uit Duitsland en leerde het vak bij de beroemde kunstschool Bauhaus. Na de oorlog ging ze werken bij de dienst die Rotterdam opnieuw opbou
+MORFOLOGIK_RULE_NL_NL | Kneppelfreed | Canon van Leeuwarden: Kneppelfreed
 MORFOLOGIK_RULE_NL_NL | Kneppelfreed | Drie zinnen over het venster Kneppelfreed. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Kneppelfreed | Fryske Kanon: Kneppelfreed
+MORFOLOGIK_RULE_NL_NL | Kneppelfreed | In 1951 eiste een rechter in Heerenveen dat een man die een verkeersovertreding had begaan Nederlands sprak, hoewel hij Fries wilde spreken. Journalist Fedde Sc
 MORFOLOGIK_RULE_NL_NL | Kneppelfreed | In 1951 maakte een kantonrechter in Leeuwarden een verdachte belachelijk omdat die Fries sprak. De journalisten Fedde Schurer en Tsjebbe de Jong schreven daar s
 MORFOLOGIK_RULE_NL_NL | Kneppelfreed | In welke stad gebeurde Kneppelfreed?
+MORFOLOGIK_RULE_NL_NL | Kneppelfreed | Over welk venster uit de Canon van Leeuwarden gaat dit? Kneppelfreed betekent knuppelvrijdag.
+MORFOLOGIK_RULE_NL_NL | Kneppelfreed | Wat betekent Kneppelfreed in het Nederlands?
 MORFOLOGIK_RULE_NL_NL | Koeienkerk | Na de Hervorming waren katholieke diensten verboden. Vanaf 1583 woonden tussen ’t Veld en Zijdewind ongeveer tien klopjes en twee begijnen bij een meertje. Klop
 MORFOLOGIK_RULE_NL_NL | Kolhornerdiep | De Zijpe viel in 1597 droog en de Wieringerwaard in 1610, maar het slik bij Kolhorn bleef nog lang buitendijks. In de herfst van 1844 begon de bouw van een schu
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurreservaat (1908).
@@ -699,6 +731,8 @@ MORFOLOGIK_RULE_NL_NL | Lacus | Drie zinnen over het venster Flevo Lacus. Eén z
 MORFOLOGIK_RULE_NL_NL | Lacus | Flevo Lacus
 MORFOLOGIK_RULE_NL_NL | Lacus | Rond het begin van onze jaartelling wilden de Romeinen steeds meer land veroveren. De grens van hun rijk lag bij de Rijn: de limes. Ten noorden daarvan lag een 
 MORFOLOGIK_RULE_NL_NL | Lammeken | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
+MORFOLOGIK_RULE_NL_NL | Lapkepoepen | Canon van Leeuwarden: Lapkepoepen
+MORFOLOGIK_RULE_NL_NL | Lapkepoepen | Drie zinnen over het venster Lapkepoepen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Lappiespoepen | Canon van de Zijpe: Lappiespoepen en hannekemaaiers in de Zijpe
 MORFOLOGIK_RULE_NL_NL | Lappiespoepen | Drie zinnen over het venster Lappiespoepen en hannekemaaiers in de Zijpe. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Lappiespoepen | Lappiespoepen en hannekemaaiers in de Zijpe
@@ -863,6 +897,15 @@ MORFOLOGIK_RULE_NL_NL | Middelburgsche | De Middelburgsche Commercie Compagnie
 MORFOLOGIK_RULE_NL_NL | Middelburgsche | Henriëtte van der Meij werd in 1850 geboren en was eerst lerares in Goes. Van 1885 tot 1896 werkte ze bij de Middelburgsche Courant. Ze was de eerste vrouw in N
 MORFOLOGIK_RULE_NL_NL | Middelburgsche | In de zeventiende en achttiende eeuw speelden Zeeuwen een grote rol in de slavenhandel. Schepen van de WIC, van de Middelburgsche Commercie Compagnie en van and
 MORFOLOGIK_RULE_NL_NL | Middelburgsche | Over welk venster uit De Zeeuwse Canon gaat dit? Ik werkte bij de Middelburgsche Courant.
+MORFOLOGIK_RULE_NL_NL | Middelsee | Leeuwarden lag honderden jaren aan de Middelzee, een zeearm midden in Friesland, ook wel Boorndiep genoemd. In de vroege middeleeuwen bloeide de handel: schepen
+MORFOLOGIK_RULE_NL_NL | Middelzee | Canon van Leeuwarden: De Middelzee
+MORFOLOGIK_RULE_NL_NL | Middelzee | De Middelzee
+MORFOLOGIK_RULE_NL_NL | Middelzee | Drie zinnen over het venster De Middelzee. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Middelzee | Leeuwarden lag honderden jaren aan de Middelzee, een zeearm midden in Friesland, ook wel Boorndiep genoemd. In de vroege middeleeuwen bloeide de handel: schepen
+MORFOLOGIK_RULE_NL_NL | Middelzee | Over welk venster uit de Canon van Leeuwarden gaat dit? De Middelzee heette ook Boorndiep.
+MORFOLOGIK_RULE_NL_NL | Middelzee | Rond 1300 was de Middelzee verdwenen.
+MORFOLOGIK_RULE_NL_NL | Middelzee | Wanneer was de Middelzee verdwenen?
+MORFOLOGIK_RULE_NL_NL | Middelzee | Welke andere naam had de Middelzee?
 MORFOLOGIK_RULE_NL_NL | Midwintervloed | Canon van Groningen: De Kerst- of Midwintervloed
 MORFOLOGIK_RULE_NL_NL | Midwintervloed | De Kerst- of Midwintervloed
 MORFOLOGIK_RULE_NL_NL | Midwintervloed | Drie zinnen over het venster De Kerst- of Midwintervloed. Eén zin klopt niet.
@@ -900,6 +943,7 @@ MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | De Zeeuwse Canon: Nehalenniatempel Co
 MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Drie zinnen over het venster Nehalenniatempel Colijnsplaat. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Nehalenniatempel Colijnsplaat
 MORFOLOGIK_RULE_NL_NL | Nellefabriek | Van Nellefabriek
+MORFOLOGIK_RULE_NL_NL | Nieuwestad | Vanaf de zeventiende eeuw trokken Duitse handelaren door Friesland. Ze verkochten vooral textiel, zoals linnen, en kregen daarom de bijnaam lapkepoepen. In de n
 MORFOLOGIK_RULE_NL_NL | Niewindt | Bisschop Niewindt
 MORFOLOGIK_RULE_NL_NL | Niewindt | Na 1634 kwamen er overal op het eiland plantages. Daar woonden tot slaaf gemaakten in kleine huisjes van leem en maïsstengels. Na de afschaffing van de slaverni
 MORFOLOGIK_RULE_NL_NL | Nole | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
@@ -1117,6 +1161,9 @@ MORFOLOGIK_RULE_NL_NL | Pniëlkerk | De eerste nieuwkomers in Huizen waren Moluk
 MORFOLOGIK_RULE_NL_NL | Pniëlkerk | In de tijd van de verzuiling was Nederland verdeeld in vier groepen: katholieken, protestanten, socialisten en liberalen. Elke groep had eigen scholen, kranten 
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Ik kwam uit een Portugees-joodse familie in Amsterdam.
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Typ de naam. Ik kwam uit een Portugees-joodse familie in Amsterdam.
+MORFOLOGIK_RULE_NL_NL | Princessehof | Het Princessehof
+MORFOLOGIK_RULE_NL_NL | Princessehof | Maria Louise kwam uit Kassel in Duitsland en trouwde op haar 21e met stadhouder Johan Willem Friso. Hij verdronk tijdens een reis toen zij hoogzwanger was. Zeve
+MORFOLOGIK_RULE_NL_NL | Princessehof | Ze liet het Princessehof bouwen.
 MORFOLOGIK_RULE_NL_NL | Prinsenhofconferentie | Drie zinnen over het venster Prinsenhofconferentie. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Prinsenhofconferentie | In augustus 1983 werd de jonge Kerwin Duinmeijer in de Damstraat neergestoken door een skinhead. Hij overleed in het ziekenhuis. Veel mensen vonden het onbegrij
 MORFOLOGIK_RULE_NL_NL | Prinsenhofconferentie | Onderwijscanon van Amsterdam: Prinsenhofconferentie
@@ -1342,6 +1389,8 @@ MORFOLOGIK_RULE_NL_NL | Verschuir | Gijsbert Fontein Verschuir wordt burgemeeste
 MORFOLOGIK_RULE_NL_NL | Verschuir | Gijsbert Fontein Verschuir wordt burgemeester van Alkmaar.
 MORFOLOGIK_RULE_NL_NL | Verschuir | Hoe bestuurde Fontein Verschuir de stad?
 MORFOLOGIK_RULE_NL_NL | Verschuir | In welk jaar werd Fontein Verschuir burgemeester van Alkmaar?
+MORFOLOGIK_RULE_NL_NL | Vetkopers | In 1487 waren er in Friesland twee groepen die elkaar bestreden: de Schieringers, met adel en kerk, en de Vetkopers, rijke burgers die meer macht wilden. Er gol
+MORFOLOGIK_RULE_NL_NL | Vetkopers | Schieringers en Vetkopers
 MORFOLOGIK_RULE_NL_NL | Viehoff | In 1909 organiseerde een sportbond een wandeltocht van vier dagen, naar een idee van luitenant C.D. Viehoff. Lopers moesten fit zijn, net als soldaten. In Gelde
 MORFOLOGIK_RULE_NL_NL | Viehoff | Luitenant C.D. Viehoff
 MORFOLOGIK_RULE_NL_NL | Vierlingh | Andries Vierlingh werd rond 1507 geboren in Steenbergen en was daar dijkgraaf. In de zomer van 1553 vroegen de mannen rond Van Scorel hem om hulp, omdat stormen
@@ -1444,9 +1493,14 @@ MORFOLOGIK_RULE_NL_NL | Willibrordusput | De Zeeuwse Canon: Willibrordusput
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Drie zinnen over het venster Willibrordusput. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
 MORFOLOGIK_RULE_NL_NL | Winsumerdiep | Aan het eind van de negende eeuw begonnen boeren het veen aan de randen te ontginnen. Ze groeven sloten om het water af te voeren en verdeelden het land in lang
+MORFOLOGIK_RULE_NL_NL | Wirdumerdijk | Vanaf de zeventiende eeuw trokken Duitse handelaren door Friesland. Ze verkochten vooral textiel, zoals linnen, en kregen daarom de bijnaam lapkepoepen. In de n
 MORFOLOGIK_RULE_NL_NL | Wolfskamer | De Wolfskamer
 MORFOLOGIK_RULE_NL_NL | Wormer- | In de 9e en 10e eeuw woonden er steeds meer mensen in de duinen. Er was te weinig land, dus boeren trokken het lege moeras in. Rond 950 vestigden de eerste Zaan
 MORFOLOGIK_RULE_NL_NL | Woudagemaal | Water is altijd belangrijk geweest in Friesland. Van ongeveer 600 voor Christus tot ongeveer 1000 woonden mensen op terpen. Vanaf ongeveer 1500 groeven ze kanal
+MORFOLOGIK_RULE_NL_NL | Wybrand | Canon van Leeuwarden: Portretschilder Wybrand de Geest
+MORFOLOGIK_RULE_NL_NL | Wybrand | Drie zinnen over het venster Portretschilder Wybrand de Geest. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Wybrand | Portretschilder Wybrand de Geest
+MORFOLOGIK_RULE_NL_NL | Wybrand | Wybrand de Geest werd in 1592 in Leeuwarden geboren als zoon van een glasschilder. Op zijn 21e liep hij naar Rome, waar hij oude Italiaanse schilderijen naboots
 MORFOLOGIK_RULE_NL_NL | Wâldfrysk | Het Fries ontstond in de vroege middeleeuwen. In de late middeleeuwen schreven Friezen hun wetten en brieven in het Oudfries. In de zestiende eeuw werd er bijna
 MORFOLOGIK_RULE_NL_NL | Wâldfrysk | Ik heb streektalen zoals Wâldfrysk en Klaaifrysk.
 MORFOLOGIK_RULE_NL_NL | Zaangemeenten | Canon van de Zaanstreek: De drie Zaangemeenten
@@ -1519,6 +1573,8 @@ MORFOLOGIK_RULE_NL_NL | dt-twijfel | Gebruik bij dt-twijfel een ander werkwoord 
 MORFOLOGIK_RULE_NL_NL | dwarsdeelschuur | Vanaf de zeventiende eeuw werd landbouw steeds belangrijker in Zeeland. Rijke boeren bouwden grote schuren, soms wel 35 tot 50 meter lang. De deuren zaten in de
 MORFOLOGIK_RULE_NL_NL | d’Ansembourg | In 1931 richtte Anton Mussert de NSB op. In 1935 kreeg die partij in Limburg bijna twaalf procent van de stemmen, meer dan in de rest van het land. In de oorlog
 MORFOLOGIK_RULE_NL_NL | d’Ansembourg | Op welk kasteel woonde graaf De Marchant et d’Ansembourg?
+MORFOLOGIK_RULE_NL_NL | eene | Geesje Feddes woonde in Leeuwarden, was getrouwd met een notaris en had elf kinderen. In 1870 verscheen haar pamflet Gelijk recht voor allen!, voor 30 cent te k
+MORFOLOGIK_RULE_NL_NL | eene | Over welk venster uit de Canon van Leeuwarden gaat dit? Ze schreef onder de naam eene vrouw.
 MORFOLOGIK_RULE_NL_NL | enda | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | erectus | Eugène Dubois werd in 1858 in Eijsden geboren en ging in Roermond naar school. Hij werd arts, maar wilde vooral weten hoe de mens is ontstaan. Hij reisde naar J
 MORFOLOGIK_RULE_NL_NL | et | In 1931 richtte Anton Mussert de NSB op. In 1935 kreeg die partij in Limburg bijna twaalf procent van de stemmen, meer dan in de rest van het land. In de oorlog
@@ -1558,6 +1614,7 @@ MORFOLOGIK_RULE_NL_NL | installeer-icoon | Klik rechts in de adresbalk op het in
 MORFOLOGIK_RULE_NL_NL | invulsom | Fase 2 · invulsom
 MORFOLOGIK_RULE_NL_NL | keileembulten | De Noordkop is het deel van Noord-Holland boven de Westfriese Omringdijk, samen met Texel. Hier ligt het oudste en het nieuwste land van de provincie. De keilee
 MORFOLOGIK_RULE_NL_NL | klootschietersbond | Bij klootschieten gooi je een houten bal met lood erin zo ver mogelijk weg. Wie met de minste worpen bij het eind is, wint. In 1883 schreef een krant over het s
+MORFOLOGIK_RULE_NL_NL | knuppelvrijdag | Over welk venster uit de Canon van Leeuwarden gaat dit? Kneppelfreed betekent knuppelvrijdag.
 MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
 MORFOLOGIK_RULE_NL_NL | koggewrakken | In de middeleeuwen voeren koggen van de Hanzesteden over de Zuiderzee. De heren van Kuinre hadden een burcht aan de rivier de Kuinder. Ze namen soms handelssche
 MORFOLOGIK_RULE_NL_NL | koodief | Bisschop Bernhard von Galen van Münster viel in 1665 Overijssel binnen. Zijn soldaten roofden zoveel vee dat hij de bijnaam Beernke de koodief kreeg: Bernard de
@@ -1573,6 +1630,8 @@ MORFOLOGIK_RULE_NL_NL | langhuizen | Al zo’n tienduizend jaar geleden trokken 
 MORFOLOGIK_RULE_NL_NL | lantcaerte | Canon van Overijssel: ‘Een perfecte lantcaerte’
 MORFOLOGIK_RULE_NL_NL | lantcaerte | Drie zinnen over het venster ‘Een perfecte lantcaerte’. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | lantcaerte | ‘Een perfecte lantcaerte’
+MORFOLOGIK_RULE_NL_NL | lapkepoepen | Vanaf de zeventiende eeuw trokken Duitse handelaren door Friesland. Ze verkochten vooral textiel, zoals linnen, en kregen daarom de bijnaam lapkepoepen. In de n
+MORFOLOGIK_RULE_NL_NL | lapkepoepen | Waar kwamen de lapkepoepen vandaan?
 MORFOLOGIK_RULE_NL_NL | lappiespoepen | Nederland was lange tijd rijk en trok veel arbeiders aan, ook uit Westfalen in Duitsland. In 1800 kochten twee zwagers uit Westfalen een huis in Sint Maartensbr
 MORFOLOGIK_RULE_NL_NL | leere | Canon van Groningen: De ‘nije leere’: de opkomst van het protestantisme
 MORFOLOGIK_RULE_NL_NL | leere | De ‘nije leere’: de opkomst van het protestantisme
@@ -1600,6 +1659,9 @@ MORFOLOGIK_RULE_NL_NL | mennisten | Drie zinnen over het venster Wederdopers, me
 MORFOLOGIK_RULE_NL_NL | mennisten | Onderwijscanon Zaanstreek: Wederdopers, mennisten en doopsgezinden
 MORFOLOGIK_RULE_NL_NL | mennisten | Wederdopers, mennisten en doopsgezinden
 MORFOLOGIK_RULE_NL_NL | mere | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
+MORFOLOGIK_RULE_NL_NL | mienskip | Het grote woord van het jaar was mienskip.
+MORFOLOGIK_RULE_NL_NL | mienskip | In 2013 hoorde Leeuwarden dat het de titel Culturele Hoofdstad van Europa voor 2018 had gewonnen, boven onder meer Eindhoven en Maastricht. Op 27 januari 2018 b
+MORFOLOGIK_RULE_NL_NL | mienskip | Wat betekent mienskip?
 MORFOLOGIK_RULE_NL_NL | naaldkering | Aanleg kanaal Stolpen-Schagen-Kolhorn met naaldkering
 MORFOLOGIK_RULE_NL_NL | naaldkering | Al in 1825 wilde men Schagen met het Noordhollandsch Kanaal verbinden, maar het duurde lang. Na de crisis van 1929 werd het kanaal gegraven als werkverschaffing
 MORFOLOGIK_RULE_NL_NL | naaldkering | Canon van de Zijpe: Aanleg kanaal Stolpen-Schagen-Kolhorn met naaldkering
@@ -1849,6 +1911,9 @@ NL_MULTITOKEN_SPELLING_TWO | Buena Bista | Van de eerste bewoners zijn alleen ro
 NL_MULTITOKEN_SPELLING_TWO | Hendrick Goltzius | Nadat Antwerpen in 1585 door de Spanjaarden was ingenomen, vluchtten veel protestanten naar het noorden. Het aantal inwoners van Haarlem werd in korte tijd drie
 NL_MULTITOKEN_SPELLING_TWO | John Godden | Op Curaçao werden vooral zout en fosfaat gewonnen. Zout kwam uit zoutpannen bij binnenbaaien, zoals bij Sint Marie en Santa Martha. In 1871 vond John Godden een
 NL_MULTITOKEN_SPELLING_TWO | Noord-Hollandsch Kanaal | In de negentiende eeuw veranderde de industriële revolutie het land. Stadswallen werden gesloopt en de steden groeiden. Amsterdam kreeg het Noord-Hollandsch Kan
+NL_MULTITOKEN_SPELLING_TWO | SC Cambuur | Rond 1200 wordt de familie Cammingha voor het eerst genoemd. Ze waren een van de rijkste adellijke families van Leeuwarden en hadden honderden jaren veel macht.
+NL_MULTITOKEN_SPELLING_TWO | SC Cambuur | SC Cambuur
+NL_MULTITOKEN_SPELLING_TWO | SC Cambuur | SC Cambuur heeft hun hert in het logo.
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Canon van de stad Utrecht: Industrie langs de Vaartse Rijn
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Drie zinnen over het venster Industrie langs de Vaartse Rijn. Eén zin klopt niet.
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Industrie langs de Vaartse Rijn
