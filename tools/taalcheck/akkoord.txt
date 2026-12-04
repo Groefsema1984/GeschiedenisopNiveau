@@ -117,7 +117,9 @@ MORFOLOGIK_RULE_NL_NL | Batavialand | In de Gouden Eeuw was de Zuiderzee een dru
 MORFOLOGIK_RULE_NL_NL | Bayle | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
 MORFOLOGIK_RULE_NL_NL | Bayle | Waarvoor pleitte Bayle?
 MORFOLOGIK_RULE_NL_NL | Bayle | Welke Franse denker zag Bayle als voorloper?
+MORFOLOGIK_RULE_NL_NL | Beeckestijn | Beeckestijn wordt de Witte Parel van Velsen genoemd.
 MORFOLOGIK_RULE_NL_NL | Beeckestijn | Bij het beleg van Haarlem en Alkmaar in 1572 en 1573 werden veel kastelen verwoest. In de zeventiende eeuw kochten rijke kooplieden en regenten oude kastelen of
+MORFOLOGIK_RULE_NL_NL | Beeckestijn | Rijke kooplieden uit Amsterdam en Haarlem lieten in Velsen buitenplaatsen bouwen: grote huizen met tuinen waar ze ’s zomers woonden. Op zijn hoogtepunt had Vels
 MORFOLOGIK_RULE_NL_NL | Beekenburg | De Nederlanders verdedigden de Sint Annabaai met Fort Amsterdam en later met het Riffort en het Waterfort. Andere forten, zoals Fort Beekenburg, beschermden de 
 MORFOLOGIK_RULE_NL_NL | Beekenburg | Luis Brion en Manuel Piar werden allebei geboren in Otrobanda. In 1806 verjoeg Brion als bevelhebber van Fort Beekenburg de Engelsen. Later werd hij admiraal in
 MORFOLOGIK_RULE_NL_NL | Beerenbrouck | De Nieuwe Canon van Limburg: Mathilde Haan en Charles Ruijs de Beerenbrouck
@@ -243,6 +245,10 @@ MORFOLOGIK_RULE_NL_NL | Emmius | In 1614 richtten de Staten van Stad en Lande ee
 MORFOLOGIK_RULE_NL_NL | Emmius | Mijn eerste rector was Ubbo Emmius.
 MORFOLOGIK_RULE_NL_NL | Emmius | Ubbo Emmius
 MORFOLOGIK_RULE_NL_NL | Eneasroman | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij voor mensen in Maastricht de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor g
+MORFOLOGIK_RULE_NL_NL | Engelmundus | De kerk is genoemd naar Engelmundus.
+MORFOLOGIK_RULE_NL_NL | Engelmundus | Het wapen van Velsen toont het Lam Gods met een vaandel, een teken uit het vroege christendom. Willibrord en Engelmundus brachten volgens de overlevering het ge
+MORFOLOGIK_RULE_NL_NL | Engelmunduskerk | Het wapen van Velsen toont het Lam Gods met een vaandel, een teken uit het vroege christendom. Willibrord en Engelmundus brachten volgens de overlevering het ge
+MORFOLOGIK_RULE_NL_NL | Engelmunduskerk | Wanneer werd de nieuwe Engelmunduskerk in IJmuiden ingewijd?
 MORFOLOGIK_RULE_NL_NL | Enith | Curaçao heeft veel bekende sporters voortgebracht. Ergilio Hato was een beroemde voetbalkeeper. Zwemster Enith Brigitha won in 1976 twee bronzen medailles op de
 MORFOLOGIK_RULE_NL_NL | Enith | Wat won Enith Brigitha in 1976?
 MORFOLOGIK_RULE_NL_NL | Enric | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
@@ -255,6 +261,9 @@ MORFOLOGIK_RULE_NL_NL | Etstoel | Boeren spreken recht in de Etstoel (1450). Typ
 MORFOLOGIK_RULE_NL_NL | Etstoel | Boeren spreken recht in de Etstoel.
 MORFOLOGIK_RULE_NL_NL | Etstoel | Hoe heetten de boeren die in de Etstoel zaten?
 MORFOLOGIK_RULE_NL_NL | Etstoel | Van ongeveer 1400 tot 1800 had Drenthe een eigen rechtbank: de Etstoel. Daarin zaten een voorzitter, de drost, en 24 etten uit zes gebieden van Drenthe. De ette
+MORFOLOGIK_RULE_NL_NL | Festung | Festung IJmuiden (1942).
+MORFOLOGIK_RULE_NL_NL | Festung | Festung IJmuiden (1942). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Festung | Festung IJmuiden.
 MORFOLOGIK_RULE_NL_NL | Fijenoord | Canon van Rotterdam: Etablissement Fijenoord
 MORFOLOGIK_RULE_NL_NL | Fijenoord | Drie zinnen over het venster Etablissement Fijenoord. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Fijenoord | Etablissement Fijenoord
@@ -267,9 +276,12 @@ MORFOLOGIK_RULE_NL_NL | Flevomeer | De Romeinen varen over het Flevomeer (12).
 MORFOLOGIK_RULE_NL_NL | Flevomeer | De Romeinen varen over het Flevomeer (12). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Flevomeer | De Romeinen varen over het Flevomeer.
 MORFOLOGIK_RULE_NL_NL | Flevomeer | In de middeleeuwen heette het oude Flevomeer Almere. Door overstromingen kwam het via de Waddeneilanden in verbinding met de Noordzee. Het water werd zout en he
+MORFOLOGIK_RULE_NL_NL | Flevum | Aan het begin van onze jaartelling bouwden de Romeinen bij Velsen een fort aan het Oer-IJ: Castellum Flevum. De Friezen moesten belasting betalen in de vorm van
 MORFOLOGIK_RULE_NL_NL | Flevum | Het fort Flevum wordt aangevallen (28).
 MORFOLOGIK_RULE_NL_NL | Flevum | Het fort Flevum wordt aangevallen (28). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Flevum | Het fort Flevum wordt aangevallen.
+MORFOLOGIK_RULE_NL_NL | Flevum | Over welk venster uit de Canon van Velsen gaat dit? Het fort Flevum werd in 1972 ontdekt.
+MORFOLOGIK_RULE_NL_NL | Flevum | Over welk venster uit de Onderwijscanon Velsen gaat dit? Het fort Flevum werd in 1972 ontdekt.
 MORFOLOGIK_RULE_NL_NL | Flevum | Rond 12 voor Christus kwamen de Romeinen tot aan de grote rivieren. Hun grens lag bij Katwijk. In het jaar 28 kwamen de Friezen in opstand en vielen ze het Rome
 MORFOLOGIK_RULE_NL_NL | Flevum | Rond 250 voor Christus kwamen er meer bewoners, ook in het veen achter de strandwallen. Ze groeven sloten om het land droog te maken. De Romeinse keizer Augustu
 MORFOLOGIK_RULE_NL_NL | Foreest | Agatha van Foreest wordt geboren (1733).
@@ -425,6 +437,7 @@ MORFOLOGIK_RULE_NL_NL | Hatta | Met welke leider riep Hatta in 1945 de onafhanke
 MORFOLOGIK_RULE_NL_NL | Hatta | Mohammad Hatta werd in 1902 geboren in Nederlands-Indië. Hij kwam naar Rotterdam om te studeren aan de Nederlandsche Handels-Hoogeschool, de voorloper van de Er
 MORFOLOGIK_RULE_NL_NL | Heemse | Op 10 mei 1940 trokken Duitse soldaten bij Hardenberg de grens over. Overijssel was snel bezet. In april 1943 legden arbeiders van Stork in Hengelo het werk nee
 MORFOLOGIK_RULE_NL_NL | Heemse | Over welk venster uit de Canon van Overijssel gaat dit? Ik was dominee in Heemse.
+MORFOLOGIK_RULE_NL_NL | Heerenduinen | In 1935 opende Natuurbad Velserend in Santpoort-Zuid, met donker duinwater uit drie bronnen. Tientallen jaren was het een geliefde plek, ook voor schoolreisjes.
 MORFOLOGIK_RULE_NL_NL | Hellenburg | De Zeeuwse Canon: Hellenburg Baarland
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Drie zinnen over het venster Hellenburg Baarland. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Hellenburg Baarland
@@ -511,6 +524,7 @@ MORFOLOGIK_RULE_NL_NL | Kraspoekol | Wat betekent de naam Kraspoekol? Harde …
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol (1780).
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol (1780). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal Kraspoekol.
+MORFOLOGIK_RULE_NL_NL | Kruidberg | Rijke kooplieden uit Amsterdam en Haarlem lieten in Velsen buitenplaatsen bouwen: grote huizen met tuinen waar ze ’s zomers woonden. Op zijn hoogtepunt had Vels
 MORFOLOGIK_RULE_NL_NL | Kurzaal | De Kurzaal
 MORFOLOGIK_RULE_NL_NL | Kurzaal | Vanaf ongeveer 1880 werd de kust populair. In 1881 opende in Zandvoort de Kurzaal, en er kwam een overdekte winkelstraat. Er reed zelfs een trein vanuit Zwitser
 MORFOLOGIK_RULE_NL_NL | Lacus | Canon van Flevoland: Flevo Lacus
@@ -575,6 +589,8 @@ MORFOLOGIK_RULE_NL_NL | Ludger | Welke Duitse stad werd het bisdom van Ludger, w
 MORFOLOGIK_RULE_NL_NL | Ludger | Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | Maas- | In 1906 erkende het stamboek voor koeien het Maas-, Rijn- en IJsselvee als apart ras: roodbonte koeien. Ze waren handig, omdat ze zowel melk als vlees gaven. Oo
 MORFOLOGIK_RULE_NL_NL | Maliebaanstation | In december 1843 reed de eerste trein van Amsterdam naar Utrecht. Daarna volgden lijnen naar Rotterdam, Den Bosch en Zwolle. Utrecht lag midden in het land en w
+MORFOLOGIK_RULE_NL_NL | Malorix | Aan het begin van onze jaartelling bouwden de Romeinen bij Velsen een fort aan het Oer-IJ: Castellum Flevum. De Friezen moesten belasting betalen in de vorm van
+MORFOLOGIK_RULE_NL_NL | Malorix | De Friese leiders Malorix en Verritus
 MORFOLOGIK_RULE_NL_NL | Malorix | In 1888 vonden arbeiders in Bitgum een steen met een Latijnse tekst. Vissers die voor de Romeinen werkten, hadden hem gemaakt voor de godin Hludana. De Romeinen
 MORFOLOGIK_RULE_NL_NL | Marcnesse | In de middeleeuwen heette het oude Flevomeer Almere. Door overstromingen kwam het via de Waddeneilanden in verbinding met de Noordzee. Het water werd zout en he
 MORFOLOGIK_RULE_NL_NL | Mariëngaarde | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
@@ -745,6 +761,8 @@ MORFOLOGIK_RULE_NL_NL | Noordkoppers | Canon van de Noordkop: Noordkoppers en Ro
 MORFOLOGIK_RULE_NL_NL | Noordkoppers | Drie zinnen over het venster Noordkoppers en Romeinen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Noordkoppers | Noordkoppers en Romeinen
 MORFOLOGIK_RULE_NL_NL | Noordkoppers | Onderwijscanon van de Noordkop: Noordkoppers en Romeinen
+MORFOLOGIK_RULE_NL_NL | Noordzeekanaalverbindingen | Canon van Velsen: Noordzeekanaalverbindingen
+MORFOLOGIK_RULE_NL_NL | Noordzeekanaalverbindingen | Drie zinnen over het venster Noordzeekanaalverbindingen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Northumbria | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
 MORFOLOGIK_RULE_NL_NL | Obscura | Na de onrustige Franse tijd wilden veel mensen vooral rust en welvaart, maar er was ook zin in vooruitgang. Twee Haarlemmers zijn daar een symbool van. Nicolaas
 MORFOLOGIK_RULE_NL_NL | Oegeklooster | Titus Brandsma werd in 1881 geboren in Oegeklooster bij Bolsward. Hij werd karmeliet en in 1905 priester. Later werd hij hoogleraar in Nijmegen. Hij zette zich 
@@ -970,6 +988,8 @@ MORFOLOGIK_RULE_NL_NL | Stuerghewalt | In de zestiende eeuw voerde Den Bosch oor
 MORFOLOGIK_RULE_NL_NL | Swifterbantcultuur | Canon van Flevoland: Swifterbantcultuur
 MORFOLOGIK_RULE_NL_NL | Swifterbantcultuur | Ongeveer 6000 jaar geleden woonden er al mensen in het gebied waar nu Flevoland ligt. Toen het land werd drooggelegd, vonden archeologen bij Swifterbant hun res
 MORFOLOGIK_RULE_NL_NL | Swinderen | In 1801 kwam er een schoolwet met schoolopzieners die de scholen controleerden. In Groningen waren er vernieuwers: Theodorus van Swinderen bedacht nieuwe lesmet
+MORFOLOGIK_RULE_NL_NL | Tejater | In 1969 begonnen verenigingen in Velsen het Witte Tejater, een gratis podium voor amateurs. De eerste avond was in een oud gebouw aan de Kanaalstraat. Een groep
+MORFOLOGIK_RULE_NL_NL | Tejater | Over welk venster uit de Canon van Velsen gaat dit? Het Witte Tejater begon in 1969.
 MORFOLOGIK_RULE_NL_NL | Teltsjes | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
 MORFOLOGIK_RULE_NL_NL | Teyler | In de achttiende eeuw ging het minder goed met Haarlem: de handel trok weg en er was werkloosheid. Toch waren er nog rijke burgers. Pieter Teyler van der Hulst 
 MORFOLOGIK_RULE_NL_NL | Teyler | Over welk venster uit de Canon van Haarlem gaat dit? Teyler was een rijke koopman in laken en zijde.
@@ -1013,6 +1033,12 @@ MORFOLOGIK_RULE_NL_NL | Veldeke | Rond welk jaar schreef Hendrik van Veldeke de 
 MORFOLOGIK_RULE_NL_NL | Veldeke | Volgens oude verhalen was Servatius in de vierde eeuw bisschop van Tongeren en vertrok hij naar Maastricht. Hij werd begraven op een oud Romeins grafveld buiten
 MORFOLOGIK_RULE_NL_NL | Velox | DOS, Elinkwijk en Velox
 MORFOLOGIK_RULE_NL_NL | Velox | In de jaren dertig was er een economische crisis en waren veel mensen werkloos. Om hen werk te geven, werd Stadion Galgenwaard gebouwd: werkverschaffing. Op 21 
+MORFOLOGIK_RULE_NL_NL | Velserbeek | Rijke kooplieden uit Amsterdam en Haarlem lieten in Velsen buitenplaatsen bouwen: grote huizen met tuinen waar ze ’s zomers woonden. Op zijn hoogtepunt had Vels
+MORFOLOGIK_RULE_NL_NL | Velserend | In 1935 opende Natuurbad Velserend in Santpoort-Zuid, met donker duinwater uit drie bronnen. Tientallen jaren was het een geliefde plek, ook voor schoolreisjes.
+MORFOLOGIK_RULE_NL_NL | Velserend | Natuurbad Velserend (1935).
+MORFOLOGIK_RULE_NL_NL | Velserend | Natuurbad Velserend (1935). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Velserend | Natuurbad Velserend.
+MORFOLOGIK_RULE_NL_NL | Velserend | Welke kampioen groeide op bij Velserend?
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | In de verlichting vonden mensen dat je met je verstand en met proeven de wereld kon begrijpen. In 1782 richtten twaalf Alkmaarders het genootschap Physica op. Z
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | Na de Opstand mochten katholieken hun geloof lang niet openlijk vieren. In de negentiende eeuw veranderde dat. Rond 1850 was ongeveer 41 procent van de Alkmaard
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | Na de oorlog kwamen er steeds meer auto’s. In 1958 lag er een plan van de stadsontwerper om grachten in de binnenstad te dempen en een ringweg aan te leggen. Gr
@@ -1022,6 +1048,8 @@ MORFOLOGIK_RULE_NL_NL | Vereeniging | In Rotterdam komt een afdeling van de Vere
 MORFOLOGIK_RULE_NL_NL | Vereeniging | In Rotterdam komt een afdeling van de Vereeniging voor Vrouwenkiesrecht.
 MORFOLOGIK_RULE_NL_NL | Vereeniging | Maria (Mietje) Rutgers-Hoitsema kwam uit Friesland en werd onderwijzeres. In 1873 verhuisde ze naar Rotterdam. Ze werd een leider van de vrouwenbeweging in de s
 MORFOLOGIK_RULE_NL_NL | Vereeniging | Op 14 juli 1858 richtten vijf juristen uit het provinciebestuur de Vereeniging tot beoefening van Overijsselsch Regt en Geschiedenis op: de VORG. Ze wilden de g
+MORFOLOGIK_RULE_NL_NL | Verritus | Aan het begin van onze jaartelling bouwden de Romeinen bij Velsen een fort aan het Oer-IJ: Castellum Flevum. De Friezen moesten belasting betalen in de vorm van
+MORFOLOGIK_RULE_NL_NL | Verritus | De Friese leiders Malorix en Verritus
 MORFOLOGIK_RULE_NL_NL | Verritus | In 1888 vonden arbeiders in Bitgum een steen met een Latijnse tekst. Vissers die voor de Romeinen werkten, hadden hem gemaakt voor de godin Hludana. De Romeinen
 MORFOLOGIK_RULE_NL_NL | Verschuir | Alkmaar onder Fontein Verschuir
 MORFOLOGIK_RULE_NL_NL | Verschuir | Canon van Alkmaar: Alkmaar onder Fontein Verschuir
@@ -1037,6 +1065,7 @@ MORFOLOGIK_RULE_NL_NL | Viehoff | Luitenant C.D. Viehoff
 MORFOLOGIK_RULE_NL_NL | Viglius | Hoe familie waren Bucho en Viglius?
 MORFOLOGIK_RULE_NL_NL | Viglius | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
 MORFOLOGIK_RULE_NL_NL | Viglius | Wat was Viglius van beroep?
+MORFOLOGIK_RULE_NL_NL | Vlaardingencultuur | Bij het graven van de Westbroekplas in 1990 vond stadsarcheoloog Wim Bosman na weken zoeken een pijlpunt, potscherven en ploegsporen van een akker. De vondsten 
 MORFOLOGIK_RULE_NL_NL | Vlie | Bij Westerklief op Wieringen zijn twee Vikingschatten gevonden. De eerste, uit 1996, is de grootste Vikingschat van Nederland: in een aardewerken potje zaten ar
 MORFOLOGIK_RULE_NL_NL | Voetius | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 MORFOLOGIK_RULE_NL_NL | Voo | Canon van Rotterdam: Goose van der Voo
@@ -1068,6 +1097,7 @@ MORFOLOGIK_RULE_NL_NL | Werenfried | In 726 schonk Karel Martel, een machtige Fr
 MORFOLOGIK_RULE_NL_NL | Werenfried | Wat wilden Werenfried en Ludger?
 MORFOLOGIK_RULE_NL_NL | Werenfried | Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | West-blok | De grens die Europa na 1945 verdeelde in een Oost- en een West-blok.
+MORFOLOGIK_RULE_NL_NL | Westbroekplas | Bij het graven van de Westbroekplas in 1990 vond stadsarcheoloog Wim Bosman na weken zoeken een pijlpunt, potscherven en ploegsporen van een akker. De vondsten 
 MORFOLOGIK_RULE_NL_NL | Westfries | Al sinds de strijd tegen de graven van Holland zijn West-Friezen trots op hun vrijheid. Rond 1850 kregen mensen meer oog voor wat typisch West-Fries was, juist 
 MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap (1924).
 MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap (1924). Typ de naam of het nummer van het tijdvak.
@@ -1396,6 +1426,9 @@ MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat
 NL_CHECKCASE_BATAAFSE_REVOLUTIE | Bataafse revolutie | Het streven naar grondrechten en naar politieke invloed van de burgerij in de Franse en Bataafse revolutie.
 NL_CHECKCASE_CARNAVAL | Carnaval | Canon van Curaçao: Carnaval
 NL_CHECKCASE_CARNAVAL | Carnaval | Drie zinnen over het venster Carnaval. Eén zin klopt niet.
+NL_CHECKCASE_CHRISTENEN | Christenen | Canon van Velsen: Eerste Christenen
+NL_CHECKCASE_CHRISTENEN | Christenen | Drie zinnen over het venster Eerste Christenen. Eén zin klopt niet.
+NL_CHECKCASE_CHRISTENEN | Christenen | Eerste Christenen
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock was dominee in Ulrum. Hij vond dat de Hervormde Kerk te ver afweek van het oude geloof. In 1833 werd hij geschorst. In 1834 stapte hij met een d
 NL_CHECKCASE_DE_COCK | de Cock | In 1834 stapten sommige protestanten uit de Hervormde Kerk, omdat ze vonden dat die te veel was veranderd. Dat heet de Afscheiding. In Groningen deed dominee He
@@ -1411,8 +1444,12 @@ NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Drie zinnen over het venster Vluchten
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Vluchten voor de grote oorlog
+NL_CHECKCASE_KONINGIN | Koningin | Het wapen van Velsen toont het Lam Gods met een vaandel, een teken uit het vroege christendom. Willibrord en Engelmundus brachten volgens de overlevering het ge
 NL_CHECKCASE_KONINGIN | Koningin | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
+NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Canon van Velsen: Vroege Middeleeuwen
+NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Drie zinnen over het venster Vroege Middeleeuwen. Eén zin klopt niet.
 NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Rijke kooplieden uit Middelburg lieten in de achttiende eeuw buitenplaatsen bouwen: grote huizen met een park buiten de stad. Toorenvliedt kreeg rond 1726 zijn 
+NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Vroege Middeleeuwen
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Canon van de stad Utrecht: Middeleeuwse kloosters
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse kloosters. Eén zin klopt niet.
 NL_CHECKCASE_MOEDER | Moeder | Barbara Disquis was een buitenechtelijke dochter van keizer Maximiliaan I. In 1497, toen ze vijftien was, werd ze non in het Sint-Geertruiklooster in Den Bosch.
