@@ -84,6 +84,8 @@ Naast de landelijke canon heeft bijna elke streek een eigen canon op [canonvanne
 - **Ook uitgewerkt:** Drenthe: Canon van Hoogeveen (33 vensters)
 - **Ook uitgewerkt:** Drenthe: Canon van Meppel (15 vensters)
 - **Ook uitgewerkt:** Drenthe: Canon van Noordenveld (21 vensters)
+- **Ook uitgewerkt:** Drenthe: Canon van Tynaarlo (20 vensters)
+- **Ook uitgewerkt:** Drenthe: Canon van Zuidwolde (20 vensters)
   Vensters met een eigen adres op de canonsite (`/nl/page/<nummer>/<naam>`) krijgen het veld `url`. Jaren voor Christus zijn negatief (`j:-8000`).
 - **Leerdoelen:** `src/inhoud/g7-regio-leerdoelen.js` maakt per uitgewerkt venster een leerdoel (`G.<canon>.<nr>`). Ze staan niet in `LDS`:
   ze tellen niet mee voor de domeinen en toetsen, want niet elke school heeft dezelfde regio. Oefenen gaat via de modus `regio`.
