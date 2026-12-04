@@ -657,6 +657,11 @@ MORFOLOGIK_RULE_NL_NL | Gijsbartus | Rond 1900 had Culemborg ongeveer 8000 inwon
 MORFOLOGIK_RULE_NL_NL | Gijsbartus | Stadsarchitect Gijsbartus Prins
 MORFOLOGIK_RULE_NL_NL | Gildendemocratie | Canon van de stad Utrecht: Gildendemocratie
 MORFOLOGIK_RULE_NL_NL | Gildendemocratie | Drie zinnen over het venster Gildendemocratie. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Ginkelse | Een vluchtoord op de Ginkelse heide (1914).
+MORFOLOGIK_RULE_NL_NL | Ginkelse | Een vluchtoord op de Ginkelse heide (1914). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Ginkelse | Een vluchtoord op de Ginkelse heide.
+MORFOLOGIK_RULE_NL_NL | Ginkelse | Na de val van Antwerpen in oktober 1914 vluchtten ongeveer een miljoen Belgen naar Nederland. De regering bouwde vluchtoorden voor wie geen geld had, onder meer
+MORFOLOGIK_RULE_NL_NL | Ginkelse | Parachutisten landden op de Ginkelse heide.
 MORFOLOGIK_RULE_NL_NL | Gisbertus | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 MORFOLOGIK_RULE_NL_NL | Godebald | Bisschop Godebald wilde de Kromme Rijn afdammen. De kooplieden waren boos, want die rivier was hun handelsroute. Daarom liet de bisschop een nieuw kanaal graven
 MORFOLOGIK_RULE_NL_NL | Godert | De bedijking was een enorm project. Er kwam een polderbestuur met een dijkgraaf en heemraden, dat ook zorgde voor onderwijs, armenzorg en orde. Grote investeerd
@@ -1199,6 +1204,8 @@ MORFOLOGIK_RULE_NL_NL | Noon | Haarlemse Noon
 MORFOLOGIK_RULE_NL_NL | Noon | Na het vertrek van de Spanjaarden mochten katholieken en protestanten in Haarlem een paar jaar naast elkaar hun geloof beleven. Maar in 1578, op Sacramentsdag, 
 MORFOLOGIK_RULE_NL_NL | Noorderdiep | In 1838 bouwde de Duitser Johann Thöne een glasoven aan het Noorderdiep in Nieuw-Buinen. Hij koos die plek omdat er genoeg turf was om de oven te stoken. In 184
 MORFOLOGIK_RULE_NL_NL | Noorderkade | In de twintigste eeuw verschoof het winkelhart van Alkmaar van de oostkant naar de westkant van de stad. Rond 1904 begonnen er familiebedrijven die later groot 
+MORFOLOGIK_RULE_NL_NL | Noorderkerk | De Noorderkerk
+MORFOLOGIK_RULE_NL_NL | Noorderkerk | In 1834 scheidde dominee Hendrik de Cock zich met zijn gemeente af van de Nederlandse Hervormde Kerk, omdat hij die te vrij vond. Dat heet de Afscheiding. Ook r
 MORFOLOGIK_RULE_NL_NL | Noorderkerk | Na de Alteratie van 1578 werd de katholieke kerk verboden en werden de kerken protestants. Binnen twintig jaar kwamen er nieuwe kerken: de Zuiderkerk, de Noorde
 MORFOLOGIK_RULE_NL_NL | Noordervaart | Na 1600 investeerden rijke Alkmaarders in droogmakerijen: de Zijpe, de Wieringerwaard en de Beemster. Daarna volgden de Heerhugowaard (1631) en de Schermer (163
 MORFOLOGIK_RULE_NL_NL | Noordkop | Bollen in de Noordkop (1911).
@@ -1313,6 +1320,8 @@ MORFOLOGIK_RULE_NL_NL | Noordzeekanaalverbindingen | Drie zinnen over het venste
 MORFOLOGIK_RULE_NL_NL | Norgerhaven | Veenhuizen begon als kolonie van de Maatschappij van Weldadigheid, waar arme mensen werden opgevangen. Ze moesten er werken op het land. De Maatschappij had te 
 MORFOLOGIK_RULE_NL_NL | Norgermarkt | Al rond 1500 werd in Norg een paardenmarkt gehouden. Boeren uit de wijde omgeving kwamen er paarden kopen en verkopen. In de zeventiende eeuw was de markt van N
 MORFOLOGIK_RULE_NL_NL | Northumbria | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
+MORFOLOGIK_RULE_NL_NL | Nuestra | Al in de zestiende eeuw kwamen Vlaamse turfgravers naar Ede. Veel van hen bleven en werden boer. Rond 1960 haalde de ENKA-fabriek werknemers uit Italië en vanaf
+MORFOLOGIK_RULE_NL_NL | Nuestra | Wat betekent Nuestra Casa?
 MORFOLOGIK_RULE_NL_NL | Obscura | Na de onrustige Franse tijd wilden veel mensen vooral rust en welvaart, maar er was ook zin in vooruitgang. Twee Haarlemmers zijn daar een symbool van. Nicolaas
 MORFOLOGIK_RULE_NL_NL | Oegeklooster | Titus Brandsma werd in 1881 geboren in Oegeklooster bij Bolsward. Hij werd karmeliet en in 1905 priester. Later werd hij hoogleraar in Nijmegen. Hij zette zich 
 MORFOLOGIK_RULE_NL_NL | Oera | Drie zinnen over het venster Het Oera Linda-boek. Eén zin klopt niet.
@@ -2008,6 +2017,8 @@ MORFOLOGIK_RULE_NL_NL | Zypendaal | Drie zinnen over het venster Zypendaal. Eén
 MORFOLOGIK_RULE_NL_NL | Zypendaal | In de achttiende eeuw bouwden rijke Arnhemse families buitenplaatsen op de heuvels rond de stad. De regentenfamilie Brantsen maakte van Zypendaal een buitenplaa
 MORFOLOGIK_RULE_NL_NL | Zypendaal | Landgoed Sonsbeek was lang in handen van rijke families. In 1899 kocht de gemeente Arnhem een groot deel van het landgoed van baron Van Heeckeren. Directeur gem
 MORFOLOGIK_RULE_NL_NL | Zypendaal | Over welk venster uit de Canon van Arnhem gaat dit? Zypendaal was van de familie Brantsen.
+MORFOLOGIK_RULE_NL_NL | ambtsjonkerschap | Het Ambt Ede bestond uit de dorpen Ede, Bennekom, Lunteren en Otterlo. Het bestuur lag bij de ambtsjonkers, leden van de adel. Zij regelden de rechtspraak en de
+MORFOLOGIK_RULE_NL_NL | ambtsjonkerschap | Wanneer werd het ambtsjonkerschap afgeschaft?
 MORFOLOGIK_RULE_NL_NL | armenmoeder | Een armenvader en armenmoeder
 MORFOLOGIK_RULE_NL_NL | armenmoeder | Een armenvader en armenmoeder hielden toezicht.
 MORFOLOGIK_RULE_NL_NL | armenmoeder | Wander Habing werd in 1885 geboren in Odoornerveen. Zijn vader overleed, en zijn moeder kon niet voor hem zorgen. Het armenbestuur, waarin gemeente en kerk same
@@ -2078,6 +2089,8 @@ MORFOLOGIK_RULE_NL_NL | etten | In mij zaten 24 boeren: de etten.
 MORFOLOGIK_RULE_NL_NL | etten | Van ongeveer 1400 tot 1800 had Drenthe een eigen rechtbank: de Etstoel. Daarin zaten een voorzitter, de drost, en 24 etten uit zes gebieden van Drenthe. De ette
 MORFOLOGIK_RULE_NL_NL | eu | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | fields | Heide groeit op schrale zandgrond. Vroeger graasden er overal schapen, die jonge bomen opaten. Zonder begrazing wordt heide vanzelf bos. Rond 1930 wilde natuurk
+MORFOLOGIK_RULE_NL_NL | fields | Vanaf ongeveer 800 voor Christus groeide de bevolking rond Ede. Doordat er steeds werd geoogst, raakten de akkers uitgeput. Boeren legden daarom kleine akkers a
+MORFOLOGIK_RULE_NL_NL | fields | Wie bedacht de naam Celtic fields?
 MORFOLOGIK_RULE_NL_NL | geoefendkomt | venster beheerstmee bezignog niet geoefendkomt op een hoger niveau
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | geuzenzwaard | Een geuzenzwaard in de kerk (1572).
@@ -2401,6 +2414,7 @@ NL_CHECKCASE_CHRISTENEN | Christenen | Drie zinnen over het venster Eerste Chris
 NL_CHECKCASE_CHRISTENEN | Christenen | Eerste Christenen
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock was dominee in Ulrum. Hij vond dat de Hervormde Kerk te ver afweek van het oude geloof. In 1833 werd hij geschorst. In 1834 stapte hij met een d
+NL_CHECKCASE_DE_COCK | de Cock | In 1834 scheidde dominee Hendrik de Cock zich met zijn gemeente af van de Nederlandse Hervormde Kerk, omdat hij die te vrij vond. Dat heet de Afscheiding. Ook r
 NL_CHECKCASE_DE_COCK | de Cock | In 1834 stapten sommige protestanten uit de Hervormde Kerk, omdat ze vonden dat die te veel was veranderd. Dat heet de Afscheiding. In Groningen deed dominee He
 NL_CHECKCASE_DE_COCK | de Cock | Na de opstand tegen Spanje werd het protestantse geloof in de Republiek het belangrijkste. Op Schokland bleven toch veel mensen katholiek, maar op Urk werden de
 NL_CHECKCASE_DE_GROOTE | de Groote | Burgemeester Hulst van Zijpe ijverde jarenlang voor een stoomtram van Schagen via de Zijpe naar Alkmaar. Er was lang ruzie over de route. Uiteindelijk kwam de l
@@ -2419,8 +2433,10 @@ NL_CHECKCASE_DR_ | Dr. | Canon van Curaçao: Dr. M.F. da Costa Gomez
 NL_CHECKCASE_DR_ | Dr. | Drie zinnen over het venster Dr. M.F. da Costa Gomez. Eén zin klopt niet.
 NL_CHECKCASE_GEMEENTE | Gemeente | Canon van Borger-Odoorn (groep 5 en 6): Gemeente Borger-Odoorn
 NL_CHECKCASE_GEMEENTE | Gemeente | Canon van Borger-Odoorn (groep 7 en 8): Gemeente Borger-Odoorn
+NL_CHECKCASE_GEMEENTE | Gemeente | Canon van Ede: Gemeente Ede
 NL_CHECKCASE_GEMEENTE | Gemeente | Canon van Huizen: Gemeente in de groei
 NL_CHECKCASE_GEMEENTE | Gemeente | Drie zinnen over het venster Gemeente Borger-Odoorn. Eén zin klopt niet.
+NL_CHECKCASE_GEMEENTE | Gemeente | Drie zinnen over het venster Gemeente Ede. Eén zin klopt niet.
 NL_CHECKCASE_GEMEENTE | Gemeente | Drie zinnen over het venster Gemeente in de groei. Eén zin klopt niet.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Canon van Rotterdam: Vluchten voor de grote oorlog
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Drie zinnen over het venster Vluchten voor de grote oorlog. Eén zin klopt niet.
@@ -2448,6 +2464,7 @@ NL_CHECKCASE_MOEDER | Moeder | Na de verovering van 1629 werd het beeld van de Z
 NL_CHECKCASE_MOEDER | Moeder | Rond 1220 stond er een kerk in romaanse stijl. In 1350 begon de bouw van de gotische Sint-Jan. Dat duurde zo’n 150 jaar. Rond 1380 werd een houten Mariabeeld ge
 NL_CHECKCASE_MOEDER | Moeder | Wat is de Zoete Moeder?
 NL_CHECKCASE_TANTE | Tante | In de jaren vijftig en zestig werden Amsterdammers steeds trotser op hun stad, vooral in de Jordaan, de bekendste volkswijk. De gemeente wilde de oude huizen ee
+NL_CHECKCASE_VAL_VAN_ANTWERPEN | val van Antwerpen | Na de val van Antwerpen in oktober 1914 vluchtten ongeveer een miljoen Belgen naar Nederland. De regering bouwde vluchtoorden voor wie geen geld had, onder meer
 NL_CHECKCASE_VAN_DALE | van Dale | De Zeeuwse Canon: Johan Hendrik van Dale
 NL_CHECKCASE_VAN_DALE | van Dale | Drie zinnen over het venster Johan Hendrik van Dale. Eén zin klopt niet.
 NL_CHECKCASE_VAN_DALE | van Dale | Johan Hendrik van Dale
