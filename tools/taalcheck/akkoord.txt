@@ -409,6 +409,12 @@ MORFOLOGIK_RULE_NL_NL | Eeghen | Van Eeghen schonk de stad het Vondelpark.
 MORFOLOGIK_RULE_NL_NL | Eene | Eene vrouw
 MORFOLOGIK_RULE_NL_NL | Eewal | De Eewal
 MORFOLOGIK_RULE_NL_NL | Eewal | Leeuwarden lag honderden jaren aan de Middelzee, een zeearm midden in Friesland, ook wel Boorndiep genoemd. In de vroege middeleeuwen bloeide de handel: schepen
+MORFOLOGIK_RULE_NL_NL | Ekelenberg | Graven op de Ekelenberg (2800 voor Christus).
+MORFOLOGIK_RULE_NL_NL | Ekelenberg | Graven op de Ekelenberg (2800 voor Christus). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Ekelenberg | Graven op de Ekelenberg.
+MORFOLOGIK_RULE_NL_NL | Ekelenberg | In 1898 waren arbeiders op de Ekelenberg bezig de grond klaar te maken voor een bos. Ze vonden in een grafheuvel een urn, een pot met de as van een overledene. 
+MORFOLOGIK_RULE_NL_NL | Ekelenberg | Lange tijd liepen er schapen op de heide. Hun mest werd met heideplaggen gemengd om de akkers vruchtbaar te houden. Aan het eind van de negentiende eeuw kwam ku
+MORFOLOGIK_RULE_NL_NL | Ekelenberg | Over welk venster uit de Canon van Zuidwolde gaat dit? In 1898 vonden arbeiders een urn op de Ekelenberg.
 MORFOLOGIK_RULE_NL_NL | Emmabrug | Koningin Emmabrug
 MORFOLOGIK_RULE_NL_NL | Emmabrug | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
 MORFOLOGIK_RULE_NL_NL | Emmius | In 1614 richtten de Staten van Stad en Lande een universiteit op. Ze wilden goed opgeleide dominees, artsen en bestuurders. De eerste rector was Ubbo Emmius, ee
@@ -437,6 +443,8 @@ MORFOLOGIK_RULE_NL_NL | Etstoel | Hoe heetten de boeren die in de Etstoel zaten?
 MORFOLOGIK_RULE_NL_NL | Etstoel | Van ongeveer 1400 tot 1800 had Drenthe een eigen rechtbank: de Etstoel. Daarin zaten een voorzitter, de drost, en 24 etten uit zes gebieden van Drenthe. De ette
 MORFOLOGIK_RULE_NL_NL | Ewsum | Casper van Ewsum
 MORFOLOGIK_RULE_NL_NL | Ewsum | In de veertiende eeuw was Ter Heyl een bezit van het klooster van Aduard, in Groningen. De monniken wonnen er klei en turf. Monniken die zich niet aan de regels
+MORFOLOGIK_RULE_NL_NL | Falieberg | In Zuidwolde wordt Zuidwest-Drents gesproken, een streektaal die bij het Nedersaksisch hoort. Een kenmerk is de e aan het begin van een voltooid deelwoord: in p
+MORFOLOGIK_RULE_NL_NL | Falieberg | Lange tijd liepen er schapen op de heide. Hun mest werd met heideplaggen gemengd om de akkers vruchtbaar te houden. Aan het eind van de negentiende eeuw kwam ku
 MORFOLOGIK_RULE_NL_NL | Feggelen | De Diemer IJsclub uit 1887 is waarschijnlijk de oudste sportvereniging van Diemen. In 1931 werd een voetbal- en atletiekvereniging opgericht, nu SV Diemen. Diem
 MORFOLOGIK_RULE_NL_NL | Feggelen | Iet van Feggelen
 MORFOLOGIK_RULE_NL_NL | Feggelen | Waarin werd Iet van Feggelen wereldkampioen?
@@ -773,6 +781,9 @@ MORFOLOGIK_RULE_NL_NL | Kalverpolder | Eind jaren zestig groeide de Zaanstreek s
 MORFOLOGIK_RULE_NL_NL | Keezen | Over welk venster uit de Canon van Meppel gaat dit? Patriotten werden ook wel Keezen genoemd.
 MORFOLOGIK_RULE_NL_NL | Keezen | Rond 1785 was Nederland verdeeld. Aan de ene kant stonden de Oranjegezinden, die achter de stadhouder stonden. Aan de andere kant stonden de patriotten, die von
 MORFOLOGIK_RULE_NL_NL | Kenenburg | Op 20 september 1596 kregen twee mannen en een vrouw van de Staten van Holland toestemming om de Zijpe opnieuw in te dijken. Toestemming van een keizer of konin
+MORFOLOGIK_RULE_NL_NL | Kerkenbosch | Al in de zeventiende eeuw stond er een school in Kerkenbosch. In buurtschappen als Linde waren winterscholen: kinderen gingen alleen in de winter, want in de zo
+MORFOLOGIK_RULE_NL_NL | Kerkenbosch | Na 1850 wilden steeds meer mensen boter en varkensvlees kopen. Boeren gingen samenwerken in coöperaties: bedrijven die van henzelf waren. Rond 1900 richtten ong
+MORFOLOGIK_RULE_NL_NL | Kerkenbosch | Vanaf de achtste eeuw maakten mensen open plekken in het bos, om er te wonen en akkers aan te leggen. Zo'n open plek heette een lo. Je ziet dat woord nog in nam
 MORFOLOGIK_RULE_NL_NL | Keugat | Tussen 1970 en 1990 groeide Huizen van ongeveer 20.000 naar bijna 42.000 inwoners. Het aantal winkels groeide niet mee, en in het Oude Dorp dreigden leegstand e
 MORFOLOGIK_RULE_NL_NL | Keuredag | In 1242 gaf gravin Johanna van Constantinopel de Vier Ambachten een keur. Dat was een document met regels voor bestuur, rechtspraak en de dijken. De Vier Ambach
 MORFOLOGIK_RULE_NL_NL | Kezennest | Canon van Meppel: Kezennest
@@ -885,6 +896,7 @@ MORFOLOGIK_RULE_NL_NL | Ludger | Waar werd Ludger in 805 bisschop?
 MORFOLOGIK_RULE_NL_NL | Ludger | Wat wilden Werenfried en Ludger?
 MORFOLOGIK_RULE_NL_NL | Ludger | Welke Duitse stad werd het bisdom van Ludger, waar ook de Achterhoek onder viel?
 MORFOLOGIK_RULE_NL_NL | Ludger | Werenfried en Ludger
+MORFOLOGIK_RULE_NL_NL | Luitenantsbargies | In 1898 waren arbeiders op de Ekelenberg bezig de grond klaar te maken voor een bos. Ze vonden in een grafheuvel een urn, een pot met de as van een overledene. 
 MORFOLOGIK_RULE_NL_NL | Lustigh | De kroniek van Lustigh (1713).
 MORFOLOGIK_RULE_NL_NL | Lustigh | De kroniek van Lustigh (1713). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Lustigh | De kroniek van Lustigh.
@@ -1055,6 +1067,7 @@ MORFOLOGIK_RULE_NL_NL | Nellefabriek | Van Nellefabriek
 MORFOLOGIK_RULE_NL_NL | Nieuwestad | Vanaf de zeventiende eeuw trokken Duitse handelaren door Friesland. Ze verkochten vooral textiel, zoals linnen, en kregen daarom de bijnaam lapkepoepen. In de n
 MORFOLOGIK_RULE_NL_NL | Niewindt | Bisschop Niewindt
 MORFOLOGIK_RULE_NL_NL | Niewindt | Na 1634 kwamen er overal op het eiland plantages. Daar woonden tot slaaf gemaakten in kleine huisjes van leem en maïsstengels. Na de afschaffing van de slaverni
+MORFOLOGIK_RULE_NL_NL | Nolderveld | Lange tijd liepen er schapen op de heide. Hun mest werd met heideplaggen gemengd om de akkers vruchtbaar te houden. Aan het eind van de negentiende eeuw kwam ku
 MORFOLOGIK_RULE_NL_NL | Nole | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
 MORFOLOGIK_RULE_NL_NL | Noon | De Haarlemse Noon (1578).
 MORFOLOGIK_RULE_NL_NL | Noon | De Haarlemse Noon (1578). Typ de naam of het nummer van het tijdvak.
@@ -1232,6 +1245,7 @@ MORFOLOGIK_RULE_NL_NL | Oudorperpolder | Van welke twee kastelen kun je in de Ou
 MORFOLOGIK_RULE_NL_NL | Overijsselsch | Op 14 juli 1858 richtten vijf juristen uit het provinciebestuur de Vereeniging tot beoefening van Overijsselsch Regt en Geschiedenis op: de VORG. Ze wilden de g
 MORFOLOGIK_RULE_NL_NL | Overkwartier | In 1701 begon een lange oorlog om de troon van Spanje. Die eindigde in 1713 met de Vrede van Utrecht. Daarna werd het Gelderse Overkwartier, met steden als Roer
 MORFOLOGIK_RULE_NL_NL | Overkwartier | In hoeveel stukken werd het Gelderse Overkwartier verdeeld?
+MORFOLOGIK_RULE_NL_NL | Overmarsen | De kerk op de Rug trok bewoners aan. Langs de weg kwamen boerderijen, ambachtslieden en een school met een huis voor de meester. Rond 1900 waren niet alle inwon
 MORFOLOGIK_RULE_NL_NL | Oversticht | Canon van Overijssel: Het Oversticht
 MORFOLOGIK_RULE_NL_NL | Oversticht | De bisschop van Utrecht had in de middeleeuwen twee soorten macht: hij leidde de kerk en hij bestuurde een groot gebied. Het deel ten oosten van de IJssel heett
 MORFOLOGIK_RULE_NL_NL | Oversticht | Drie zinnen over het venster Het Oversticht. Eén zin klopt niet.
@@ -1473,6 +1487,13 @@ MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Canon van ’s-Hertogenbosch: Het Stuergh
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Drie zinnen over het venster Het Stuerghewalt. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Het Stuerghewalt
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | In de zestiende eeuw voerde Den Bosch oorlog met het hertogdom Gelre. In 1511 maakte de smid Jan Fick uit Keulen een enorm ijzeren kanon voor de stad: het Stuer
+MORFOLOGIK_RULE_NL_NL | Suthwalda | Canon van Zuidwolde: Suthwalda op de kaart
+MORFOLOGIK_RULE_NL_NL | Suthwalda | Drie zinnen over het venster Suthwalda op de kaart. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Suthwalda | Suthwalda op de kaart
+MORFOLOGIK_RULE_NL_NL | Suthwalda | Suthwalda was eerst een gebied, geen dorp.
+MORFOLOGIK_RULE_NL_NL | Suthwalda | Vanaf de achtste eeuw maakten mensen open plekken in het bos, om er te wonen en akkers aan te leggen. Zo'n open plek heette een lo. Je ziet dat woord nog in nam
+MORFOLOGIK_RULE_NL_NL | Suthwalda | Wanneer werd Suthwalda voor het eerst opgeschreven?
+MORFOLOGIK_RULE_NL_NL | Suthwalda | Wat was Suthwalda eerst?
 MORFOLOGIK_RULE_NL_NL | Swartwoude | Ameland heeft vier dorpen: Hollum in het westen, dan Ballum, dan Nes en helemaal in het oosten Buren. Elk dorp heeft een eigen karakter, maar ze hebben ook veel
 MORFOLOGIK_RULE_NL_NL | Swartwoude | De oudste vermelding van Ameland komt uit het begin van de negende eeuw. Een edelman, Reginmunt, schonk toen bezit op het eiland aan de abdij van Fulda in Duits
 MORFOLOGIK_RULE_NL_NL | Swifterbantcultuur | Canon van Flevoland: Swifterbantcultuur
@@ -1634,6 +1655,10 @@ MORFOLOGIK_RULE_NL_NL | Wederdopersoproer | Drie zinnen over het venster Wederdo
 MORFOLOGIK_RULE_NL_NL | Wederdopersoproer | Onderwijscanon van Amsterdam: Wederdopersoproer
 MORFOLOGIK_RULE_NL_NL | Welshbrug | Op 22 oktober 1944 begon de 53e Welsh Divisie van het Britse leger aan de bevrijding van Den Bosch. De stad werd zwaar beschoten met tienduizenden granaten. Op 
 MORFOLOGIK_RULE_NL_NL | Welvelde | Havezate De Klencke staat tussen Oosterhesselen en Sleen, aan het Drostendiep. Het huis bestaat zeker sinds 1464, toen Geert ter Klencke afspraken maakte over e
+MORFOLOGIK_RULE_NL_NL | Wemme | Canon van Zuidwolde: Museum De Wemme
+MORFOLOGIK_RULE_NL_NL | Wemme | Drie zinnen over het venster Museum De Wemme. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Wemme | Museum De Wemme
+MORFOLOGIK_RULE_NL_NL | Wemme | Museum De Wemme is een streekmuseum in een oude boerderij uit de buurtschap Wemmenhove. Vijf generaties van dezelfde familie hebben er gewoond. In 1983 kocht de
 MORFOLOGIK_RULE_NL_NL | Wendelmoet | Uit welke stad kwam Wendelmoet Claesdochter?
 MORFOLOGIK_RULE_NL_NL | Wendelmoet | Wendelmoet Claesdochter
 MORFOLOGIK_RULE_NL_NL | Wendelmoet | Wendelmoet Claesdochter werd om haar geloof gedood.
@@ -1813,11 +1838,13 @@ MORFOLOGIK_RULE_NL_NL | dt-twijfel | Gebruik bij dt-twijfel een ander werkwoord 
 MORFOLOGIK_RULE_NL_NL | dwarsdeelschuur | Vanaf de zeventiende eeuw werd landbouw steeds belangrijker in Zeeland. Rijke boeren bouwden grote schuren, soms wel 35 tot 50 meter lang. De deuren zaten in de
 MORFOLOGIK_RULE_NL_NL | d’Ansembourg | In 1931 richtte Anton Mussert de NSB op. In 1935 kreeg die partij in Limburg bijna twaalf procent van de stemmen, meer dan in de rest van het land. In de oorlog
 MORFOLOGIK_RULE_NL_NL | d’Ansembourg | Op welk kasteel woonde graaf De Marchant et d’Ansembourg?
+MORFOLOGIK_RULE_NL_NL | edaone | In Zuidwolde wordt Zuidwest-Drents gesproken, een streektaal die bij het Nedersaksisch hoort. Een kenmerk is de e aan het begin van een voltooid deelwoord: in p
 MORFOLOGIK_RULE_NL_NL | eene | Geesje Feddes woonde in Leeuwarden, was getrouwd met een notaris en had elf kinderen. In 1870 verscheen haar pamflet Gelijk recht voor allen!, voor 30 cent te k
 MORFOLOGIK_RULE_NL_NL | eene | Over welk venster uit de Canon van Leeuwarden gaat dit? Ze schreef onder de naam eene vrouw.
 MORFOLOGIK_RULE_NL_NL | eilandtaal | Een eigen eilandtaal (1900).
 MORFOLOGIK_RULE_NL_NL | eilandtaal | Een eigen eilandtaal (1900). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | eilandtaal | Een eigen eilandtaal.
+MORFOLOGIK_RULE_NL_NL | elopen | In Zuidwolde wordt Zuidwest-Drents gesproken, een streektaal die bij het Nedersaksisch hoort. Een kenmerk is de e aan het begin van een voltooid deelwoord: in p
 MORFOLOGIK_RULE_NL_NL | enda | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | erectus | Eugène Dubois werd in 1858 in Eijsden geboren en ging in Roermond naar school. Hij werd arts, maar wilde vooral weten hoe de mens is ontstaan. Hij reisde naar J
 MORFOLOGIK_RULE_NL_NL | et | In 1931 richtte Anton Mussert de NSB op. In 1935 kreeg die partij in Limburg bijna twaalf procent van de stemmen, meer dan in de rest van het land. In de oorlog
@@ -1886,6 +1913,8 @@ MORFOLOGIK_RULE_NL_NL | leere | In de zestiende eeuw kwamen er nieuwe ideeën ov
 MORFOLOGIK_RULE_NL_NL | lelievereniging | Al in 1878 probeerde iemand in Schagerbrug bloembollen te telen, maar dat lukte niet lang. Vanaf 1960 groeide de bollenteelt snel: van 66 hectare in 1960 naar 2
 MORFOLOGIK_RULE_NL_NL | lichterschippers | Ingenieur Jan Blanken ontwierp het bijna 80 kilometer lange kanaal van Amsterdam naar Den Helder. Vanaf 1819 groeven zo'n vijfduizend arbeiders, bijna alles met
 MORFOLOGIK_RULE_NL_NL | lichterschippers | Waardoor verdween het werk van de lichterschippers?
+MORFOLOGIK_RULE_NL_NL | lo | Over welk venster uit de Canon van Zuidwolde gaat dit? Een open plek in het bos heette een lo.
+MORFOLOGIK_RULE_NL_NL | lo | Vanaf de achtste eeuw maakten mensen open plekken in het bos, om er te wonen en akkers aan te leggen. Zo'n open plek heette een lo. Je ziet dat woord nog in nam
 MORFOLOGIK_RULE_NL_NL | lân | Drie zinnen over het venster Naar het ‘lân fan dream en winsken’. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | lân | Fryske Kanon: Naar het ‘lân fan dream en winsken’
 MORFOLOGIK_RULE_NL_NL | lân | Naar het ‘lân fan dream en winsken’
@@ -1916,6 +1945,9 @@ MORFOLOGIK_RULE_NL_NL | mennisten | Drie zinnen over het venster Wederdopers, me
 MORFOLOGIK_RULE_NL_NL | mennisten | Onderwijscanon Zaanstreek: Wederdopers, mennisten en doopsgezinden
 MORFOLOGIK_RULE_NL_NL | mennisten | Wederdopers, mennisten en doopsgezinden
 MORFOLOGIK_RULE_NL_NL | mere | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
+MORFOLOGIK_RULE_NL_NL | meule | Canon van Zuidwolde: Over molens en de meule
+MORFOLOGIK_RULE_NL_NL | meule | Drie zinnen over het venster Over molens en de meule. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | meule | Over molens en de meule
 MORFOLOGIK_RULE_NL_NL | mienskip | Het grote woord van het jaar was mienskip.
 MORFOLOGIK_RULE_NL_NL | mienskip | In 2013 hoorde Leeuwarden dat het de titel Culturele Hoofdstad van Europa voor 2018 had gewonnen, boven onder meer Eindhoven en Maastricht. Op 27 januari 2018 b
 MORFOLOGIK_RULE_NL_NL | mienskip | Wat betekent mienskip?
@@ -2077,6 +2109,9 @@ MORFOLOGIK_RULE_NL_NL | sproake | In Overijssel spreken mensen Nedersaksisch, zo
 MORFOLOGIK_RULE_NL_NL | sproake | Wie schreef het gedicht Oonze eigen sproake?
 MORFOLOGIK_RULE_NL_NL | sproake | ‘Oonze eigen sproake’
 MORFOLOGIK_RULE_NL_NL | steelbandmuziek | Het carnaval wordt in 1872 voor het eerst op papier genoemd. In 1945 trokken werknemers van de raffinaderij voor het eerst met steelbandmuziek door de straten. 
+MORFOLOGIK_RULE_NL_NL | taol | Canon van Zuidwolde: Drentse taol
+MORFOLOGIK_RULE_NL_NL | taol | Drentse taol
+MORFOLOGIK_RULE_NL_NL | taol | Drie zinnen over het venster Drentse taol. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spel: jij zegt "zwaar", je kind zegt "licht".
 MORFOLOGIK_RULE_NL_NL | thu | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | torarol | Naast mijn ingang staat een monument in de vorm van een torarol.
