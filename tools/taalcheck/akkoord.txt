@@ -722,6 +722,12 @@ MORFOLOGIK_RULE_NL_NL | Huizerhoef | Het landschap van het Gooi is gevormd door 
 MORFOLOGIK_RULE_NL_NL | Huizerhoef | Welke vogels broeden op het eiland Huizerhoef?
 MORFOLOGIK_RULE_NL_NL | Huizermaat | Na de oorlog was er een groot tekort aan woningen. In 1965 besloot Huizen het grasland van de Oostermeent te bebouwen. De eerste wijken waren de Zenderwijk, Bov
 MORFOLOGIK_RULE_NL_NL | Hummelschool | In 1901 kwam de leerplicht: alle kinderen van 6 tot 12 jaar moesten naar school. In Meppel werd toen de Vledderschool gebouwd, op dat moment de modernste school
+MORFOLOGIK_RULE_NL_NL | Hunenborg | Bij welk dorp ligt de Hunenborg?
+MORFOLOGIK_RULE_NL_NL | Hunenborg | Canon van Tynaarlo: De Hunenborg
+MORFOLOGIK_RULE_NL_NL | Hunenborg | De Hunenborg
+MORFOLOGIK_RULE_NL_NL | Hunenborg | De Hunenborg bij Midlaren bestaat uit twee hunebedden, D3 en D4. Ze zijn ongeveer 5000 jaar oud en gebouwd door de eerste boeren, de mensen van de trechterbeker
+MORFOLOGIK_RULE_NL_NL | Hunenborg | Over welk venster uit de Canon van Tynaarlo gaat dit? De Hunenborg bestaat uit twee hunebedden.
+MORFOLOGIK_RULE_NL_NL | Hunenborg | Waarom is het bijzonder dat de Hunenborg nooit is opgeknapt?
 MORFOLOGIK_RULE_NL_NL | Hunzedal | Canon van Borger-Odoorn (groep 5 en 6): Hunzedal
 MORFOLOGIK_RULE_NL_NL | Hunzedal | Canon van Borger-Odoorn (groep 7 en 8): Hunzedal
 MORFOLOGIK_RULE_NL_NL | Hunzedal | Het Hunzedal ligt naast de Hondsrug, ten oosten van onder meer Buinen en Bronneger. Het dal ontstond in de laatste ijstijd. Ongeveer 10.000 jaar geleden werd he
@@ -807,6 +813,9 @@ MORFOLOGIK_RULE_NL_NL | Kurzaal | De Kurzaal
 MORFOLOGIK_RULE_NL_NL | Kurzaal | Vanaf ongeveer 1880 werd de kust populair. In 1881 opende in Zandvoort de Kurzaal, en er kwam een overdekte winkelstraat. Er reed zelfs een trein vanuit Zwitser
 MORFOLOGIK_RULE_NL_NL | Kwaku-voetbaltoernooi | In de jaren zestig werd de Bijlmer ontworpen als moderne wijk met hoge flats, brede wegen en veel groen. Door bezuinigingen en slecht onderhoud ontstonden er pr
 MORFOLOGIK_RULE_NL_NL | Kymmellborg | Havezate De Klencke staat tussen Oosterhesselen en Sleen, aan het Drostendiep. Het huis bestaat zeker sinds 1464, toen Geert ter Klencke afspraken maakte over e
+MORFOLOGIK_RULE_NL_NL | Laarwoud | Een havezate was een groot herenhuis van een adellijke familie. Wie er woonde, mocht meepraten in het bestuur van Drenthe. In 1646 telde Drenthe achttien haveza
+MORFOLOGIK_RULE_NL_NL | Laarwoud | Havezate Laarwoud in Zuidlaren heeft een gracht.
+MORFOLOGIK_RULE_NL_NL | Laarwoud | In 1998 werden de gemeenten Eelde, Vries en Zuidlaren samengevoegd. Eerst heette de nieuwe gemeente naar de beginletters EVZ, later Tynaarlo. Het gemeentehuis k
 MORFOLOGIK_RULE_NL_NL | Lacus | Canon van Flevoland: Flevo Lacus
 MORFOLOGIK_RULE_NL_NL | Lacus | De Romeinen noemden mij Flevo Lacus.
 MORFOLOGIK_RULE_NL_NL | Lacus | Drie zinnen over het venster Flevo Lacus. Eén zin klopt niet.
@@ -831,6 +840,7 @@ MORFOLOGIK_RULE_NL_NL | Lauwerszee | De Lauwerszee wordt afgesloten (1969). Typ 
 MORFOLOGIK_RULE_NL_NL | Lauwerszee | De Lauwerszee wordt afgesloten.
 MORFOLOGIK_RULE_NL_NL | Lauwerszee | Drie zinnen over het venster Afsluiting van de Lauwerszee. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Lauwerszee | In 1969 werd de Lauwerszee met een dijk afgesloten van de Waddenzee. Zo ontstond het Lauwersmeer. Veel Friezen waren voor de afsluiting, voor de veiligheid. Maa
+MORFOLOGIK_RULE_NL_NL | Lebbestaok | Een boermarke was een dorp met al het land eromheen: de heide, de venen en de bossen. Dat land werd samen gebruikt. De eigenerfden, de boeren met een eigen boer
 MORFOLOGIK_RULE_NL_NL | Lebuïnus | Canon van Overijssel: Lebuïnus
 MORFOLOGIK_RULE_NL_NL | Lebuïnus | Drie zinnen over het venster Lebuïnus. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Lebuïnus | In 768 stak de Engelse prediker Lebuïnus de IJssel over. De rivier was toen de grens tussen het rijk van de Franken en het land van de Saksen. Waar nu Deventer 
@@ -840,6 +850,7 @@ MORFOLOGIK_RULE_NL_NL | Lebuïnus | Lebuïnus brengt het christendom naar Devent
 MORFOLOGIK_RULE_NL_NL | Lebuïnus | Lebuïnus brengt het christendom naar Deventer.
 MORFOLOGIK_RULE_NL_NL | Leijndie | Mijn kapitein heette Leijndie Smit.
 MORFOLOGIK_RULE_NL_NL | Leijndie | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
+MORFOLOGIK_RULE_NL_NL | Lemferdinge | Een havezate was een groot herenhuis van een adellijke familie. Wie er woonde, mocht meepraten in het bestuur van Drenthe. In 1646 telde Drenthe achttien haveza
 MORFOLOGIK_RULE_NL_NL | Lemferdinge | Ik woonde op landgoed Lemferdinge.
 MORFOLOGIK_RULE_NL_NL | Lemferdinge | Vanaf ongeveer 1870 kwamen vrouwen op voor meer rechten. Ze wilden studeren en meedoen in de samenleving. Gezina Bähler-Boerma, geboren in 1874 in Assen, woonde
 MORFOLOGIK_RULE_NL_NL | Lesturgon | In 1843 en 1844 verscheen een boek over Drenthe, bedoeld om de rest van Nederland een ander beeld te geven dan alleen armoede. Het werd in verband gebracht met 
@@ -1159,6 +1170,8 @@ MORFOLOGIK_RULE_NL_NL | Noordkoppers | Canon van de Noordkop: Noordkoppers en Ro
 MORFOLOGIK_RULE_NL_NL | Noordkoppers | Drie zinnen over het venster Noordkoppers en Romeinen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Noordkoppers | Noordkoppers en Romeinen
 MORFOLOGIK_RULE_NL_NL | Noordkoppers | Onderwijscanon van de Noordkop: Noordkoppers en Romeinen
+MORFOLOGIK_RULE_NL_NL | Noordsche | De Hunenborg bij Midlaren bestaat uit twee hunebedden, D3 en D4. Ze zijn ongeveer 5000 jaar oud en gebouwd door de eerste boeren, de mensen van de trechterbeker
+MORFOLOGIK_RULE_NL_NL | Noordsche | Op het Noordsche Veld bij Zeijen liggen oude akkertjes.
 MORFOLOGIK_RULE_NL_NL | Noordzeekanaalverbindingen | Canon van Velsen: Noordzeekanaalverbindingen
 MORFOLOGIK_RULE_NL_NL | Noordzeekanaalverbindingen | Drie zinnen over het venster Noordzeekanaalverbindingen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Norgerhaven | Veenhuizen begon als kolonie van de Maatschappij van Weldadigheid, waar arme mensen werden opgevangen. Ze moesten er werken op het land. De Maatschappij had te 
@@ -1341,6 +1354,7 @@ MORFOLOGIK_RULE_NL_NL | Ritmeestersveen | Grensruzies zijn in Hoogeveen al heel 
 MORFOLOGIK_RULE_NL_NL | Rodermarkt | Al rond 1500 werd in Norg een paardenmarkt gehouden. Boeren uit de wijde omgeving kwamen er paarden kopen en verkopen. In de zeventiende eeuw was de markt van N
 MORFOLOGIK_RULE_NL_NL | Roemersdochter | In de zeventiende eeuw waren veel mannen lang op zee, en vrouwen hielden de stad draaiende. Ze werkten als visverkoopster, naaister, dienstmeid of herbergierste
 MORFOLOGIK_RULE_NL_NL | Roentgen | Een Duitse marineofficier, Roentgen, richtte mij op.
+MORFOLOGIK_RULE_NL_NL | Rolderrug | In de ijstijden lag er een dikke laag landijs over Drenthe. Het ijs schoof langzaam over het land en nam zand, klei en grote stenen mee. Ongeveer 150.000 jaar g
 MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat (1104).
 MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat (1104). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat.
@@ -1412,6 +1426,7 @@ MORFOLOGIK_RULE_NL_NL | Settela | Settela was een meisje van de Sinti uit Buchte
 MORFOLOGIK_RULE_NL_NL | Settela | Uit welk dorp kwam Settela Steinbach?
 MORFOLOGIK_RULE_NL_NL | Shell-arbeiders | Arbeiders van een bedrijf dat voor Shell werkte, kregen minder loon dan Shell-arbeiders voor hetzelfde werk. Op 30 mei 1969 liepen ongeveer 5000 stakers in een 
 MORFOLOGIK_RULE_NL_NL | Shell-raffinaderij | Door de Shell-raffinaderij kwamen er veel nieuwe mensen naar Curaçao. Arbeiders kwamen van de andere Antilliaanse eilanden, uit Suriname, Venezuela, Colombia, a
+MORFOLOGIK_RULE_NL_NL | Sigismund | Een havezate was een groot herenhuis van een adellijke familie. Wie er woonde, mocht meepraten in het bestuur van Drenthe. In 1646 telde Drenthe achttien haveza
 MORFOLOGIK_RULE_NL_NL | Signac | In de 19e eeuw ontdekten toeristen Waterland. Eerst Broek in Waterland, waar zelfs keizer Napoleon kwam kijken. Rond 1900 werden Marken en Volendam populair van
 MORFOLOGIK_RULE_NL_NL | Simonsdochter | Toen Holland in opstand kwam tegen koning Filips II, belegerden de Spanjaarden Haarlem van december 1572 tot juli 1573. De stad gaf zich uiteindelijk over door 
 MORFOLOGIK_RULE_NL_NL | Slavernijverzet | Canon van Curaçao: Slavernijverzet
@@ -1543,6 +1558,7 @@ MORFOLOGIK_RULE_NL_NL | Venesluis | Drie zinnen over het venster De eerste Moluk
 MORFOLOGIK_RULE_NL_NL | Venesluis | In welk jaar kwamen de eerste Molukkers in Venesluis wonen?
 MORFOLOGIK_RULE_NL_NL | Venesluis | Vanaf de jaren vijftig kwamen Indische Nederlanders naar Hoogeveen. In 1962 volgde een grotere groep Molukkers, die eerst in opvangkampen hadden gewoond, zoals 
 MORFOLOGIK_RULE_NL_NL | Venesluis | Voor hen werd de wijk Venesluis gebouwd.
+MORFOLOGIK_RULE_NL_NL | Vennebroek | Een havezate was een groot herenhuis van een adellijke familie. Wie er woonde, mocht meepraten in het bestuur van Drenthe. In 1646 telde Drenthe achttien haveza
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | In de verlichting vonden mensen dat je met je verstand en met proeven de wereld kon begrijpen. In 1782 richtten twaalf Alkmaarders het genootschap Physica op. Z
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | Na de Opstand mochten katholieken hun geloof lang niet openlijk vieren. In de negentiende eeuw veranderde dat. Rond 1850 was ongeveer 41 procent van de Alkmaard
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | Na de oorlog kwamen er steeds meer auto’s. In 1958 lag er een plan van de stadsontwerper om grachten in de binnenstad te dempen en een ringweg aan te leggen. Gr
@@ -1672,6 +1688,7 @@ MORFOLOGIK_RULE_NL_NL | Wildernisse | Drie zinnen over het venster Wildernisse. 
 MORFOLOGIK_RULE_NL_NL | Wildrijck | Het grootste buitengoed heette Wildrijck.
 MORFOLOGIK_RULE_NL_NL | Wildrijck | In 1669 verscheen een boek over het plezierige leven buiten, met tuinen, kruiden en recepten. Tussen 1600 en 1750 woonden de eigenaren van de grond in de Zijpe 
 MORFOLOGIK_RULE_NL_NL | Wildspieker | Na de oorlog kreeg Oost-Nederland een eigen radio. In 1988 ging de provincie de radio betalen. In 1992 begon Radio Oost met een proef met televisie. De eerste u
+MORFOLOGIK_RULE_NL_NL | Willehad | Al rond 755 stond er in Vries een houten kerkje, het oudste van Drenthe. Het brandde twee keer af. In de elfde eeuw werd er een stenen kerk gebouwd, de Bonifati
 MORFOLOGIK_RULE_NL_NL | Willehad | Ik heette Willehad.
 MORFOLOGIK_RULE_NL_NL | Willehad | Tot ongeveer 800 geloofden de mensen in Drenthe in Germaanse goden. Daarna kwamen missionarissen uit Engeland, zoals Willehad. Hij ging naar de dorpen en praatt
 MORFOLOGIK_RULE_NL_NL | Willemskade | De Willemskade
@@ -1736,8 +1753,16 @@ MORFOLOGIK_RULE_NL_NL | Zuidblaak | Aan de Zuidblaak
 MORFOLOGIK_RULE_NL_NL | Zuidblaak | Johan Vlaanderen Oldenzeel begon met een boekwinkel en verkocht vanaf 1875 ook kunst. Zijn kunsthandel aan de Zuidblaak toonde nieuwe, omstreden kunst. In 1891 
 MORFOLOGIK_RULE_NL_NL | Zuidblaak | Over welk venster uit de Canon van Rotterdam gaat dit? Ik was een kunsthandel aan de Zuidblaak.
 MORFOLOGIK_RULE_NL_NL | Zuidlaardermarkt | Al rond 1500 werd in Norg een paardenmarkt gehouden. Boeren uit de wijde omgeving kwamen er paarden kopen en verkopen. In de zeventiende eeuw was de markt van N
+MORFOLOGIK_RULE_NL_NL | Zuidlaardermarkt | Al vóór 1200 werd er in Zuidlaren een jaarmarkt gehouden. Het was vooral een paardenmarkt. Boeren en handelaren deden zaken met handjeklap: ze sloegen elkaar in
 MORFOLOGIK_RULE_NL_NL | Zuidlaardermarkt | De Zuidlaardermarkt
+MORFOLOGIK_RULE_NL_NL | Zuidlaardermarkt | De Zuidlaardermarkt (1150).
+MORFOLOGIK_RULE_NL_NL | Zuidlaardermarkt | De Zuidlaardermarkt (1150). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Zuidlaardermarkt | De Zuidlaardermarkt.
 MORFOLOGIK_RULE_NL_NL | Zuidlaardermarkt | Die markt was ooit groter dan de Zuidlaardermarkt.
+MORFOLOGIK_RULE_NL_NL | Zuidlaardermarkt | In 1998 werden de gemeenten Eelde, Vries en Zuidlaren samengevoegd. Eerst heette de nieuwe gemeente naar de beginletters EVZ, later Tynaarlo. Het gemeentehuis k
+MORFOLOGIK_RULE_NL_NL | Zuidlaardermarkt | Over welk venster uit de Canon van Tynaarlo gaat dit? De Zuidlaardermarkt bestaat al meer dan achthonderd jaar.
+MORFOLOGIK_RULE_NL_NL | Zuidlaardermarkt | Vanwege de Zuidlaardermarkt
+MORFOLOGIK_RULE_NL_NL | Zuidlaardermarkt | Wanneer is de Zuidlaardermarkt?
 MORFOLOGIK_RULE_NL_NL | Zuidwoldiger | Canon van Hoogeveen: Echtens en Zuidwoldiger Hoogeveen samengevoegd
 MORFOLOGIK_RULE_NL_NL | Zuidwoldiger | Drie zinnen over het venster Echtens en Zuidwoldiger Hoogeveen samengevoegd. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zuidwoldiger | Echtens en Zuidwoldiger Hoogeveen samengevoegd
@@ -1759,6 +1784,10 @@ MORFOLOGIK_RULE_NL_NL | bak-ker | Een stukje van een woord dat je in één keer 
 MORFOLOGIK_RULE_NL_NL | bee | Noem letters niet bij hun naam ("bee") maar bij hun klank (/b/), zoals op school.
 MORFOLOGIK_RULE_NL_NL | beheerstmee | venster beheerstmee bezignog niet geoefendkomt op een hoger niveau
 MORFOLOGIK_RULE_NL_NL | bezignog | venster beheerstmee bezignog niet geoefendkomt op een hoger niveau
+MORFOLOGIK_RULE_NL_NL | breukenboom | Canon van Tynaarlo: De breukenboom
+MORFOLOGIK_RULE_NL_NL | breukenboom | De breukenboom
+MORFOLOGIK_RULE_NL_NL | breukenboom | Drie zinnen over het venster De breukenboom. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | breukenboom | In Yde woonde een smid, Willem Nijenhuis, van wie mensen dachten dat hij breuken kon genezen. Een breuk was hier een uitstulping in de buik. In 1830 sloeg een b
 MORFOLOGIK_RULE_NL_NL | breukenboom | In welk dorp staat de breukenboom?
 MORFOLOGIK_RULE_NL_NL | brune | Drie zinnen over het venster Ik bid nie veur brune bonen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | brune | Ik bid nie veur brune bonen
@@ -1872,8 +1901,12 @@ MORFOLOGIK_RULE_NL_NL | marke | De eigenerfden bestuurden de marke.
 MORFOLOGIK_RULE_NL_NL | marke | In Overijssel deelden boeren eeuwenlang de woeste gronden: heide, bos en weide. Vanaf de dertiende eeuw organiseerden ze zich in een marke. Elke boerderij had e
 MORFOLOGIK_RULE_NL_NL | marke | Over welk venster uit de Canon van Noordenveld gaat dit? Markestenen gaven de grens van een marke aan.
 MORFOLOGIK_RULE_NL_NL | marke | Vanaf de dertiende eeuw zetten de boermarken markestenen neer om de grens van hun gebied aan te geven. Een marke was de grond van een dorp die de boeren samen g
+MORFOLOGIK_RULE_NL_NL | marke | Waarom hadden keuters minder te zeggen in de marke?
 MORFOLOGIK_RULE_NL_NL | marke | Wat gaven de grenzen van een marke aan?
 MORFOLOGIK_RULE_NL_NL | marke | Wie bestuurden de marke?
+MORFOLOGIK_RULE_NL_NL | marke | Wie maakten de regels in de marke?
+MORFOLOGIK_RULE_NL_NL | markestenen | Een boermarke was een dorp met al het land eromheen: de heide, de venen en de bossen. Dat land werd samen gebruikt. De eigenerfden, de boeren met een eigen boer
+MORFOLOGIK_RULE_NL_NL | markestenen | Grenzen werden aangegeven met markestenen.
 MORFOLOGIK_RULE_NL_NL | markestenen | Met markestenen
 MORFOLOGIK_RULE_NL_NL | markestenen | Vanaf de dertiende eeuw zetten de boermarken markestenen neer om de grens van hun gebied aan te geven. Een marke was de grond van een dorp die de boeren samen g
 MORFOLOGIK_RULE_NL_NL | mattenmakerij | Aan het eind van de achttiende eeuw was er veel armoede in Hoogeveen, en de kerk kon de zorg voor de armen niet meer betalen. Plannen voor een armenwerkhuis lie
@@ -2032,6 +2065,7 @@ MORFOLOGIK_RULE_NL_NL | say | Drie zinnen over het venster Say cheese, say Alkma
 MORFOLOGIK_RULE_NL_NL | say | Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | schelpkalkfabriek | Al in het begin van de achttiende eeuw waren er visrokerijen in Huizen. Ze groeiden uit tot bokkinghangen langs de Havenstraat. De eigenaren heetten hangebazen,
 MORFOLOGIK_RULE_NL_NL | schulte | Hoogeveen was eeuwenlang verdeeld: er was Echtens-Hoogeveen, Zuidwoldiger-Hoogeveen en een deel dat bij Pesse hoorde, elk met een eigen bestuurder, een schulte.
+MORFOLOGIK_RULE_NL_NL | schulte | Rodger van Eelde was schulte: hij bestuurde een deel van Drenthe namens de bisschop van Utrecht. Zijn zonen lieten een burcht bouwen, met grachten eromheen. Vol
 MORFOLOGIK_RULE_NL_NL | schulten | Hoogeveen was eeuwenlang verdeeld: er was Echtens-Hoogeveen, Zuidwoldiger-Hoogeveen en een deel dat bij Pesse hoorde, elk met een eigen bestuurder, een schulte.
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | snelspoel | Ik leerde wevers werken met de snelspoel.
