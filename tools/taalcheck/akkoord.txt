@@ -53,6 +53,7 @@ LICHT_AMANDELGEUR | los hoes | Waarom was het warm in een los hoes?
 MACHTE | motte | Een vliedberg is een kunstmatige heuvel. In de elfde en twaalfde eeuw waren er in Zeeland honderden. Er stond meestal een houten of stenen toren op van een amba
 MACHTE | motte | Sittard kreeg in 1243 stadsrechten. In de veertiende eeuw kwam er een stadsmuur omheen en werd Sittard een vestingstad van het hertogdom Gulik. Eerder woonden h
 MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
+MORFOLOGIK_RULE_NL_NL | -dam | Waarom eindigen veel plaatsnamen op -dam?
 MORFOLOGIK_RULE_NL_NL | -en- | Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (z
 MORFOLOGIK_RULE_NL_NL | -giften | Canon van Overijssel: Grafheuvels en -giften
 MORFOLOGIK_RULE_NL_NL | -giften | Grafheuvels en -giften
@@ -259,11 +260,40 @@ MORFOLOGIK_RULE_NL_NL | Demka | Waar komt de naam Demka vandaan?
 MORFOLOGIK_RULE_NL_NL | Demka | Waarom koos Demka voor Zuilen?
 MORFOLOGIK_RULE_NL_NL | Demka | Wat werd er gemaakt in de fabriek van Demka?
 MORFOLOGIK_RULE_NL_NL | Demka | Welke gemeente met de staalfabriek Demka hoort sinds 1954 bij Utrecht?
+MORFOLOGIK_RULE_NL_NL | Diemerbos | Bij het Diemerbos werden boomstammen van meer dan 3000 jaar oud gevonden.
+MORFOLOGIK_RULE_NL_NL | Diemerbos | In de prehistorie lag op de plek van Diemen een landschap van heide, riet, berken, elzen en hier en daar eikenbos, met een riviertje erdoorheen. Er zijn geen sp
 MORFOLOGIK_RULE_NL_NL | Diemerbos | Na de laatste ijstijd steeg de zee. Achter de duinen ontstond een moeras met riet en zegge, waar een dikke laag veen groeide. In het Diemerbos zijn eiken gevond
+MORFOLOGIK_RULE_NL_NL | Diemerbos | Wat werd er bij het Diemerbos gevonden?
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | Canon van Diemen: Naar Diemerbrug aan de trekvaarten
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | Diemerbrug lag aan de vaart.
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | Drie zinnen over het venster Naar Diemerbrug aan de trekvaarten. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | Eind 18e eeuw telde Diemen ongeveer 175 huishoudens. Boeren, vissers en herbergiers waren meestal voor de prins. Ambachtslieden, dominees en schoolmeesters ware
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | Het centrum van Diemen verhuisde naar Diemerbrug.
 MORFOLOGIK_RULE_NL_NL | Diemerbrug | In 1632 groeven Haarlem en Amsterdam een rechte trekvaart via Halfweg. In 1639 kwam er een trekvaart via Diemen naar Weesp, als deel van de route naar Duitsland
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | Lange tijd waren bijna alle Diemenaren katholiek. Nadat Amsterdam in 1578 de kant van Willem van Oranje koos, werd de dorpskerk protestants. Heiligenbeelden ver
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | Later kwamen er nieuwe kerken in Diemerbrug.
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | Naar Diemerbrug
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | Naar Diemerbrug aan de trekvaarten
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | Tot rond 1900 had Diemen alleen ambachtelijke bedrijfjes, vooral in Diemerbrug. In 1899 vroeg een koopman toestemming voor een motor in zijn maalderij. In 1907 
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | Vanaf 1638 voeren trekschuiten vier keer per dag van Amsterdam naar Weesp, en vanaf 1640 ook naar Muiden. Zo kwam Diemen aan een drukke vaarweg tussen Amsterdam
+MORFOLOGIK_RULE_NL_NL | Diemerbrug | Waar zat het dorpsbestuur in Diemerbrug?
+MORFOLOGIK_RULE_NL_NL | Diemerdam | Fort Diemerdam
+MORFOLOGIK_RULE_NL_NL | Diemerdam | Hoe noemen mensen de kustbatterij bij Diemerdam meestal?
+MORFOLOGIK_RULE_NL_NL | Diemerdam | In de 19e eeuw werd bij Diemerdam een kustbatterij aangelegd. Die moest oorlogsschepen tegenhouden die Amsterdam wilden aanvallen. De batterij hoort bij de Stel
+MORFOLOGIK_RULE_NL_NL | Diemerdam | Over welk venster uit de Canon van Diemen gaat dit? Bij Diemerdam kwam een kustbatterij.
+MORFOLOGIK_RULE_NL_NL | Diemerkade | Tot rond 1900 had Diemen alleen ambachtelijke bedrijfjes, vooral in Diemerbrug. In 1899 vroeg een koopman toestemming voor een motor in zijn maalderij. In 1907 
+MORFOLOGIK_RULE_NL_NL | Diemerplas | De Diemerplas
+MORFOLOGIK_RULE_NL_NL | Diemerplas | Langs de trekvaarten stonden al sinds de 17e eeuw herbergen. Na de komst van de stoomtram in 1881 kwamen Amsterdammers op vrije dagen naar Diemen. Herberg De Ve
 MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | Canon van Amstelland en de Meerlanden: Hoogheemraadschap versterkt de Diemerzeedijk
+MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | De Diemerzeedijk was een belangrijke toegangsweg naar Amsterdam. Daarom vochten legers er vaak om. In 1303 werd Amsterdam belegerd, en in 1508 en 1512 bedreigde
+MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | De Diemerzeedijk werd vanaf de 13e eeuw steeds hoger en sterker gemaakt. Iedereen achter de dijk moest helpen of meebetalen. Toch brak de dijk vaak door, zoals 
+MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | Drie zinnen over het venster Diemerzeedijk. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | Drie zinnen over het venster Hoogheemraadschap versterkt de Diemerzeedijk. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | Eind 13e eeuw kwam de Diemerzeedijk.
+MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | Eind 18e eeuw telde Diemen ongeveer 175 huishoudens. Boeren, vissers en herbergiers waren meestal voor de prins. Ambachtslieden, dominees en schoolmeesters ware
 MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | Hoogheemraadschap versterkt de Diemerzeedijk
+MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | Onderwijscanon van Diemen: Diemerzeedijk
+MORFOLOGIK_RULE_NL_NL | Diemerzeedijk | Wanneer werd de Diemerzeedijk aangelegd?
 MORFOLOGIK_RULE_NL_NL | Dijkgatbos | Op 17 april 1945, drie weken voor de bevrijding, bliezen de Duitsers de dijk van de Wieringermeer op twee plaatsen op. Ze wilden waarschijnlijk voorkomen dat de
 MORFOLOGIK_RULE_NL_NL | Dijksgatsweide | Op 6 september 2007 zag een kraanmachinist in het natuurgebied Dijksgatsweide in de Wieringermeer oud hout opduiken. Het bleek een boomstamkano van ruim 7 meter
 MORFOLOGIK_RULE_NL_NL | Dinkelo | Na de oorlog kreeg Oost-Nederland een eigen radio. In 1988 ging de provincie de radio betalen. In 1992 begon Radio Oost met een proef met televisie. De eerste u
@@ -311,6 +341,9 @@ MORFOLOGIK_RULE_NL_NL | Etstoel | Boeren spreken recht in de Etstoel (1450). Typ
 MORFOLOGIK_RULE_NL_NL | Etstoel | Boeren spreken recht in de Etstoel.
 MORFOLOGIK_RULE_NL_NL | Etstoel | Hoe heetten de boeren die in de Etstoel zaten?
 MORFOLOGIK_RULE_NL_NL | Etstoel | Van ongeveer 1400 tot 1800 had Drenthe een eigen rechtbank: de Etstoel. Daarin zaten een voorzitter, de drost, en 24 etten uit zes gebieden van Drenthe. De ette
+MORFOLOGIK_RULE_NL_NL | Feggelen | De Diemer IJsclub uit 1887 is waarschijnlijk de oudste sportvereniging van Diemen. In 1931 werd een voetbal- en atletiekvereniging opgericht, nu SV Diemen. Diem
+MORFOLOGIK_RULE_NL_NL | Feggelen | Iet van Feggelen
+MORFOLOGIK_RULE_NL_NL | Feggelen | Waarin werd Iet van Feggelen wereldkampioen?
 MORFOLOGIK_RULE_NL_NL | Festung | Festung IJmuiden (1942).
 MORFOLOGIK_RULE_NL_NL | Festung | Festung IJmuiden (1942). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Festung | Festung IJmuiden.
@@ -480,6 +513,7 @@ MORFOLOGIK_RULE_NL_NL | Haithabu | Tussen ongeveer 450 en 900 waren Friese koopl
 MORFOLOGIK_RULE_NL_NL | Harlemum | Canon van Haarlem: Haerlem of Hairlem, of deftig Harlemum
 MORFOLOGIK_RULE_NL_NL | Harlemum | Drie zinnen over het venster Haerlem of Hairlem, of deftig Harlemum. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Harlemum | Haerlem of Hairlem, of deftig Harlemum
+MORFOLOGIK_RULE_NL_NL | Harmonielaan | In de winter van 1943–1944 werden in opdracht van de Duitsers 408 woningen en 60 bedrijven in Diemen gesloopt. De bewoners van de Nieuwe Buurt moesten naar Amst
 MORFOLOGIK_RULE_NL_NL | Hasenberg | Ik ben ontstaan uit een paar oude huizen, zoals huis Hasenberg.
 MORFOLOGIK_RULE_NL_NL | Hasenberg | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
 MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno riepen de onafhankelijkheid van Indonesië uit
@@ -933,6 +967,7 @@ MORFOLOGIK_RULE_NL_NL | Otrobanda | Voor een eiland zijn schepen onmisbaar. De z
 MORFOLOGIK_RULE_NL_NL | Otrobanda | Wat gebeurde er in Punda en Otrobanda?
 MORFOLOGIK_RULE_NL_NL | Oudaen | Een van mij heet Oudaen en staat er nog.
 MORFOLOGIK_RULE_NL_NL | Oudaen | Tot in de twaalfde eeuw waren de meeste huizen in Utrecht van hout. Aan het eind van die eeuw werd baksteen betaalbaarder. Rijke families bouwden toen stenen hu
+MORFOLOGIK_RULE_NL_NL | Ouderkerkerlaan | Op 10 mei 1940 viel Duitsland Nederland binnen. In 1943 werd de burgemeester van Diemen vervangen door een landverrader. In 1943 en 1944 werd een deel van de Ni
 MORFOLOGIK_RULE_NL_NL | Oudorperpolder | De graven van Holland voerden lange tijd oorlog tegen de West-Friezen, die ten noorden van Alkmaar woonden. Rond 1254 bouwde graaf Willem II kasteel Torenburg, 
 MORFOLOGIK_RULE_NL_NL | Oudorperpolder | Van welke twee kastelen kun je in de Oudorperpolder nog de fundamenten zien?
 MORFOLOGIK_RULE_NL_NL | Overijsselsch | Op 14 juli 1858 richtten vijf juristen uit het provinciebestuur de Vereeniging tot beoefening van Overijsselsch Regt en Geschiedenis op: de VORG. Ze wilden de g
@@ -1094,6 +1129,10 @@ MORFOLOGIK_RULE_NL_NL | Sloedam | Over de Sloedam
 MORFOLOGIK_RULE_NL_NL | Sloedam | Tussen 1866 en 1873 werden op Walcheren een kanaal en een spoorlijn aangelegd. De trein reed vanaf Roosendaal over de Sloedam naar Vlissingen. Het kanaal verbon
 MORFOLOGIK_RULE_NL_NL | Sloegebied | Vanaf de jaren zestig kwam er veel industrie in het Sloegebied bij Vlissingen, zoals een aluminiumfabriek. Daar was veel stroom voor nodig. Daarom werd vanaf 19
 MORFOLOGIK_RULE_NL_NL | Sloegebied | Voor de industrie in het Sloegebied
+MORFOLOGIK_RULE_NL_NL | Sniep | Het was een glasfabriek op de Sniep.
+MORFOLOGIK_RULE_NL_NL | Sniep | Op de Sniep
+MORFOLOGIK_RULE_NL_NL | Sniep | Tot rond 1900 had Diemen alleen ambachtelijke bedrijfjes, vooral in Diemerbrug. In 1899 vroeg een koopman toestemming voor een motor in zijn maalderij. In 1907 
+MORFOLOGIK_RULE_NL_NL | Sniep | Vanaf 1638 voeren trekschuiten vier keer per dag van Amsterdam naar Weesp, en vanaf 1640 ook naar Muiden. Zo kwam Diemen aan een drukke vaarweg tussen Amsterdam
 MORFOLOGIK_RULE_NL_NL | Sonoy | Cornelis Willem Bruinvis (1829–1922) was apotheker en werd in 1874 hoofdredacteur van de Alkmaarsche Courant. Hij schreef meer dan driehonderd artikelen en boek
 MORFOLOGIK_RULE_NL_NL | Sonoy | Dankzij mij werd de toren van het Hof van Sonoy niet afgebroken.
 MORFOLOGIK_RULE_NL_NL | Sonoy | De toren van het Hof van Sonoy
@@ -1593,6 +1632,8 @@ NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock was dominee in Ulrum. Hij vond dat de Hervormde Kerk te ver afweek van het oude geloof. In 1833 werd hij geschorst. In 1834 stapte hij met een d
 NL_CHECKCASE_DE_COCK | de Cock | In 1834 stapten sommige protestanten uit de Hervormde Kerk, omdat ze vonden dat die te veel was veranderd. Dat heet de Afscheiding. In Groningen deed dominee He
 NL_CHECKCASE_DE_COCK | de Cock | Na de opstand tegen Spanje werd het protestantse geloof in de Republiek het belangrijkste. Op Schokland bleven toch veel mensen katholiek, maar op Urk werden de
+NL_CHECKCASE_DE_KERK | De kerk | Drie zinnen over het venster De kerk in het midden. Eén zin klopt niet.
+NL_CHECKCASE_DE_KERK | De kerk | Onderwijscanon van Diemen: De kerk in het midden
 NL_CHECKCASE_DE_KEYSER | de Keyser | Erasmus werd tussen 1466 en 1469 in Rotterdam geboren, als zoon van een priester. Hij ging naar school in onder andere Deventer en studeerde theologie in Parijs
 NL_CHECKCASE_DE_SCHEPPER | de schepper | Canon van de stad Utrecht: Dick Bruna, de schepper van nijntje
 NL_CHECKCASE_DE_SCHEPPER | de schepper | Dick Bruna, de schepper van nijntje
