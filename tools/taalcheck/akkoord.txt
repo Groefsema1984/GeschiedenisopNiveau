@@ -231,6 +231,9 @@ MORFOLOGIK_RULE_NL_NL | Bentheim | Johan Picardt werd in 1600 geboren in Benthei
 MORFOLOGIK_RULE_NL_NL | Bentinckslaan | Vanaf de jaren vijftig kwamen Indische Nederlanders naar Hoogeveen. In 1962 volgde een grotere groep Molukkers, die eerst in opvangkampen hadden gewoond, zoals 
 MORFOLOGIK_RULE_NL_NL | Bergsham | Rond vierduizend jaar geleden begroeven de boeren op de Veluwe hun doden onder grafheuvels. Op de Bergsham bij Garderen, op het Sol en langs de Houtbeek liggen 
 MORFOLOGIK_RULE_NL_NL | Bertken | Bertken werd rond 1426 geboren als buitenechtelijke dochter van een hoge geestelijke. Ze kreeg een goede opleiding, wat bijzonder was voor een meisje. Rond 1457
+MORFOLOGIK_RULE_NL_NL | Beschryvinghe | Canon van Culemborg: Historische Beschryvinghe van Culemborg
+MORFOLOGIK_RULE_NL_NL | Beschryvinghe | Drie zinnen over het venster Historische Beschryvinghe van Culemborg. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Beschryvinghe | Historische Beschryvinghe van Culemborg
 MORFOLOGIK_RULE_NL_NL | Beulake | Beulake in de golven verdwenen
 MORFOLOGIK_RULE_NL_NL | Beulake | Canon van Overijssel: Beulake in de golven verdwenen
 MORFOLOGIK_RULE_NL_NL | Beulake | Drie zinnen over het venster Beulake in de golven verdwenen. Eén zin klopt niet.
@@ -531,6 +534,9 @@ MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
 MORFOLOGIK_RULE_NL_NL | Frankendael | Frankendael bestaat nog.
 MORFOLOGIK_RULE_NL_NL | Frankendael | In de achttiende eeuw stonk Amsterdam: de grachten waren een open riool, en leerlooierijen en suikerfabrieken gaven een vieze lucht. In de zomer braken ziektes 
 MORFOLOGIK_RULE_NL_NL | Fransche | De eerste koffiehuizen in Amsterdam kwamen rond 1663. Rond 1706 kwamen koffieplantjes van Java naar Amsterdam en werden in de Hortus gekweekt. Rond 1700 waren e
+MORFOLOGIK_RULE_NL_NL | Fransche | De winter van 1855 was streng en de Lek vroor dicht. Toen het ging dooien, raakte het ijs vast en steeg het water snel. Bij Maurik brak de dijk door en het wate
+MORFOLOGIK_RULE_NL_NL | Fransche | In De Fransche School
+MORFOLOGIK_RULE_NL_NL | Fransche | Waarom had De Fransche School een deur hoog in de muur?
 MORFOLOGIK_RULE_NL_NL | Fresenburg | Tot in de twaalfde eeuw waren de meeste huizen in Utrecht van hout. Aan het eind van die eeuw werd baksteen betaalbaarder. Rijke families bouwden toen stenen hu
 MORFOLOGIK_RULE_NL_NL | Friesche | Friesche Adelaar
 MORFOLOGIK_RULE_NL_NL | Friesche | Hij kreeg de bijnaam Friesche Adelaar.
@@ -637,6 +643,8 @@ MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Katholieken komen samen in de verborgen
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Na het verbod van 1580 namen de protestanten de kerken over. Veel Utrechters bleven katholiek, ongeveer een derde van de stad. Eerst kwamen ze in het geheim sam
 MORFOLOGIK_RULE_NL_NL | Gerulf | Rond 400 woonde er bijna niemand meer aan de kust, maar vanaf ongeveer 475 kwamen er weer mensen. Noord-Holland hoorde bij Frisia. Men sprak een vroege vorm van
 MORFOLOGIK_RULE_NL_NL | Giesbrogge | Rond 1600 ontstond het Nederlands als standaardtaal, met ook woorden uit streektalen. Het Drents hoort bij het Nedersaksisch, net als het Gronings en streektale
+MORFOLOGIK_RULE_NL_NL | Gijsbartus | Rond 1900 had Culemborg ongeveer 8000 inwoners. Veel arbeiders woonden in krappe huisjes in stegen en sloppen. Rijke families lieten herenhuizen bouwen op het V
+MORFOLOGIK_RULE_NL_NL | Gijsbartus | Stadsarchitect Gijsbartus Prins
 MORFOLOGIK_RULE_NL_NL | Gildendemocratie | Canon van de stad Utrecht: Gildendemocratie
 MORFOLOGIK_RULE_NL_NL | Gildendemocratie | Drie zinnen over het venster Gildendemocratie. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Gisbertus | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
@@ -898,9 +906,16 @@ MORFOLOGIK_RULE_NL_NL | Lacus | De Romeinen noemden mij Flevo Lacus.
 MORFOLOGIK_RULE_NL_NL | Lacus | Drie zinnen over het venster Flevo Lacus. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Lacus | Flevo Lacus
 MORFOLOGIK_RULE_NL_NL | Lacus | Rond het begin van onze jaartelling wilden de Romeinen steeds meer land veroveren. De grens van hun rijk lag bij de Rijn: de limes. Ten noorden daarvan lag een 
+MORFOLOGIK_RULE_NL_NL | Lalaing | Elisabeth van Culemborg was de laatste van de familie van de heren van Culemborg. Ze groeide op aan het hof van de Habsburgers in Brussel. Haar tweede man, Anto
+MORFOLOGIK_RULE_NL_NL | Lalaing | In 1534 lieten vrouwe Elisabeth en haar man Antonis van Lalaing een nieuw stadhuis bouwen. Ze leenden de stad daarvoor geld. De architect was Rombout Keldermans
 MORFOLOGIK_RULE_NL_NL | Lammeken | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
 MORFOLOGIK_RULE_NL_NL | Lamoraal | In 1472 kreeg Frederik van Egmond Buren, als dank voor zijn diensten aan de hertog van Gelre. Zo begon de tijd van de familie Van Egmond in Buren. Zijn zoon Flo
 MORFOLOGIK_RULE_NL_NL | Lamoraal | Lamoraal van Egmond hoorde ook bij de familie.
+MORFOLOGIK_RULE_NL_NL | Lanxmeer | Canon van Culemborg: Ecologische wijk Lanxmeer
+MORFOLOGIK_RULE_NL_NL | Lanxmeer | Drie zinnen over het venster Ecologische wijk Lanxmeer. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Lanxmeer | Ecologische wijk Lanxmeer
+MORFOLOGIK_RULE_NL_NL | Lanxmeer | In de veertiende eeuw kreeg Culemborg grachten, een stadsmuur en poorten. Culemborg lag op de grens van Utrecht, Holland, Gelre en Brabant, waar vaak oorlog was
+MORFOLOGIK_RULE_NL_NL | Lanxmeer | Lanxmeer ligt tegenover het station en is in Nederland een voorbeeld van duurzaam bouwen. De huizen staan rond autovrije hoven met gedeelde tuinen. Er is gebouw
 MORFOLOGIK_RULE_NL_NL | Lapkepoepen | Canon van Leeuwarden: Lapkepoepen
 MORFOLOGIK_RULE_NL_NL | Lapkepoepen | Drie zinnen over het venster Lapkepoepen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Lappiespoepen | Canon van de Zijpe: Lappiespoepen en hannekemaaiers in de Zijpe
@@ -930,6 +945,9 @@ MORFOLOGIK_RULE_NL_NL | Lebuïnus | Lebuïnus brengt het christendom naar Devent
 MORFOLOGIK_RULE_NL_NL | Lebuïnus | Lebuïnus brengt het christendom naar Deventer.
 MORFOLOGIK_RULE_NL_NL | Leijndie | Mijn kapitein heette Leijndie Smit.
 MORFOLOGIK_RULE_NL_NL | Leijndie | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
+MORFOLOGIK_RULE_NL_NL | Lekbrug | Canon van Culemborg: De Lekbrug
+MORFOLOGIK_RULE_NL_NL | Lekbrug | De Lekbrug
+MORFOLOGIK_RULE_NL_NL | Lekbrug | Drie zinnen over het venster De Lekbrug. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Lemferdinge | Een havezate was een groot herenhuis van een adellijke familie. Wie er woonde, mocht meepraten in het bestuur van Drenthe. In 1646 telde Drenthe achttien haveza
 MORFOLOGIK_RULE_NL_NL | Lemferdinge | Ik woonde op landgoed Lemferdinge.
 MORFOLOGIK_RULE_NL_NL | Lemferdinge | Vanaf ongeveer 1870 kwamen vrouwen op voor meer rechten. Ze wilden studeren en meedoen in de samenleving. Gezina Bähler-Boerma, geboren in 1874 in Assen, woonde
@@ -1343,6 +1361,9 @@ MORFOLOGIK_RULE_NL_NL | Papeloze | Bij Jimmingveen en Waterveen, in de buurt van
 MORFOLOGIK_RULE_NL_NL | Papeloze | De Papeloze kerk
 MORFOLOGIK_RULE_NL_NL | Papeloze | Eén hunebed heet de Papeloze kerk.
 MORFOLOGIK_RULE_NL_NL | Papeloze | Waarom kwamen protestanten in het geheim bij de Papeloze kerk samen?
+MORFOLOGIK_RULE_NL_NL | Papenhoek | De Papenhoek
+MORFOLOGIK_RULE_NL_NL | Papenhoek | In de Papenhoek stonden al in de middeleeuwen veel katholieke gebouwen. In 1816 kwam de jezuïet Matthias Wolff naar Culemborg. Hij wilde het katholieke geloof v
+MORFOLOGIK_RULE_NL_NL | Papenhoek | Over welk venster uit de Canon van Culemborg gaat dit? De plek heette de Papenhoek.
 MORFOLOGIK_RULE_NL_NL | Papiamentu | Canon van Curaçao: Papiamentu
 MORFOLOGIK_RULE_NL_NL | Papiamentu | Drie zinnen over het venster Papiamentu. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Papiamentu | Het Papiamentu is de taal die de meeste mensen op Curaçao elke dag spreken. Het ontstond uit Portugees, Afrikaanse talen, Spaans, Nederlands en later ook Engels
@@ -1359,6 +1380,8 @@ MORFOLOGIK_RULE_NL_NL | Pasqualini | Over welk venster uit de Canon van Buren ga
 MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1039 stierf keizer Koenraad II in Utrecht. Zijn ingewanden werden in de Dom begraven. Zijn zoon, keizer Hendrik III, gaf de Utrechtse kerk daarna veel land. 
 MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1050 verhuisde de Paulusabdij naar Utrecht. Daarna kwamen er steeds meer kloosters, zoals het klooster van Sint-Catharina en het nonnenklooster Oudwijk. Vana
 MORFOLOGIK_RULE_NL_NL | Paushuize | Adriaan Florisz werd in 1459 in Utrecht geboren als zoon van een timmerman. Hij studeerde en werd hoogleraar in Leuven. Vanaf 1507 was hij de leraar van de jong
+MORFOLOGIK_RULE_NL_NL | Pavijen | Sinds 1936 ligt Culemborg aan de A2, een belangrijke weg van noord naar zuid. De auto werd steeds belangrijker. Meteen na de Tweede Wereldoorlog werd aan de wes
+MORFOLOGIK_RULE_NL_NL | Pavijen | Willem Hendrik Gispen (1890-1981) was een Nederlandse meubelontwerper. Hij hield van strakke, eenvoudige vormen die goed werkten. Dat heet De Nieuwe Zakelijkhei
 MORFOLOGIK_RULE_NL_NL | Pesserveld | Hoogeveen was eeuwenlang verdeeld: er was Echtens-Hoogeveen, Zuidwoldiger-Hoogeveen en een deel dat bij Pesse hoorde, elk met een eigen bestuurder, een schulte.
 MORFOLOGIK_RULE_NL_NL | Petruskerk | De Petruskerk
 MORFOLOGIK_RULE_NL_NL | Petruskerk | In Sittard was al in 1299 een Latijnse school bij de Petruskerk. Jongens leerden er lezen, schrijven, rekenen, godsdienst en vooral Latijn, de taal van de kerk 
@@ -1420,6 +1443,9 @@ MORFOLOGIK_RULE_NL_NL | Quellinus | In 1648, het jaar van de Vrede van Münster,
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod verwoestte mijn kerk.
 MORFOLOGIK_RULE_NL_NL | Radbod | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
+MORFOLOGIK_RULE_NL_NL | Redichem | Al in de tiende eeuw stonden er boerderijen bij Redichem, in de buurt van het huidige landgoed De Bol. Na het jaar 1000 begonnen boeren de natte wildernis te on
+MORFOLOGIK_RULE_NL_NL | Redichem | Over welk venster uit de Canon van Culemborg gaat dit? Al in de tiende eeuw stonden er boerderijen bij Redichem.
+MORFOLOGIK_RULE_NL_NL | Redichem | Wanneer stonden er al boerderijen bij Redichem?
 MORFOLOGIK_RULE_NL_NL | Reestdal | Canon van Meppel: Reestdal
 MORFOLOGIK_RULE_NL_NL | Reestdal | Drie zinnen over het venster Reestdal. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Canon van Groningen: Het Reglement Reformatoir
@@ -1442,10 +1468,15 @@ MORFOLOGIK_RULE_NL_NL | Rensselaerswijck | De handel overzee ging vooral vanuit 
 MORFOLOGIK_RULE_NL_NL | Reynaertstad | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
 MORFOLOGIK_RULE_NL_NL | Rhijnauwen | In de zeventiende eeuw werd het buiten de stadsmuren veiliger. Rijke Utrechters bouwden toen zomerhuizen en buitenplaatsen. Elk half jaar verhuisden ze met een 
 MORFOLOGIK_RULE_NL_NL | Rhijnauwen | Na 1815 liet koning Willem I de Nieuwe Hollandse Waterlinie aanleggen. Bij gevaar kon een strook land onder water worden gezet, te diep om te lopen en te ondiep
+MORFOLOGIK_RULE_NL_NL | Riebeeck | Canon van Culemborg: Jan van Riebeeck
 MORFOLOGIK_RULE_NL_NL | Riebeeck | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
+MORFOLOGIK_RULE_NL_NL | Riebeeck | Drie zinnen over het venster Jan van Riebeeck. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Riebeeck | Jan van Riebeeck
 MORFOLOGIK_RULE_NL_NL | Riebeeck | Jan van Riebeeck uit Culemborg sticht een post aan de Kaap (1652).
 MORFOLOGIK_RULE_NL_NL | Riebeeck | Jan van Riebeeck uit Culemborg sticht een post aan de Kaap (1652). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Riebeeck | Jan van Riebeeck uit Culemborg sticht een post aan de Kaap.
+MORFOLOGIK_RULE_NL_NL | Riebeeck | Jan van Riebeeck werd in 1619 in Culemborg geboren. Als jonge man vertrok hij als leerling-chirurgijn naar Batavia en maakte hij carrière bij de VOC. In 1652 kw
+MORFOLOGIK_RULE_NL_NL | Riebeeck | Over welk venster uit de Canon van Culemborg gaat dit? Jan van Riebeeck werd in Culemborg geboren.
 MORFOLOGIK_RULE_NL_NL | Riebeeck | Van Riebeeck en Van Rensselaer
 MORFOLOGIK_RULE_NL_NL | Riebeeck | Welke handelscompagnie stuurde Jan van Riebeeck naar de Kaap? (drie letters)
 MORFOLOGIK_RULE_NL_NL | Rienck | Bij welke stad woonde Rienck?
@@ -1652,6 +1683,7 @@ MORFOLOGIK_RULE_NL_NL | Tourism | Van ‘Oil as King’ tot ‘Tourism as King�
 MORFOLOGIK_RULE_NL_NL | Traiectum | Rond het jaar 40 bouwden de Romeinen hun eerste forten langs de Rijn bij Utrecht: bij de Hoge Woerd in De Meern en op de plek van het huidige Domplein. Dat laat
 MORFOLOGIK_RULE_NL_NL | Trijn | In 1528 kreeg keizer Karel V de macht over Utrecht. Een jaar later begon hij aan kasteel Vredenburg, ontworpen door Rombout Keldermans. Het was een dwangburcht:
 MORFOLOGIK_RULE_NL_NL | Trijn | Wie leidde volgens het verhaal de sloop van Vredenburg? Trijn van …
+MORFOLOGIK_RULE_NL_NL | Triosingel | Rond 1900 had Culemborg ongeveer 8000 inwoners. Veel arbeiders woonden in krappe huisjes in stegen en sloppen. Rijke families lieten herenhuizen bouwen op het V
 MORFOLOGIK_RULE_NL_NL | Tsjebbe | In 1951 maakte een kantonrechter in Leeuwarden een verdachte belachelijk omdat die Fries sprak. De journalisten Fedde Schurer en Tsjebbe de Jong schreven daar s
 MORFOLOGIK_RULE_NL_NL | Tulpenmania | Canon van Kennemerland: Tulpenmania
 MORFOLOGIK_RULE_NL_NL | Tulpenmania | Drie zinnen over het venster Tulpenmania. Eén zin klopt niet.
@@ -1906,6 +1938,7 @@ MORFOLOGIK_RULE_NL_NL | Zocher | J.D. Zocher ontwierp de nieuwe begraafplaats.
 MORFOLOGIK_RULE_NL_NL | Zocher | Na de onrustige Franse tijd wilden veel mensen vooral rust en welvaart, maar er was ook zin in vooruitgang. Twee Haarlemmers zijn daar een symbool van. Nicolaas
 MORFOLOGIK_RULE_NL_NL | Zocher | Tot 1828 werden protestanten begraven bij de kerk op het huidige Wilhelminaplein en katholieken op Berkenrode. Een wet van 1825 verbood begraven binnen de bebou
 MORFOLOGIK_RULE_NL_NL | Zocher | Wat deed Zocher?
+MORFOLOGIK_RULE_NL_NL | Zocher | Welk park ontwierp Zocher later ook?
 MORFOLOGIK_RULE_NL_NL | Zocher | Zocher ontwierp een park langs mij.
 MORFOLOGIK_RULE_NL_NL | Zocher | Zocher ontwierp parken en tuinen.
 MORFOLOGIK_RULE_NL_NL | Zocherpark | Na de aanleg van de waterlinie waren de middeleeuwse muren en bastions van Utrecht niet meer nodig. Burgemeester Van Asch van Wijk wilde de stad vernieuwen. Lan
@@ -1932,6 +1965,9 @@ MORFOLOGIK_RULE_NL_NL | Zuidwoldiger | Echtens en Zuidwoldiger Hoogeveen samenge
 MORFOLOGIK_RULE_NL_NL | Zwartendijksterschans | Canon van Noordenveld: Zwartendijksterschans
 MORFOLOGIK_RULE_NL_NL | Zwartendijksterschans | Drie zinnen over het venster Zwartendijksterschans. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zwartendijksterschans | In 1593, tijdens de Tachtigjarige Oorlog, werd de Zwartendijksterschans aangelegd. De schans moest de weg van Groningen naar Friesland afsluiten, zodat Spaanse 
+MORFOLOGIK_RULE_NL_NL | Zweder | In 1423 stierf de bisschop van Utrecht. Er kwam ruzie over wie hem mocht opvolgen. De paus koos Zweder van Culemborg, een broer van de heer van Culemborg, maar 
+MORFOLOGIK_RULE_NL_NL | Zweder | Zweder van Culemborg
+MORFOLOGIK_RULE_NL_NL | Zweder | Zweder van Culemborg wilde bisschop van Utrecht worden.
 MORFOLOGIK_RULE_NL_NL | Zypendaal | Canon van Arnhem: Zypendaal
 MORFOLOGIK_RULE_NL_NL | Zypendaal | Drie zinnen over het venster Zypendaal. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zypendaal | In de achttiende eeuw bouwden rijke Arnhemse families buitenplaatsen op de heuvels rond de stad. De regentenfamilie Brantsen maakte van Zypendaal een buitenplaa
@@ -1974,9 +2010,15 @@ MORFOLOGIK_RULE_NL_NL | diamantstaking | De diamantstaking (1894).
 MORFOLOGIK_RULE_NL_NL | diamantstaking | De diamantstaking (1894). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | diamantstaking | De diamantstaking.
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
+MORFOLOGIK_RULE_NL_NL | donkre | Canon van Culemborg: Lieve laanen, donkre dreeven
+MORFOLOGIK_RULE_NL_NL | donkre | Drie zinnen over het venster Lieve laanen, donkre dreeven. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | donkre | Lieve laanen, donkre dreeven
 MORFOLOGIK_RULE_NL_NL | dream | Drie zinnen over het venster Naar het ‘lân fan dream en winsken’. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | dream | Fryske Kanon: Naar het ‘lân fan dream en winsken’
 MORFOLOGIK_RULE_NL_NL | dream | Naar het ‘lân fan dream en winsken’
+MORFOLOGIK_RULE_NL_NL | dreeven | Canon van Culemborg: Lieve laanen, donkre dreeven
+MORFOLOGIK_RULE_NL_NL | dreeven | Drie zinnen over het venster Lieve laanen, donkre dreeven. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | dreeven | Lieve laanen, donkre dreeven
 MORFOLOGIK_RULE_NL_NL | dt-twijfel | Gebruik bij dt-twijfel een ander werkwoord dat je wel hoort, zoals "lopen": hij loopt, dus hij wordt.
 MORFOLOGIK_RULE_NL_NL | dwarsdeelschuur | Vanaf de zeventiende eeuw werd landbouw steeds belangrijker in Zeeland. Rijke boeren bouwden grote schuren, soms wel 35 tot 50 meter lang. De deuren zaten in de
 MORFOLOGIK_RULE_NL_NL | d’Ansembourg | In 1931 richtte Anton Mussert de NSB op. In 1935 kreeg die partij in Limburg bijna twaalf procent van de stemmen, meer dan in de rest van het land. In de oorlog
@@ -2041,6 +2083,9 @@ MORFOLOGIK_RULE_NL_NL | koodief | Waarom heette hij Beernke de koodief?
 MORFOLOGIK_RULE_NL_NL | koodief | ‘Beernke de koodief’
 MORFOLOGIK_RULE_NL_NL | koopman-koning | Ik liet zoveel kanalen graven dat ik de koopman-koning werd genoemd.
 MORFOLOGIK_RULE_NL_NL | koopman-koning | Willem I werd in 1815 de eerste koning van het Verenigd Koninkrijk der Nederlanden, met België erbij. Hij liet kanalen, wegen en fabrieken aanleggen en heette d
+MORFOLOGIK_RULE_NL_NL | laanen | Canon van Culemborg: Lieve laanen, donkre dreeven
+MORFOLOGIK_RULE_NL_NL | laanen | Drie zinnen over het venster Lieve laanen, donkre dreeven. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | laanen | Lieve laanen, donkre dreeven
 MORFOLOGIK_RULE_NL_NL | langhuis | Eerst jaagde ik, later werd ik boer met een langhuis.
 MORFOLOGIK_RULE_NL_NL | langhuizen | Al zo’n tienduizend jaar geleden trokken jagers en verzamelaars door het rivierenland waar nu Utrecht ligt. Later kwamen er boeren. Ze woonden in langhuizen en 
 MORFOLOGIK_RULE_NL_NL | lantcaerte | Canon van Overijssel: ‘Een perfecte lantcaerte’
@@ -2094,6 +2139,11 @@ MORFOLOGIK_RULE_NL_NL | meule | Over molens en de meule
 MORFOLOGIK_RULE_NL_NL | mienskip | Het grote woord van het jaar was mienskip.
 MORFOLOGIK_RULE_NL_NL | mienskip | In 2013 hoorde Leeuwarden dat het de titel Culturele Hoofdstad van Europa voor 2018 had gewonnen, boven onder meer Eindhoven en Maastricht. Op 27 januari 2018 b
 MORFOLOGIK_RULE_NL_NL | mienskip | Wat betekent mienskip?
+MORFOLOGIK_RULE_NL_NL | molenkar | Canon van Culemborg: Weg met de molenkar!
+MORFOLOGIK_RULE_NL_NL | molenkar | De inwoners van Culemborg lieten hun graan malen in de windmolens van de stad. In 1650 kwam er een nieuwe regel: een molenkar moest het graan ophalen en het mee
+MORFOLOGIK_RULE_NL_NL | molenkar | Drie zinnen over het venster Weg met de molenkar!. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | molenkar | Wat kostte de molenkar?
+MORFOLOGIK_RULE_NL_NL | molenkar | Weg met de molenkar!
 MORFOLOGIK_RULE_NL_NL | naaldkering | Aanleg kanaal Stolpen-Schagen-Kolhorn met naaldkering
 MORFOLOGIK_RULE_NL_NL | naaldkering | Al in 1825 wilde men Schagen met het Noordhollandsch Kanaal verbinden, maar het duurde lang. Na de crisis van 1929 werd het kanaal gegraven als werkverschaffing
 MORFOLOGIK_RULE_NL_NL | naaldkering | Canon van de Zijpe: Aanleg kanaal Stolpen-Schagen-Kolhorn met naaldkering
@@ -2249,6 +2299,9 @@ MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigen
 MORFOLOGIK_RULE_NL_NL | snelspoel | Ik leerde wevers werken met de snelspoel.
 MORFOLOGIK_RULE_NL_NL | snelspoel | In 1832 kwam de Engelsman Thomas Ainsworth naar Twente. Hij overtuigde een handelsmaatschappij om te investeren in het weven met de snelspoel, een uitvinding wa
 MORFOLOGIK_RULE_NL_NL | snelspoel | Werken met de snelspoel
+MORFOLOGIK_RULE_NL_NL | spotbeker | Een spotbeker (1566).
+MORFOLOGIK_RULE_NL_NL | spotbeker | Een spotbeker (1566). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | spotbeker | Een spotbeker.
 MORFOLOGIK_RULE_NL_NL | sproake | Canon van Overijssel: ‘Oonze eigen sproake’
 MORFOLOGIK_RULE_NL_NL | sproake | Drie zinnen over het venster ‘Oonze eigen sproake’. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | sproake | In Overijssel spreken mensen Nedersaksisch, zoals Twents en Sallands. In de negentiende eeuw moest iedereen Nederlands leren, en op school was dialect verboden.
@@ -2462,12 +2515,15 @@ SINT_X | Sint Michielsbaai | Bij de Sint Michielsbaai
 SINT_X | Sint Michielsbaai | Na de Franse Revolutie grepen ook op Curaçao in 1796 patriotten de macht. De gouverneur werd afgezet. Vrije Afro-Curaçaoënaars mochten nu bij de burgerwacht. In
 STRAAT_HL | hoofdstraat | Buren hief tol op zijn hoofdstraat.
 STRAAT_HL | hoofdstraat | Rond 1750 gingen Tiel, Buren en Culemborg praten over de weg tussen hun steden. Het was een zandweg, die bij regen slecht begaanbaar was. In 1773 spraken ze af 
+STRAAT_HL | marktplein | Culemborg heeft drie marktpleinen, die samen het hart van de oude binnenstad vormen. Na 1250 bouwden kooplieden hun eerste huizen bij het grote marktplein. Elke
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 T | t | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
 T | t | Werkwoord tegenwoordige tijd: t vergeten of te veel
 T2 | 't | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
 VINDT_IK | Staat | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
+WEEKDAGEN_MAANDEN | Dinsdag | Canon van Culemborg: Dinsdag marktdag
+WEEKDAGEN_MAANDEN | Dinsdag | Drie zinnen over het venster Dinsdag marktdag. Eén zin klopt niet.
 WEEKDAGEN_MAANDEN | Mei | Arbeiders van een bedrijf dat voor Shell werkte, kregen minder loon dan Shell-arbeiders voor hetzelfde werk. Op 30 mei 1969 liepen ongeveer 5000 stakers in een 
 WEEKDAGEN_MAANDEN | Mei | Canon van Curaçao: Trinta di Mei
 WEEKDAGEN_MAANDEN | Mei | Drie zinnen over het venster Trinta di Mei. Eén zin klopt niet.
