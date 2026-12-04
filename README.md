@@ -65,6 +65,7 @@ Naast de landelijke canon heeft bijna elke streek een eigen canon op [canonvanne
 - **Ook uitgewerkt:** Noord-Holland: de Canon van de Noordkop (`g6-regio-noordkop.js` en `g6b-…-2.js`), alle 29 vensters; de Onderwijscanon van de Noordkop (`g6c-regio-onderwijscanon-noordkop.js`), alle 10 vensters, overgenomen uit de Canon van de Noordkop.
 - **Ook uitgewerkt:** Noord-Holland: de Canon van Hollands Kroon (`g6-regio-hollands-kroon.js` en `g6b-…-2.js`), alle 30 vensters.
 - **Ook uitgewerkt:** Noord-Holland: de Canon van Haarlem (`g6-regio-haarlem.js` en `g6b-…-2.js`), alle 21 vensters; de Onderwijscanon van Kennemerland (`g6c-regio-onderwijscanon-kennemerland.js`), alle 10 vensters, overgenomen uit de Canon van Kennemerland.
+- **Ook uitgewerkt:** Noord-Holland: de Canon van Velsen (`g6-regio-velsen.js` en `g6b-…-2.js`), alle 26 vensters; de Onderwijscanon Velsen (`g6c-regio-onderwijscanon-velsen.js`), alle 7 vensters, overgenomen uit de Canon van Velsen.
   Vensters met een eigen adres op de canonsite (`/nl/page/<nummer>/<naam>`) krijgen het veld `url`. Jaren voor Christus zijn negatief (`j:-8000`).
 - **Leerdoelen:** `src/inhoud/g7-regio-leerdoelen.js` maakt per uitgewerkt venster een leerdoel (`G.<canon>.<nr>`). Ze staan niet in `LDS`:
   ze tellen niet mee voor de domeinen en toetsen, want niet elke school heeft dezelfde regio. Oefenen gaat via de modus `regio`.
