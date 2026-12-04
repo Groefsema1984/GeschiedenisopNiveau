@@ -54,6 +54,7 @@ HET_ZNW_DE_ZNW_HET | het koloniaal verleden | Canon van Leeuwarden: Jacobus Balj
 HET_ZNW_DE_ZNW_HET | het koloniaal verleden | Drie zinnen over het venster Jacobus Baljée en het koloniaal verleden. Eén zin klopt niet.
 HET_ZNW_DE_ZNW_HET | het koloniaal verleden | Jacobus Baljée en het koloniaal verleden
 IE | ie | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
+IN_DE | inde | In de middeleeuwen was Buren een vrije heerlijkheid. Dat betekent dat een heer hier zelf de baas was: hij inde belasting en sprak recht. De oudst bekende heer u
 IN_DE_RIJ | stonden werklozen in de rij voor | In de jaren dertig stonden werklozen in de rij voor steun.
 JAREN_APO_80 | jaren '60 | Sociaal-culturele veranderingen en toenemende pluriformiteit vanaf de jaren '60
 JAREN_APO_80 | jaren '60 | Sociaal-culturele veranderingen en toenemende pluriformiteit vanaf de jaren '60.
@@ -78,6 +79,11 @@ MORFOLOGIK_RULE_NL_NL | -kerke | De parochie van ’s-Heer Arendskerke ontstond 
 MORFOLOGIK_RULE_NL_NL | -lijk | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -lijk | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: auto's, pyjama's (met apostrof). Na een stomme e geen apostrof: tafels.
+MORFOLOGIK_RULE_NL_NL | Aalsdijk | Aan de Aalsdijk
+MORFOLOGIK_RULE_NL_NL | Aalsdijk | De Aalsdijk
+MORFOLOGIK_RULE_NL_NL | Aalsdijk | De Aalsdijk hield water tegen.
+MORFOLOGIK_RULE_NL_NL | Aalsdijk | In 1646 kreeg Moses Ephraïm van prins Frederik Hendrik toestemming om zich in Buren te vestigen. Hij werd bankier van de Bank van Lening, waar mensen geld konde
+MORFOLOGIK_RULE_NL_NL | Aalsdijk | In de Betuwe was water altijd een probleem. In 1330 legde Lambrecht, de heer van Buren, vast hoe het water uit de dorpen in de buurt moest worden afgevoerd: via
 MORFOLOGIK_RULE_NL_NL | Aansprekersoproer | Drie zinnen over het venster Aansprekersoproer. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Aansprekersoproer | Onderwijscanon van Amsterdam: Aansprekersoproer
 MORFOLOGIK_RULE_NL_NL | Aardjesberg | In het Gooi en de Vechtstreek zijn sporen gevonden van neanderthalers van ongeveer 120.000 jaar geleden, vooral vuurstenen werktuigen. Bekende vindplaatsen zijn
@@ -236,6 +242,7 @@ MORFOLOGIK_RULE_NL_NL | Bible | Drie zinnen over het venster De Bible Belt. Eén
 MORFOLOGIK_RULE_NL_NL | Bible | Hoe heet de Bible Belt in het Nederlands?
 MORFOLOGIK_RULE_NL_NL | Bikbergerbos | Het landschap van het Gooi is gevormd door wind, water en ijs, maar ook door mensen. De erfgooiers maakten akkers en weiden. Door het afsteken van plaggen ontst
 MORFOLOGIK_RULE_NL_NL | Bildts | Het Fries ontstond in de vroege middeleeuwen. In de late middeleeuwen schreven Friezen hun wetten en brieven in het Oudfries. In de zestiende eeuw werd er bijna
+MORFOLOGIK_RULE_NL_NL | Blatumsedijk | In 2000 en 2003 vonden archeologen bij de Blatumsedijk, aan de overkant van de Korne, veel graven uit de vroege middeleeuwen. Daar moest dus ooit een nederzetti
 MORFOLOGIK_RULE_NL_NL | Blekersvaart | Aan het eind van de zestiende eeuw kwam de eerste blekerij aan de Blekersvaart. Na 1585 kwamen veel Vlaamse ondernemers naar Haarlem, en het bleken van linnen g
 MORFOLOGIK_RULE_NL_NL | Blekersvaart | Adriaan Pauw werd op zijn 25e pensionaris van Amsterdam, een belangrijke bestuurder. In 1620 kocht hij de heerlijkheid Heemstede met het slot. Hij liet een pold
 MORFOLOGIK_RULE_NL_NL | Blekersvaart | Na de Tweede Wereldoorlog was er grote woningnood. Nederland groeide van 8,8 miljoen inwoners in 1940 naar 12,3 miljoen in 1965. In Heemstede kwamen nieuwe wijk
@@ -279,6 +286,21 @@ MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn (1333). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | Dirk de Visser bouwt kasteel Bulgersteijn.
 MORFOLOGIK_RULE_NL_NL | Bulgersteijn | In de middeleeuwen stonden er in de streek rond de Maasmond ongeveer vierenveertig kastelen. De eerste waren van hout, vanaf ongeveer 1200 bouwde men stenen tor
+MORFOLOGIK_RULE_NL_NL | Burensche | De Burensche Courant
+MORFOLOGIK_RULE_NL_NL | Burensche | Er kwam een eigen krant: de Burensche Courant.
+MORFOLOGIK_RULE_NL_NL | Burensche | In 1895 werd in Buren een coöperatieve zuivelfabriek op stoom opgericht. Boeren brachten hun melk erheen en deelden samen in de winst. Het was de eerste moderne
+MORFOLOGIK_RULE_NL_NL | Burensedijk | Het land tussen de Lek en de Linge is gemaakt door rivieren. Langs de rivier bleef zand liggen: dat werden hoge, droge oeverwallen. Verder weg bleef fijne klei 
+MORFOLOGIK_RULE_NL_NL | Buria | Canon van Buren: Villa Buria in pago Testrebenti
+MORFOLOGIK_RULE_NL_NL | Buria | Canon van Buren: Villa Buria teruggevonden?
+MORFOLOGIK_RULE_NL_NL | Buria | Drie zinnen over het venster Villa Buria in pago Testrebenti. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Buria | Drie zinnen over het venster Villa Buria teruggevonden?. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Buria | In 2000 en 2003 vonden archeologen bij de Blatumsedijk, aan de overkant van de Korne, veel graven uit de vroege middeleeuwen. Daar moest dus ooit een nederzetti
+MORFOLOGIK_RULE_NL_NL | Buria | In 772 schonk graaf Hohowart twee boerderijen aan het klooster van Lorsch, ver weg in Duitsland. Een van die boerderijen heette Villa Buria, in de gouw Teisterb
+MORFOLOGIK_RULE_NL_NL | Buria | Is zeker dat dit Villa Buria is?
+MORFOLOGIK_RULE_NL_NL | Buria | Of dit Villa Buria is, weten we niet zeker.
+MORFOLOGIK_RULE_NL_NL | Buria | Villa Buria in pago Testrebenti
+MORFOLOGIK_RULE_NL_NL | Buria | Villa Buria teruggevonden?
+MORFOLOGIK_RULE_NL_NL | Buria | Waarom kunnen archeologen niet zeker zeggen dat dit Villa Buria is?
 MORFOLOGIK_RULE_NL_NL | Burmaniahuis | Op 11 mei 1940 kwamen de eerste Duitse soldaten in Leeuwarden. In het begin leek er weinig te veranderen: kinderen gingen naar school en in 1941 werd zelfs een 
 MORFOLOGIK_RULE_NL_NL | Cammingha | Ameland was lange tijd een vrije heerlijkheid: het eiland viel niet onder Friesland, maar had een eigen heer. Eeuwenlang was dat de familie Cammingha, die in Ba
 MORFOLOGIK_RULE_NL_NL | Cammingha | De familie Cammingha woonde in Ballum.
@@ -623,6 +645,7 @@ MORFOLOGIK_RULE_NL_NL | Godert | De bedijking was een enorm project. Er kwam een
 MORFOLOGIK_RULE_NL_NL | Godert | Godert van Bocholt
 MORFOLOGIK_RULE_NL_NL | Godert | Godert van Bocholt kocht veel grond.
 MORFOLOGIK_RULE_NL_NL | Goejanverwellesluis | Na 1780 kwamen veel mensen in verzet tegen het bestuur. De patriotten wilden meer invloed voor de burgers. De prinsgezinden steunden de stadhouder. In 1787 werd
+MORFOLOGIK_RULE_NL_NL | Goejanverwellesluis | Rond 1787 waren Nederlanders verdeeld. Patriotten wilden minder macht voor stadhouder Willem V. Prinsgezinden stonden juist achter hem. Willem V was ook graaf v
 MORFOLOGIK_RULE_NL_NL | Goltzius | Hier werkten schilders als Goltzius.
 MORFOLOGIK_RULE_NL_NL | Gooisch | In de middeleeuwen lagen er in het Gooi gronden die niet verdeeld waren: de meent. Boeren mochten daar hun vee laten grazen en hout of plaggen halen. In de tien
 MORFOLOGIK_RULE_NL_NL | Gooische | Canon van Huizen: De Gooische moordenaar
@@ -634,6 +657,10 @@ MORFOLOGIK_RULE_NL_NL | Gooische | Voordat er treinen kwamen, kon je alleen met 
 MORFOLOGIK_RULE_NL_NL | Gooische | Waarom heette de tram de Gooische moordenaar?
 MORFOLOGIK_RULE_NL_NL | Gooische | Welke bijnaam kreeg de Gooische Stoomtram?
 MORFOLOGIK_RULE_NL_NL | Gorecht | In 1615 werd besloten de stad Groningen flink uit te breiden, vooral naar het noorden en oosten. De stad werd bijna twee keer zo groot. Er kwamen nieuwe vesting
+MORFOLOGIK_RULE_NL_NL | Gregoriuskerk | Canon van Buren: Heilige Gregoriuskerk
+MORFOLOGIK_RULE_NL_NL | Gregoriuskerk | Drie zinnen over het venster Heilige Gregoriuskerk. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Gregoriuskerk | Heilige Gregoriuskerk
+MORFOLOGIK_RULE_NL_NL | Gregoriuskerk | Na de Reformatie hadden de katholieken in Buren lange tijd geen eigen grote kerk. In 1885 kreeg de pastoor een deel van een oude tuin om een kerk te bouwen. Arc
 MORFOLOGIK_RULE_NL_NL | Grollo | Drie zinnen over het venster Groeten uit Grollo. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Grollo | Groeten uit Grollo
 MORFOLOGIK_RULE_NL_NL | Grollo | In de jaren zestig werd de band Cuby and the Blizzards populair met bluesmuziek. Zanger Harry Muskee bedacht de naam. De band maakte de plaat Groeten uit Grollo
@@ -706,6 +733,7 @@ MORFOLOGIK_RULE_NL_NL | Hendric | Hendric Stevin wil de Zuiderzee droogmaken (16
 MORFOLOGIK_RULE_NL_NL | Hendric | Hendric Stevin wil de Zuiderzee droogmaken (1660). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Hendric | Hendric Stevin wil de Zuiderzee droogmaken.
 MORFOLOGIK_RULE_NL_NL | Hendric | In de zeventiende eeuw werden in Noord-Holland meren drooggemalen met windmolens, zoals de Beemster en de Schermer. Hendric Stevin, de zoon van de geleerde Simo
+MORFOLOGIK_RULE_NL_NL | Hennisdijk | Na de opstand van de Bataven in het jaar 69 werd de Rijn de grens van het Romeinse Rijk: de limes. Buren lag een paar kilometer ten zuiden van die grens, in het
 MORFOLOGIK_RULE_NL_NL | Herhaalplanning | Herhaalplanning Op tijd herhalen = langer onthouden
 MORFOLOGIK_RULE_NL_NL | Hijkerveld | Heide groeit op schrale zandgrond. Vroeger graasden er overal schapen, die jonge bomen opaten. Zonder begrazing wordt heide vanzelf bos. Rond 1930 wilde natuurk
 MORFOLOGIK_RULE_NL_NL | Hindericus | Canon van Noordenveld: Hindericus Scheepstra
@@ -722,6 +750,7 @@ MORFOLOGIK_RULE_NL_NL | Hludana | Voor de godin Hludana
 MORFOLOGIK_RULE_NL_NL | Hludana-steen | De Hludana-steen
 MORFOLOGIK_RULE_NL_NL | Hludana-steen | Drie zinnen over het venster De Hludana-steen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Hludana-steen | Fryske Kanon: De Hludana-steen
+MORFOLOGIK_RULE_NL_NL | Hohowart | In 772 schonk graaf Hohowart twee boerderijen aan het klooster van Lorsch, ver weg in Duitsland. Een van die boerderijen heette Villa Buria, in de gouw Teisterb
 MORFOLOGIK_RULE_NL_NL | Hollandsche | In 1750 kocht graaf Albert Dominicus van Limburg Stirum het landhuis Vriesenlust in het Hollandsche Veld. Daar werd in 1758 zijn zoon Leopold geboren. Leopold k
 MORFOLOGIK_RULE_NL_NL | Hollandsche | Na 1850 kwam de stoommachine naar Waterland. In Wormer groeide de papierfabriek van Van Gelder Zonen uit tot een groot bedrijf: in 1889 draaiden er acht stoomma
 MORFOLOGIK_RULE_NL_NL | Holy | Heemstede ontstond als een dorp met akkers op de strandwal, die geest werd genoemd. Op een kaart uit 1622 staan nog de Grote en Kleine Geest. In 1245 gaf graaf 
@@ -751,6 +780,9 @@ MORFOLOGIK_RULE_NL_NL | Hoogeveners | Het veen in handen van rijke Hoogeveners (
 MORFOLOGIK_RULE_NL_NL | Hoogeveners | Het veen in handen van rijke Hoogeveners.
 MORFOLOGIK_RULE_NL_NL | Hoogeveners | Het veen rond Hoogeveen was verdeeld over compagnieën, een soort bedrijven met aandeelhouders. Lange tijd zaten die eigenaren in Holland. Gerard van Swieten ver
 MORFOLOGIK_RULE_NL_NL | Hoogeveners | Rijke Hoogeveners
+MORFOLOGIK_RULE_NL_NL | Hoogheyt | Canon van Buren: Het schoolreglement van Syne Hoogheyt
+MORFOLOGIK_RULE_NL_NL | Hoogheyt | Drie zinnen over het venster Het schoolreglement van Syne Hoogheyt. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Hoogheyt | Het schoolreglement van Syne Hoogheyt
 MORFOLOGIK_RULE_NL_NL | Houttil | In de jaren zestig kregen jongeren meer vrije tijd en geld. Ze luisterden naar beatmuziek: in 1964 speelden de Beatles in de veilinghal van Blokker. In Alkmaar 
 MORFOLOGIK_RULE_NL_NL | Houttil | Op welke oude dijk liggen de Langestraat en de Houttil? Typ het woord dat ontbreekt: een oude …
 MORFOLOGIK_RULE_NL_NL | Houttil | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
@@ -843,6 +875,7 @@ MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurrese
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurreservaat (1908). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Het Kootwijkerzand wordt een natuurreservaat.
 MORFOLOGIK_RULE_NL_NL | Kootwijkerzand | Rond 1900 werd natuur bedreigd door fabrieken en ontginningen. Geleerden, jagers, kunstenaars en edelen zochten samen naar manieren om natuur te bewaren. In 190
+MORFOLOGIK_RULE_NL_NL | Kornebrug | In 1995 vierde Buren dat het 600 jaar eerder stadsrecht had gekregen. Er werd een nagemaakte stadspoort gebouwd bij de Kornebrug. Inwoners droegen historische k
 MORFOLOGIK_RULE_NL_NL | Kornput | In de Tachtigjarige Oorlog koos Overijssel in 1578 voor de opstand. In oktober 1580 belegerde graaf van Rennenberg Steenwijk met duizenden soldaten. De stad had
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Canon van Rotterdam: Kraspoekol of de slavernij
 MORFOLOGIK_RULE_NL_NL | Kraspoekol | Drie zinnen over het venster Kraspoekol of de slavernij. Eén zin klopt niet.
@@ -866,6 +899,8 @@ MORFOLOGIK_RULE_NL_NL | Lacus | Drie zinnen over het venster Flevo Lacus. Eén z
 MORFOLOGIK_RULE_NL_NL | Lacus | Flevo Lacus
 MORFOLOGIK_RULE_NL_NL | Lacus | Rond het begin van onze jaartelling wilden de Romeinen steeds meer land veroveren. De grens van hun rijk lag bij de Rijn: de limes. Ten noorden daarvan lag een 
 MORFOLOGIK_RULE_NL_NL | Lammeken | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
+MORFOLOGIK_RULE_NL_NL | Lamoraal | In 1472 kreeg Frederik van Egmond Buren, als dank voor zijn diensten aan de hertog van Gelre. Zo begon de tijd van de familie Van Egmond in Buren. Zijn zoon Flo
+MORFOLOGIK_RULE_NL_NL | Lamoraal | Lamoraal van Egmond hoorde ook bij de familie.
 MORFOLOGIK_RULE_NL_NL | Lapkepoepen | Canon van Leeuwarden: Lapkepoepen
 MORFOLOGIK_RULE_NL_NL | Lapkepoepen | Drie zinnen over het venster Lapkepoepen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Lappiespoepen | Canon van de Zijpe: Lappiespoepen en hannekemaaiers in de Zijpe
@@ -958,6 +993,8 @@ MORFOLOGIK_RULE_NL_NL | Mastenbroeker | Drie zinnen over het venster De Mastenbr
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Mathenesser | In welke straat in Rotterdam zat de familie Ulreich ondergedoken? De Mathenesser…
+MORFOLOGIK_RULE_NL_NL | Maurikse | In 2000 en 2003 vonden archeologen bij de Blatumsedijk, aan de overkant van de Korne, veel graven uit de vroege middeleeuwen. Daar moest dus ooit een nederzetti
+MORFOLOGIK_RULE_NL_NL | Maurikse | In de Betuwe was water altijd een probleem. In 1330 legde Lambrecht, de heer van Buren, vast hoe het water uit de dorpen in de buurt moest worden afgevoerd: via
 MORFOLOGIK_RULE_NL_NL | Meelworstenberg | Al zo'n 7000 jaar geleden trokken jagers door de omgeving van Arnhem. Rond 2500 voor Christus woonden er de eerste boeren. Zij begroeven hun doden onder grafheu
 MORFOLOGIK_RULE_NL_NL | Meelworstenberg | Over welk venster uit de Canon van Arnhem gaat dit? De grafheuvel heet de Meelworstenberg.
 MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Aalsmeer groeit over zijn grenzen heen
@@ -1314,6 +1351,11 @@ MORFOLOGIK_RULE_NL_NL | Papiamentu | In het Papiamentu heet ik Trinta di Mei.
 MORFOLOGIK_RULE_NL_NL | Papiamentu | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
 MORFOLOGIK_RULE_NL_NL | Papiamentu | Ook het Papiamentu werd meer gewaardeerd.
 MORFOLOGIK_RULE_NL_NL | Papiamentu | Uit welke talen ontstond het Papiamentu onder meer?
+MORFOLOGIK_RULE_NL_NL | Pasqualini | Canon van Buren: Pasqualini
+MORFOLOGIK_RULE_NL_NL | Pasqualini | Drie zinnen over het venster Pasqualini. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Pasqualini | In 1367 liet Allard van Buren een nieuwe kerk bouwen op de plek van een oudere kapel. In 1395 werd het een parochiekerk, gewijd aan de heilige Lambertus. Rond 1
+MORFOLOGIK_RULE_NL_NL | Pasqualini | Maximiliaan van Egmond ontmoette in 1530 in Italië de bouwmeester Alessandro Pasqualini. Hij nam hem mee naar het noorden. Van 1543 tot 1548 woonde Pasqualini i
+MORFOLOGIK_RULE_NL_NL | Pasqualini | Over welk venster uit de Canon van Buren gaat dit? Pasqualini kwam uit Italië.
 MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1039 stierf keizer Koenraad II in Utrecht. Zijn ingewanden werden in de Dom begraven. Zijn zoon, keizer Hendrik III, gaf de Utrechtse kerk daarna veel land. 
 MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1050 verhuisde de Paulusabdij naar Utrecht. Daarna kwamen er steeds meer kloosters, zoals het klooster van Sint-Catharina en het nonnenklooster Oudwijk. Vana
 MORFOLOGIK_RULE_NL_NL | Paushuize | Adriaan Florisz werd in 1459 in Utrecht geboren als zoon van een timmerman. Hij studeerde en werd hoogleraar in Leuven. Vanaf 1507 was hij de leraar van de jong
@@ -1340,6 +1382,8 @@ MORFOLOGIK_RULE_NL_NL | Picardt | Waar is Picardt begraven?
 MORFOLOGIK_RULE_NL_NL | Picardt | Wie bouwden volgens Picardt de hunebedden?
 MORFOLOGIK_RULE_NL_NL | Pietermaai | De WIC begon in 1635 met Fort Amsterdam bij de Sint Annabaai. Daaromheen groeide het stadje Willemstad, dat aan drie kanten een stadsmuur kreeg. Rond 1700 werd 
 MORFOLOGIK_RULE_NL_NL | Pieterskerkhof | Hoe heet de kerk aan het Pieterskerkhof die bij het kerkenkruis hoort?
+MORFOLOGIK_RULE_NL_NL | Pinksterpoppen | Canon van Buren: Pinksterpoppen
+MORFOLOGIK_RULE_NL_NL | Pinksterpoppen | Drie zinnen over het venster Pinksterpoppen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Pithecanthropus | Eugène Dubois werd in 1858 in Eijsden geboren en ging in Roermond naar school. Hij werd arts, maar wilde vooral weten hoe de mens is ontstaan. Hij reisde naar J
 MORFOLOGIK_RULE_NL_NL | Plaveen | Het laatste grote bouwgebied van Huizen ligt langs de kust van het Gooimeer. In 1992 werd besloten daar te bouwen. Particulieren konden er een kavel kopen. Aan 
 MORFOLOGIK_RULE_NL_NL | Plechelmus | Ik ben genoemd naar Plechelmus.
@@ -1451,6 +1495,7 @@ MORFOLOGIK_RULE_NL_NL | Saendelft | Eind jaren zestig groeide de Zaanstreek snel
 MORFOLOGIK_RULE_NL_NL | Salvatorkerk | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
 MORFOLOGIK_RULE_NL_NL | Sanderbout | Bij mij hoort het fort Sanderbout.
 MORFOLOGIK_RULE_NL_NL | Sanderbout | Sittard kreeg in 1243 stadsrechten. In de veertiende eeuw kwam er een stadsmuur omheen en werd Sittard een vestingstad van het hertogdom Gulik. Eerder woonden h
+MORFOLOGIK_RULE_NL_NL | Sandick | In 1946 werd Van Sandick burgemeester van Buren. Veel oude huizen waren toen in slechte staat. Sommige huizen tegen de stadsmuur werden zelfs als stal gebruikt.
 MORFOLOGIK_RULE_NL_NL | Sarphati | Waarvoor zette Sarphati zich in?
 MORFOLOGIK_RULE_NL_NL | Scheepstraschool | Hindericus Scheepstra, Rieks genoemd, werd in 1859 in Roden geboren. Hij werd schoolmeester en later hoofd van een school. Samen met Jan Ligthart schreef hij le
 MORFOLOGIK_RULE_NL_NL | Schenkenschans | De Liemers, met plaatsen als Zevenaar, Duiven, Huissen en Wehl, en dorpen als Lobith en Kekerdom, hoorden eeuwenlang bij het hertogdom Kleef en later bij Pruise
@@ -1563,15 +1608,22 @@ MORFOLOGIK_RULE_NL_NL | Swartwoude | De oudste vermelding van Ameland komt uit h
 MORFOLOGIK_RULE_NL_NL | Swifterbantcultuur | Canon van Flevoland: Swifterbantcultuur
 MORFOLOGIK_RULE_NL_NL | Swifterbantcultuur | Ongeveer 6000 jaar geleden woonden er al mensen in het gebied waar nu Flevoland ligt. Toen het land werd drooggelegd, vonden archeologen bij Swifterbant hun res
 MORFOLOGIK_RULE_NL_NL | Swinderen | In 1801 kwam er een schoolwet met schoolopzieners die de scholen controleerden. In Groningen waren er vernieuwers: Theodorus van Swinderen bedacht nieuwe lesmet
+MORFOLOGIK_RULE_NL_NL | Syne | Canon van Buren: Het schoolreglement van Syne Hoogheyt
+MORFOLOGIK_RULE_NL_NL | Syne | Drie zinnen over het venster Het schoolreglement van Syne Hoogheyt. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Syne | Het schoolreglement van Syne Hoogheyt
 MORFOLOGIK_RULE_NL_NL | Taol | Canon van Borger-Odoorn (groep 5 en 6): Drentse Taol
 MORFOLOGIK_RULE_NL_NL | Taol | Canon van Borger-Odoorn (groep 7 en 8): Drentse Taol
 MORFOLOGIK_RULE_NL_NL | Taol | Drents is een streektaal die in bijna elk dorp net anders klinkt. Het hoort bij de Nedersaksische talen, net als Twents en Gronings. Toen er in de zeventiende e
 MORFOLOGIK_RULE_NL_NL | Taol | Drentse Taol
 MORFOLOGIK_RULE_NL_NL | Taol | Drie zinnen over het venster Drentse Taol. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Taol | In welk jaar werd het Huus van de Taol opgericht?
+MORFOLOGIK_RULE_NL_NL | Teisterbant | In 772 schonk graaf Hohowart twee boerderijen aan het klooster van Lorsch, ver weg in Duitsland. Een van die boerderijen heette Villa Buria, in de gouw Teisterb
 MORFOLOGIK_RULE_NL_NL | Tejater | In 1969 begonnen verenigingen in Velsen het Witte Tejater, een gratis podium voor amateurs. De eerste avond was in een oud gebouw aan de Kanaalstraat. Een groep
 MORFOLOGIK_RULE_NL_NL | Tejater | Over welk venster uit de Canon van Velsen gaat dit? Het Witte Tejater begon in 1969.
 MORFOLOGIK_RULE_NL_NL | Teltsjes | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
+MORFOLOGIK_RULE_NL_NL | Testrebenti | Canon van Buren: Villa Buria in pago Testrebenti
+MORFOLOGIK_RULE_NL_NL | Testrebenti | Drie zinnen over het venster Villa Buria in pago Testrebenti. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Testrebenti | Villa Buria in pago Testrebenti
 MORFOLOGIK_RULE_NL_NL | Teyler | In de achttiende eeuw ging het minder goed met Haarlem: de handel trok weg en er was werkloosheid. Toch waren er nog rijke burgers. Pieter Teyler van der Hulst 
 MORFOLOGIK_RULE_NL_NL | Teyler | Over welk venster uit de Canon van Haarlem gaat dit? Teyler was een rijke koopman in laken en zijde.
 MORFOLOGIK_RULE_NL_NL | Teyler | Pieter Teyler van der Hulst
@@ -2091,6 +2143,9 @@ MORFOLOGIK_RULE_NL_NL | oud-Amelanders | Ameland is een muzikaal eiland, met muz
 MORFOLOGIK_RULE_NL_NL | oud-Amelanders | Voor oud-Amelanders
 MORFOLOGIK_RULE_NL_NL | overwegwachteres | De eerste Nederlandse trein reed in 1839 tussen Amsterdam en Haarlem. Den Helder was belangrijk voor schepen, maar grote schepen konden het kanaal niet goed doo
 MORFOLOGIK_RULE_NL_NL | overwegwachteres | Wat deed een overwegwachteres?
+MORFOLOGIK_RULE_NL_NL | pago | Canon van Buren: Villa Buria in pago Testrebenti
+MORFOLOGIK_RULE_NL_NL | pago | Drie zinnen over het venster Villa Buria in pago Testrebenti. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | pago | Villa Buria in pago Testrebenti
 MORFOLOGIK_RULE_NL_NL | peerd | Zaanse kooplieden die naar de beurs in Amsterdam gingen, klonken daar boers. Ze zeiden bijvoorbeeld peerd in plaats van paard, en hun zinnen gingen aan het eind
 MORFOLOGIK_RULE_NL_NL | ponchi's | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
 MORFOLOGIK_RULE_NL_NL | romanogotiek | Vanaf de twaalfde eeuw kregen Groninger dorpen kerken van baksteen in plaats van hout of tufsteen. De oudste kerken hebben ronde bogen: dat heet romaans. Later,
@@ -2405,6 +2460,8 @@ SINT_X | Sint Maarten | Op 15 december 1954 werd in de Ridderzaal in Den Haag he
 SINT_X | Sint Marie | Op Curaçao werden vooral zout en fosfaat gewonnen. Zout kwam uit zoutpannen bij binnenbaaien, zoals bij Sint Marie en Santa Martha. In 1871 vond John Godden een
 SINT_X | Sint Michielsbaai | Bij de Sint Michielsbaai
 SINT_X | Sint Michielsbaai | Na de Franse Revolutie grepen ook op Curaçao in 1796 patriotten de macht. De gouverneur werd afgezet. Vrije Afro-Curaçaoënaars mochten nu bij de burgerwacht. In
+STRAAT_HL | hoofdstraat | Buren hief tol op zijn hoofdstraat.
+STRAAT_HL | hoofdstraat | Rond 1750 gingen Tiel, Buren en Culemborg praten over de weg tussen hun steden. Het was een zandweg, die bij regen slecht begaanbaar was. In 1773 spraken ze af 
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 T | t | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
