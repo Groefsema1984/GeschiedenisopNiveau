@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'd9eaa6672f';
+const BOUW = '5d987cfdc2';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -17385,6 +17385,20 @@ R.uitgewerkt.push(
   klas:{voor:'Wat zou er gebeuren als de stroom een dag uitvalt?',na:'Houd een debat: wel of geen nieuwe kerncentrale?'}}
 );
 R.uitgewerkt.sort((a,b)=>a.nr-b.nr);
+})();
+
+// ===== Regiocanon uitgewerkt: Onderwijscanon van Drenthe (vo) (canonvannederland.nl/nl/drenthe/drenthe-vo) =====
+// De vo-canon heeft dezelfde vijftig vensters, in dezelfde volgorde, als de Onderwijscanon van Drenthe (po)
+// (g6- t/m g6d-regio-drenthe). We nemen die lessen over, met titel en adres van deze canon. Elk venster linkt naar de vo-bron.
+(function(){
+const R = REGIO['drenthe/drenthe-vo'];
+const D = REGIO['drenthe/drenthe-po'];
+const P = '/nl/drenthe/drenthe-vo/';
+const titel = {12:'Havezate'};
+R.vensters = D.vensters.map(v=>({nr:v.nr, periode:v.periode, titel:titel[v.nr]||v.titel, url:P+v.url.split('/').pop()}));
+R.kort = 'Drenthe';
+R.intro = D.intro;
+R.uitgewerkt = D.uitgewerkt.map(c=>Object.assign(JSON.parse(JSON.stringify(c)),{titel:titel[c.nr]||c.titel}));
 })();
 
 // ===== De Nieuwe Canon van Limburg, vensters 49 tot en met 54 (vervolg op g6d-regio-limburg-4.js) =====

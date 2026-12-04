@@ -527,6 +527,7 @@ MORFOLOGIK_RULE_NL_NL | Grollo | Drie zinnen over het venster Groeten uit Grollo
 MORFOLOGIK_RULE_NL_NL | Grollo | Groeten uit Grollo
 MORFOLOGIK_RULE_NL_NL | Grollo | In de jaren zestig werd de band Cuby and the Blizzards populair met bluesmuziek. Zanger Harry Muskee bedacht de naam. De band maakte de plaat Groeten uit Grollo
 MORFOLOGIK_RULE_NL_NL | Grollo | Onderwijscanon van Drenthe (po): Groeten uit Grollo
+MORFOLOGIK_RULE_NL_NL | Grollo | Onderwijscanon van Drenthe (vo): Groeten uit Grollo
 MORFOLOGIK_RULE_NL_NL | Grollo | Onze plaat heet Groeten uit Grollo.
 MORFOLOGIK_RULE_NL_NL | Groningana | Canon van Groningen: De Academia Groningana
 MORFOLOGIK_RULE_NL_NL | Groningana | De Academia Groningana
@@ -1497,6 +1498,7 @@ MORFOLOGIK_RULE_NL_NL | breukenboom | In welk dorp staat de breukenboom?
 MORFOLOGIK_RULE_NL_NL | brune | Drie zinnen over het venster Ik bid nie veur brune bonen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | brune | Ik bid nie veur brune bonen
 MORFOLOGIK_RULE_NL_NL | brune | Onderwijscanon van Drenthe (po): Ik bid nie veur brune bonen
+MORFOLOGIK_RULE_NL_NL | brune | Onderwijscanon van Drenthe (vo): Ik bid nie veur brune bonen
 MORFOLOGIK_RULE_NL_NL | ch | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
 MORFOLOGIK_RULE_NL_NL | cheese | Canon van Alkmaar: Say cheese, say Alkmaar
@@ -1608,6 +1610,7 @@ MORFOLOGIK_RULE_NL_NL | nestas | Wat betekent "Hebban olla vogala nestas hagunna
 MORFOLOGIK_RULE_NL_NL | nie | Drie zinnen over het venster Ik bid nie veur brune bonen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | nie | Ik bid nie veur brune bonen
 MORFOLOGIK_RULE_NL_NL | nie | Onderwijscanon van Drenthe (po): Ik bid nie veur brune bonen
+MORFOLOGIK_RULE_NL_NL | nie | Onderwijscanon van Drenthe (vo): Ik bid nie veur brune bonen
 MORFOLOGIK_RULE_NL_NL | nije | Canon van Groningen: De ‘nije leere’: de opkomst van het protestantisme
 MORFOLOGIK_RULE_NL_NL | nije | De ‘nije leere’: de opkomst van het protestantisme
 MORFOLOGIK_RULE_NL_NL | nije | Drie zinnen over het venster De ‘nije leere’: de opkomst van het protestantisme. Eén zin klopt niet.
@@ -1883,6 +1886,7 @@ NL_SIMPLE_REPLACE_SAMEN_MET_ELKAAR | samen met elkaar | Dubbelop: twee keer hetz
 NL_SIMPLE_REPLACE_VEUR | veur | Drie zinnen over het venster Ik bid nie veur brune bonen. Eén zin klopt niet.
 NL_SIMPLE_REPLACE_VEUR | veur | Ik bid nie veur brune bonen
 NL_SIMPLE_REPLACE_VEUR | veur | Onderwijscanon van Drenthe (po): Ik bid nie veur brune bonen
+NL_SIMPLE_REPLACE_VEUR | veur | Onderwijscanon van Drenthe (vo): Ik bid nie veur brune bonen
 NL_SIMPLE_REPLACE_ZWART_WIT | Zwart wit | In augustus 1983 werd de jonge Kerwin Duinmeijer in de Damstraat neergestoken door een skinhead. Hij overleed in het ziekenhuis. Veel mensen vonden het onbegrij
 NL_SIMPLE_REPLACE_ZWART_WIT | Zwart wit | Wie schreef het lied Zwart wit?
 PUNT_UITR | .? | In welk tijdvak valt het jaar 1205 v.Chr.?
