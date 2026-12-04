@@ -25,6 +25,7 @@ DE_WKW | de Wieden | In de kop van Overijssel haalden mensen eeuwenlang turf uit
 DE_WKW | de Wieden | Wanneer werden de Weerribben en de Wieden samen één nationaal park?
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
 EE | ee | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+EIGENNAMEN_PLAATSEN | de Nes | In de middeleeuwen groeide Amsterdam snel, en daarmee ook het aantal armen, zieken en ouderen. Zorg van de overheid bestond nog niet. Gasthuizen werden opgerich
 EIGENNAMEN_PLAATSEN | oude meer | Rond het begin van onze jaartelling wilden de Romeinen steeds meer land veroveren. De grens van hun rijk lag bij de Rijn: de limes. Ten noorden daarvan lag een 
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
 EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
@@ -65,6 +66,8 @@ MORFOLOGIK_RULE_NL_NL | -kerke | De parochie van ’s-Heer Arendskerke ontstond 
 MORFOLOGIK_RULE_NL_NL | -lijk | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -lijk | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: auto's, pyjama's (met apostrof). Na een stomme e geen apostrof: tafels.
+MORFOLOGIK_RULE_NL_NL | Aansprekersoproer | Drie zinnen over het venster Aansprekersoproer. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Aansprekersoproer | Onderwijscanon van Amsterdam: Aansprekersoproer
 MORFOLOGIK_RULE_NL_NL | Aardjesberg | In het Gooi en de Vechtstreek zijn sporen gevonden van neanderthalers van ongeveer 120.000 jaar geleden, vooral vuurstenen werktuigen. Bekende vindplaatsen zijn
 MORFOLOGIK_RULE_NL_NL | Academia | Canon van Groningen: De Academia Groningana
 MORFOLOGIK_RULE_NL_NL | Academia | De Academia Groningana
@@ -76,6 +79,7 @@ MORFOLOGIK_RULE_NL_NL | Adelbert | Rond 690 versloeg de Frankische vorst Pepijn 
 MORFOLOGIK_RULE_NL_NL | Adelbert | Waar stierf Adelbert?
 MORFOLOGIK_RULE_NL_NL | Adelbert | Willibrord werd in 695 in Rome bisschop van de Friezen. Rond 720 trok hij door Kennemerland. Volgens een legende ontstond er bij Heiloo een bron, waar hij een h
 MORFOLOGIK_RULE_NL_NL | Aemstel | De heren van Aemstel waren de baas over Amstelland. Hun naam komt al voor in een oorkonde uit 1105. Hun kasteel stond op een kunstmatige heuvel in Ouderkerk. In
+MORFOLOGIK_RULE_NL_NL | Aemstel | Gysbrecht van Aemstel
 MORFOLOGIK_RULE_NL_NL | Aemstel | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? De heren van Aemstel woonden in een kasteel in Ouderkerk.
 MORFOLOGIK_RULE_NL_NL | Aemstel | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? De heren van Aemstel woonden in een kasteel in Ouderkerk.
 MORFOLOGIK_RULE_NL_NL | Aemstel | Van Aemstel
@@ -121,6 +125,7 @@ MORFOLOGIK_RULE_NL_NL | Arentsz | Jan Arentsz. en Cornelis Cooltuyn
 MORFOLOGIK_RULE_NL_NL | Arentsz | Wat werd Jan Arentsz na 1572?
 MORFOLOGIK_RULE_NL_NL | Arnt | Aan het eind van de middeleeuwen werkten in het Maasland knappe beeldsnijders. Ze maakten houten beelden en altaren voor kerken. Meester Arnt werkte vooral in K
 MORFOLOGIK_RULE_NL_NL | Arrahma | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
+MORFOLOGIK_RULE_NL_NL | Artus | In 1648, het jaar van de Vrede van Münster, begon de bouw van een nieuw stadhuis op de Dam. Architect Jacob van Campen ontwierp het in klassieke stijl, en beeld
 MORFOLOGIK_RULE_NL_NL | Arumer | Pier Gerlofs Donia was een boer uit Kimswerd. Op 29 januari 1515 brandden soldaten zijn boerderij en de kerk van het dorp plat. Daarna werd hij leider van een g
 MORFOLOGIK_RULE_NL_NL | Asserbos | Assen begon als een dorp rond het klooster Maria in Campis. Na 1602 kwamen de kloostergebouwen in handen van het bestuur van Drenthe. Na 1750 werd Assen het bes
 MORFOLOGIK_RULE_NL_NL | Asserbos | In het Asserbos
@@ -271,6 +276,10 @@ MORFOLOGIK_RULE_NL_NL | Demka | Waar komt de naam Demka vandaan?
 MORFOLOGIK_RULE_NL_NL | Demka | Waarom koos Demka voor Zuilen?
 MORFOLOGIK_RULE_NL_NL | Demka | Wat werd er gemaakt in de fabriek van Demka?
 MORFOLOGIK_RULE_NL_NL | Demka | Welke gemeente met de staalfabriek Demka hoort sinds 1954 bij Utrecht?
+MORFOLOGIK_RULE_NL_NL | Diamantbewerkersbond | Algemene Nederlandse Diamantbewerkersbond
+MORFOLOGIK_RULE_NL_NL | Diamantbewerkersbond | Drie zinnen over het venster Algemene Nederlandse Diamantbewerkersbond. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Diamantbewerkersbond | Onderwijscanon van Amsterdam: Algemene Nederlandse Diamantbewerkersbond
+MORFOLOGIK_RULE_NL_NL | Diamantbewerkersbond | Rond 1870 werden in Zuid-Afrika diamanten gevonden, en de Amsterdamse diamantindustrie werd rijk. Maar de winst ging naar de handelaren, niet naar de slijpers. 
 MORFOLOGIK_RULE_NL_NL | Diemerbos | Bij het Diemerbos werden boomstammen van meer dan 3000 jaar oud gevonden.
 MORFOLOGIK_RULE_NL_NL | Diemerbos | In de prehistorie lag op de plek van Diemen een landschap van heide, riet, berken, elzen en hier en daar eikenbos, met een riviertje erdoorheen. Er zijn geen sp
 MORFOLOGIK_RULE_NL_NL | Diemerbos | Na de laatste ijstijd steeg de zee. Achter de duinen ontstond een moeras met riet en zegge, waar een dikke laag veen groeide. In het Diemerbos zijn eiken gevond
@@ -330,6 +339,8 @@ MORFOLOGIK_RULE_NL_NL | Eburonen | Hoe heette de leider van de Eburonen die een 
 MORFOLOGIK_RULE_NL_NL | Eburonen | In 2008 vonden hobbyzoekers met een metaaldetector munten op een akker in Amby, een wijk van Maastricht. Uiteindelijk kwamen er ongeveer 120 munten van goud en 
 MORFOLOGIK_RULE_NL_NL | Eburonen | Mijn munten horen bij de Eburonen, een volk dat tegen de Romeinen vocht.
 MORFOLOGIK_RULE_NL_NL | Eburonen | Wie schreef over de Eburonen?
+MORFOLOGIK_RULE_NL_NL | Eeghen | Tussen 1832 en 1867 waren er vier cholera-epidemieën, waarbij duizenden mensen stierven. In 1839 begonnen katholieke zusters zieken te verplegen. In 1843 richtt
+MORFOLOGIK_RULE_NL_NL | Eeghen | Van Eeghen schonk de stad het Vondelpark.
 MORFOLOGIK_RULE_NL_NL | Emmabrug | Koningin Emmabrug
 MORFOLOGIK_RULE_NL_NL | Emmabrug | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
 MORFOLOGIK_RULE_NL_NL | Emmius | In 1614 richtten de Staten van Stad en Lande een universiteit op. Ze wilden goed opgeleide dominees, artsen en bestuurders. De eerste rector was Ubbo Emmius, ee
@@ -340,6 +351,7 @@ MORFOLOGIK_RULE_NL_NL | Engelmundus | De kerk is genoemd naar Engelmundus.
 MORFOLOGIK_RULE_NL_NL | Engelmundus | Het wapen van Velsen toont het Lam Gods met een vaandel, een teken uit het vroege christendom. Willibrord en Engelmundus brachten volgens de overlevering het ge
 MORFOLOGIK_RULE_NL_NL | Engelmunduskerk | Het wapen van Velsen toont het Lam Gods met een vaandel, een teken uit het vroege christendom. Willibrord en Engelmundus brachten volgens de overlevering het ge
 MORFOLOGIK_RULE_NL_NL | Engelmunduskerk | Wanneer werd de nieuwe Engelmunduskerk in IJmuiden ingewijd?
+MORFOLOGIK_RULE_NL_NL | Engelsche | De eerste koffiehuizen in Amsterdam kwamen rond 1663. Rond 1706 kwamen koffieplantjes van Java naar Amsterdam en werden in de Hortus gekweekt. Rond 1700 waren e
 MORFOLOGIK_RULE_NL_NL | Enith | Curaçao heeft veel bekende sporters voortgebracht. Ergilio Hato was een beroemde voetbalkeeper. Zwemster Enith Brigitha won in 1976 twee bronzen medailles op de
 MORFOLOGIK_RULE_NL_NL | Enith | Wat won Enith Brigitha in 1976?
 MORFOLOGIK_RULE_NL_NL | Enric | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
@@ -380,6 +392,7 @@ MORFOLOGIK_RULE_NL_NL | Flevum | Over welk venster uit de Canon van Velsen gaat 
 MORFOLOGIK_RULE_NL_NL | Flevum | Over welk venster uit de Onderwijscanon Velsen gaat dit? Het fort Flevum werd in 1972 ontdekt.
 MORFOLOGIK_RULE_NL_NL | Flevum | Rond 12 voor Christus kwamen de Romeinen tot aan de grote rivieren. Hun grens lag bij Katwijk. In het jaar 28 kwamen de Friezen in opstand en vielen ze het Rome
 MORFOLOGIK_RULE_NL_NL | Flevum | Rond 250 voor Christus kwamen er meer bewoners, ook in het veen achter de strandwallen. Ze groeven sloten om het land droog te maken. De Romeinse keizer Augustu
+MORFOLOGIK_RULE_NL_NL | Ford-fabriek | Amsterdam is altijd een stad van migranten geweest. In de jaren zestig hadden fabrieken, bouwbedrijven en schoonmaakbedrijven veel werkers nodig. Op 25 oktober 
 MORFOLOGIK_RULE_NL_NL | Foreest | Agatha van Foreest wordt geboren (1733).
 MORFOLOGIK_RULE_NL_NL | Foreest | Agatha van Foreest wordt geboren (1733). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Foreest | Agatha van Foreest wordt geboren.
@@ -388,6 +401,9 @@ MORFOLOGIK_RULE_NL_NL | Foreest | Pieter van Foreest werd in 1521 in Alkmaar geb
 MORFOLOGIK_RULE_NL_NL | Foreest | Waar ligt Pieter van Foreest begraven?
 MORFOLOGIK_RULE_NL_NL | Foreest | Wat was het beroep van Pieter van Foreest?
 MORFOLOGIK_RULE_NL_NL | Fouttypering | Fouttypering na toets
+MORFOLOGIK_RULE_NL_NL | Frankendael | Frankendael bestaat nog.
+MORFOLOGIK_RULE_NL_NL | Frankendael | In de achttiende eeuw stonk Amsterdam: de grachten waren een open riool, en leerlooierijen en suikerfabrieken gaven een vieze lucht. In de zomer braken ziektes 
+MORFOLOGIK_RULE_NL_NL | Fransche | De eerste koffiehuizen in Amsterdam kwamen rond 1663. Rond 1706 kwamen koffieplantjes van Java naar Amsterdam en werden in de Hortus gekweekt. Rond 1700 waren e
 MORFOLOGIK_RULE_NL_NL | Fresenburg | Tot in de twaalfde eeuw waren de meeste huizen in Utrecht van hout. Aan het eind van die eeuw werd baksteen betaalbaarder. Rijke families bouwden toen stenen hu
 MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Abe Lenstra
 MORFOLOGIK_RULE_NL_NL | Fryske | Fryske Kanon: Anna Maria van Schurman
@@ -520,6 +536,7 @@ MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix schrijft gedichten in het Fries.
 MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix werd in 1603 geboren in Bolsward. Hij was onderwijzer, eerst in Witmarsum en later in Bolsward. Hij schreef gedichten en liedjes in het Fries, in 
 MORFOLOGIK_RULE_NL_NL | Gysbert | In welke stad werd Gysbert Japix geboren?
 MORFOLOGIK_RULE_NL_NL | Gysbert | In welke taal schreef Gysbert Japix zijn gedichten?
+MORFOLOGIK_RULE_NL_NL | Gysbrecht | Gysbrecht van Aemstel
 MORFOLOGIK_RULE_NL_NL | Haandrik | Al in 1830 waren er plannen voor een kanaal door Overijssel. In 1850 werd een maatschappij opgericht om het aan te leggen. Vanaf 1851 groeven arbeiders vanuit Z
 MORFOLOGIK_RULE_NL_NL | Haarlemsche | Op 1 maart 1888 werd op de Leidsevaart tussen Haarlem en Leiden de eerste internationale schaatswedstrijd voor amateurs gereden. De 21-jarige Klaas Pander uit H
 MORFOLOGIK_RULE_NL_NL | Haarlemsche | Voetbal kwam in de negentiende eeuw uit Engeland. In 1879 richtte de veertienjarige Pim Mulier in Haarlem de Haarlemsche Football Club op, de eerste voetbalclub
@@ -615,6 +632,8 @@ MORFOLOGIK_RULE_NL_NL | Joast | Drie zinnen over het venster Joast Hiddes Halber
 MORFOLOGIK_RULE_NL_NL | Joast | Fryske Kanon: Joast Hiddes Halbertsma
 MORFOLOGIK_RULE_NL_NL | Joast | Joast Hiddes Halbertsma
 MORFOLOGIK_RULE_NL_NL | Joast | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
+MORFOLOGIK_RULE_NL_NL | Joesoe | In de jaren zestig werd de Bijlmer ontworpen als moderne wijk met hoge flats, brede wegen en veel groen. Door bezuinigingen en slecht onderhoud ontstonden er pr
+MORFOLOGIK_RULE_NL_NL | Joesoe | Joesoe Maatrijk
 MORFOLOGIK_RULE_NL_NL | Johannapolder | Halverwege de jaren vijftig was de universiteit verspreid over veel gebouwen in de binnenstad. Er was te weinig ruimte. In de Johannapolder kwam een nieuw terre
 MORFOLOGIK_RULE_NL_NL | Jongfryske | Douwe Kalma werd in 1896 in Boksum geboren. In 1915 richtte hij de Jongfryske Mienskip op, een groep jonge Friezen die het Fries een moderne taal wilden maken. 
 MORFOLOGIK_RULE_NL_NL | Julianahal | Gerrit Rietveld werd in 1888 in Utrecht geboren en leerde het vak in de meubelmakerij van zijn vader. In 1918 ontwierp hij een leunstoel van latten, die hij lat
@@ -649,6 +668,7 @@ MORFOLOGIK_RULE_NL_NL | Kraspoekol | Willem van Hogendorp schrijft het verhaal K
 MORFOLOGIK_RULE_NL_NL | Kruidberg | Rijke kooplieden uit Amsterdam en Haarlem lieten in Velsen buitenplaatsen bouwen: grote huizen met tuinen waar ze ’s zomers woonden. Op zijn hoogtepunt had Vels
 MORFOLOGIK_RULE_NL_NL | Kurzaal | De Kurzaal
 MORFOLOGIK_RULE_NL_NL | Kurzaal | Vanaf ongeveer 1880 werd de kust populair. In 1881 opende in Zandvoort de Kurzaal, en er kwam een overdekte winkelstraat. Er reed zelfs een trein vanuit Zwitser
+MORFOLOGIK_RULE_NL_NL | Kwaku-voetbaltoernooi | In de jaren zestig werd de Bijlmer ontworpen als moderne wijk met hoge flats, brede wegen en veel groen. Door bezuinigingen en slecht onderhoud ontstonden er pr
 MORFOLOGIK_RULE_NL_NL | Lacus | Canon van Flevoland: Flevo Lacus
 MORFOLOGIK_RULE_NL_NL | Lacus | De Romeinen noemden mij Flevo Lacus.
 MORFOLOGIK_RULE_NL_NL | Lacus | Drie zinnen over het venster Flevo Lacus. Eén zin klopt niet.
@@ -715,6 +735,8 @@ MORFOLOGIK_RULE_NL_NL | Lustigh | De kroniek van Lustigh.
 MORFOLOGIK_RULE_NL_NL | Lustigh | Lambert Rijckszoon Lustigh leefde van ongeveer 1655 tot 1727. Hij was schepen, een soort rechter en bestuurder, en schreef een kroniek over het Gooi. Hij schree
 MORFOLOGIK_RULE_NL_NL | Lustigh | Over welk venster uit de Canon van Huizen gaat dit? Lustigh schreef een kroniek over het Gooi.
 MORFOLOGIK_RULE_NL_NL | Maas- | In 1906 erkende het stamboek voor koeien het Maas-, Rijn- en IJsselvee als apart ras: roodbonte koeien. Ze waren handig, omdat ze zowel melk als vlees gaven. Oo
+MORFOLOGIK_RULE_NL_NL | Magistra | In 1838 richtten een boekhandelaar, een horlogemaker en een koopman de dierentuin Artis op, in de Plantagebuurt. De naam komt uit het Latijn: Natura Artis Magis
+MORFOLOGIK_RULE_NL_NL | Maior | Atlas Maior
 MORFOLOGIK_RULE_NL_NL | Maliebaanstation | In december 1843 reed de eerste trein van Amsterdam naar Utrecht. Daarna volgden lijnen naar Rotterdam, Den Bosch en Zwolle. Utrecht lag midden in het land en w
 MORFOLOGIK_RULE_NL_NL | Malorix | Aan het begin van onze jaartelling bouwden de Romeinen bij Velsen een fort aan het Oer-IJ: Castellum Flevum. De Friezen moesten belasting betalen in de vorm van
 MORFOLOGIK_RULE_NL_NL | Malorix | De Friese leiders Malorix en Verritus
@@ -824,6 +846,7 @@ MORFOLOGIK_RULE_NL_NL | Molukkerkamp | Drie zinnen over het venster Molukkerkamp
 MORFOLOGIK_RULE_NL_NL | Molukkerkamp | Molukkerkamp in Westkapelle
 MORFOLOGIK_RULE_NL_NL | Monulfus | Bisschop Monulfus
 MORFOLOGIK_RULE_NL_NL | Monulfus | Volgens oude verhalen was Servatius in de vierde eeuw bisschop van Tongeren en vertrok hij naar Maastricht. Hij werd begraven op een oud Romeins grafveld buiten
+MORFOLOGIK_RULE_NL_NL | Muiderpoort | Amsterdam was eeuwenlang een belangrijke stad voor Joden. In 1940 woonden er ongeveer 80.000. Na de Duitse inval moesten Joden zich laten registreren en kwamen 
 MORFOLOGIK_RULE_NL_NL | Murmellius | Canon van Alkmaar: De school van Murmellius
 MORFOLOGIK_RULE_NL_NL | Murmellius | De geleerde Murmellius wordt rector van de Latijnse school in Alkmaar (1513).
 MORFOLOGIK_RULE_NL_NL | Murmellius | De geleerde Murmellius wordt rector van de Latijnse school in Alkmaar (1513). Typ de naam of het nummer van het tijdvak.
@@ -858,6 +881,7 @@ MORFOLOGIK_RULE_NL_NL | Noon | De Haarlemse Noon.
 MORFOLOGIK_RULE_NL_NL | Noon | Haarlemse Noon
 MORFOLOGIK_RULE_NL_NL | Noon | Na het vertrek van de Spanjaarden mochten katholieken en protestanten in Haarlem een paar jaar naast elkaar hun geloof beleven. Maar in 1578, op Sacramentsdag, 
 MORFOLOGIK_RULE_NL_NL | Noorderkade | In de twintigste eeuw verschoof het winkelhart van Alkmaar van de oostkant naar de westkant van de stad. Rond 1904 begonnen er familiebedrijven die later groot 
+MORFOLOGIK_RULE_NL_NL | Noorderkerk | Na de Alteratie van 1578 werd de katholieke kerk verboden en werden de kerken protestants. Binnen twintig jaar kwamen er nieuwe kerken: de Zuiderkerk, de Noorde
 MORFOLOGIK_RULE_NL_NL | Noordervaart | Na 1600 investeerden rijke Alkmaarders in droogmakerijen: de Zijpe, de Wieringerwaard en de Beemster. Daarna volgden de Heerhugowaard (1631) en de Schermer (163
 MORFOLOGIK_RULE_NL_NL | Noordkop | Bollen in de Noordkop (1911).
 MORFOLOGIK_RULE_NL_NL | Noordkop | Bollen in de Noordkop (1911). Typ de naam of het nummer van het tijdvak.
@@ -1063,6 +1087,9 @@ MORFOLOGIK_RULE_NL_NL | Pniëlkerk | De eerste nieuwkomers in Huizen waren Moluk
 MORFOLOGIK_RULE_NL_NL | Pniëlkerk | In de tijd van de verzuiling was Nederland verdeeld in vier groepen: katholieken, protestanten, socialisten en liberalen. Elke groep had eigen scholen, kranten 
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Ik kwam uit een Portugees-joodse familie in Amsterdam.
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Typ de naam. Ik kwam uit een Portugees-joodse familie in Amsterdam.
+MORFOLOGIK_RULE_NL_NL | Prinsenhofconferentie | Drie zinnen over het venster Prinsenhofconferentie. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Prinsenhofconferentie | In augustus 1983 werd de jonge Kerwin Duinmeijer in de Damstraat neergestoken door een skinhead. Hij overleed in het ziekenhuis. Veel mensen vonden het onbegrij
+MORFOLOGIK_RULE_NL_NL | Prinsenhofconferentie | Onderwijscanon van Amsterdam: Prinsenhofconferentie
 MORFOLOGIK_RULE_NL_NL | Puerorum | Joannes Murmellius werd in 1480 in Roermond geboren. Hij studeerde in Deventer en Keulen. Hij was een humanist: iemand die de oude Griekse en Latijnse schrijver
 MORFOLOGIK_RULE_NL_NL | Puerorum | Mijn bekendste schoolboek heet Pappa Puerorum.
 MORFOLOGIK_RULE_NL_NL | Puerorum | Pappa Puerorum
@@ -1071,6 +1098,7 @@ MORFOLOGIK_RULE_NL_NL | Punda | De WIC begon in 1635 met Fort Amsterdam bij de S
 MORFOLOGIK_RULE_NL_NL | Punda | Hoe heet de kade in Punda met de bekende gekleurde huizen?
 MORFOLOGIK_RULE_NL_NL | Punda | Na de Britse bezetting kwamen er in Otrobanda en Punda scholen van de overheid. Kinderen van tot slaaf gemaakten mochten tot 1857 niet naar school. Vanaf 1842 s
 MORFOLOGIK_RULE_NL_NL | Punda | Wat gebeurde er in Punda en Otrobanda?
+MORFOLOGIK_RULE_NL_NL | Quellinus | In 1648, het jaar van de Vrede van Münster, begon de bouw van een nieuw stadhuis op de Dam. Architect Jacob van Campen ontwierp het in klassieke stijl, en beeld
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod verwoestte mijn kerk.
 MORFOLOGIK_RULE_NL_NL | Radbod | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
@@ -1079,6 +1107,8 @@ MORFOLOGIK_RULE_NL_NL | Reformatoir | Drie zinnen over het venster Het Reglement
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Het Reglement Reformatoir
 MORFOLOGIK_RULE_NL_NL | Reformatoir | In 1747 en 1748 kwamen mensen in opstand tegen de regenten, de rijke families die het bestuur in handen hadden. In het Oldambt waren ze bovendien al lang boos o
 MORFOLOGIK_RULE_NL_NL | Reigersberch | Hugo de Groot was een wonderkind en werd een beroemd rechtsgeleerde. Hij was een belangrijk bestuurder van Rotterdam. In 1609 schreef hij dat de zee van niemand
+MORFOLOGIK_RULE_NL_NL | Rembrandtstad | Drie zinnen over het venster Rembrandtstad. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Rembrandtstad | Onderwijscanon van Amsterdam: Rembrandtstad
 MORFOLOGIK_RULE_NL_NL | Renown | Van 1886 tot 1911 was Dorus Rijkers schipper van de roeireddingboot van Den Helder. In die 25 jaar redde hij meer dan 500 drenkelingen. Zijn zwaarste redding wa
 MORFOLOGIK_RULE_NL_NL | Rensselaerswijck | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
 MORFOLOGIK_RULE_NL_NL | Reynaertstad | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
@@ -1099,6 +1129,7 @@ MORFOLOGIK_RULE_NL_NL | Riffort | Een draadloze zender op het Riffort.
 MORFOLOGIK_RULE_NL_NL | Riffort | In 1887 werd Curaçao via een Franse kabel aangesloten op het telegraafnet van de wereld. In 1908 bouwde men op het Riffort een draadloze zender, omdat er spanni
 MORFOLOGIK_RULE_NL_NL | Riffort | Op het Riffort
 MORFOLOGIK_RULE_NL_NL | Rimen | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
+MORFOLOGIK_RULE_NL_NL | Roemersdochter | In de zeventiende eeuw waren veel mannen lang op zee, en vrouwen hielden de stad draaiende. Ze werkten als visverkoopster, naaister, dienstmeid of herbergierste
 MORFOLOGIK_RULE_NL_NL | Roentgen | Een Duitse marineofficier, Roentgen, richtte mij op.
 MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat (1104).
 MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat (1104). Typ de naam of het nummer van het tijdvak.
@@ -1120,6 +1151,7 @@ MORFOLOGIK_RULE_NL_NL | Saendelft | Eind jaren zestig groeide de Zaanstreek snel
 MORFOLOGIK_RULE_NL_NL | Salvatorkerk | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
 MORFOLOGIK_RULE_NL_NL | Sanderbout | Bij mij hoort het fort Sanderbout.
 MORFOLOGIK_RULE_NL_NL | Sanderbout | Sittard kreeg in 1243 stadsrechten. In de veertiende eeuw kwam er een stadsmuur omheen en werd Sittard een vestingstad van het hertogdom Gulik. Eerder woonden h
+MORFOLOGIK_RULE_NL_NL | Sarphati | Waarvoor zette Sarphati zich in?
 MORFOLOGIK_RULE_NL_NL | Schenkenschans | De Liemers, met plaatsen als Zevenaar, Duiven, Huissen en Wehl, en dorpen als Lobith en Kekerdom, hoorden eeuwenlang bij het hertogdom Kleef en later bij Pruise
 MORFOLOGIK_RULE_NL_NL | Schenkenschans | De vesting Schenkenschans en een stuk land
 MORFOLOGIK_RULE_NL_NL | Schenkenschans | In de zeventiende eeuw splitste de Rijn zich bij het grensfort Schenkenschans. Het meeste water stroomde de Waal in. De Nederrijn en de IJssel verzandden. Dat w
@@ -1316,6 +1348,8 @@ MORFOLOGIK_RULE_NL_NL | Walbeeck | In 1634, tijdens de Tachtigjarige Oorlog tege
 MORFOLOGIK_RULE_NL_NL | Walichrum | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
 MORFOLOGIK_RULE_NL_NL | Warnardus | Johannes Warnardus Bilders
 MORFOLOGIK_RULE_NL_NL | Warnsborn | In de zeventiende eeuw werden middeleeuwse kastelen op de Veluwezoom verbouwd tot luxe buitenplaatsen. Ze hoefden geen vijand meer tegen te houden. De stadhoude
+MORFOLOGIK_RULE_NL_NL | Wederdopersoproer | Drie zinnen over het venster Wederdopersoproer. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Wederdopersoproer | Onderwijscanon van Amsterdam: Wederdopersoproer
 MORFOLOGIK_RULE_NL_NL | Welshbrug | Op 22 oktober 1944 begon de 53e Welsh Divisie van het Britse leger aan de bevrijding van Den Bosch. De stad werd zwaar beschoten met tienduizenden granaten. Op 
 MORFOLOGIK_RULE_NL_NL | Wendelmoet | Uit welke stad kwam Wendelmoet Claesdochter?
 MORFOLOGIK_RULE_NL_NL | Wendelmoet | Wendelmoet Claesdochter
@@ -1420,6 +1454,10 @@ MORFOLOGIK_RULE_NL_NL | cheese | Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | chikí | Er groeide vooral sorghum, maishi chikí.
 MORFOLOGIK_RULE_NL_NL | chikí | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
 MORFOLOGIK_RULE_NL_NL | chikí | Sorghum (maishi chikí)
+MORFOLOGIK_RULE_NL_NL | diamantbewerkersbond | Hoe heet het gebouw dat de diamantbewerkersbond in 1900 kreeg?
+MORFOLOGIK_RULE_NL_NL | diamantstaking | De diamantstaking (1894).
+MORFOLOGIK_RULE_NL_NL | diamantstaking | De diamantstaking (1894). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | diamantstaking | De diamantstaking.
 MORFOLOGIK_RULE_NL_NL | docentendashboard | Demo: er gaat niets naar de server. Log als docent in met de code DEMO voor een voorbeeld van het docentendashboard.
 MORFOLOGIK_RULE_NL_NL | dream | Drie zinnen over het venster Naar het ‘lân fan dream en winsken’. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | dream | Fryske Kanon: Naar het ‘lân fan dream en winsken’
@@ -1696,6 +1734,10 @@ NL_CHECKCASE_DE_COCK | de Cock | Na de opstand tegen Spanje werd het protestants
 NL_CHECKCASE_DE_KERK | De kerk | Drie zinnen over het venster De kerk in het midden. Eén zin klopt niet.
 NL_CHECKCASE_DE_KERK | De kerk | Onderwijscanon van Diemen: De kerk in het midden
 NL_CHECKCASE_DE_KEYSER | de Keyser | Erasmus werd tussen 1466 en 1469 in Rotterdam geboren, als zoon van een priester. Hij ging naar school in onder andere Deventer en studeerde theologie in Parijs
+NL_CHECKCASE_DE_KEYSER | de Keyser | Hendrick de Keyser
+NL_CHECKCASE_DE_KEYSER | de Keyser | Hendrick de Keyser ontwierp de Westerkerk.
+NL_CHECKCASE_DE_KEYSER | de Keyser | Na de Alteratie van 1578 werd de katholieke kerk verboden en werden de kerken protestants. Binnen twintig jaar kwamen er nieuwe kerken: de Zuiderkerk, de Noorde
+NL_CHECKCASE_DE_KEYSER | de Keyser | Vroeger hadden kooplieden geen vaste plek. Ze kwamen samen op een brug, in een straat of bij regen in de kerk. In 1611 opende het beursgebouw aan het Rokin, ont
 NL_CHECKCASE_DE_SCHEPPER | de schepper | Canon van de stad Utrecht: Dick Bruna, de schepper van nijntje
 NL_CHECKCASE_DE_SCHEPPER | de schepper | Dick Bruna, de schepper van nijntje
 NL_CHECKCASE_DE_SCHEPPER | de schepper | Drie zinnen over het venster Dick Bruna, de schepper van nijntje. Eén zin klopt niet.
@@ -1728,6 +1770,7 @@ NL_CHECKCASE_MOEDER | Moeder | In welk jaar kwam de Zoete Moeder terug naar de S
 NL_CHECKCASE_MOEDER | Moeder | Na de verovering van 1629 werd het beeld van de Zoete Moeder in het geheim naar België gesmokkeld. Daar bleef het meer dan tweehonderd jaar. In 1853 kreeg Den B
 NL_CHECKCASE_MOEDER | Moeder | Rond 1220 stond er een kerk in romaanse stijl. In 1350 begon de bouw van de gotische Sint-Jan. Dat duurde zo’n 150 jaar. Rond 1380 werd een houten Mariabeeld ge
 NL_CHECKCASE_MOEDER | Moeder | Wat is de Zoete Moeder?
+NL_CHECKCASE_TANTE | Tante | In de jaren vijftig en zestig werden Amsterdammers steeds trotser op hun stad, vooral in de Jordaan, de bekendste volkswijk. De gemeente wilde de oude huizen ee
 NL_CHECKCASE_VAN_DALE | van Dale | De Zeeuwse Canon: Johan Hendrik van Dale
 NL_CHECKCASE_VAN_DALE | van Dale | Drie zinnen over het venster Johan Hendrik van Dale. Eén zin klopt niet.
 NL_CHECKCASE_VAN_DALE | van Dale | Johan Hendrik van Dale
@@ -1760,8 +1803,12 @@ NL_SIMPLE_REPLACE_CUBY_AND_THE_BLIZZARDS | Cuby and the Blizzards | In de jaren 
 NL_SIMPLE_REPLACE_CUBY_AND_THE_BLIZZARDS | Cuby and the Blizzards | Wie was de zanger van Cuby and the Blizzards?
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Canon van de Zaanstreek: Van heinde en ver
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Drie zinnen over het venster Van heinde en ver. Eén zin klopt niet.
+NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | In maart 1345 lag een zieke man in een huis aan de Kalverstraat. Hij spuugde de hostie uit die hij had gekregen, en die werd in het vuur gegooid. Volgens het ve
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Onderwijscanon Zaanstreek: Van heinde en ver
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Van heinde en ver
+NL_SIMPLE_REPLACE_JAN_PIETER | Jan Pieter | Tussen 1832 en 1867 waren er vier cholera-epidemieën, waarbij duizenden mensen stierven. In 1839 begonnen katholieke zusters zieken te verplegen. In 1843 richtt
+NL_SIMPLE_REPLACE_LIEVE_HEER | Lieve Heer | Na de Alteratie van 1578 werd de katholieke kerk verboden en werden de kerken protestants. Binnen twintig jaar kwamen er nieuwe kerken: de Zuiderkerk, de Noorde
+NL_SIMPLE_REPLACE_LIEVE_HEER | Lieve Heer | Ons' Lieve Heer op Solder
 NL_SIMPLE_REPLACE_NIEUWE_NIEDORP | Nieuwe Niedorp | Op 30 oktober 1898 reed de eerste stoomtram van Schagen via Barsingerhorn, Winkel en Nieuwe Niedorp naar Wognum. Op 1 maart 1912 kwam er een tweede lijn van Sch
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
@@ -1769,6 +1816,8 @@ NL_SIMPLE_REPLACE_SAMEN_MET_ELKAAR | samen met elkaar | Dubbelop: twee keer hetz
 NL_SIMPLE_REPLACE_VEUR | veur | Drie zinnen over het venster Ik bid nie veur brune bonen. Eén zin klopt niet.
 NL_SIMPLE_REPLACE_VEUR | veur | Ik bid nie veur brune bonen
 NL_SIMPLE_REPLACE_VEUR | veur | Onderwijscanon van Drenthe (po): Ik bid nie veur brune bonen
+NL_SIMPLE_REPLACE_ZWART_WIT | Zwart wit | In augustus 1983 werd de jonge Kerwin Duinmeijer in de Damstraat neergestoken door een skinhead. Hij overleed in het ziekenhuis. Veel mensen vonden het onbegrij
+NL_SIMPLE_REPLACE_ZWART_WIT | Zwart wit | Wie schreef het lied Zwart wit?
 PUNT_UITR | .? | In welk tijdvak valt het jaar 1205 v.Chr.?
 PUNT_UITR | .? | In welk tijdvak valt het jaar 1205 v.Chr.? Typ de naam of het nummer van het tijdvak.
 PUNT_UITR | .? | In welk tijdvak valt het jaar 2225 v.Chr.?
@@ -1830,4 +1879,5 @@ WEEKDAGEN_MAANDEN | Mei | Trinta di Mei
 XXX_DING | AZ landskampioen | In 1954 werd in Nederland betaald voetbal toegestaan. Alkmaar ’54 speelde op 14 augustus 1954 de allereerste profwedstrijd van Nederland en won met 3-0 van Venl
 XXX_DING | NCRV zendmasten | Op 21 juli 1923 was de eerste radio-uitzending vanuit Hilversum. In 1926 lieten de omroepen KRO en NCRV zendmasten bouwen op de Huizer Meent. Die uitzendingen s
 XXX_DING | RCH kampioen | Hoe vaak werd RCH kampioen van Nederland?
+XXX_DING | VOC specerijen | Waar haalde de VOC specerijen vandaan?
 XXX_DING | WIC plantages | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
