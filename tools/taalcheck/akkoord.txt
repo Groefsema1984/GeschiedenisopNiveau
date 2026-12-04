@@ -341,6 +341,8 @@ MORFOLOGIK_RULE_NL_NL | Diamantbewerkersbond | Algemene Nederlandse Diamantbewer
 MORFOLOGIK_RULE_NL_NL | Diamantbewerkersbond | Drie zinnen over het venster Algemene Nederlandse Diamantbewerkersbond. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Diamantbewerkersbond | Onderwijscanon van Amsterdam: Algemene Nederlandse Diamantbewerkersbond
 MORFOLOGIK_RULE_NL_NL | Diamantbewerkersbond | Rond 1870 werden in Zuid-Afrika diamanten gevonden, en de Amsterdamse diamantindustrie werd rijk. Maar de winst ging naar de handelaren, niet naar de slijpers. 
+MORFOLOGIK_RULE_NL_NL | Dickninge | In een akte uit 1141 wordt Meppel voor het eerst genoemd. De plek was goed gekozen: drie riviertjes, waaronder de Reest, stromen hier samen en komen uit in de S
+MORFOLOGIK_RULE_NL_NL | Dickninge | Monniken van Dickninge
 MORFOLOGIK_RULE_NL_NL | Diemerbos | Bij het Diemerbos werden boomstammen van meer dan 3000 jaar oud gevonden.
 MORFOLOGIK_RULE_NL_NL | Diemerbos | In de prehistorie lag op de plek van Diemen een landschap van heide, riet, berken, elzen en hier en daar eikenbos, met een riviertje erdoorheen. Er zijn geen sp
 MORFOLOGIK_RULE_NL_NL | Diemerbos | Na de laatste ijstijd steeg de zee. Achter de duinen ontstond een moeras met riet en zegge, waar een dikke laag veen groeide. In het Diemerbos zijn eiken gevond
@@ -559,6 +561,8 @@ MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit?
 MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Wij vertrokken met de boot naar een ver land.
 MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Wij voeren met onze schepen naar Engeland en Denemarken.
 MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit? Wij waren een oom en een neef uit Friesland.
+MORFOLOGIK_RULE_NL_NL | Galgenkampsbrug | In 1874 kwam bij houtzagerij De Eersteling van de familie Vink de eerste stoommachine van Drenthe te staan. Het woonhuis van de familie staat nog bij de Galgenk
+MORFOLOGIK_RULE_NL_NL | Gasgracht | De gemeente Meppel bouwde aan de Gasgracht de eerste gemeentelijke gasfabriek van Drenthe. Daar werd gas gemaakt van steenkool. Op 12 april 1861 werd de stad vo
 MORFOLOGIK_RULE_NL_NL | Gawijzend | Vanaf de dertiende eeuw verbonden de bewoners losse dijken tot één grote ring om West-Friesland: de Westfriese Omringdijk. Hij is 126 kilometer lang en loopt la
 MORFOLOGIK_RULE_NL_NL | Geeserstroom | De Klinkenberg bij Gees, langs de Geeserstroom, was een mottekasteel: een burcht op een opgeworpen heuvel, met een voorburcht en een hoofdburcht met een ronde t
 MORFOLOGIK_RULE_NL_NL | Gentsepoort | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
@@ -707,6 +711,7 @@ MORFOLOGIK_RULE_NL_NL | Huigsloterdijk | In 1920 ploegde boer Krijger zijn land 
 MORFOLOGIK_RULE_NL_NL | Huizerhoef | Het landschap van het Gooi is gevormd door wind, water en ijs, maar ook door mensen. De erfgooiers maakten akkers en weiden. Door het afsteken van plaggen ontst
 MORFOLOGIK_RULE_NL_NL | Huizerhoef | Welke vogels broeden op het eiland Huizerhoef?
 MORFOLOGIK_RULE_NL_NL | Huizermaat | Na de oorlog was er een groot tekort aan woningen. In 1965 besloot Huizen het grasland van de Oostermeent te bebouwen. De eerste wijken waren de Zenderwijk, Bov
+MORFOLOGIK_RULE_NL_NL | Hummelschool | In 1901 kwam de leerplicht: alle kinderen van 6 tot 12 jaar moesten naar school. In Meppel werd toen de Vledderschool gebouwd, op dat moment de modernste school
 MORFOLOGIK_RULE_NL_NL | Hunzedal | Canon van Borger-Odoorn (groep 5 en 6): Hunzedal
 MORFOLOGIK_RULE_NL_NL | Hunzedal | Canon van Borger-Odoorn (groep 7 en 8): Hunzedal
 MORFOLOGIK_RULE_NL_NL | Hunzedal | Het Hunzedal ligt naast de Hondsrug, ten oosten van onder meer Buinen en Bronneger. Het dal ontstond in de laatste ijstijd. Ongeveer 10.000 jaar geleden werd he
@@ -749,9 +754,15 @@ MORFOLOGIK_RULE_NL_NL | Kallingen | 28 grafelijke hoeven in Kallingen (Callantso
 MORFOLOGIK_RULE_NL_NL | Kallingen | Canon van de Zijpe: 28 grafelijke hoeven in Kallingen (Callantsoog)
 MORFOLOGIK_RULE_NL_NL | Kallingen | Drie zinnen over het venster 28 grafelijke hoeven in Kallingen (Callantsoog). Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Kalverpolder | Eind jaren zestig groeide de Zaanstreek snel, met nieuwe wijken verder van de Zaan. Volgens plannen uit 1966 en 1968 moesten ook groene polders worden bebouwd, 
+MORFOLOGIK_RULE_NL_NL | Keezen | Over welk venster uit de Canon van Meppel gaat dit? Patriotten werden ook wel Keezen genoemd.
+MORFOLOGIK_RULE_NL_NL | Keezen | Rond 1785 was Nederland verdeeld. Aan de ene kant stonden de Oranjegezinden, die achter de stadhouder stonden. Aan de andere kant stonden de patriotten, die von
 MORFOLOGIK_RULE_NL_NL | Kenenburg | Op 20 september 1596 kregen twee mannen en een vrouw van de Staten van Holland toestemming om de Zijpe opnieuw in te dijken. Toestemming van een keizer of konin
 MORFOLOGIK_RULE_NL_NL | Keugat | Tussen 1970 en 1990 groeide Huizen van ongeveer 20.000 naar bijna 42.000 inwoners. Het aantal winkels groeide niet mee, en in het Oude Dorp dreigden leegstand e
 MORFOLOGIK_RULE_NL_NL | Keuredag | In 1242 gaf gravin Johanna van Constantinopel de Vier Ambachten een keur. Dat was een document met regels voor bestuur, rechtspraak en de dijken. De Vier Ambach
+MORFOLOGIK_RULE_NL_NL | Kezennest | Canon van Meppel: Kezennest
+MORFOLOGIK_RULE_NL_NL | Kezennest | Drie zinnen over het venster Kezennest. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Kezennest | Rond 1785 was Nederland verdeeld. Aan de ene kant stonden de Oranjegezinden, die achter de stadhouder stonden. Aan de andere kant stonden de patriotten, die von
+MORFOLOGIK_RULE_NL_NL | Kezennest | Waarom werd Meppel een Kezennest genoemd?
 MORFOLOGIK_RULE_NL_NL | Kiliaen | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
 MORFOLOGIK_RULE_NL_NL | Kiliaen | Waar lag de kolonie van Kiliaen van Rensselaer?
 MORFOLOGIK_RULE_NL_NL | Klaaifrysk | Het Fries ontstond in de vroege middeleeuwen. In de late middeleeuwen schreven Friezen hun wetten en brieven in het Oudfries. In de zestiende eeuw werd er bijna
@@ -953,6 +964,10 @@ MORFOLOGIK_RULE_NL_NL | Mensinge | Drie zinnen over het venster Mensinge. Eén z
 MORFOLOGIK_RULE_NL_NL | Mensinge | Havezaten waren grote landhuizen van rijke families. De eigenaren hadden bijzondere rechten, bijvoorbeeld om belasting van boeren te innen. Mensinge in Roden we
 MORFOLOGIK_RULE_NL_NL | Mensinge | In welk dorp ligt Mensinge?
 MORFOLOGIK_RULE_NL_NL | Mensinge | Onderwijscanon van Drenthe (po): Mensinge
+MORFOLOGIK_RULE_NL_NL | Meppelers | De toren van de Grote Kerk is het oudste gebouw van Meppel. Hij is meer dan 500 jaar oud en ongeveer 45 meter hoog. Bovenin hangt een carillon: 47 klokken waaro
+MORFOLOGIK_RULE_NL_NL | Meppelers | Volgens een oud volksverhaal zweefde op een zomeravond een grote wolk muggen rond de spits van de Meppeler toren. Iemand zag het aan voor rook, en de mensen kwa
+MORFOLOGIK_RULE_NL_NL | Meppelers | Waarom werden de Meppelers later trots op hun bijnaam?
+MORFOLOGIK_RULE_NL_NL | Meppelers | Waarom zingen de Meppelers een lied over hun toren?
 MORFOLOGIK_RULE_NL_NL | Merlenhoven | Na de Tweede Wereldoorlog was er grote woningnood. Nederland groeide van 8,8 miljoen inwoners in 1940 naar 12,3 miljoen in 1965. In Heemstede kwamen nieuwe wijk
 MORFOLOGIK_RULE_NL_NL | Michaëlskapel | In januari 1730 vertelde de koster van de Domtoren dat hij twee mannen samen had betrapt in de Michaëlskapel van de toren. Het werd het begin van de grootste ve
 MORFOLOGIK_RULE_NL_NL | Michaëlskerk | De watergeuzen vochten met kaperbrieven van Willem van Oranje tegen de Spanjaarden. Ze vielen schepen aan, maar plunderden ook dorpen langs de kust. In maart 15
@@ -1266,6 +1281,8 @@ MORFOLOGIK_RULE_NL_NL | Quellinus | In 1648, het jaar van de Vrede van Münster,
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod verwoestte mijn kerk.
 MORFOLOGIK_RULE_NL_NL | Radbod | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
+MORFOLOGIK_RULE_NL_NL | Reestdal | Canon van Meppel: Reestdal
+MORFOLOGIK_RULE_NL_NL | Reestdal | Drie zinnen over het venster Reestdal. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Canon van Groningen: Het Reglement Reformatoir
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Drie zinnen over het venster Het Reglement Reformatoir. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Het Reglement Reformatoir
@@ -1351,6 +1368,7 @@ MORFOLOGIK_RULE_NL_NL | Schottegat | Over welk venster uit de Canon van Curaçao
 MORFOLOGIK_RULE_NL_NL | Schottegat | Voor een eiland zijn schepen onmisbaar. De zuidkust van Curaçao heeft rustig water en diepe baaien. In de tijd van de WIC was de Sint Annabaai een basis voor ka
 MORFOLOGIK_RULE_NL_NL | Schottegat | Wat maakte het Schottegat vies?
 MORFOLOGIK_RULE_NL_NL | Schovenhorst | In de negentiende eeuw wilde men de woeste heide nuttig maken. In 1848 kocht een advocaat uit Utrecht, J.H. Schober, tachtig hectare heide bij Putten. Hij begon
+MORFOLOGIK_RULE_NL_NL | Schultehuis | In de zeventiende eeuw groeide Meppel uit tot een echte handelsstad. Langs de grachten stonden meer dan honderd pakhuizen, waarin handelaren hun goederen opsloe
 MORFOLOGIK_RULE_NL_NL | Scorel | De Zijpe, ongeveer 6600 hectare, werd de grootste landwinning van de zestiende eeuw. Van Scorel noemde zijn plan Nova Roma. In de zomer van 1552 werd een zeedij
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
@@ -1361,6 +1379,7 @@ MORFOLOGIK_RULE_NL_NL | Servaaskerk | Hendrik van Veldeke leefde in de twaalfde 
 MORFOLOGIK_RULE_NL_NL | Servaaslegende | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij voor mensen in Maastricht de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor g
 MORFOLOGIK_RULE_NL_NL | Servaaslegende | Rond welk jaar schreef Hendrik van Veldeke de Servaaslegende?
 MORFOLOGIK_RULE_NL_NL | Servaaslegende | Volgens oude verhalen was Servatius in de vierde eeuw bisschop van Tongeren en vertrok hij naar Maastricht. Hij werd begraven op een oud Romeins grafveld buiten
+MORFOLOGIK_RULE_NL_NL | Sethe | In een akte uit 1141 wordt Meppel voor het eerst genoemd. De plek was goed gekozen: drie riviertjes, waaronder de Reest, stromen hier samen en komen uit in de S
 MORFOLOGIK_RULE_NL_NL | Settela | De Nieuwe Canon van Limburg: Edith Stein en Settela Steinbach
 MORFOLOGIK_RULE_NL_NL | Settela | De nazi’s vervolgden in de Tweede Wereldoorlog Joden, Sinti en Roma. Edith Stein was Joods geboren en werd later non. Vanaf 1938 woonde ze in het klooster in Ec
 MORFOLOGIK_RULE_NL_NL | Settela | Drie zinnen over het venster Edith Stein en Settela Steinbach. Eén zin klopt niet.
@@ -1529,6 +1548,7 @@ MORFOLOGIK_RULE_NL_NL | Viglius | Na 1498 hoorde Friesland bij het grote rijk va
 MORFOLOGIK_RULE_NL_NL | Viglius | Wat was Viglius van beroep?
 MORFOLOGIK_RULE_NL_NL | Vlaardingencultuur | Bij het graven van de Westbroekplas in 1990 vond stadsarcheoloog Wim Bosman na weken zoeken een pijlpunt, potscherven en ploegsporen van een akker. De vondsten 
 MORFOLOGIK_RULE_NL_NL | Vlaardingencultuur | Door het stijgen van de zeespiegel na de ijstijd ontstond langs de kust een landschap van strandwallen: lange zandruggen van Alkmaar tot Leiden. Vanaf ongeveer 
+MORFOLOGIK_RULE_NL_NL | Vledderschool | In 1901 kwam de leerplicht: alle kinderen van 6 tot 12 jaar moesten naar school. In Meppel werd toen de Vledderschool gebouwd, op dat moment de modernste school
 MORFOLOGIK_RULE_NL_NL | Vlie | Bij Westerklief op Wieringen zijn twee Vikingschatten gevonden. De eerste, uit 1996, is de grootste Vikingschat van Nederland: in een aardewerken potje zaten ar
 MORFOLOGIK_RULE_NL_NL | Voetius | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 MORFOLOGIK_RULE_NL_NL | Voo | Canon van Rotterdam: Goose van der Voo
