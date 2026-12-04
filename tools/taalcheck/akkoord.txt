@@ -36,9 +36,12 @@ EN_OF | en of | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij 
 HARER | onzer | Canon van Overijssel: ‘De levenswijze onzer landlieden’
 HARER | onzer | Drie zinnen over het venster ‘De levenswijze onzer landlieden’. Eén zin klopt niet.
 HARER | onzer | ‘De levenswijze onzer landlieden’
+HET_FIETS | Het Gelredome | Het Gelredome ging open in 1998.
 HET_FIETS | Het Haarlemmermeer | Het Haarlemmermeer wordt drooggemalen (1840).
 HET_FIETS | Het Haarlemmermeer | Het Haarlemmermeer wordt drooggemalen (1840). Typ de naam of het nummer van het tijdvak.
 HET_FIETS | Het Haarlemmermeer | Het Haarlemmermeer wordt drooggemalen.
+HET_FIETS | het Gelredome | Johan Burgers begon in 1913 met het houden van fazanten in 's-Heerenberg. In 1923 verhuisde hij met zijn dieren naar Arnhem. Zo ontstond Burgers' Zoo. Later kwa
+HET_FIETS | het Gelredome | Wanneer ging het Gelredome open?
 HET_FIETS | het Haarlemmermeer | Aan het eind van de zestiende eeuw kwam de eerste blekerij aan de Blekersvaart. Na 1585 kwamen veel Vlaamse ondernemers naar Haarlem, en het bleken van linnen g
 HET_FIETS | het Haarlemmermeer | Canon van Amstelland en de Meerlanden: De slag op het Haarlemmermeer
 HET_FIETS | het Haarlemmermeer | De slag op het Haarlemmermeer
@@ -96,6 +99,7 @@ MORFOLOGIK_RULE_NL_NL | Aemstel | Gysbrecht van Aemstel
 MORFOLOGIK_RULE_NL_NL | Aemstel | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? De heren van Aemstel woonden in een kasteel in Ouderkerk.
 MORFOLOGIK_RULE_NL_NL | Aemstel | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? De heren van Aemstel woonden in een kasteel in Ouderkerk.
 MORFOLOGIK_RULE_NL_NL | Aemstel | Van Aemstel
+MORFOLOGIK_RULE_NL_NL | Agnietenklooster | In de late middeleeuwen waren er in en rond Arnhem verschillende kloosters. In klooster Bethanië was een schrijfkamer waar boeken met de hand werden overgeschre
 MORFOLOGIK_RULE_NL_NL | Agnietenklooster | Maria Duijst van Voorhout, vrouwe van Renswoude, liet in 1754 haar vermogen na aan de weeshuizen van Utrecht, Delft en Den Haag. Met het geld moesten slimme wee
 MORFOLOGIK_RULE_NL_NL | Agriport | De Noordkop is het deel van Noord-Holland boven de Westfriese Omringdijk, samen met Texel. Hier ligt het oudste en het nieuwste land van de provincie. De keilee
 MORFOLOGIK_RULE_NL_NL | Alcuinus | Ik haalde geleerden zoals Alcuinus naar mijn hof.
@@ -144,6 +148,14 @@ MORFOLOGIK_RULE_NL_NL | Armenwerkhuis | Canon van Borger-Odoorn (groep 7 en 8): 
 MORFOLOGIK_RULE_NL_NL | Armenwerkhuis | Drie zinnen over het venster Het Armenwerkhuis. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Armenwerkhuis | Het Armenwerkhuis
 MORFOLOGIK_RULE_NL_NL | Armenwerkhuis | Wander Habing werd in 1885 geboren in Odoornerveen. Zijn vader overleed, en zijn moeder kon niet voor hem zorgen. Het armenbestuur, waarin gemeente en kerk same
+MORFOLOGIK_RULE_NL_NL | Arneym | Canon van Arnhem: Arneym
+MORFOLOGIK_RULE_NL_NL | Arneym | De oudste vermelding van Arnhem staat in een lijst van bezittingen van de abdij van Prüm in Duitsland uit 893. Daarin staat dat de kerk van Arneym belasting moe
+MORFOLOGIK_RULE_NL_NL | Arneym | Drie zinnen over het venster Arneym. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Arnhemsche | Arnhemsche Courant
+MORFOLOGIK_RULE_NL_NL | Arnhemsche | Canon van Arnhem: Arnhemsche Courant
+MORFOLOGIK_RULE_NL_NL | Arnhemsche | Drie zinnen over het venster Arnhemsche Courant. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Arnhemsche | In de negentiende eeuw was de Arnhemsche Courant een krant met een duidelijke mening. Uitgever Carl Albert Thieme en zijn opvolgers waren liberaal. In 1848 steu
+MORFOLOGIK_RULE_NL_NL | Arnhemsche | Wat steunde de Arnhemsche Courant in 1848?
 MORFOLOGIK_RULE_NL_NL | Arnt | Aan het eind van de middeleeuwen werkten in het Maasland knappe beeldsnijders. Ze maakten houten beelden en altaren voor kerken. Meester Arnt werkte vooral in K
 MORFOLOGIK_RULE_NL_NL | Arrahma | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
 MORFOLOGIK_RULE_NL_NL | Artus | In 1648, het jaar van de Vrede van Münster, begon de bouw van een nieuw stadhuis op de Dam. Architect Jacob van Campen ontwierp het in klassieke stijl, en beeld
@@ -255,6 +267,7 @@ MORFOLOGIK_RULE_NL_NL | Bourtangermoeras | Over welk venster uit de Canon van Bo
 MORFOLOGIK_RULE_NL_NL | Bourtangerveen | In de prehistorie waren er geen verharde wegen, alleen zandpaden. In het natte veen kon je bijna niet lopen. Daarom legden mensen wegen van boomstammen of gevlo
 MORFOLOGIK_RULE_NL_NL | Brammert | Hij schreef over Ellert en Brammert.
 MORFOLOGIK_RULE_NL_NL | Brammert | Johan Picardt werd in 1600 geboren in Bentheim, net over de grens. Hij werd dominee, en mocht zich ook arts noemen. Omdat hij in Holland niet allebei mocht zijn
+MORFOLOGIK_RULE_NL_NL | Broerenkerk | In 1578 kregen de protestanten in Arnhem de overhand, met steun van stadhouder Jan van Nassau. Zij vonden dat beelden van heiligen niet in een kerk hoorden. In 
 MORFOLOGIK_RULE_NL_NL | Bronstijdboeren | De bronstijd duurde ongeveer van 2000 tot 800 voor Christus, de ijzertijd van 800 voor Christus tot het begin van de jaartelling. Bij de wijk Borger-West zijn s
 MORFOLOGIK_RULE_NL_NL | Bruntingerhof | Tot in de achttiende eeuw woonden Drentse boeren in een los hoes: een boerderij waarin mens en vee onder één dak leefden, zonder muur ertussen. Dat hield het hu
 MORFOLOGIK_RULE_NL_NL | Bruynzeelkeuken | Lange tijd was er in de Zaanstreek weinig geld voor kunst. Grote schilders zoals Pieter Saenredam trokken naar de steden. Tot ver in de 20e eeuw was kunst iets 
@@ -305,6 +318,8 @@ MORFOLOGIK_RULE_NL_NL | Coevern | Over welk venster uit de Canon van Coevorden g
 MORFOLOGIK_RULE_NL_NL | Coevern | Rond 1600 ontstond het Nederlands als standaardtaal, met ook woorden uit streektalen. Het Drents hoort bij het Nedersaksisch, net als het Gronings en streektale
 MORFOLOGIK_RULE_NL_NL | Colyn | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
 MORFOLOGIK_RULE_NL_NL | Commandementsgebouw | In 1780 kwam het plan om bij Den Helder een haven aan te leggen. In 1782 kwam er in het Nieuwe Diep een oorlogshaven. Napoleon liet ingenieur Jan Blanken er van
+MORFOLOGIK_RULE_NL_NL | Conamur | In de tijd van de Verlichting wilden mensen kennis verspreiden en de samenleving verbeteren. In 1792 richtten Arnhemmers het genootschap Prodesse Conamur op, wa
+MORFOLOGIK_RULE_NL_NL | Conamur | Over welk venster uit de Canon van Arnhem gaat dit? Het genootschap Prodesse Conamur werd in 1792 opgericht.
 MORFOLOGIK_RULE_NL_NL | Contact© | Geschiedenis op NiveauDe tien tijdvakken en de Canon van Nederland, adaptief geoefend van groep 5 tot en met klas 3.Contact© 2026 Op Niveau · Alle rechten voorb
 MORFOLOGIK_RULE_NL_NL | Coopstad | Nederlandse schepen vervoerden ongeveer zeshonderdduizend Afrikanen over de Atlantische Oceaan. Ongeveer 34.500 van hen zaten op Rotterdamse schepen. De Rotterd
 MORFOLOGIK_RULE_NL_NL | Coriovallum | Heerlen heette in de Romeinse tijd Coriovallum. Tussen 63 en 73 na Christus bouwden de Romeinen er een badhuis voor soldaten en burgers. Je kon er baden in koud
@@ -312,6 +327,9 @@ MORFOLOGIK_RULE_NL_NL | Coriovallum | Over welk venster uit De Nieuwe Canon van 
 MORFOLOGIK_RULE_NL_NL | Corneliszoon | Na de Opstand groeide Amsterdam snel en was er veel hout nodig. Boomstammen werden nog met de hand verzaagd. In 1594 bouwde Cornelis Corneliszoon van Uitgeest e
 MORFOLOGIK_RULE_NL_NL | Corversbos | In het Gooi en de Vechtstreek zijn sporen gevonden van neanderthalers van ongeveer 120.000 jaar geleden, vooral vuurstenen werktuigen. Bekende vindplaatsen zijn
 MORFOLOGIK_RULE_NL_NL | Corversbos | In mei 1940 bezette Duitsland Nederland. Rond april 1942 verhuisde generaal Christiansen met zijn staf naar Hilversum. Hilversum lag gunstig, had een vliegveld 
+MORFOLOGIK_RULE_NL_NL | Cranevelt | In 1929 crashte de beurs in New York. Daarna ging het overal slecht met de economie. Ook in Arnhem raakten veel mensen hun baan kwijt. Werklozen moesten dagelij
+MORFOLOGIK_RULE_NL_NL | Cranevelt | Sportpark Cranevelt
+MORFOLOGIK_RULE_NL_NL | Cranevelt | Sportpark Cranevelt werd aangelegd door werklozen.
 MORFOLOGIK_RULE_NL_NL | Cronyk | De Cronyk van Zeeland
 MORFOLOGIK_RULE_NL_NL | Cronyk | De Zeeuwse Canon: De Cronyk van Zeeland
 MORFOLOGIK_RULE_NL_NL | Cronyk | Drie zinnen over het venster De Cronyk van Zeeland. Eén zin klopt niet.
@@ -428,6 +446,12 @@ MORFOLOGIK_RULE_NL_NL | Engelmunduskerk | Wanneer werd de nieuwe Engelmunduskerk
 MORFOLOGIK_RULE_NL_NL | Engelsche | De eerste koffiehuizen in Amsterdam kwamen rond 1663. Rond 1706 kwamen koffieplantjes van Java naar Amsterdam en werden in de Hortus gekweekt. Rond 1700 waren e
 MORFOLOGIK_RULE_NL_NL | Enith | Curaçao heeft veel bekende sporters voortgebracht. Ergilio Hato was een beroemde voetbalkeeper. Zwemster Enith Brigitha won in 1976 twee bronzen medailles op de
 MORFOLOGIK_RULE_NL_NL | Enith | Wat won Enith Brigitha in 1976?
+MORFOLOGIK_RULE_NL_NL | Enka | Canon van Arnhem: Enka
+MORFOLOGIK_RULE_NL_NL | Enka | Drie zinnen over het venster Enka. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Enka | Enka vertrok in 2007 uit Arnhem.
+MORFOLOGIK_RULE_NL_NL | Enka | In 1911 begon de bouw van de fabriek van Enka aan de Vosdijk. Enka maakte kunstzijde, een glanzende stof die op zijde lijkt, maar uit hout wordt gemaakt. De fab
+MORFOLOGIK_RULE_NL_NL | Enka | Over welk venster uit de Canon van Arnhem gaat dit? Enka maakte kunstzijde.
+MORFOLOGIK_RULE_NL_NL | Enka | Wanneer begon de bouw van Enka?
 MORFOLOGIK_RULE_NL_NL | Enric | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
 MORFOLOGIK_RULE_NL_NL | Erfgooierswet | In de middeleeuwen lagen er in het Gooi gronden die niet verdeeld waren: de meent. Boeren mochten daar hun vee laten grazen en hout of plaggen halen. In de tien
 MORFOLOGIK_RULE_NL_NL | Erfgooierswet | Tot ver in de achttiende eeuw was landbouw het belangrijkste werk in Huizen. Boeren teelden rogge en boekweit op de Huizer Eng en lieten hun vee grazen op de me
@@ -575,6 +599,9 @@ MORFOLOGIK_RULE_NL_NL | Fryske | Over welk venster uit de Fryske Kanon gaat dit?
 MORFOLOGIK_RULE_NL_NL | Galgenkampsbrug | In 1874 kwam bij houtzagerij De Eersteling van de familie Vink de eerste stoommachine van Drenthe te staan. Het woonhuis van de familie staat nog bij de Galgenk
 MORFOLOGIK_RULE_NL_NL | Gasgracht | De gemeente Meppel bouwde aan de Gasgracht de eerste gemeentelijke gasfabriek van Drenthe. Daar werd gas gemaakt van steenkool. Op 12 april 1861 werd de stad vo
 MORFOLOGIK_RULE_NL_NL | Gawijzend | Vanaf de dertiende eeuw verbonden de bewoners losse dijken tot één grote ring om West-Friesland: de Westfriese Omringdijk. Hij is 126 kilometer lang en loopt la
+MORFOLOGIK_RULE_NL_NL | Geelkercken | In de zeventiende eeuw werd Arnhem een sterke vesting. Prins Maurits liet aan het eind van de zestiende eeuw nieuwe verdedigingswerken aanleggen, naar een ontwe
+MORFOLOGIK_RULE_NL_NL | Geelkercken | Over welk venster uit de Canon van Arnhem gaat dit? Nicolaes van Geelkercken was landmeter.
+MORFOLOGIK_RULE_NL_NL | Geelkercken | Van Geelkercken
 MORFOLOGIK_RULE_NL_NL | Geeserstroom | De Klinkenberg bij Gees, langs de Geeserstroom, was een mottekasteel: een burcht op een opgeworpen heuvel, met een voorburcht en een hoofdburcht met een ronde t
 MORFOLOGIK_RULE_NL_NL | Gentsepoort | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
 MORFOLOGIK_RULE_NL_NL | Gerbrandus | Ameland was lange tijd een vrije heerlijkheid: het eiland viel niet onder Friesland, maar had een eigen heer. Eeuwenlang was dat de familie Cammingha, die in Ba
@@ -664,6 +691,7 @@ MORFOLOGIK_RULE_NL_NL | Hazepolder | Drie zinnen over het venster De definitieve
 MORFOLOGIK_RULE_NL_NL | Heemse | Op 10 mei 1940 trokken Duitse soldaten bij Hardenberg de grens over. Overijssel was snel bezet. In april 1943 legden arbeiders van Stork in Hengelo het werk nee
 MORFOLOGIK_RULE_NL_NL | Heemse | Over welk venster uit de Canon van Overijssel gaat dit? Ik was dominee in Heemse.
 MORFOLOGIK_RULE_NL_NL | Heerenduinen | In 1935 opende Natuurbad Velserend in Santpoort-Zuid, met donker duinwater uit drie bronnen. Tientallen jaren was het een geliefde plek, ook voor schoolreisjes.
+MORFOLOGIK_RULE_NL_NL | Heidemij | Na de Tweede Wereldoorlog werkten steeds meer Arnhemmers in de dienstverlening in plaats van in fabrieken. De Giro, een bank voor betalingen, opende in 1969 een
 MORFOLOGIK_RULE_NL_NL | Hellenburg | De Zeeuwse Canon: Hellenburg Baarland
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Drie zinnen over het venster Hellenburg Baarland. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Hellenburg | Hellenburg Baarland
@@ -753,6 +781,8 @@ MORFOLOGIK_RULE_NL_NL | Instituto | Instituto Buena Bista
 MORFOLOGIK_RULE_NL_NL | Instituto | Van de eerste bewoners zijn alleen rotstekeningen bewaard. De eerste bekende kunstenaars werkten in de negentiende eeuw. In de twintigste eeuw waren er schilder
 MORFOLOGIK_RULE_NL_NL | Inten | In 1951 kwam het schip Kota Inten aan met Molukse soldaten en hun gezinnen.
 MORFOLOGIK_RULE_NL_NL | Inten | Wie kwamen er in 1951 met de Kota Inten aan?
+MORFOLOGIK_RULE_NL_NL | Jansbeek | De Jansbeek was belangrijk voor de nederzetting.
+MORFOLOGIK_RULE_NL_NL | Jansbeek | De oudste vermelding van Arnhem staat in een lijst van bezittingen van de abdij van Prüm in Duitsland uit 893. Daarin staat dat de kerk van Arneym belasting moe
 MORFOLOGIK_RULE_NL_NL | Japix | Drie zinnen over het venster Gysbert Japix. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Japix | Fryske Kanon: Gysbert Japix
 MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix
@@ -844,6 +874,7 @@ MORFOLOGIK_RULE_NL_NL | Lauernesse | Ik schreef historische romans, zoals Het Hu
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Truitje Bosboom-Toussaint schrijft Het Huis Lauernesse (1840).
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Truitje Bosboom-Toussaint schrijft Het Huis Lauernesse (1840). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Lauernesse | Truitje Bosboom-Toussaint schrijft Het Huis Lauernesse.
+MORFOLOGIK_RULE_NL_NL | Lauwersgracht | In de zeventiende eeuw werd Arnhem een sterke vesting. Prins Maurits liet aan het eind van de zestiende eeuw nieuwe verdedigingswerken aanleggen, naar een ontwe
 MORFOLOGIK_RULE_NL_NL | Lauwerszee | Afsluiting van de Lauwerszee
 MORFOLOGIK_RULE_NL_NL | Lauwerszee | Canon van Groningen: Afsluiting van de Lauwerszee
 MORFOLOGIK_RULE_NL_NL | Lauwerszee | De Lauwerszee wordt afgesloten (1969).
@@ -922,6 +953,8 @@ MORFOLOGIK_RULE_NL_NL | Mastenbroeker | Drie zinnen over het venster De Mastenbr
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog op dit apparaat uitzetten? Dat geldt voor al je apps op dit apparaat.
 MORFOLOGIK_RULE_NL_NL | Master-inlog | Master-inlog uitzetten op dit apparaat
 MORFOLOGIK_RULE_NL_NL | Mathenesser | In welke straat in Rotterdam zat de familie Ulreich ondergedoken? De Mathenesser…
+MORFOLOGIK_RULE_NL_NL | Meelworstenberg | Al zo'n 7000 jaar geleden trokken jagers door de omgeving van Arnhem. Rond 2500 voor Christus woonden er de eerste boeren. Zij begroeven hun doden onder grafheu
+MORFOLOGIK_RULE_NL_NL | Meelworstenberg | Over welk venster uit de Canon van Arnhem gaat dit? De grafheuvel heet de Meelworstenberg.
 MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Aalsmeer groeit over zijn grenzen heen
 MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Afgelegen weilandje wordt speerpunt van de economie
 MORFOLOGIK_RULE_NL_NL | Meerlanden | Canon van Amstelland en de Meerlanden: Amstelland ligt in de frontlinie
@@ -1315,6 +1348,11 @@ MORFOLOGIK_RULE_NL_NL | Princessehof | Ze liet het Princessehof bouwen.
 MORFOLOGIK_RULE_NL_NL | Prinsenhofconferentie | Drie zinnen over het venster Prinsenhofconferentie. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Prinsenhofconferentie | In augustus 1983 werd de jonge Kerwin Duinmeijer in de Damstraat neergestoken door een skinhead. Hij overleed in het ziekenhuis. Veel mensen vonden het onbegrij
 MORFOLOGIK_RULE_NL_NL | Prinsenhofconferentie | Onderwijscanon van Amsterdam: Prinsenhofconferentie
+MORFOLOGIK_RULE_NL_NL | Prodesse | Canon van Arnhem: Prodesse en Lorentz
+MORFOLOGIK_RULE_NL_NL | Prodesse | Drie zinnen over het venster Prodesse en Lorentz. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Prodesse | In de tijd van de Verlichting wilden mensen kennis verspreiden en de samenleving verbeteren. In 1792 richtten Arnhemmers het genootschap Prodesse Conamur op, wa
+MORFOLOGIK_RULE_NL_NL | Prodesse | Over welk venster uit de Canon van Arnhem gaat dit? Het genootschap Prodesse Conamur werd in 1792 opgericht.
+MORFOLOGIK_RULE_NL_NL | Prodesse | Prodesse en Lorentz
 MORFOLOGIK_RULE_NL_NL | Puerorum | Joannes Murmellius werd in 1480 in Roermond geboren. Hij studeerde in Deventer en Keulen. Hij was een humanist: iemand die de oude Griekse en Latijnse schrijver
 MORFOLOGIK_RULE_NL_NL | Puerorum | Mijn bekendste schoolboek heet Pappa Puerorum.
 MORFOLOGIK_RULE_NL_NL | Puerorum | Pappa Puerorum
@@ -1363,6 +1401,8 @@ MORFOLOGIK_RULE_NL_NL | Riffort | Een draadloze zender op het Riffort (1908). Ty
 MORFOLOGIK_RULE_NL_NL | Riffort | Een draadloze zender op het Riffort.
 MORFOLOGIK_RULE_NL_NL | Riffort | In 1887 werd Curaçao via een Franse kabel aangesloten op het telegraafnet van de wereld. In 1908 bouwde men op het Riffort een draadloze zender, omdat er spanni
 MORFOLOGIK_RULE_NL_NL | Riffort | Op het Riffort
+MORFOLOGIK_RULE_NL_NL | Rijnverlegging | Canon van Arnhem: Rijnverlegging
+MORFOLOGIK_RULE_NL_NL | Rijnverlegging | Drie zinnen over het venster Rijnverlegging. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Rimen | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
 MORFOLOGIK_RULE_NL_NL | Ritmeestersveen | Grensruzies zijn in Hoogeveen al heel oud: in 1411 maakten twee marken ruzie over een beekje, het Oude Diepje, waar nu de wijk De Weide ligt. Vanaf 1631 tekende
 MORFOLOGIK_RULE_NL_NL | Rodermarkt | Al rond 1500 werd in Norg een paardenmarkt gehouden. Boeren uit de wijde omgeving kwamen er paarden kopen en verkopen. In de zeventiende eeuw was de markt van N
@@ -1382,6 +1422,15 @@ MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Rotterdam is altijd gebouwd door nieuw
 MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Ik begon in 1868 een eigen blad: De Rotterdamsche Lantaren.
 MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Volgens de grondwet van 1848 mochten alleen mannen stemmen die genoeg belasting betaalden. Schoolmeester Goose van der Voo vond dat alle mannen en vrouwen moest
 MORFOLOGIK_RULE_NL_NL | Ruytenburgh | In de veertiende eeuw liet graaf Willem V een Mariakapel bouwen op de plek van het huidige Wilhelminaplein. Bij het beleg van Haarlem in 1573 werd de kapel verw
+MORFOLOGIK_RULE_NL_NL | Sabelspoort | Alleen de Sabelspoort bleef staan.
+MORFOLOGIK_RULE_NL_NL | Sabelspoort | De Sabelspoort
+MORFOLOGIK_RULE_NL_NL | Sabelspoort | De Sabelspoort is de enige middeleeuwse poort die nog staat.
+MORFOLOGIK_RULE_NL_NL | Sabelspoort | In de negentiende eeuw had Arnhem zijn muren niet meer nodig om zich te verdedigen. Ze zaten de groei van de stad juist in de weg. Vanaf 1829 werden de muren, d
+MORFOLOGIK_RULE_NL_NL | Sacrum | In 1847 werd Musis Sacrum gebouwd.
+MORFOLOGIK_RULE_NL_NL | Sacrum | In de negentiende eeuw had Arnhem zijn muren niet meer nodig om zich te verdedigen. Ze zaten de groei van de stad juist in de weg. Vanaf 1829 werden de muren, d
+MORFOLOGIK_RULE_NL_NL | Sacrum | Multatuli gaf een lezing in Musis Sacrum.
+MORFOLOGIK_RULE_NL_NL | Sacrum | Tussen ongeveer 1845 en 1875 kwamen veel rijke Nederlanders terug uit Nederlands-Indië, zoals handelaren, officieren en planters. Veel van hen gingen in Arnhem 
+MORFOLOGIK_RULE_NL_NL | Sacrum | Vanaf ongeveer 1870 kwamen groepen op voor hun rechten. Dat heet emancipatie. Arbeiders richtten verenigingen op. Katholieke arbeiders kregen in 1896 een eigen 
 MORFOLOGIK_RULE_NL_NL | Saeftinghe | Al ongeveer zesduizend jaar geleden woonden er mensen in Zeeland. In het Land van Saeftinghe vonden onderzoekers aardewerk, vuursteen en houtskool uit die tijd.
 MORFOLOGIK_RULE_NL_NL | Saeftinghe | De Zeeuwse Canon: Land van Saeftinghe
 MORFOLOGIK_RULE_NL_NL | Saeftinghe | Land van Saeftinghe
@@ -1464,6 +1513,8 @@ MORFOLOGIK_RULE_NL_NL | Sphaera | Canon van Rotterdam: De Leidse Sphaera
 MORFOLOGIK_RULE_NL_NL | Sphaera | De Leidse Sphaera
 MORFOLOGIK_RULE_NL_NL | Sphaera | Drie zinnen over het venster De Leidse Sphaera. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Sphaera | Waar staat de Sphaera nu?
+MORFOLOGIK_RULE_NL_NL | Stadsrechtenbrief | Canon van Arnhem: Stadsrechtenbrief
+MORFOLOGIK_RULE_NL_NL | Stadsrechtenbrief | Drie zinnen over het venster Stadsrechtenbrief. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Steffeswert | Aan het eind van de middeleeuwen werkten in het Maasland knappe beeldsnijders. Ze maakten houten beelden en altaren voor kerken. Meester Arnt werkte vooral in K
 MORFOLOGIK_RULE_NL_NL | Steffeswert | In welke stad werkte Jan van Steffeswert?
 MORFOLOGIK_RULE_NL_NL | Stichtse | Bisschop en Staten sluiten de Stichtse Landbrief (1375).
@@ -1634,6 +1685,7 @@ MORFOLOGIK_RULE_NL_NL | Voorwegschool | De Voorwegschool
 MORFOLOGIK_RULE_NL_NL | Voorwegschool | Drie zinnen over het venster De Voorwegschool. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Voorwegschool | In 1630 werd aan de Voorweg een school opgericht. Adriaan Pauw liet hem bouwen naast de kerk. Het geld kwam uit belasting op bier en op de verkoop van grond. De
 MORFOLOGIK_RULE_NL_NL | Voorzaan | In de steden hielden de gilden de zaagmolen tegen, maar op het platteland niet. Daardoor konden Zaanse scheepsbouwers veel goedkoper werken. Binnen twintig jaar
+MORFOLOGIK_RULE_NL_NL | Vosdijk | In 1911 begon de bouw van de fabriek van Enka aan de Vosdijk. Enka maakte kunstzijde, een glanzende stof die op zijde lijkt, maar uit hout wordt gemaakt. De fab
 MORFOLOGIK_RULE_NL_NL | Vou | Canon van Rotterdam: Stadsplattegrond van De Vou en Romeyn de Hooghe
 MORFOLOGIK_RULE_NL_NL | Vou | De bestuurders van Rotterdam wilden een kaart die net zo mooi was als die van Amsterdam en Den Haag. In 1690 gaven ze de opdracht. Schilder Johannes de Vou teke
 MORFOLOGIK_RULE_NL_NL | Vou | De grote kaart van Rotterdam van De Vou en Romeyn de Hooghe is af (1694).
@@ -1647,8 +1699,20 @@ MORFOLOGIK_RULE_NL_NL | Vroesen | Rond 1670 liet de Rotterdamse burgemeester Adr
 MORFOLOGIK_RULE_NL_NL | Waander | Wat gebeurde er volgens het verhaal met Waander en Peter?
 MORFOLOGIK_RULE_NL_NL | Walbeeck | In 1499 kwamen Spanjaarden onder leiding van Alonso de Ojeda op Curaçao. Zij noemden Curaçao het eiland van de reuzen. In 1513 verklaarden de Spanjaarden Curaça
 MORFOLOGIK_RULE_NL_NL | Walbeeck | In 1634, tijdens de Tachtigjarige Oorlog tegen Spanje, veroverde de West-Indische Compagnie (WIC) Curaçao. Johan van Walbeeck nam het eiland met weinig strijd i
+MORFOLOGIK_RULE_NL_NL | Walburgiskerk | Aan wie gaf Lodewijk Napoleon de Walburgiskerk terug?
+MORFOLOGIK_RULE_NL_NL | Walburgiskerk | De Walburgiskerk
+MORFOLOGIK_RULE_NL_NL | Walburgiskerk | De Walburgiskerk is de oudste kerk van Arnhem die nog staat.
+MORFOLOGIK_RULE_NL_NL | Walburgiskerk | In 1578 kregen de protestanten in Arnhem de overhand, met steun van stadhouder Jan van Nassau. Zij vonden dat beelden van heiligen niet in een kerk hoorden. In 
+MORFOLOGIK_RULE_NL_NL | Walburgiskerk | In de middeleeuwen vestigden de ridders van Sint-Jan zich in Arnhem. Deze ridderorde zorgde voor zieken, pelgrims en kruisvaarders. Hun bezit heette een command
+MORFOLOGIK_RULE_NL_NL | Walburgiskerk | In januari 1795 trokken Franse troepen Arnhem binnen, met duizenden soldaten. De patriotten kregen nu de macht. Er veranderde veel: de gilden werden afgeschaft 
+MORFOLOGIK_RULE_NL_NL | Walburgiskerk | Ook in de Eusebiuskerk en de Walburgiskerk werden beelden vernield.
+MORFOLOGIK_RULE_NL_NL | Walburgiskerk | Waarom was het voor katholieken belangrijk dat ze de Walburgiskerk terugkregen?
 MORFOLOGIK_RULE_NL_NL | Walichrum | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
 MORFOLOGIK_RULE_NL_NL | Warnardus | Johannes Warnardus Bilders
+MORFOLOGIK_RULE_NL_NL | Warnsborn | Al zo'n 7000 jaar geleden trokken jagers door de omgeving van Arnhem. Rond 2500 voor Christus woonden er de eerste boeren. Zij begroeven hun doden onder grafheu
+MORFOLOGIK_RULE_NL_NL | Warnsborn | Canon van Arnhem: Grafheuvels Warnsborn
+MORFOLOGIK_RULE_NL_NL | Warnsborn | Grafheuvels Warnsborn
+MORFOLOGIK_RULE_NL_NL | Warnsborn | Hij ligt op landgoed Warnsborn.
 MORFOLOGIK_RULE_NL_NL | Warnsborn | In de zeventiende eeuw werden middeleeuwse kastelen op de Veluwezoom verbouwd tot luxe buitenplaatsen. Ze hoefden geen vijand meer tegen te houden. De stadhoude
 MORFOLOGIK_RULE_NL_NL | Watze | Naar wie stuurde Watze van Cammingha in 1654 twee eilanders?
 MORFOLOGIK_RULE_NL_NL | Wederdopersoproer | Drie zinnen over het venster Wederdopersoproer. Eén zin klopt niet.
@@ -1764,6 +1828,7 @@ MORFOLOGIK_RULE_NL_NL | Zocher | Beets en Zocher
 MORFOLOGIK_RULE_NL_NL | Zocher | Canon van Haarlem: Beets en Zocher
 MORFOLOGIK_RULE_NL_NL | Zocher | Drie zinnen over het venster Beets en Zocher. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zocher | Hoe heet het park dat Zocher langs de singel in Utrecht ontwierp?
+MORFOLOGIK_RULE_NL_NL | Zocher | In de negentiende eeuw had Arnhem zijn muren niet meer nodig om zich te verdedigen. Ze zaten de groei van de stad juist in de weg. Vanaf 1829 werden de muren, d
 MORFOLOGIK_RULE_NL_NL | Zocher | J.D. Zocher ontwierp de nieuwe begraafplaats.
 MORFOLOGIK_RULE_NL_NL | Zocher | Na de onrustige Franse tijd wilden veel mensen vooral rust en welvaart, maar er was ook zin in vooruitgang. Twee Haarlemmers zijn daar een symbool van. Nicolaas
 MORFOLOGIK_RULE_NL_NL | Zocher | Tot 1828 werden protestanten begraven bij de kerk op het huidige Wilhelminaplein en katholieken op Berkenrode. Een wet van 1825 verbood begraven binnen de bebou
@@ -1794,6 +1859,11 @@ MORFOLOGIK_RULE_NL_NL | Zuidwoldiger | Echtens en Zuidwoldiger Hoogeveen samenge
 MORFOLOGIK_RULE_NL_NL | Zwartendijksterschans | Canon van Noordenveld: Zwartendijksterschans
 MORFOLOGIK_RULE_NL_NL | Zwartendijksterschans | Drie zinnen over het venster Zwartendijksterschans. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zwartendijksterschans | In 1593, tijdens de Tachtigjarige Oorlog, werd de Zwartendijksterschans aangelegd. De schans moest de weg van Groningen naar Friesland afsluiten, zodat Spaanse 
+MORFOLOGIK_RULE_NL_NL | Zypendaal | Canon van Arnhem: Zypendaal
+MORFOLOGIK_RULE_NL_NL | Zypendaal | Drie zinnen over het venster Zypendaal. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Zypendaal | In de achttiende eeuw bouwden rijke Arnhemse families buitenplaatsen op de heuvels rond de stad. De regentenfamilie Brantsen maakte van Zypendaal een buitenplaa
+MORFOLOGIK_RULE_NL_NL | Zypendaal | Landgoed Sonsbeek was lang in handen van rijke families. In 1899 kocht de gemeente Arnhem een groot deel van het landgoed van baron Van Heeckeren. Directeur gem
+MORFOLOGIK_RULE_NL_NL | Zypendaal | Over welk venster uit de Canon van Arnhem gaat dit? Zypendaal was van de familie Brantsen.
 MORFOLOGIK_RULE_NL_NL | armenmoeder | Een armenvader en armenmoeder
 MORFOLOGIK_RULE_NL_NL | armenmoeder | Een armenvader en armenmoeder hielden toezicht.
 MORFOLOGIK_RULE_NL_NL | armenmoeder | Wander Habing werd in 1885 geboren in Odoornerveen. Zijn vader overleed, en zijn moeder kon niet voor hem zorgen. Het armenbestuur, waarin gemeente en kerk same
@@ -2116,6 +2186,7 @@ MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spe
 MORFOLOGIK_RULE_NL_NL | thu | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | torarol | Naast mijn ingang staat een monument in de vorm van een torarol.
 MORFOLOGIK_RULE_NL_NL | traiectum | Wat betekent het woord traiectum?
+MORFOLOGIK_RULE_NL_NL | troffelbeeld | Vanaf de jaren zestig wilden veel jongeren breken met oude gewoonten. Er kwamen nieuwe vormen van muziek, kunst en protest. In 1971 ging de beeldententoonstelli
 MORFOLOGIK_RULE_NL_NL | tumbafestival | In 1971 begon het tumbafestival.
 MORFOLOGIK_RULE_NL_NL | tumbafestival | Na 30 mei 1969 kregen de eigen kunst, muziek en taal van Curaçao veel meer aandacht. Jongeren organiseerden festivals met deelnemers van alle eilanden. In 1971 
 MORFOLOGIK_RULE_NL_NL | turfprovincie | Rond 1600 was turf een belangrijke brandstof om te stoken en te koken. Om het veen te kunnen afgraven, moest het eerst droog worden. Daarvoor waren kanalen nodi
@@ -2246,6 +2317,7 @@ NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Drie zinnen over het venster V
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | In maart 1345 lag een zieke man in een huis aan de Kalverstraat. Hij spuugde de hostie uit die hij had gekregen, en die werd in het vuur gegooid. Volgens het ve
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Onderwijscanon Zaanstreek: Van heinde en ver
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Van heinde en ver
+NL_SIMPLE_REPLACE_HENDRIK_JAN | Hendrik Jan | In 1853 maakte stadsarchitect Hendrik Jan Heuvelink een plan om Arnhem uit te breiden. Hij wilde de stad aantrekkelijk maken voor rijke mensen, die van hun geld
 NL_SIMPLE_REPLACE_JAN_PIETER | Jan Pieter | Tussen 1832 en 1867 waren er vier cholera-epidemieën, waarbij duizenden mensen stierven. In 1839 begonnen katholieke zusters zieken te verplegen. In 1843 richtt
 NL_SIMPLE_REPLACE_LIEVE_HEER | Lieve Heer | Na de Alteratie van 1578 werd de katholieke kerk verboden en werden de kerken protestants. Binnen twintig jaar kwamen er nieuwe kerken: de Zuiderkerk, de Noorde
 NL_SIMPLE_REPLACE_LIEVE_HEER | Lieve Heer | Ons' Lieve Heer op Solder
