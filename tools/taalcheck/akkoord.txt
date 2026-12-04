@@ -34,6 +34,7 @@ HARER | onzer | ‘De levenswijze onzer landlieden’
 HET_FIETS | Het Haarlemmermeer | Het Haarlemmermeer wordt drooggemalen (1840).
 HET_FIETS | Het Haarlemmermeer | Het Haarlemmermeer wordt drooggemalen (1840). Typ de naam of het nummer van het tijdvak.
 HET_FIETS | Het Haarlemmermeer | Het Haarlemmermeer wordt drooggemalen.
+HET_FIETS | het Haarlemmermeer | Aan het eind van de zestiende eeuw kwam de eerste blekerij aan de Blekersvaart. Na 1585 kwamen veel Vlaamse ondernemers naar Haarlem, en het bleken van linnen g
 HET_FIETS | het Haarlemmermeer | Canon van Amstelland en de Meerlanden: De slag op het Haarlemmermeer
 HET_FIETS | het Haarlemmermeer | De slag op het Haarlemmermeer
 HET_FIETS | het Haarlemmermeer | Drie zinnen over het venster De slag op het Haarlemmermeer. Eén zin klopt niet.
@@ -186,6 +187,9 @@ MORFOLOGIK_RULE_NL_NL | Bible | De Gelderse canon: De Bible Belt
 MORFOLOGIK_RULE_NL_NL | Bible | Drie zinnen over het venster De Bible Belt. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Bible | Hoe heet de Bible Belt in het Nederlands?
 MORFOLOGIK_RULE_NL_NL | Bildts | Het Fries ontstond in de vroege middeleeuwen. In de late middeleeuwen schreven Friezen hun wetten en brieven in het Oudfries. In de zestiende eeuw werd er bijna
+MORFOLOGIK_RULE_NL_NL | Blekersvaart | Aan het eind van de zestiende eeuw kwam de eerste blekerij aan de Blekersvaart. Na 1585 kwamen veel Vlaamse ondernemers naar Haarlem, en het bleken van linnen g
+MORFOLOGIK_RULE_NL_NL | Blekersvaart | Adriaan Pauw werd op zijn 25e pensionaris van Amsterdam, een belangrijke bestuurder. In 1620 kocht hij de heerlijkheid Heemstede met het slot. Hij liet een pold
+MORFOLOGIK_RULE_NL_NL | Blekersvaart | Na de Tweede Wereldoorlog was er grote woningnood. Nederland groeide van 8,8 miljoen inwoners in 1940 naar 12,3 miljoen in 1965. In Heemstede kwamen nieuwe wijk
 MORFOLOGIK_RULE_NL_NL | Blijdorpsche | Canon van Rotterdam: Stoomgemaal Blijdorpsche polder
 MORFOLOGIK_RULE_NL_NL | Blijdorpsche | Drie zinnen over het venster Stoomgemaal Blijdorpsche polder. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Blijdorpsche | Stoomgemaal Blijdorpsche polder
@@ -554,6 +558,7 @@ MORFOLOGIK_RULE_NL_NL | Hludana-steen | De Hludana-steen
 MORFOLOGIK_RULE_NL_NL | Hludana-steen | Drie zinnen over het venster De Hludana-steen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Hludana-steen | Fryske Kanon: De Hludana-steen
 MORFOLOGIK_RULE_NL_NL | Hollandsche | Na 1850 kwam de stoommachine naar Waterland. In Wormer groeide de papierfabriek van Van Gelder Zonen uit tot een groot bedrijf: in 1889 draaiden er acht stoomma
+MORFOLOGIK_RULE_NL_NL | Holy | Heemstede ontstond als een dorp met akkers op de strandwal, die geest werd genoemd. Op een kaart uit 1622 staan nog de Grote en Kleine Geest. In 1245 gaf graaf 
 MORFOLOGIK_RULE_NL_NL | Homankanaal | Het Linthorst Homankanaal
 MORFOLOGIK_RULE_NL_NL | Homankanaal | In de jaren twintig verloren veel veenarbeiders hun werk, omdat steenkool goedkoper was dan turf. Na de crisis van 1929 werd het nog erger. De overheid liet wer
 MORFOLOGIK_RULE_NL_NL | Hondsbossche | Bij de Sint-Elisabethsvloed van 1421 verdween het dorp Petten. Daarna begon men met de Hondsbossche Zeewering. Vanaf 1506 kwamen er strandhoofden, en in 1555 ee
@@ -692,6 +697,8 @@ MORFOLOGIK_RULE_NL_NL | Maliebaanstation | In december 1843 reed de eerste trein
 MORFOLOGIK_RULE_NL_NL | Malorix | Aan het begin van onze jaartelling bouwden de Romeinen bij Velsen een fort aan het Oer-IJ: Castellum Flevum. De Friezen moesten belasting betalen in de vorm van
 MORFOLOGIK_RULE_NL_NL | Malorix | De Friese leiders Malorix en Verritus
 MORFOLOGIK_RULE_NL_NL | Malorix | In 1888 vonden arbeiders in Bitgum een steen met een Latijnse tekst. Vissers die voor de Romeinen werkten, hadden hem gemaakt voor de godin Hludana. De Romeinen
+MORFOLOGIK_RULE_NL_NL | Manpad | Amsterdamse kooplieden kochten langs de Herenweg en de Glip boerderijen en maakten er buitenplaatsen van. In Heemstede en Bennebroek lagen er ooit ongeveer dert
+MORFOLOGIK_RULE_NL_NL | Manpad | De Hartekamp en Huis te Manpad bestaan nog.
 MORFOLOGIK_RULE_NL_NL | Marcnesse | In de middeleeuwen heette het oude Flevomeer Almere. Door overstromingen kwam het via de Waddeneilanden in verbinding met de Noordzee. Het water werd zout en he
 MORFOLOGIK_RULE_NL_NL | Mariëngaarde | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
 MORFOLOGIK_RULE_NL_NL | Markestenen | In Drenthe hoorde elk dorp bij een boermarke: een gebied dat de boeren samen gebruikten. Markestenen gaven de grenzen aan. In de dertiende eeuw kwamen er regels
@@ -777,6 +784,7 @@ MORFOLOGIK_RULE_NL_NL | Mensinge | Drie zinnen over het venster Mensinge. Eén z
 MORFOLOGIK_RULE_NL_NL | Mensinge | Havezaten waren grote landhuizen van rijke families. De eigenaren hadden bijzondere rechten, bijvoorbeeld om belasting van boeren te innen. Mensinge in Roden we
 MORFOLOGIK_RULE_NL_NL | Mensinge | In welk dorp ligt Mensinge?
 MORFOLOGIK_RULE_NL_NL | Mensinge | Onderwijscanon van Drenthe (po): Mensinge
+MORFOLOGIK_RULE_NL_NL | Merlenhoven | Na de Tweede Wereldoorlog was er grote woningnood. Nederland groeide van 8,8 miljoen inwoners in 1940 naar 12,3 miljoen in 1965. In Heemstede kwamen nieuwe wijk
 MORFOLOGIK_RULE_NL_NL | Michaëlskapel | In januari 1730 vertelde de koster van de Domtoren dat hij twee mannen samen had betrapt in de Michaëlskapel van de toren. Het werd het begin van de grootste ve
 MORFOLOGIK_RULE_NL_NL | Michaëlskerk | De watergeuzen vochten met kaperbrieven van Willem van Oranje tegen de Spanjaarden. Ze vielen schepen aan, maar plunderden ook dorpen langs de kust. In maart 15
 MORFOLOGIK_RULE_NL_NL | Middelburgsche | De Middelburgsche Commercie Compagnie
@@ -1074,6 +1082,7 @@ MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Drie zinnen over het venster Rotterdam
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Rotterdam is altijd gebouwd door nieuwkomers. Rond 1900 kwamen veel mensen uit Zeeland en Brabant in de haven werken. Ze woonden op Zuid. Later kwamen er Kaapve
 MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Ik begon in 1868 een eigen blad: De Rotterdamsche Lantaren.
 MORFOLOGIK_RULE_NL_NL | Rotterdamsche | Volgens de grondwet van 1848 mochten alleen mannen stemmen die genoeg belasting betaalden. Schoolmeester Goose van der Voo vond dat alle mannen en vrouwen moest
+MORFOLOGIK_RULE_NL_NL | Ruytenburgh | In de veertiende eeuw liet graaf Willem V een Mariakapel bouwen op de plek van het huidige Wilhelminaplein. Bij het beleg van Haarlem in 1573 werd de kapel verw
 MORFOLOGIK_RULE_NL_NL | Saeftinghe | Al ongeveer zesduizend jaar geleden woonden er mensen in Zeeland. In het Land van Saeftinghe vonden onderzoekers aardewerk, vuursteen en houtskool uit die tijd.
 MORFOLOGIK_RULE_NL_NL | Saeftinghe | De Zeeuwse Canon: Land van Saeftinghe
 MORFOLOGIK_RULE_NL_NL | Saeftinghe | Land van Saeftinghe
@@ -1246,6 +1255,7 @@ MORFOLOGIK_RULE_NL_NL | Viglius | Hoe familie waren Bucho en Viglius?
 MORFOLOGIK_RULE_NL_NL | Viglius | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
 MORFOLOGIK_RULE_NL_NL | Viglius | Wat was Viglius van beroep?
 MORFOLOGIK_RULE_NL_NL | Vlaardingencultuur | Bij het graven van de Westbroekplas in 1990 vond stadsarcheoloog Wim Bosman na weken zoeken een pijlpunt, potscherven en ploegsporen van een akker. De vondsten 
+MORFOLOGIK_RULE_NL_NL | Vlaardingencultuur | Door het stijgen van de zeespiegel na de ijstijd ontstond langs de kust een landschap van strandwallen: lange zandruggen van Alkmaar tot Leiden. Vanaf ongeveer 
 MORFOLOGIK_RULE_NL_NL | Vlie | Bij Westerklief op Wieringen zijn twee Vikingschatten gevonden. De eerste, uit 1996, is de grootste Vikingschat van Nederland: in een aardewerken potje zaten ar
 MORFOLOGIK_RULE_NL_NL | Voetius | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 MORFOLOGIK_RULE_NL_NL | Voo | Canon van Rotterdam: Goose van der Voo
@@ -1257,6 +1267,11 @@ MORFOLOGIK_RULE_NL_NL | Voo | Goose van der Voo begint een blad voor algemeen ki
 MORFOLOGIK_RULE_NL_NL | Voo | Volgens de grondwet van 1848 mochten alleen mannen stemmen die genoeg belasting betaalden. Schoolmeester Goose van der Voo vond dat alle mannen en vrouwen moest
 MORFOLOGIK_RULE_NL_NL | Voo | Waarvoor kwam Goose van der Voo op?
 MORFOLOGIK_RULE_NL_NL | Voo | Wat was het beroep van Goose van der Voo?
+MORFOLOGIK_RULE_NL_NL | Voorwegschool | Adriaan Pauw werd op zijn 25e pensionaris van Amsterdam, een belangrijke bestuurder. In 1620 kocht hij de heerlijkheid Heemstede met het slot. Hij liet een pold
+MORFOLOGIK_RULE_NL_NL | Voorwegschool | Canon van Heemstede en Bennebroek: De Voorwegschool
+MORFOLOGIK_RULE_NL_NL | Voorwegschool | De Voorwegschool
+MORFOLOGIK_RULE_NL_NL | Voorwegschool | Drie zinnen over het venster De Voorwegschool. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Voorwegschool | In 1630 werd aan de Voorweg een school opgericht. Adriaan Pauw liet hem bouwen naast de kerk. Het geld kwam uit belasting op bier en op de verkoop van grond. De
 MORFOLOGIK_RULE_NL_NL | Voorzaan | In de steden hielden de gilden de zaagmolen tegen, maar op het platteland niet. Daardoor konden Zaanse scheepsbouwers veel goedkoper werken. Binnen twintig jaar
 MORFOLOGIK_RULE_NL_NL | Vou | Canon van Rotterdam: Stadsplattegrond van De Vou en Romeyn de Hooghe
 MORFOLOGIK_RULE_NL_NL | Vou | De bestuurders van Rotterdam wilden een kaart die net zo mooi was als die van Amsterdam en Den Haag. In 1690 gaven ze de opdracht. Schilder Johannes de Vou teke
@@ -1286,6 +1301,7 @@ MORFOLOGIK_RULE_NL_NL | Westeinderplassen | In de Gouden Eeuw was hout schaars e
 MORFOLOGIK_RULE_NL_NL | Westerheide | In het Gooi en de Vechtstreek zijn sporen gevonden van neanderthalers van ongeveer 120.000 jaar geleden, vooral vuurstenen werktuigen. Bekende vindplaatsen zijn
 MORFOLOGIK_RULE_NL_NL | Westerheide | Op de Westerheide
 MORFOLOGIK_RULE_NL_NL | Westerheide | Op de Westerheide lag een van de grootste urnenvelden van Nederland.
+MORFOLOGIK_RULE_NL_NL | Westermeer | Tot 1828 werden protestanten begraven bij de kerk op het huidige Wilhelminaplein en katholieken op Berkenrode. Een wet van 1825 verbood begraven binnen de bebou
 MORFOLOGIK_RULE_NL_NL | Westfries | Al sinds de strijd tegen de graven van Holland zijn West-Friezen trots op hun vrijheid. Rond 1850 kregen mensen meer oog voor wat typisch West-Fries was, juist 
 MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap (1924).
 MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap (1924). Typ de naam of het nummer van het tijdvak.
@@ -1341,7 +1357,9 @@ MORFOLOGIK_RULE_NL_NL | Zocher | Beets en Zocher
 MORFOLOGIK_RULE_NL_NL | Zocher | Canon van Haarlem: Beets en Zocher
 MORFOLOGIK_RULE_NL_NL | Zocher | Drie zinnen over het venster Beets en Zocher. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zocher | Hoe heet het park dat Zocher langs de singel in Utrecht ontwierp?
+MORFOLOGIK_RULE_NL_NL | Zocher | J.D. Zocher ontwierp de nieuwe begraafplaats.
 MORFOLOGIK_RULE_NL_NL | Zocher | Na de onrustige Franse tijd wilden veel mensen vooral rust en welvaart, maar er was ook zin in vooruitgang. Twee Haarlemmers zijn daar een symbool van. Nicolaas
+MORFOLOGIK_RULE_NL_NL | Zocher | Tot 1828 werden protestanten begraven bij de kerk op het huidige Wilhelminaplein en katholieken op Berkenrode. Een wet van 1825 verbood begraven binnen de bebou
 MORFOLOGIK_RULE_NL_NL | Zocher | Wat deed Zocher?
 MORFOLOGIK_RULE_NL_NL | Zocher | Zocher ontwierp een park langs mij.
 MORFOLOGIK_RULE_NL_NL | Zocher | Zocher ontwierp parken en tuinen.
@@ -1774,4 +1792,5 @@ WEEKDAGEN_MAANDEN | Mei | Drie zinnen over het venster Trinta di Mei. Eén zin k
 WEEKDAGEN_MAANDEN | Mei | In het Papiamentu heet ik Trinta di Mei.
 WEEKDAGEN_MAANDEN | Mei | Trinta di Mei
 XXX_DING | AZ landskampioen | In 1954 werd in Nederland betaald voetbal toegestaan. Alkmaar ’54 speelde op 14 augustus 1954 de allereerste profwedstrijd van Nederland en won met 3-0 van Venl
+XXX_DING | RCH kampioen | Hoe vaak werd RCH kampioen van Nederland?
 XXX_DING | WIC plantages | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
