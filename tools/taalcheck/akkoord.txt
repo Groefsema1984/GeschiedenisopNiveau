@@ -210,6 +210,7 @@ MORFOLOGIK_RULE_NL_NL | Benningh | Onderwijscanon Amstelland en de Meerlanden: J
 MORFOLOGIK_RULE_NL_NL | Benningh | Wat liet Jan Benningh bouwen?
 MORFOLOGIK_RULE_NL_NL | Bentheim | In 1843 en 1844 verscheen een boek over Drenthe, bedoeld om de rest van Nederland een ander beeld te geven dan alleen armoede. Het werd in verband gebracht met 
 MORFOLOGIK_RULE_NL_NL | Bentheim | Johan Picardt werd in 1600 geboren in Bentheim, net over de grens. Hij werd dominee, en mocht zich ook arts noemen. Omdat hij in Holland niet allebei mocht zijn
+MORFOLOGIK_RULE_NL_NL | Bentinckslaan | Vanaf de jaren vijftig kwamen Indische Nederlanders naar Hoogeveen. In 1962 volgde een grotere groep Molukkers, die eerst in opvangkampen hadden gewoond, zoals 
 MORFOLOGIK_RULE_NL_NL | Bertken | Bertken werd rond 1426 geboren als buitenechtelijke dochter van een hoge geestelijke. Ze kreeg een goede opleiding, wat bijzonder was voor een meisje. Rond 1457
 MORFOLOGIK_RULE_NL_NL | Beulake | Beulake in de golven verdwenen
 MORFOLOGIK_RULE_NL_NL | Beulake | Canon van Overijssel: Beulake in de golven verdwenen
@@ -241,6 +242,10 @@ MORFOLOGIK_RULE_NL_NL | Bloys | Het zwaard van Bloys van Treslong
 MORFOLOGIK_RULE_NL_NL | Bloys | In welke kerk hangt het zwaard van Bloys van Treslong?
 MORFOLOGIK_RULE_NL_NL | Bloys | Onderwijscanon van de Noordkop: Het zwaard van Bloys van Treslong
 MORFOLOGIK_RULE_NL_NL | Bloys | Wat liet Bloys van Treslong als teken achter?
+MORFOLOGIK_RULE_NL_NL | Boekweitensloot | Op 6 oktober 1636 reisden twee mannen van de Hollandse Compagnie uit Leiden naar het veen, na ruzie met Roelof van Echten. Ze maakten nieuwe afspraken. De arbei
+MORFOLOGIK_RULE_NL_NL | Boekweitvelden | Boekweitvelden en schoorstenen
+MORFOLOGIK_RULE_NL_NL | Boekweitvelden | Canon van Hoogeveen: Boekweitvelden en schoorstenen
+MORFOLOGIK_RULE_NL_NL | Boekweitvelden | Drie zinnen over het venster Boekweitvelden en schoorstenen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Boorndiep | Leeuwarden lag honderden jaren aan de Middelzee, een zeearm midden in Friesland, ook wel Boorndiep genoemd. In de vroege middeleeuwen bloeide de handel: schepen
 MORFOLOGIK_RULE_NL_NL | Boorndiep | Over welk venster uit de Canon van Leeuwarden gaat dit? De Middelzee heette ook Boorndiep.
 MORFOLOGIK_RULE_NL_NL | Borselen | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
@@ -291,6 +296,8 @@ MORFOLOGIK_RULE_NL_NL | Centro | Centro Pro Arte
 MORFOLOGIK_RULE_NL_NL | Centro | Na 30 mei 1969 kregen de eigen kunst, muziek en taal van Curaçao veel meer aandacht. Jongeren organiseerden festivals met deelnemers van alle eilanden. In 1971 
 MORFOLOGIK_RULE_NL_NL | Citadellaan | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
 MORFOLOGIK_RULE_NL_NL | Cittaslow-gemeente | Borger en Odoorn hadden vroeger elk een eigen burgemeester en gemeentehuis. In 1998 gingen ze samen verder als de gemeente Borger-Odoorn. Het nieuwe gemeentehui
+MORFOLOGIK_RULE_NL_NL | Claerenberg | Al in 1631, nog voordat het turfgraven echt begon, kreeg Roelof van Echten toestemming om in het veen bier te verkopen. Hij bouwde rond 1642 een brug met daarna
+MORFOLOGIK_RULE_NL_NL | Claerenberg | Zijn herberg heette Den Claerenberg.
 MORFOLOGIK_RULE_NL_NL | Claesdochter | Uit welke stad kwam Wendelmoet Claesdochter?
 MORFOLOGIK_RULE_NL_NL | Claesdochter | Wendelmoet Claesdochter
 MORFOLOGIK_RULE_NL_NL | Claesdochter | Wendelmoet Claesdochter werd om haar geloof gedood.
@@ -663,6 +670,7 @@ MORFOLOGIK_RULE_NL_NL | Hludana | Voor de godin Hludana
 MORFOLOGIK_RULE_NL_NL | Hludana-steen | De Hludana-steen
 MORFOLOGIK_RULE_NL_NL | Hludana-steen | Drie zinnen over het venster De Hludana-steen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Hludana-steen | Fryske Kanon: De Hludana-steen
+MORFOLOGIK_RULE_NL_NL | Hollandsche | In 1750 kocht graaf Albert Dominicus van Limburg Stirum het landhuis Vriesenlust in het Hollandsche Veld. Daar werd in 1758 zijn zoon Leopold geboren. Leopold k
 MORFOLOGIK_RULE_NL_NL | Hollandsche | Na 1850 kwam de stoommachine naar Waterland. In Wormer groeide de papierfabriek van Van Gelder Zonen uit tot een groot bedrijf: in 1889 draaiden er acht stoomma
 MORFOLOGIK_RULE_NL_NL | Holy | Heemstede ontstond als een dorp met akkers op de strandwal, die geest werd genoemd. Op een kaart uit 1622 staan nog de Grote en Kleine Geest. In 1245 gaf graaf 
 MORFOLOGIK_RULE_NL_NL | Homankanaal | Het Linthorst Homankanaal
@@ -678,7 +686,19 @@ MORFOLOGIK_RULE_NL_NL | Hondsbossche | Drie zinnen over het venster De Sint-Elis
 MORFOLOGIK_RULE_NL_NL | Hondsbossche | Hondsbossche Zeewering
 MORFOLOGIK_RULE_NL_NL | Hondsbossche | In de nacht van 18 op 19 november 1421 spoelde de Sint-Elisabethsvloed een deel van de smalle duinen bij Petten weg. De kerk van Petten kwam onder water en stor
 MORFOLOGIK_RULE_NL_NL | Honingerdijk | In den Rustwat werd rond 1597 gebouwd als herberg aan de Honingerdijk, buiten de stad, aan de weg naar Dordrecht. Het gebouw had vaak last van water. In 1896 ko
+MORFOLOGIK_RULE_NL_NL | Hoogeveensche | De Hoogeveensche Courant
+MORFOLOGIK_RULE_NL_NL | Hoogeveensche | De turf uit Hoogeveen ging met pramen over de Hoogeveensche Vaart naar Zwartsluis, waar een turfmarkt was en de turf op grotere schepen werd overgeladen. Later 
+MORFOLOGIK_RULE_NL_NL | Hoogeveensche | In 1672 viel de bisschop van Munster, bijgenaamd Bommen Berend, het noorden van de Republiek binnen. In het najaar schreef de Hollandse Compagnie op dat de arbe
+MORFOLOGIK_RULE_NL_NL | Hoogeveensche | Later heette hij de Hoogeveensche Courant.
+MORFOLOGIK_RULE_NL_NL | Hoogeveensche | Over de Hoogeveensche Vaart voeren vooral pramen met turf. Daarnaast voeren er bootjes met mensen, maar zonder vaste regels, wat de turfvaart ophield. Op 4 febr
+MORFOLOGIK_RULE_NL_NL | Hoogeveensche | Roelof van Echten had veen geruild met boeren, maar de grond eronder bleef van hen. Toch eisten hij en zijn familie steeds meer rechten. Een kleinzoon noemde zi
 MORFOLOGIK_RULE_NL_NL | Hoogeveensche | Tussen 1769 en 1780 werd de Drentsche Hoofdvaart gegraven, van Assen naar Meppel. Eerder was al de Hoogeveensche Vaart aangelegd. Over de vaarten ging turf, maa
+MORFOLOGIK_RULE_NL_NL | Hoogeveensche | Vanaf 1848 stond nieuws uit Hoogeveen in de Meppeler Courant, maar een eigen krant was er nog niet. Boekdrukker en papierhandelaar Mattheus Lodewijk van Dieren 
+MORFOLOGIK_RULE_NL_NL | Hoogeveners | Het veen in handen van rijke Hoogeveners (1759).
+MORFOLOGIK_RULE_NL_NL | Hoogeveners | Het veen in handen van rijke Hoogeveners (1759). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Hoogeveners | Het veen in handen van rijke Hoogeveners.
+MORFOLOGIK_RULE_NL_NL | Hoogeveners | Het veen rond Hoogeveen was verdeeld over compagnieën, een soort bedrijven met aandeelhouders. Lange tijd zaten die eigenaren in Holland. Gerard van Swieten ver
+MORFOLOGIK_RULE_NL_NL | Hoogeveners | Rijke Hoogeveners
 MORFOLOGIK_RULE_NL_NL | Houttil | In de jaren zestig kregen jongeren meer vrije tijd en geld. Ze luisterden naar beatmuziek: in 1964 speelden de Beatles in de veilinghal van Blokker. In Alkmaar 
 MORFOLOGIK_RULE_NL_NL | Houttil | Op welke oude dijk liggen de Langestraat en de Houttil? Typ het woord dat ontbreekt: een oude …
 MORFOLOGIK_RULE_NL_NL | Houttil | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
@@ -1192,6 +1212,7 @@ MORFOLOGIK_RULE_NL_NL | Papiamentu | Uit welke talen ontstond het Papiamentu ond
 MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1039 stierf keizer Koenraad II in Utrecht. Zijn ingewanden werden in de Dom begraven. Zijn zoon, keizer Hendrik III, gaf de Utrechtse kerk daarna veel land. 
 MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1050 verhuisde de Paulusabdij naar Utrecht. Daarna kwamen er steeds meer kloosters, zoals het klooster van Sint-Catharina en het nonnenklooster Oudwijk. Vana
 MORFOLOGIK_RULE_NL_NL | Paushuize | Adriaan Florisz werd in 1459 in Utrecht geboren als zoon van een timmerman. Hij studeerde en werd hoogleraar in Leuven. Vanaf 1507 was hij de leraar van de jong
+MORFOLOGIK_RULE_NL_NL | Pesserveld | Hoogeveen was eeuwenlang verdeeld: er was Echtens-Hoogeveen, Zuidwoldiger-Hoogeveen en een deel dat bij Pesse hoorde, elk met een eigen bestuurder, een schulte.
 MORFOLOGIK_RULE_NL_NL | Petruskerk | De Petruskerk
 MORFOLOGIK_RULE_NL_NL | Petruskerk | In Sittard was al in 1299 een Latijnse school bij de Petruskerk. Jongens leerden er lezen, schrijven, rekenen, godsdienst en vooral Latijn, de taal van de kerk 
 MORFOLOGIK_RULE_NL_NL | Pettemers | Pettemers waren vissers en loodsen.
@@ -1252,6 +1273,12 @@ MORFOLOGIK_RULE_NL_NL | Reformatoir | In 1747 en 1748 kwamen mensen in opstand t
 MORFOLOGIK_RULE_NL_NL | Reginmunt | Aan wie schonk Reginmunt bezit op het eiland?
 MORFOLOGIK_RULE_NL_NL | Reginmunt | De oudste vermelding van Ameland komt uit het begin van de negende eeuw. Een edelman, Reginmunt, schonk toen bezit op het eiland aan de abdij van Fulda in Duits
 MORFOLOGIK_RULE_NL_NL | Reigersberch | Hugo de Groot was een wonderkind en werd een beroemd rechtsgeleerde. Hij was een belangrijk bestuurder van Rotterdam. In 1609 schreef hij dat de zee van niemand
+MORFOLOGIK_RULE_NL_NL | Reinolt | Canon van Hoogeveen: Reinolt van Burmania en Elisabeth van Brakel kopen veen
+MORFOLOGIK_RULE_NL_NL | Reinolt | Drie zinnen over het venster Reinolt van Burmania en Elisabeth van Brakel kopen veen. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Reinolt | Op 30 april 1551 droegen boeren uit Meppen ongeveer 3000 morgen veen over aan drost Reinolt van Burmania en zijn vrouw. Een morgen is ongeveer een hectare. De k
+MORFOLOGIK_RULE_NL_NL | Reinolt | Over welk venster uit de Canon van Hoogeveen gaat dit? Reinolt van Burmania was drost.
+MORFOLOGIK_RULE_NL_NL | Reinolt | Reinolt van Burmania en Elisabeth van Brakel kopen veen
+MORFOLOGIK_RULE_NL_NL | Reinolt | Reinolt van Burmania kwam uit een bekende Friese familie en was drost, een hoge bestuurder. Samen met zijn vrouw Elisabeth van Brakel kocht hij op 30 april 1551
 MORFOLOGIK_RULE_NL_NL | Rembrandtstad | Drie zinnen over het venster Rembrandtstad. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Rembrandtstad | Onderwijscanon van Amsterdam: Rembrandtstad
 MORFOLOGIK_RULE_NL_NL | Renown | Van 1886 tot 1911 was Dorus Rijkers schipper van de roeireddingboot van Den Helder. In die 25 jaar redde hij meer dan 500 drenkelingen. Zijn zwaarste redding wa
@@ -1274,6 +1301,7 @@ MORFOLOGIK_RULE_NL_NL | Riffort | Een draadloze zender op het Riffort.
 MORFOLOGIK_RULE_NL_NL | Riffort | In 1887 werd Curaçao via een Franse kabel aangesloten op het telegraafnet van de wereld. In 1908 bouwde men op het Riffort een draadloze zender, omdat er spanni
 MORFOLOGIK_RULE_NL_NL | Riffort | Op het Riffort
 MORFOLOGIK_RULE_NL_NL | Rimen | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
+MORFOLOGIK_RULE_NL_NL | Ritmeestersveen | Grensruzies zijn in Hoogeveen al heel oud: in 1411 maakten twee marken ruzie over een beekje, het Oude Diepje, waar nu de wijk De Weide ligt. Vanaf 1631 tekende
 MORFOLOGIK_RULE_NL_NL | Roemersdochter | In de zeventiende eeuw waren veel mannen lang op zee, en vrouwen hielden de stad draaiende. Ze werkten als visverkoopster, naaister, dienstmeid of herbergierste
 MORFOLOGIK_RULE_NL_NL | Roentgen | Een Duitse marineofficier, Roentgen, richtte mij op.
 MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaat (1104).
@@ -1377,6 +1405,12 @@ MORFOLOGIK_RULE_NL_NL | Stichtse | De bisschop van Utrecht was niet alleen geest
 MORFOLOGIK_RULE_NL_NL | Stichtse | Drie zinnen over het venster Stichtse Landbrief. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Stichtse | Stichtse Landbrief
 MORFOLOGIK_RULE_NL_NL | Stinapa | Het eiland is ongeveer 87 miljoen jaar oud. Na de komst van de Spanjaarden in 1499 en de Nederlanders in 1634 veranderde het landschap sterk. Het eiland werd ve
+MORFOLOGIK_RULE_NL_NL | Stirum | Canon van Hoogeveen: Leopold graaf van Limburg Stirum wordt geboren
+MORFOLOGIK_RULE_NL_NL | Stirum | Drie zinnen over het venster Leopold graaf van Limburg Stirum wordt geboren. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Stirum | Het veen rond Hoogeveen was verdeeld over compagnieën, een soort bedrijven met aandeelhouders. Lange tijd zaten die eigenaren in Holland. Gerard van Swieten ver
+MORFOLOGIK_RULE_NL_NL | Stirum | In 1750 kocht graaf Albert Dominicus van Limburg Stirum het landhuis Vriesenlust in het Hollandsche Veld. Daar werd in 1758 zijn zoon Leopold geboren. Leopold k
+MORFOLOGIK_RULE_NL_NL | Stirum | In welk jaar werd Leopold van Limburg Stirum geboren?
+MORFOLOGIK_RULE_NL_NL | Stirum | Leopold graaf van Limburg Stirum wordt geboren
 MORFOLOGIK_RULE_NL_NL | Stoeveken | Landmeter Frederik van Stoeveken
 MORFOLOGIK_RULE_NL_NL | Stoeveken | Tussen de IJssel, het Zwartewater en de Zuiderzee lag een groot nat gebied van ruim 8600 hectare. Vanaf 1328 maakten boeren, de bisschop en de heer van Voorst e
 MORFOLOGIK_RULE_NL_NL | Struys | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
@@ -1454,6 +1488,14 @@ MORFOLOGIK_RULE_NL_NL | Velserend | Natuurbad Velserend (1935).
 MORFOLOGIK_RULE_NL_NL | Velserend | Natuurbad Velserend (1935). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Velserend | Natuurbad Velserend.
 MORFOLOGIK_RULE_NL_NL | Velserend | Welke kampioen groeide op bij Velserend?
+MORFOLOGIK_RULE_NL_NL | Venendal | In 1967 ging aan de Hoofdstraat theater De Tamboer open. De naam verwijst naar de trommelslager, een oude Hoogeveense traditie. In 1997 werd het theater flink v
+MORFOLOGIK_RULE_NL_NL | Venendal | In het veen stonden huizen van hout en riet, en een brand was snel gebeurd. In 1647 besloot de compagnie vijftig brandemmers te bestellen, elk met de letters HV
+MORFOLOGIK_RULE_NL_NL | Venesluis | Canon van Hoogeveen: De eerste Molukkers in de Venesluis
+MORFOLOGIK_RULE_NL_NL | Venesluis | De eerste Molukkers in de Venesluis
+MORFOLOGIK_RULE_NL_NL | Venesluis | Drie zinnen over het venster De eerste Molukkers in de Venesluis. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Venesluis | In welk jaar kwamen de eerste Molukkers in Venesluis wonen?
+MORFOLOGIK_RULE_NL_NL | Venesluis | Vanaf de jaren vijftig kwamen Indische Nederlanders naar Hoogeveen. In 1962 volgde een grotere groep Molukkers, die eerst in opvangkampen hadden gewoond, zoals 
+MORFOLOGIK_RULE_NL_NL | Venesluis | Voor hen werd de wijk Venesluis gebouwd.
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | In de verlichting vonden mensen dat je met je verstand en met proeven de wereld kon begrijpen. In 1782 richtten twaalf Alkmaarders het genootschap Physica op. Z
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | Na de Opstand mochten katholieken hun geloof lang niet openlijk vieren. In de negentiende eeuw veranderde dat. Rond 1850 was ongeveer 41 procent van de Alkmaard
 MORFOLOGIK_RULE_NL_NL | Verdronkenoord | Na de oorlog kwamen er steeds meer auto’s. In 1958 lag er een plan van de stadsontwerper om grachten in de binnenstad te dempen en een ringweg aan te leggen. Gr
@@ -1511,6 +1553,8 @@ MORFOLOGIK_RULE_NL_NL | Vou | De grote kaart van Rotterdam van De Vou en Romeyn 
 MORFOLOGIK_RULE_NL_NL | Vou | De grote kaart van Rotterdam van De Vou en Romeyn de Hooghe is af.
 MORFOLOGIK_RULE_NL_NL | Vou | Drie zinnen over het venster Stadsplattegrond van De Vou en Romeyn de Hooghe. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Vou | Stadsplattegrond van De Vou en Romeyn de Hooghe
+MORFOLOGIK_RULE_NL_NL | Vriesenlust | In 1750 kocht graaf Albert Dominicus van Limburg Stirum het landhuis Vriesenlust in het Hollandsche Veld. Daar werd in 1758 zijn zoon Leopold geboren. Leopold k
+MORFOLOGIK_RULE_NL_NL | Vriesenlust | Over welk venster uit de Canon van Hoogeveen gaat dit? Hij werd geboren op landhuis Vriesenlust.
 MORFOLOGIK_RULE_NL_NL | Vroesen | Rond 1670 liet de Rotterdamse burgemeester Adriaen Vroesen een bewegend model van het zonnestelsel maken, ongeveer zo groot als een mens. Wiskundige Nicolaas St
 MORFOLOGIK_RULE_NL_NL | Waander | Wat gebeurde er volgens het verhaal met Waander en Peter?
 MORFOLOGIK_RULE_NL_NL | Walbeeck | In 1499 kwamen Spanjaarden onder leiding van Alonso de Ojeda op Curaçao. Zij noemden Curaçao het eiland van de reuzen. In 1513 verklaarden de Spanjaarden Curaça
@@ -1570,6 +1614,7 @@ MORFOLOGIK_RULE_NL_NL | Westkappelse | Westkappelse Zeedijk
 MORFOLOGIK_RULE_NL_NL | Westzijderveld | In de 9e en 10e eeuw woonden er steeds meer mensen in de duinen. Er was te weinig land, dus boeren trokken het lege moeras in. Rond 950 vestigden de eerste Zaan
 MORFOLOGIK_RULE_NL_NL | Widukind | In de achtste eeuw hoorde het latere Gelderland bij het rijk van de Franken. Karel de Grote regeerde van 768 tot 814. Zijn grote doel was de verovering en beker
 MORFOLOGIK_RULE_NL_NL | Wieringers | In de Waddenzee groeiden grote velden zeegras, ook wel wier genoemd. Wiervissers haalden er elk jaar zo’n 2000 ton van op. Het wier werd gedroogd, in zoet water
+MORFOLOGIK_RULE_NL_NL | Wijsterse | Op 2 en 3 oktober 1942 werden de Joodse inwoners van Hoogeveen vanaf het station weggevoerd. In 1944 lagen er Duitse opleidingseenheden in Hoogeveen. Vanaf 22 n
 MORFOLOGIK_RULE_NL_NL | Wildemanshofje | Rijke Alkmaarders stichtten vroeger hofjes: huisjes rond een binnentuin, voor arme ouderen, vaak voor familie of voor mensen met hetzelfde geloof. Het oudste ho
 MORFOLOGIK_RULE_NL_NL | Wildernisse | Canon van Waterland: Wildernisse
 MORFOLOGIK_RULE_NL_NL | Wildernisse | Drie zinnen over het venster Wildernisse. Eén zin klopt niet.
@@ -1578,12 +1623,17 @@ MORFOLOGIK_RULE_NL_NL | Wildrijck | In 1669 verscheen een boek over het plezieri
 MORFOLOGIK_RULE_NL_NL | Wildspieker | Na de oorlog kreeg Oost-Nederland een eigen radio. In 1988 ging de provincie de radio betalen. In 1992 begon Radio Oost met een proef met televisie. De eerste u
 MORFOLOGIK_RULE_NL_NL | Willehad | Ik heette Willehad.
 MORFOLOGIK_RULE_NL_NL | Willehad | Tot ongeveer 800 geloofden de mensen in Drenthe in Germaanse goden. Daarna kwamen missionarissen uit Engeland, zoals Willehad. Hij ging naar de dorpen en praatt
+MORFOLOGIK_RULE_NL_NL | Willemskade | De Willemskade
+MORFOLOGIK_RULE_NL_NL | Willemskade | Lange tijd waren de vaarten de belangrijkste wegen van Hoogeveen. In 1925 werd al het Krakeel gedempt, dat de Van Echtenstraat werd. Met het dempen van de Hoofd
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | De Zeeuwse Canon: Willibrordusput
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Drie zinnen over het venster Willibrordusput. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
 MORFOLOGIK_RULE_NL_NL | Winsumerdiep | Aan het eind van de negende eeuw begonnen boeren het veen aan de randen te ontginnen. Ze groeven sloten om het water af te voeren en verdeelden het land in lang
 MORFOLOGIK_RULE_NL_NL | Wirdumerdijk | Vanaf de zeventiende eeuw trokken Duitse handelaren door Friesland. Ze verkochten vooral textiel, zoals linnen, en kregen daarom de bijnaam lapkepoepen. In de n
 MORFOLOGIK_RULE_NL_NL | Wolfskamer | De Wolfskamer
+MORFOLOGIK_RULE_NL_NL | Woningbouwvereeniging | Canon van Hoogeveen: De Woningbouwvereeniging wordt opgericht
+MORFOLOGIK_RULE_NL_NL | Woningbouwvereeniging | De Woningbouwvereeniging wordt opgericht
+MORFOLOGIK_RULE_NL_NL | Woningbouwvereeniging | Drie zinnen over het venster De Woningbouwvereeniging wordt opgericht. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Wormer- | In de 9e en 10e eeuw woonden er steeds meer mensen in de duinen. Er was te weinig land, dus boeren trokken het lege moeras in. Rond 950 vestigden de eerste Zaan
 MORFOLOGIK_RULE_NL_NL | Woudagemaal | Water is altijd belangrijk geweest in Friesland. Van ongeveer 600 voor Christus tot ongeveer 1000 woonden mensen op terpen. Vanaf ongeveer 1500 groeven ze kanal
 MORFOLOGIK_RULE_NL_NL | Wybrand | Canon van Leeuwarden: Portretschilder Wybrand de Geest
@@ -1630,9 +1680,16 @@ MORFOLOGIK_RULE_NL_NL | Zoutzieden | Zoutzieden bij Zierikzee
 MORFOLOGIK_RULE_NL_NL | Zuidblaak | Aan de Zuidblaak
 MORFOLOGIK_RULE_NL_NL | Zuidblaak | Johan Vlaanderen Oldenzeel begon met een boekwinkel en verkocht vanaf 1875 ook kunst. Zijn kunsthandel aan de Zuidblaak toonde nieuwe, omstreden kunst. In 1891 
 MORFOLOGIK_RULE_NL_NL | Zuidblaak | Over welk venster uit de Canon van Rotterdam gaat dit? Ik was een kunsthandel aan de Zuidblaak.
+MORFOLOGIK_RULE_NL_NL | Zuidwoldiger | Canon van Hoogeveen: Echtens en Zuidwoldiger Hoogeveen samengevoegd
+MORFOLOGIK_RULE_NL_NL | Zuidwoldiger | Drie zinnen over het venster Echtens en Zuidwoldiger Hoogeveen samengevoegd. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Zuidwoldiger | Echtens en Zuidwoldiger Hoogeveen samengevoegd
 MORFOLOGIK_RULE_NL_NL | armenmoeder | Een armenvader en armenmoeder
 MORFOLOGIK_RULE_NL_NL | armenmoeder | Een armenvader en armenmoeder hielden toezicht.
 MORFOLOGIK_RULE_NL_NL | armenmoeder | Wander Habing werd in 1885 geboren in Odoornerveen. Zijn vader overleed, en zijn moeder kon niet voor hem zorgen. Het armenbestuur, waarin gemeente en kerk same
+MORFOLOGIK_RULE_NL_NL | armenwerkhuis | Aan het eind van de achttiende eeuw was er veel armoede in Hoogeveen, en de kerk kon de zorg voor de armen niet meer betalen. Plannen voor een armenwerkhuis lie
+MORFOLOGIK_RULE_NL_NL | armenwerkhuis | Canon van Hoogeveen: Het armenwerkhuis opent zijn deuren
+MORFOLOGIK_RULE_NL_NL | armenwerkhuis | Drie zinnen over het venster Het armenwerkhuis opent zijn deuren. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | armenwerkhuis | Het armenwerkhuis opent zijn deuren
 MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
 MORFOLOGIK_RULE_NL_NL | badtent | Vanaf het eind van de negentiende eeuw kwamen er steeds meer dagjesmensen en vakantiegangers naar de kust. In 1889 kwam er in Callantsoog een badtent op het dui
 MORFOLOGIK_RULE_NL_NL | badtent | Waar kwam in 1889 een badtent?
@@ -1752,6 +1809,7 @@ MORFOLOGIK_RULE_NL_NL | marke | Boeren regelen samen hun marke.
 MORFOLOGIK_RULE_NL_NL | marke | In Overijssel deelden boeren eeuwenlang de woeste gronden: heide, bos en weide. Vanaf de dertiende eeuw organiseerden ze zich in een marke. Elke boerderij had e
 MORFOLOGIK_RULE_NL_NL | marke | Wat gaven de grenzen van een marke aan?
 MORFOLOGIK_RULE_NL_NL | markestenen | Met markestenen
+MORFOLOGIK_RULE_NL_NL | mattenmakerij | Aan het eind van de achttiende eeuw was er veel armoede in Hoogeveen, en de kerk kon de zorg voor de armen niet meer betalen. Plannen voor een armenwerkhuis lie
 MORFOLOGIK_RULE_NL_NL | mennisten | Canon van de Zaanstreek: Wederdopers, mennisten en doopsgezinden
 MORFOLOGIK_RULE_NL_NL | mennisten | De mennisten zijn naar mij genoemd.
 MORFOLOGIK_RULE_NL_NL | mennisten | Drie zinnen over het venster Wederdopers, mennisten en doopsgezinden. Eén zin klopt niet.
@@ -1906,6 +1964,8 @@ MORFOLOGIK_RULE_NL_NL | say | Canon van Alkmaar: Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | say | Drie zinnen over het venster Say cheese, say Alkmaar. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | say | Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | schelpkalkfabriek | Al in het begin van de achttiende eeuw waren er visrokerijen in Huizen. Ze groeiden uit tot bokkinghangen langs de Havenstraat. De eigenaren heetten hangebazen,
+MORFOLOGIK_RULE_NL_NL | schulte | Hoogeveen was eeuwenlang verdeeld: er was Echtens-Hoogeveen, Zuidwoldiger-Hoogeveen en een deel dat bij Pesse hoorde, elk met een eigen bestuurder, een schulte.
+MORFOLOGIK_RULE_NL_NL | schulten | Hoogeveen was eeuwenlang verdeeld: er was Echtens-Hoogeveen, Zuidwoldiger-Hoogeveen en een deel dat bij Pesse hoorde, elk met een eigen bestuurder, een schulte.
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | snelspoel | Ik leerde wevers werken met de snelspoel.
 MORFOLOGIK_RULE_NL_NL | snelspoel | In 1832 kwam de Engelsman Thomas Ainsworth naar Twente. Hij overtuigde een handelsmaatschappij om te investeren in het weven met de snelspoel, een uitvinding wa
@@ -2022,6 +2082,9 @@ NL_MULTITOKEN_SPELLING_TWO | SC Cambuur | SC Cambuur heeft hun hert in het logo.
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Canon van de stad Utrecht: Industrie langs de Vaartse Rijn
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Drie zinnen over het venster Industrie langs de Vaartse Rijn. Eén zin klopt niet.
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Industrie langs de Vaartse Rijn
+NL_SIMPLE_REPLACE_ACCOORD | Accoord | Accoord over de Heerlijkheid Echtens-Hoogeveen
+NL_SIMPLE_REPLACE_ACCOORD | Accoord | Canon van Hoogeveen: Accoord over de Heerlijkheid Echtens-Hoogeveen
+NL_SIMPLE_REPLACE_ACCOORD | Accoord | Drie zinnen over het venster Accoord over de Heerlijkheid Echtens-Hoogeveen. Eén zin klopt niet.
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Anna Maria van Schurman
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Anna Maria van Schurman studeert als eerste vrouw (1638).
 NL_SIMPLE_REPLACE_ANNA_MARIA | Anna Maria | Anna Maria van Schurman studeert als eerste vrouw (1638). Typ de naam of het nummer van het tijdvak.
