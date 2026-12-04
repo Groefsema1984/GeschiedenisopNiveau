@@ -57,6 +57,9 @@ MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: a
 MORFOLOGIK_RULE_NL_NL | Academia | Canon van Groningen: De Academia Groningana
 MORFOLOGIK_RULE_NL_NL | Academia | De Academia Groningana
 MORFOLOGIK_RULE_NL_NL | Academia | Drie zinnen over het venster De Academia Groningana. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Adalbert | Drie zinnen over het venster Willibrord en Adalbert brengen het christendom. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Adalbert | Onderwijscanon van Kennemerland: Willibrord en Adalbert brengen het christendom
+MORFOLOGIK_RULE_NL_NL | Adalbert | Willibrord en Adalbert brengen het christendom
 MORFOLOGIK_RULE_NL_NL | Adelbert | Rond 690 versloeg de Frankische vorst Pepijn de Friese koning Radboud. Na de dood van Radboud in 719 kregen de Franken hier definitief de macht. De monnik Willi
 MORFOLOGIK_RULE_NL_NL | Adelbert | Waar stierf Adelbert?
 MORFOLOGIK_RULE_NL_NL | Adelbert | Willibrord werd in 695 in Rome bisschop van de Friezen. Rond 720 trok hij door Kennemerland. Volgens een legende ontstond er bij Heiloo een bron, waar hij een h
@@ -195,6 +198,8 @@ MORFOLOGIK_RULE_NL_NL | Cronyk | Hoe heette de schrijver van de Nieuwe Cronyk va
 MORFOLOGIK_RULE_NL_NL | Cronyk | Mattheus Smallegange uit Goes begon in 1682 aan een groot boek over de geschiedenis van Zeeland: de Nieuwe Cronyk van Zeeland. In 1696 was het klaar. Maar stede
 MORFOLOGIK_RULE_NL_NL | Cuyck | Pieter van Cuyck
 MORFOLOGIK_RULE_NL_NL | Cuyck | Rond 12 voor Christus kwamen de Romeinen tot aan de grote rivieren. Hun grens lag bij Katwijk. In het jaar 28 kwamen de Friezen in opstand en vielen ze het Rome
+MORFOLOGIK_RULE_NL_NL | Damiate | Over welk venster uit de Canon van Haarlem gaat dit? Damiate ligt in Egypte.
+MORFOLOGIK_RULE_NL_NL | Damiate | Volgens een oude legende vochten Haarlemmers in 1219 onder graaf Willem I mee bij de kruistocht naar Damiate in Egypte. Ze zouden klokjes als buit hebben meegen
 MORFOLOGIK_RULE_NL_NL | Demka | Canon van de stad Utrecht: Demka
 MORFOLOGIK_RULE_NL_NL | Demka | Drie zinnen over het venster Demka. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Demka | Fabrieken als Demka en Werkspoor zochten werknemers in het buitenland.
@@ -222,6 +227,7 @@ MORFOLOGIK_RULE_NL_NL | Drakestein | Bosch van Drakestein, via zijn testament
 MORFOLOGIK_RULE_NL_NL | Drentsche | Tussen 1769 en 1780 werd de Drentsche Hoofdvaart gegraven, van Assen naar Meppel. Eerder was al de Hoogeveensche Vaart aangelegd. Over de vaarten ging turf, maa
 MORFOLOGIK_RULE_NL_NL | Drienerlo | Ik lig op landgoed Drienerlo.
 MORFOLOGIK_RULE_NL_NL | Drienerlo | In 1961 kreeg Enschede een technische hogeschool. Op landgoed Drienerlo, tussen Hengelo en Enschede, kwam een campus: studenten konden er wonen en studeren. In 
+MORFOLOGIK_RULE_NL_NL | Droste-verpakking | In 1839 opende de eerste spoorlijn van Nederland, tussen Amsterdam en Haarlem. Het eerste station lag bij de Amsterdamse Poort, maar in 1842 kwam het op de plek
 MORFOLOGIK_RULE_NL_NL | Drostenhuis | Op 14 juli 1858 richtten vijf juristen uit het provinciebestuur de Vereeniging tot beoefening van Overijsselsch Regt en Geschiedenis op: de VORG. Ze wilden de g
 MORFOLOGIK_RULE_NL_NL | Eburonen | De Eburonen
 MORFOLOGIK_RULE_NL_NL | Eburonen | Een schat met munten van de Eburonen (50 voor Christus).
@@ -396,8 +402,19 @@ MORFOLOGIK_RULE_NL_NL | Gysbert | In welke stad werd Gysbert Japix geboren?
 MORFOLOGIK_RULE_NL_NL | Gysbert | In welke taal schreef Gysbert Japix zijn gedichten?
 MORFOLOGIK_RULE_NL_NL | Haandrik | Al in 1830 waren er plannen voor een kanaal door Overijssel. In 1850 werd een maatschappij opgericht om het aan te leggen. Vanaf 1851 groeven arbeiders vanuit Z
 MORFOLOGIK_RULE_NL_NL | Haarlemsche | Op 1 maart 1888 werd op de Leidsevaart tussen Haarlem en Leiden de eerste internationale schaatswedstrijd voor amateurs gereden. De 21-jarige Klaas Pander uit H
+MORFOLOGIK_RULE_NL_NL | Haarlemsche | Voetbal kwam in de negentiende eeuw uit Engeland. In 1879 richtte de veertienjarige Pim Mulier in Haarlem de Haarlemsche Football Club op, de eerste voetbalclub
+MORFOLOGIK_RULE_NL_NL | Haarlemsche | Volgens een Haarlems verhaal ontdekte Laurens Janszoon Coster rond 1440 dat je met losse letters kunt drukken: een letter van beukenschors liet een afdruk achte
+MORFOLOGIK_RULE_NL_NL | Haerlem | Canon van Haarlem: Haerlem of Hairlem, of deftig Harlemum
+MORFOLOGIK_RULE_NL_NL | Haerlem | Drie zinnen over het venster Haerlem of Hairlem, of deftig Harlemum. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Haerlem | Haerlem of Hairlem, of deftig Harlemum
 MORFOLOGIK_RULE_NL_NL | Haersolte | In 1653 benoemde de provincie Rutger van Haersolte tot drost van Twente. Niet iedereen was het daarmee eens. Het bestuur, de Staten, viel uiteen in twee groepen
+MORFOLOGIK_RULE_NL_NL | Hairlem | Canon van Haarlem: Haerlem of Hairlem, of deftig Harlemum
+MORFOLOGIK_RULE_NL_NL | Hairlem | Drie zinnen over het venster Haerlem of Hairlem, of deftig Harlemum. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Hairlem | Haerlem of Hairlem, of deftig Harlemum
 MORFOLOGIK_RULE_NL_NL | Haithabu | Tussen ongeveer 450 en 900 waren Friese kooplieden de belangrijkste handelaren van Noordwest-Europa. Hun grote handelsplaats was Dorestad, bij het huidige Wijk 
+MORFOLOGIK_RULE_NL_NL | Harlemum | Canon van Haarlem: Haerlem of Hairlem, of deftig Harlemum
+MORFOLOGIK_RULE_NL_NL | Harlemum | Drie zinnen over het venster Haerlem of Hairlem, of deftig Harlemum. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Harlemum | Haerlem of Hairlem, of deftig Harlemum
 MORFOLOGIK_RULE_NL_NL | Hasenberg | Ik ben ontstaan uit een paar oude huizen, zoals huis Hasenberg.
 MORFOLOGIK_RULE_NL_NL | Hasenberg | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
 MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno riepen de onafhankelijkheid van Indonesië uit
@@ -616,6 +633,11 @@ MORFOLOGIK_RULE_NL_NL | Nellefabriek | Van Nellefabriek
 MORFOLOGIK_RULE_NL_NL | Niewindt | Bisschop Niewindt
 MORFOLOGIK_RULE_NL_NL | Niewindt | Na 1634 kwamen er overal op het eiland plantages. Daar woonden tot slaaf gemaakten in kleine huisjes van leem en maïsstengels. Na de afschaffing van de slaverni
 MORFOLOGIK_RULE_NL_NL | Nole | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
+MORFOLOGIK_RULE_NL_NL | Noon | De Haarlemse Noon (1578).
+MORFOLOGIK_RULE_NL_NL | Noon | De Haarlemse Noon (1578). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Noon | De Haarlemse Noon.
+MORFOLOGIK_RULE_NL_NL | Noon | Haarlemse Noon
+MORFOLOGIK_RULE_NL_NL | Noon | Na het vertrek van de Spanjaarden mochten katholieken en protestanten in Haarlem een paar jaar naast elkaar hun geloof beleven. Maar in 1578, op Sacramentsdag, 
 MORFOLOGIK_RULE_NL_NL | Noorderkade | In de twintigste eeuw verschoof het winkelhart van Alkmaar van de oostkant naar de westkant van de stad. Rond 1904 begonnen er familiebedrijven die later groot 
 MORFOLOGIK_RULE_NL_NL | Noordervaart | Na 1600 investeerden rijke Alkmaarders in droogmakerijen: de Zijpe, de Wieringerwaard en de Beemster. Daarna volgden de Heerhugowaard (1631) en de Schermer (163
 MORFOLOGIK_RULE_NL_NL | Noordkop | Bollen in de Noordkop (1911).
@@ -724,6 +746,7 @@ MORFOLOGIK_RULE_NL_NL | Noordkoppers | Drie zinnen over het venster Noordkoppers
 MORFOLOGIK_RULE_NL_NL | Noordkoppers | Noordkoppers en Romeinen
 MORFOLOGIK_RULE_NL_NL | Noordkoppers | Onderwijscanon van de Noordkop: Noordkoppers en Romeinen
 MORFOLOGIK_RULE_NL_NL | Northumbria | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
+MORFOLOGIK_RULE_NL_NL | Obscura | Na de onrustige Franse tijd wilden veel mensen vooral rust en welvaart, maar er was ook zin in vooruitgang. Twee Haarlemmers zijn daar een symbool van. Nicolaas
 MORFOLOGIK_RULE_NL_NL | Oegeklooster | Titus Brandsma werd in 1881 geboren in Oegeklooster bij Bolsward. Hij werd karmeliet en in 1905 priester. Later werd hij hoogleraar in Nijmegen. Hij zette zich 
 MORFOLOGIK_RULE_NL_NL | Oera | Drie zinnen over het venster Het Oera Linda-boek. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Oera | Fryske Kanon: Het Oera Linda-boek
@@ -744,6 +767,7 @@ MORFOLOGIK_RULE_NL_NL | Oonze | Wie schreef het gedicht Oonze eigen sproake?
 MORFOLOGIK_RULE_NL_NL | Oonze | ‘Oonze eigen sproake’
 MORFOLOGIK_RULE_NL_NL | Oostpolder | De Oostpolder bij Anna Paulowna
 MORFOLOGIK_RULE_NL_NL | Oostpolder | In de nacht van 13 op 14 januari 1916 raasde een zware noordwesterstorm over de Zuiderzee. Op veel plaatsen braken de dijken door. In de Noordkop brak de dijk t
+MORFOLOGIK_RULE_NL_NL | Opregte | Volgens een Haarlems verhaal ontdekte Laurens Janszoon Coster rond 1440 dat je met losse letters kunt drukken: een letter van beukenschors liet een afdruk achte
 MORFOLOGIK_RULE_NL_NL | Otrobanda | Arbeiders van een bedrijf dat voor Shell werkte, kregen minder loon dan Shell-arbeiders voor hetzelfde werk. Op 30 mei 1969 liepen ongeveer 5000 stakers in een 
 MORFOLOGIK_RULE_NL_NL | Otrobanda | De WIC begon in 1635 met Fort Amsterdam bij de Sint Annabaai. Daaromheen groeide het stadje Willemstad, dat aan drie kanten een stadsmuur kreeg. Rond 1700 werd 
 MORFOLOGIK_RULE_NL_NL | Otrobanda | Het carnaval wordt in 1872 voor het eerst op papier genoemd. In 1945 trokken werknemers van de raffinaderij voor het eerst met steelbandmuziek door de straten. 
@@ -910,6 +934,7 @@ MORFOLOGIK_RULE_NL_NL | Settela | Settela was een meisje van de Sinti uit Buchte
 MORFOLOGIK_RULE_NL_NL | Settela | Uit welk dorp kwam Settela Steinbach?
 MORFOLOGIK_RULE_NL_NL | Shell-arbeiders | Arbeiders van een bedrijf dat voor Shell werkte, kregen minder loon dan Shell-arbeiders voor hetzelfde werk. Op 30 mei 1969 liepen ongeveer 5000 stakers in een 
 MORFOLOGIK_RULE_NL_NL | Shell-raffinaderij | Door de Shell-raffinaderij kwamen er veel nieuwe mensen naar Curaçao. Arbeiders kwamen van de andere Antilliaanse eilanden, uit Suriname, Venezuela, Colombia, a
+MORFOLOGIK_RULE_NL_NL | Simonsdochter | Toen Holland in opstand kwam tegen koning Filips II, belegerden de Spanjaarden Haarlem van december 1572 tot juli 1573. De stad gaf zich uiteindelijk over door 
 MORFOLOGIK_RULE_NL_NL | Slavernijverzet | Canon van Curaçao: Slavernijverzet
 MORFOLOGIK_RULE_NL_NL | Slavernijverzet | Drie zinnen over het venster Slavernijverzet. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Sloedam | Over de Sloedam
@@ -946,6 +971,10 @@ MORFOLOGIK_RULE_NL_NL | Swifterbantcultuur | Canon van Flevoland: Swifterbantcul
 MORFOLOGIK_RULE_NL_NL | Swifterbantcultuur | Ongeveer 6000 jaar geleden woonden er al mensen in het gebied waar nu Flevoland ligt. Toen het land werd drooggelegd, vonden archeologen bij Swifterbant hun res
 MORFOLOGIK_RULE_NL_NL | Swinderen | In 1801 kwam er een schoolwet met schoolopzieners die de scholen controleerden. In Groningen waren er vernieuwers: Theodorus van Swinderen bedacht nieuwe lesmet
 MORFOLOGIK_RULE_NL_NL | Teltsjes | Joast Hiddes Halbertsma werd in 1789 in Grou geboren. Hij was dominee en zette zich in voor de Friese taal en cultuur. In 1822 gaven hij en zijn broers een boek
+MORFOLOGIK_RULE_NL_NL | Teyler | In de achttiende eeuw ging het minder goed met Haarlem: de handel trok weg en er was werkloosheid. Toch waren er nog rijke burgers. Pieter Teyler van der Hulst 
+MORFOLOGIK_RULE_NL_NL | Teyler | Over welk venster uit de Canon van Haarlem gaat dit? Teyler was een rijke koopman in laken en zijde.
+MORFOLOGIK_RULE_NL_NL | Teyler | Pieter Teyler van der Hulst
+MORFOLOGIK_RULE_NL_NL | Teyler | Wat liet Teyler bouwen voor arme, oude mensen?
 MORFOLOGIK_RULE_NL_NL | Thabor | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tijdflits · 2 minutenEeuwen, tijdvakken en bronnen, vlot en foutloos 3›
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tip: doe de Tijdflits aan het begin van de les. Een tijdlijn in je hoofd helpt je bij elk nieuw onderwerp.
@@ -1080,8 +1109,14 @@ MORFOLOGIK_RULE_NL_NL | Zeeuwsch | Drie zinnen over het venster Zeeuwsch Genoots
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | In 1769 werd in Vlissingen het Zeeuwsch Genootschap der Wetenschappen opgericht. De leden wilden samen kennis verzamelen en delen, zoals dat in de tijd van de V
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | Zeeuwsch Genootschap der Wetenschappen
 MORFOLOGIK_RULE_NL_NL | Zesmannen | Roermond kreeg in 1232 stadsrechten. De belangrijke papieren van de stad lagen in een stadskist met drie sloten. Elk slot had een eigen sleutel. Eén was voor he
+MORFOLOGIK_RULE_NL_NL | Zocher | Beets en Zocher
+MORFOLOGIK_RULE_NL_NL | Zocher | Canon van Haarlem: Beets en Zocher
+MORFOLOGIK_RULE_NL_NL | Zocher | Drie zinnen over het venster Beets en Zocher. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zocher | Hoe heet het park dat Zocher langs de singel in Utrecht ontwierp?
+MORFOLOGIK_RULE_NL_NL | Zocher | Na de onrustige Franse tijd wilden veel mensen vooral rust en welvaart, maar er was ook zin in vooruitgang. Twee Haarlemmers zijn daar een symbool van. Nicolaas
+MORFOLOGIK_RULE_NL_NL | Zocher | Wat deed Zocher?
 MORFOLOGIK_RULE_NL_NL | Zocher | Zocher ontwierp een park langs mij.
+MORFOLOGIK_RULE_NL_NL | Zocher | Zocher ontwierp parken en tuinen.
 MORFOLOGIK_RULE_NL_NL | Zocherpark | Na de aanleg van de waterlinie waren de middeleeuwse muren en bastions van Utrecht niet meer nodig. Burgemeester Van Asch van Wijk wilde de stad vernieuwen. Lan
 MORFOLOGIK_RULE_NL_NL | Zoutzieden | De Zeeuwse Canon: Zoutzieden bij Zierikzee
 MORFOLOGIK_RULE_NL_NL | Zoutzieden | Drie zinnen over het venster Zoutzieden bij Zierikzee. Eén zin klopt niet.
