@@ -64,6 +64,7 @@ MORFOLOGIK_RULE_NL_NL | -kerke | De parochie van ’s-Heer Arendskerke ontstond 
 MORFOLOGIK_RULE_NL_NL | -lijk | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -lijk | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -s | Meervoud op -s na een lange klinker aan het eind: auto's, pyjama's (met apostrof). Na een stomme e geen apostrof: tafels.
+MORFOLOGIK_RULE_NL_NL | Aardjesberg | In het Gooi en de Vechtstreek zijn sporen gevonden van neanderthalers van ongeveer 120.000 jaar geleden, vooral vuurstenen werktuigen. Bekende vindplaatsen zijn
 MORFOLOGIK_RULE_NL_NL | Academia | Canon van Groningen: De Academia Groningana
 MORFOLOGIK_RULE_NL_NL | Academia | De Academia Groningana
 MORFOLOGIK_RULE_NL_NL | Academia | Drie zinnen over het venster De Academia Groningana. Eén zin klopt niet.
@@ -239,6 +240,8 @@ MORFOLOGIK_RULE_NL_NL | Coopstad | Nederlandse schepen vervoerden ongeveer zesho
 MORFOLOGIK_RULE_NL_NL | Coriovallum | Heerlen heette in de Romeinse tijd Coriovallum. Tussen 63 en 73 na Christus bouwden de Romeinen er een badhuis voor soldaten en burgers. Je kon er baden in koud
 MORFOLOGIK_RULE_NL_NL | Coriovallum | Over welk venster uit De Nieuwe Canon van Limburg gaat dit? Ik werd gebouwd voor soldaten en burgers van Coriovallum.
 MORFOLOGIK_RULE_NL_NL | Corneliszoon | Na de Opstand groeide Amsterdam snel en was er veel hout nodig. Boomstammen werden nog met de hand verzaagd. In 1594 bouwde Cornelis Corneliszoon van Uitgeest e
+MORFOLOGIK_RULE_NL_NL | Corversbos | In het Gooi en de Vechtstreek zijn sporen gevonden van neanderthalers van ongeveer 120.000 jaar geleden, vooral vuurstenen werktuigen. Bekende vindplaatsen zijn
+MORFOLOGIK_RULE_NL_NL | Corversbos | In mei 1940 bezette Duitsland Nederland. Rond april 1942 verhuisde generaal Christiansen met zijn staf naar Hilversum. Hilversum lag gunstig, had een vliegveld 
 MORFOLOGIK_RULE_NL_NL | Cronyk | De Cronyk van Zeeland
 MORFOLOGIK_RULE_NL_NL | Cronyk | De Zeeuwse Canon: De Cronyk van Zeeland
 MORFOLOGIK_RULE_NL_NL | Cronyk | Drie zinnen over het venster De Cronyk van Zeeland. Eén zin klopt niet.
@@ -332,6 +335,7 @@ MORFOLOGIK_RULE_NL_NL | Engelmunduskerk | Wanneer werd de nieuwe Engelmunduskerk
 MORFOLOGIK_RULE_NL_NL | Enith | Curaçao heeft veel bekende sporters voortgebracht. Ergilio Hato was een beroemde voetbalkeeper. Zwemster Enith Brigitha won in 1976 twee bronzen medailles op de
 MORFOLOGIK_RULE_NL_NL | Enith | Wat won Enith Brigitha in 1976?
 MORFOLOGIK_RULE_NL_NL | Enric | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
+MORFOLOGIK_RULE_NL_NL | Erfgooierswet | In de middeleeuwen lagen er in het Gooi gronden die niet verdeeld waren: de meent. Boeren mochten daar hun vee laten grazen en hout of plaggen halen. In de tien
 MORFOLOGIK_RULE_NL_NL | Ergilio | Curaçao heeft veel bekende sporters voortgebracht. Ergilio Hato was een beroemde voetbalkeeper. Zwemster Enith Brigitha won in 1976 twee bronzen medailles op de
 MORFOLOGIK_RULE_NL_NL | Ergilio | Ergilio Hato
 MORFOLOGIK_RULE_NL_NL | Ermgard | De eerste graaf die zich ‘van Gelre’ noemde, was Gerard de Lange. Hij overleed in 1129. Volgens een oude kroniek kwam zijn familie uit Vlaanderen. In de twaalfd
@@ -472,6 +476,7 @@ MORFOLOGIK_RULE_NL_NL | Gisbertus | In 1634 richtte het stadsbestuur een Illustr
 MORFOLOGIK_RULE_NL_NL | Godebald | Bisschop Godebald wilde de Kromme Rijn afdammen. De kooplieden waren boos, want die rivier was hun handelsroute. Daarom liet de bisschop een nieuw kanaal graven
 MORFOLOGIK_RULE_NL_NL | Goejanverwellesluis | Na 1780 kwamen veel mensen in verzet tegen het bestuur. De patriotten wilden meer invloed voor de burgers. De prinsgezinden steunden de stadhouder. In 1787 werd
 MORFOLOGIK_RULE_NL_NL | Goltzius | Hier werkten schilders als Goltzius.
+MORFOLOGIK_RULE_NL_NL | Gooisch | In de middeleeuwen lagen er in het Gooi gronden die niet verdeeld waren: de meent. Boeren mochten daar hun vee laten grazen en hout of plaggen halen. In de tien
 MORFOLOGIK_RULE_NL_NL | Gorecht | In 1615 werd besloten de stad Groningen flink uit te breiden, vooral naar het noorden en oosten. De stad werd bijna twee keer zo groot. Er kwamen nieuwe vesting
 MORFOLOGIK_RULE_NL_NL | Grollo | Drie zinnen over het venster Groeten uit Grollo. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Grollo | Groeten uit Grollo
@@ -805,6 +810,7 @@ MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij 
 MORFOLOGIK_RULE_NL_NL | Nederlandsche | De Nederlandsche Stoomboot Maatschappij wordt opgericht.
 MORFOLOGIK_RULE_NL_NL | Nederlandsche | Koning Willem I wilde dat Nederland stoomschepen kreeg. De Duitse marineofficier Gerhard Moritz Roentgen richtte in 1823 met anderen de Nederlandsche Stoomboot 
 MORFOLOGIK_RULE_NL_NL | Nederlandsche | Mohammad Hatta werd in 1902 geboren in Nederlands-Indië. Hij kwam naar Rotterdam om te studeren aan de Nederlandsche Handels-Hoogeschool, de voorloper van de Er
+MORFOLOGIK_RULE_NL_NL | Nederlandsche | Op 21 juli 1923 kwam de eerste radio-uitzending uit Hilversum, van de Nederlandsche Seintoestellen Fabriek. Er kwamen omroepen, zoals de KRO, de NCRV, de VARA e
 MORFOLOGIK_RULE_NL_NL | Nehalennia | In de Romeinse tijd voeren schippers vanuit Zeeland met koopwaar naar Engeland. Voor een veilige reis vroegen ze hulp aan de godin Nehalennia. Als de reis goed 
 MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia (200).
 MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia (200). Typ de naam of het nummer van het tijdvak.
@@ -1277,6 +1283,9 @@ MORFOLOGIK_RULE_NL_NL | Werenfried | Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | West-blok | De grens die Europa na 1945 verdeelde in een Oost- en een West-blok.
 MORFOLOGIK_RULE_NL_NL | Westbroekplas | Bij het graven van de Westbroekplas in 1990 vond stadsarcheoloog Wim Bosman na weken zoeken een pijlpunt, potscherven en ploegsporen van een akker. De vondsten 
 MORFOLOGIK_RULE_NL_NL | Westeinderplassen | In de Gouden Eeuw was hout schaars en was turf de belangrijkste brandstof. In de zomer voeren elke dag tientallen turfschepen naar Amsterdam. In Amstelland lag 
+MORFOLOGIK_RULE_NL_NL | Westerheide | In het Gooi en de Vechtstreek zijn sporen gevonden van neanderthalers van ongeveer 120.000 jaar geleden, vooral vuurstenen werktuigen. Bekende vindplaatsen zijn
+MORFOLOGIK_RULE_NL_NL | Westerheide | Op de Westerheide
+MORFOLOGIK_RULE_NL_NL | Westerheide | Op de Westerheide lag een van de grootste urnenvelden van Nederland.
 MORFOLOGIK_RULE_NL_NL | Westfries | Al sinds de strijd tegen de graven van Holland zijn West-Friezen trots op hun vrijheid. Rond 1850 kregen mensen meer oog voor wat typisch West-Fries was, juist 
 MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap (1924).
 MORFOLOGIK_RULE_NL_NL | Westfries | Het Westfries Genootschap (1924). Typ de naam of het nummer van het tijdvak.
