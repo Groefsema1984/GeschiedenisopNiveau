@@ -93,6 +93,9 @@ MORFOLOGIK_RULE_NL_NL | Alkmaarsche | Hoofdredacteur van de Alkmaarsche Courant
 MORFOLOGIK_RULE_NL_NL | Allecmere | Over welk venster uit de Canon van Alkmaar gaat dit? In oude teksten heette ik Allecmere.
 MORFOLOGIK_RULE_NL_NL | Allecmere | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
 MORFOLOGIK_RULE_NL_NL | Almaere | Van Almaere naar Zuiderzee
+MORFOLOGIK_RULE_NL_NL | Almère | De eerste nieuwkomers in Huizen waren Molukkers, oud-soldaten van het Nederlandse leger in Indië. In 1951 kwamen ze met hun gezinnen in Kamp Almère. Ze zouden e
+MORFOLOGIK_RULE_NL_NL | Almère | Kamp Almère
+MORFOLOGIK_RULE_NL_NL | Almère | Over welk venster uit de Canon van Huizen gaat dit? In 1951 kwamen Molukse gezinnen naar Kamp Almère.
 MORFOLOGIK_RULE_NL_NL | Amelberga | Hoe vaak wordt de schrijn van Amelberga rondgedragen?
 MORFOLOGIK_RULE_NL_NL | Amelberga | In 714 schonken Pepijn II en zijn vrouw Plectrudis een landgoed bij Susteren aan de monnik Willibrord. Daar kwamen een kerk en een klooster. Het is de eerste ab
 MORFOLOGIK_RULE_NL_NL | Amelberga | Later woonden hier vrouwen, zoals abdis Amelberga.
@@ -186,6 +189,7 @@ MORFOLOGIK_RULE_NL_NL | Bible | De Bible Belt
 MORFOLOGIK_RULE_NL_NL | Bible | De Gelderse canon: De Bible Belt
 MORFOLOGIK_RULE_NL_NL | Bible | Drie zinnen over het venster De Bible Belt. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Bible | Hoe heet de Bible Belt in het Nederlands?
+MORFOLOGIK_RULE_NL_NL | Bikbergerbos | Het landschap van het Gooi is gevormd door wind, water en ijs, maar ook door mensen. De erfgooiers maakten akkers en weiden. Door het afsteken van plaggen ontst
 MORFOLOGIK_RULE_NL_NL | Bildts | Het Fries ontstond in de vroege middeleeuwen. In de late middeleeuwen schreven Friezen hun wetten en brieven in het Oudfries. In de zestiende eeuw werd er bijna
 MORFOLOGIK_RULE_NL_NL | Blekersvaart | Aan het eind van de zestiende eeuw kwam de eerste blekerij aan de Blekersvaart. Na 1585 kwamen veel Vlaamse ondernemers naar Haarlem, en het bleken van linnen g
 MORFOLOGIK_RULE_NL_NL | Blekersvaart | Adriaan Pauw werd op zijn 25e pensionaris van Amsterdam, een belangrijke bestuurder. In 1620 kocht hij de heerlijkheid Heemstede met het slot. Hij liet een pold
@@ -340,6 +344,7 @@ MORFOLOGIK_RULE_NL_NL | Enith | Curaçao heeft veel bekende sporters voortgebrac
 MORFOLOGIK_RULE_NL_NL | Enith | Wat won Enith Brigitha in 1976?
 MORFOLOGIK_RULE_NL_NL | Enric | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
 MORFOLOGIK_RULE_NL_NL | Erfgooierswet | In de middeleeuwen lagen er in het Gooi gronden die niet verdeeld waren: de meent. Boeren mochten daar hun vee laten grazen en hout of plaggen halen. In de tien
+MORFOLOGIK_RULE_NL_NL | Erfgooierswet | Tot ver in de achttiende eeuw was landbouw het belangrijkste werk in Huizen. Boeren teelden rogge en boekweit op de Huizer Eng en lieten hun vee grazen op de me
 MORFOLOGIK_RULE_NL_NL | Ergilio | Curaçao heeft veel bekende sporters voortgebracht. Ergilio Hato was een beroemde voetbalkeeper. Zwemster Enith Brigitha won in 1976 twee bronzen medailles op de
 MORFOLOGIK_RULE_NL_NL | Ergilio | Ergilio Hato
 MORFOLOGIK_RULE_NL_NL | Ermgard | De eerste graaf die zich ‘van Gelre’ noemde, was Gerard de Lange. Hij overleed in 1129. Volgens een oude kroniek kwam zijn familie uit Vlaanderen. In de twaalfd
@@ -481,6 +486,14 @@ MORFOLOGIK_RULE_NL_NL | Godebald | Bisschop Godebald wilde de Kromme Rijn afdamm
 MORFOLOGIK_RULE_NL_NL | Goejanverwellesluis | Na 1780 kwamen veel mensen in verzet tegen het bestuur. De patriotten wilden meer invloed voor de burgers. De prinsgezinden steunden de stadhouder. In 1787 werd
 MORFOLOGIK_RULE_NL_NL | Goltzius | Hier werkten schilders als Goltzius.
 MORFOLOGIK_RULE_NL_NL | Gooisch | In de middeleeuwen lagen er in het Gooi gronden die niet verdeeld waren: de meent. Boeren mochten daar hun vee laten grazen en hout of plaggen halen. In de tien
+MORFOLOGIK_RULE_NL_NL | Gooische | Canon van Huizen: De Gooische moordenaar
+MORFOLOGIK_RULE_NL_NL | Gooische | De Gooische moordenaar
+MORFOLOGIK_RULE_NL_NL | Gooische | Drie zinnen over het venster De Gooische moordenaar. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Gooische | Gooische moordenaar
+MORFOLOGIK_RULE_NL_NL | Gooische | Over welk venster uit de Canon van Huizen gaat dit? In 1880 werd de Gooische Stoomtram opgericht.
+MORFOLOGIK_RULE_NL_NL | Gooische | Voordat er treinen kwamen, kon je alleen met een postkoets, een trekschuit of een vrachtschip reizen. In 1874 kwam de spoorlijn van Amsterdam naar Amersfoort. I
+MORFOLOGIK_RULE_NL_NL | Gooische | Waarom heette de tram de Gooische moordenaar?
+MORFOLOGIK_RULE_NL_NL | Gooische | Welke bijnaam kreeg de Gooische Stoomtram?
 MORFOLOGIK_RULE_NL_NL | Gorecht | In 1615 werd besloten de stad Groningen flink uit te breiden, vooral naar het noorden en oosten. De stad werd bijna twee keer zo groot. Er kwamen nieuwe vesting
 MORFOLOGIK_RULE_NL_NL | Grollo | Drie zinnen over het venster Groeten uit Grollo. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Grollo | Groeten uit Grollo
@@ -574,6 +587,9 @@ MORFOLOGIK_RULE_NL_NL | Houttil | Op welke oude dijk liggen de Langestraat en de
 MORFOLOGIK_RULE_NL_NL | Houttil | Rond 925 had de abdij van Egmond al twee boerderijen in Allecmere, de oude naam van Alkmaar. De plek lag op een zandrug tussen veen en water, en dat was gevaarl
 MORFOLOGIK_RULE_NL_NL | Houttil | Waarom liggen de Langestraat en de Houttil hoger dan de straten eromheen?
 MORFOLOGIK_RULE_NL_NL | Huigsloterdijk | In 1920 ploegde boer Krijger zijn land aan de Huigsloterdijk in de Haarlemmermeer. Daarbij vond hij 12.389 Romeinse munten, de meeste van brons en een paar van 
+MORFOLOGIK_RULE_NL_NL | Huizerhoef | Het landschap van het Gooi is gevormd door wind, water en ijs, maar ook door mensen. De erfgooiers maakten akkers en weiden. Door het afsteken van plaggen ontst
+MORFOLOGIK_RULE_NL_NL | Huizerhoef | Welke vogels broeden op het eiland Huizerhoef?
+MORFOLOGIK_RULE_NL_NL | Huizermaat | Na de oorlog was er een groot tekort aan woningen. In 1965 besloot Huizen het grasland van de Oostermeent te bebouwen. De eerste wijken waren de Zenderwijk, Bov
 MORFOLOGIK_RULE_NL_NL | Illustre | Ik werd hoogleraar aan de Illustre School van Rotterdam.
 MORFOLOGIK_RULE_NL_NL | Illustre | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 MORFOLOGIK_RULE_NL_NL | Illustre | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
@@ -603,6 +619,7 @@ MORFOLOGIK_RULE_NL_NL | Johannapolder | Halverwege de jaren vijftig was de unive
 MORFOLOGIK_RULE_NL_NL | Jongfryske | Douwe Kalma werd in 1896 in Boksum geboren. In 1915 richtte hij de Jongfryske Mienskip op, een groep jonge Friezen die het Fries een moderne taal wilden maken. 
 MORFOLOGIK_RULE_NL_NL | Julianahal | Gerrit Rietveld werd in 1888 in Utrecht geboren en leerde het vak in de meubelmakerij van zijn vader. In 1918 ontwierp hij een leunstoel van latten, die hij lat
 MORFOLOGIK_RULE_NL_NL | Kalverpolder | Eind jaren zestig groeide de Zaanstreek snel, met nieuwe wijken verder van de Zaan. Volgens plannen uit 1966 en 1968 moesten ook groene polders worden bebouwd, 
+MORFOLOGIK_RULE_NL_NL | Keugat | Tussen 1970 en 1990 groeide Huizen van ongeveer 20.000 naar bijna 42.000 inwoners. Het aantal winkels groeide niet mee, en in het Oude Dorp dreigden leegstand e
 MORFOLOGIK_RULE_NL_NL | Keuredag | In 1242 gaf gravin Johanna van Constantinopel de Vier Ambachten een keur. Dat was een document met regels voor bestuur, rechtspraak en de dijken. De Vier Ambach
 MORFOLOGIK_RULE_NL_NL | Kiliaen | De handel overzee ging vooral vanuit Holland en Zeeland, maar ook Gelderland had pioniers. Jan van Riebeeck werd in 1619 in Culemborg geboren. De VOC stuurde he
 MORFOLOGIK_RULE_NL_NL | Kiliaen | Waar lag de kolonie van Kiliaen van Rensselaer?
@@ -692,6 +709,11 @@ MORFOLOGIK_RULE_NL_NL | Ludger | Waar werd Ludger in 805 bisschop?
 MORFOLOGIK_RULE_NL_NL | Ludger | Wat wilden Werenfried en Ludger?
 MORFOLOGIK_RULE_NL_NL | Ludger | Welke Duitse stad werd het bisdom van Ludger, waar ook de Achterhoek onder viel?
 MORFOLOGIK_RULE_NL_NL | Ludger | Werenfried en Ludger
+MORFOLOGIK_RULE_NL_NL | Lustigh | De kroniek van Lustigh (1713).
+MORFOLOGIK_RULE_NL_NL | Lustigh | De kroniek van Lustigh (1713). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Lustigh | De kroniek van Lustigh.
+MORFOLOGIK_RULE_NL_NL | Lustigh | Lambert Rijckszoon Lustigh leefde van ongeveer 1655 tot 1727. Hij was schepen, een soort rechter en bestuurder, en schreef een kroniek over het Gooi. Hij schree
+MORFOLOGIK_RULE_NL_NL | Lustigh | Over welk venster uit de Canon van Huizen gaat dit? Lustigh schreef een kroniek over het Gooi.
 MORFOLOGIK_RULE_NL_NL | Maas- | In 1906 erkende het stamboek voor koeien het Maas-, Rijn- en IJsselvee als apart ras: roodbonte koeien. Ze waren handig, omdat ze zowel melk als vlees gaven. Oo
 MORFOLOGIK_RULE_NL_NL | Maliebaanstation | In december 1843 reed de eerste trein van Amsterdam naar Utrecht. Daarna volgden lijnen naar Rotterdam, Den Bosch en Zwolle. Utrecht lag midden in het land en w
 MORFOLOGIK_RULE_NL_NL | Malorix | Aan het begin van onze jaartelling bouwden de Romeinen bij Velsen een fort aan het Oer-IJ: Castellum Flevum. De Friezen moesten belasting betalen in de vorm van
@@ -964,6 +986,11 @@ MORFOLOGIK_RULE_NL_NL | Oonze | Drie zinnen over het venster ‘Oonze eigen spro
 MORFOLOGIK_RULE_NL_NL | Oonze | In Overijssel spreken mensen Nedersaksisch, zoals Twents en Sallands. In de negentiende eeuw moest iedereen Nederlands leren, en op school was dialect verboden.
 MORFOLOGIK_RULE_NL_NL | Oonze | Wie schreef het gedicht Oonze eigen sproake?
 MORFOLOGIK_RULE_NL_NL | Oonze | ‘Oonze eigen sproake’
+MORFOLOGIK_RULE_NL_NL | Oostermeent | Door de spoorlijn van 1874 en de stoomtram van 1882 werd het Gooi populair bij mensen uit de stad. Ze wandelden over de heide. In Huizen kwam het toerisme pas i
+MORFOLOGIK_RULE_NL_NL | Oostermeent | Het landschap van het Gooi is gevormd door wind, water en ijs, maar ook door mensen. De erfgooiers maakten akkers en weiden. Door het afsteken van plaggen ontst
+MORFOLOGIK_RULE_NL_NL | Oostermeent | In de Oostermeent wonen oeverzwaluwen.
+MORFOLOGIK_RULE_NL_NL | Oostermeent | Na de oorlog was er een groot tekort aan woningen. In 1965 besloot Huizen het grasland van de Oostermeent te bebouwen. De eerste wijken waren de Zenderwijk, Bov
+MORFOLOGIK_RULE_NL_NL | Oostermeent | Over welk venster uit de Canon van Huizen gaat dit? In 1965 werd besloten de Oostermeent te bebouwen.
 MORFOLOGIK_RULE_NL_NL | Oostpolder | De Oostpolder bij Anna Paulowna
 MORFOLOGIK_RULE_NL_NL | Oostpolder | In de nacht van 13 op 14 januari 1916 raasde een zware noordwesterstorm over de Zuiderzee. Op veel plaatsen braken de dijken door. In de Noordkop brak de dijk t
 MORFOLOGIK_RULE_NL_NL | Opregte | Volgens een Haarlems verhaal ontdekte Laurens Janszoon Coster rond 1440 dat je met losse letters kunt drukken: een letter van beukenschors liet een afdruk achte
@@ -1024,6 +1051,7 @@ MORFOLOGIK_RULE_NL_NL | Picardt | Wie bouwden volgens Picardt de hunebedden?
 MORFOLOGIK_RULE_NL_NL | Pietermaai | De WIC begon in 1635 met Fort Amsterdam bij de Sint Annabaai. Daaromheen groeide het stadje Willemstad, dat aan drie kanten een stadsmuur kreeg. Rond 1700 werd 
 MORFOLOGIK_RULE_NL_NL | Pieterskerkhof | Hoe heet de kerk aan het Pieterskerkhof die bij het kerkenkruis hoort?
 MORFOLOGIK_RULE_NL_NL | Pithecanthropus | Eugène Dubois werd in 1858 in Eijsden geboren en ging in Roermond naar school. Hij werd arts, maar wilde vooral weten hoe de mens is ontstaan. Hij reisde naar J
+MORFOLOGIK_RULE_NL_NL | Plaveen | Het laatste grote bouwgebied van Huizen ligt langs de kust van het Gooimeer. In 1992 werd besloten daar te bouwen. Particulieren konden er een kavel kopen. Aan 
 MORFOLOGIK_RULE_NL_NL | Plechelmus | Ik ben genoemd naar Plechelmus.
 MORFOLOGIK_RULE_NL_NL | Plechelmus | In 954 begon bisschop Balderik in Oldenzaal een groep geestelijken, een kapittel. De resten van de heilige Plechelmus werden naar Oldenzaal gebracht. Voor 1150 
 MORFOLOGIK_RULE_NL_NL | Plechelmus | Naar de heilige Plechelmus
@@ -1031,6 +1059,8 @@ MORFOLOGIK_RULE_NL_NL | Plechelmusbasiliek | Canon van Overijssel: De Plechelmus
 MORFOLOGIK_RULE_NL_NL | Plechelmusbasiliek | De Plechelmusbasiliek
 MORFOLOGIK_RULE_NL_NL | Plechelmusbasiliek | Drie zinnen over het venster De Plechelmusbasiliek. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Plectrudis | In 714 schonken Pepijn II en zijn vrouw Plectrudis een landgoed bij Susteren aan de monnik Willibrord. Daar kwamen een kerk en een klooster. Het is de eerste ab
+MORFOLOGIK_RULE_NL_NL | Pniëlkerk | De eerste nieuwkomers in Huizen waren Molukkers, oud-soldaten van het Nederlandse leger in Indië. In 1951 kwamen ze met hun gezinnen in Kamp Almère. Ze zouden e
+MORFOLOGIK_RULE_NL_NL | Pniëlkerk | In de tijd van de verzuiling was Nederland verdeeld in vier groepen: katholieken, protestanten, socialisten en liberalen. Elke groep had eigen scholen, kranten 
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Ik kwam uit een Portugees-joodse familie in Amsterdam.
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Typ de naam. Ik kwam uit een Portugees-joodse familie in Amsterdam.
 MORFOLOGIK_RULE_NL_NL | Puerorum | Joannes Murmellius werd in 1480 in Roermond geboren. Hij studeerde in Deventer en Keulen. Hij was een humanist: iemand die de oude Griekse en Latijnse schrijver
@@ -1338,6 +1368,7 @@ MORFOLOGIK_RULE_NL_NL | Willibrordusput | De Zeeuwse Canon: Willibrordusput
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Drie zinnen over het venster Willibrordusput. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
 MORFOLOGIK_RULE_NL_NL | Winsumerdiep | Aan het eind van de negende eeuw begonnen boeren het veen aan de randen te ontginnen. Ze groeven sloten om het water af te voeren en verdeelden het land in lang
+MORFOLOGIK_RULE_NL_NL | Wolfskamer | De Wolfskamer
 MORFOLOGIK_RULE_NL_NL | Wormer- | In de 9e en 10e eeuw woonden er steeds meer mensen in de duinen. Er was te weinig land, dus boeren trokken het lege moeras in. Rond 950 vestigden de eerste Zaan
 MORFOLOGIK_RULE_NL_NL | Woudagemaal | Water is altijd belangrijk geweest in Friesland. Van ongeveer 600 voor Christus tot ongeveer 1000 woonden mensen op terpen. Vanaf ongeveer 1500 groeven ze kanal
 MORFOLOGIK_RULE_NL_NL | Wâldfrysk | Het Fries ontstond in de vroege middeleeuwen. In de late middeleeuwen schreven Friezen hun wetten en brieven in het Oudfries. In de zestiende eeuw werd er bijna
@@ -1414,6 +1445,8 @@ MORFOLOGIK_RULE_NL_NL | geuzenzwaard | Een geuzenzwaard in de kerk.
 MORFOLOGIK_RULE_NL_NL | gildendemocratie | Ambachtslieden in Utrecht waren georganiseerd in gilden. Een gilde regelde wie het vak mocht uitoefenen, hoe leerlingen werden opgeleid en wat de prijzen waren.
 MORFOLOGIK_RULE_NL_NL | hagunnan | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | hagunnan | Wat betekent "Hebban olla vogala nestas hagunnan"?
+MORFOLOGIK_RULE_NL_NL | hangebazen | Al in het begin van de achttiende eeuw waren er visrokerijen in Huizen. Ze groeiden uit tot bokkinghangen langs de Havenstraat. De eigenaren heetten hangebazen,
+MORFOLOGIK_RULE_NL_NL | hangeknechten | Al in het begin van de achttiende eeuw waren er visrokerijen in Huizen. Ze groeiden uit tot bokkinghangen langs de Havenstraat. De eigenaren heetten hangebazen,
 MORFOLOGIK_RULE_NL_NL | hinase | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | hollander | De hollander
 MORFOLOGIK_RULE_NL_NL | hollander | Een Zaanse uitvinding heet in het buitenland de hollander.
@@ -1604,6 +1637,7 @@ MORFOLOGIK_RULE_NL_NL | s-Hertogenbosch | Waar komt de naam ’s-Hertogenbosch v
 MORFOLOGIK_RULE_NL_NL | say | Canon van Alkmaar: Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | say | Drie zinnen over het venster Say cheese, say Alkmaar. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | say | Say cheese, say Alkmaar
+MORFOLOGIK_RULE_NL_NL | schelpkalkfabriek | Al in het begin van de achttiende eeuw waren er visrokerijen in Huizen. Ze groeiden uit tot bokkinghangen langs de Havenstraat. De eigenaren heetten hangebazen,
 MORFOLOGIK_RULE_NL_NL | scripteigenschappen | (zet MASTER_CODE in de scripteigenschappen van de server).
 MORFOLOGIK_RULE_NL_NL | snelspoel | Ik leerde wevers werken met de snelspoel.
 MORFOLOGIK_RULE_NL_NL | snelspoel | In 1832 kwam de Engelsman Thomas Ainsworth naar Twente. Hij overtuigde een handelsmaatschappij om te investeren in het weven met de snelspoel, een uitvinding wa
@@ -1667,6 +1701,8 @@ NL_CHECKCASE_DE_SCHEPPER | de schepper | Dick Bruna, de schepper van nijntje
 NL_CHECKCASE_DE_SCHEPPER | de schepper | Drie zinnen over het venster Dick Bruna, de schepper van nijntje. Eén zin klopt niet.
 NL_CHECKCASE_DR_ | Dr. | Canon van Curaçao: Dr. M.F. da Costa Gomez
 NL_CHECKCASE_DR_ | Dr. | Drie zinnen over het venster Dr. M.F. da Costa Gomez. Eén zin klopt niet.
+NL_CHECKCASE_GEMEENTE | Gemeente | Canon van Huizen: Gemeente in de groei
+NL_CHECKCASE_GEMEENTE | Gemeente | Drie zinnen over het venster Gemeente in de groei. Eén zin klopt niet.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Canon van Rotterdam: Vluchten voor de grote oorlog
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Drie zinnen over het venster Vluchten voor de grote oorlog. Eén zin klopt niet.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef
@@ -1792,5 +1828,6 @@ WEEKDAGEN_MAANDEN | Mei | Drie zinnen over het venster Trinta di Mei. Eén zin k
 WEEKDAGEN_MAANDEN | Mei | In het Papiamentu heet ik Trinta di Mei.
 WEEKDAGEN_MAANDEN | Mei | Trinta di Mei
 XXX_DING | AZ landskampioen | In 1954 werd in Nederland betaald voetbal toegestaan. Alkmaar ’54 speelde op 14 augustus 1954 de allereerste profwedstrijd van Nederland en won met 3-0 van Venl
+XXX_DING | NCRV zendmasten | Op 21 juli 1923 was de eerste radio-uitzending vanuit Hilversum. In 1926 lieten de omroepen KRO en NCRV zendmasten bouwen op de Huizer Meent. Die uitzendingen s
 XXX_DING | RCH kampioen | Hoe vaak werd RCH kampioen van Nederland?
 XXX_DING | WIC plantages | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
