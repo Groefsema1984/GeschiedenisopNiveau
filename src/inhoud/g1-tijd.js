@@ -100,7 +100,7 @@ for(let n=1;n<=12;n++){
     // ---- rekenen met tijd ----
     MC({id:`T${n}.reken`,niv:n,dom:'T',sub:'rekenen',naam:'Rekenen met jaartallen',open:true,
       uitleg:'Hoeveel jaar tussen twee jaartallen? Trek het kleinste jaartal af van het grootste. Van 1568 tot 1648 is 1648 − 1568 = 80 jaar.',
-      maak:r=>{ const pool=(n>=9?CANON:vensterTot(n)).filter(c=>c.j>0); let a,b; do{ [a,b]=r.shuffle(pool).slice(0,2) }while(a.j===b.j); if(a.j>b.j)[a,b]=[b,a];
+      maak:r=>{ const pool=(n>=9?CANON:vensterTot(n)).filter(c=>c.j>0&&!c.circa); let a,b; do{ [a,b]=r.shuffle(pool).slice(0,2) }while(a.j===b.j); if(a.j>b.j)[a,b]=[b,a];
         const d=b.j-a.j; return {vraag:`${a.g} in ${a.j}. ${b.g} in ${b.j}. <b>Hoeveel jaar</b> zit daartussen?`,goed:`${d} jaar`,fout:[`${d+100} jaar`,`${Math.max(1,d-10)} jaar`,`${d+10} jaar`,`${d*2} jaar`],
           open:String(d),alt:[`${d} jaar`],uitleg:`${b.j} − ${a.j} = ${d} jaar.`} },
       koppel:(v,r)=>{ const ds=new Set(), paren=[]; let k=0; while(paren.length<4&&k++<50){ const a=r.int(1,19)*100+r.int(0,9)*10, d=r.int(1,30)*5; if(ds.has(d)) continue; ds.add(d); paren.push([`${a} → ${a+d}`,`${d} jaar`]) }
@@ -109,7 +109,7 @@ for(let n=1;n<=12;n++){
   if(n>=5){
     MC({id:`T${n}.leeftijd`,niv:n,dom:'T',sub:'rekenen',naam:'Hoe oud werd iemand?',open:true,
       uitleg:'Hoe oud iemand werd, reken je uit met het sterfjaar min het geboortejaar. Was de persoon nog niet jarig geweest in dat jaar, dan is hij een jaar jonger; daarom tellen beide antwoorden goed.',
-      maak:r=>{ const c=r.pick(vensterTot(n).filter(c=>c.geb&&c.sterf)); const d=c.sterf-c.geb;
+      maak:r=>{ const c=r.pick(vensterTot(n).filter(c=>c.geb&&c.sterf&&!c.gebCirca)); const d=c.sterf-c.geb;
         return {vraag:`${c.naam} werd geboren in ${c.geb} en stierf in ${c.sterf}. <b>Hoe oud</b> werd ${c.naam} ongeveer?`,goed:`${d} jaar`,fout:[`${d+10} jaar`,`${Math.max(5,d-10)} jaar`,`${d+20} jaar`,`${d+30} jaar`],
           open:String(d),alt:[`${d} jaar`,String(d-1),`${d-1} jaar`,`ongeveer ${d} jaar`,`ongeveer ${d}`],uitleg:`${c.sterf} − ${c.geb} = ${d}. ${c.naam} werd ${d} jaar (of ${d-1}, als de verjaardag in dat jaar nog niet geweest was).`} } });
   }

@@ -53,7 +53,7 @@ R.uitgewerkt = [
   doe:[['ab','Teken een boer die een sloot graaft.'],['abc','Zoek uit wat een archeoloog doet.'],
        ['cd','Waarom kwamen mensen juist rond 1000 hier wonen?'],['de','Waarom konden boeren later alleen nog vee houden?'],['e','Wat kun je leren van de resten van een oude boerderij?']],
   klas:{voor:'Hoe maak je nat land droog?',na:'Maak samen een maquette met sloten en een boerderij.'}},
- {nr:3,titel:'Terpen en bedijking',periode:'1100–1900',j:1170,g:'Strijd tegen het water',tv:3,
+ {nr:3,titel:'Terpen en bedijking',periode:'1100–1900',j:1170,g:'Strijd tegen het water',tv:4,
   kern:'de strijd van Diemen tegen het water: overstromingen zoals in 1170, terpen die steeds hoger moesten, dammen in de riviertjes en de aanleg van de Diemerzeedijk',
   hints:['In 1170 was er een grote overstroming.','Riviertjes werden afgedamd.','Eind 13e eeuw kwam de Diemerzeedijk.'],
   les:{jong:'Diemen kreeg vaak last van water uit zee. In 1170 was er een zware overstroming. De mensen woonden op terpen. Die moesten steeds hoger. Later legden ze dammen in de riviertjes en een grote dijk langs het water.',

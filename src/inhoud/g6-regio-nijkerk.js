@@ -108,7 +108,7 @@ R.uitgewerkt = [
 {nr:6,titel:'De eerste schriftelijke vermelding van Nijkerk',periode:'1313',j:1313,g:'Nijkerk voor het eerst op papier',tv:4,
   kern:'hoe Nijkerk in 1313 voor het eerst werd genoemd in een lijst van bezittingen',
   hints:['Een rijke man maakte een lijst.','Daarop stond ook Nijkerk.','Er stonden ook boeren op de lijst.'],
-  les:{jong:'In 1313 schreef iemand een lijst. Op die lijst stond wat de rijke heer Herbertus van Putten allemaal had: land, boerderijen en zelfs boeren die voor hem moesten werken. In die lijst staat Nijkerk voor het eerst op papier. De naam werd toen anders geschreven.',
+  les:{jong:'In 1313 schreef iemand een lijst. Op die lijst stond wat de rijke heer Herbertus van Putten allemaal had. Hij had land, boerderijen en zelfs boeren die voor hem moesten werken. In die lijst staat Nijkerk voor het eerst op papier. De naam werd toen anders geschreven.',
        oud:'In een document uit 1313 staat Nijkerk voor het eerst op schrift. Het is een lijst met bezittingen van de grootgrondbezitter Herbertus van Putten: grond, boerderijen en horige mensen. Horigen waren afhankelijke boeren die onbetaald werk moesten doen en toestemming nodig hadden om te trouwen. Ze leverden graan, schapen en hout. De eerste inwoner die bij naam bekend is, heet Arnold van Staken. De plaats werd toen Nyenkercke genoemd.'},
   vragen:['Wanneer werd Nijkerk voor het eerst op papier genoemd?|In 1313|In 1222|In 1413|In 1863',
           'Wat was een horige?|Een boer die afhankelijk was van zijn heer|Een ridder|Een monnik|Een koopman uit de stad',

@@ -44,6 +44,8 @@ EIGENNAMEN_PLAATSEN | het Koegras | Canon van de Zijpe: Bedijking van het Koegra
 EIGENNAMEN_PLAATSEN | het Koegras | Drie zinnen over het venster Bedijking van het Koegras tussen de Zijpe en Den Helder. Eén zin klopt niet.
 EIGENNAMEN_PLAATSEN | het woud | Nieuwe bewoners in het woud (600).
 EIGENNAMEN_PLAATSEN | het woud | Nieuwe bewoners in het woud (600). Typ de naam of het nummer van het tijdvak.
+EIGENNAMEN_PLAATSEN | het woud | Nieuwe bewoners in het woud (na 600).
+EIGENNAMEN_PLAATSEN | het woud | Nieuwe bewoners in het woud (na 600). Typ de naam of het nummer van het tijdvak.
 EIGENNAMEN_PLAATSEN | het woud | Nieuwe bewoners in het woud.
 EIGENNAMEN_PLAATSEN | oude meer | Rond het begin van onze jaartelling wilden de Romeinen steeds meer land veroveren. De grens van hun rijk lag bij de Rijn: de limes. Ten noorden daarvan lag een 
 EINDE_ZIN_ONTBREEKT | Terugkomen Ik | Terugkomen Ik heb al een account
@@ -82,6 +84,7 @@ JAREN_APO_80 | jaren '60 | Sociaal-culturele veranderingen en toenemende plurifo
 JAREN_APO_80 | jaren '60 | Sociaal-culturele veranderingen en toenemende pluriformiteit vanaf de jaren '60.
 KERSTMAN | god | Naar welke god is donderdag genoemd?
 KERSTMAN | god | Naar welke god is het Solse Gat misschien genoemd?
+KOELEN_BLOEDE | Duitsen bloede | Uit het partijprogramma van de NSDAP, de partij van Hitler, 1920: "Staatsburger kan alleen zijn wie volksgenoot is. Volksgenoot kan alleen zijn wie van Duitsen 
 KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.
 LICHT_AMANDELGEUR | fout kost | Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.
 LICHT_AMANDELGEUR | fout krijg | Bij een fout krijg je het verhaal erachter. De vraag komt later in een andere vorm terug, tot je het echt weet.
@@ -975,6 +978,8 @@ MORFOLOGIK_RULE_NL_NL | Gwijde | Rond 1300 lag er een doorlopende dijk langs de 
 MORFOLOGIK_RULE_NL_NL | Gysbert | Drie zinnen over het venster Gysbert Japix. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Gysbert | Fryske Kanon: Gysbert Japix
 MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix
+MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix schrijft gedichten in het Fries (1603–1666).
+MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix schrijft gedichten in het Fries (1603–1666). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix schrijft gedichten in het Fries (1640).
 MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix schrijft gedichten in het Fries (1640). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Gysbert | Gysbert Japix schrijft gedichten in het Fries.
@@ -1188,6 +1193,8 @@ MORFOLOGIK_RULE_NL_NL | Jansbeek | De oudste vermelding van Arnhem staat in een 
 MORFOLOGIK_RULE_NL_NL | Japix | Drie zinnen over het venster Gysbert Japix. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Japix | Fryske Kanon: Gysbert Japix
 MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix
+MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix schrijft gedichten in het Fries (1603–1666).
+MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix schrijft gedichten in het Fries (1603–1666). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix schrijft gedichten in het Fries (1640).
 MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix schrijft gedichten in het Fries (1640). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Japix | Gysbert Japix schrijft gedichten in het Fries.
@@ -1412,6 +1419,8 @@ MORFOLOGIK_RULE_NL_NL | Liudger | In 786 stuurde Karel de Grote de missionaris L
 MORFOLOGIK_RULE_NL_NL | Liudger | In een schenkingsakte van 9 oktober 806 wordt Telgt voor het eerst genoemd. Een man genaamd Hiddo schonk een deel van zijn bezit aan de zendeling Liudger, die d
 MORFOLOGIK_RULE_NL_NL | Liudger | Liudger brengt het christendom naar Groningen (786).
 MORFOLOGIK_RULE_NL_NL | Liudger | Liudger brengt het christendom naar Groningen (786). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Liudger | Liudger brengt het christendom naar Groningen (ca. 742–809).
+MORFOLOGIK_RULE_NL_NL | Liudger | Liudger brengt het christendom naar Groningen (ca. 742–809). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Liudger | Liudger brengt het christendom naar Groningen.
 MORFOLOGIK_RULE_NL_NL | Liudger | Liudger kreeg veel land op de Veluwe.
 MORFOLOGIK_RULE_NL_NL | Liudger | Liudger werd vanaf 786 naar de Friezen gestuurd.
@@ -1659,6 +1668,8 @@ MORFOLOGIK_RULE_NL_NL | Neerijnense | Neerijnense T-Boerderij
 MORFOLOGIK_RULE_NL_NL | Nehalennia | In de Romeinse tijd voeren schippers vanuit Zeeland met koopwaar naar Engeland. Voor een veilige reis vroegen ze hulp aan de godin Nehalennia. Als de reis goed 
 MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia (200).
 MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia (200). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia (circa 150–250).
+MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia (circa 150–250). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia.
 MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | De Zeeuwse Canon: Nehalenniatempel Colijnsplaat
 MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Drie zinnen over het venster Nehalenniatempel Colijnsplaat. Eén zin klopt niet.
@@ -2509,6 +2520,8 @@ MORFOLOGIK_RULE_NL_NL | Veldeke | De Nieuwe Canon van Limburg: Hendrik van Velde
 MORFOLOGIK_RULE_NL_NL | Veldeke | Drie zinnen over het venster Hendrik van Veldeke. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke
 MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij voor mensen in Maastricht de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor g
+MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke schrijft over Servatius (1150–1200).
+MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke schrijft over Servatius (1150–1200). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke schrijft over Servatius (1170).
 MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke schrijft over Servatius (1170). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke schrijft over Servatius.
@@ -3191,6 +3204,7 @@ MORFOLOGIK_RULE_NL_NL | olla | In welke grote periode hoort Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | olla | Wat betekent "Hebban olla vogala nestas hagunnan"?
 MORFOLOGIK_RULE_NL_NL | olla | Welke jaartallen horen bij Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | olla | Wie of wat was Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | olla | Wie schreef de zin "Hebban olla vogala" op?
 MORFOLOGIK_RULE_NL_NL | onderduikershol | Hoe werd het onderduikershol bij Diever genoemd?
 MORFOLOGIK_RULE_NL_NL | onderduikershol | In de oorlog moesten Joden en anderen die gezocht werden zich verbergen. Ze doken onder in schuren, achter dubbele wanden of in zelfgegraven holen in het bos. J
 MORFOLOGIK_RULE_NL_NL | onderduikershol | In het Valtherbos was een onderduikershol.
@@ -3381,6 +3395,7 @@ MORFOLOGIK_RULE_NL_NL | vogala | In welke grote periode hoort Hebban olla vogala
 MORFOLOGIK_RULE_NL_NL | vogala | Wat betekent "Hebban olla vogala nestas hagunnan"?
 MORFOLOGIK_RULE_NL_NL | vogala | Welke jaartallen horen bij Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | vogala | Wie of wat was Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | vogala | Wie schreef de zin "Hebban olla vogala" op?
 MORFOLOGIK_RULE_NL_NL | waarkhoes | Rond 1820 leefden veel landarbeiders in Drenthe in armoede. Ze hadden vaak te weinig te eten. Wie niet voor zichzelf kon zorgen, kwam in een armenwerkhuis terec
 MORFOLOGIK_RULE_NL_NL | wagengraf | Hoe oud is het wagengraf ongeveer?
 MORFOLOGIK_RULE_NL_NL | wagengraf | In Wijchen vond men een wagengraf.

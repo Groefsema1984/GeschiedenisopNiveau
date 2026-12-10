@@ -2,7 +2,7 @@
 (function(){
 const R = REGIO['drenthe/noordenveld'];
 R.uitgewerkt.push(
- {nr:12,titel:'Maatschappij van Weldadigheid',periode:'1823 - 1859',j:1823,g:'Gestichten voor wezen en bedelaars',tv:7,
+ {nr:12,titel:'Maatschappij van Weldadigheid',periode:'1823 - 1859',j:1823,g:'Gestichten voor wezen en bedelaars',tv:8,
   kern:'hoe de Maatschappij van Weldadigheid arme mensen een nieuw bestaan wilde geven, en in Veenhuizen grote gestichten bouwde',
   hints:['De Maatschappij werd opgericht door Johannes van den Bosch.','In Veenhuizen kwamen drie grote gestichten.','In 1859 nam de regering de gestichten over.'],
   les:{jong:'Johannes van den Bosch wilde arme mensen helpen. Ze kregen een klein boerderijtje en een stukje grond. In Veenhuizen bouwde hij grote gebouwen voor weeskinderen en bedelaars. De kinderen gingen naar school, maar moesten ook hard werken.',
