@@ -18,6 +18,7 @@ DEN | den | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schri
 DER | der | Assen begon als een dorp rond het klooster Maria in Campis. Na 1602 kwamen de kloostergebouwen in handen van het bestuur van Drenthe. Na 1750 werd Assen het bes
 DER | der | Bij de tijd van pruiken en revoluties horen begrippen als abolitionisme, grondrechten, scheiding der machten. Ken je de betekenis, dan begrijp je de verhalen en
 DER | der | De tuin der lusten
+DER | der | Jeroen Bosch leefde van ongeveer 1450 tot 1516 in 's-Hertogenbosch. Zijn echte naam was Jheronimus van Aken. Hij noemde zich naar zijn stad. Bosch schilderde ee
 DER | der | Jeroen Bosch schildert De tuin der lusten
 DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. Aletta Jacobs gaat als eerste vrouw naar de universiteit in 1871. Hoeveel jaar zit daartussen?
 DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. Christiaan Huygens vindt het slingeruurwerk uit in 1656. Hoeveel jaar zit daartussen?
@@ -45,6 +46,7 @@ DE_WKW | de Chatten | De Kattenbelt is een oude veldnaam aan de weg van Ruurlo n
 DE_WKW | de Wieden | In de kop van Overijssel haalden mensen eeuwenlang turf uit het veen. Zo ontstonden meren en smalle stroken land. Toen de turfwinning stopte, bleef een groot mo
 DE_WKW | de Wieden | Wanneer werden de Weerribben en de Wieden samen één nationaal park?
 DIKKEN_MAN | kleinen Boer | Rond 1900 tot 1930 was ongeveer zestig procent van de grond in handen van eigenaren die er niet woonden. Kleine boeren werkten als dagloner of pachtten kleine s
+DOOR_DOR | Dor | In de negentiende eeuw kwamen er overal in Brabant fabrieken. Elke streek kreeg zijn eigen industrie. In West-Brabant werden suikerbieten verwerkt. In de Langst
 DROOGSCHEUREN_DROOGSCHUREN | droogschuren | Broeibakken en droogschuren
 DROOGSCHEUREN_DROOGSCHUREN | droogschuren | Een groot deel van Eemland was te nat voor akkers en werd weiland. In de zeventiende eeuw kwam veel vee uit Denemarken en Noord-Duitsland. Het werd eerst vetgem
 DROOGSCHEUREN_DROOGSCHUREN | droogschuren | Europeanen leerden roken van de inheemse bevolking van Amerika. Rond 1615 begon de tabaksteelt in Amersfoort, later ook in onder meer Amerongen en Rhenen. Rond 
@@ -320,6 +322,9 @@ MORFOLOGIK_RULE_NL_NL | Batavialand | In de Gouden Eeuw was de Zuiderzee een dru
 MORFOLOGIK_RULE_NL_NL | Bayle | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
 MORFOLOGIK_RULE_NL_NL | Bayle | Waarvoor pleitte Bayle?
 MORFOLOGIK_RULE_NL_NL | Bayle | Welke Franse denker zag Bayle als voorloper?
+MORFOLOGIK_RULE_NL_NL | Becanus | In de zestiende eeuw leefde Johannes Goropius Becanus, een arts en geleerde uit Gorp bij Hilvarenbeek. Hij beweerde dat het paradijs in Brabant had gelegen en d
+MORFOLOGIK_RULE_NL_NL | Becanus | Over welk venster uit De Canon van Lammers gaat dit? Goropius Becanus was een geleerde uit Gorp.
+MORFOLOGIK_RULE_NL_NL | Becanus | Waar kwam Goropius Becanus vandaan?
 MORFOLOGIK_RULE_NL_NL | Bedelaarsdijk | Canon van Ruurlo: Ernst Casimir en de Bedelaarsdijk
 MORFOLOGIK_RULE_NL_NL | Bedelaarsdijk | Drie zinnen over het venster Ernst Casimir en de Bedelaarsdijk. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Bedelaarsdijk | Ernst Casimir en de Bedelaarsdijk
@@ -412,6 +417,9 @@ MORFOLOGIK_RULE_NL_NL | Bible | Drie zinnen over het venster De Bible Belt. Eén
 MORFOLOGIK_RULE_NL_NL | Bible | Hoe heet de Bible Belt in het Nederlands?
 MORFOLOGIK_RULE_NL_NL | Bielheimerbeek | Aan het eind van de twaalfde eeuw hielp graaf Hendrik van Gelre een groep geestelijken om een klooster te stichten. Dat werd het klooster Bethlehem bij de Bielh
 MORFOLOGIK_RULE_NL_NL | Bielheimerbeek | In 1689 begon de Rotterdamse koopman Josias Olmius aan de Bielheimerbeek de eerste ijzergieterij van Nederland. Het ijzererts kwam uit de grond in de omgeving. 
+MORFOLOGIK_RULE_NL_NL | Biesboschcrossers | Biesboschcrossers voeren stiekem over het water.
+MORFOLOGIK_RULE_NL_NL | Biesboschcrossers | In september 1944 begon de bevrijding van Brabant. Niet overal ging het snel. Bij Overloon werd in oktober 1944 een van de zwaarste tankslagen in Nederland uitg
+MORFOLOGIK_RULE_NL_NL | Biesboschcrossers | Wat deden de Biesboschcrossers?
 MORFOLOGIK_RULE_NL_NL | Bijstein | Rond Putten lagen drie buitenplaatsen: Oldenaller, Bijstein en de Vanenburg. Het oude huis Oldenaller werd rond 1650 vervangen door een nieuw huis, dat sinds di
 MORFOLOGIK_RULE_NL_NL | Bijstein | Wat was Bijstein eerst?
 MORFOLOGIK_RULE_NL_NL | Bikbergerbos | Het landschap van het Gooi is gevormd door wind, water en ijs, maar ook door mensen. De erfgooiers maakten akkers en weiden. Door het afsteken van plaggen ontst
@@ -1033,6 +1041,8 @@ MORFOLOGIK_RULE_NL_NL | Gooische | Voordat er treinen kwamen, kon je alleen met 
 MORFOLOGIK_RULE_NL_NL | Gooische | Waarom heette de tram de Gooische moordenaar?
 MORFOLOGIK_RULE_NL_NL | Gooische | Welke bijnaam kreeg de Gooische Stoomtram?
 MORFOLOGIK_RULE_NL_NL | Gorecht | In 1615 werd besloten de stad Groningen flink uit te breiden, vooral naar het noorden en oosten. De stad werd bijna twee keer zo groot. Er kwamen nieuwe vesting
+MORFOLOGIK_RULE_NL_NL | Goropius | Over welk venster uit De Canon van Lammers gaat dit? Goropius Becanus was een geleerde uit Gorp.
+MORFOLOGIK_RULE_NL_NL | Goropius | Waar kwam Goropius Becanus vandaan?
 MORFOLOGIK_RULE_NL_NL | Goudestein | In Europa was veel vraag naar suiker, koffie en katoen. Op plantages in het Caribisch gebied moesten tot slaaf gemaakte mensen uit Afrika werken. De West-Indisc
 MORFOLOGIK_RULE_NL_NL | Goyerwetering | Het Kromme Rijngebied was in de middeleeuwen een groot moeras. Na de ontginning van het Lange Broek kwam er akkerbouw. Het veen verdween langzaam, doordat het i
 MORFOLOGIK_RULE_NL_NL | Graafschapse | Kerst Zwart (1859-1935) kwam uit Nije Haske in Friesland. In 1889 werd hij hoofd van de Dorpsschool in Ruurlo. Hij zwierf graag door de natuur en schreef poëtis
@@ -1144,6 +1154,8 @@ MORFOLOGIK_RULE_NL_NL | Hazepolder | Canon van de Zijpe: De definitieve bedijkin
 MORFOLOGIK_RULE_NL_NL | Hazepolder | De definitieve bedijking van de Zijpe (en Hazepolder)
 MORFOLOGIK_RULE_NL_NL | Hazepolder | Drie zinnen over het venster De definitieve bedijking van de Zijpe (en Hazepolder). Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Heeckerense | Na de overgang naar Gelre hoopte Tiel op rust. Maar vanaf 1350 vochten twee partijen van edelen tegen elkaar: de Heeckerens en de Bronkhorsten. Tiel koos meesta
+MORFOLOGIK_RULE_NL_NL | Heelu | Hertog Jan I verloor als kind zijn vader. Op zijn dertiende nam hij het bestuur over van zijn oudere broer. Hij was een sterke legeraanvoerder en voerde in heel
+MORFOLOGIK_RULE_NL_NL | Heelu | Jan van Heelu
 MORFOLOGIK_RULE_NL_NL | Heemse | Op 10 mei 1940 trokken Duitse soldaten bij Hardenberg de grens over. Overijssel was snel bezet. In april 1943 legden arbeiders van Stork in Hengelo het werk nee
 MORFOLOGIK_RULE_NL_NL | Heemse | Over welk venster uit de Canon van Overijssel gaat dit? Ik was dominee in Heemse.
 MORFOLOGIK_RULE_NL_NL | Heerenduinen | In 1935 opende Natuurbad Velserend in Santpoort-Zuid, met donker duinwater uit drie bronnen. Tientallen jaren was het een geliefde plek, ook voor schoolreisjes.
@@ -1543,6 +1555,9 @@ MORFOLOGIK_RULE_NL_NL | Leemkuulen | Na de splitsing groeide Ermelo snel. In 197
 MORFOLOGIK_RULE_NL_NL | Leenaert | In de zestiende eeuw kwamen er in het Westerkwartier doopsgezinden. Zij vonden dat je je pas als volwassene moest laten dopen, uit vrije keus. Leenaert Bouwens 
 MORFOLOGIK_RULE_NL_NL | Leenaert | In de zestiende eeuw ontstond een nieuwe geloofsgroep: de dopers. Zij vonden dat je pas als volwassene gedoopt moest worden, als je zelf kon kiezen. Na een gewe
 MORFOLOGIK_RULE_NL_NL | Leenaert | Leenaert Bouwens doopte ook mensen in deze streek.
+MORFOLOGIK_RULE_NL_NL | Leenderbos | Het Leenderbos
+MORFOLOGIK_RULE_NL_NL | Leenderbos | Het Leenderbos is deels zo aangelegd.
+MORFOLOGIK_RULE_NL_NL | Leenderbos | In de jaren dertig was er een wereldwijde economische crisis. Veel Brabanders werden werkloos. De overheid bedacht werkverschaffing: werklozen kregen alleen ste
 MORFOLOGIK_RULE_NL_NL | Leeuwensteyn | Halverwege de negende eeuw plunderden Vikingen uit Scandinavië de Nederlanden. Ze voeren langs de kust en de grote rivieren. Langs de Rijn kwam de ontwikkeling 
 MORFOLOGIK_RULE_NL_NL | Leeuwensteyn | In Leeuwensteyn zijn veel munten gevonden.
 MORFOLOGIK_RULE_NL_NL | Leidsche | In de zeventiende eeuw werd een trekvaart gegraven tussen Culemborg en Zaltbommel, grotendeels door het gebied van West Betuwe. Hij eindigde bij Tuil aan de Waa
@@ -2884,6 +2899,7 @@ MORFOLOGIK_RULE_NL_NL | Vanghentoren | Canon van Harderwijk: De Vanghentoren
 MORFOLOGIK_RULE_NL_NL | Vanghentoren | De Vanghentoren
 MORFOLOGIK_RULE_NL_NL | Vanghentoren | Drie zinnen over het venster De Vanghentoren. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Vanghentoren | Harderwijk werd in de oorlog weinig beschadigd. Na 1945 groeide de bevolking snel. Rond 1970 werden in de Vuldersbuurt vissershuisjes en een stadsboerderij gesl
+MORFOLOGIK_RULE_NL_NL | Variomatic | Na de oorlog werd Eindhoven bekend om techniek en ontwerp. In 1966 opende Philips het Evoluon, een gebouw dat lijkt op een vliegende schotel. Het was een museum
 MORFOLOGIK_RULE_NL_NL | Vechtklei | Stenen van Vechtklei (1300).
 MORFOLOGIK_RULE_NL_NL | Vechtklei | Stenen van Vechtklei (1300). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Vechtklei | Stenen van Vechtklei.
@@ -2983,6 +2999,7 @@ MORFOLOGIK_RULE_NL_NL | Vlisco | Na de Eerste Wereldoorlog groeide de welvaart e
 MORFOLOGIK_RULE_NL_NL | Vlisco | Philips en Vlisco waren sterk in ontwerp.
 MORFOLOGIK_RULE_NL_NL | Voetius | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 MORFOLOGIK_RULE_NL_NL | Vogelensangh | De bekende architect Pierre Cuypers ontwierp de Ewaldenkerk in Druten. Om genoeg stenen te hebben, liet hij eerst een steenfabriek bouwen. Na de bouw ging die v
+MORFOLOGIK_RULE_NL_NL | Volkerakdam | In de nacht van 31 januari op 1 februari 1953 zorgde een zware storm samen met springtij voor een enorme vloed. Dijken braken en grote delen van Zeeland, Zuid-H
 MORFOLOGIK_RULE_NL_NL | Vollenhovers | In de middeleeuwen was Vollenhove samen met Kampen belangrijk voor de vangst van steur. Later visten de Vollenhovers met botters en schokkers op de Zuiderzee. T
 MORFOLOGIK_RULE_NL_NL | Voo | Canon van Rotterdam: Goose van der Voo
 MORFOLOGIK_RULE_NL_NL | Voo | Drie zinnen over het venster Goose van der Voo. Eén zin klopt niet.
@@ -3170,7 +3187,9 @@ MORFOLOGIK_RULE_NL_NL | Willibrordkerk | In 1885 kreeg Vleuten een nieuwe Willib
 MORFOLOGIK_RULE_NL_NL | Willibrordkerk | Na het verbod op het katholieke geloof bleven de meeste mensen rond Vleuten toch katholiek. Ze kwamen stiekem samen, eerst in een herberg en later in kapellen v
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | De Zeeuwse Canon: Willibrordusput
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Drie zinnen over het venster Willibrordusput. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Willibrordusput | In Meijel is een Willibrordusput.
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
+MORFOLOGIK_RULE_NL_NL | Willibrordusputten | Rond 700 kwam de monnik Willibrord naar onze streken om het christendom te verspreiden. Op veel plekken in Brabant zie je nog sporen van hem. Er zijn Willibrord
 MORFOLOGIK_RULE_NL_NL | Winsumerdiep | Aan het eind van de negende eeuw begonnen boeren het veen aan de randen te ontginnen. Ze groeven sloten om het water af te voeren en verdeelden het land in lang
 MORFOLOGIK_RULE_NL_NL | Wirdumerdijk | Vanaf de zeventiende eeuw trokken Duitse handelaren door Friesland. Ze verkochten vooral textiel, zoals linnen, en kregen daarom de bijnaam lapkepoepen. In de n
 MORFOLOGIK_RULE_NL_NL | Woerthe | Drie zinnen over het venster Villa Rams Woerthe. Eén zin klopt niet.
@@ -3321,6 +3340,7 @@ MORFOLOGIK_RULE_NL_NL | armenwerkhuis | Canon van Hoogeveen: Het armenwerkhuis o
 MORFOLOGIK_RULE_NL_NL | armenwerkhuis | Drie zinnen over het venster Het armenwerkhuis opent zijn deuren. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | armenwerkhuis | Het armenwerkhuis opent zijn deuren
 MORFOLOGIK_RULE_NL_NL | armenwerkhuis | Rond 1820 leefden veel landarbeiders in Drenthe in armoede. Ze hadden vaak te weinig te eten. Wie niet voor zichzelf kon zorgen, kwam in een armenwerkhuis terec
+MORFOLOGIK_RULE_NL_NL | armringen | Bij Empel, vlak bij 's-Hertogenbosch, stond in de Romeinse tijd een tempel voor de god Hercules Magusanus. Archeologen vonden er veel voorwerpen. In een houten 
 MORFOLOGIK_RULE_NL_NL | au-woorden | Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.
 MORFOLOGIK_RULE_NL_NL | badtent | Vanaf het eind van de negentiende eeuw kwamen er steeds meer dagjesmensen en vakantiegangers naar de kust. In 1889 kwam er in Callantsoog een badtent op het dui
 MORFOLOGIK_RULE_NL_NL | badtent | Waar kwam in 1889 een badtent?
@@ -3986,6 +4006,9 @@ NL_CHECKCASE_TACHTIGJARIGE_OORLOG | tachtigjarige oorlog | Roderlo verlaten in t
 NL_CHECKCASE_TANTE | Tante | In Marum staat het beeld Tante Ambon.
 NL_CHECKCASE_TANTE | Tante | In de jaren vijftig en zestig werden Amsterdammers steeds trotser op hun stad, vooral in de Jordaan, de bekendste volkswijk. De gemeente wilde de oude huizen ee
 NL_CHECKCASE_TANTE | Tante | Na de onafhankelijkheid van Indonesië kwamen in 1951 ongeveer 12.500 Molukkers naar Nederland. Veel mannen waren soldaat geweest in het KNIL, het Nederlandse le
+NL_CHECKCASE_VAL_VAN_ANTWERPEN | val van Antwerpen | De val van Antwerpen (1585).
+NL_CHECKCASE_VAL_VAN_ANTWERPEN | val van Antwerpen | De val van Antwerpen (1585). Typ de naam of het nummer van het tijdvak.
+NL_CHECKCASE_VAL_VAN_ANTWERPEN | val van Antwerpen | De val van Antwerpen.
 NL_CHECKCASE_VAL_VAN_ANTWERPEN | val van Antwerpen | Na de val van Antwerpen in oktober 1914 vluchtten ongeveer een miljoen Belgen naar Nederland. De regering bouwde vluchtoorden voor wie geen geld had, onder meer
 NL_CHECKCASE_VAN_DALE | van Dale | De Zeeuwse Canon: Johan Hendrik van Dale
 NL_CHECKCASE_VAN_DALE | van Dale | Drie zinnen over het venster Johan Hendrik van Dale. Eén zin klopt niet.
