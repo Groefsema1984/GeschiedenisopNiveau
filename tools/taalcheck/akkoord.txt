@@ -1015,6 +1015,8 @@ MORFOLOGIK_RULE_NL_NL | Harlemum | Haerlem of Hairlem, of deftig Harlemum
 MORFOLOGIK_RULE_NL_NL | Harmonielaan | In de winter van 1943–1944 werden in opdracht van de Duitsers 408 woningen en 60 bedrijven in Diemen gesloopt. De bewoners van de Nieuwe Buurt moesten naar Amst
 MORFOLOGIK_RULE_NL_NL | Hasenberg | Ik ben ontstaan uit een paar oude huizen, zoals huis Hasenberg.
 MORFOLOGIK_RULE_NL_NL | Hasenberg | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
+MORFOLOGIK_RULE_NL_NL | Hasje | De Hasseberg ligt net ten oosten van Sellingen. Met 14,6 meter boven NAP is het het hoogste natuurlijke punt van de provincie Groningen. Hij ontstond in de ijst
+MORFOLOGIK_RULE_NL_NL | Hasje | Er gaan verhalen over Heks Hasje.
 MORFOLOGIK_RULE_NL_NL | Haske | Kerst Zwart (1859-1935) kwam uit Nije Haske in Friesland. In 1889 werd hij hoofd van de Dorpsschool in Ruurlo. Hij zwierf graag door de natuur en schreef poëtis
 MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno riepen de onafhankelijkheid van Indonesië uit
 MORFOLOGIK_RULE_NL_NL | Hatta | Hatta en Soekarno roepen de onafhankelijkheid van Indonesië uit (1945).
@@ -1435,6 +1437,8 @@ MORFOLOGIK_RULE_NL_NL | Lorges | In 1672, het Rampjaar, staken Franse troepen bi
 MORFOLOGIK_RULE_NL_NL | Lozenoord | Fokko Kortlang (1856-1927) was architect toen hij in 1890 de eerste directeur werd van 's Heeren Loo, een instelling voor mensen met een verstandelijke beperkin
 MORFOLOGIK_RULE_NL_NL | Lozenoord | Naast Veldwijk en 's Heeren Loo kwamen er in de twintigste eeuw nieuwe instellingen. Groot-Emaus begon in 1907 en helpt nog steeds jongeren met een lichte verst
 MORFOLOGIK_RULE_NL_NL | Luchte | Over de Hessenwegen reden zware wagens met handelswaar uit Duitsland naar Amsterdam. De route liep langs Lochem en Almen naar Deventer. Langs de weg lagen herbe
+MORFOLOGIK_RULE_NL_NL | Lucis | In de middeleeuwen stonden er in het gebied van de huidige provincie Groningen 34 kloosters. Alleen het klooster van Ter Apel staat nog overeind. Het heette Dom
+MORFOLOGIK_RULE_NL_NL | Lucis | Wat betekent Domus Novae Lucis?
 MORFOLOGIK_RULE_NL_NL | Ludger | Canon van Lochem: Ludger en Bernlef
 MORFOLOGIK_RULE_NL_NL | Ludger | De Gelderse canon: Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | Ludger | Drie zinnen over het venster Ludger en Bernlef. Eén zin klopt niet.
@@ -3457,9 +3461,14 @@ NL_CHECKCASE_KONINGIN | Koningin | Drie zinnen over het venster Koningin Wilhelm
 NL_CHECKCASE_KONINGIN | Koningin | Het wapen van Velsen toont het Lam Gods met een vaandel, een teken uit het vroege christendom. Willibrord en Engelmundus brachten volgens de overlevering het ge
 NL_CHECKCASE_KONINGIN | Koningin | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
 NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Canon van Velsen: Vroege Middeleeuwen
+NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Drie zinnen over het venster Middeleeuwen in Westerwolde. Eén zin klopt niet.
 NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Drie zinnen over het venster Vroege Middeleeuwen. Eén zin klopt niet.
+NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Onderwijscanon van Westerwolde: Middeleeuwen in Westerwolde
 NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Rijke kooplieden uit Middelburg lieten in de achttiende eeuw buitenplaatsen bouwen: grote huizen met een park buiten de stad. Toorenvliedt kreeg rond 1726 zijn 
 NL_CHECKCASE_MIDDELEEUWEN | Middeleeuwen | Vroege Middeleeuwen
+NL_CHECKCASE_MIDDELEEUWS | Middeleeuws | Drie zinnen over het venster Middeleeuws Ter Apel. Eén zin klopt niet.
+NL_CHECKCASE_MIDDELEEUWS | Middeleeuws | Onderwijscanon van Westerwolde: Middeleeuws Ter Apel
+NL_CHECKCASE_MIDDELEEUWS | Middeleeuws | Sinds 1994 wordt elk eerste weekend van september Middeleeuws Ter Apel gehouden. Het is een middeleeuwse jaarmarkt, zoals die vroeger bij het klooster werd geho
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Canon van Harderwijk: Middeleeuwse stadsbewoners
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Canon van Rheden: Middeleeuwse kerken in de gemeente Rheden
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Canon van de stad Utrecht: Middeleeuwse kloosters
@@ -3534,6 +3543,7 @@ NL_SIMPLE_REPLACE_CUBY_AND_THE_BLIZZARDS | Cuby and the Blizzards | Cuby and the
 NL_SIMPLE_REPLACE_CUBY_AND_THE_BLIZZARDS | Cuby and the Blizzards | Cuby and the Blizzards.
 NL_SIMPLE_REPLACE_CUBY_AND_THE_BLIZZARDS | Cuby and the Blizzards | In de jaren zestig werd de band Cuby and the Blizzards populair met bluesmuziek. Zanger Harry Muskee bedacht de naam. De band maakte de plaat Groeten uit Grollo
 NL_SIMPLE_REPLACE_CUBY_AND_THE_BLIZZARDS | Cuby and the Blizzards | Wie was de zanger van Cuby and the Blizzards?
+NL_SIMPLE_REPLACE_ES_MET | es met | De meeste dorpen in Westerwolde zijn in de middeleeuwen ontstaan als esdorp. Ze liggen precies waar de droge zandgrond overgaat in de natte weilanden bij de bee
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Canon van de Zaanstreek: Van heinde en ver
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Drie zinnen over het venster Van heinde en ver. Eén zin klopt niet.
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | In maart 1345 lag een zieke man in een huis aan de Kalverstraat. Hij spuugde de hostie uit die hij had gekregen, en die werd in het vuur gegooid. Volgens het ve
