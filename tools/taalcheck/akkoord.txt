@@ -24,6 +24,7 @@ DER | der | Karel de Grote wordt tot keizer gekroond in 800. Jeroen Bosch schild
 DER | der | Maria van Bourgondië tekent het Groot Privilege in 1477. Jeroen Bosch schildert De tuin der lusten in 1500. Hoeveel jaar zit daartussen?
 DER | der | Mijn bekendste schilderij heet De tuin der lusten.
 DER | der | Rond 970 wordt een kerk in Varik al genoemd. De dikke toren is vanaf ongeveer 1300 in fasen gebouwd, onderaan van tufsteen en hoger van baksteen. Op een kaart v
+DES | des | In 1872 opende Vlissingen een badplaats en ging de stad zich richten op toerisme. Er kwamen meer badkoetsen, een weg van de stad naar het strand en het Grand Ho
 DES | des | Willem van Heeckeren van Kell was directeur van het Kabinet des Konings van Willem III. Ook was hij minister van Buitenlandse Zaken en lid van de Tweede Kamer. 
 DEZE_WASMIDDEL | die | Afval van iemand die gewei bewerkte
 DE_IPV_HET | de | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
@@ -338,6 +339,8 @@ MORFOLOGIK_RULE_NL_NL | Beetse | Drie zinnen over het venster Kamp “De Beetse�
 MORFOLOGIK_RULE_NL_NL | Beetse | Kamp De Beetse werd in 1935 gebouwd als werkkamp voor werklozen. In januari 1942 stuurden de Duitse bezetters er ongeveer 500 Joodse mannen naartoe. Zij moesten
 MORFOLOGIK_RULE_NL_NL | Beetse | Kamp “De Beetse”
 MORFOLOGIK_RULE_NL_NL | Beleefpad | De Ruiten Aa en de Mussel Aa vormden het landschap van Westerwolde. Langs de oevers ontstonden de dorpen. De Ruiten Aa begint in het veen van Zuidoost-Drenthe. 
+MORFOLOGIK_RULE_NL_NL | Bellamypark | Graaf Willem III werd in 1304 graaf en pakte de havenplannen van Floris V weer op. Rond 1308 had Vlissingen drie havens: de Voorhaven, de Koopmanshaven en een h
+MORFOLOGIK_RULE_NL_NL | Bellamypark | Het Bellamypark
 MORFOLOGIK_RULE_NL_NL | Bellingwolderschans | In 1580 liet Willem van Oranje Diederik Sonoy bij Bourtange een schans aanleggen. Zo kon de aanvoer uit Duitsland worden geblokkeerd. Datzelfde jaar moest Sonoy
 MORFOLOGIK_RULE_NL_NL | Belvédère-groeve | Bij welke stad ligt de Belvédère-groeve?
 MORFOLOGIK_RULE_NL_NL | Belvédère-groeve | In een groeve bij Maastricht, de Belvédère-groeve, vonden onderzoekers in 1980 op acht meter diepte een mes van vuursteen. De meeste vondsten daar zijn ongeveer
@@ -436,6 +439,7 @@ MORFOLOGIK_RULE_NL_NL | Bouwing | Rond 1800 was de familie Van Aken in Waardenbu
 MORFOLOGIK_RULE_NL_NL | Brammert | Hij schreef over Ellert en Brammert.
 MORFOLOGIK_RULE_NL_NL | Brammert | Johan Picardt werd in 1600 geboren in Bentheim, net over de grens. Hij werd dominee, en mocht zich ook arts noemen. Omdat hij in Holland niet allebei mocht zijn
 MORFOLOGIK_RULE_NL_NL | Breukelerwaard | In 1718 werkte er een chirurgijn in Velp en in 1768 kreeg Rheden een vroedvrouw. Pas in de negentiende eeuw kwamen er vaste artsen in de dorpen. In 1850 stichtt
+MORFOLOGIK_RULE_NL_NL | Britannia | Op 10 mei 1940 bombardeerden Duitse vliegtuigen het vliegveld, twee dagen later ook de haven en de binnenstad. De burgemeester liet de stad evacueren. Later bom
 MORFOLOGIK_RULE_NL_NL | Broekcommissie | W.C.H. Staring (1808-1877) werd geboren op De Wildenborch. Hij was de zoon van dichter Antoni Staring. Hij legde de basis voor de geologie en landbouwkunde in N
 MORFOLOGIK_RULE_NL_NL | Broekermolen | In 1556 kreeg een bestuurder van een klooster toestemming om bij de Groevenbeek een windmolen te bouwen. Molens waren de eerste machines in Putten. De Allermole
 MORFOLOGIK_RULE_NL_NL | Broekse | Canon van West Betuwe: Gemaal bij de Broekse Sluis
@@ -1272,6 +1276,9 @@ MORFOLOGIK_RULE_NL_NL | Kanalisatiewet | In welk jaar kwam de Kanalisatiewet?
 MORFOLOGIK_RULE_NL_NL | Katershorst | In 1627 belegerde het Staatse leger de stad Groenlo. Soldaten van Ernst Casimir, stadhouder van Friesland, trokken door het Ruurlose Broek. Volgens de overlever
 MORFOLOGIK_RULE_NL_NL | Keezen | Over welk venster uit de Canon van Meppel gaat dit? Patriotten werden ook wel Keezen genoemd.
 MORFOLOGIK_RULE_NL_NL | Keezen | Rond 1785 was Nederland verdeeld. Aan de ene kant stonden de Oranjegezinden, die achter de stadhouder stonden. Aan de andere kant stonden de patriotten, die von
+MORFOLOGIK_RULE_NL_NL | Keizersbolwerk | Het Keizersbolwerk
+MORFOLOGIK_RULE_NL_NL | Keizersbolwerk | Napoleon liet het Keizersbolwerk verhogen.
+MORFOLOGIK_RULE_NL_NL | Keizersbolwerk | Vier maanden na het bombardement van 1809 vertrokken de Engelsen weer. In januari 1810 werd Walcheren bij Frankrijk gevoegd, een half jaar later het hele konink
 MORFOLOGIK_RULE_NL_NL | Keizerswoert | De industriële revolutie ging grotendeels aan Putten voorbij. Er waren maar drie stoommachines: in twee melkfabrieken en in het stoomgemaal. Wel zorgde de broed
 MORFOLOGIK_RULE_NL_NL | Kelfkensbos | Over welk venster uit de Canon van Nijmegen gaat dit? Er kwam een stad bij het Kelfkensbos.
 MORFOLOGIK_RULE_NL_NL | Kelnarij | De Reformatie op de Veluwe begon onder Jan van Nassau, broer van Willem van Oranje. In 1578 werd hij stadhouder van Gelderland. In 1598 kwam Peter Kinsius als e
@@ -1353,6 +1360,7 @@ MORFOLOGIK_RULE_NL_NL | Kroezeboom | Drie zinnen over het venster De Kroezeboom 
 MORFOLOGIK_RULE_NL_NL | Kroezeboom | Over welk venster uit de Canon van Ruurlo gaat dit? De Kroezeboom is een heel oude eik.
 MORFOLOGIK_RULE_NL_NL | Kruidberg | Rijke kooplieden uit Amsterdam en Haarlem lieten in Velsen buitenplaatsen bouwen: grote huizen met tuinen waar ze ’s zomers woonden. Op zijn hoogtepunt had Vels
 MORFOLOGIK_RULE_NL_NL | Kulturkampf | In Duitsland was er rond 1880 een strijd tussen de staat en de katholieke kerk: de Kulturkampf. Daarom vluchtten de Zusters van de Goddelijke Voorzienigheid naa
+MORFOLOGIK_RULE_NL_NL | Kungsholm | De marinewerf was in 1868 uit Vlissingen vertrokken. Koning Willem III liet daarna onderzoeken of er een gewone werf kon komen. In 1875 begon de 28-jarige Arie 
 MORFOLOGIK_RULE_NL_NL | Kurzaal | De Kurzaal
 MORFOLOGIK_RULE_NL_NL | Kurzaal | Vanaf ongeveer 1880 werd de kust populair. In 1881 opende in Zandvoort de Kurzaal, en er kwam een overdekte winkelstraat. Er reed zelfs een trein vanuit Zwitser
 MORFOLOGIK_RULE_NL_NL | Kwaku-voetbaltoernooi | In de jaren zestig werd de Bijlmer ontworpen als moderne wijk met hoge flats, brede wegen en veel groen. Door bezuinigingen en slecht onderhoud ontstonden er pr
@@ -1370,6 +1378,8 @@ MORFOLOGIK_RULE_NL_NL | Lalaing | In 1534 lieten vrouwe Elisabeth en haar man An
 MORFOLOGIK_RULE_NL_NL | Lammeken | In 1444 trouwde Wolfert van Borselen, heer van Veere, met een dochter van de Schotse koning. Zo kreeg Veere een sterke band met Schotland. Vanaf 1541 was Veere 
 MORFOLOGIK_RULE_NL_NL | Lamoraal | In 1472 kreeg Frederik van Egmond Buren, als dank voor zijn diensten aan de hertog van Gelre. Zo begon de tijd van de familie Van Egmond in Buren. Zijn zoon Flo
 MORFOLOGIK_RULE_NL_NL | Lamoraal | Lamoraal van Egmond hoorde ook bij de familie.
+MORFOLOGIK_RULE_NL_NL | Lampsins | Michiel de Ruyter werd in 1607 in Vlissingen geboren. Hij werkte eerst in de touwslagerij van de familie Lampsins en ging in 1618, op zijn elfde, als scheepsjon
+MORFOLOGIK_RULE_NL_NL | Lampsinshuis | Cornelis Lampsins kwam rond 1582 met zijn gezin uit Oostende naar Vlissingen en werd later lid van het stadsbestuur. Zijn zoon Jan dreef handel en had een lijnb
 MORFOLOGIK_RULE_NL_NL | Landgoedfair | In 1129 schonk vrouwe Alverade van Cuyk grond aan de Norbertijnen om een abdij te stichten. De abdij kreeg veel bezit, rond 4000 morgen land. Omdat ze in een gr
 MORFOLOGIK_RULE_NL_NL | Langeroesluis | Vanaf 1703 kreeg de polder Arkemheen een eigen sluis en aparte afwatering. Zo ontstonden twee delen: de Nijkerker en de Putter polder. In de negentiende eeuw kw
 MORFOLOGIK_RULE_NL_NL | Langewold | Canon van het Westerkwartier: Vredewold en Langewold
@@ -1775,6 +1785,7 @@ MORFOLOGIK_RULE_NL_NL | Nijkerksche | Drie zinnen over het venster De Nijkerksch
 MORFOLOGIK_RULE_NL_NL | Nijkerksche | In 1867 verscheen het eerste nummer van de Nijkerksche Courant, eerst gedrukt door I.J. Malga en later door drukkerij Callenbach. De krant kwam eerst elke week 
 MORFOLOGIK_RULE_NL_NL | Nolderveld | Lange tijd liepen er schapen op de heide. Hun mest werd met heideplaggen gemengd om de akkers vruchtbaar te houden. Aan het eind van de negentiende eeuw kwam ku
 MORFOLOGIK_RULE_NL_NL | Nole | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
+MORFOLOGIK_RULE_NL_NL | Nolledijk | Antwerpen werd op 4 september 1944 bevrijd, maar de haven was niet te gebruiken zolang de Duitsers Walcheren bezetten. Om een lange strijd tegen de bunkers te v
 MORFOLOGIK_RULE_NL_NL | Noon | De Haarlemse Noon (1578).
 MORFOLOGIK_RULE_NL_NL | Noon | De Haarlemse Noon (1578). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Noon | De Haarlemse Noon.
@@ -2109,6 +2120,7 @@ MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Ik kwam uit een Po
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Typ de naam. Ik kwam uit een Portugees-joodse familie in Amsterdam.
 MORFOLOGIK_RULE_NL_NL | Potstalmethode | Canon van Ermelo: Potstalmethode
 MORFOLOGIK_RULE_NL_NL | Potstalmethode | Drie zinnen over het venster Potstalmethode. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Pottekaai | In 1555 maakte keizer Karel V van Vlissingen en Veere een markizaat. Na de dood van de markies kwam de stad aan koning Filips II van Spanje. In de nacht van 5 o
 MORFOLOGIK_RULE_NL_NL | Princessehof | Het Princessehof
 MORFOLOGIK_RULE_NL_NL | Princessehof | Maria Louise kwam uit Kassel in Duitsland en trouwde op haar 21e met stadhouder Johan Willem Friso. Hij verdronk tijdens een reis toen zij hoogzwanger was. Zeve
 MORFOLOGIK_RULE_NL_NL | Princessehof | Ze liet het Princessehof bouwen.
@@ -2389,6 +2401,7 @@ MORFOLOGIK_RULE_NL_NL | Sleenerzand | Bij Jimmingveen en Waterveen, in de buurt 
 MORFOLOGIK_RULE_NL_NL | Slien | Rond 1600 ontstond het Nederlands als standaardtaal, met ook woorden uit streektalen. Het Drents hoort bij het Nedersaksisch, net als het Gronings en streektale
 MORFOLOGIK_RULE_NL_NL | Slingerbos | De spoorlijn tussen Utrecht en Zwolle bereikte Harderwijk in 1862. Op 16 juli 1863 werd het station feestelijk geopend, ruim een kilometer buiten de binnenstad.
 MORFOLOGIK_RULE_NL_NL | Sloedam | Over de Sloedam
+MORFOLOGIK_RULE_NL_NL | Sloedam | Toen de marinewerf naar Den Helder vertrok, verdwenen ongeveer 900 banen. Veel Vlissingers raakten in de schulden. Rond 1860 waren al nieuwe sluizen, kademuren 
 MORFOLOGIK_RULE_NL_NL | Sloedam | Tussen 1866 en 1873 werden op Walcheren een kanaal en een spoorlijn aangelegd. De trein reed vanaf Roosendaal over de Sloedam naar Vlissingen. Het kanaal verbon
 MORFOLOGIK_RULE_NL_NL | Sloegebied | Vanaf de jaren zestig kwam er veel industrie in het Sloegebied bij Vlissingen, zoals een aluminiumfabriek. Daar was veel stroom voor nodig. Daarom werd vanaf 19
 MORFOLOGIK_RULE_NL_NL | Sloegebied | Voor de industrie in het Sloegebied
@@ -2907,6 +2920,8 @@ MORFOLOGIK_RULE_NL_NL | Willibrordusput | Drie zinnen over het venster Willibror
 MORFOLOGIK_RULE_NL_NL | Willibrordusput | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
 MORFOLOGIK_RULE_NL_NL | Winsumerdiep | Aan het eind van de negende eeuw begonnen boeren het veen aan de randen te ontginnen. Ze groeven sloten om het water af te voeren en verdeelden het land in lang
 MORFOLOGIK_RULE_NL_NL | Wirdumerdijk | Vanaf de zeventiende eeuw trokken Duitse handelaren door Friesland. Ze verkochten vooral textiel, zoals linnen, en kregen daarom de bijnaam lapkepoepen. In de n
+MORFOLOGIK_RULE_NL_NL | Woestduin | Frans Naerebout begon als visser, net als zijn vader, en werd later loods. Op 27 juli 1779 liep het VOC-schip Woestduin in een storm vast op een zandbank in de 
+MORFOLOGIK_RULE_NL_NL | Woestduin | In 1779 liep het schip Woestduin vast in een storm.
 MORFOLOGIK_RULE_NL_NL | Woldzigt | Canon van Noordenveld: Molen Woldzigt
 MORFOLOGIK_RULE_NL_NL | Woldzigt | Drie zinnen over het venster Molen Woldzigt. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Woldzigt | In 1852 lieten twee boeren in Roderwolde molen Woldzigt bouwen. Dat staat op de gevelsteen. De molen is bijzonder, want hij kan graan malen tot meel én olie sla
@@ -2939,6 +2954,8 @@ MORFOLOGIK_RULE_NL_NL | Zaanlanden | Eeuwenlang was de Zaanstreek een verzamelin
 MORFOLOGIK_RULE_NL_NL | Zaanlanden | Wie schreef in 1849 over de geschiedenis van de Zaanlanden?
 MORFOLOGIK_RULE_NL_NL | Zaanlands | Eeuwenlang was de Zaanstreek een verzameling losse dorpen. Arbeiders kwamen er zelden buiten, en de dorpen hadden vaak ruzie. In Amsterdam noemde men de Zaanse 
 MORFOLOGIK_RULE_NL_NL | Zandwijkse | In 1968 kreeg de Tielse jeugd een eigen beatcentrum in een oud hotel bij de Zandwijkse poort. Popmuziek was toen erg populair onder jongeren. Op 22 augustus 197
+MORFOLOGIK_RULE_NL_NL | Zeemanserve | Canon van Vlissingen: Zeemanserve
+MORFOLOGIK_RULE_NL_NL | Zeemanserve | Drie zinnen over het venster Zeemanserve. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | De Zeeuwse Canon: Zeeuwsch Genootschap der Wetenschappen
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | Drie zinnen over het venster Zeeuwsch Genootschap der Wetenschappen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | In 1769 werd in Vlissingen het Zeeuwsch Genootschap der Wetenschappen opgericht. De leden wilden samen kennis verzamelen en delen, zoals dat in de tijd van de V
@@ -3145,6 +3162,7 @@ MORFOLOGIK_RULE_NL_NL | hagunnan | "Hebban olla vogala nestas hagunnan hinase hi
 MORFOLOGIK_RULE_NL_NL | hagunnan | Wat betekent "Hebban olla vogala nestas hagunnan"?
 MORFOLOGIK_RULE_NL_NL | hangebazen | Al in het begin van de achttiende eeuw waren er visrokerijen in Huizen. Ze groeiden uit tot bokkinghangen langs de Havenstraat. De eigenaren heetten hangebazen,
 MORFOLOGIK_RULE_NL_NL | hangeknechten | Al in het begin van de achttiende eeuw waren er visrokerijen in Huizen. Ze groeiden uit tot bokkinghangen langs de Havenstraat. De eigenaren heetten hangebazen,
+MORFOLOGIK_RULE_NL_NL | haringtol | Waarvoor was het geld van de haringtol?
 MORFOLOGIK_RULE_NL_NL | hausieren | Rond 1890 plukten hele gezinnen vanaf begin juli bosbessen, van de vroege ochtend tot de avond. Opkopers wogen de bessen. Die gingen per trein naar Engeland, wa
 MORFOLOGIK_RULE_NL_NL | hausieren | Wat is hausieren?
 MORFOLOGIK_RULE_NL_NL | high-tech | Canon van Ruurlo: Van klompenindustrie tot high-tech
