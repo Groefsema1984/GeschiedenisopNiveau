@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '78574b4b40';
+const BOUW = 'aaa0907e13';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -11821,6 +11821,136 @@ R.uitgewerkt = [
   doe:[['ab','Teken een vergadering van boeren onder een boom.'],['abc','Houd een stemming: wie mag meestemmen en waarom?'],
        ['cd','Wat betekent horig?'],['de','Zoek uit wat een markeboek is.'],['e','Wat is het verschil tussen de marke en een gemeenteraad? Leg uit.']],
   klas:{voor:'Wie beslist er bij jou in de klas?',na:'Bespreek samen: wat is een eerlijke manier om samen te beslissen?'}}
+];
+})();
+
+// ===== Regiocanon uitgewerkt: Onderwijscanon van Westerwolde (canonvannederland.nl/nl/groningen/ter-apel) =====
+// Eigen teksten op basis van de feiten in de vensters (gelezen 4-12-2026). Niets overgenomen: elk venster linkt naar de bron.
+// Venster 1 heeft een adres onder /nl/groningen/ter-apel/, de rest onder /nl/page/. Velden: zie g6-regio-alkmaar.js.
+(function(){
+const R = REGIO['groningen/ter-apel'];
+const P = '/nl/';
+R.vensters = [
+ [1,'500','Middeleeuwen in Westerwolde','groningen/ter-apel/middeleeuwen-in-westerwolde'],[2,'800','Het Landschap','page/105063/het-landschap'],
+ [3,'875','Esdorpen','page/145033/esdorpen'],[4,'1200','Hasseberg','page/100193/hasseberg'],
+ [5,'1362','De burcht van Wedde','page/141124/de-burcht-van-wedde'],[6,'1400','Kerken','page/137966/kerken'],
+ [7,'1465','Klooster Ter Apel','page/92499/klooster-ter-apel'],[8,'vanaf 1994','Middeleeuws Ter Apel','page/93208/middeleeuws-ter-apel']
+].map(([nr,periode,titel,u])=>({nr,periode,titel,url:P+u}));
+R.kort = 'Westerwolde (onderwijs)';
+R.intro = 'De Onderwijscanon van Westerwolde gaat over de middeleeuwen: de tijd van monniken en ridders. Je leert over het landschap, de esdorpen, de Hasseberg, de burcht van Wedde, de oude kerken en het klooster van Ter Apel. Veel sporen uit die tijd kun je nog zelf gaan bekijken.';
+R.uitgewerkt = [
+{nr:1,titel:'Middeleeuwen in Westerwolde',periode:'500',j:500,g:'De tijd van monniken en ridders',tv:2,
+  kern:'wat de middeleeuwen waren en hoe je in Westerwolde nog sporen uit die tijd kunt vinden',
+  hints:['De middeleeuwen duurden van ongeveer 500 tot 1500.','Het is de tijd van monniken en ridders.','Kijk naar oude kerken, burchten en kloosters.'],
+  les:{jong:'De middeleeuwen waren heel lang geleden. Het was de tijd van ridders en monniken. Ridders woonden in een burcht. Monniken woonden in een klooster. In Westerwolde kun je nog dingen uit die tijd zien. Bijvoorbeeld oude kerken en een klooster.',
+       oud:'De middeleeuwen duurden ongeveer van 500 tot 1500. Het is de tijd van monniken en ridders. In Westerwolde zijn nog veel sporen uit die tijd te vinden. Denk aan esdorpen, oude kerken van baksteen, de burcht van Wedde en het klooster van Ter Apel. Deze onderwijscanon is gemaakt zodat leerlingen hun eigen omgeving leren kennen. Je gaat op zoek naar wat er nog over is uit het verleden.'},
+  vragen:['Hoe heet de tijd van monniken en ridders?|De middeleeuwen|De prehistorie|De Gouden Eeuw|De Romeinse tijd',
+          'Waar woonden monniken?|In een klooster|In een flat|In een kasteel van glas|In een tent',
+          'Ongeveer wanneer eindigden de middeleeuwen?|Rond 1500|Rond 2000|Rond 100|Rond 1900',
+          'Wat is een spoor uit het verleden?|Iets wat nog over is van vroeger|Een spoorweg van nu|Een voetstap in de sneeuw|Een nieuw huis'],
+  open:['Wat zou jij willen zien als je terug kon naar de middeleeuwen?','ridder','monnik','burcht','klooster'],
+  plek:{naam:'Middeleeuwse sporen in je dorp',waar:'Een dorp in Westerwolde',let:'Zoek iets wat al heel oud is: een kerk, een oude weg of een brink. Hoe zie je dat het oud is?'},
+  doe:[['ab','Teken een ridder of een monnik.'],['abc','Maak een tijdlijn met de middeleeuwen erop.'],
+       ['cd','Wat deed een ridder?'],['de','Zoek drie dingen in Westerwolde die uit de middeleeuwen komen.'],['e','Waarom heet deze tijd de middeleeuwen? Zoek het uit.']],
+  klas:{voor:'Wat weet je al over ridders en monniken?',na:'Bespreek samen: welk spoor uit de middeleeuwen vond jij het mooiste?'}},
+{nr:2,titel:'Het Landschap',periode:'800',j:800,g:'Een golvend land',tv:3,
+  kern:'hoe het golvende landschap van Westerwolde in de ijstijden ontstond en hoe mensen er rond het jaar 800 weer gingen wonen',
+  hints:['Westerwolde is anders dan de rest van Groningen.','De basis ontstond in de ijstijden.','Eerst was het er een groot moeras.'],
+  les:{jong:'De meeste delen van Groningen zijn heel plat. Westerwolde niet. Daar gaat het land een beetje op en neer. Dat komt door de ijstijd, heel lang geleden. Later was het er heel nat. Rond het jaar 800 kwamen er weer mensen wonen.',
+       oud:'Het landschap van Westerwolde golft en kronkelt, anders dan het vlakke land in de rest van Groningen. De basis ontstond in de ijstijden. Rond het begin van onze jaartelling was het gebied een moeras waar je bijna niet doorheen kon. Pas rond het jaar 800 gingen er voorzichtig weer mensen wonen, op de hogere, droge zandruggen. Op oude kaarten uit de zeventiende eeuw zie je ook de Dollard, de zee die een deel van het land had opgeslokt.'},
+  vragen:['Hoe is het landschap van Westerwolde?|Het golft een beetje|Het is helemaal plat|Er zijn hoge bergen|Het is een woestijn',
+          'Wanneer ontstond de basis van het landschap?|In de ijstijden|In 2000|In de Gouden Eeuw|Vorig jaar',
+          'Wat was het gebied rond het begin van onze jaartelling?|Een moeras|Een grote stad|Een zee met eilanden|Een bos van palmbomen',
+          'Waar gingen mensen wonen?|Op de hogere, droge zandruggen|Midden in het moeras|Op het water|Onder de grond'],
+  open:['Waarom woonden mensen liever op droge grond?','nat','overstroming','droog','huis'],
+  plek:{naam:'Beekdal van de Ruiten Aa',waar:'Bijvoorbeeld bij Wessinghuizen',let:'Kijk om je heen. Waar is het hoger en droger, en waar is het lager en natter?'},
+  doe:[['ab','Bouw een landschap met zand en water in een bak.'],['abc','Loop een stuk en voel of het omhoog of omlaag gaat.'],
+       ['cd','Wat is een ijstijd?'],['de','Vergelijk een oude kaart met een nieuwe kaart van Westerwolde.'],['e','Hoe heeft het ijs het landschap gevormd? Leg uit.']],
+  klas:{voor:'Is het bij jullie school plat of heuvelachtig?',na:'Bespreek samen: wat maakt het landschap van Westerwolde bijzonder?'}},
+{nr:3,titel:'Esdorpen',periode:'875',j:875,g:'Dorpen bij de es',tv:3,
+  kern:'hoe de meeste dorpen in Westerwolde esdorpen zijn: dorpen bij een gezamenlijke akker op een zandrug, de es',
+  hints:['Een es is een akker op een hogere zandrug.','De boeren gebruikten de es samen.','Door plaggen en mest werd de es bol.'],
+  les:{jong:'De meeste dorpen in Westerwolde zijn esdorpen. Bij het dorp lag een grote akker. Die heet de es. De boeren gebruikten de es samen. Ze strooiden er mest op. Daardoor werd de akker langzaam een beetje bol.',
+       oud:'De meeste dorpen in Westerwolde zijn in de middeleeuwen ontstaan als esdorp. Ze liggen precies waar de droge zandgrond overgaat in de natte weilanden bij de beek. Een es is een gezamenlijke akker op een hogere zandrug. Eeuwenlang bemestten de boeren de es met heideplaggen vol schapenmest uit de stal. Daardoor werd de es steeds hoger en kreeg hij een bolle vorm. Die kun je nog steeds in het landschap zien.'},
+  vragen:['Wat is een es?|Een gezamenlijke akker op een zandrug|Een soort boom|Een rivier|Een kerk',
+          'Waarmee bemestten de boeren de es?|Met heideplaggen en schapenmest|Met zand uit zee|Met kunstmest uit de winkel|Met sneeuw',
+          'Welke vorm kreeg de es?|Een bolle vorm|Een vierkant gat|Een spitse punt|Een kuil',
+          'Waar liggen esdorpen?|Tussen droge zandgrond en natte weilanden|Midden in zee|Op een berg|In het moeras'],
+  open:['Waarom deelden de boeren de akker?','samen','werk','eerlijk','hulp'],
+  plek:{naam:'Es bij een esdorp',waar:'Bijvoorbeeld bij Smeerling',let:'Zoek de akker die iets hoger ligt dan de rest. Zie je de bolle vorm?'},
+  doe:[['ab','Teken een dorp met een akker, een heide en een beek.'],['abc','Maak een esdorp na met klei of lego.'],
+       ['cd','Wat zijn heideplaggen?'],['de','Zoek op de kaart drie esdorpen in Westerwolde.'],['e','Waarom lag een esdorp tussen droog en nat land? Leg uit.']],
+  klas:{voor:'Wat deel jij met anderen?',na:'Bespreek samen: hoe zag een esdorp er vroeger uit?'}},
+{nr:4,titel:'Hasseberg',periode:'1200',j:1200,g:'Het hoogste punt van Groningen',tv:4,
+  kern:'hoe de Hasseberg bij Sellingen, het hoogste natuurlijke punt van Groningen, een baken en grenspunt was en waarom er verhalen over een heks bestaan',
+  hints:['De Hasseberg ligt bij Sellingen.','Hij is 14,6 meter boven NAP.','Er gaan verhalen over Heks Hasje.'],
+  les:{jong:'Bij Sellingen ligt de Hasseberg. Het is het hoogste natuurlijke punt van Groningen. Hij is ontstaan in de ijstijd. Op de berg groeiden bomen. Die kon je van ver zien. Er bestaan spannende verhalen over een heks: Heks Hasje.',
+       oud:'De Hasseberg ligt net ten oosten van Sellingen. Met 14,6 meter boven NAP is het het hoogste natuurlijke punt van de provincie Groningen. Hij ontstond in de ijstijd. Al heel vroeg was het een rustplek langs paden door het veen. Omdat er bomen konden groeien, zag je hem van ver: hij werd een baken. Later hielp de Hasseberg om de grens met Duitsland te bepalen. Over de berg gaan verhalen over Heks Hasje.'},
+  vragen:['Waar ligt de Hasseberg?|Bij Sellingen|Bij Amsterdam|In Limburg|Op Texel',
+          'Hoe hoog is de Hasseberg?|14,6 meter boven NAP|146 meter|1460 meter|1,46 meter',
+          'Wat is een baken?|Iets wat je van ver ziet en de weg wijst|Een soort brood|Een vis|Een boot',
+          'Over wie gaan de verhalen?|Over Heks Hasje|Over Sinterklaas|Over Napoleon|Over een draak uit China'],
+  open:['Waarom waren hoge punten handig om de weg te vinden?','zien','ver','richting','verdwalen'],
+  plek:{naam:'Hasseberg',waar:'Ten oosten van Sellingen',let:'Klim naar boven. Kun je ver kijken? Wat zie je in de richting van Duitsland?'},
+  doe:[['ab','Teken de Hasseberg met bomen erop.'],['abc','Verzin een verhaal over Heks Hasje.'],
+       ['cd','Wat betekent NAP?'],['de','Zoek het hoogste punt van Nederland op en vergelijk.'],['e','Waarom vertelden mensen vroeger verhalen over heksen? Bespreek het met je juf of meester.']],
+  klas:{voor:'Wat is het hoogste punt bij jullie in de buurt?',na:'Bespreek samen: is een verhaal over een heks waar of verzonnen?'}},
+{nr:5,titel:'De burcht van Wedde',periode:'1362',j:1362,g:'Een burcht vol verhalen',tv:4,
+  kern:'hoe de burcht van Wedde de woonplaats was van de familie Addinga, waar recht werd gesproken, en waar in 1568 de Tachtigjarige Oorlog begon',
+  hints:['De burcht heette eerst het Huis te Wedde.','De familie Addinga woonde er.','Lodewijk van Nassau trok in 1568 van Wedde naar Heiligerlee.'],
+  les:{jong:'In Wedde staat een burcht. Daar woonde lang geleden een rijke familie: de Addinga\'s. Zij waren de baas in Westerwolde. In de burcht werd ook recht gesproken. Wie iets fout had gedaan, kreeg straf. Je kunt de burcht nog bekijken.',
+       oud:'In Wedde staat het Huis te Wedde, nu de burcht van Wedde genoemd. Volgens de canon werd hij in 1362 gebouwd. Jarenlang woonde de familie Addinga er. Vanuit de burcht werd Westerwolde bestuurd en werd recht gesproken. Straffen werden uitgevoerd op de Geselberg vlakbij. In 1568 trok graaf Lodewijk van Nassau met zijn leger vanuit Wedde naar Heiligerlee. Daar won hij de eerste slag van de Tachtigjarige Oorlog.'},
+  vragen:['Welke familie woonde in de burcht?|De Addinga\'s|De Oranjes|De Romeinen|De Vikingen',
+          'Wat gebeurde er in de burcht?|Er werd recht gesproken|Er werd voetbal gespeeld|Er werden auto\'s gemaakt|Er werd brood verkocht',
+          'Waar trok Lodewijk van Nassau in 1568 naartoe?|Naar Heiligerlee|Naar Parijs|Naar Amerika|Naar Texel',
+          'Welke oorlog begon toen?|De Tachtigjarige Oorlog|De Tweede Wereldoorlog|De Honderdjarige Oorlog|De Koude Oorlog'],
+  open:['Waarom bouwde een rijke familie een burcht?','veilig','macht','bescherming','sterk'],
+  plek:{naam:'Burcht van Wedde',waar:'Wedde',let:'Zoek de toren, de poort en de wapenstenen. Wie zou hier gewoond hebben?'},
+  doe:[['ab','Teken een burcht met een toren en een poort.'],['abc','Ontwerp een wapen voor je eigen familie.'],
+       ['cd','Wat is het verschil tussen een burcht en een kasteel?'],['de','Zoek uit wat er bij Heiligerlee gebeurde.'],['e','Waarom vinden we straffen van vroeger nu vaak te streng? Leg uit.']],
+  klas:{voor:'Wie is de baas in jullie gemeente?',na:'Bespreek samen: is het eerlijk als één familie de baas is?'}},
+{nr:6,titel:'Kerken',periode:'1400',j:1400,g:'Oude kerken van baksteen',tv:4,
+  kern:'hoe je de middeleeuwse kerken in Westerwolde herkent aan hun donkerrode bakstenen, de kloostermoppen',
+  hints:['De kerken zijn van donkerrode baksteen.','Die grote stenen heten kloostermoppen.','Kijk in Sellingen, Vlagtwedde, Wedde en Onstwedde.'],
+  les:{jong:'In de middeleeuwen werden in Groningen veel kerken gebouwd. Ze zijn gemaakt van grote, donkerrode stenen. Die stenen heten kloostermoppen. In Westerwolde staan zulke kerken nog. Je kunt ze zelf gaan bekijken.',
+       oud:'In de middeleeuwen werden in Groningen heel veel kerken gebouwd. Je herkent ze vaak aan de donkerrode, grote bakstenen: kloostermoppen. In Westerwolde staan mooie voorbeelden in Sellingen, Vlagtwedde, Wedde en Onstwedde. Als je goed kijkt, zie je verschillen en overeenkomsten: de vorm van de ramen, de toren en de muren. Zo kun je een kerk onderzoeken als een echte historicus.'},
+  vragen:['Hoe heten de grote donkerrode stenen?|Kloostermoppen|Kiezelstenen|Dakpannen|Tegels',
+          'In welk dorp staat een middeleeuwse kerk?|Sellingen|Parijs|Amsterdam-Noord|Londen',
+          'Wanneer werden deze kerken gebouwd?|In de middeleeuwen|In 2020|In de ijstijd|In de Romeinse tijd',
+          'Hoe onderzoek je een kerk?|Door goed te kijken naar ramen, toren en muren|Door hem af te breken|Door er niet naar te kijken|Door hem te verven'],
+  open:['Waarom bouwden mensen hun kerk van steen en niet van hout?','sterk','brand','lang','stevig'],
+  plek:{naam:'Kerk van Onstwedde',waar:'Onstwedde',let:'Bekijk de muren. Zie je de grote kloostermoppen? Hoe zien de ramen eruit?'},
+  doe:[['ab','Teken een kerk met een toren.'],['abc','Meet een kloostermop en een gewone baksteen. Wat is het verschil?'],
+       ['cd','Maak een lijstje van de kenmerken van een oude kerk.'],['de','Vergelijk twee kerken in Westerwolde.'],['e','Waarom was de kerk vroeger zo belangrijk in een dorp? Leg uit.']],
+  klas:{voor:'Welk oud gebouw staat er bij jullie in de buurt?',na:'Bespreek samen: welke kerk zou je het liefst bezoeken?'}},
+{nr:7,titel:'Klooster Ter Apel',periode:'1465',j:1465,g:'Het Huis van het Nieuwe Licht',tv:4,
+  kern:'hoe het klooster van Ter Apel als enige van de 34 middeleeuwse kloosters in Groningen nog overeind staat, en hoe de monniken er leefden',
+  hints:['Er waren 34 kloosters in Groningen.','Alleen Ter Apel staat nog.','Het klooster heet ook het Huis van het Nieuwe Licht.'],
+  les:{jong:'In de middeleeuwen waren er in Groningen veel kloosters. Nu staat er nog maar één: het klooster van Ter Apel. Daar woonden monniken. Ze baden en zongen samen. Ze werkten in de tuin. Je kunt het klooster nog bezoeken.',
+       oud:'In de middeleeuwen stonden er in het gebied van de huidige provincie Groningen 34 kloosters. Alleen het klooster van Ter Apel staat nog overeind. Het heette Domus Novae Lucis, Latijn voor Huis van het Nieuwe Licht. De monniken leefden volgens vaste regels. Ze baden en zongen een paar keer per dag, zoals het Salve Regina. Ze schreven met mooie letters en er waren ramen van glas in lood. Nu is het klooster een museum.'},
+  vragen:['Hoeveel middeleeuwse kloosters waren er in Groningen?|34|3|340|1',
+          'Wat betekent Domus Novae Lucis?|Huis van het Nieuwe Licht|Huis van de Koning|Grote Kerk|Oude Burcht',
+          'Wat deden de monniken een paar keer per dag?|Bidden en zingen|Voetballen|Tv kijken|Vissen op zee',
+          'Wat is het klooster nu?|Een museum|Een supermarkt|Een school|Een station'],
+  open:['Zou jij als monnik in een klooster willen leven? Waarom wel of niet?','stil','regels','bidden','samen'],
+  plek:{naam:'Museum Klooster Ter Apel',waar:'Ter Apel',let:'Loop door de kloostergang. Zoek ramen van glas in lood en oude letters.'},
+  doe:[['ab','Teken een monnik in het klooster.'],['abc','Schrijf je naam in mooie middeleeuwse letters.'],
+       ['cd','Wat is glas in lood?'],['de','Zoek uit hoe een dag van een monnik eruitzag.'],['e','Waarom verdwenen de meeste kloosters? Zoek het uit.']],
+  klas:{voor:'Wat weet je over monniken?',na:'Bespreek samen: wat vond je het bijzonderst aan het leven in het klooster?'}},
+{nr:8,titel:'Middeleeuws Ter Apel',periode:'vanaf 1994',j:1994,g:'Een middeleeuwse markt bij het klooster',tv:10,
+  kern:'hoe er sinds 1994 elk jaar bij het klooster van Ter Apel een middeleeuwse markt wordt gehouden, waar je het leven van vroeger kunt beleven',
+  hints:['Het feest is elk eerste weekend van september.','Er zijn soldaten, kooplui, ambachtslieden en muzikanten.','Het lijkt op een jaarmarkt van vroeger.'],
+  les:{jong:'Elk jaar in september is er een groot feest bij het klooster van Ter Apel. Dan lijkt het weer de middeleeuwen. Mensen dragen kleren van vroeger. Er zijn soldaten, muzikanten en kraampjes. Je kunt zien hoe mensen vroeger werkten.',
+       oud:'Sinds 1994 wordt elk eerste weekend van september Middeleeuws Ter Apel gehouden. Het is een middeleeuwse jaarmarkt, zoals die vroeger bij het klooster werd gehouden. Groepen mensen in middeleeuwse kleding slaan hun kampementen op rond het klooster. Je ziet soldaten en huurlingen, maar ook marktkooplui, ambachtslieden en muzikanten. Zo wordt geschiedenis weer levend.'},
+  vragen:['Wanneer is Middeleeuws Ter Apel?|Het eerste weekend van september|Op Koningsdag|Met kerst|In januari',
+          'Sinds wanneer bestaat het feest?|Sinds 1994|Sinds 1465|Sinds 1200|Sinds 2024',
+          'Waar wordt het gehouden?|Rond het klooster van Ter Apel|In Amsterdam|Op het strand|In een voetbalstadion',
+          'Wie zie je op de markt?|Soldaten, kooplui en muzikanten|Astronauten|Robots|Piraten uit de ruimte'],
+  open:['Wat leer je van een markt waar mensen doen alsof het de middeleeuwen is?','zien','beleven','vroeger','leren'],
+  plek:{naam:'Jaarmarkt bij het klooster',waar:'Rond het klooster van Ter Apel, eerste weekend van september',let:'Kijk naar de ambachten. Welk werk bestaat nu niet meer?'},
+  doe:[['ab','Verkleed je als iemand uit de middeleeuwen.'],['abc','Maak een kraampje voor een middeleeuwse markt in de klas.'],
+       ['cd','Wat is een ambachtsman?'],['de','Zoek uit welke ambachten er in de middeleeuwen waren.'],['e','Is een nagespeelde markt een goede bron voor geschiedenis? Leg uit.']],
+  klas:{voor:'Ben jij weleens naar een historisch feest geweest?',na:'Bespreek samen: wat zou je op een middeleeuwse markt willen kopen?'}}
 ];
 })();
 
