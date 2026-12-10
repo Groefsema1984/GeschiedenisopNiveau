@@ -295,7 +295,10 @@ MORFOLOGIK_RULE_NL_NL | Bakkersstraatje | Drie zinnen over het venster Het Bakke
 MORFOLOGIK_RULE_NL_NL | Bakkersstraatje | Het Bakkersstraatje
 MORFOLOGIK_RULE_NL_NL | Bakkersstraatje | Rond 1925 bouwden de gebroeders Van Willigen, bakkers, zeven arbeiderswoningen tussen de Groeneweg en de Waaldijk bij Vuren. Het straatje kreeg de naam Bakkerss
 MORFOLOGIK_RULE_NL_NL | Balderik | In 944 liet koning Otto I de bezittingen van de Utrechtse bisschop Balderik in het bos Fulnaho beschermen. Zonder toestemming van de bisschop mocht niemand er j
+MORFOLOGIK_RULE_NL_NL | Balderik | In 953 kreeg bisschop Balderik de Vechtstreek.
 MORFOLOGIK_RULE_NL_NL | Balderik | In 954 begon bisschop Balderik in Oldenzaal een groep geestelijken, een kapittel. De resten van de heilige Plechelmus werden naar Oldenzaal gebracht. Voor 1150 
+MORFOLOGIK_RULE_NL_NL | Balderik | Langs de Vecht lagen in de vroege middeleeuwen kleine nederzettingen. Onder Karel de Grote werd bijna alle woeste grond eigendom van de keizer. Hij bestuurde he
+MORFOLOGIK_RULE_NL_NL | Balderik | Wat kreeg bisschop Balderik in 953?
 MORFOLOGIK_RULE_NL_NL | Baljée | In welke stad op Java werd Baljée rijk?
 MORFOLOGIK_RULE_NL_NL | Baljée | Jacobus Baljée werd in 1752 in Leeuwarden geboren. Zijn ouders stierven jong, en hij groeide op in het Stadsweeshuis. Hij werd chirurg en voer als scheepsarts m
 MORFOLOGIK_RULE_NL_NL | Baljée | Over welk venster uit de Canon van Leeuwarden gaat dit? Baljée groeide op in het Stadsweeshuis.
@@ -675,6 +678,7 @@ MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Hoe heet de architect van de Dominicuske
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Na de Opstand mochten katholieken hun geloof lang niet openlijk vieren. In de negentiende eeuw veranderde dat. Rond 1850 was ongeveer 41 procent van de Alkmaard
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Van de Dominicuskerk staat nu alleen nog een toren.
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Wat gebeurde er in 1985 met de Dominicuskerk?
+MORFOLOGIK_RULE_NL_NL | Dorelies | In de zomer van 1974 bedachten Dorelies Kraakman en Sylvia Bodnár een feministische boekwinkel, omdat boeken over vrouwen in Utrecht nauwelijks te krijgen waren
 MORFOLOGIK_RULE_NL_NL | Drakestein | Bosch van Drakestein, via zijn testament
 MORFOLOGIK_RULE_NL_NL | Dream | Canon van Tiel: Popgroep The Dream
 MORFOLOGIK_RULE_NL_NL | Dream | Drie zinnen over het venster Popgroep The Dream. Eén zin klopt niet.
@@ -774,6 +778,8 @@ MORFOLOGIK_RULE_NL_NL | Ewsum | In de veertiende eeuw was Ter Heyl een bezit van
 MORFOLOGIK_RULE_NL_NL | Ewsum | Over welk venster uit de Canon van het Westerkwartier gaat dit? Wigbold van Ewsum kocht vanaf 1508 veel veen.
 MORFOLOGIK_RULE_NL_NL | Ewsum | Wigbold van Ewsum
 MORFOLOGIK_RULE_NL_NL | Ewsum | Wigbold van Ewsum kocht in de zestiende eeuw veel land en liet de burcht Nienoord bouwen. In 1524 was hij klaar. Hij gebruikte stenen van oudere huizen. In 1672
+MORFOLOGIK_RULE_NL_NL | Eyckenstein | Adriaan Hendrik Eyck woonde op buitenplaats Eyckenstein.
+MORFOLOGIK_RULE_NL_NL | Eyckenstein | Na 1780 ging het slecht met de Republiek. Engeland blokkeerde de handel en stadhouder Willem V kreeg de schuld. Patriotten eisten veranderingen en oefenden met 
 MORFOLOGIK_RULE_NL_NL | Faarken | Drie zinnen over het venster Elsijn kumm' ries gauw van 't Faarken. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Faarken | Elsijn kumm' ries gauw van 't Faarken
 MORFOLOGIK_RULE_NL_NL | Faarken | Land van Vollenhove: Elsijn kumm' ries gauw van 't Faarken
@@ -1570,10 +1576,17 @@ MORFOLOGIK_RULE_NL_NL | Ludger | De Gelderse canon: Werenfried en Ludger
 MORFOLOGIK_RULE_NL_NL | Ludger | Drie zinnen over het venster Ludger en Bernlef. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Ludger | Drie zinnen over het venster Werenfried en Ludger. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Ludger | In 726 schonk Karel Martel, een machtige Frankische leider, land rond Elst aan bisschop Willibrord. De Franken kregen zo grip op het rivierengebied. De Ierse pr
+MORFOLOGIK_RULE_NL_NL | Ludger | In de vroege middeleeuwen woonden Friezen in de Vechtstreek. Rond 690 versloeg de Frankische leider Pippijn II de Friese koning Radbod bij Dorestad. Daarna kreg
 MORFOLOGIK_RULE_NL_NL | Ludger | Ludger en Bernlef
+MORFOLOGIK_RULE_NL_NL | Ludger | Ludger uit de Vechtstreek (742).
+MORFOLOGIK_RULE_NL_NL | Ludger | Ludger uit de Vechtstreek (742). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Ludger | Ludger uit de Vechtstreek.
+MORFOLOGIK_RULE_NL_NL | Ludger | Ludger werd rond 742 in de Vechtstreek geboren.
 MORFOLOGIK_RULE_NL_NL | Ludger | Over welk venster uit de Canon van Lochem gaat dit? Ludger was een missionaris.
+MORFOLOGIK_RULE_NL_NL | Ludger | Waar ging Ludger naar school?
 MORFOLOGIK_RULE_NL_NL | Ludger | Waar werd Ludger in 805 bisschop?
 MORFOLOGIK_RULE_NL_NL | Ludger | Waarom is er een beeld van Ludger gemaakt?
+MORFOLOGIK_RULE_NL_NL | Ludger | Wat deed Ludger in Duitsland?
 MORFOLOGIK_RULE_NL_NL | Ludger | Wat wilden Werenfried en Ludger?
 MORFOLOGIK_RULE_NL_NL | Ludger | Welke Duitse stad werd het bisdom van Ludger, waar ook de Achterhoek onder viel?
 MORFOLOGIK_RULE_NL_NL | Ludger | Werenfried en Ludger
@@ -1814,6 +1827,8 @@ MORFOLOGIK_RULE_NL_NL | Nieuwestad | Vanaf de zeventiende eeuw trokken Duitse ha
 MORFOLOGIK_RULE_NL_NL | Nievelt | In 1852 liet baron Van Zuylen van Nievelt het buitenhuis De Schaffelaar bouwen. Het lijkt op een kasteel uit de middeleeuwen, met torentjes en spitse ramen. Het
 MORFOLOGIK_RULE_NL_NL | Niewindt | Bisschop Niewindt
 MORFOLOGIK_RULE_NL_NL | Niewindt | Na 1634 kwamen er overal op het eiland plantages. Daar woonden tot slaaf gemaakten in kleine huisjes van leem en maïsstengels. Na de afschaffing van de slaverni
+MORFOLOGIK_RULE_NL_NL | Niftarlake | De gouw Niftarlake
+MORFOLOGIK_RULE_NL_NL | Niftarlake | Langs de Vecht lagen in de vroege middeleeuwen kleine nederzettingen. Onder Karel de Grote werd bijna alle woeste grond eigendom van de keizer. Hij bestuurde he
 MORFOLOGIK_RULE_NL_NL | Nije | Drie zinnen over het venster Van Heemstraweg: 'De Nije Weg'. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Nije | Kerst Zwart (1859-1935) kwam uit Nije Haske in Friesland. In 1889 werd hij hoofd van de Dorpsschool in Ruurlo. Hij zwierf graag door de natuur en schreef poëtis
 MORFOLOGIK_RULE_NL_NL | Nije | Van Heemstraweg: 'De Nije Weg'
@@ -2156,6 +2171,7 @@ MORFOLOGIK_RULE_NL_NL | Pinkenberg | Na de beurskrach in Amerika in 1929 kwam er
 MORFOLOGIK_RULE_NL_NL | Pinkenberg | Zo ontstond het openluchttheater De Pinkenberg.
 MORFOLOGIK_RULE_NL_NL | Pinksterpoppen | Canon van Buren: Pinksterpoppen
 MORFOLOGIK_RULE_NL_NL | Pinksterpoppen | Drie zinnen over het venster Pinksterpoppen. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Pippijn | In de vroege middeleeuwen woonden Friezen in de Vechtstreek. Rond 690 versloeg de Frankische leider Pippijn II de Friese koning Radbod bij Dorestad. Daarna kreg
 MORFOLOGIK_RULE_NL_NL | Pithecanthropus | Eugène Dubois werd in 1858 in Eijsden geboren en ging in Roermond naar school. Hij werd arts, maar wilde vooral weten hoe de mens is ontstaan. Hij reisde naar J
 MORFOLOGIK_RULE_NL_NL | Plaveen | Het laatste grote bouwgebied van Huizen ligt langs de kust van het Gooimeer. In 1992 werd besloten daar te bouwen. Particulieren konden er een kavel kopen. Aan 
 MORFOLOGIK_RULE_NL_NL | Plechelmus | Ik ben genoemd naar Plechelmus.
@@ -2206,6 +2222,7 @@ MORFOLOGIK_RULE_NL_NL | Quietus | De Romeinen kozen de Rijn als noordgrens van h
 MORFOLOGIK_RULE_NL_NL | Rabenhaupt | In 1672 vielen Frankrijk, Engeland, Münster en Keulen de Republiek aan. Bisschop Bernhard von Galen uit Münster, Bommen Berend, trok op naar Groningen. Coevorde
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod verwoestte mijn kerk.
+MORFOLOGIK_RULE_NL_NL | Radbod | In de vroege middeleeuwen woonden Friezen in de Vechtstreek. Rond 690 versloeg de Frankische leider Pippijn II de Friese koning Radbod bij Dorestad. Daarna kreg
 MORFOLOGIK_RULE_NL_NL | Radbod | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
 MORFOLOGIK_RULE_NL_NL | Rauwenhof | Na de oorlog bleef Tiel groeien. In 1954 had de stad 15.000 inwoners, in 1976 al 25.000. Er kwamen nieuwe wijken zoals Tiel-West, De Hennepe, de Kloosterbuurt e
 MORFOLOGIK_RULE_NL_NL | Ravesteyn | In 1946 gebruikte de kerk van Buurmalsen het huis Klein Ravenstein aan de Lingedijk als rusthuis voor dertig ouderen. Het huis was in 1850 gebouwd. In 1963 verh
@@ -2218,6 +2235,32 @@ MORFOLOGIK_RULE_NL_NL | Reformatoir | Canon van Groningen: Het Reglement Reforma
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Drie zinnen over het venster Het Reglement Reformatoir. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Het Reglement Reformatoir
 MORFOLOGIK_RULE_NL_NL | Reformatoir | In 1747 en 1748 kwamen mensen in opstand tegen de regenten, de rijke families die het bestuur in handen hadden. In het Oldambt waren ze bovendien al lang boos o
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? Dirkje Kuik was kunstenaar en schrijver uit Utrecht.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? Het COC begon in 1946 in Amsterdam.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? In 1730 werden in Utrecht mannen opgepakt omdat ze van mannen hielden.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? In 1911 kwam er een nieuw wetsartikel: 248bis.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? In 1981 kwamen de eerste berichten over een nieuwe ziekte.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? In 2013 kwam er in Utrecht een regenboogzebrapad.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? Jongeren onder de 21 mochten niet bij het COC.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? Roze Zaterdag is een jaarlijkse dag voor de regenbooggemeenschap.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? Sinds 1811 gold de Franse wet.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? Twee vrouwen bedachten een boekwinkel over vrouwen.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? Utrecht had weinig cafés voor homo's.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? Vroeger heette een inwoner van Utrecht een Utrechtenaar.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Over welk venster uit de Regenboogcanon van Utrecht gaat dit? Vroeger werd homoseksualiteit op de universiteit als ziekte behandeld.
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: 'Utrechtenaar' in de ban
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: Aids
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: Café De Pauw
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: De Heksenkelder
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: Dertig Utrechtenaren veroordeeld
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: Homo- en lesbische studies
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: Homoseksualiteit in het strafrecht
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: Oprichting COC Utrecht
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: Oprichting PANN
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: Publicatie 'Huishoudboekje met rozijnen'
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: Roze Zaterdag
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: Sodomieprocessen
+MORFOLOGIK_RULE_NL_NL | Regenboogcanon | Regenboogcanon van Utrecht: Symbolen in de openbare ruimte
 MORFOLOGIK_RULE_NL_NL | Reginmunt | Aan wie schonk Reginmunt bezit op het eiland?
 MORFOLOGIK_RULE_NL_NL | Reginmunt | De oudste vermelding van Ameland komt uit het begin van de negende eeuw. Een edelman, Reginmunt, schonk toen bezit op het eiland aan de abdij van Fulda in Duits
 MORFOLOGIK_RULE_NL_NL | Reichswald | Het Koningsven was een gebied van ongeveer 1000 hectare veen en heide tussen de Sint-Jansberg en het Duitse Reichswald. In de achttiende eeuw was het van de kon
@@ -2547,8 +2590,11 @@ MORFOLOGIK_RULE_NL_NL | Stichtse | Bisschop en Staten sluiten de Stichtse Landbr
 MORFOLOGIK_RULE_NL_NL | Stichtse | Bisschop en Staten sluiten de Stichtse Landbrief (1375). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Stichtse | Bisschop en Staten sluiten de Stichtse Landbrief.
 MORFOLOGIK_RULE_NL_NL | Stichtse | Canon van de stad Utrecht: Stichtse Landbrief
+MORFOLOGIK_RULE_NL_NL | Stichtse | De Stichtse burgeroorlog
 MORFOLOGIK_RULE_NL_NL | Stichtse | De bisschop van Utrecht was niet alleen geestelijk leider, maar ook landsheer van het Sticht Utrecht. Op 17 mei 1375 beloofde bisschop Arnold van Hoorn in de St
+MORFOLOGIK_RULE_NL_NL | Stichtse | Drie zinnen over het venster De Stichtse burgeroorlog. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Stichtse | Drie zinnen over het venster Stichtse Landbrief. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Stichtse | Regio Noordwest: De Stichtse burgeroorlog
 MORFOLOGIK_RULE_NL_NL | Stichtse | Stichtse Landbrief
 MORFOLOGIK_RULE_NL_NL | Stinapa | Het eiland is ongeveer 87 miljoen jaar oud. Na de komst van de Spanjaarden in 1499 en de Nederlanders in 1634 veranderde het landschap sterk. Het eiland werd ve
 MORFOLOGIK_RULE_NL_NL | Stirum | Canon van Hoogeveen: Leopold graaf van Limburg Stirum wordt geboren
@@ -2723,6 +2769,9 @@ MORFOLOGIK_RULE_NL_NL | Vanghentoren | Canon van Harderwijk: De Vanghentoren
 MORFOLOGIK_RULE_NL_NL | Vanghentoren | De Vanghentoren
 MORFOLOGIK_RULE_NL_NL | Vanghentoren | Drie zinnen over het venster De Vanghentoren. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Vanghentoren | Harderwijk werd in de oorlog weinig beschadigd. Na 1945 groeide de bevolking snel. Rond 1970 werden in de Vuldersbuurt vissershuisjes en een stadsboerderij gesl
+MORFOLOGIK_RULE_NL_NL | Vechtklei | Stenen van Vechtklei (1300).
+MORFOLOGIK_RULE_NL_NL | Vechtklei | Stenen van Vechtklei (1300). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Vechtklei | Stenen van Vechtklei.
 MORFOLOGIK_RULE_NL_NL | Veldeke | De Nieuwe Canon van Limburg: Hendrik van Veldeke
 MORFOLOGIK_RULE_NL_NL | Veldeke | Drie zinnen over het venster Hendrik van Veldeke. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Veldeke | Hendrik van Veldeke
@@ -2974,6 +3023,8 @@ MORFOLOGIK_RULE_NL_NL | Wieven | Drie zinnen over het venster Witte Wieven van Z
 MORFOLOGIK_RULE_NL_NL | Wieven | Witte Wieven van Zwiep
 MORFOLOGIK_RULE_NL_NL | Wievenkuil | De Witte Wieven komen voor in oude Germaanse sagen, ook elders in Noordoost-Nederland. Ze zouden wonen in grafheuvels, kuilen of moerassen. Op de Kale Berg bij 
 MORFOLOGIK_RULE_NL_NL | Wigelius | Johannes Wigelius
+MORFOLOGIK_RULE_NL_NL | Wijngaerdt | Lange tijd schilderden landschapsschilders vooral binnen, in hun atelier. Rond 1830 veranderde dat: met verf in tubes konden ze buiten werken. Ze schilderden sn
+MORFOLOGIK_RULE_NL_NL | Wijngaerdt | Piet van Wijngaerdt woonde in Abcoude.
 MORFOLOGIK_RULE_NL_NL | Wijsterse | Op 2 en 3 oktober 1942 werden de Joodse inwoners van Hoogeveen vanaf het station weggevoerd. In 1944 lagen er Duitse opleidingseenheden in Hoogeveen. Vanaf 22 n
 MORFOLOGIK_RULE_NL_NL | Wildemanshofje | Rijke Alkmaarders stichtten vroeger hofjes: huisjes rond een binnentuin, voor arme ouderen, vaak voor familie of voor mensen met hetzelfde geloof. Het oudste ho
 MORFOLOGIK_RULE_NL_NL | Wildernisse | Canon van Waterland: Wildernisse
@@ -3620,6 +3671,7 @@ MORFOLOGIK_RULE_NL_NL | tinstad | In de jaren zestig en zeventig was Tiel een ec
 MORFOLOGIK_RULE_NL_NL | tinstad | Over welk venster uit de Canon van Tiel gaat dit? Tiel heette de tinstad.
 MORFOLOGIK_RULE_NL_NL | torarol | Naast mijn ingang staat een monument in de vorm van een torarol.
 MORFOLOGIK_RULE_NL_NL | traiectum | Wat betekent het woord traiectum?
+MORFOLOGIK_RULE_NL_NL | travestieavonden | In de jaren vijftig waren er in Utrecht een paar cafés waar homo's werden gedoogd. Café De Pauw aan de Oudegracht 64 werd een bekende ontmoetingsplek. Later kwa
 MORFOLOGIK_RULE_NL_NL | troffelbeeld | Vanaf de jaren zestig wilden veel jongeren breken met oude gewoonten. Er kwamen nieuwe vormen van muziek, kunst en protest. In 1971 ging de beeldententoonstelli
 MORFOLOGIK_RULE_NL_NL | tumbafestival | In 1971 begon het tumbafestival.
 MORFOLOGIK_RULE_NL_NL | tumbafestival | Na 30 mei 1969 kregen de eigen kunst, muziek en taal van Curaçao veel meer aandacht. Jongeren organiseerden festivals met deelnemers van alle eilanden. In 1971 
@@ -3914,6 +3966,7 @@ STRAAT_HL | hoofdstraat | Rond 1750 gingen Tiel, Buren en Culemborg praten over 
 STRAAT_HL | klinkerweg | In 1831 kwam de eerste klinkerweg.
 STRAAT_HL | klinkerweg | In de middeleeuwen waren wegen vaak modderig en slecht. Boeren reden met paard en wagen plaggen en hout van de heide naar hun boerderij. Koning-stadhouder Wille
 STRAAT_HL | marktplein | Culemborg heeft drie marktpleinen, die samen het hart van de oude binnenstad vormen. Na 1250 bouwden kooplieden hun eerste huizen bij het grote marktplein. Elke
+STRAAT_HL | straatweg | De straatweg van De Bilt naar Utrecht was lang de enige verharde weg in de omgeving. Koning Willem I wilde het land moderniseren en liet wegen verbeteren. In 18
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 T | t | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
