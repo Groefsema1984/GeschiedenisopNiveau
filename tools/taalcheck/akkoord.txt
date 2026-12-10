@@ -2218,6 +2218,9 @@ MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1050 verhuisde de Paulusabdij naar Utre
 MORFOLOGIK_RULE_NL_NL | Paushuize | Adriaan Florisz werd in 1459 in Utrecht geboren als zoon van een timmerman. Hij studeerde en werd hoogleraar in Leuven. Vanaf 1507 was hij de leraar van de jong
 MORFOLOGIK_RULE_NL_NL | Pavijen | Sinds 1936 ligt Culemborg aan de A2, een belangrijke weg van noord naar zuid. De auto werd steeds belangrijker. Meteen na de Tweede Wereldoorlog werd aan de wes
 MORFOLOGIK_RULE_NL_NL | Pavijen | Willem Hendrik Gispen (1890-1981) was een Nederlandse meubelontwerper. Hij hield van strakke, eenvoudige vormen die goed werkten. Dat heet De Nieuwe Zakelijkhei
+MORFOLOGIK_RULE_NL_NL | Peerke | Nederland werd mede rijk door koloniën, zoals Indonesië, Suriname en de Antillen. Dat had een heel donkere kant. Nederlanders deden mee aan de slavenhandel: mil
+MORFOLOGIK_RULE_NL_NL | Peerke | Peerke Donders kwam uit Tilburg.
+MORFOLOGIK_RULE_NL_NL | Peerke | Uit welke stad kwam Peerke Donders?
 MORFOLOGIK_RULE_NL_NL | Pesserveld | Hoogeveen was eeuwenlang verdeeld: er was Echtens-Hoogeveen, Zuidwoldiger-Hoogeveen en een deel dat bij Pesse hoorde, elk met een eigen bestuurder, een schulte.
 MORFOLOGIK_RULE_NL_NL | Petershuis | In Gennep is veel kunst te zien. Bij de rotonde in Milsbeek staat Stone Hands. In het centrum staan beelden en een Holocaustmonument. Op een plein ligt een moza
 MORFOLOGIK_RULE_NL_NL | Petruskerk | De Petruskerk
@@ -2230,6 +2233,8 @@ MORFOLOGIK_RULE_NL_NL | Ph | Dominee Ph.J. Hoedemaker
 MORFOLOGIK_RULE_NL_NL | Ph | Drie zinnen over het venster Dominee Ph.J. Hoedemaker. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Ph | Eeuwenlang hielpen kinderen mee op het land. In de negentiende eeuw kwamen er ook fabrieken. In Veenendaal stonden textiel- en sigarenfabrieken, in Zeist kwam l
 MORFOLOGIK_RULE_NL_NL | Ph | Regio Zuidoost: Dominee Ph.J. Hoedemaker
+MORFOLOGIK_RULE_NL_NL | Philipshuis | Philips maakte in Eindhoven gloeilampen, later radio's en televisies. Eindhoven geldt als de bakermat van de Nederlandse televisie. Geen stad is zo gevormd door
+MORFOLOGIK_RULE_NL_NL | Philipshuis | Veel mensen woonden in een Philipshuis en sportten bij PSV.
 MORFOLOGIK_RULE_NL_NL | Philipslijn | In 1913 opende de Nederlandsche Tramweg Maatschappij een tramlijn van 43 kilometer. Hij liep van Drachten via Marum, Leek en Roden naar Groningen. Na de Duitse 
 MORFOLOGIK_RULE_NL_NL | Philipslijn | Waarom heette de goederentram de Philipslijn?
 MORFOLOGIK_RULE_NL_NL | Physica | Canon van Alkmaar: Physica en het Nut
@@ -2974,6 +2979,8 @@ MORFOLOGIK_RULE_NL_NL | Vlaardingencultuur | Door het stijgen van de zeespiegel 
 MORFOLOGIK_RULE_NL_NL | Vledderschool | In 1901 kwam de leerplicht: alle kinderen van 6 tot 12 jaar moesten naar school. In Meppel werd toen de Vledderschool gebouwd, op dat moment de modernste school
 MORFOLOGIK_RULE_NL_NL | Vlie | Bij Westerklief op Wieringen zijn twee Vikingschatten gevonden. De eerste, uit 1996, is de grootste Vikingschat van Nederland: in een aardewerken potje zaten ar
 MORFOLOGIK_RULE_NL_NL | Vlie | In 944 liet koning Otto I de bezittingen van de Utrechtse bisschop Balderik in het bos Fulnaho beschermen. Zonder toestemming van de bisschop mocht niemand er j
+MORFOLOGIK_RULE_NL_NL | Vlisco | Na de Eerste Wereldoorlog groeide de welvaart en dat gaf de kunst nieuwe energie. Een bekende stroming was De Stijl, met strakke lijnen en de primaire kleuren r
+MORFOLOGIK_RULE_NL_NL | Vlisco | Philips en Vlisco waren sterk in ontwerp.
 MORFOLOGIK_RULE_NL_NL | Voetius | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
 MORFOLOGIK_RULE_NL_NL | Vogelensangh | De bekende architect Pierre Cuypers ontwierp de Ewaldenkerk in Druten. Om genoeg stenen te hebben, liet hij eerst een steenfabriek bouwen. Na de bouw ging die v
 MORFOLOGIK_RULE_NL_NL | Vollenhovers | In de middeleeuwen was Vollenhove samen met Kampen belangrijk voor de vangst van steur. Later visten de Vollenhovers met botters en schokkers op de Zuiderzee. T
@@ -3392,6 +3399,7 @@ MORFOLOGIK_RULE_NL_NL | dreeven | Drie zinnen over het venster Lieve laanen, don
 MORFOLOGIK_RULE_NL_NL | dreeven | Lieve laanen, donkre dreeven
 MORFOLOGIK_RULE_NL_NL | dreum | Jan Hendrik Neuteboom werd in 1865 in Vlagtwedde geboren. Hij leerde voor onderwijzer en was van 1884 tot 1896 meester in Sellingen. Later woonde hij in Den Haa
 MORFOLOGIK_RULE_NL_NL | dt-twijfel | Gebruik bij dt-twijfel een ander werkwoord dat je wel hoort, zoals "lopen": hij loopt, dus hij wordt.
+MORFOLOGIK_RULE_NL_NL | durften | In de Tweede Wereldoorlog werden zes miljoen Joden vermoord. Anne Frank werd het bekendste gezicht van die vervolging door haar dagboek. Ook in Brabant werden J
 MORFOLOGIK_RULE_NL_NL | dwarsdeelschuur | Vanaf de zeventiende eeuw werd landbouw steeds belangrijker in Zeeland. Rijke boeren bouwden grote schuren, soms wel 35 tot 50 meter lang. De deuren zaten in de
 MORFOLOGIK_RULE_NL_NL | dèr | Canon van Doetinchem: Johan Andreas dèr Mouw
 MORFOLOGIK_RULE_NL_NL | dèr | Drie zinnen over het venster Johan Andreas dèr Mouw. Eén zin klopt niet.
@@ -3627,10 +3635,12 @@ MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" i
 MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Handelssteden zoals Deventer en Kampen werken samen in de Hanze in 1356. Hoeveel jaar zit daartussen?
 MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Maria van Bourgondië tekent het Groot Privilege in 1477. Hoeveel jaar zit daartussen?
 MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Willem van Oranje wordt vermoord in Delft in 1584. Hoeveel jaar zit daartussen?
+MORFOLOGIK_RULE_NL_NL | olla | Een van de oudste zinnen in het Nederlands is Hebban olla vogala: alle vogels zijn al aan hun nest begonnen. Een monnik schreef hem rond 1100 op, waarschijnlijk
 MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala
 MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala? Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | olla | In welke grote periode hoort Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | olla | Over welk venster uit de Blikken op Brabant gaat dit? Hebban olla vogala is een heel oude Nederlandse zin.
 MORFOLOGIK_RULE_NL_NL | olla | Wat betekent "Hebban olla vogala nestas hagunnan"?
 MORFOLOGIK_RULE_NL_NL | olla | Welke jaartallen horen bij Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | olla | Wie of wat was Hebban olla vogala?
@@ -3837,10 +3847,12 @@ MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala"
 MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Handelssteden zoals Deventer en Kampen werken samen in de Hanze in 1356. Hoeveel jaar zit daartussen?
 MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Maria van Bourgondië tekent het Groot Privilege in 1477. Hoeveel jaar zit daartussen?
 MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Willem van Oranje wordt vermoord in Delft in 1584. Hoeveel jaar zit daartussen?
+MORFOLOGIK_RULE_NL_NL | vogala | Een van de oudste zinnen in het Nederlands is Hebban olla vogala: alle vogels zijn al aan hun nest begonnen. Een monnik schreef hem rond 1100 op, waarschijnlijk
 MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala
 MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala? Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | vogala | In welke grote periode hoort Hebban olla vogala?
+MORFOLOGIK_RULE_NL_NL | vogala | Over welk venster uit de Blikken op Brabant gaat dit? Hebban olla vogala is een heel oude Nederlandse zin.
 MORFOLOGIK_RULE_NL_NL | vogala | Wat betekent "Hebban olla vogala nestas hagunnan"?
 MORFOLOGIK_RULE_NL_NL | vogala | Welke jaartallen horen bij Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | vogala | Wie of wat was Hebban olla vogala?
@@ -3895,8 +3907,11 @@ NL_CHECKCASE_DE_GROOTE | de Groote | Burgemeester Hulst van Zijpe ijverde jarenl
 NL_CHECKCASE_DE_GROOTE | de Groote | Canon van Tiel: Oprichting van de Groote Sociëteit
 NL_CHECKCASE_DE_GROOTE | de Groote | Drie zinnen over het venster Oprichting van de Groote Sociëteit. Eén zin klopt niet.
 NL_CHECKCASE_DE_GROOTE | de Groote | In 1597 werd de Zijpe definitief ingedijkt. In 1947 vierde men het 350-jarig bestaan met vier feestdagen in Schagerbrug, met een veemarkt, een kermis en vuurwer
+NL_CHECKCASE_DE_GROOTE | de Groote | In 1929 stortte de Amerikaanse aandelenbeurs in. Daarna raakte de hele wereldeconomie in een crisis: de Grote Depressie. Ook in Brabant verloren veel mensen hun
+NL_CHECKCASE_DE_GROOTE | de Groote | Op de Groote Heide bij Leende werd bos geplant.
 NL_CHECKCASE_DE_GROOTE | de Groote | Oprichting van de Groote Sociëteit
 NL_CHECKCASE_DE_GROOTE | de Groote | Vanaf het midden van de achttiende eeuw kwamen er kranten in Nederland. Ze waren dun en duur. Op 27 maart 1764 richtten Tielse heren een sociëteit op: een club 
+NL_CHECKCASE_DE_GROOTE | de Groote | Wat gebeurde er op de Groote Heide bij Leende?
 NL_CHECKCASE_DE_KERK | De kerk | Canon van Groesbeek: De kerk sluit
 NL_CHECKCASE_DE_KERK | De kerk | Drie zinnen over het venster De kerk in het midden. Eén zin klopt niet.
 NL_CHECKCASE_DE_KERK | De kerk | Drie zinnen over het venster De kerk sluit. Eén zin klopt niet.
@@ -4044,6 +4059,7 @@ NL_SIMPLE_REPLACE_LIEVE_HEER | Lieve Heer | Ons' Lieve Heer op Solder
 NL_SIMPLE_REPLACE_NIEUWE_NIEDORP | Nieuwe Niedorp | Op 30 oktober 1898 reed de eerste stoomtram van Schagen via Barsingerhorn, Winkel en Nieuwe Niedorp naar Wognum. Op 1 maart 1912 kwam er een tweede lijn van Sch
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_OUD_GEMEENTEHUIS | oud gemeentehuis | Over welk venster uit de Canon van Lochem gaat dit? Het museum zit in een oud gemeentehuis.
+NL_SIMPLE_REPLACE_PETER_PAUL | Peter Paul | De Nederlandse schilderkunst van de Gouden Eeuw is wereldberoemd. Het boegbeeld is Rembrandt, bekend om het sterke verschil tussen licht en donker. Hij en zijn 
 NL_SIMPLE_REPLACE_PIJL_EN_BOOG | pijl en boog | Met pijl en boog
 NL_SIMPLE_REPLACE_PP | pp | Gemiddelde winst33 pp
 NL_SIMPLE_REPLACE_SAMEN_MET_ELKAAR | samen met elkaar | Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.
