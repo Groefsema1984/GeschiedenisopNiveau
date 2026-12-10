@@ -36,6 +36,7 @@ DE_WKW | de Wieden | Wanneer werden de Weerribben en de Wieden samen één natio
 DIKKEN_MAN | kleinen Boer | Rond 1900 tot 1930 was ongeveer zestig procent van de grond in handen van eigenaren die er niet woonden. Kleine boeren werkten als dagloner of pachtten kleine s
 DUBBEL_WOORD | puntje puntje | puntje puntje puntje
 EE | ee | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+EEN_PAAR_DOET | Een paar doeken zijn | In 1722 kreeg schilder Willem van Kessel van het stadsbestuur de opdracht enkele zalen in het stadhuis aan de Vleesstraat te beschilderen. Hij koos taferelen ui
 EIGENNAMEN_PLAATSEN | de Nes | In de middeleeuwen groeide Amsterdam snel, en daarmee ook het aantal armen, zieken en ouderen. Zorg van de overheid bestond nog niet. Gasthuizen werden opgerich
 EIGENNAMEN_PLAATSEN | de Pol | Om droog te blijven, woonden mensen eerst op kunstmatige heuvels. In het noorden heetten die terpen of wierden, bij Putten een pol. Daarom heten veel Puttenaren
 EIGENNAMEN_PLAATSEN | het Koegras | Al vanaf 1610 waren er plannen om het Koegras tussen de Zijpe en Den Helder in te dijken. Pas in 1817 besloot koning Willem I ertoe, ook omdat er een kanaal naa
@@ -128,6 +129,7 @@ MORFOLOGIK_RULE_NL_NL | Adalbert | Willibrord en Adalbert brengen het christendo
 MORFOLOGIK_RULE_NL_NL | Adelbert | Rond 690 versloeg de Frankische vorst Pepijn de Friese koning Radboud. Na de dood van Radboud in 719 kregen de Franken hier definitief de macht. De monnik Willi
 MORFOLOGIK_RULE_NL_NL | Adelbert | Waar stierf Adelbert?
 MORFOLOGIK_RULE_NL_NL | Adelbert | Willibrord werd in 695 in Rome bisschop van de Friezen. Rond 720 trok hij door Kennemerland. Volgens een legende ontstond er bij Heiloo een bron, waar hij een h
+MORFOLOGIK_RULE_NL_NL | Adelbold | Vanaf ongeveer 820 deden krijgers uit Scandinavië, de Noormannen of Vikingen, invallen in West-Europa. Tiel werd maar één keer getroffen. In 1009 plunderden zij
 MORFOLOGIK_RULE_NL_NL | Aduarder | De Aduarder Kring
 MORFOLOGIK_RULE_NL_NL | Aduarder | Drie zinnen over het venster De Aduarder Kring. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Aduarder | In de elfde en twaalfde eeuw begon in het noorden van het Westerkwartier de dijkbouw. Kloosters namen vaak de leiding, zoals Oldeklooster, Thesinge en Aduard. I
@@ -147,6 +149,9 @@ MORFOLOGIK_RULE_NL_NL | Aemstel | Gysbrecht van Aemstel
 MORFOLOGIK_RULE_NL_NL | Aemstel | Over welk venster uit de Canon van Amstelland en de Meerlanden gaat dit? De heren van Aemstel woonden in een kasteel in Ouderkerk.
 MORFOLOGIK_RULE_NL_NL | Aemstel | Over welk venster uit de Onderwijscanon Amstelland en de Meerlanden gaat dit? De heren van Aemstel woonden in een kasteel in Ouderkerk.
 MORFOLOGIK_RULE_NL_NL | Aemstel | Van Aemstel
+MORFOLOGIK_RULE_NL_NL | Aeneis | In 1722 kreeg schilder Willem van Kessel van het stadsbestuur de opdracht enkele zalen in het stadhuis aan de Vleesstraat te beschilderen. Hij koos taferelen ui
+MORFOLOGIK_RULE_NL_NL | Aeneis | Over welk venster uit de Canon van Tiel gaat dit? Hij schilderde verhalen uit de Aeneis.
+MORFOLOGIK_RULE_NL_NL | Aeneis | Wie schreef de Aeneis?
 MORFOLOGIK_RULE_NL_NL | Aertszoon | In september 1566 kwam de calvinistische prediker Jan Aertszoon naar Harderwijk. Na zijn preek werd de Minderbroederskerk leeggehaald. In de nacht van 25 op 26 
 MORFOLOGIK_RULE_NL_NL | Aesbold | De Hasseberg ligt ten oosten van Sellingen en is 14,6 meter hoog. Hij ontstond in de ijstijd en was al heel vroeg een herkenningspunt in het vlakke land. Volgen
 MORFOLOGIK_RULE_NL_NL | Aesbold | Koning Aesbold
@@ -183,6 +188,8 @@ MORFOLOGIK_RULE_NL_NL | Amaniet | Ermelo bleef ook in de 21e eeuw een zorgdorp. 
 MORFOLOGIK_RULE_NL_NL | Amaniet | Wat zit er in De Amaniet naast zorg?
 MORFOLOGIK_RULE_NL_NL | Ambla | De oudste vermelding van Ameland komt uit het begin van de negende eeuw. Een edelman, Reginmunt, schonk toen bezit op het eiland aan de abdij van Fulda in Duits
 MORFOLOGIK_RULE_NL_NL | Ambla | Over welk venster uit de Canon van Ameland gaat dit? In de oudste oorkonde heet het eiland Ambla.
+MORFOLOGIK_RULE_NL_NL | Ambtmanshuis | In 1672 raakte de Republiek in oorlog met Frankrijk, Engeland, Münster en Keulen. Dit heet het rampjaar. In juni trokken Franse troepen over de rivieren. Tiel v
+MORFOLOGIK_RULE_NL_NL | Ambtmanshuis | In het Ambtmanshuis
 MORFOLOGIK_RULE_NL_NL | Amelandia | Voetbal was waarschijnlijk de eerste sport op Ameland die in clubs werd gespeeld. In 1928 werd in Hollum de eerste voetbalvereniging opgericht, en in 1934 krege
 MORFOLOGIK_RULE_NL_NL | Amelberga | Hoe vaak wordt de schrijn van Amelberga rondgedragen?
 MORFOLOGIK_RULE_NL_NL | Amelberga | In 714 schonken Pepijn II en zijn vrouw Plectrudis een landgoed bij Susteren aan de monnik Willibrord. Daar kwamen een kerk en een klooster. Het is de eerste ab
@@ -437,6 +444,9 @@ MORFOLOGIK_RULE_NL_NL | Broekse | Gemaal bij de Broekse Sluis
 MORFOLOGIK_RULE_NL_NL | Broekse | Vanaf de vijftiende eeuw werden de polders in het westen van West Betuwe met windmolens bemalen. Er stonden er 22, verdeeld over vijf dorpen. Tussen 1857 en 191
 MORFOLOGIK_RULE_NL_NL | Broerenkerk | In 1578 kregen de protestanten in Arnhem de overhand, met steun van stadhouder Jan van Nassau. Zij vonden dat beelden van heiligen niet in een kerk hoorden. In 
 MORFOLOGIK_RULE_NL_NL | Broerskerk | Na de Reductie van 1591 werd Nijmegen protestants en was het katholieke geloof verboden, al bleef twee derde van de inwoners katholiek. Vanaf 1795 mocht men wee
+MORFOLOGIK_RULE_NL_NL | Bronkhorsten | Na de overgang naar Gelre hoopte Tiel op rust. Maar vanaf 1350 vochten twee partijen van edelen tegen elkaar: de Heeckerens en de Bronkhorsten. Tiel koos meesta
+MORFOLOGIK_RULE_NL_NL | Bronkhorsten | Over welk venster uit de Canon van Tiel gaat dit? De partijen heetten Heeckerens en Bronkhorsten.
+MORFOLOGIK_RULE_NL_NL | Bronkhorsten | Tiel koos meestal voor de Bronkhorsten.
 MORFOLOGIK_RULE_NL_NL | Bronstijdboeren | De bronstijd duurde ongeveer van 2000 tot 800 voor Christus, de ijzertijd van 800 voor Christus tot het begin van de jaartelling. Bij de wijk Borger-West zijn s
 MORFOLOGIK_RULE_NL_NL | Bruntingerhof | Tot in de achttiende eeuw woonden Drentse boeren in een los hoes: een boerderij waarin mens en vee onder één dak leefden, zonder muur ertussen. Dat hield het hu
 MORFOLOGIK_RULE_NL_NL | Bruynzeelkeuken | Lange tijd was er in de Zaanstreek weinig geld voor kunst. Grote schilders zoals Pieter Saenredam trokken naar de steden. Tot ver in de 20e eeuw was kunst iets 
@@ -497,8 +507,17 @@ MORFOLOGIK_RULE_NL_NL | Catharijneklooster | In 1050 verhuisde de Paulusabdij na
 MORFOLOGIK_RULE_NL_NL | Catharijnepoort | Na de aanleg van de waterlinie waren de middeleeuwse muren en bastions van Utrecht niet meer nodig. Burgemeester Van Asch van Wijk wilde de stad vernieuwen. Lan
 MORFOLOGIK_RULE_NL_NL | Centro | Centro Pro Arte
 MORFOLOGIK_RULE_NL_NL | Centro | Na 30 mei 1969 kregen de eigen kunst, muziek en taal van Curaçao veel meer aandacht. Jongeren organiseerden festivals met deelnemers van alle eilanden. In 1971 
+MORFOLOGIK_RULE_NL_NL | Chassé | Canon van Tiel: Generaal Chassé
+MORFOLOGIK_RULE_NL_NL | Chassé | Drie zinnen over het venster Generaal Chassé. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Chassé | Generaal Chassé
+MORFOLOGIK_RULE_NL_NL | Chassé | Wat vind je ervan dat Chassé eerst voor Napoleon en later voor Nederland vocht?
 MORFOLOGIK_RULE_NL_NL | Chattuariërs | Volgens de overlevering ontstond Hattem in de achtste eeuw. Christelijke Hatten, of Chattuariërs, uit het Rijnland waren door de Saksen verdreven. Rond 719 zoud
 MORFOLOGIK_RULE_NL_NL | Chauken | Rond 50 voor Christus kwamen de legers van Julius Caesar tot aan de Rijn. In 47 na Christus maakte keizer Claudius de Rijn tot grens van het rijk: de limes. Het
+MORFOLOGIK_RULE_NL_NL | Chronicon | Canon van Tiel: Chronicon Tielense
+MORFOLOGIK_RULE_NL_NL | Chronicon | Chronicon Tielense
+MORFOLOGIK_RULE_NL_NL | Chronicon | Drie zinnen over het venster Chronicon Tielense. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Chronicon | In welke taal heet het boek Chronicon Tielense?
+MORFOLOGIK_RULE_NL_NL | Chronicon | Rond 1450 schreef een onbekende schrijver de Tielse Kroniek, in het Latijn Chronicon Tielense. Het is een geschiedenis van de streek met veel informatie over he
 MORFOLOGIK_RULE_NL_NL | Citadellaan | Vanaf de jaren zestig kwamen Turkse en Marokkaanse arbeiders naar Den Bosch. Ze namen hun geloof mee: de islam. Rond 1975 begonnen Marokkaanse moslims in een le
 MORFOLOGIK_RULE_NL_NL | Cittaslow-gemeente | Borger en Odoorn hadden vroeger elk een eigen burgemeester en gemeentehuis. In 1998 gingen ze samen verder als de gemeente Borger-Odoorn. Het nieuwe gemeentehui
 MORFOLOGIK_RULE_NL_NL | Claerenberg | Al in 1631, nog voordat het turfgraven echt begon, kreeg Roelof van Echten toestemming om in het veen bier te verkopen. Hij bouwde rond 1642 een brug met daarna
@@ -543,6 +562,7 @@ MORFOLOGIK_RULE_NL_NL | Cronyk | Drie zinnen over het venster De Cronyk van Zeel
 MORFOLOGIK_RULE_NL_NL | Cronyk | Hoe heette de schrijver van de Nieuwe Cronyk van Zeeland?
 MORFOLOGIK_RULE_NL_NL | Cronyk | Mattheus Smallegange uit Goes begon in 1682 aan een groot boek over de geschiedenis van Zeeland: de Nieuwe Cronyk van Zeeland. In 1696 was het klaar. Maar stede
 MORFOLOGIK_RULE_NL_NL | Csere | Van 1648 tot 1812 had Harderwijk een universiteit: de Gelderse Academie. De beroemde Zweedse natuurkenner Carl Linnaeus promoveerde er in 1735, na een verblijf 
+MORFOLOGIK_RULE_NL_NL | Culemborgerwaarden | Eind januari 1995 steeg de Waal tot een zorgwekkend hoog peil. Enkele dijken dreigden te bezwijken. Op 31 januari kregen de inwoners van de Tieler- en Culemborg
 MORFOLOGIK_RULE_NL_NL | Cuyck | Pieter van Cuyck
 MORFOLOGIK_RULE_NL_NL | Cuyck | Rond 12 voor Christus kwamen de Romeinen tot aan de grote rivieren. Hun grens lag bij Katwijk. In het jaar 28 kwamen de Friezen in opstand en vielen ze het Rome
 MORFOLOGIK_RULE_NL_NL | Cuyk | In 1129 schonk vrouwe Alverade van Cuyk grond aan de Norbertijnen om een abdij te stichten. De abdij kreeg veel bezit, rond 4000 morgen land. Omdat ze in een gr
@@ -636,6 +656,12 @@ MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Na de Opstand mochten katholieken hun ge
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Van de Dominicuskerk staat nu alleen nog een toren.
 MORFOLOGIK_RULE_NL_NL | Dominicuskerk | Wat gebeurde er in 1985 met de Dominicuskerk?
 MORFOLOGIK_RULE_NL_NL | Drakestein | Bosch van Drakestein, via zijn testament
+MORFOLOGIK_RULE_NL_NL | Dream | Canon van Tiel: Popgroep The Dream
+MORFOLOGIK_RULE_NL_NL | Dream | Drie zinnen over het venster Popgroep The Dream. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Dream | In 1968 kreeg de Tielse jeugd een eigen beatcentrum in een oud hotel bij de Zandwijkse poort. Popmuziek was toen erg populair onder jongeren. Op 22 augustus 197
+MORFOLOGIK_RULE_NL_NL | Dream | Met welke beroemde band stond The Dream op het podium?
+MORFOLOGIK_RULE_NL_NL | Dream | Popgroep The Dream
+MORFOLOGIK_RULE_NL_NL | Dream | The Dream speelde met The Kinks.
 MORFOLOGIK_RULE_NL_NL | Drentsche | Tussen 1769 en 1780 werd de Drentsche Hoofdvaart gegraven, van Assen naar Meppel. Eerder was al de Hoogeveensche Vaart aangelegd. Over de vaarten ging turf, maa
 MORFOLOGIK_RULE_NL_NL | Drielanden | Lange tijd hoorde Nunspeet bij de gemeente Ermelo. Na jaren van ruzie werd de gemeente op 1 januari 1972 gesplitst in Ermelo en Nunspeet. Er kwam ook een voorst
 MORFOLOGIK_RULE_NL_NL | Drienerlo | Ik lig op landgoed Drienerlo.
@@ -670,6 +696,7 @@ MORFOLOGIK_RULE_NL_NL | Ekelenberg | Graven op de Ekelenberg.
 MORFOLOGIK_RULE_NL_NL | Ekelenberg | In 1898 waren arbeiders op de Ekelenberg bezig de grond klaar te maken voor een bos. Ze vonden in een grafheuvel een urn, een pot met de as van een overledene. 
 MORFOLOGIK_RULE_NL_NL | Ekelenberg | Lange tijd liepen er schapen op de heide. Hun mest werd met heideplaggen gemengd om de akkers vruchtbaar te houden. Aan het eind van de negentiende eeuw kwam ku
 MORFOLOGIK_RULE_NL_NL | Ekelenberg | Over welk venster uit de Canon van Zuidwolde gaat dit? In 1898 vonden arbeiders een urn op de Ekelenberg.
+MORFOLOGIK_RULE_NL_NL | Elzenpasch | Door de onafhankelijkheid van Indonesië moesten veel mensen naar Nederland komen. In 1950 kwamen eerst Indische Nederlanders, in 1951 ongeveer 12.500 Molukkers.
 MORFOLOGIK_RULE_NL_NL | Emmabrug | Koningin Emmabrug
 MORFOLOGIK_RULE_NL_NL | Emmabrug | Vanaf 1884 reed er een paardentram door de Breedestraat in Otrobanda. Voor 1888 voeren bootjes, ponchi's, mensen over de Sint Annabaai. In 1888 kwam er een drij
 MORFOLOGIK_RULE_NL_NL | Emmius | De universiteit van Groningen werd in 1614 opgericht. Ubbo Emmius was de eerste rector. Het eerste jaar waren er 82 studenten, en de voertaal was Latijn. Na een
@@ -753,6 +780,7 @@ MORFOLOGIK_RULE_NL_NL | Flevum | Over welk venster uit de Canon van Velsen gaat 
 MORFOLOGIK_RULE_NL_NL | Flevum | Over welk venster uit de Onderwijscanon Velsen gaat dit? Het fort Flevum werd in 1972 ontdekt.
 MORFOLOGIK_RULE_NL_NL | Flevum | Rond 12 voor Christus kwamen de Romeinen tot aan de grote rivieren. Hun grens lag bij Katwijk. In het jaar 28 kwamen de Friezen in opstand en vielen ze het Rome
 MORFOLOGIK_RULE_NL_NL | Flevum | Rond 250 voor Christus kwamen er meer bewoners, ook in het veen achter de strandwallen. Ze groeven sloten om het land droog te maken. De Romeinse keizer Augustu
+MORFOLOGIK_RULE_NL_NL | Flipje-tekenaar | De jamfabriek De Betuwe uit Tiel bestond al sinds de negentiende eeuw. Begin jaren dertig had de fabriek last van concurrentie. In 1935 vroeg de directie een re
 MORFOLOGIK_RULE_NL_NL | Folckerus | Canon van Ermelo: Folckerus
 MORFOLOGIK_RULE_NL_NL | Folckerus | Drie zinnen over het venster Folckerus. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Folckerus | Folckerus was een rijke Friese edelman met bezittingen in grote delen van Nederland. In november 855 schonk hij zeventien bezittingen op de Noordwest-Veluwe aan
@@ -1038,6 +1066,7 @@ MORFOLOGIK_RULE_NL_NL | Haveke | In de achttiende eeuw veranderden kastelen in c
 MORFOLOGIK_RULE_NL_NL | Hazepolder | Canon van de Zijpe: De definitieve bedijking van de Zijpe (en Hazepolder)
 MORFOLOGIK_RULE_NL_NL | Hazepolder | De definitieve bedijking van de Zijpe (en Hazepolder)
 MORFOLOGIK_RULE_NL_NL | Hazepolder | Drie zinnen over het venster De definitieve bedijking van de Zijpe (en Hazepolder). Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Heeckerense | Na de overgang naar Gelre hoopte Tiel op rust. Maar vanaf 1350 vochten twee partijen van edelen tegen elkaar: de Heeckerens en de Bronkhorsten. Tiel koos meesta
 MORFOLOGIK_RULE_NL_NL | Heemse | Op 10 mei 1940 trokken Duitse soldaten bij Hardenberg de grens over. Overijssel was snel bezet. In april 1943 legden arbeiders van Stork in Hengelo het werk nee
 MORFOLOGIK_RULE_NL_NL | Heemse | Over welk venster uit de Canon van Overijssel gaat dit? Ik was dominee in Heemse.
 MORFOLOGIK_RULE_NL_NL | Heerenduinen | In 1935 opende Natuurbad Velserend in Santpoort-Zuid, met donker duinwater uit drie bronnen. Tientallen jaren was het een geliefde plek, ook voor schoolreisjes.
@@ -1073,6 +1102,9 @@ MORFOLOGIK_RULE_NL_NL | Heribert | De Grote Kerk begon aan het eind van de veert
 MORFOLOGIK_RULE_NL_NL | Heribert | Heribert van Westervelt
 MORFOLOGIK_RULE_NL_NL | Heribert | Van de zestiende tot de achttiende eeuw werd Harderwijk bestuurd door de magistraat: achttien mannen die elk jaar op 25 januari van functie wisselden. De magist
 MORFOLOGIK_RULE_NL_NL | Herikhuizerveld | In de voorlaatste ijstijd, meer dan 130.000 jaar geleden, schoof landijs via het IJsseldal ons land binnen. Het ijs duwde oude rivierafzettingen op tot hoge stu
+MORFOLOGIK_RULE_NL_NL | Hertogenbuurt | Door de onafhankelijkheid van Indonesië moesten veel mensen naar Nederland komen. In 1950 kwamen eerst Indische Nederlanders, in 1951 ongeveer 12.500 Molukkers.
+MORFOLOGIK_RULE_NL_NL | Hertogenbuurt | In de Hertogenbuurt
+MORFOLOGIK_RULE_NL_NL | Hertogenbuurt | Rond 1960 kwamen er woningen in de Hertogenbuurt.
 MORFOLOGIK_RULE_NL_NL | Hertogpoort | Kort na 1247 kreeg Nijmegen haar eerste stadsmuren, die grotendeels nog uit een aarden wal bestonden. Vanaf de veertiende eeuw kwamen er bijna dertig poorten, z
 MORFOLOGIK_RULE_NL_NL | Hettergouw | Canon van Gennep: Odomars heem in de Hettergouw
 MORFOLOGIK_RULE_NL_NL | Hettergouw | Drie zinnen over het venster Odomars heem in de Hettergouw. Eén zin klopt niet.
@@ -1229,9 +1261,11 @@ MORFOLOGIK_RULE_NL_NL | Johanniter | Over welk venster uit de Canon van Ermelo g
 MORFOLOGIK_RULE_NL_NL | Jongfryske | Douwe Kalma werd in 1896 in Boksum geboren. In 1915 richtte hij de Jongfryske Mienskip op, een groep jonge Friezen die het Fries een moderne taal wilden maken. 
 MORFOLOGIK_RULE_NL_NL | Joostpad | Rond 84 procent van de grond in Ruurlo is landbouwgrond. In heel Nederland is dat 68 procent. Er wonen 128 mensen per vierkante kilometer, veel minder dan het l
 MORFOLOGIK_RULE_NL_NL | Julianahal | Gerrit Rietveld werd in 1888 in Utrecht geboren en leerde het vak in de meubelmakerij van zijn vader. In 1918 ontwierp hij een leunstoel van latten, die hij lat
+MORFOLOGIK_RULE_NL_NL | Kaiserswerth | De Duitse keizers beschermden Tiel, omdat kooplieden er tol aan hen betaalden. Vanaf ongeveer 1020 ging de handel achteruit. Graven in de buurt gaven hun eigen 
 MORFOLOGIK_RULE_NL_NL | Kallingen | 28 grafelijke hoeven in Kallingen (Callantsoog)
 MORFOLOGIK_RULE_NL_NL | Kallingen | Canon van de Zijpe: 28 grafelijke hoeven in Kallingen (Callantsoog)
 MORFOLOGIK_RULE_NL_NL | Kallingen | Drie zinnen over het venster 28 grafelijke hoeven in Kallingen (Callantsoog). Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Kalverbos | In de negentiende eeuw werd Tiel een belangrijke handelsplaats voor vee en landbouwproducten. In 1839 verhuisde de beestenmarkt van het Kalverbos naar de Veemar
 MORFOLOGIK_RULE_NL_NL | Kalverpolder | Eind jaren zestig groeide de Zaanstreek snel, met nieuwe wijken verder van de Zaan. Volgens plannen uit 1966 en 1968 moesten ook groene polders worden bebouwd, 
 MORFOLOGIK_RULE_NL_NL | Kanalisatiewet | In het oosten van Groningen was de grond drassig. De Ruiten Aa en de Mussel Aa konden het water niet snel genoeg afvoeren. Boelo Tijdens uit Nieuw-Beerta, lid v
 MORFOLOGIK_RULE_NL_NL | Kanalisatiewet | In welk jaar kwam de Kanalisatiewet?
@@ -1859,6 +1893,8 @@ MORFOLOGIK_RULE_NL_NL | Northumbria | Willibrord werd in 658 in Northumbria in E
 MORFOLOGIK_RULE_NL_NL | Noviomagus | Ulpia Noviomagus
 MORFOLOGIK_RULE_NL_NL | Nuestra | Al in de zestiende eeuw kwamen Vlaamse turfgravers naar Ede. Veel van hen bleven en werden boer. Rond 1960 haalde de ENKA-fabriek werknemers uit Italië en vanaf
 MORFOLOGIK_RULE_NL_NL | Nuestra | Wat betekent Nuestra Casa?
+MORFOLOGIK_RULE_NL_NL | Nutsspaarbank | De Nutsspaarbank
+MORFOLOGIK_RULE_NL_NL | Nutsspaarbank | In de negentiende eeuw was er een schouwburg in de middeleeuwse Sint-Agnietenkapel. In 1883 moest die op last van de brandweer dicht. Met geld van de Nutsspaarb
 MORFOLOGIK_RULE_NL_NL | Nyenkercke | In een document uit 1313 staat Nijkerk voor het eerst op schrift. Het is een lijst met bezittingen van de grootgrondbezitter Herbertus van Putten: grond, boerde
 MORFOLOGIK_RULE_NL_NL | Obscura | Na de onrustige Franse tijd wilden veel mensen vooral rust en welvaart, maar er was ook zin in vooruitgang. Twee Haarlemmers zijn daar een symbool van. Nicolaas
 MORFOLOGIK_RULE_NL_NL | Odomar | In de vroege middeleeuwen lagen er kleine boerengehuchten op zandruggen langs de Niers. Het gebied heette de Hettergouw en werd bestuurd door een gouwgraaf. Een
@@ -2092,6 +2128,7 @@ MORFOLOGIK_RULE_NL_NL | Rabenhaupt | In 1672 vielen Frankrijk, Engeland, Münste
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod verwoestte mijn kerk.
 MORFOLOGIK_RULE_NL_NL | Radbod | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
+MORFOLOGIK_RULE_NL_NL | Rauwenhof | Na de oorlog bleef Tiel groeien. In 1954 had de stad 15.000 inwoners, in 1976 al 25.000. Er kwamen nieuwe wijken zoals Tiel-West, De Hennepe, de Kloosterbuurt e
 MORFOLOGIK_RULE_NL_NL | Ravesteyn | In 1946 gebruikte de kerk van Buurmalsen het huis Klein Ravenstein aan de Lingedijk als rusthuis voor dertig ouderen. Het huis was in 1850 gebouwd. In 1963 verh
 MORFOLOGIK_RULE_NL_NL | Redichem | Al in de tiende eeuw stonden er boerderijen bij Redichem, in de buurt van het huidige landgoed De Bol. Na het jaar 1000 begonnen boeren de natte wildernis te on
 MORFOLOGIK_RULE_NL_NL | Redichem | Over welk venster uit de Canon van Culemborg gaat dit? Al in de tiende eeuw stonden er boerderijen bij Redichem.
@@ -2466,6 +2503,13 @@ MORFOLOGIK_RULE_NL_NL | Teyler | Over welk venster uit de Canon van Haarlem gaat
 MORFOLOGIK_RULE_NL_NL | Teyler | Pieter Teyler van der Hulst
 MORFOLOGIK_RULE_NL_NL | Teyler | Wat liet Teyler bouwen voor arme, oude mensen?
 MORFOLOGIK_RULE_NL_NL | Thabor | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
+MORFOLOGIK_RULE_NL_NL | Theole | Canon van Tiel: Theole: een voorbeeld van sportief Tiel
+MORFOLOGIK_RULE_NL_NL | Theole | Drie zinnen over het venster Theole: een voorbeeld van sportief Tiel. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Theole | Rond 1900 werd voetbal snel de populairste sport onder mannen. Al in 1891 had een Tielse club succes. In 1912 werd in gebouw Bellevue de club TVV opgericht, die
+MORFOLOGIK_RULE_NL_NL | Theole | Theole werd opgericht in 1912.
+MORFOLOGIK_RULE_NL_NL | Theole | Theole: een voorbeeld van sportief Tiel
+MORFOLOGIK_RULE_NL_NL | Theole | Waar speelde Theole een paar jaar?
+MORFOLOGIK_RULE_NL_NL | Theole | Wanneer werd Theole opgericht?
 MORFOLOGIK_RULE_NL_NL | Thijnen | De naam Coevorden staat in 1148 voor het eerst op papier en betekent koeienvoorde: een ondiepe plek waar vee door het water kon. In 1407 kreeg Coevorden stadsre
 MORFOLOGIK_RULE_NL_NL | Thijnen | Meindert van der Thijnen
 MORFOLOGIK_RULE_NL_NL | Thri | Drie ligt in het Speulderbos en is een van de oudste bekende plekken van Ermelo: in 855 wordt het al genoemd als Thri. Waar de naam vandaan komt, weet niemand z
@@ -2476,6 +2520,12 @@ MORFOLOGIK_RULE_NL_NL | Tichelberg | De Tichelberg ligt bij Veenhuizen, ten zuid
 MORFOLOGIK_RULE_NL_NL | Tichelberg | Drie zinnen over het venster De Tichelberg. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Tichelberg | Over welk venster uit de Canon van Westerwolde gaat dit? De Tichelberg bestaat uit keileem uit de ijstijd.
 MORFOLOGIK_RULE_NL_NL | Tichelberg | Waarvan bestaat de Tichelberg?
+MORFOLOGIK_RULE_NL_NL | Tielense | Canon van Tiel: Chronicon Tielense
+MORFOLOGIK_RULE_NL_NL | Tielense | Chronicon Tielense
+MORFOLOGIK_RULE_NL_NL | Tielense | Drie zinnen over het venster Chronicon Tielense. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Tielense | In welke taal heet het boek Chronicon Tielense?
+MORFOLOGIK_RULE_NL_NL | Tielense | Rond 1450 schreef een onbekende schrijver de Tielse Kroniek, in het Latijn Chronicon Tielense. Het is een geschiedenis van de streek met veel informatie over he
+MORFOLOGIK_RULE_NL_NL | Tieler- | Eind januari 1995 steeg de Waal tot een zorgwekkend hoog peil. Enkele dijken dreigden te bezwijken. Op 31 januari kregen de inwoners van de Tieler- en Culemborg
 MORFOLOGIK_RULE_NL_NL | Tielerwaard | Canon van West Betuwe: De zak van de Tielerwaard
 MORFOLOGIK_RULE_NL_NL | Tielerwaard | De Tielerwaard is het laagste deel van Gelderland. Bij elke dijkdoorbraak stroomde het water naar het westen: de zak van de Tielerwaard. Het laagste punt ligt b
 MORFOLOGIK_RULE_NL_NL | Tielerwaard | De zak van de Tielerwaard
@@ -2484,6 +2534,8 @@ MORFOLOGIK_RULE_NL_NL | Tielerwaard | Na de oorlog werd het land in de Tielerwaa
 MORFOLOGIK_RULE_NL_NL | Tielerwaard | Over welk venster uit de Canon van West Betuwe gaat dit? De Tielerwaard is het laagste deel van Gelderland.
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tijdflits · 2 minutenEeuwen, tijdvakken en bronnen, vlot en foutloos 3›
 MORFOLOGIK_RULE_NL_NL | Tijdflits | Tip: doe de Tijdflits aan het begin van de les. Een tijdlijn in je hoofd helpt je bij elk nieuw onderwerp.
+MORFOLOGIK_RULE_NL_NL | Tintreurnis | Canon van Tiel: Tintreurnis
+MORFOLOGIK_RULE_NL_NL | Tintreurnis | Drie zinnen over het venster Tintreurnis. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Tirzo | Hoe heet de kunstschool van Tirzo Martha en David Bade?
 MORFOLOGIK_RULE_NL_NL | Tirzo | Van de eerste bewoners zijn alleen rotstekeningen bewaard. De eerste bekende kunstenaars werkten in de negentiende eeuw. In de twintigste eeuw waren er schilder
 MORFOLOGIK_RULE_NL_NL | Tjamme | In de negende eeuw trokken boeren van de kust landinwaarts. Ze vestigden zich langs riviertjes als de Tjamme en de Munter Ae. Iedere boer kreeg een smalle stroo
@@ -2721,6 +2773,8 @@ MORFOLOGIK_RULE_NL_NL | Walburgiskerk | In januari 1795 trokken Franse troepen A
 MORFOLOGIK_RULE_NL_NL | Walburgiskerk | Ook in de Eusebiuskerk en de Walburgiskerk werden beelden vernield.
 MORFOLOGIK_RULE_NL_NL | Walburgiskerk | Waarom was het voor katholieken belangrijk dat ze de Walburgiskerk terugkregen?
 MORFOLOGIK_RULE_NL_NL | Walichrum | Rond 690 kwam de Engelse zendeling Willibrord naar Walcheren, misschien bij het oude Walichrum in de buurt van Domburg. Hij wilde de mensen bekeren tot het chri
+MORFOLOGIK_RULE_NL_NL | Waltger | Over welk venster uit de Canon van Tiel gaat dit? Graaf Waltger stichtte het klooster.
+MORFOLOGIK_RULE_NL_NL | Waltger | Rond 900 was Tiel in bezit van graaf Waltger. Hij stichtte er een kerk en een klooster voor Sint-Walburg. Zijn zoon deed mee aan een opstand en verloor zijn bez
 MORFOLOGIK_RULE_NL_NL | Warnardus | Johannes Warnardus Bilders
 MORFOLOGIK_RULE_NL_NL | Warnsborn | Al zo'n 7000 jaar geleden trokken jagers door de omgeving van Arnhem. Rond 2500 voor Christus woonden er de eerste boeren. Zij begroeven hun doden onder grafheu
 MORFOLOGIK_RULE_NL_NL | Warnsborn | Canon van Arnhem: Grafheuvels Warnsborn
@@ -2869,6 +2923,7 @@ MORFOLOGIK_RULE_NL_NL | Zaangemeenten | Drie zinnen over het venster De drie Zaa
 MORFOLOGIK_RULE_NL_NL | Zaanlanden | Eeuwenlang was de Zaanstreek een verzameling losse dorpen. Arbeiders kwamen er zelden buiten, en de dorpen hadden vaak ruzie. In Amsterdam noemde men de Zaanse 
 MORFOLOGIK_RULE_NL_NL | Zaanlanden | Wie schreef in 1849 over de geschiedenis van de Zaanlanden?
 MORFOLOGIK_RULE_NL_NL | Zaanlands | Eeuwenlang was de Zaanstreek een verzameling losse dorpen. Arbeiders kwamen er zelden buiten, en de dorpen hadden vaak ruzie. In Amsterdam noemde men de Zaanse 
+MORFOLOGIK_RULE_NL_NL | Zandwijkse | In 1968 kreeg de Tielse jeugd een eigen beatcentrum in een oud hotel bij de Zandwijkse poort. Popmuziek was toen erg populair onder jongeren. Op 22 augustus 197
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | De Zeeuwse Canon: Zeeuwsch Genootschap der Wetenschappen
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | Drie zinnen over het venster Zeeuwsch Genootschap der Wetenschappen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | In 1769 werd in Vlissingen het Zeeuwsch Genootschap der Wetenschappen opgericht. De leden wilden samen kennis verzamelen en delen, zoals dat in de tijd van de V
@@ -2935,6 +2990,11 @@ MORFOLOGIK_RULE_NL_NL | Zwartendijksterschans | Rood haar bij de Zwartendijkster
 MORFOLOGIK_RULE_NL_NL | Zweder | In 1423 stierf de bisschop van Utrecht. Er kwam ruzie over wie hem mocht opvolgen. De paus koos Zweder van Culemborg, een broer van de heer van Culemborg, maar 
 MORFOLOGIK_RULE_NL_NL | Zweder | Zweder van Culemborg
 MORFOLOGIK_RULE_NL_NL | Zweder | Zweder van Culemborg wilde bisschop van Utrecht worden.
+MORFOLOGIK_RULE_NL_NL | Zwentibold | Canon van Tiel: Koning Zwentibold
+MORFOLOGIK_RULE_NL_NL | Zwentibold | Drie zinnen over het venster Koning Zwentibold. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Zwentibold | In de achtste eeuw was Dorestad, bij het huidige Wijk bij Duurstede, de belangrijkste haven in ons land. Rond 850 werd het vaak geplunderd door Noormannen. Koop
+MORFOLOGIK_RULE_NL_NL | Zwentibold | Koning Zwentibold
+MORFOLOGIK_RULE_NL_NL | Zwentibold | Koning Zwentibold gaf kooplieden rechten.
 MORFOLOGIK_RULE_NL_NL | Zypendaal | Canon van Arnhem: Zypendaal
 MORFOLOGIK_RULE_NL_NL | Zypendaal | Drie zinnen over het venster Zypendaal. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Zypendaal | In de achttiende eeuw bouwden rijke Arnhemse families buitenplaatsen op de heuvels rond de stad. De regentenfamilie Brantsen maakte van Zypendaal een buitenplaa
@@ -3267,6 +3327,7 @@ MORFOLOGIK_RULE_NL_NL | onderduikershol | In de oorlog moesten Joden en anderen 
 MORFOLOGIK_RULE_NL_NL | onderduikershol | In het Valtherbos was een onderduikershol.
 MORFOLOGIK_RULE_NL_NL | ontwikkelaarsprofiel | Voortgang van het ontwikkelaarsprofiel wissen?
 MORFOLOGIK_RULE_NL_NL | oo | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+MORFOLOGIK_RULE_NL_NL | oogstfee | In 1961 werd het eerste fruitcorso in Tiel gehouden. Het viert de band tussen de Betuwe en het fruit, als oogstfeest. Bij de eerste keer reden wagens uit negen 
 MORFOLOGIK_RULE_NL_NL | op-en-neerbeweging | Na de Opstand groeide Amsterdam snel en was er veel hout nodig. Boomstammen werden nog met de hand verzaagd. In 1594 bouwde Cornelis Corneliszoon van Uitgeest e
 MORFOLOGIK_RULE_NL_NL | opgavesjabloon | Per opgavesjabloon (leerdoel + vraagvorm) houdt het systeem bij hoe vaak hij goed gaat, hoe lang het duurt, hoe vaak leerlingen afhaken, en of sterke leerlingen
 MORFOLOGIK_RULE_NL_NL | opstrek | Al vroeg in de middeleeuwen woonden boeren op de zandruggen in een groot veengebied. Ze groeven sloten om het veen droog te maken. Daarna verbouwden ze rogge en
@@ -3276,6 +3337,7 @@ MORFOLOGIK_RULE_NL_NL | oranjegezind | W.H.A.C. van Heeckeren van Kell (1774-184
 MORFOLOGIK_RULE_NL_NL | oranjegezind | Wat betekent oranjegezind?
 MORFOLOGIK_RULE_NL_NL | oranjegezinden | De oranjegezinden
 MORFOLOGIK_RULE_NL_NL | oranjegezinden | Rond 1780 waren er in de Republiek twee groepen. De patriotten wilden meer invloed voor burgers en minder macht voor stadhouder Willem V. De oranjegezinden steu
+MORFOLOGIK_RULE_NL_NL | oranjevlag | In 1672 raakte de Republiek in oorlog met Frankrijk, Engeland, Münster en Keulen. Dit heet het rampjaar. In juni trokken Franse troepen over de rivieren. Tiel v
 MORFOLOGIK_RULE_NL_NL | ou | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | ou | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
 MORFOLOGIK_RULE_NL_NL | ou | Zeg niet "schrijf het zoals je het hoort": juist bij d/t, ei/ij en au/ou werkt dat niet.
@@ -3426,6 +3488,12 @@ MORFOLOGIK_RULE_NL_NL | tegenovergestelde-spel | Speel het tegenovergestelde-spe
 MORFOLOGIK_RULE_NL_NL | thu | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
 MORFOLOGIK_RULE_NL_NL | tijns | In het Gelders Archief ligt een monsterrol uit 1401 van het kerspel Ruurlo. Dat is een lijst van ruiters en knechten die moesten meedoen als er gevochten moest 
 MORFOLOGIK_RULE_NL_NL | tijns | Waarmee kon je de tijns betalen?
+MORFOLOGIK_RULE_NL_NL | tinindustrie | In de jaren zestig en zeventig was Tiel een echte tinstad. Verschillende fabrieken maakten tinnen producten, en de naam Tiel tinstad was bekend tot in Amerika. 
+MORFOLOGIK_RULE_NL_NL | tinstad | Het einde van de tinstad (1985).
+MORFOLOGIK_RULE_NL_NL | tinstad | Het einde van de tinstad (1985). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | tinstad | Het einde van de tinstad.
+MORFOLOGIK_RULE_NL_NL | tinstad | In de jaren zestig en zeventig was Tiel een echte tinstad. Verschillende fabrieken maakten tinnen producten, en de naam Tiel tinstad was bekend tot in Amerika. 
+MORFOLOGIK_RULE_NL_NL | tinstad | Over welk venster uit de Canon van Tiel gaat dit? Tiel heette de tinstad.
 MORFOLOGIK_RULE_NL_NL | torarol | Naast mijn ingang staat een monument in de vorm van een torarol.
 MORFOLOGIK_RULE_NL_NL | traiectum | Wat betekent het woord traiectum?
 MORFOLOGIK_RULE_NL_NL | troffelbeeld | Vanaf de jaren zestig wilden veel jongeren breken met oude gewoonten. Er kwamen nieuwe vormen van muziek, kunst en protest. In 1971 ging de beeldententoonstelli
@@ -3499,7 +3567,11 @@ NL_CHECKCASE_DE_COCK | de Cock | Na de opstand tegen Spanje werd het protestants
 NL_CHECKCASE_DE_COCK | de Cock | Over welk venster uit de Onderwijscanon van het Westerkwartier gaat dit? Dominee Hendrik de Cock uit Ulrum leidde de Afscheiding.
 NL_CHECKCASE_DE_COCK | de Cock | Rond 1350 bouwde ridder Gijsbert de Cock een verdedigbare woontoren, Klingelenburg. Samen met Kasteel Waardenburg vormt het één landgoed langs de Waal. In 1769 
 NL_CHECKCASE_DE_GROOTE | de Groote | Burgemeester Hulst van Zijpe ijverde jarenlang voor een stoomtram van Schagen via de Zijpe naar Alkmaar. Er was lang ruzie over de route. Uiteindelijk kwam de l
+NL_CHECKCASE_DE_GROOTE | de Groote | Canon van Tiel: Oprichting van de Groote Sociëteit
+NL_CHECKCASE_DE_GROOTE | de Groote | Drie zinnen over het venster Oprichting van de Groote Sociëteit. Eén zin klopt niet.
 NL_CHECKCASE_DE_GROOTE | de Groote | In 1597 werd de Zijpe definitief ingedijkt. In 1947 vierde men het 350-jarig bestaan met vier feestdagen in Schagerbrug, met een veemarkt, een kermis en vuurwer
+NL_CHECKCASE_DE_GROOTE | de Groote | Oprichting van de Groote Sociëteit
+NL_CHECKCASE_DE_GROOTE | de Groote | Vanaf het midden van de achttiende eeuw kwamen er kranten in Nederland. Ze waren dun en duur. Op 27 maart 1764 richtten Tielse heren een sociëteit op: een club 
 NL_CHECKCASE_DE_KERK | De kerk | Canon van Groesbeek: De kerk sluit
 NL_CHECKCASE_DE_KERK | De kerk | Drie zinnen over het venster De kerk in het midden. Eén zin klopt niet.
 NL_CHECKCASE_DE_KERK | De kerk | Drie zinnen over het venster De kerk sluit. Eén zin klopt niet.
