@@ -1412,6 +1412,14 @@ MORFOLOGIK_RULE_NL_NL | Lauwerszee | Rond 1990 maakte Nederland een plan tegen h
 MORFOLOGIK_RULE_NL_NL | Lebbenbrugge | De Lebbenbrugge
 MORFOLOGIK_RULE_NL_NL | Lebbenbrugge | Hendrik Willem Heuvel (1864-1926) werd geboren op een boerderij in Laren. Hij werd schoolmeester in Borculo en beschreef het Achterhoekse boerenleven, dat rond 
 MORFOLOGIK_RULE_NL_NL | Lebbestaok | Een boermarke was een dorp met al het land eromheen: de heide, de venen en de bossen. Dat land werd samen gebruikt. De eigenerfden, de boeren met een eigen boer
+MORFOLOGIK_RULE_NL_NL | Lebuinus | In de achtste eeuw geloofden de Saksen in Overijssel in natuurgoden, zoals Wodan en Donar, de god van de donder. Monniken kwamen naar het gebied om hen christen
+MORFOLOGIK_RULE_NL_NL | Lebuinus | Lebuinus bouwde een houten kerk in Deventer.
+MORFOLOGIK_RULE_NL_NL | Lebuinus | Lebuinus komt naar Deventer (768).
+MORFOLOGIK_RULE_NL_NL | Lebuinus | Lebuinus komt naar Deventer (768). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Lebuinus | Lebuinus komt naar Deventer.
+MORFOLOGIK_RULE_NL_NL | Lebuinus | Waar bouwde Lebuinus een kerk?
+MORFOLOGIK_RULE_NL_NL | Lebuinus | Waarom vernielden de Saksen de kerk van Lebuinus steeds weer, denk je?
+MORFOLOGIK_RULE_NL_NL | Lebuinus | Waarvan was de eerste kerk van Lebuinus gemaakt?
 MORFOLOGIK_RULE_NL_NL | Lebuïnus | Canon van Overijssel: Lebuïnus
 MORFOLOGIK_RULE_NL_NL | Lebuïnus | Drie zinnen over het venster Lebuïnus. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Lebuïnus | In 768 stak de Engelse prediker Lebuïnus de IJssel over. De rivier was toen de grens tussen het rijk van de Franken en het land van de Saksen. Waar nu Deventer 
@@ -1727,9 +1735,15 @@ MORFOLOGIK_RULE_NL_NL | Neerijnense | Canon van West Betuwe: Neerijnense T-Boerd
 MORFOLOGIK_RULE_NL_NL | Neerijnense | Drie zinnen over het venster Neerijnense T-Boerderij. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Neerijnense | Neerijnense T-Boerderij
 MORFOLOGIK_RULE_NL_NL | Nehalennia | In de Romeinse tijd voeren schippers vanuit Zeeland met koopwaar naar Engeland. Voor een veilige reis vroegen ze hulp aan de godin Nehalennia. Als de reis goed 
+MORFOLOGIK_RULE_NL_NL | Nehalennia | Kooplieden vroegen de godin Nehalennia om een veilige reis.
+MORFOLOGIK_RULE_NL_NL | Nehalennia | Nehalennia en de handel (100).
+MORFOLOGIK_RULE_NL_NL | Nehalennia | Nehalennia en de handel (100). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Nehalennia | Nehalennia en de handel.
+MORFOLOGIK_RULE_NL_NL | Nehalennia | Ongeveer 2000 jaar geleden hoorde een groot deel van Nederland bij het Romeinse Rijk. De Rijn was de grens, de limes, met forten vol soldaten. In Zeeland duurde
 MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia (200).
 MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia (200). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Nehalennia | Schippers bidden tot de godin Nehalennia.
+MORFOLOGIK_RULE_NL_NL | Nehalennia | Wat gaven kooplieden aan Nehalennia als dank?
 MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | De Zeeuwse Canon: Nehalenniatempel Colijnsplaat
 MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Drie zinnen over het venster Nehalenniatempel Colijnsplaat. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Nehalenniatempel | Nehalenniatempel Colijnsplaat
@@ -2465,6 +2479,7 @@ MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Drie zinnen over het venster Het Stuerghe
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Het Stuerghewalt
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | In de zestiende eeuw voerde Den Bosch oorlog met het hertogdom Gelre. In 1511 maakte de smid Jan Fick uit Keulen een enorm ijzeren kanon voor de stad: het Stuer
 MORFOLOGIK_RULE_NL_NL | Stuitbos | Na de Tweede Wereldoorlog was er een groot tekort aan woningen. Ook omdat gezinnen kleiner werden en ouderen langer zelfstandig woonden, was er steeds meer vraa
+MORFOLOGIK_RULE_NL_NL | Suryoye | Na de Tweede Wereldoorlog werden Indonesië (1949) en Suriname (1975) onafhankelijk. Veel mensen uit die landen kwamen naar Nederland, ook naar Overijssel. Rond 
 MORFOLOGIK_RULE_NL_NL | Suthwalda | Canon van Zuidwolde: Suthwalda op de kaart
 MORFOLOGIK_RULE_NL_NL | Suthwalda | Drie zinnen over het venster Suthwalda op de kaart. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Suthwalda | Suthwalda op de kaart
@@ -3549,6 +3564,10 @@ MORFOLOGIK_RULE_NL_NL | zegennetten | Vanaf 1850 werd op de rivieren op zalm gev
 MORFOLOGIK_RULE_NL_NL | zeker-fout | % zeker-fout
 MORFOLOGIK_RULE_NL_NL | zeker-fout | veel zeker-fout: hardnekkige misconceptie
 MORFOLOGIK_RULE_NL_NL | zij-verteller | Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.
+NASI_NAZI | Nasi | Canon van Overijssel in de klas: Nasi en pizza
+NASI_NAZI | Nasi | Drie zinnen over het venster Nasi en pizza. Eén zin klopt niet.
+NASI_NAZI | Nasi | Nasi en pizza
+NASI_NAZI | nasi | Na de Tweede Wereldoorlog werden Indonesië (1949) en Suriname (1975) onafhankelijk. Veel mensen uit die landen kwamen naar Nederland, ook naar Overijssel. Rond 
 NL_CHECKCASE_BATAAFSE_REVOLUTIE | Bataafse revolutie | Het streven naar grondrechten en naar politieke invloed van de burgerij in de Franse en Bataafse revolutie.
 NL_CHECKCASE_CARNAVAL | Carnaval | Canon van Curaçao: Carnaval
 NL_CHECKCASE_CARNAVAL | Carnaval | Drie zinnen over het venster Carnaval. Eén zin klopt niet.
@@ -3558,6 +3577,7 @@ NL_CHECKCASE_CHRISTENDOM | Christendom | In 1740 schreef hij Het innige Christen
 NL_CHECKCASE_CHRISTENEN | Christenen | Canon van Velsen: Eerste Christenen
 NL_CHECKCASE_CHRISTENEN | Christenen | Drie zinnen over het venster Eerste Christenen. Eén zin klopt niet.
 NL_CHECKCASE_CHRISTENEN | Christenen | Eerste Christenen
+NL_CHECKCASE_DE_CLERCQ | de Clercq | Boeren in Twente weefden al eeuwenlang 's avonds linnen om wat bij te verdienen. In de negentiende eeuw werd katoen populair. De handelaar Willem de Clercq wild
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock was dominee in Ulrum. Hij vond dat de Hervormde Kerk te ver afweek van het oude geloof. In 1833 werd hij geschorst. In 1834 stapte hij met een d
 NL_CHECKCASE_DE_COCK | de Cock | In 1834 scheidde dominee Hendrik de Cock uit Ulrum zich met zijn gemeente af van de Hervormde Kerk. Dat heet de Afscheiding. In het Westerkwartier kwamen afgesc
@@ -3615,9 +3635,11 @@ NL_CHECKCASE_MIDDELEEUWS | Middeleeuws | Sinds 1994 wordt elk eerste weekend van
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Canon van Harderwijk: Middeleeuwse stadsbewoners
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Canon van Rheden: Middeleeuwse kerken in de gemeente Rheden
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Canon van de stad Utrecht: Middeleeuwse kloosters
+NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse handelsknooppunten. Eén zin klopt niet.
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse kerken in de gemeente Rheden. Eén zin klopt niet.
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse kloosters. Eén zin klopt niet.
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse stadsbewoners. Eén zin klopt niet.
+NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Vensters op Zeeuws erfgoed: Middeleeuwse handelsknooppunten
 NL_CHECKCASE_MOEDER | Moeder | Barbara Disquis was een buitenechtelijke dochter van keizer Maximiliaan I. In 1497, toen ze vijftien was, werd ze non in het Sint-Geertruiklooster in Den Bosch.
 NL_CHECKCASE_MOEDER | Moeder | Canon van ’s-Hertogenbosch: De terugkeer van de Zoete Moeder
 NL_CHECKCASE_MOEDER | Moeder | De terugkeer van de Zoete Moeder
