@@ -313,6 +313,7 @@ MORFOLOGIK_RULE_NL_NL | Barbarossaruïne | De laatste vorst die op het Valkhof w
 MORFOLOGIK_RULE_NL_NL | Barlham | Wat is er over van kasteel Barlham?
 MORFOLOGIK_RULE_NL_NL | Barrahuis | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
 MORFOLOGIK_RULE_NL_NL | Bataafsch | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
+MORFOLOGIK_RULE_NL_NL | Batau | Langs de Vaartse Rijn stonden kastelen en woontorens, zoals Rijnenburg, De Batau, Plettenburg en Oudegein. Toen de Spaanse dreiging voorbij was, werden veel kas
 MORFOLOGIK_RULE_NL_NL | Batavialand | In de Gouden Eeuw was de Zuiderzee een druk verkeersplein. De schepen van de VOC en de WIC voeren erover naar Amsterdam en de andere havens. Vervoer over water 
 MORFOLOGIK_RULE_NL_NL | Bayle | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
 MORFOLOGIK_RULE_NL_NL | Bayle | Waarvoor pleitte Bayle?
@@ -378,6 +379,7 @@ MORFOLOGIK_RULE_NL_NL | Benningh | Wat liet Jan Benningh bouwen?
 MORFOLOGIK_RULE_NL_NL | Bentheim | In 1843 en 1844 verscheen een boek over Drenthe, bedoeld om de rest van Nederland een ander beeld te geven dan alleen armoede. Het werd in verband gebracht met 
 MORFOLOGIK_RULE_NL_NL | Bentheim | Johan Picardt werd in 1600 geboren in Bentheim, net over de grens. Hij werd dominee, en mocht zich ook arts noemen. Omdat hij in Holland niet allebei mocht zijn
 MORFOLOGIK_RULE_NL_NL | Bentinckslaan | Vanaf de jaren vijftig kwamen Indische Nederlanders naar Hoogeveen. In 1962 volgde een grotere groep Molukkers, die eerst in opvangkampen hadden gewoond, zoals 
+MORFOLOGIK_RULE_NL_NL | Bentvueghels | In de Gouden Eeuw bestelde de kerk na de Reformatie geen schilderijen meer. Rijke kooplieden werden de nieuwe klanten. Ze kochten stillevens, portretten en land
 MORFOLOGIK_RULE_NL_NL | Bergsham | Rond vierduizend jaar geleden begroeven de boeren op de Veluwe hun doden onder grafheuvels. Op de Bergsham bij Garderen, op het Sol en langs de Houtbeek liggen 
 MORFOLOGIK_RULE_NL_NL | Bergumermeer | Tussen 1573 en 1576 liet de Spaanse stadhouder Caspar de Robles het Kolonelsdiep graven. Zo konden schepen de zeeroutes vermijden, waar de watergeuzen op de loe
 MORFOLOGIK_RULE_NL_NL | Berkelneven | Canon van Lochem: Berkelneven
@@ -720,6 +722,7 @@ MORFOLOGIK_RULE_NL_NL | Eene | Eene vrouw
 MORFOLOGIK_RULE_NL_NL | Eenerschans | De Zwartendijksterschans, ook Eenerschans genoemd, ligt net in Drenthe bij het dorp Een. Willem Lodewijk van Nassau liet hem in 1593 bouwen als deel van een rij
 MORFOLOGIK_RULE_NL_NL | Eewal | De Eewal
 MORFOLOGIK_RULE_NL_NL | Eewal | Leeuwarden lag honderden jaren aan de Middelzee, een zeearm midden in Friesland, ook wel Boorndiep genoemd. In de vroege middeleeuwen bloeide de handel: schepen
+MORFOLOGIK_RULE_NL_NL | Eiteren | Vanaf ongeveer 150 na Christus werd het klimaat natter en trokken mensen weg. Rond 800 was het gebied weer bewoonbaar. Waarschijnlijk kwamen er Franken, die al 
 MORFOLOGIK_RULE_NL_NL | Ekelenberg | Graven op de Ekelenberg (2800 voor Christus).
 MORFOLOGIK_RULE_NL_NL | Ekelenberg | Graven op de Ekelenberg (2800 voor Christus). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Ekelenberg | Graven op de Ekelenberg.
@@ -998,7 +1001,10 @@ MORFOLOGIK_RULE_NL_NL | Godebald | Bisschop Godebald wilde de Kromme Rijn afdamm
 MORFOLOGIK_RULE_NL_NL | Godert | De bedijking was een enorm project. Er kwam een polderbestuur met een dijkgraaf en heemraden, dat ook zorgde voor onderwijs, armenzorg en orde. Grote investeerd
 MORFOLOGIK_RULE_NL_NL | Godert | Godert van Bocholt
 MORFOLOGIK_RULE_NL_NL | Godert | Godert van Bocholt kocht veel grond.
+MORFOLOGIK_RULE_NL_NL | Goejanverwellesluis | Bij Goejanverwellesluis
 MORFOLOGIK_RULE_NL_NL | Goejanverwellesluis | Na 1780 kwamen veel mensen in verzet tegen het bestuur. De patriotten wilden meer invloed voor de burgers. De prinsgezinden steunden de stadhouder. In 1787 werd
+MORFOLOGIK_RULE_NL_NL | Goejanverwellesluis | Na een rampzalige oorlog met Engeland kreeg stadhouder Willem V de schuld van de slechte staat van leger en vloot. Zijn tegenstanders, de patriotten, kregen de 
+MORFOLOGIK_RULE_NL_NL | Goejanverwellesluis | Prinses Wilhelmina werd bij Goejanverwellesluis aangehouden.
 MORFOLOGIK_RULE_NL_NL | Goejanverwellesluis | Rond 1787 waren Nederlanders verdeeld. Patriotten wilden minder macht voor stadhouder Willem V. Prinsgezinden stonden juist achter hem. Willem V was ook graaf v
 MORFOLOGIK_RULE_NL_NL | Goltzius | Hier werkten schilders als Goltzius.
 MORFOLOGIK_RULE_NL_NL | Gooisch | In de middeleeuwen lagen er in het Gooi gronden die niet verdeeld waren: de meent. Boeren mochten daar hun vee laten grazen en hout of plaggen halen. In de tien
@@ -1315,6 +1321,8 @@ MORFOLOGIK_RULE_NL_NL | Johanniter | Over welk venster uit de Canon van Ermelo g
 MORFOLOGIK_RULE_NL_NL | Jongfryske | Douwe Kalma werd in 1896 in Boksum geboren. In 1915 richtte hij de Jongfryske Mienskip op, een groep jonge Friezen die het Fries een moderne taal wilden maken. 
 MORFOLOGIK_RULE_NL_NL | Joostpad | Rond 84 procent van de grond in Ruurlo is landbouwgrond. In heel Nederland is dat 68 procent. Er wonen 128 mensen per vierkante kilometer, veel minder dan het l
 MORFOLOGIK_RULE_NL_NL | Julianahal | Gerrit Rietveld werd in 1888 in Utrecht geboren en leerde het vak in de meubelmakerij van zijn vader. In 1918 ontwierp hij een leunstoel van latten, die hij lat
+MORFOLOGIK_RULE_NL_NL | Jutfaas | In de achttiende eeuw kwamen er steen- en dakpannenfabrieken in Jutfaas, Montfoort, Woerden en IJsselstein. Het werk was zwaar, de hygiëne slecht en de arbeider
+MORFOLOGIK_RULE_NL_NL | Jutfaas | Over welk venster uit de Regio Zuidwest gaat dit? In Jutfaas stonden meerdere steenfabrieken naast elkaar.
 MORFOLOGIK_RULE_NL_NL | Kaiserswerth | De Duitse keizers beschermden Tiel, omdat kooplieden er tol aan hen betaalden. Vanaf ongeveer 1020 ging de handel achteruit. Graven in de buurt gaven hun eigen 
 MORFOLOGIK_RULE_NL_NL | Kallingen | 28 grafelijke hoeven in Kallingen (Callantsoog)
 MORFOLOGIK_RULE_NL_NL | Kallingen | Canon van de Zijpe: 28 grafelijke hoeven in Kallingen (Callantsoog)
@@ -1578,6 +1586,8 @@ MORFOLOGIK_RULE_NL_NL | Lloydkade | Canon van Rotterdam: Lloydkade
 MORFOLOGIK_RULE_NL_NL | Lloydkade | Drie zinnen over het venster Lloydkade. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Loodsmansduin | Vanaf het begin van de zeventiende eeuw moesten schepen bij Texel een loods aan boord nemen. Rond 1780 stonden er op Texel meer dan 250 loodsen ingeschreven, en
 MORFOLOGIK_RULE_NL_NL | Loovelden | Na de Tweede Wereldoorlog was er een groot tekort aan woningen. Ook omdat gezinnen kleiner werden en ouderen langer zelfstandig woonden, was er steeds meer vraa
+MORFOLOGIK_RULE_NL_NL | Lopikerwaard | Het veen in de Lopikerwaard zakte steeds verder in en werd heel nat. Er kwam veel grasland en griendland, met wilgen en elzen. Na veepest en dijkdoorbraken werd
+MORFOLOGIK_RULE_NL_NL | Lopikerwaard | Hoe verdienden mensen in de natte Lopikerwaard hun geld?
 MORFOLOGIK_RULE_NL_NL | Lorges | In 1672, het Rampjaar, staken Franse troepen bij Lobith de Rijn over en bezetten de Betuwe. Op 18 juni kwamen Franse ruiters van graaf De Lorges bij Rumpt in ee
 MORFOLOGIK_RULE_NL_NL | Lozenoord | Fokko Kortlang (1856-1927) was architect toen hij in 1890 de eerste directeur werd van 's Heeren Loo, een instelling voor mensen met een verstandelijke beperkin
 MORFOLOGIK_RULE_NL_NL | Lozenoord | Naast Veldwijk en 's Heeren Loo kwamen er in de twintigste eeuw nieuwe instellingen. Groot-Emaus begon in 1907 en helpt nog steeds jongeren met een lichte verst
@@ -1998,6 +2008,7 @@ MORFOLOGIK_RULE_NL_NL | Norgerhaven | Veenhuizen begon als kolonie van de Maatsc
 MORFOLOGIK_RULE_NL_NL | Norgermarkt | Al rond 1500 werd in Norg een paardenmarkt gehouden. Boeren uit de wijde omgeving kwamen er paarden kopen en verkopen. In de zeventiende eeuw was de markt van N
 MORFOLOGIK_RULE_NL_NL | Northumbria | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
 MORFOLOGIK_RULE_NL_NL | Noviomagus | Ulpia Noviomagus
+MORFOLOGIK_RULE_NL_NL | Nozema | In 1923 begon de radio in Nederland, met een zendmast in Hilversum. Later waren er meer masten nodig. In 1939 koos Nozema, de maatschappij die de zenders beheer
 MORFOLOGIK_RULE_NL_NL | Nuestra | Al in de zestiende eeuw kwamen Vlaamse turfgravers naar Ede. Veel van hen bleven en werden boer. Rond 1960 haalde de ENKA-fabriek werknemers uit Italië en vanaf
 MORFOLOGIK_RULE_NL_NL | Nuestra | Wat betekent Nuestra Casa?
 MORFOLOGIK_RULE_NL_NL | Nutsspaarbank | De Nutsspaarbank
@@ -2066,6 +2077,7 @@ MORFOLOGIK_RULE_NL_NL | Oostermolen | De hertogen van Gelre hieven belasting op 
 MORFOLOGIK_RULE_NL_NL | Oostersluis | Het Van Starkenborghkanaal is een deel van de vaarweg tussen Lemmer en Delfzijl. Het is genoemd naar Tjarda van Starkenborgh Stachouwer, die van 1925 tot 1933 c
 MORFOLOGIK_RULE_NL_NL | Oostpolder | De Oostpolder bij Anna Paulowna
 MORFOLOGIK_RULE_NL_NL | Oostpolder | In de nacht van 13 op 14 januari 1916 raasde een zware noordwesterstorm over de Zuiderzee. Op veel plaatsen braken de dijken door. In de Noordkop brak de dijk t
+MORFOLOGIK_RULE_NL_NL | Opburen | Vanaf ongeveer 150 na Christus werd het klimaat natter en trokken mensen weg. Rond 800 was het gebied weer bewoonbaar. Waarschijnlijk kwamen er Franken, die al 
 MORFOLOGIK_RULE_NL_NL | Opregte | Volgens een Haarlems verhaal ontdekte Laurens Janszoon Coster rond 1440 dat je met losse letters kunt drukken: een letter van beukenschors liet een afdruk achte
 MORFOLOGIK_RULE_NL_NL | Opstrekkende | Canon van het Westerkwartier: Opstrekkende verkaveling
 MORFOLOGIK_RULE_NL_NL | Opstrekkende | Drie zinnen over het venster Opstrekkende verkaveling. Eén zin klopt niet.
@@ -2085,6 +2097,7 @@ MORFOLOGIK_RULE_NL_NL | Otrobanda | Voor een eiland zijn schepen onmisbaar. De z
 MORFOLOGIK_RULE_NL_NL | Otrobanda | Wat gebeurde er in Punda en Otrobanda?
 MORFOLOGIK_RULE_NL_NL | Oudaen | Een van mij heet Oudaen en staat er nog.
 MORFOLOGIK_RULE_NL_NL | Oudaen | Tot in de twaalfde eeuw waren de meeste huizen in Utrecht van hout. Aan het eind van die eeuw werd baksteen betaalbaarder. Rijke families bouwden toen stenen hu
+MORFOLOGIK_RULE_NL_NL | Oudegein | Langs de Vaartse Rijn stonden kastelen en woontorens, zoals Rijnenburg, De Batau, Plettenburg en Oudegein. Toen de Spaanse dreiging voorbij was, werden veel kas
 MORFOLOGIK_RULE_NL_NL | Ouderkerkerlaan | Op 10 mei 1940 viel Duitsland Nederland binnen. In 1943 werd de burgemeester van Diemen vervangen door een landverrader. In 1943 en 1944 werd een deel van de Ni
 MORFOLOGIK_RULE_NL_NL | Oudorperpolder | De graven van Holland voerden lange tijd oorlog tegen de West-Friezen, die ten noorden van Alkmaar woonden. Rond 1254 bouwde graaf Willem II kasteel Torenburg, 
 MORFOLOGIK_RULE_NL_NL | Oudorperpolder | Van welke twee kastelen kun je in de Oudorperpolder nog de fundamenten zien?
@@ -2770,6 +2783,11 @@ MORFOLOGIK_RULE_NL_NL | Uneswido | De oudste keer dat Westerwolde op papier staa
 MORFOLOGIK_RULE_NL_NL | Uneswido | Drie zinnen over het venster Westerwalda in Uneswido. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Uneswido | Uneswido is een oude naam voor Onstwedde.
 MORFOLOGIK_RULE_NL_NL | Uneswido | Westerwalda in Uneswido
+MORFOLOGIK_RULE_NL_NL | Vaartse | De Vaartse Rijn
+MORFOLOGIK_RULE_NL_NL | Vaartse | Drie zinnen over het venster De Vaartse Rijn. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Vaartse | Langs de Vaartse Rijn stonden kastelen en woontorens, zoals Rijnenburg, De Batau, Plettenburg en Oudegein. Toen de Spaanse dreiging voorbij was, werden veel kas
+MORFOLOGIK_RULE_NL_NL | Vaartse | Over welk venster uit de Regio Zuidwest gaat dit? Langs de Vaartse Rijn stonden veel kastelen en woontorens.
+MORFOLOGIK_RULE_NL_NL | Vaartse | Regio Zuidwest: De Vaartse Rijn
 MORFOLOGIK_RULE_NL_NL | Valkhofburcht | Canon van Nijmegen: De Valkhofburcht
 MORFOLOGIK_RULE_NL_NL | Valkhofburcht | Canon van Nijmegen: Sloop van de Valkhofburcht
 MORFOLOGIK_RULE_NL_NL | Valkhofburcht | De Valkhofburcht
@@ -3251,6 +3269,7 @@ MORFOLOGIK_RULE_NL_NL | chikí | Er groeide vooral sorghum, maishi chikí.
 MORFOLOGIK_RULE_NL_NL | chikí | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
 MORFOLOGIK_RULE_NL_NL | chikí | Sorghum (maishi chikí)
 MORFOLOGIK_RULE_NL_NL | chocolademal | De cacaoplant kwam na de ontdekkingsreizen uit Amerika naar Europa. In 1900 werd in Zaandijk een cacaofabriek opgericht, die in 1933 naar Nijkerk verhuisde, naa
+MORFOLOGIK_RULE_NL_NL | copers | Het land van de bisschop van Utrecht lag tussen Gelre en Holland. Vanaf de twaalfde eeuw werden grote stukken veen ontgonnen, ook rond IJsselstein, Jaarsveld, M
 MORFOLOGIK_RULE_NL_NL | coulissenlandschap | Rond 84 procent van de grond in Ruurlo is landbouwgrond. In heel Nederland is dat 68 procent. Er wonen 128 mensen per vierkante kilometer, veel minder dan het l
 MORFOLOGIK_RULE_NL_NL | coulissenlandschap | Wat is een coulissenlandschap?
 MORFOLOGIK_RULE_NL_NL | d'Yvoy | Canon van Nijkerk: Cornelia Maria barones van Hangest d'Yvoy
@@ -3324,6 +3343,8 @@ MORFOLOGIK_RULE_NL_NL | high-tech | Canon van Ruurlo: Van klompenindustrie tot h
 MORFOLOGIK_RULE_NL_NL | high-tech | Drie zinnen over het venster Van klompenindustrie tot high-tech. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | high-tech | Van klompenindustrie tot high-tech
 MORFOLOGIK_RULE_NL_NL | hinase | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | hoepmakers | Het veen in de Lopikerwaard zakte steeds verder in en werd heel nat. Er kwam veel grasland en griendland, met wilgen en elzen. Na veepest en dijkdoorbraken werd
+MORFOLOGIK_RULE_NL_NL | hoepmakers | Waarvoor maakten hoepmakers hoepels?
 MORFOLOGIK_RULE_NL_NL | hollander | De hollander
 MORFOLOGIK_RULE_NL_NL | hollander | Een Zaanse uitvinding heet in het buitenland de hollander.
 MORFOLOGIK_RULE_NL_NL | hollander | Kort na 1600 kwam de eerste papiermolen in de Zaanstreek. Eind 17e eeuw waren er al 36. Papier werd gemaakt van lompen en oude zeilen. Die werden fijngemalen in
@@ -3819,7 +3840,9 @@ NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Canon van de stad Utrecht: Middeleeuw
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse handelsknooppunten. Eén zin klopt niet.
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse kerken in de gemeente Rheden. Eén zin klopt niet.
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse kloosters. Eén zin klopt niet.
+NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse oorlogen. Eén zin klopt niet.
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Drie zinnen over het venster Middeleeuwse stadsbewoners. Eén zin klopt niet.
+NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Regio Zuidwest: Middeleeuwse oorlogen
 NL_CHECKCASE_MIDDELEEUWSE | Middeleeuwse | Vensters op Zeeuws erfgoed: Middeleeuwse handelsknooppunten
 NL_CHECKCASE_MOEDER | Moeder | Barbara Disquis was een buitenechtelijke dochter van keizer Maximiliaan I. In 1497, toen ze vijftien was, werd ze non in het Sint-Geertruiklooster in Den Bosch.
 NL_CHECKCASE_MOEDER | Moeder | Canon van ’s-Hertogenbosch: De terugkeer van de Zoete Moeder
@@ -3867,7 +3890,12 @@ NL_MULTITOKEN_SPELLING_TWO | SC Cambuur | SC Cambuur
 NL_MULTITOKEN_SPELLING_TWO | SC Cambuur | SC Cambuur heeft hun hert in het logo.
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Canon van de stad Utrecht: Industrie langs de Vaartse Rijn
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Drie zinnen over het venster Industrie langs de Vaartse Rijn. Eén zin klopt niet.
+NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Een groot deel van het zuidwesten van Utrecht was nat veen. Daar kon je niet goed wonen. Mensen woonden op oeverwallen langs de Hollandse IJssel en de Oude Rijn
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Industrie langs de Vaartse Rijn
+NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Over welk venster uit de Regio Zuidwest gaat dit? Twee jongens vonden een bronzen zwaard bij de Vaartse Rijn.
+NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Utrecht was vroeger via de Kromme Rijn verbonden met de grote rivieren en Duitsland. De Kromme Rijn slibde dicht en werd in 1122 bij Wijk bij Duurstede afgedamd
+NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Waarom was de Vaartse Rijn zo belangrijk voor Utrecht?
+NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Welke route vormde de Vaartse Rijn samen met de Vecht?
 NL_SIMPLE_REPLACE_ACCOORD | Accoord | Accoord over de Heerlijkheid Echtens-Hoogeveen
 NL_SIMPLE_REPLACE_ACCOORD | Accoord | Canon van Hoogeveen: Accoord over de Heerlijkheid Echtens-Hoogeveen
 NL_SIMPLE_REPLACE_ACCOORD | Accoord | Drie zinnen over het venster Accoord over de Heerlijkheid Echtens-Hoogeveen. Eén zin klopt niet.
