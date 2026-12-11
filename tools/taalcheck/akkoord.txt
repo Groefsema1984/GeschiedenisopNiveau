@@ -512,6 +512,10 @@ MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgema
 MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgemaal gebouwd (1787). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Blijdorpse | In de Blijdorpse polder wordt een stoomgemaal gebouwd.
 MORFOLOGIK_RULE_NL_NL | Blijdorpse | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
+MORFOLOGIK_RULE_NL_NL | Bloemhoeve | Canon van Nuenen, Gerwen en Nederwetten: Een kunstenaar op de Bloemhoeve
+MORFOLOGIK_RULE_NL_NL | Bloemhoeve | Drie zinnen over het venster Een kunstenaar op de Bloemhoeve. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Bloemhoeve | Een kunstenaar op de Bloemhoeve
+MORFOLOGIK_RULE_NL_NL | Bloemhoeve | Wat maakte Proost op de Bloemhoeve?
 MORFOLOGIK_RULE_NL_NL | Bloys | Canon van Hollands Kroon: Het zwaard van Bloys van Treslong
 MORFOLOGIK_RULE_NL_NL | Bloys | Canon van de Noordkop: Het zwaard van Bloys van Treslong
 MORFOLOGIK_RULE_NL_NL | Bloys | De watergeuzen vochten met kaperbrieven van Willem van Oranje tegen de Spanjaarden. Ze vielen schepen aan, maar plunderden ook dorpen langs de kust. In maart 15
@@ -691,6 +695,11 @@ MORFOLOGIK_RULE_NL_NL | Claesdochter | Uit welke stad kwam Wendelmoet Claesdocht
 MORFOLOGIK_RULE_NL_NL | Claesdochter | Wendelmoet Claesdochter
 MORFOLOGIK_RULE_NL_NL | Claesdochter | Wendelmoet Claesdochter werd om haar geloof gedood.
 MORFOLOGIK_RULE_NL_NL | Clarenwater | In de veertiende eeuw ontstond in Deventer de Moderne Devotie, een beweging van Geert Grote en Floris Radewijns. Ze wilden eenvoudig en vroom leven. In 1387 wer
+MORFOLOGIK_RULE_NL_NL | Clemenskerk | Canon van Nuenen, Gerwen en Nederwetten: Een nieuwe Clemenskerk
+MORFOLOGIK_RULE_NL_NL | Clemenskerk | Drie zinnen over het venster Een nieuwe Clemenskerk. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Clemenskerk | Een nieuwe Clemenskerk
+MORFOLOGIK_RULE_NL_NL | Clemenskerk | In 1910 kwam er naast de Clemenskerk een gebouw voor jeugdwerk, met sport, toneel en ontspanning. In 1939 werd dat verkocht, en in 1940 kwam een groter parochie
+MORFOLOGIK_RULE_NL_NL | Clemenskerk | Op 5 december 1883 kwam Vincent van Gogh bij zijn ouders wonen in de pastorie van Nuenen, waar zijn vader dominee was. Hij bleef bijna twee jaar. Eerst werkte h
 MORFOLOGIK_RULE_NL_NL | Cloveniers | Canon van Grave: De Cloveniers of Schutterye tot Grave
 MORFOLOGIK_RULE_NL_NL | Cloveniers | De Cloveniers of Schutterye tot Grave
 MORFOLOGIK_RULE_NL_NL | Cloveniers | Drie zinnen over het venster De Cloveniers of Schutterye tot Grave. Eén zin klopt niet.
@@ -864,6 +873,10 @@ MORFOLOGIK_RULE_NL_NL | Drentsche | Tussen 1769 en 1780 werd de Drentsche Hoofdv
 MORFOLOGIK_RULE_NL_NL | Drielanden | Lange tijd hoorde Nunspeet bij de gemeente Ermelo. Na jaren van ruzie werd de gemeente op 1 januari 1972 gesplitst in Ermelo en Nunspeet. Er kwam ook een voorst
 MORFOLOGIK_RULE_NL_NL | Drienerlo | Ik lig op landgoed Drienerlo.
 MORFOLOGIK_RULE_NL_NL | Drienerlo | In 1961 kreeg Enschede een technische hogeschool. Op landgoed Drienerlo, tussen Hengelo en Enschede, kwam een campus: studenten konden er wonen en studeren. In 
+MORFOLOGIK_RULE_NL_NL | Drijehornick | Canon van Nuenen, Gerwen en Nederwetten: Park Drijehornick
+MORFOLOGIK_RULE_NL_NL | Drijehornick | Drie zinnen over het venster Park Drijehornick. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Drijehornick | In 1920 legde de gemeente een park aan op een terrein dat de zusters eerst gebruikten om was te bleken. Het kostte 5000 gulden, wat in de gemeenteraad veel disc
+MORFOLOGIK_RULE_NL_NL | Drijehornick | Park Drijehornick
 MORFOLOGIK_RULE_NL_NL | Droste-verpakking | In 1839 opende de eerste spoorlijn van Nederland, tussen Amsterdam en Haarlem. Het eerste station lag bij de Amsterdamse Poort, maar in 1842 kwam het op de plek
 MORFOLOGIK_RULE_NL_NL | Drostendiep | De Klencke ligt aan het Drostendiep.
 MORFOLOGIK_RULE_NL_NL | Drostendiep | Havezate De Klencke staat tussen Oosterhesselen en Sleen, aan het Drostendiep. Het huis bestaat zeker sinds 1464, toen Geert ter Klencke afspraken maakte over e
@@ -960,6 +973,9 @@ MORFOLOGIK_RULE_NL_NL | Esaias | In de zestiende eeuw volgden sommige Rotterdamm
 MORFOLOGIK_RULE_NL_NL | Escharense | Het Estersveld is de grootste wijk van Grave. In 2012 woonden er meer dan drieduizend mensen. De wijk ligt op grond die vroeger bij Escharen hoorde: het Eschare
 MORFOLOGIK_RULE_NL_NL | Escharense | Over welk venster uit de Canon van Grave gaat dit? De naam komt van het Escharense veld.
 MORFOLOGIK_RULE_NL_NL | Esdonkse | In de oude steentijd wisselden koude ijstijden en warmere periodes elkaar af. Kleine groepen mensen trokken rond. Ze leefden van jagen, vissen en verzamelen. Oo
+MORFOLOGIK_RULE_NL_NL | Esrand | Canon van Nuenen, Gerwen en Nederwetten: De Esrand in Nederwetten
+MORFOLOGIK_RULE_NL_NL | Esrand | De Esrand in Nederwetten
+MORFOLOGIK_RULE_NL_NL | Esrand | Drie zinnen over het venster De Esrand in Nederwetten. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Essenpas | Na de Tweede Wereldoorlog was er een groot tekort aan woningen. Ook omdat gezinnen kleiner werden en ouderen langer zelfstandig woonden, was er steeds meer vraa
 MORFOLOGIK_RULE_NL_NL | Esserheem | Veenhuizen begon als kolonie van de Maatschappij van Weldadigheid, waar arme mensen werden opgevangen. Ze moesten er werken op het land. De Maatschappij had te 
 MORFOLOGIK_RULE_NL_NL | Estersveld | Canon van Grave: Het Estersveld
@@ -1193,6 +1209,7 @@ MORFOLOGIK_RULE_NL_NL | Gerbrandus | Ameland was lange tijd een vrije heerlijkhe
 MORFOLOGIK_RULE_NL_NL | Geregt | 'Geregt' van De Hoeven
 MORFOLOGIK_RULE_NL_NL | Geregt | Canon van Hoeven: 'Geregt' van De Hoeven
 MORFOLOGIK_RULE_NL_NL | Geregt | Drie zinnen over het venster 'Geregt' van De Hoeven. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Gerlacus | In de 19e eeuw waren de boeren in Nuenen, Gerwen en Nederwetten arm: ze hadden kleine bedrijven op schrale grond. In 1899 kwam pater Gerlacus van den Elsen, de 
 MORFOLOGIK_RULE_NL_NL | Gerlacus | In de middeleeuwen kregen boeren vaste akkers. Ze verbouwden rogge, boekweit en koolzaad. Akkerbouw en vee hielden elkaar in stand: het vee leverde mest, de akk
 MORFOLOGIK_RULE_NL_NL | Gerlacus | Tussen 1878 en 1895 was er een landbouwcrisis. De prijzen van graan en andere boerenproducten zakten diep en veel boeren gingen failliet. Pater Gerlacus van den
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Canon van de stad Utrecht: Gertrudiskapel
@@ -1318,6 +1335,8 @@ MORFOLOGIK_RULE_NL_NL | Gudulakerk | Sinds 2015 is museum MORE gevestigd in het 
 MORFOLOGIK_RULE_NL_NL | Guisveld | Eind jaren zestig groeide de Zaanstreek snel, met nieuwe wijken verder van de Zaan. Volgens plannen uit 1966 en 1968 moesten ook groene polders worden bebouwd, 
 MORFOLOGIK_RULE_NL_NL | Guisveld | Het Guisveld
 MORFOLOGIK_RULE_NL_NL | Guisveld | In 1979 werd het bouwplan voor het Guisveld geschrapt.
+MORFOLOGIK_RULE_NL_NL | Gulbergen | Door de spoorlijn kon het Eeneind groeien. In 1921 werd er een steenfabriek gebouwd: het leem werd ter plekke gegraven en in ovens tot stenen gebakken. De fabri
+MORFOLOGIK_RULE_NL_NL | Gulbergen | Een plek voor afvalverwerking: De Gulbergen
 MORFOLOGIK_RULE_NL_NL | Gwijde | Rond 1300 lag er een doorlopende dijk langs de IJssel. In 1308 maakte bisschop Gwijde van Avesnes het dijkrecht van Salland: regels voor het onderhoud. Elke boe
 MORFOLOGIK_RULE_NL_NL | Gysbert | Drie zinnen over het venster Gysbert Japix. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Gysbert | Fryske Kanon: Gysbert Japix
@@ -2420,6 +2439,8 @@ MORFOLOGIK_RULE_NL_NL | Norgermarkt | Al rond 1500 werd in Norg een paardenmarkt
 MORFOLOGIK_RULE_NL_NL | Northumbria | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
 MORFOLOGIK_RULE_NL_NL | Noviomagus | Ulpia Noviomagus
 MORFOLOGIK_RULE_NL_NL | Nozema | In 1923 begon de radio in Nederland, met een zendmast in Hilversum. Later waren er meer masten nodig. In 1939 koos Nozema, de maatschappij die de zenders beheer
+MORFOLOGIK_RULE_NL_NL | Nuenenaren | In 1888 werd in Nuenen een linnenweverij gebouwd die jarenlang hofleverancier was. In 1964 kocht de gemeente het gebouw. Kort daarna dreigde sloop, omdat een ni
+MORFOLOGIK_RULE_NL_NL | Nuenenaren | Op de plek van het oude klooster Soeterbeeck, dat in 1732 was verlaten, liet de Eindhovense textielfabrikant Josephus Smits in 1836 een landhuis in Franse stijl
 MORFOLOGIK_RULE_NL_NL | Nuestra | Al in de zestiende eeuw kwamen Vlaamse turfgravers naar Ede. Veel van hen bleven en werden boer. Rond 1960 haalde de ENKA-fabriek werknemers uit Italië en vanaf
 MORFOLOGIK_RULE_NL_NL | Nuestra | Wat betekent Nuestra Casa?
 MORFOLOGIK_RULE_NL_NL | Nutsspaarbank | De Nutsspaarbank
@@ -2592,6 +2613,9 @@ MORFOLOGIK_RULE_NL_NL | Papiamentu | Na 1634 zette de WIC plantages op om voedse
 MORFOLOGIK_RULE_NL_NL | Papiamentu | Ook het Papiamentu werd meer gewaardeerd.
 MORFOLOGIK_RULE_NL_NL | Papiamentu | Uit welke talen ontstond het Papiamentu onder meer?
 MORFOLOGIK_RULE_NL_NL | Paringet | Diederik Paringet werd in 1657 in Ravenstein gedoopt. In Grave werd hij notaris en later rentmeester, die het geld van de stad beheerde. Als notaris moest hij d
+MORFOLOGIK_RULE_NL_NL | Parkhof | Hoe werd de naam Parkhof gekozen?
+MORFOLOGIK_RULE_NL_NL | Parkhof | Op de plek van winkelcentrum Parkhof stond eerst een boerderij uit 1869. In 1971 kocht een ondernemer uit Gerwen de boerderij en maakte er een winkelcentrum van
+MORFOLOGIK_RULE_NL_NL | Parkhof | Over welk venster uit de Canon van Nuenen, Gerwen en Nederwetten gaat dit? Parkhof was eerst een boerderij.
 MORFOLOGIK_RULE_NL_NL | Pasqualini | Canon van Buren: Pasqualini
 MORFOLOGIK_RULE_NL_NL | Pasqualini | Drie zinnen over het venster Pasqualini. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Pasqualini | In 1367 liet Allard van Buren een nieuwe kerk bouwen op de plek van een oudere kapel. In 1395 werd het een parochiekerk, gewijd aan de heilige Lambertus. Rond 1
@@ -2740,6 +2764,8 @@ MORFOLOGIK_RULE_NL_NL | Redichem | Over welk venster uit de Canon van Culemborg 
 MORFOLOGIK_RULE_NL_NL | Redichem | Wanneer stonden er al boerderijen bij Redichem?
 MORFOLOGIK_RULE_NL_NL | Reestdal | Canon van Meppel: Reestdal
 MORFOLOGIK_RULE_NL_NL | Reestdal | Drie zinnen over het venster Reestdal. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Refelingse | Hoe noemden bewoners de huizen in de Refelingse Erven?
+MORFOLOGIK_RULE_NL_NL | Refelingse | Na de oorlog werd Nuenen steeds meer een woonplaats voor mensen die in Eindhoven werkten. Vanaf 1971 werd Nuenen-Zuid gebouwd: ongeveer 1200 woningen in negen b
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Canon van Groningen: Het Reglement Reformatoir
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Drie zinnen over het venster Het Reglement Reformatoir. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Reformatoir | Het Reglement Reformatoir
@@ -3064,6 +3090,7 @@ MORFOLOGIK_RULE_NL_NL | Snijcamer | Canon van Harderwijk: De Snijcamer
 MORFOLOGIK_RULE_NL_NL | Snijcamer | De Gelderse Academie had een gebouw waar studenten geneeskunde leerden hoe het menselijk lichaam in elkaar zit. Daarvoor werd het lichaam van overleden mensen o
 MORFOLOGIK_RULE_NL_NL | Snijcamer | De Snijcamer
 MORFOLOGIK_RULE_NL_NL | Snijcamer | Drie zinnen over het venster De Snijcamer. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Soeterbeeck | Op de plek van het oude klooster Soeterbeeck, dat in 1732 was verlaten, liet de Eindhovense textielfabrikant Josephus Smits in 1836 een landhuis in Franse stijl
 MORFOLOGIK_RULE_NL_NL | Solse | De Veluwe lag aan de rand van het Romeinse Rijk, net buiten de grens. Toch vond men sporen van de Romeinen: op de Ermelose Heide, vlak bij Putten, lag een Romei
 MORFOLOGIK_RULE_NL_NL | Solse | Naar welke god is het Solse Gat misschien genoemd?
 MORFOLOGIK_RULE_NL_NL | Sonneheerdt | In 1926 opende Sonneheerdt.
@@ -3299,6 +3326,8 @@ MORFOLOGIK_RULE_NL_NL | Tulpenmania | Drie zinnen over het venster Tulpenmania. 
 MORFOLOGIK_RULE_NL_NL | Tuyll | Jacob van Tuyll
 MORFOLOGIK_RULE_NL_NL | Tuyll | Rond 1230 werd bij Renesse het eerste kasteel Moermond gebouwd. In 1297 werd het verwoest tijdens een strijd tussen twee machtige Zeeuwse heren. Daarna kwam er 
 MORFOLOGIK_RULE_NL_NL | Tweetekenklanken | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.
+MORFOLOGIK_RULE_NL_NL | Tweevoren | Na de oorlog werd Nuenen steeds meer een woonplaats voor mensen die in Eindhoven werkten. Vanaf 1971 werd Nuenen-Zuid gebouwd: ongeveer 1200 woningen in negen b
+MORFOLOGIK_RULE_NL_NL | Tweevoren | Wat is bijzonder aan de huizen in Tweevoren?
 MORFOLOGIK_RULE_NL_NL | Twentsche | In 1886 werd Alphons Ariëns kapelaan in Enschede. Hij zag veel armoede: textielarbeiders werkten soms wel vijftien uur per dag. In 1889 begon hij een vereniging
 MORFOLOGIK_RULE_NL_NL | Ubbo | De universiteit van Groningen werd in 1614 opgericht. Ubbo Emmius was de eerste rector. Het eerste jaar waren er 82 studenten, en de voertaal was Latijn. Na een
 MORFOLOGIK_RULE_NL_NL | Ubbo | In 1614 richtten de Staten van Stad en Lande een universiteit op. Ze wilden goed opgeleide dominees, artsen en bestuurders. De eerste rector was Ubbo Emmius, ee
@@ -3350,6 +3379,11 @@ MORFOLOGIK_RULE_NL_NL | Vanghentoren | Canon van Harderwijk: De Vanghentoren
 MORFOLOGIK_RULE_NL_NL | Vanghentoren | De Vanghentoren
 MORFOLOGIK_RULE_NL_NL | Vanghentoren | Drie zinnen over het venster De Vanghentoren. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Vanghentoren | Harderwijk werd in de oorlog weinig beschadigd. Na 1945 groeide de bevolking snel. Rond 1970 werden in de Vuldersbuurt vissershuisjes en een stadsboerderij gesl
+MORFOLOGIK_RULE_NL_NL | Vank | Canon van Nuenen, Gerwen en Nederwetten: De Vank
+MORFOLOGIK_RULE_NL_NL | Vank | Drie zinnen over het venster De Vank. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Vank | In 1910 kwam er naast de Clemenskerk een gebouw voor jeugdwerk, met sport, toneel en ontspanning. In 1939 werd dat verkocht, en in 1940 kwam een groter parochie
+MORFOLOGIK_RULE_NL_NL | Vank | Waar komt de naam De Vank vandaan?
+MORFOLOGIK_RULE_NL_NL | Vank | Wat werd De Vank in 2020?
 MORFOLOGIK_RULE_NL_NL | Variomatic | Na de oorlog werd Eindhoven bekend om techniek en ontwerp. In 1966 opende Philips het Evoluon, een gebouw dat lijkt op een vliegende schotel. Het was een museum
 MORFOLOGIK_RULE_NL_NL | Vechtklei | Stenen van Vechtklei (1300).
 MORFOLOGIK_RULE_NL_NL | Vechtklei | Stenen van Vechtklei (1300). Typ de naam of het nummer van het tijdvak.
@@ -3439,6 +3473,12 @@ MORFOLOGIK_RULE_NL_NL | Vikingrijn | De Vikingrijn
 MORFOLOGIK_RULE_NL_NL | Vikingrijn | Een stuk oude Rijn heet nu de Vikingrijn.
 MORFOLOGIK_RULE_NL_NL | Vikingrijn | Halverwege de negende eeuw plunderden Vikingen uit Scandinavië de Nederlanden. Ze voeren langs de kust en de grote rivieren. Langs de Rijn kwam de ontwikkeling 
 MORFOLOGIK_RULE_NL_NL | Vikingrijn | Het Máximapark ligt midden in Leidsche Rijn, tussen Utrecht en Vleuten-De Meern. Het is ongeveer 300 hectare groot, een van de grootste stadsparken van Nederlan
+MORFOLOGIK_RULE_NL_NL | Vincentre | Canon van Nuenen, Gerwen en Nederwetten: Museum Vincentre
+MORFOLOGIK_RULE_NL_NL | Vincentre | Drie zinnen over het venster Museum Vincentre. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Vincentre | Hangt er werk van Van Gogh zelf in Vincentre?
+MORFOLOGIK_RULE_NL_NL | Vincentre | In 1884 schreef Vincent van Gogh zich in als inwoner van Nuenen in het gemeentehuis aan de Berg. Na zijn dood duurde het lang voordat Nuenen hem ging waarderen.
+MORFOLOGIK_RULE_NL_NL | Vincentre | Museum Vincentre
+MORFOLOGIK_RULE_NL_NL | Vincentre | Over welk venster uit de Canon van Nuenen, Gerwen en Nederwetten gaat dit? Het oude raadhuis aan de Berg is nu Vincentre.
 MORFOLOGIK_RULE_NL_NL | Vinex-plan | Veel mensen uit Utrecht verhuisden naar plaatsen in de buurt. De overheid maakte daarom het Vinex-plan voor nieuwe woonwijken. In 1991 werd Vleuten-De Meern aan
 MORFOLOGIK_RULE_NL_NL | Vipre | Vipre is een afkorting.
 MORFOLOGIK_RULE_NL_NL | Vipre | Vroeger werkten jongens zonder werk op de boerderij vaak in een sigarenfabriek in hun dorp. Na de Tweede Wereldoorlog vonden veel Kempenaren werk in Eindhoven, 
@@ -4570,7 +4610,9 @@ NL_CHECKCASE_VAN_DEN_BERGH | van den Bergh | In 1629 belegerde stadhouder Freder
 NL_CHECKCASE_VAN_DEN_BERGH | van den Bergh | Tot het Twaalfjarig Bestand in 1609 was de IJssel een frontgebied. Vooral tussen 1572 en 1597 plunderden soldaten de dorpen. In 1578 werd Jan van Nassau stadhou
 NL_CHECKCASE_VAN_DEN_BERGH | van den Bergh | Van juli tot november 1572 was Hattem in handen van de opstandelingen, onder leiding van graaf Willem van den Bergh. In november nam de Spaanse landvoogd Alva d
 NL_CHECKCASE_VAN_LOOY | van Looy | Piet Mondriaan werd in 1872 in Amersfoort geboren, maar verhuisde als kind naar Winterswijk. Later werd hij een van de bekendste kunstenaars van De Stijl, een g
+NL_CHECKCASE_VOORTGEZET_ONDERWIJS | Voortgezet onderwijs | Canon van Nuenen, Gerwen en Nederwetten: Voortgezet onderwijs in Nuenen
 NL_CHECKCASE_VOORTGEZET_ONDERWIJS | Voortgezet onderwijs | Canon van Westerwolde: Voortgezet onderwijs
+NL_CHECKCASE_VOORTGEZET_ONDERWIJS | Voortgezet onderwijs | Drie zinnen over het venster Voortgezet onderwijs in Nuenen. Eén zin klopt niet.
 NL_CHECKCASE_VOORTGEZET_ONDERWIJS | Voortgezet onderwijs | Drie zinnen over het venster Voortgezet onderwijs. Eén zin klopt niet.
 NL_MULTITOKEN_SPELLING_THREE | Santiago de Compostela | Tijdens de restauratie van de hervormde kerk van Buurmalsen, van 1982 tot 1988, kwamen muurschilderingen tevoorschijn. Ze zijn ongeveer 500 jaar oud. Het zijn s
 NL_MULTITOKEN_SPELLING_TWO | Buena Bista | Instituto Buena Bista
@@ -4620,6 +4662,10 @@ NL_SIMPLE_REPLACE_ERVE | erve | Op erve Slothof kwamen katholieken in het geheim
 NL_SIMPLE_REPLACE_ERVE | erve | Over welk venster uit de Land van Vollenhove gaat dit? In 1390 stond hier het erve Meyeringe.
 NL_SIMPLE_REPLACE_ERVE | erve | Tuk ontstond in oud weidegebied ten noorden van de Steenwijker Aa. In 1390 stond aan de oude weg naar Friesland het erve Meyeringe. Daaruit groeide de buurtscha
 NL_SIMPLE_REPLACE_ES_MET | es met | De meeste dorpen in Westerwolde zijn in de middeleeuwen ontstaan als esdorp. Ze liggen precies waar de droge zandgrond overgaat in de natte weilanden bij de bee
+NL_SIMPLE_REPLACE_GOEDKEURDE | goedkeurde | Al in 1346 hadden de bestuurders van Nuenen-Gerwen een eigen zegel, waarop het latere wapen is gebaseerd. Vanaf 1814 mochten gemeenten een wapen voeren als de k
+NL_SIMPLE_REPLACE_GROENE_HART | groene hart | Het groene hart van Nuenen (1920).
+NL_SIMPLE_REPLACE_GROENE_HART | groene hart | Het groene hart van Nuenen (1920). Typ de naam of het nummer van het tijdvak.
+NL_SIMPLE_REPLACE_GROENE_HART | groene hart | Het groene hart van Nuenen.
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Canon van de Zaanstreek: Van heinde en ver
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | Drie zinnen over het venster Van heinde en ver. Eén zin klopt niet.
 NL_SIMPLE_REPLACE_HEINDE_EN_VER | heinde en ver | In maart 1345 lag een zieke man in een huis aan de Kalverstraat. Hij spuugde de hostie uit die hij had gekregen, en die werd in het vuur gegooid. Volgens het ve
@@ -4736,6 +4782,8 @@ T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: we
 T | t | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
 T | t | Werkwoord tegenwoordige tijd: t vergeten of te veel
 T2 | 't | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
+TER_PLEKKE | ter plekke | Door de spoorlijn kon het Eeneind groeien. In 1921 werd er een steenfabriek gebouwd: het leem werd ter plekke gegraven en in ovens tot stenen gebakken. De fabri
+TER_PLEKKE | ter plekke | Over welk venster uit de Canon van Nuenen, Gerwen en Nederwetten gaat dit? Het leem werd ter plekke gegraven.
 VINDT_IK | Staat | Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (l
 VLAKBIJ | dichtbij | In 1899 begon in Best steenfabriek De Leeuwerik. De plek was goed gekozen: in de grond zat veel leem en het station lag dichtbij om de stenen te vervoeren. Waar
 VLAKBIJ | dichtbij | In de Eerste Wereldoorlog bleef Nederland neutraal. Toch kwam de oorlog dichtbij: ongeveer een miljoen Belgen vluchtten naar Nederland. In Reusel kregen honderd
