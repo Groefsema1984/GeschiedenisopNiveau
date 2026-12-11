@@ -5,8 +5,8 @@
 const VP = {
   app: 'Geschiedenis op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
-  basis: 'https://taalenrekenenopniveau.nl/',
-  kop: 'Geschiedenis die blijft hangen',
+  basis: 'https://op-niveau.nl/',
+  kop: 'Geschiedenis die je onthoudt',
   intro: 'Geschiedenis op Niveau is een online oefenprogramma voor groep 5 tot en met klas 3. Leerlingen leren de tien tijdvakken, de vijftig vensters van de Canon van Nederland en historisch denken, precies op hun eigen niveau, met uitleg bij elke fout. Hun tijdlijn loopt zichtbaar vol.',
   usp: ['Op jouw niveau', 'Alle 50 canonvensters', 'Een tijdlijn die volloopt'],
   domeinen: 'Tijd · Tijdvakken · Canon · Begrippen · Bronnen · Verbanden',

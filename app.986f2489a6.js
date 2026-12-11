@@ -196,7 +196,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ceb7d8e212';
+const BOUW = '986f2489a6';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -54305,7 +54305,7 @@ function menu(){
 }
 function profiel(){
   const p=$('#profiel'); if(!p) return;
-  if(!S||!S.naam){ p.innerHTML=`<a class="vpnavlink" href="https://taalenrekenenopniveau.nl/">Voor ouders</a>${['inloggen','docentLogin','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen</a>`}`; return }
+  if(!S||!S.naam){ p.innerHTML=`<a class="vpnavlink" href="https://op-niveau.nl/">Voor ouders</a>${['inloggen','docentLogin','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen</a>`}`; return }
   p.innerHTML=`<span id="syncStatus">${syncLabel()}</span><button class="profiel" onclick="go('account')"><span class="avatar">${esc(S.naam.trim()[0]||'?').toUpperCase()}</span><span>${esc(S.naam.split(' ')[0])}${S.niv?' · Niveau '+S.niv:''}</span></button>`;
 }
 function melding(t,ms=3500){ const d=document.createElement('div'); d.className='melding'; d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(),ms) }
@@ -54647,6 +54647,11 @@ function kiesV3(j,x){ Q.v3k=Q.v3k||{}; Q.v3k[j]=x; $$(`.segment[data-j="${j}"] b
 // ---------- opstart ----------
 function start(){
   laad();
+  // gratis instaptoets (opnapp.js): een Gast-toestand op dit apparaat mag de gewone site niet overnemen
+  try { const metTest=/[?&]test=1/.test(location.search);
+    if(S&&S.opnTest&&!metTest){ OPN_TEST=false; try{ sessionStorage.removeItem('opn-test') }catch(e){} S=null; return go(location.hash==='#inloggen'?'inloggen':'welkom') }   // Uitleg: de voorpagina
+    if(S&&S.opnTest&&metTest&&!S.niv){ S=null; try{ localStorage.removeItem(KEY); localStorage.removeItem(KEY+'-reserve') }catch(e){} }   // opnieuw: weer groep of klas kiezen
+  }catch(e){}
   if(S&&S.th==='nacht') document.body.classList.add('th-nacht');
   hulpstandToepassen();
   if(location.hash==='#docent') return go('docentLogin');
@@ -55330,7 +55335,7 @@ const _volgendeItem=volgendeItem;
 volgendeItem=function(){ if(SES&&SES.soort==='toets'&&SES.i>=SES.n) return eindeToets(); return _volgendeItem() };
 
 // ===== Tijdflits: ronde van 2 minuten (eeuwen, jaartallen, tijdvakken, feit of mening: snel en foutloos) =====
-// Wie eeuwen en tijdvakken vlot herkent, heeft een stevig kader om nieuwe kennis aan op te hangen.
+// Wie eeuwen en tijdvakken vlot herkent, heeft een stevig kader waarmee je nieuwe kennis beter onthoudt.
 // De flits gebruikt korte leerdoelen (vlag flits:true) van het eigen niveau en de twee niveaus eronder.
 const FIT_TIJD = 120;
 let FIT=null;
@@ -56408,8 +56413,8 @@ function regioKaart(){
 const VP = {
   app: 'Geschiedenis op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
-  basis: 'https://taalenrekenenopniveau.nl/',
-  kop: 'Geschiedenis die blijft hangen',
+  basis: 'https://op-niveau.nl/',
+  kop: 'Geschiedenis die je onthoudt',
   intro: 'Geschiedenis op Niveau is een online oefenprogramma voor groep 5 tot en met klas 3. Leerlingen leren de tien tijdvakken, de vijftig vensters van de Canon van Nederland en historisch denken, precies op hun eigen niveau, met uitleg bij elke fout. Hun tijdlijn loopt zichtbaar vol.',
   usp: ['Op jouw niveau', 'Alle 50 canonvensters', 'Een tijdlijn die volloopt'],
   domeinen: 'Tijd · Tijdvakken · Canon · Begrippen · Bronnen · Verbanden',
