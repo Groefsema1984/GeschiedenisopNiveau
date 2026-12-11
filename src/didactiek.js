@@ -1,6 +1,6 @@
-// ===== Taaldidactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
-// Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij taal is dat de regel of de
-// strategie: na een fout op trede 3 staat bij de volgende opgave van dat leerdoel de regel er meteen bij
+// ===== Didactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
+// Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij geschiedenis is dat de uitleg
+// of de vaste stappen (eeuw berekenen, bron bevragen): na een fout op trede 3 staat bij de volgende opgave van dat leerdoel de regel er meteen bij
 // (expliciete instructie + direct toepassen). Alleen bij oefenen, niet in toetsen.
 function modelSteun(it){
   try{
@@ -9,28 +9,22 @@ function modelSteun(it){
     return `<div class="uitlegblok modelsteun"><span class="eyebrow">Vorige keer ging het mis · denk aan de regel</span><p>${LD[it.ld].uitleg}</p></div>`;
   }catch(e){ return '' }
 }
-// Leerdoelen waarbij snelheid ertoe doet (automatiseren): woorden vlot lezen en veelvoorkomende werkwoordvormen.
+// Leerdoelen waarbij snelheid ertoe doet (automatiseren). Bij geschiedenis (nog) geen: begrip gaat hier vóór snelheid.
 const AUTOMATISEREN = [];
 function didactiekLabels(){ LDS.forEach(ld=>{ if(AUTOMATISEREN.includes(ld.id)||ld.auto) ld.auto=true }) }
-// ----- regelkaart (Protocol Leesproblemen en Dyslexie: spellingregels als hulpmiddel). Aan te zetten bij Account. -----
+// ----- geheugenkaart: de vaste regels en stappen van het vak als hulpmiddel (zoals de regelkaart bij Taal). Aan te zetten bij Account. -----
 // Alleen bij oefenen; in toetsen niet. Gebruik wordt bij de opgave bewaard.
 const REGELKAART = {
-  klanken:['Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).','Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.','Aan het eind van een woord hoor je /t/ of /p/, maar soms schrijf je d of b: hond (honden), krab (krabben). Maak het woord langer.'],
-  regels:['Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.','Korte klank in een gesloten klankgroep: medeklinker dubbel als er een klinker volgt: bak-ken, pet-ten.','ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.','-ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).'],
-  werkwoorden:['Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (loop jij, word je).','Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in \'t kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.','Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisde gezin.','Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).'],
-  leestekens:['Hoofdletter: aan het begin van een zin, bij namen van mensen, plaatsen, landen, dagen? Nee: dagen en maanden met kleine letter.','Punt aan het eind van een mededeling, vraagteken bij een vraag, uitroepteken bij een uitroep of bevel.','Komma tussen twee hoofdzinnen of tussen een bijzin en een hoofdzin; bij een opsomming tussen de delen (niet voor "en").','Aanhalingstekens om wat iemand letterlijk zegt: Ze zei: "Ik kom morgen."'],
-  leenwoorden:['Meervoud op -s na een lange klinker aan het eind: auto\'s, pyjama\'s (met apostrof). Na een stomme e geen apostrof: tafels.','Trema als twee klinkers apart klinken: ruïne, geïnteresseerd.','Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (zonnebril, Koninginnedag) of als er geen meervoud is (rijstebrij). Twijfel? Kijk op woordenlijst.org.'],
-  letterlijk:['Lees eerst de vraag. Zoek in de tekst het stuk waar het over gaat. Lees dat stuk nog eens precies.'],
-  afleiden:['Het staat er niet letterlijk. Zoek aanwijzingen in de tekst en combineer ze met wat je al weet.'],
-  hoofdzaak:['Onderwerp = waar gaat de tekst over (een paar woorden). Hoofdgedachte = wat is het belangrijkste dat de schrijver erover zegt (een hele zin).','Kijk naar titel, eerste en laatste alinea en de kernzinnen (vaak de eerste zin van een alinea).'],
-  verbanden:['Verwijswoorden (hij, die, dat, dit, daar, deze) verwijzen naar iets wat eerder genoemd is. Zoek terug.','Signaalwoorden: opsomming (ook, bovendien), tegenstelling (maar, echter), oorzaak-gevolg (daardoor, doordat), reden (want, omdat), conclusie (dus, kortom), voorbeeld (bijvoorbeeld).'],
-  kritisch:['Feit = te controleren. Mening = wat iemand vindt (vaak met: vind, denk, mooi, beter, moeten).','Standpunt = de mening die de schrijver verdedigt. Argument = de reden waarom.','Tekstdoel: informeren, overtuigen, amuseren of aanzetten tot handelen (instrueren).'],
-  fictie:['Personage, plaats en tijd: wie, waar, wanneer? Verhaalopbouw: begin, probleem, hoogtepunt, afloop.','Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.','Thema = abstract (rouw, vriendschap). Motief = terugkerend element. Stijlmiddelen: vergelijking (als), metafoor (zonder als), personificatie.'],
-  zinsbouw:['Een zin begint met een hoofdletter en eindigt met een punt, vraagteken of uitroepteken.','Hoofdzin: kan alleen staan. Bijzin: begint vaak met een voegwoord (omdat, als, dat, die) en de persoonsvorm staat achteraan.'],
-  woordsoorten:['Zelfstandig naamwoord: de/het ervoor. Werkwoord: wat je doet of wat er gebeurt. Bijvoeglijk naamwoord: zegt iets over een zelfstandig naamwoord (het rode huis).','Lidwoorden: de, het, een. Voornaamwoorden: ik, jij, mijn, die, dat, deze.'],
-  zinsdelen:['Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).','Onderwerp: wie of wat + persoonsvorm? Lijdend voorwerp: wie of wat + gezegde + onderwerp? Meewerkend voorwerp: aan/voor wie?'],
-  formuleren:['Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.','Verwijzing: "die" bij de-woorden en meervoud, "dat" bij het-woorden. "Hun" alleen als bezit of meewerkend voorwerp, nooit als onderwerp.'],
-  schrijven:['Plan: voor wie schrijf je (publiek), waarom (doel), wat (inhoud), in welke volgorde (opbouw)?','Een alinea = één deelonderwerp. Vaak begint hij met een kernzin.'],
+  eeuwen:['Eeuw = jaartal zonder de laatste twee cijfers, plus 1: 1450 → 14 + 1 = 15e eeuw. 812 → 8 + 1 = 9e eeuw.','Vóór Christus werkt het net zo: 250 v.Chr. ligt in de 3e eeuw v.Chr.','Een decennium is 10 jaar, een eeuw 100 jaar, een millennium 1000 jaar.'],
+  rekenen:['Hoe lang geleden? Trek het oude jaar af van het nieuwe: 2025 − 1648 = 377 jaar.','Over het jaar 1 heen (van v.Chr. naar n.Chr.)? Tel de twee jaartallen op en haal er 1 af: van 50 v.Chr. tot 50 n.Chr. is 99 jaar (er is geen jaar 0).'],
+  ordenen:['Zet elk jaartal eerst op een tijdlijn. Links is lang geleden, rechts is dichter bij nu.','Vóór Christus tel je terug: 300 v.Chr. is eerder dan 200 v.Chr.','Weet je het jaar niet? Kijk dan in welk tijdvak het hoort: een lager tijdvak is eerder.'],
+  perioden:['Prehistorie = tijdvak 1, oudheid = tijdvak 2, middeleeuwen = tijdvak 3 en 4, vroegmoderne tijd = tijdvak 5 tot en met 7, moderne tijd = tijdvak 8 tot en met 10.','De tien tijdvakken: jagers en boeren · Grieken en Romeinen · monniken en ridders · steden en staten · ontdekkers en hervormers · regenten en vorsten · pruiken en revoluties · burgers en stoommachines · wereldoorlogen · televisie en computer.'],
+  maker:['Stel bij elke bron drie vragen: wie maakte dit, wanneer, en wat wilde de maker bereiken?','Primaire bron = uit de tijd zelf. Secundaire bron = later gemaakt, door iemand die er niet bij was.','Reclame en propaganda laten vooral zien wat de maker wil dat jij denkt.'],
+  betrouwbaar:['Betrouwbaar: was de maker erbij, had hij verstand van zaken en had hij geen reden om te overdrijven? Zeggen andere bronnen hetzelfde?','Bruikbaar: helpt de bron bij jouw vraag? Ook een onbetrouwbare bron kan bruikbaar zijn (propaganda laat zien wat de machthebbers wilden).','Feit = te controleren. Mening = wat iemand vindt.'],
+  inhoud:['Lees eerst de vraag, dan de bron. Kijk naar het jaartal en wie de bron maakte.','Zoek in de bron het woord of het stukje waar de vraag over gaat.'],
+  oorzaak:['Een oorzaak komt altijd vóór het gevolg. Vraag: wat gebeurde er eerst?','Signaalwoorden: omdat, doordat, daardoor, dus, het gevolg was.','In de geschiedenis is er bijna nooit maar één oorzaak. Zoek er nog een.'],
+  verandering:['Verandering: na een gebeurtenis was het anders dan ervoor. Continuïteit: iets bleef hetzelfde.','Maak een tabel met voor en na: wat staat in beide kolommen, is hetzelfde gebleven.'],
+  nu:['Sporen van het verleden zie je nu nog: in straatnamen, monumenten, feestdagen en gebouwen.','Vraag: uit welk tijdvak komt dit, en waarom bestaat het nog?'],
 };
 function regelkaartKnop(it){
   if(!S.regelkaart||!SES||SES.soort!=='oefen'||!REGELKAART[it.sub]) return '';

@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ea5a5bad02';
+const BOUW = '5d31d1c185';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -702,7 +702,7 @@ function verwerk(it,res){
   werkDomBij(it.niv,it.dom);
   // 5. log voor de Sheet
   if(!res.goed&&it.trede!==1) event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:TREDE_LABEL[it.vorm]||it.vorm,trede:it.trede,
-    gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,fouttype:res.fouttype||(res.mis?'Misconceptie: '+res.mis:''),misc:misTag(res.fb,res.mis),regelkaart:!!it.rkGebruikt});
+    gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,fouttype:res.fouttype||(res.mis?'Misconceptie: '+res.mis:''),misc:misTag(res.fb,res.mis,it.ld),regelkaart:!!it.rkGebruikt});
   if(it.bron==='spiegel'&&Q&&Q.vorigeFout) event({t:'fout',eid:Q.vorigeFout+'-sp',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Spiegelvraag',trede:3,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,spiegelGoed:res.goed});
   badgesBijwerken();
   bewaar();
@@ -1298,16 +1298,16 @@ const TIJDWOORDEN = [
  {n:1,r:'Hoeveel jaar is een decennium?|10 jaar|100 jaar|1000 jaar|12 jaar|uitleg:Een decennium is tien jaar, bijvoorbeeld de jaren zestig.'},
  {n:1,r:'Hoeveel jaar is een millennium?|1000 jaar|100 jaar|10 jaar|10.000 jaar|uitleg:Een millennium is duizend jaar.'},
  {n:1,r:'Wat betekent v.Chr.?|Voor Christus: voor het jaar 1|Van Christus: in het jaar 1|Vandaag: dit jaar|Voorgaande eeuw|uitleg:v.Chr. betekent voor Christus: de jaren vóór het begin van onze jaartelling.'},
- {n:1,r:'Wat is een tijdlijn?|Een lijn waarop je gebeurtenissen op volgorde van tijd zet|Een klok die de tijd aangeeft|Een lijst met namen van koningen|Een kaart van een land|uitleg:Op een tijdlijn zet je gebeurtenissen van lang geleden naar nu.'},
- {n:1,r:'Wat is de prehistorie?|De tijd waarin mensen nog niet konden schrijven|De tijd van de Romeinen|De tijd van de ridders|De tijd van de computers|uitleg:Prehistorie is de tijd vóór het schrift. We weten er alleen iets van door wat er in de grond is gevonden.'},
+ {n:1,r:'Wat is een tijdlijn?|Een lijn met gebeurtenissen op volgorde van tijd|Een klok die precies laat zien hoe laat het is|Een lijst met de namen van alle koningen|Een kaart met de grenzen van een land|uitleg:Op een tijdlijn zet je gebeurtenissen van lang geleden naar nu.'},
+ {n:1,r:'Wat is de prehistorie?|De tijd waarin mensen nog niet konden schrijven|De tijd waarin de Romeinen hier woonden|De tijd van de ridders en de kastelen|De tijd van de eerste computers|uitleg:Prehistorie is de tijd vóór het schrift. We weten er alleen iets van door wat er in de grond is gevonden.'},
  {n:2,r:'Hoeveel tijdvakken zijn er?|10|5|12|20|uitleg:Er zijn tien tijdvakken, van jagers en boeren tot televisie en computer.'},
- {n:2,r:'Wat is een generatie?|Ongeveer 25 tot 30 jaar: van ouder tot kind|Precies 100 jaar|Eén jaar|Duizend jaar|uitleg:Een generatie is de tijd tussen ouders en hun kinderen, ongeveer 25 tot 30 jaar.'},
- {n:2,r:'Wat is een archeoloog?|Iemand die resten uit het verleden in de grond zoekt en onderzoekt|Iemand die boeken schrijft over de toekomst|Een bouwer van kastelen|Een Romeinse soldaat|uitleg:Archeologen graven voorwerpen en resten van vroeger op en onderzoeken die.'},
- {n:3,r:'Met welk jaar begint onze jaartelling?|Met het jaar 1, de geboorte van Christus zoals men die vroeger berekende|Met het jaar 0|Met de eerste koning van Nederland|Met de bouw van de hunebedden|uitleg:Onze jaartelling begint met het jaar 1. Een jaar 0 bestaat niet.'},
+ {n:2,r:'Wat is een generatie?|Ongeveer 25 tot 30 jaar: van ouder tot kind|Precies 100 jaar: zo lang als een eeuw|Eén jaar: van verjaardag tot verjaardag|Ongeveer 10 jaar: zo lang als een decennium|uitleg:Een generatie is de tijd tussen ouders en hun kinderen, ongeveer 25 tot 30 jaar.'},
+ {n:2,r:'Wat is een archeoloog?|Iemand die resten van vroeger opgraaft en onderzoekt|Iemand die boeken schrijft over de toekomst|Iemand die oude kastelen opnieuw opbouwt|Iemand die oude munten verzamelt en verkoopt|uitleg:Archeologen graven voorwerpen en resten van vroeger op en onderzoeken die.'},
+ {n:3,r:'Met welk jaar begint onze jaartelling?|Met het jaar 1: de geboorte van Christus, zoals men vroeger rekende|Met het jaar 0: het jaar waarin Christus werd geboren|Met het jaar waarin de eerste koning van Nederland begon|Met het jaar waarin de eerste hunebedden werden gebouwd|uitleg:Onze jaartelling begint met het jaar 1. Een jaar 0 bestaat niet.'},
  {n:3,r:'Wat zijn de jaren zestig?|De jaren 1960 tot en met 1969|De 60e eeuw|De jaren 1600 tot en met 1699|60 jaar geleden|uitleg:De jaren zestig zijn de jaren 1960–1969.'},
  {n:4,r:'Is 300 v.Chr. eerder of later dan 200 v.Chr.?|Eerder|Later|Hetzelfde jaar|Dat kun je niet zeggen|uitleg:Voor Christus tel je terug naar het jaar 1. 300 v.Chr. ligt verder weg dan 200 v.Chr., dus eerder.'},
- {n:4,r:'Wat is een tijdgenoot?|Iemand die in dezelfde tijd leefde|Iemand die even oud is als jij|Een klok|Een historicus van nu|uitleg:Tijdgenoten leefden in dezelfde tijd. Rembrandt en Michiel de Ruyter waren tijdgenoten.'},
- {n:5,r:'Wat is een anachronisme?|Iets wat niet in die tijd past, zoals een ridder met een horloge|Een heel oude kaart|Een tijdvak|Een jaartal voor Christus|uitleg:Een anachronisme is iets wat in de verkeerde tijd is geplaatst.'}
+ {n:4,r:'Wat is een tijdgenoot?|Iemand die in dezelfde tijd leefde|Iemand die precies even oud is als jij|Een klok die de tijd van vroeger laat zien|Een historicus die nu over vroeger schrijft|uitleg:Tijdgenoten leefden in dezelfde tijd. Rembrandt en Michiel de Ruyter waren tijdgenoten.'},
+ {n:5,r:'Wat is een anachronisme?|Iets wat niet in die tijd past, zoals een ridder met een horloge|Een heel oude kaart waarop een land anders getekend is|Een tijdvak waarin veel verschillende dingen gebeurden|Een jaartal van vóór het begin van onze jaartelling|uitleg:Een anachronisme is iets wat in de verkeerde tijd is geplaatst.'}
 ];
 
 // ===== Domeinen Tijdvakken (P), Canon van Nederland (C) en Begrippen (B) =====
@@ -1417,11 +1417,11 @@ function vensterLD(c){
 CANON.forEach(vensterLD);
 // Niveau 1 heeft maar twee vensters: daar ook een leerdoel over wat de canon is
 MC({id:'C1.canon',niv:1,dom:'C',sub:'tv1',tv:1,naam:'Wat is de Canon van Nederland?',uitleg:'De Canon van Nederland is een lijst van vijftig vensters: personen, gebeurtenissen en voorwerpen die samen het verhaal van Nederland vertellen. Elk venster hoort bij een tijdvak.',
-  maak:r=>lijstMC(r.pick(['Wat is de Canon van Nederland?|Een lijst van vijftig belangrijke onderwerpen uit de geschiedenis van Nederland|Een groot kanon uit de Gouden Eeuw|Een boek met alle koningen|Een museum in Amsterdam|uitleg:De canon heeft vijftig vensters, van Trijntje tot het Oranjegevoel.',
+  maak:r=>lijstMC(r.pick(['Wat is de Canon van Nederland?|Een lijst van vijftig onderwerpen uit onze geschiedenis|Een groot kanon dat schoot in de Gouden Eeuw|Een boek met alle koningen van Nederland|Een museum in Amsterdam vol oude spullen|uitleg:De canon heeft vijftig vensters, van Trijntje tot het Oranjegevoel.',
     'Hoeveel vensters heeft de Canon van Nederland?|50|10|12|100|uitleg:De canon heeft vijftig vensters.',
     'Wat is het oudste venster van de canon?|Trijntje|De hunebedden|Karel de Grote|De Romeinse limes|uitleg:Trijntje leefde rond 5500 v.Chr. en is het oudste venster.',
-    'Waarom heet een onderwerp in de canon een venster?|Je kijkt erdoor naar een stukje van het verleden|Het hangt in een museum achter glas|Het is gemaakt van glas|Je mag het alleen van buiten bekijken|uitleg:Een venster is als een raam: je kijkt erdoorheen naar een stukje geschiedenis.',
-    'Welk venster gaat over de eerste boeren in Nederland?|De hunebedden|Trijntje|De Hanze|Anne Frank|uitleg:De hunebedden werden gebouwd door de eerste boeren.'])),
+    'Waarom heet een onderwerp in de canon een venster?|Je kijkt erdoor naar een stukje van het verleden|Het hangt in een museum veilig achter glas|Elk onderwerp is gemaakt van gekleurd glas|Je mag het alleen van buitenaf bekijken|uitleg:Een venster is als een raam: je kijkt erdoorheen naar een stukje geschiedenis.',
+    'Welk venster gaat over de eerste boeren in Nederland?|De hunebedden|Trijntje|De Romeinse limes|Karel de Grote|uitleg:De hunebedden werden gebouwd door de eerste boeren. Trijntje was nog een jager-verzamelaar.'])),
   volgMaak:r=>{ const s=r.shuffle(CANON.filter(x=>x.niv<=2)).slice(0,3).sort((a,b)=>a.j-b.j);
     return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} }});
 
@@ -1524,17 +1524,17 @@ const BRON_SOORT = [
  'Een website over de Gouden Eeuw, geschreven in 2022|s','Een spreekbeurt van een leerling over Karel de Grote|s','Een film uit 2019 over Michiel de Ruyter|s','Een nagebouwd Romeins fort in een museumpark|s','Een strip uit 1990 over de Opstand|s'
 ];
 const BRON_MAKER = [
- '1|Op een muurschildering in een kerk uit 1400 staat een heilige die een draak verslaat.|Waarom liet de kerk dit schilderen?|Om de gelovigen een les te leren over goed en kwaad|Om te laten zien hoe draken eruitzagen|Om de schilder beroemd te maken|Om de kerk te verkopen|Kerken gebruikten schilderingen om verhalen uit het geloof te vertellen.',
- '1|Een portret van een rijke koopman in een mooie zwarte jas met een witte kraag, geschilderd in 1640.|Waarom liet de koopman dit portret maken?|Om te laten zien hoe rijk en belangrijk hij was|Om zijn jas te verkopen|Omdat de stadhouder dat verplicht stelde|Om een opstand te beginnen|Een duur portret liet zien dat je rijk en belangrijk was.',
+ '1|Op een muurschildering in een kerk uit 1400 staat een heilige die een draak verslaat.|Waarom liet de kerk dit schilderen?|Om de gelovigen een les te leren over goed en kwaad|Om te laten zien hoe draken er echt uitzagen|Om de schilder van de kerk beroemd te maken|Om de kerkmuur te beschermen tegen vocht|Kerken gebruikten schilderingen om verhalen uit het geloof te vertellen.',
+ '1|Een portret van een rijke koopman in een mooie zwarte jas met een witte kraag, geschilderd in 1640.|Waarom liet de koopman dit portret maken?|Om te laten zien hoe rijk en belangrijk hij was|Omdat de stadhouder dat van elke koopman eiste|Om reclame te maken voor de stof van zijn jas|Om het portret later met winst te verkopen|Een duur portret liet zien dat je rijk en belangrijk was.',
  '1|Een prent uit 1584 laat zien hoe Willem van Oranje wordt vermoord, met een engel die hem naar de hemel brengt.|Wat vond de maker van Willem van Oranje?|Hij zag Willem als een held|Hij was blij dat Willem dood was|Hij vond Willem een verrader|Hij kende Willem niet|De engel laat zien dat de maker Willem een goed mens vond.',
- '1|Een Romeinse munt met het hoofd van keizer Augustus en de tekst "Augustus, zoon van een god".|Waarom liet de keizer dit op zijn munten zetten?|Iedereen die met de munt betaalde, moest zien hoe machtig hij was|Omdat er anders geen plaats was|Om de munt zwaarder te maken|Omdat hij de munt zelf maakte|Munten gingen door veel handen: een handige manier om je macht te laten zien.',
- '1|Een monnik schrijft rond 800 in een kroniek: "Onze goede keizer Karel overwon de heidense Saksen, God zij dank."|Wat vond de monnik van Karel de Grote?|Hij vond Karel een goede, christelijke keizer|Hij vond Karel een slechte keizer|Hij was zelf een Saks|Hij had geen mening|Woorden als "onze goede keizer" en "God zij dank" laten zien dat hij aan Karels kant stond.',
- '1|Een reclameplaat van de spoorwegen uit 1900 toont een snelle trein en blije reizigers: "Reis snel en veilig!"|Waarom moet je oppassen met deze bron?|Het is reclame: de maker wil dat je met de trein gaat|De trein bestond toen nog niet|Reizigers waren nooit blij|De plaat is te oud om te lezen|Reclame laat alleen de goede kanten zien.',
- '2|Een Duitse krant in bezet Nederland, 1942: "De Duitse troepen beschermen Nederland tegen de vijand."|Waarom is deze bron eenzijdig?|De krant moest schrijven wat de Duitse bezetter wilde|De journalist was er niet bij|Het is een heel oude krant|De krant was voor kinderen|In bezet Nederland werden kranten gecontroleerd door de bezetter.',
- '2|Een schilderij van een plantage in Suriname, gemaakt in opdracht van de plantage-eigenaar, met vrolijk dansende tot slaaf gemaakte mensen.|Waarom geeft dit schilderij geen eerlijk beeld?|De eigenaar wilde laten zien dat het goed ging op zijn plantage|De schilder kon niet goed schilderen|Er waren geen mensen op de plantage|Het schilderij is te klein|De opdrachtgever had er belang bij om de slavernij mooier voor te stellen dan hij was.',
- '2|Een verkiezingsaffiche uit 1918 van een arbeiderspartij: "Stem op ons voor de achturige werkdag!"|Wat wilde de maker bereiken?|Dat mensen op de arbeiderspartij gingen stemmen|Dat mensen langer gingen werken|Dat de koning meer macht kreeg|Dat er minder fabrieken kwamen|Een verkiezingsaffiche is gemaakt om stemmen te winnen.',
- '3|Een geschiedenisboek uit 1910 noemt de VOC "de trots van ons land" en zegt niets over geweld.|Hoe verklaar je deze kijk op de VOC?|De schrijver keek met de ideeën van zijn eigen tijd, waarin men trots was op de koloniën|De schrijver had alle bronnen gelezen|In 1910 wist niemand iets van de VOC|Het boek gaat over een andere VOC|Elke tijd kijkt anders naar het verleden; dat heet standplaatsgebondenheid.',
- '3|Een Amerikaanse en een Russische krant schrijven in 1962 allebei over de Cubacrisis. Elk land geeft de ander de schuld.|Wat leer je hiervan over bronnen?|Je moet bronnen van beide kanten vergelijken|Kranten liegen altijd|Alleen de Amerikaanse krant is betrouwbaar|Kranten zijn geen bronnen|Door bronnen van verschillende kanten te vergelijken, krijg je een vollediger beeld.'
+ '1|Een Romeinse munt met het hoofd van keizer Augustus en de tekst "Augustus, zoon van een god".|Waarom liet de keizer dit op zijn munten zetten?|Zo zag iedereen die ermee betaalde hoe machtig hij was|Omdat er op de munt anders geen ruimte meer was|Om de munt zwaarder en dus meer waard te maken|Omdat hij zelf in de muntwerkplaats werkte|Munten gingen door veel handen: een handige manier om je macht te laten zien.',
+ '1|Een monnik schrijft rond 800 in een kroniek: "Onze goede keizer Karel overwon de heidense Saksen, God zij dank."|Wat vond de monnik van Karel de Grote?|Hij vond Karel een goede, christelijke keizer|Hij vond Karel een slechte en wrede keizer|Hij was zelf een Saks en koos hun kant|Hij schreef alleen feiten op, zonder mening|Woorden als "onze goede keizer" en "God zij dank" laten zien dat hij aan Karels kant stond.',
+ '1|Een reclameplaat van de spoorwegen uit 1900 toont een snelle trein en blije reizigers: "Reis snel en veilig!"|Waarom moet je oppassen met deze bron?|Het is reclame: de maker wil dat je met de trein gaat|De trein bestond in 1900 nog helemaal niet|De maker van de plaat reisde zelf nooit met de trein|De plaat is te oud om nog goed te kunnen lezen|Reclame laat alleen de goede kanten zien.',
+ '2|Een Duitse krant in bezet Nederland, 1942: "De Duitse troepen beschermen Nederland tegen de vijand."|Waarom is deze bron eenzijdig?|De krant moest schrijven wat de Duitse bezetter wilde|De journalist was zelf niet bij de troepen|Het is een oude krant, dus hij klopt niet meer|De krant was alleen bedoeld voor kinderen|In bezet Nederland werden kranten gecontroleerd door de bezetter.',
+ '2|Een schilderij van een plantage in Suriname, gemaakt in opdracht van de plantage-eigenaar, met vrolijk dansende tot slaaf gemaakte mensen.|Waarom geeft dit schilderij geen eerlijk beeld?|De eigenaar wilde zijn plantage mooier laten lijken|De schilder kon mensen nog niet goed schilderen|Er werkten in die tijd geen mensen op de plantage|Het schilderij is te klein om alles te laten zien|De opdrachtgever had er belang bij om de slavernij mooier voor te stellen dan hij was.',
+ '2|Een verkiezingsaffiche uit 1918 van een arbeiderspartij: "Stem op ons voor de achturige werkdag!"|Wat wilde de maker bereiken?|Dat mensen op de arbeiderspartij gingen stemmen|Dat mensen langer en harder gingen werken|Dat de koning weer meer macht kreeg|Dat er minder fabrieken in Nederland kwamen|Een verkiezingsaffiche is gemaakt om stemmen te winnen.',
+ '3|Een geschiedenisboek uit 1910 noemt de VOC "de trots van ons land" en zegt niets over geweld.|Hoe verklaar je deze kijk op de VOC?|Hij keek met de ideeën van 1910, toen men trots was op de koloniën|De schrijver had alle bronnen over de VOC zorgvuldig gelezen|In 1910 was er nog niets over de VOC bekend uit bronnen|Het boek gaat over een andere handelscompagnie dan de VOC|Elke tijd kijkt anders naar het verleden; dat heet standplaatsgebondenheid.',
+ '3|Een Amerikaanse en een Russische krant schrijven in 1962 allebei over de Cubacrisis. Elk land geeft de ander de schuld.|Wat leer je hiervan over bronnen?|Je moet bronnen van beide kanten vergelijken|Kranten liegen altijd over andere landen|Alleen de Amerikaanse krant is betrouwbaar|Kranten zijn geen bruikbare bronnen|Door bronnen van verschillende kanten te vergelijken, krijg je een vollediger beeld.'
 ];
 // ---------- feit of mening ----------
 const FEIT_MENING = [
@@ -1544,15 +1544,15 @@ const FEIT_MENING = [
  'Thorbecke had gelijk dat de koning minder macht moest krijgen.|m','De Hanze was een samenwerking van handelssteden.|f','Erasmus was de wijste man van zijn tijd.|m'
 ];
 const BRON_BETROUW = [
- '2|Een leerling wil weten hoe kinderen in 1880 in fabrieken werkten. Welke bron is het meest bruikbaar?|Een verslag van een fabrieksinspecteur uit 1880|Een sprookjesboek uit 1880|Een foto van een moderne fabriek|Een folder van een pretpark|Het verslag is gemaakt in die tijd door iemand die het met eigen ogen zag.',
- '2|Over de watersnood van 1953 zijn twee bronnen: een krantenbericht van 2 februari 1953 en een strip uit 2020. Welke is betrouwbaarder over wat er gebeurde?|Het krantenbericht van 1953|De strip uit 2020|Ze zijn even betrouwbaar|Geen van beide|Het krantenbericht is uit de tijd zelf, gemaakt door verslaggevers die erbij waren.',
- '2|Een soldaat schrijft in 1916 een brief naar huis: "Het gaat prima hier, maak je geen zorgen." Waarom is dit misschien niet de hele waarheid?|Hij wilde zijn familie niet ongerust maken en brieven werden gecontroleerd|Soldaten konden niet schrijven|Het was echt heel gezellig in de loopgraven|Brieven kwamen nooit aan|Een maker kan redenen hebben om iets mooier te maken dan het was.',
- '2|Iemand vertelt in 2020 aan zijn kleinkind over de bevrijding van 1945, toen hij zes jaar was. Waar moet je op letten?|Hij was toen jong en het is lang geleden, dus hij kan dingen vergeten of door elkaar halen|Ouderen vertellen altijd de waarheid|Hij was er niet bij|Het is een secundaire bron van een historicus|Herinneringen zijn waardevol, maar na 75 jaar kunnen ze veranderen.',
- '2|Je wilt weten hoe een Romeins fort eruitzag. Welke bron helpt het meest?|De opgegraven fundering van een fort met een tekening van archeologen|Een tekenfilm over Romeinen|Een foto van een kasteel uit de middeleeuwen|Een Romeins kookboek|De resten van het fort zelf vertellen hoe het gebouwd was.',
- '2|Twee kronieken beschrijven dezelfde veldslag. De ene zegt dat er 1000 vijanden waren, de andere 10.000. Wat doe je?|Andere bronnen zoeken en kijken wie de kronieken schreef|De hoogste aantal kiezen omdat dat spannender is|Allebei weggooien|De oudste altijd geloven|Bij tegenstrijdige bronnen zoek je meer bronnen en kijk je naar de makers.',
- '3|Een historicus onderzoekt hoe Nederlanders in 1945 over de bevrijding dachten. Welke bron is het meest representatief?|Honderden dagboeken en brieven van gewone mensen uit 1945|Eén dagboek van een burgemeester|Een film uit 2015|Een interview met een kind van nu|Veel bronnen van verschillende mensen geven een representatief beeld.',
- '3|Een bron is betrouwbaar als ... Welke aanvulling klopt?|de maker het zelf meemaakte en geen belang had om te overdrijven|hij heel oud is|hij in een museum ligt|hij mooi is gemaakt|Betrouwbaarheid hangt af van de maker, zijn kennis en zijn bedoeling.',
- '3|Waarom is propaganda geen betrouwbare bron over hoe het echt was, maar wel een bruikbare bron?|Ze laat zien wat de makers wilden dat mensen dachten|Ze is altijd waar|Ze is gemaakt door historici|Ze is nooit bruikbaar|Propaganda vertelt niet hoe het echt was, maar wel wat de machthebbers wilden: dat kun je onderzoeken.'
+ '2|Een leerling wil weten hoe kinderen in 1880 in fabrieken werkten. Welke bron is het meest bruikbaar?|Een verslag van een fabrieksinspecteur uit 1880|Een sprookjesboek over een fabriek uit 1880|Een foto van een moderne fabriek van nu|Een folder van een museum over fabrieken|Het verslag is gemaakt in die tijd door iemand die het met eigen ogen zag.',
+ '2|Over de watersnood van 1953 zijn twee bronnen: een krantenbericht van 2 februari 1953 en een strip uit 2020. Welke is betrouwbaarder over wat er gebeurde?|Het krantenbericht van 1953|De strip uit 2020|Ze zijn allebei even betrouwbaar|Geen van beide is betrouwbaar|Het krantenbericht is uit de tijd zelf, gemaakt door verslaggevers die erbij waren.',
+ '2|Een soldaat schrijft in 1916 een brief naar huis: "Het gaat prima hier, maak je geen zorgen." Waarom is dit misschien niet de hele waarheid?|Hij wilde thuis niemand ongerust maken|Het was echt heel gezellig in de loopgraven|Soldaten konden in 1916 nog niet schrijven|Brieven van soldaten kwamen nooit aan|Een maker kan redenen hebben om iets mooier te maken dan het was.',
+ '2|Iemand vertelt in 2020 aan zijn kleinkind over de bevrijding van 1945, toen hij zes jaar was. Waar moet je op letten?|Hij was jong en kan na zo lang dingen vergeten|Ouderen vertellen altijd precies de waarheid|Hij was er zelf helemaal niet bij geweest|Het is een secundaire bron van een historicus|Herinneringen zijn waardevol, maar na 75 jaar kunnen ze veranderen.',
+ '2|Je wilt weten hoe een Romeins fort eruitzag. Welke bron helpt het meest?|De opgegraven resten van een Romeins fort|Een tekenfilm over het leven van de Romeinen|Een foto van een kasteel uit de middeleeuwen|Een Romeins kookboek met recepten|De resten van het fort zelf vertellen hoe het gebouwd was.',
+ '2|Twee kronieken beschrijven dezelfde veldslag. De ene zegt dat er 1000 vijanden waren, de andere 10.000. Wat doe je?|Meer bronnen zoeken en kijken wie ze schreef|Het hoogste aantal kiezen, want dat is spannender|Allebei de kronieken als onbruikbaar weggooien|Altijd de oudste van de twee kronieken geloven|Bij tegenstrijdige bronnen zoek je meer bronnen en kijk je naar de makers.',
+ '3|Een historicus onderzoekt hoe Nederlanders in 1945 over de bevrijding dachten. Welke bron is het meest representatief?|Honderden dagboeken en brieven uit 1945|Eén dagboek van een burgemeester uit 1945|Een speelfilm over de bevrijding uit 2015|Een interview met een kind van nu|Veel bronnen van verschillende mensen geven een representatief beeld.',
+ '3|Een bron is betrouwbaar als ... Welke aanvulling klopt?|de maker erbij was en niets wilde overdrijven|hij heel oud is en in een archief bewaard is|hij in een groot en bekend museum ligt|hij mooi en duidelijk is gemaakt|Betrouwbaarheid hangt af van de maker, zijn kennis en zijn bedoeling.',
+ '3|Waarom is propaganda geen betrouwbare bron over hoe het echt was, maar wel een bruikbare bron?|Ze laat zien wat de makers wilden dat je dacht|Ze laat altijd precies zien hoe het echt was|Ze is gemaakt door eerlijke historici|Ze is nooit bruikbaar voor een historicus|Propaganda vertelt niet hoe het echt was, maar wel wat de machthebbers wilden: dat kun je onderzoeken.'
 ];
 // wat maakt een bron betrouwbaarder? 'zin|j' = ja, 'zin|n' = nee
 const BETROUW_TIK = ['De maker was er zelf bij|j','De bron is gemaakt in de tijd zelf|j','De maker had geen reden om te overdrijven|j','Andere bronnen zeggen hetzelfde|j','De maker had verstand van het onderwerp|j',
@@ -1613,32 +1613,32 @@ const OORZAAK = [
  '3|Europeanen zochten een zeeroute naar de specerijen in Azië|de Europese overzeese expansie begon'
 ];
 const VERANDER = [
- '1|Wat veranderde er toen jagers boeren werden?|Ze gingen op één plek wonen|Ze gingen in steden wonen|Ze gingen op reis naar Amerika|Er veranderde niets|Boeren moesten bij hun akkers en dieren blijven.',
- '1|Wat bleef hetzelfde tussen de tijd van monniken en ridders en de tijd van steden en staten?|De meeste mensen bleven boer|Iedereen ging in de stad wonen|Er kwamen fabrieken|Iedereen kon lezen|Ook toen steden groeiden, woonden de meeste mensen nog op het platteland.',
+ '1|Wat veranderde er toen jagers boeren werden?|Ze gingen op één plek wonen|Ze gingen in grote steden wonen|Ze trokken vaker rond|Er veranderde eigenlijk niets|Boeren moesten bij hun akkers en dieren blijven.',
+ '1|Wat bleef hetzelfde tussen de tijd van monniken en ridders en de tijd van steden en staten?|De meeste mensen bleven boer|Iedereen ging in de stad wonen|Er kwamen overal fabrieken|Iedereen leerde lezen en schrijven|Ook toen steden groeiden, woonden de meeste mensen nog op het platteland.',
  '1|Hoe veranderde het reizen door de eerste trein in 1839?|Reizen ging veel sneller|Reizen werd langzamer|Mensen gingen niet meer reizen|Er kwamen meer paarden|De trein was veel sneller dan de trekschuit of de koets.',
- '1|Wat veranderde er toen de Romeinen in Nederland kwamen?|Er kwamen stenen gebouwen, wegen en forten|Er kwamen fabrieken|Iedereen werd christen|Er kwam televisie|De Romeinen bouwden in steen; daarvoor woonden mensen in houten boerderijen.',
- '1|Wat veranderde er door de boekdrukkunst?|Boeken werden goedkoper en sneller gemaakt|Monniken gingen meer boeken overschrijven|Niemand las nog boeken|Boeken werden alleen nog van perkament|Met losse letters kon je in korte tijd veel boeken drukken.',
- '1|Wat bleef in Nederland al eeuwenlang hetzelfde?|Mensen moesten zich beschermen tegen het water|Mensen woonden in hunebedden|Iedereen was ridder|Er was altijd een keizer|Van terpen en dijken tot de Deltawerken: de strijd tegen het water loopt door de hele geschiedenis.',
- '2|Wat veranderde er door de grondwet van 1848?|Het parlement kreeg meer macht en de koning minder|De koning kreeg alle macht|Iedereen mocht stemmen|Nederland werd een republiek|De ministers werden verantwoordelijk, niet meer de koning.',
- '2|Wat veranderde er in de jaren zestig in de huiskamer?|Bijna iedereen kreeg een televisie|Iedereen kreeg een computer|Er kwamen open haarden|Mensen gingen in hunebedden wonen|In de jaren zestig stond in bijna elke huiskamer een tv.',
+ '1|Wat veranderde er toen de Romeinen in Nederland kwamen?|Er kwamen stenen gebouwen, wegen en forten|Er kwamen fabrieken met stoommachines|Iedereen werd meteen christen|Er kwamen kastelen met ridders|De Romeinen bouwden in steen; daarvoor woonden mensen in houten boerderijen.',
+ '1|Wat veranderde er door de boekdrukkunst?|Boeken werden goedkoper en sneller gemaakt|Monniken gingen meer boeken overschrijven|Mensen lazen veel minder boeken dan eerst|Boeken werden alleen nog van perkament|Met losse letters kon je in korte tijd veel boeken drukken.',
+ '1|Wat bleef in Nederland al eeuwenlang hetzelfde?|Mensen moesten zich beschermen tegen het water|Er was altijd een keizer die de baas was|Iedereen werkte als ridder voor een heer|Mensen woonden vooral in grote kastelen|Van terpen en dijken tot de Deltawerken: de strijd tegen het water loopt door de hele geschiedenis.',
+ '2|Wat veranderde er door de grondwet van 1848?|De koning kreeg minder macht, het parlement meer|De koning kreeg juist alle macht in handen|Alle mannen en vrouwen mochten gaan stemmen|Nederland werd een republiek zonder koning|De ministers werden verantwoordelijk, niet meer de koning.',
+ '2|Wat veranderde er in de jaren zestig in de huiskamer?|Bijna iedereen kreeg een televisie|Iedereen kreeg een eigen computer|Er kwamen open haarden in huis|Iedereen kreeg een mobiele telefoon|In de jaren zestig stond in bijna elke huiskamer een tv.',
  '2|Wat veranderde er voor vrouwen in 1919?|Ze mochten stemmen|Ze mochten voor het eerst werken|Ze mochten voor het eerst trouwen|Er veranderde niets|In 1919 kregen vrouwen kiesrecht.',
- '2|Na 1863 was de slavernij in Suriname afgeschaft. Wat bleef nog tien jaar hetzelfde?|De vrijgemaakte mensen moesten nog tien jaar op de plantages werken (Staatstoezicht)|Ze mochten meteen gaan waar ze wilden|Ze kregen land van de regering|Ze gingen allemaal naar Nederland|Tot 1873 moesten zij onder Staatstoezicht verplicht doorwerken.',
- '3|Welke verandering hoort bij de industriële revolutie?|Van handwerk thuis naar machines in fabrieken|Van fabrieken naar handwerk|Van steden naar jagen en verzamelen|Van democratie naar absolutisme|Machines namen het werk over en de productie verhuisde naar fabrieken.',
- '3|Wat is een voorbeeld van continuïteit (iets wat bleef) in de Republiek na de Opstand?|De gewesten en steden hielden hun eigen rechten en bestuur|Er kwam een absolute koning|Iedereen werd katholiek|De handel stopte|De steden en gewesten behielden hun oude rechten, ook zonder koning.',
- '3|Hoe veranderde de positie van Nederland in de wereld na de dekolonisatie?|Nederland verloor zijn grote koloniën en richtte zich meer op Europa|Nederland kreeg meer koloniën|Nederland werd een wereldmacht|Er veranderde niets|Na Indonesië (1949) en Suriname (1975) richtte Nederland zich meer op Europa.'
+ '2|Na 1863 was de slavernij in Suriname afgeschaft. Wat bleef nog tien jaar hetzelfde?|Ze moesten nog tien jaar op de plantages werken|Ze mochten meteen gaan en staan waar ze wilden|Ze kregen allemaal land van de regering|Ze verhuisden allemaal naar Nederland|Tot 1873 moesten zij onder Staatstoezicht verplicht doorwerken.',
+ '3|Welke verandering hoort bij de industriële revolutie?|Van handwerk thuis naar machines in fabrieken|Van fabrieken terug naar handwerk thuis|Van steden terug naar jagen en verzamelen|Van democratie naar een absolute koning|Machines namen het werk over en de productie verhuisde naar fabrieken.',
+ '3|Wat is een voorbeeld van continuïteit (iets wat bleef) in de Republiek na de Opstand?|De gewesten en steden hielden hun eigen rechten|Er kwam een absolute koning aan de macht|Iedereen moest weer katholiek worden|De handel met andere landen stopte|De steden en gewesten behielden hun oude rechten, ook zonder koning.',
+ '3|Hoe veranderde de positie van Nederland in de wereld na de dekolonisatie?|Nederland verloor zijn koloniën en richtte zich op Europa|Nederland kreeg er juist nieuwe koloniën in Azië bij|Nederland werd een wereldmacht met een grote vloot|Er veranderde niets aan de plaats van Nederland|Na Indonesië (1949) en Suriname (1975) richtte Nederland zich meer op Europa.'
 ];
 const HEDEN = [
  '1|In veel steden staat nog een stadsmuur of een stadspoort. Uit welke tijd komen die meestal?|De tijd van steden en staten|De tijd van jagers en boeren|De tijd van televisie en computer|De tijd van de wereldoorlogen|Steden bouwden muren in de middeleeuwen, vooral in de tijd van steden en staten.',
- '1|Waarom heten veel plaatsen in Nederland bijvoorbeeld "Utrecht" of "Nijmegen"?|Die namen komen van Romeinse forten en nederzettingen|Die namen zijn in 2000 bedacht|Ze zijn genoemd naar voetballers|Ze komen van de VOC|Utrecht (Traiectum) en Nijmegen (Noviomagus) waren Romeinse plaatsen.',
+ '1|Waarom heten veel plaatsen in Nederland bijvoorbeeld "Utrecht" of "Nijmegen"?|Ze komen van Romeinse forten en nederzettingen|Die namen zijn rond het jaar 2000 bedacht|Ze zijn genoemd naar ridders uit de middeleeuwen|Ze komen van handelsposten van de VOC|Utrecht (Traiectum) en Nijmegen (Noviomagus) waren Romeinse plaatsen.',
  '1|Welk lied herinnert nog steeds aan Willem van Oranje?|Het Wilhelmus|Hebban olla vogala|Lang zal ze leven|Sinterklaasliedjes|Het Wilhelmus is ons volkslied en gaat over Willem van Oranje.',
- '1|Waarom zijn de Deltawerken nu nog belangrijk?|Ze beschermen Zeeland en Zuid-Holland tegen de zee|Ze maken stroom voor heel Europa|Ze zijn gebouwd door de Romeinen|Er rijden treinen over|Sinds de watersnood van 1953 beschermen ze het land tegen overstromingen.',
- '2|Wat herdenken we op 4 mei?|De mensen die zijn omgekomen in oorlogen sinds de Tweede Wereldoorlog|Het einde van de slavernij|De verjaardag van de koning|De watersnood van 1953|Op 4 mei is de Nationale Dodenherdenking.',
- '2|Waarom wordt Keti Koti op 1 juli gevierd?|Het herdenkt en viert het einde van de slavernij in 1863|Het is de verjaardag van de koning|Het viert de komst van de televisie|Het herdenkt de watersnood|Op 1 juli 1863 werd de slavernij in Suriname en op de Antillen afgeschaft.',
- '2|Waarom heet een vliegveld bij Amsterdam Schiphol en ligt het onder zeeniveau?|Het ligt in de drooggemalen Haarlemmermeer|Het is gebouwd door de Romeinen|Er stond vroeger een kasteel|Het ligt op een berg|Net als de Beemster werd de Haarlemmermeer drooggemalen; daar ligt nu Schiphol.',
- '2|Waarom spreken veel mensen in Suriname Nederlands?|Suriname was lang een Nederlandse kolonie|Het is een Europees land|Ze leerden het via de televisie|Het is toeval|Door de koloniale geschiedenis is Nederlands de officiële taal van Suriname.',
- '3|Waarom wordt er nu gediscussieerd over standbeelden van bijvoorbeeld J.P. Coen?|Hij wordt geëerd, maar was verantwoordelijk voor veel geweld in Azië|Hij was een voetballer|Het standbeeld is te klein|Hij heeft nooit bestaan|Mensen geven verschillende betekenissen aan het verleden; daarover gaat de discussie.',
- '3|Waarom heeft Nederland nu nog een koning, maar beslist het parlement?|Sinds 1848 is Nederland een constitutionele monarchie met parlementaire democratie|De koning heeft alle macht|Het parlement is in 2000 bedacht|Er is geen koning meer|De grondwet van 1848 legde de basis: de koning is onschendbaar, de ministers zijn verantwoordelijk.',
- '3|Welke ontwikkeling uit het verleden verklaart dat Nederland nu een veelkleurige samenleving is?|Migratie uit de koloniën en van gastarbeiders na 1945|De komst van de Romeinen|Het hofstelsel|De boekdrukkunst|Mensen uit Indonesië, Suriname, de Antillen en gastarbeiders en hun gezinnen vestigden zich in Nederland.'
+ '1|Waarom zijn de Deltawerken nu nog belangrijk?|Ze beschermen Zeeland en Zuid-Holland tegen de zee|Ze maken met water stroom voor heel Nederland|Ze zijn lang geleden gebouwd door de Romeinen|Ze zijn vooral bedoeld als brug voor treinen|Sinds de watersnood van 1953 beschermen ze het land tegen overstromingen.',
+ '2|Wat herdenken we op 4 mei?|De mensen die omkwamen in oorlogen sinds 1940|Het einde van de slavernij in 1863|De verjaardag van de koning of koningin|De slachtoffers van de watersnood van 1953|Op 4 mei is de Nationale Dodenherdenking.',
+ '2|Waarom wordt Keti Koti op 1 juli gevierd?|Het viert het einde van de slavernij in 1863|Het is de dag van de bevrijding in 1945|Het viert dat Suriname onafhankelijk werd|Het herdenkt de watersnood van 1953|Op 1 juli 1863 werd de slavernij in Suriname en op de Antillen afgeschaft.',
+ '2|Waarom heet een vliegveld bij Amsterdam Schiphol en ligt het onder zeeniveau?|Het ligt in de drooggemalen Haarlemmermeer|Het is gebouwd op een oud Romeins fort|Er stond vroeger een groot kasteel|Het ligt op een oude zandbank in de zee|Net als de Beemster werd de Haarlemmermeer drooggemalen; daar ligt nu Schiphol.',
+ '2|Waarom spreken veel mensen in Suriname Nederlands?|Suriname was lang een Nederlandse kolonie|Suriname ligt vlak naast Nederland|Ze leerden het via de televisie|Nederlands is de taal van heel Zuid-Amerika|Door de koloniale geschiedenis is Nederlands de officiële taal van Suriname.',
+ '3|Waarom wordt er nu gediscussieerd over standbeelden van bijvoorbeeld J.P. Coen?|Hij wordt geëerd, maar deed veel geweld in Azië|Hij was de eerste koning van Nederland|Het standbeeld is te klein en te oud|Hij heeft in werkelijkheid nooit bestaan|Mensen geven verschillende betekenissen aan het verleden; daarover gaat de discussie.',
+ '3|Waarom heeft Nederland nu nog een koning, maar beslist het parlement?|Dat staat sinds 1848 in de grondwet|De koning heeft nog steeds alle macht|Het parlement is pas in het jaar 2000 bedacht|Dat besliste de koning zelf in 1990|De grondwet van 1848 legde de basis: de koning is onschendbaar, de ministers zijn verantwoordelijk.',
+ '3|Welke ontwikkeling uit het verleden verklaart dat Nederland nu een veelkleurige samenleving is?|Migratie uit de koloniën en van gastarbeiders|De komst van de Romeinen naar Nederland|Het hofstelsel in de middeleeuwen|De uitvinding van de boekdrukkunst|Mensen uit Indonesië, Suriname, de Antillen en gastarbeiders en hun gezinnen vestigden zich in Nederland.'
 ];
 // verandering (v) of continuïteit (c)
 const VERANDER_TIK = ['Na 1848 kreeg het parlement meer macht en de koning minder|v','Door de trein ging reizen veel sneller|v','Vanaf 1919 mochten vrouwen stemmen|v','Door de boekdrukkunst werden boeken goedkoper|v',
@@ -53024,9 +53024,9 @@ function regioVensterLD(r,c){
 }
 REGIOS.forEach(r=>r.uitgewerkt.forEach(c=>regioVensterLD(r,c)));
 
-// ===== Taaldidactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
-// Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij taal is dat de regel of de
-// strategie: na een fout op trede 3 staat bij de volgende opgave van dat leerdoel de regel er meteen bij
+// ===== Didactiek: regel terug bij een fout, regelkaart als hulpmiddel, extra informatie voor de docent =====
+// Bij rekenen zakt een leerling na een fout terug naar het model (strook, getallenlijn). Bij geschiedenis is dat de uitleg
+// of de vaste stappen (eeuw berekenen, bron bevragen): na een fout op trede 3 staat bij de volgende opgave van dat leerdoel de regel er meteen bij
 // (expliciete instructie + direct toepassen). Alleen bij oefenen, niet in toetsen.
 function modelSteun(it){
   try{
@@ -53035,28 +53035,22 @@ function modelSteun(it){
     return `<div class="uitlegblok modelsteun"><span class="eyebrow">Vorige keer ging het mis · denk aan de regel</span><p>${LD[it.ld].uitleg}</p></div>`;
   }catch(e){ return '' }
 }
-// Leerdoelen waarbij snelheid ertoe doet (automatiseren): woorden vlot lezen en veelvoorkomende werkwoordvormen.
+// Leerdoelen waarbij snelheid ertoe doet (automatiseren). Bij geschiedenis (nog) geen: begrip gaat hier vóór snelheid.
 const AUTOMATISEREN = [];
 function didactiekLabels(){ LDS.forEach(ld=>{ if(AUTOMATISEREN.includes(ld.id)||ld.auto) ld.auto=true }) }
-// ----- regelkaart (Protocol Leesproblemen en Dyslexie: spellingregels als hulpmiddel). Aan te zetten bij Account. -----
+// ----- geheugenkaart: de vaste regels en stappen van het vak als hulpmiddel (zoals de regelkaart bij Taal). Aan te zetten bij Account. -----
 // Alleen bij oefenen; in toetsen niet. Gebruik wordt bij de opgave bewaard.
 const REGELKAART = {
-  klanken:['Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).','Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eén klank, twee letters.','Aan het eind van een woord hoor je /t/ of /p/, maar soms schrijf je d of b: hond (honden), krab (krabben). Maak het woord langer.'],
-  regels:['Klinkt de klank lang aan het eind van een klankgroep? Dan één letter: ma-nen, bo-men.','Korte klank in een gesloten klankgroep: medeklinker dubbel als er een klinker volgt: bak-ken, pet-ten.','ei of ij, au of ou: dat moet je onthouden (de ij is de "lange ij"). Twijfel? Zoek het op.','-ig klinkt als /ug/ (aardig), -lijk klinkt als /luk/ (eerlijk).'],
-  werkwoorden:['Tegenwoordige tijd: ik → stam (ik loop, ik word). Jij/je, hij, zij, het, u → stam + t (jij loopt, hij wordt). Staat jij/je achter de persoonsvorm? Dan géén t (loop jij, word je).','Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in \'t kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.','Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisde gezin.','Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).'],
-  leestekens:['Hoofdletter: aan het begin van een zin, bij namen van mensen, plaatsen, landen, dagen? Nee: dagen en maanden met kleine letter.','Punt aan het eind van een mededeling, vraagteken bij een vraag, uitroepteken bij een uitroep of bevel.','Komma tussen twee hoofdzinnen of tussen een bijzin en een hoofdzin; bij een opsomming tussen de delen (niet voor "en").','Aanhalingstekens om wat iemand letterlijk zegt: Ze zei: "Ik kom morgen."'],
-  leenwoorden:['Meervoud op -s na een lange klinker aan het eind: auto\'s, pyjama\'s (met apostrof). Na een stomme e geen apostrof: tafels.','Trema als twee klinkers apart klinken: ruïne, geïnteresseerd.','Tussen-n: schrijf -en- als het eerste deel alleen een meervoud op -en heeft: pannenkoek (pannen), boekenkast (boeken). Uitzonderingen: als er maar één van is (zonnebril, Koninginnedag) of als er geen meervoud is (rijstebrij). Twijfel? Kijk op woordenlijst.org.'],
-  letterlijk:['Lees eerst de vraag. Zoek in de tekst het stuk waar het over gaat. Lees dat stuk nog eens precies.'],
-  afleiden:['Het staat er niet letterlijk. Zoek aanwijzingen in de tekst en combineer ze met wat je al weet.'],
-  hoofdzaak:['Onderwerp = waar gaat de tekst over (een paar woorden). Hoofdgedachte = wat is het belangrijkste dat de schrijver erover zegt (een hele zin).','Kijk naar titel, eerste en laatste alinea en de kernzinnen (vaak de eerste zin van een alinea).'],
-  verbanden:['Verwijswoorden (hij, die, dat, dit, daar, deze) verwijzen naar iets wat eerder genoemd is. Zoek terug.','Signaalwoorden: opsomming (ook, bovendien), tegenstelling (maar, echter), oorzaak-gevolg (daardoor, doordat), reden (want, omdat), conclusie (dus, kortom), voorbeeld (bijvoorbeeld).'],
-  kritisch:['Feit = te controleren. Mening = wat iemand vindt (vaak met: vind, denk, mooi, beter, moeten).','Standpunt = de mening die de schrijver verdedigt. Argument = de reden waarom.','Tekstdoel: informeren, overtuigen, amuseren of aanzetten tot handelen (instrueren).'],
-  fictie:['Personage, plaats en tijd: wie, waar, wanneer? Verhaalopbouw: begin, probleem, hoogtepunt, afloop.','Verteller: ik-verteller (weet alleen wat de ik weet), hij/zij-verteller, alwetend. De verteller is niet de schrijver.','Thema = abstract (rouw, vriendschap). Motief = terugkerend element. Stijlmiddelen: vergelijking (als), metafoor (zonder als), personificatie.'],
-  zinsbouw:['Een zin begint met een hoofdletter en eindigt met een punt, vraagteken of uitroepteken.','Hoofdzin: kan alleen staan. Bijzin: begint vaak met een voegwoord (omdat, als, dat, die) en de persoonsvorm staat achteraan.'],
-  woordsoorten:['Zelfstandig naamwoord: de/het ervoor. Werkwoord: wat je doet of wat er gebeurt. Bijvoeglijk naamwoord: zegt iets over een zelfstandig naamwoord (het rode huis).','Lidwoorden: de, het, een. Voornaamwoorden: ik, jij, mijn, die, dat, deze.'],
-  zinsdelen:['Persoonsvorm: verander de tijd (de pv verandert mee) of maak er een vraag van (de pv komt vooraan).','Onderwerp: wie of wat + persoonsvorm? Lijdend voorwerp: wie of wat + gezegde + onderwerp? Meewerkend voorwerp: aan/voor wie?'],
-  formuleren:['Dubbelop: twee keer hetzelfde zeggen (oude grijsaard, samen met elkaar). Schrap het dubbele.','Verwijzing: "die" bij de-woorden en meervoud, "dat" bij het-woorden. "Hun" alleen als bezit of meewerkend voorwerp, nooit als onderwerp.'],
-  schrijven:['Plan: voor wie schrijf je (publiek), waarom (doel), wat (inhoud), in welke volgorde (opbouw)?','Een alinea = één deelonderwerp. Vaak begint hij met een kernzin.'],
+  eeuwen:['Eeuw = jaartal zonder de laatste twee cijfers, plus 1: 1450 → 14 + 1 = 15e eeuw. 812 → 8 + 1 = 9e eeuw.','Vóór Christus werkt het net zo: 250 v.Chr. ligt in de 3e eeuw v.Chr.','Een decennium is 10 jaar, een eeuw 100 jaar, een millennium 1000 jaar.'],
+  rekenen:['Hoe lang geleden? Trek het oude jaar af van het nieuwe: 2025 − 1648 = 377 jaar.','Over het jaar 1 heen (van v.Chr. naar n.Chr.)? Tel de twee jaartallen op en haal er 1 af: van 50 v.Chr. tot 50 n.Chr. is 99 jaar (er is geen jaar 0).'],
+  ordenen:['Zet elk jaartal eerst op een tijdlijn. Links is lang geleden, rechts is dichter bij nu.','Vóór Christus tel je terug: 300 v.Chr. is eerder dan 200 v.Chr.','Weet je het jaar niet? Kijk dan in welk tijdvak het hoort: een lager tijdvak is eerder.'],
+  perioden:['Prehistorie = tijdvak 1, oudheid = tijdvak 2, middeleeuwen = tijdvak 3 en 4, vroegmoderne tijd = tijdvak 5 tot en met 7, moderne tijd = tijdvak 8 tot en met 10.','De tien tijdvakken: jagers en boeren · Grieken en Romeinen · monniken en ridders · steden en staten · ontdekkers en hervormers · regenten en vorsten · pruiken en revoluties · burgers en stoommachines · wereldoorlogen · televisie en computer.'],
+  maker:['Stel bij elke bron drie vragen: wie maakte dit, wanneer, en wat wilde de maker bereiken?','Primaire bron = uit de tijd zelf. Secundaire bron = later gemaakt, door iemand die er niet bij was.','Reclame en propaganda laten vooral zien wat de maker wil dat jij denkt.'],
+  betrouwbaar:['Betrouwbaar: was de maker erbij, had hij verstand van zaken en had hij geen reden om te overdrijven? Zeggen andere bronnen hetzelfde?','Bruikbaar: helpt de bron bij jouw vraag? Ook een onbetrouwbare bron kan bruikbaar zijn (propaganda laat zien wat de machthebbers wilden).','Feit = te controleren. Mening = wat iemand vindt.'],
+  inhoud:['Lees eerst de vraag, dan de bron. Kijk naar het jaartal en wie de bron maakte.','Zoek in de bron het woord of het stukje waar de vraag over gaat.'],
+  oorzaak:['Een oorzaak komt altijd vóór het gevolg. Vraag: wat gebeurde er eerst?','Signaalwoorden: omdat, doordat, daardoor, dus, het gevolg was.','In de geschiedenis is er bijna nooit maar één oorzaak. Zoek er nog een.'],
+  verandering:['Verandering: na een gebeurtenis was het anders dan ervoor. Continuïteit: iets bleef hetzelfde.','Maak een tabel met voor en na: wat staat in beide kolommen, is hetzelfde gebleven.'],
+  nu:['Sporen van het verleden zie je nu nog: in straatnamen, monumenten, feestdagen en gebouwen.','Vraag: uit welk tijdvak komt dit, en waarom bestaat het nog?'],
 };
 function regelkaartKnop(it){
   if(!S.regelkaart||!SES||SES.soort!=='oefen'||!REGELKAART[it.sub]) return '';
@@ -53857,6 +53851,12 @@ function ditKunJeNuHtml(){
 // ===== Instaptoets (plaatsing) en formatieve taaltoets per niveau =====
 const VAST = it => { const l=LD[it.ld]; if(!l.antw) return 'mc'; return !l.opties||Math.random()<.65?'open':'mc' };
 
+// Vaste regel: nooit twee keer dezelfde vraag in één toets of meting. Dezelfde kenmerkende-aspectzin kan op twee niveaus
+// voorkomen (bewuste herhaling); dan trekt de toets bij een herhaling een andere vraag (hooguit 15 pogingen).
+// Een sjabloonvraag (zelfde vraagzin, andere opties of ander jaartal) telt niet als dubbel: de opties en het antwoord horen bij de sleutel.
+const itemSleutel = it => [it.vraag,it.tekst,it.sab&&it.sab.intro,it.vo&&it.vo.vraag,it.antw,(it.opties||[]).map(o=>o.t).sort().join('|')].map(x=>String(x||'').replace(/<[^>]+>/g,' ')).join(' ').toLowerCase().replace(/[^a-zà-ÿ0-9]+/g,' ').trim();
+function uniekItem(maak,gezien){ let it; for(let i=0;i<15;i++){ it=maak(); if(!gezien.has(itemSleutel(it))) break } gezien.add(itemSleutel(it)); return it }
+
 const nivMax=()=>Math.max(...LDS.map(l=>l.niv));
 const nivMin=()=>Math.min(...LDS.map(l=>l.niv));
 // ---------- instaptoets: blokken van 6 (één per domein), trapsgewijs omhoog of omlaag ----------
@@ -53874,7 +53874,8 @@ function instapVorm(ld){ if(!ld.antw) return 'mc'; if(ld.opties&&typeof invoerSt
 function instapVraag(){
   const d=DOMEINEN[SES.log.length%DOMEINEN.length].id; let l=toetsLds(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=toetsLds(SES.k,d);
   const ld=l[Math.floor(Math.random()*l.length)]; SES.gebruikt.push(ld.id);
-  const vorm=instapVorm(ld); let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'});
+  const vorm=instapVorm(ld); SES.gezien=SES.gezien||new Set();
+  const it=uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'}); return it },SES.gezien);
   SES.blok=[it]; SES.bi=0;
 }
 function startInstap(){
@@ -53944,13 +53945,13 @@ SCHERMEN.toetsIntro=function(p){
    <div class="voet"><button class="knop groot" onclick="startToets(${n})">Start de toets</button></div></div></div>`;
 };
 function startToets(n){
-  const herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6; const items=[];
-  doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3') it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); items.push(it) } });
+  const herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6; const items=[]; const gezien=new Set();
+  doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; items.push(uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3') it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien)) } });
   // minstens 3 toetsopgaven in de stijl van de doorstroomtoets (als het niveau ze heeft)
   const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&doms.includes(l.dom)));
-  for(const ld of ctxLds){ if(items.filter(x=>LD[x.ld].ctx).length>=3) break; if(items.some(x=>x.ld===ld.id)) continue; const j=items.findIndex(x=>x.dom===ld.dom&&!LD[x.ld].ctx); if(j>=0){ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); items[j]=it } }
-  if(!items.some(x=>x.vorm==='sab')){ const kan=items.map((x,i)=>i).filter(i=>LD[items[i].ld].sab); if(kan.length){ const i=kan[Math.floor(Math.random()*kan.length)]; items[i]=maakItem(items[i].ld,{trede:3,vorm:'sab',bron:'toets'}) } }
-  SES={soort:'toets',titel:'Niveautoets Niveau '+n,niv:n,herk,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now()};
+  for(const ld of ctxLds){ if(items.filter(x=>LD[x.ld].ctx).length>=3) break; if(items.some(x=>x.ld===ld.id)) continue; const j=items.findIndex(x=>x.dom===ld.dom&&!LD[x.ld].ctx); if(j>=0){ items[j]=uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien) } }
+  if(!items.some(x=>x.vorm==='sab')){ const kan=items.map((x,i)=>i).filter(i=>LD[items[i].ld].sab); if(kan.length){ const i=kan[Math.floor(Math.random()*kan.length)]; items[i]=uniekItem(()=>maakItem(items[i].ld,{trede:3,vorm:'sab',bron:'toets'}),gezien) } }
+  SES={soort:'toets',titel:'Niveautoets Niveau '+n,niv:n,herk,gezien,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now()};
   volgendeItem();
 }
 // Slaagregel met doortoetsen. Met 6 vragen per domein en 80% in álle domeinen zakte een leerling die 85% echt
@@ -53967,7 +53968,8 @@ function toetsVerlengen(){
   const doms=SES.herk||DOMEINEN.map(d=>d.id); if(SES.verlengd) return false;
   const twijfel=doms.filter(d=>toetsDomeinUitslag(d).twijfel); SES.verlengd=twijfel; if(!twijfel.length) return false;
   const extra=[]; twijfel.forEach(d=>{ const gehad=SES.antw.filter(a=>a.it.dom===d).map(a=>a.it.ld); const lds=shuffle(toetsLds(SES.niv,d)).sort((a,b)=>gehad.filter(x=>x===a.id).length-gehad.filter(x=>x===b.id).length);
-    for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); extra.push(it) } });
+    const gezien=SES.gezien||new Set(SES.items.map(itemSleutel));
+    for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; extra.push(uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien)) } });
   SES.items=SES.items.concat(shuffle(extra)); SES.n=SES.items.length;
   melding(`Bijna! In ${twijfel.map(d=>DOM[d].naam).join(' en ')} zit je net onder de grens. Je krijgt nog ${extra.length} vragen om het zeker te weten.`,6000);
   return true;
@@ -53996,7 +53998,7 @@ function eindeToets(){
 }
 function verwerkStil(it,res){ // toetsvraag: beheersing en foutenbank bijwerken zonder feedbackscherm
   const x=Object.assign({},ldS(it.ld)); x.b=rondaf(x.b+(res.goed?.15:.25)*((res.goed?100:0)-x.b),1); x.n++; x.u=Date.now(); if(x.tr===0) x.tr=res.goed?3:1; S.ld[it.ld]=x;
-  if(!res.goed){ foutenbank(it,res); event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Toets: '+(TREDE_LABEL[it.vorm]||it.vorm),trede:3,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,misc:misTag(res.fb,res.mis)}) }
+  if(!res.goed){ foutenbank(it,res); event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Toets: '+(TREDE_LABEL[it.vorm]||it.vorm),trede:3,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,misc:misTag(res.fb,res.mis,it.ld)}) }
   S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
 }
 function toonToetsUitslag(){
@@ -54083,45 +54085,46 @@ SCHERMEN.fit=()=>`<div class="wrap smal" id="fitScherm"><div class="top"><button
   <p class="klein zacht mid">Kies zo snel mogelijk het goede antwoord. Een fout kost geen punten, maar je ziet hem wel terug aan het eind.</p></div>`;
 
 // ===== Denkfouten: elke fout krijgt een categorie (over leerdoelen heen) =====
-// Een leerdoel kan de categorie zelf meegeven (derde element van een fout of optie: 'dt', 'kofschip', ...).
+// Een leerdoel kan de categorie zelf meegeven (vierde element van een optie: 'volgorde', 'eeuw', ...).
 // Anders wordt de feedbacktekst herkend. De docent ziet per klas welke denkfouten het vaakst voorkomen, met een tip
 // voor een korte instructie aan de instructietafel.
 const MISCONCEPTIES = [
-  {id:'dt',naam:'Werkwoord tegenwoordige tijd: t vergeten of te veel',re:/stam \+ t|stam plus t|geen t|zonder t|achter de persoonsvorm|t erachter|-dt|dt-|word je|vind je|jij\/je achter/,
-   tip:'Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. Oefen met een werkwoord waarbij je de t hoort (lopen) als controle.'},
-  {id:'kofschip',naam:'Verleden tijd en voltooid deelwoord (\'t kofschip)',re:/kofschip|verleden tijd|voltooid deelwoord|-te\b|-de\b|gefietst|ge\+stam|verleng/,
-   tip:'Laat de stam opschrijven en de laatste letter checken in \'t kofschip (t, k, f, s, ch, p). Let op v en z: kijk naar het hele werkwoord (verhuizen: z, dus verhuisde; leven: v, dus leefde). Verleng het voltooid deelwoord om d of t te horen (verhuisd → de verhuisde kast).'},
-  {id:'klankgroep',naam:'Verdubbelen en verenkelen (klankgroepen)',re:/klankgroep|lettergreep|dubbel|één letter|een letter|verdubbel|verenkel|open|gesloten/,
-   tip:'Klap het woord in klankgroepen. Eindigt de klankgroep op een korte klank, dan komt er een medeklinker bij (bak-ken). Eindigt hij op een lange klank, dan één klinker (ma-nen).'},
-  {id:'klank',naam:'Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)',re:/ei of ij|ei\/ij|au\/ou|au of ou|lange ij|korte ei|langer maken|verlengen|hond|honden|g of ch|klinkt als/,
-   tip:'Bespreek de "weetwoorden": die moet je onthouden. Gebruik een woordkaart met de bekende ei- en au-woorden. Bij d/t of b/p aan het eind: maak het woord langer.'},
-  {id:'hoofdletter',naam:'Hoofdletters en leestekens',re:/hoofdletter|leesteken|komma|punt|vraagteken|uitroepteken|aanhalingsteken|apostrof|trema|koppelteken/,
-   tip:'Kies één afspraak per week (bijvoorbeeld hoofdletter bij namen) en laat leerlingen hun eigen tekst daar gericht op nakijken.'},
-  {id:'tussenn',naam:'Tussen-n, samenstellingen en meervoud',re:/tussen-n|samenstelling|aan elkaar|los schrijven|meervoud|-en-|-e-/,
-   tip:'Laat het eerste deel in het meervoud zetten: pannen → pannenkoek. Bespreek de uitzonderingen (zonnebril) apart.'},
-  {id:'letterlijk',naam:'Leesvraag: antwoord niet in de tekst teruggezocht',re:/staat niet in de tekst|lees nog eens|zoek terug|staat er|letterlijk|niet gezegd/,
-   tip:'Modelleer hardop: lees de vraag, onderstreep het kernwoord, zoek dat woord in de tekst en lees twee zinnen ervoor en erna.'},
-  {id:'afleiden',naam:'Leesvraag: niet goed afgeleid of te ver doorgedacht',re:/afleid|aanwijzing|tussen de regels|eigen mening|te ver|niet zeker|kun je niet weten/,
-   tip:'Laat leerlingen bij elk antwoord een bewijs uit de tekst aanwijzen ("Hoe weet je dat?"). Wat je niet kunt aanwijzen, is gegokt.'},
-  {id:'hoofdzaak',naam:'Hoofdzaak en bijzaak verwarren',re:/bijzaak|detail|hoofdgedachte|onderwerp van|te breed|te smal|alleen over|één alinea|deel van de tekst/,
-   tip:'Laat per alinea in een paar woorden opschrijven waar die over gaat. De hoofdgedachte omvat alle alinea\'s; een detail past maar bij één.'},
-  {id:'verband',naam:'Verwijs- en signaalwoorden',re:/verwijs|signaalwoord|tegenstelling|oorzaak|gevolg|reden|conclusie|opsomming|verwijst/,
-   tip:'Maak een kaart met signaalwoorden per soort verband. Laat bij elk signaalwoord de twee delen aanwijzen die het verbindt.'},
-  {id:'mening',naam:'Feit, mening en argumentatie',re:/feit|mening|standpunt|argument|drogreden|overtuig|tekstdoel/,
-   tip:'Feit: kun je controleren. Mening: iemand vindt iets. Laat leerlingen bij een argument altijd de vraag "waarom?" stellen bij het standpunt.'},
-  {id:'woord',naam:'Woordbetekenis niet gekend of uit de context gemist',re:/betekent|betekenis|woord|synoniem|tegengesteld|uitdrukking|figuurlijk|context/,
-   tip:'Viertakt (Verhallen): voorbewerken, betekenis uitleggen met voorbeeld, consolideren (het woord vaak laten gebruiken), controleren. Laat het woord in een eigen zin gebruiken.'},
-  {id:'zinsdeel',naam:'Persoonsvorm, onderwerp en andere zinsdelen',re:/persoonsvorm|onderwerp|lijdend|meewerkend|gezegde|bepaling|zinsdeel|ontleed/,
-   tip:'Gebruik steeds dezelfde proeven: tijdproef en vraagproef voor de persoonsvorm, "wie of wat + pv?" voor het onderwerp.'},
-  {id:'woordsoort',naam:'Woordsoorten',re:/woordsoort|zelfstandig naamwoord|bijvoeglijk|lidwoord|voornaamwoord|bijwoord|voorzetsel|voegwoord|telwoord/,
-   tip:'Laat leerlingen de proef doen (kun je er de/het voor zetten? kun je het vervoegen?) in plaats van te raden op gevoel.'},
-  {id:'stijl',naam:'Formuleren: dubbelop, verkeerde verwijzing of zinsbouw',re:/dubbelop|pleonasme|tautologie|contaminatie|congruentie|enkelvoud|hun|hen|die of dat|samentrekking|zinsbouw|loopt niet|onduidelijk/,
-   tip:'Laat de zin hardop lezen en vragen: kan het korter? Waar verwijst dit woord naar? Klopt enkelvoud of meervoud met het onderwerp?'},
+  {id:'eeuw',naam:'Jaartal en eeuw door elkaar (1450 ligt in de 15e eeuw)',re:/eeuw|honderdtal|jaren (twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)|decennium|millennium/,
+   tip:'Laat de leerling het jaartal afdekken tot de honderdtallen en er 1 bij tellen: 14|50 → 14 + 1 = 15e eeuw. Oefen een paar keer hardop, ook met een jaartal vóór Christus.'},
+  {id:'volgorde',naam:'Volgorde in de tijd: wat was eerst? (ook voor en na Christus)',re:/eerder|later|volgorde|v\.?\s?chr|voor christus|langst geleden|tijdlijn/,
+   tip:'Teken samen een tijdlijn met het jaar 1 in het midden. Vóór Christus tel je terug: 300 v.Chr. ligt verder weg dan 200 v.Chr. Laat de leerling elke gebeurtenis eerst een plekje geven voordat hij ordent.'},
+  {id:'tijdvak',naam:'Gebeurtenis of verschijnsel in het verkeerde tijdvak geplaatst',re:/tijdvak|tijd van|periode|prehistorie|oudheid|middeleeuwen|vroegmoderne|moderne tijd/,
+   tip:'Werk met de tien tijdvakken als kapstok: laat de leerling eerst het tijdvak noemen en dan pas het jaartal. Een plaatje per tijdvak (hunebed, Romeinse helm, ridder, ontdekkingsschip …) helpt om het te onthouden.'},
+  {id:'anachronisme',naam:'Anachronisme: het verleden bekijken met de ogen van nu',re:/anachron|in die tijd (nog )?niet|bestond (toen )?nog niet|met de ogen van nu|standplaats/,
+   tip:'Vraag steeds: wisten of hadden mensen dat toen al? Laat de leerling een plaatje zoeken met iets wat er niet in hoort (een ridder met een horloge) en uitleggen waarom het niet past.'},
+  {id:'canon',naam:'Canonvenster, persoon of gebeurtenis met een ander verward',re:/venster|canon|wie (was|ben)|persoon/,
+   tip:'Koppel elk venster aan één beeld en één kernzin ("Karel de Grote: keizer die zijn rijk bestuurde met graven"). Laat leerlingen twee vensters uit hetzelfde tijdvak vergelijken: wat is het verschil?'},
+  {id:'begrip',naam:'Historisch begrip niet gekend of verward met een ander begrip',re:/betekent|begrip|woord|heet|noem je/,
+   tip:'Viertakt (Verhallen): voorbewerken, betekenis uitleggen met een voorbeeld uit het tijdvak, het woord vaak laten gebruiken en dan controleren. Laat het begrip in een eigen zin over het tijdvak gebruiken.'},
+  {id:'maker',naam:'Bron: niet gelet op de maker en zijn bedoeling',re:/maker|bedoeling|reclame|propaganda|opdrachtgever|wilde (laten zien|bereiken)/,
+   tip:'Laat bij elke bron drie vragen stellen: wie maakte dit, wanneer, en wat wilde de maker bereiken? Een affiche of reclameplaat is een goed startpunt: daar is de bedoeling goed te zien.'},
+  {id:'bronwaarheid',naam:'Bron = waarheid: betrouwbaarheid niet afgewogen',re:/betrouwba|bruikba|feit|mening|erbij was|overdrijv|vergelijk/,
+   tip:'Zet twee bronnen over hetzelfde naast elkaar die elkaar tegenspreken. Laat de leerling uitzoeken welke betrouwbaarder is en waarom: was de maker erbij, had hij een reden om te overdrijven?'},
+  {id:'oorzaak',naam:'Oorzaak en gevolg verwisseld of maar één oorzaak gezien',re:/oorzaak|gevolg|daardoor|omdat|reden/,
+   tip:'Gebruik de vraag "Wat gebeurde er eerst?": een oorzaak komt altijd vóór het gevolg. Laat de leerling daarna nog een tweede oorzaak zoeken: in de geschiedenis is er bijna nooit maar één.'},
+  {id:'continuiteit',naam:'Verandering en continuïteit (wat bleef hetzelfde) verward',re:/verander|continu|bleef|hetzelfde/,
+   tip:'Laat de leerling een tabel met voor en na maken: wat was er vóór de gebeurtenis, wat erna? Wat in beide kolommen staat, is continuïteit.'},
+  {id:'heden',naam:'Verleden en heden niet met elkaar verbonden',re:/heden|nu nog|vandaag|herdenk|herinnert/,
+   tip:'Zoek samen sporen van het verleden in de eigen omgeving (straatnaam, monument, feestdag) en laat de leerling uitleggen uit welk tijdvak ze komen en waarom ze er nog zijn.'},
 ];
-function misTag(fb,tag){
-  if(tag){ const m=MISCONCEPTIES.find(x=>x.id===tag); if(m) return m.naam }
-  const t=String(fb||'').replace(/<[^>]+>/g,' ').toLowerCase(); if(!t.trim()) return '';
-  const m=MISCONCEPTIES.find(x=>x.re.test(t)); return m?m.naam:'Overige denkfout';
+// Een fout zonder eigen denkfout-label krijgt een categorie op grond van het leerdoel (domein en onderdeel).
+const MIS_VAN_LD = ld => { if(!ld) return ''; const s=ld.sub||'', d=ld.dom;
+  if(d==='T') return s==='eeuwen'||s==='rekenen'?'eeuw':s==='ordenen'?'volgorde':'tijdvak';
+  if(d==='P') return 'tijdvak'; if(d==='C') return 'canon'; if(d==='B') return 'begrip';
+  if(d==='R') return s==='maker'?'maker':s==='betrouwbaar'?'bronwaarheid':'maker';
+  if(d==='V') return s==='oorzaak'?'oorzaak':s==='verandering'?'continuiteit':'heden';
+  return '' };
+function misTag(fb,tag,ldId){
+  if(tag&&tag!=='misconceptie'){ const m=MISCONCEPTIES.find(x=>x.id===tag); if(m) return m.naam }
+  const t=String(fb||'').replace(/<[^>]+>/g,' ').toLowerCase();
+  if(t.trim()){ const m=MISCONCEPTIES.find(x=>x.re.test(t)); if(m) return m.naam }
+  const l=typeof LD!=='undefined'&&ldId?LD[ldId]:null; const v=l&&!l.regio?MISCONCEPTIES.find(x=>x.id===MIS_VAN_LD(l)):null;
+  return v?v.naam:(t.trim()?'Overige denkfout':'');
 }
 const misTip = naam => (MISCONCEPTIES.find(m=>m.naam===naam||ontsmet(m.naam)===naam)||{}).tip||'';
 
@@ -54600,7 +54603,8 @@ function maakToetsVolgensWijzer(e,bron){
   const per={}; let rest=e.n; DOMEINEN.forEach(d=>{ per[d.id]=Math.round(e.n*e.verdeling[d.id]); rest-=per[d.id] }); per.L+=rest;
   const slots=[]; DOMEINEN.forEach(d=>{ for(let i=0;i<per[d.id];i++) slots.push({dom:d.id,niv:e.niveaus[i%e.niveaus.length]}) });
   const items=[];
-  const maak=id=>{ let it=maakItem(id,{trede:3,bron}); if(!['open','mc','tik','sab'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron}); return it };
+  const gezien=new Set();   // nooit twee keer dezelfde vraag (zie uniekItem in toets.js)
+  const maak=id=>uniekItem(()=>{ let it=maakItem(id,{trede:3,bron}); if(!['open','mc','tik','sab'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron}); return it },gezien);
   slots.forEach(x=>{ const lds=shuffle(LDS.filter(l=>l.niv===x.niv&&l.dom===x.dom&&!l.oefen)).sort((a,b)=>(b.ctx?1:0)-(a.ctx?1:0)); let gekozen=null;
     const vrij=lds.filter(l=>!items.some(y=>y.ld===l.id)); for(const ld of (vrij.length?vrij:lds)){ try{ gekozen=maak(ld.id); break }catch(err){} }
     if(gekozen) items.push(gekozen) });
@@ -54661,7 +54665,7 @@ function startMeting(soort){
   const m=metingStaat(); let niv, lds;
   if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&!x.oefen&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) }) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
-  const items=lds.map(id=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it });
+  const gezien=new Set(); const items=lds.map(id=>uniekItem(()=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien));
   SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(S.rustig?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }

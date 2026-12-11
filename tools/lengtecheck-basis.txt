@@ -1,0 +1,23 @@
+# Leerdoelen die nog boven de lengtegrens (40%) zitten; getal = huidig percentage (mag niet stijgen). Wordt per verbeterronde kleiner.
+C9.tv2 62
+C12.tv2 62
+R9.inhoud 58
+R10.inhoud 58
+R11.inhoud 58
+R12.inhoud 58
+C.9 57
+C.48 57
+C.19 54
+C.32 48
+C.44 48
+T5.periode 47
+R5.inhoud 47
+R6.inhoud 47
+R7.inhoud 47
+R8.inhoud 47
+C.25 44
+C.8 43
+C.24 43
+C.36 43
+C.45 43
+C.50 41

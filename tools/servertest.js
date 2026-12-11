@@ -15,7 +15,7 @@ const a=post({actie:'nieuw2',inschrijfcode:'WELKOM-2026',naam:'Anna Test',klas:'
 const b=post({actie:'nieuw2',inschrijfcode:'WELKOM-2026',naam:'Bram Test',klas:'klas 1 vwo'});
 const nu=Date.now();
 const st={ver:2,upd:nu,niv:7,max:7,tijd:60,aantal:3,goed:2,dom:{'7.P':{b:40,st:'oefenen',n:3,l:nu,u:nu}},fb:{},toetsen:[],dag:{},week:{}};
-const ev=[{t:'fout',eid:'e1',niveau:7,domein:'S',leerdoel:'S7.x',opgave:'o1',type:'open',trede:3,gegeven:'1',juist:'2',zeker:true,misc:'Werkwoord tegenwoordige tijd: t vergeten of te veel'},
+const ev=[{t:'fout',eid:'e1',niveau:7,domein:'S',leerdoel:'S7.x',opgave:'o1',type:'open',trede:3,gegeven:'1',juist:'2',zeker:true,misc:'Jaartal en eeuw door elkaar (1450 ligt in de 15e eeuw)'},
   {t:'item',eid:'i1',sj:'S7.x|open',ld:'S7.x',vorm:'open',niv:7,goed:false,sec:20},{t:'signaal',eid:'s1',soort:'vastgelopen',niveau:7}];
 let r=post({actie:'sync2',id:a.id,code:a.code,staat:st,events:ev});
 ok(r.ok&&r.verwerkt.length===3,'sync verwerkt 3 events');
