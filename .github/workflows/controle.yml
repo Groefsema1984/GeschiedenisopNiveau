@@ -23,6 +23,8 @@ jobs:
           node tools/taalcheck/taalcheck.mjs
       - name: Alle opgaven (vorm)
         run: node tools/controleer.js
+      - name: Gedeelde leermotor gelijk aan de andere vakken (motortest)
+        run: node tools/motortest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Goed antwoord niet steeds het langste (lengtecheck)
@@ -51,6 +53,7 @@ jobs:
           sleep 1
           node tools/apptest.js
           node tools/itemtest.js
+          node tools/noodremtest.js
           node tools/installtest.js
           node tools/xsstest.js
           node tools/contacttest.js

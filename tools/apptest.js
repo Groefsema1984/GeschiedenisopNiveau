@@ -20,12 +20,12 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p.addInitScript(([acc,dag])=>{ if(!localStorage.getItem('gesniveau-v1')) localStorage.setItem('gesniveau-v1',JSON.stringify({id:acc.id,code:acc.code,naam:'Anna Proef',klas:'klas 1 vwo',niv:7,max:7,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag,week:{},tijd:2400,upd:Date.now()})) },[acc,dag]);
   await p.goto(URL); await p.waitForTimeout(800);
   const wk=await p.locator('.weekkaart').innerText().catch(()=>'');
-  ok(/Weekdoel/.test(wk)&&/oefendag/.test(wk),'dashboard toont weekdoel en reeks: '+wk.replace(/\n+/g,' | ').slice(0,140));
+  ok(/Op weg naar Niveau 8/.test(wk)&&/4 oefendagen/.test(wk)&&!/Weekdoel/.test(wk),'dashboard toont progressiemeter en dagenteller: '+wk.replace(/\n+/g,' | ').slice(0,140));
   if(process.env.FOTO) await p.locator('.weekkaart').screenshot({path:process.env.FOTO+'/home.png'});
   await p.evaluate(()=>{ startOefen({modus:'slim'}); for(let k=0;k<10;k++){ const it=Q.it; onthoudBegin(it); verwerk(it,{goed:true,zeker:true,gegeven:'',juist:''}); SES.res.push(true); SES.recent.push(it.ld); if(k<9) volgendeItem() } eindeSessie() });
   await p.waitForTimeout(300);
   const uit=await p.locator('#app').innerText();
-  ok(/Deze week \d+ van 45 minuten/.test(uit),'uitslag na een ronde noemt het weekdoel');
+  ok(/Op weg naar Niveau 8: \d+%/.test(uit)&&/oefendag/.test(uit),'uitslag na een ronde toont progressiemeter en dagenteller');
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/uitslag.png'});
   await p.waitForTimeout(2500);
   ok(posts>=1&&bladen.Data.getLastRow()===2,'staat na de ronde naar de server ('+posts+' verzoeken)');

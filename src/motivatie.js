@@ -1,35 +1,37 @@
-// ===== Motivatie: weekdoel, oefenreeks over dagen en "dit kun je nu" na een ronde =====
-// Rustig en volwassen: geen vlammetjes of puntenregen, wel zichtbaar maken dat regelmatig oefenen werkt.
-const WEEKDOELEN = [30,45,60,90];          // minuten per week
+// ===== Motivatie: progressiemeter "niveau omhoog", dagenteller en "dit kun je nu" na een ronde =====
+// Geen weekdoel meer (keuze Sander): niets om te missen en niets dat terugvalt naar nul. Wel laten zien dat oefenen werkt.
+// Rustig en volwassen: geen vlammetjes of puntenregen.
 const OEFENDAG_SEC = 300;                  // een dag telt als oefendag vanaf 5 minuten oefenen
-const weekdoel = () => WEEKDOELEN.includes(+S.weekdoel)?+S.weekdoel:45;
-const weekMin = (w=weekId()) => Math.round(((S.week||{})[w]||0)/60);
 const dagSleutel = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const oefendag = d => ((S.dag||{})[dagSleutel(d)]||0)>=OEFENDAG_SEC;
-// Oefendagen op rij. Zaterdag en zondag breken de reeks niet (tellen wel mee als je dan oefent).
-// Vandaag nog niet geoefend? Dan loopt de reeks van gisteren nog door.
-function oefenReeks(){
-  const d=new Date(); if(!oefendag(d)) d.setDate(d.getDate()-1); let n=0;
-  for(let i=0;i<400;i++){ if(oefendag(d)) n++; else if(d.getDay()!==0&&d.getDay()!==6) break; d.setDate(d.getDate()-1) }
-  return n;
+// Dagenteller: alle dagen waarop je 5 minuten of meer oefende. Telt alleen op en gaat nooit terug naar nul.
+const oefendagen = () => Object.values(S.dag||{}).filter(s=>s>=OEFENDAG_SEC).length;
+// Progressiemeter: hoe ver je op weg bent in je niveau (gemiddelde van de domeinen, zelfde getal als op het startscherm).
+function opWeg(n=S.niv){ if(!n) return 0; const l=DOMEINEN.map(d=>domB(n,d.id)); return Math.round(l.reduce((a,b)=>a+b,0)/l.length) }
+const klaarVoorToets = (n=S.niv) => !!n && DOMEINEN.every(d=>domB(n,d.id)>=DREMPEL);
+// Groei deze week: de stand bij het eerste bezoek van de week onthouden. Alleen vooruitgang wordt getoond, nooit een min.
+function groeiWeek(){
+  const w=weekId(), p=opWeg();
+  if(!S.groei||S.groei.w!==w||S.groei.n!==S.niv) S.groei={w,n:S.niv,p};
+  return Math.max(0,p-S.groei.p);
 }
-// weken op rij met het weekdoel gehaald (deze week telt mee zodra het doel gehaald is)
-function weekReeks(){
-  const d=new Date(); let n=0; if(weekMin(weekId(d))>=weekdoel()) n++;
-  for(let i=0;i<104;i++){ d.setDate(d.getDate()-7); if(weekMin(weekId(d))>=weekdoel()) n++; else break }
-  return n;
+function groeiTekst(n,p,g){
+  if(S.diplomas&&S.diplomas[n]&&n>=12) return 'Je hebt het hoogste niveau gehaald. Knap gedaan!';
+  if(klaarVoorToets(n)) return `<b>Klaar voor de toets van Niveau ${n}.</b> Haal je hem, dan ga je naar Niveau ${n+1}.`;
+  if(g>0) return `Deze week ben je <b>${g}% verder</b> gekomen.`;
+  return 'Elke ronde brengt je een stukje verder.';
 }
-function zetWeekdoel(v){ S.weekdoel=+v; bewaar(); melding(`Je weekdoel is nu ${v} minuten.`); if(scherm==='home') go('home') }
 function weekKaart(){
-  const m=weekMin(), doel=weekdoel(), r=oefenReeks(), w=weekReeks();
+  const n=S.niv, p=opWeg(n), g=groeiWeek(), od=oefendagen(), top=n>=12;
   const ma=new Date(); ma.setDate(ma.getDate()-((ma.getDay()+6)%7));
   const dagen=['ma','di','wo','do','vr','za','zo'].map((t,i)=>{ const d=new Date(ma); d.setDate(ma.getDate()+i); const vandaagIs=dagSleutel(d)===dagSleutel(new Date());
     return `<span class="wdag ${oefendag(d)?'ja':''} ${vandaagIs?'nu':''}" title="${oefendag(d)?'Geoefend':'Nog niet (of minder dan 5 minuten)'}">${t}</span>` }).join('');
-  return `<div class="kaart weekkaart"><h3 class="kaartkop">Deze week</h3>
-    <div class="minirij"><span>Weekdoel</span>${balk(100*m/doel,m>=doel?'var(--goed)':'')}<b>${m}</b><small>van ${doel} min</small></div>
+  return `<div class="kaart weekkaart groeikaart"><h3 class="kaartkop">Jouw groei</h3>
+    <p class="klein" style="margin:0 0 6px">${top?`Niveau ${n}`:`Op weg naar <b>Niveau ${n+1}</b>`}</p>
+    <div class="groeimeter">${balk(p,klaarVoorToets(n)?'var(--goed)':'')}<b>${p}%</b></div>
+    <p class="klein" style="margin:8px 0 0">${groeiTekst(n,p,g)}</p>
     <div class="wdagen">${dagen}</div>
-    <p class="klein" style="margin:10px 0 0">${m>=doel?'<b>Weekdoel gehaald.</b> ':''}${r?`${r} oefendag${r===1?'':'en'} op rij`:'Oefen vandaag 5 minuten om een reeks te starten'}${w>1?` · ${w} weken op rij je weekdoel gehaald`:''}.</p>
-    <label class="klein zacht" style="display:flex;gap:8px;align-items:center;margin-top:10px">Mijn weekdoel <select onchange="zetWeekdoel(this.value)" style="max-width:150px">${WEEKDOELEN.map(x=>`<option value="${x}" ${x===doel?'selected':''}>${x} minuten</option>`).join('')}</select></label></div>`;
+    <p class="klein" style="margin:10px 0 0">${od?`Je hebt al <b>${od} oefendag${od===1?'':'en'}</b>.`:'Oefen 5 minuten en je eerste oefendag staat erop.'} Elke dag dat je 5 minuten oefent, telt erbij.</p></div>`;
 }
 // Na een ronde: welke leerdoelen kun je nu (net boven de 80%), en welke gingen flink vooruit.
 function onthoudBegin(it){ if(SES&&SES.start&&SES.start.ld&&it&&it.ld&&!(it.ld in SES.start.ld)) SES.start.ld[it.ld]=Math.round(ldS(it.ld).b||0) }
@@ -37,10 +39,10 @@ function ditKunJeNuHtml(){
   if(!SES||!SES.start||!SES.start.ld) return '';
   const l=Object.entries(SES.start.ld).map(([k,v])=>({k,v,w:Math.round(ldS(k).b||0)})).filter(x=>LD[x.k]);
   const nu=l.filter(x=>x.v<DREMPEL&&x.w>=DREMPEL), beter=l.filter(x=>x.w<DREMPEL&&x.w-x.v>=10);
-  const m=weekMin(), doel=weekdoel();
+  const n=S.niv, p=opWeg(n), g=groeiWeek(), od=oefendagen();
   const regels=[];
   if(nu.length) regels.push(`<div class="ditkan"><span class="eyebrow">Dit kun je nu</span><ul>${nu.map(x=>`<li><b>${esc(LD[x.k].naam)}</b> <span class="zacht">${x.w}%</span></li>`).join('')}</ul></div>`);
   if(beter.length) regels.push(`<div class="ditkan"><span class="eyebrow">Flink vooruit</span><ul>${beter.slice(0,3).map(x=>`<li>${esc(LD[x.k].naam)} <span class="zacht">${x.v}% → ${x.w}%</span></li>`).join('')}</ul></div>`);
-  regels.push(`<p class="klein zacht" style="margin:12px 0 0">Deze week ${m} van ${doel} minuten${m>=doel?' · weekdoel gehaald':''}${oefenReeks()>1?` · ${oefenReeks()} oefendagen op rij`:''}.</p>`);
+  regels.push(`<p class="klein zacht" style="margin:12px 0 0">${n<12?`Op weg naar Niveau ${n+1}: ${p}%`:`Niveau ${n}: ${p}%`}${g>0?` (deze week +${g}%)`:''} · ${od} oefendag${od===1?'':'en'}.</p>`);
   return `<div style="text-align:left;margin:16px 0">${regels.join('')}</div>`;
 }
