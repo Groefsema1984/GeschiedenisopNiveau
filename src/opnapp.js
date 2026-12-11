@@ -1,0 +1,152 @@
+// ===== Op Niveau-app (App Store en Google Play) · © 2026 Op Niveau =====
+// De winkel-app zet "OpNiveauApp" in de user-agent. Dan: geen uitleg over het beginscherm, geen betaalknoppen (inStoreApp),
+// een knop terug naar alle vakken, en na het koppelen terug naar op-niveau.nl (zo koppelt één link alle vakken achter elkaar).
+// Ook vanaf het startscherm op op-niveau.nl/app in de browser (?schil=1): knop terug, voortgang mee terug, Slimme Start.
+// Zelfde bestand in Rekenen, Taal, Topo en Typen. Wat per vak anders is, staat in OPN_VAK (src/opnvak.js).
+const OPN_APP = /OpNiveauApp/.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
+const OPN_START = 'https://op-niveau.nl/app/?winkel=1';
+const OPN_SCHIL = OPN_APP || (() => { try {
+  if (/[?&]schil=1/.test(location.search)) sessionStorage.setItem('opn-schil', '1');
+  return sessionStorage.getItem('opn-schil') === '1';
+} catch (e) { return false; } })();
+const OPN_TERUG = (() => { try {
+  const t = new URLSearchParams(location.search).get('terug') || '';
+  if (/^https:\/\/op-niveau\.nl\/[^\s<>"']*$/.test(t)) sessionStorage.setItem('opn-terug', t);
+  return sessionStorage.getItem('opn-terug') || '';
+} catch (e) { return ''; } })();
+// ?koppelen=1: de app opent dit vak om een koppelcode in te typen (knop op het startscherm van de app)
+let OPN_KOPPELEN = OPN_APP && (() => { try { return /[?&]koppelen=1/.test(location.search); } catch (e) { return false; } })();
+// Slimme Start (?slim=15): meteen oefenen, een kwartier lang. Daarna terug naar alle vakken.
+// Slimme Start voor alle vakken bestaat uit twee delen van 10 minuten: ?slim=10&deel=herhaal&volgend=Taal (eerst herhalen in dit vak),
+// daarna via het startscherm ?slim=10&deel=nieuw in een ander vak (nieuwe stof).
+(() => { try {
+  const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || '');
+  if (m) {
+    sessionStorage.setItem('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[0])) * 60000)); sessionStorage.setItem('opn-slim-start', '1');
+    const deel = q.get('deel'), volgend = q.get('volgend') || '';
+    if (deel === 'herhaal' || deel === 'nieuw') sessionStorage.setItem('opn-slim-deel', deel); else sessionStorage.removeItem('opn-slim-deel');
+    if (deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend)) sessionStorage.setItem('opn-slim-volgend', volgend); else sessionStorage.removeItem('opn-slim-volgend');
+  }
+} catch (e) { } })();
+const opnSlimDeel = () => { try { return sessionStorage.getItem('opn-slim-deel') || ''; } catch (e) { return ''; } };
+const opnSlimVolgend = () => { try { return sessionStorage.getItem('opn-slim-volgend') || ''; } catch (e) { return ''; } };
+const opnSlimTot = () => { try { return +sessionStorage.getItem('opn-slim-tot') || 0; } catch (e) { return 0; } };
+// Gratis instaptoets (?test=1, vanaf het startscherm bij een vak dat nog niet open is): zonder account één keer per vak
+// per apparaat de instaptoets (Typen: de proefles). Daarna gaat het vak dicht: uitslag en "vraag je ouder om te koppelen".
+// Er gaat niets naar de server; de uitslag (alleen getallen) staat in localStorage 'opn-test-<vak>'. Zie OPN_VAK.test.
+let OPN_TEST = OPN_SCHIL && (() => { try {
+  if (/[?&]test=1/.test(location.search)) sessionStorage.setItem('opn-test', '1');
+  return sessionStorage.getItem('opn-test') === '1';
+} catch (e) { return false; } })();
+const opnTestSleutel = () => 'opn-test-' + (typeof OPN_VAK !== 'undefined' ? OPN_VAK.id : '');
+function opnTestUitslag() { try { return JSON.parse(localStorage.getItem(opnTestSleutel()) || 'null'); } catch (e) { return null; } }
+// true: dit scherm is overgenomen door de instaptoets (beginnen of het dichte vak)
+function opnTestStap(scherm) {
+  const T = typeof OPN_VAK !== 'undefined' && OPN_VAK.test;
+  if (!T || typeof document === 'undefined' || !document.body) return false;
+  if (T.heeftAccount()) { if (OPN_TEST) { OPN_TEST = false; try { sessionStorage.removeItem('opn-test'); } catch (e) { } } return false; }
+  if (scherm === 'gezinKoppel') return false;   // koppelen mag altijd: dan vervangt het account de test
+  // gewone browser zonder startscherm: de voorpagina en inloggen blijven gewoon bereikbaar (bijvoorbeeld voor de ouder)
+  if (!OPN_SCHIL && ['voorpagina', 'welkom', 'inloggen', 'installeren', 'kopen'].includes(scherm)) return false;
+  if (!T.isTest()) {
+    if (!OPN_TEST) return false;
+    if (!opnTestUitslag()) { setTimeout(() => T.start(), 0); return true; }
+    opnTestDicht(); return true;                  // de test is op dit apparaat al gedaan
+  }
+  if (T.klaar() && !opnTestUitslag()) {
+    const u = T.uitslag(); u.t = Date.now();
+    try { localStorage.setItem(opnTestSleutel(), JSON.stringify(u)); } catch (e) { }
+    if (scherm === T.uitslagScherm) return false;   // eerst de gewone uitslag van de toets laten zien
+  }
+  if (opnTestUitslag()) { opnTestDicht(); return true; }
+  if (!T.mag(scherm)) { setTimeout(() => T.start(), 0); return true; }
+  return false;
+}
+function opnTestDicht() {
+  const u = opnTestUitslag() || {}, naam = OPN_VAK.naam || '', wat = OPN_VAK.test.wat || 'instaptoets', el = document.getElementById('app') || document.body;
+  const esc2 = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const delen = (u.delen || []).map(([d, n]) => '<li style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;border-bottom:1px solid rgba(12,29,72,.1)"><span>' + esc2(d) + '</span><b>' + (typeof n === 'number' ? 'niveau ' + n : esc2(n || '–')) + '</b></li>').join('');
+  el.innerHTML = '<div style="max-width:560px;margin:28px auto 90px;padding:0 16px"><div style="background:#fff;border:1px solid rgba(12,29,72,.12);border-radius:18px;padding:24px 20px;text-align:center;box-shadow:0 6px 24px rgba(12,29,72,.08);color:#0C1D48">' +
+    '<div style="font:700 12px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#C8651A">Gratis ' + wat + '</div>' +
+    '<h2 style="margin:10px 0 14px">' + (u.t ? 'Je ' + wat + ' voor ' + esc2(naam) + ' is klaar!' : 'Je hebt de ' + wat + ' voor ' + esc2(naam) + ' al gedaan') + '</h2>' +
+    (u.n ? '<div style="display:inline-grid;place-items:center;width:110px;height:110px;border-radius:50%;border:10px solid #F28C28;font:800 40px/1 system-ui,sans-serif">' + u.n + '</div><p style="margin:8px 0 0"><b>Jij zit op niveau ' + u.n + '</b> van de 12 niveaus.</p>' : '') +
+    (delen ? '<ul style="list-style:none;padding:0;margin:16px auto;max-width:340px;text-align:left">' + delen + '</ul>' : '') +
+    '<p style="margin:16px 0 6px">Wil je verder oefenen op jouw niveau? Vraag je ouder of verzorger om ' + esc2(naam) + ' te koppelen.</p>' +
+    (OPN_APP ? '' : '<p style="margin:0 0 6px;font-size:15px;color:#4A5578">Voor ouders: op <a href="https://op-niveau.nl/" style="color:#0C1D48;font-weight:700">op-niveau.nl</a> kunt u alle vakken 7 dagen gratis proberen.</p>') +
+    '<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><button type="button" id="opnTestKoppel" style="font:700 16px system-ui,sans-serif;min-height:48px;border-radius:12px;border:0;background:#F28C28;color:#0C1D48;cursor:pointer">Ik heb een koppelcode</button>' +
+    '<a id="opnTestTerug" href="' + esc2(opnStartUrl()) + '" style="font:700 16px/48px system-ui,sans-serif;min-height:48px;border-radius:12px;border:2px solid #0C1D48;color:#0C1D48;text-decoration:none">← Alle vakken</a></div>' +
+    '<p style="margin:14px 0 0;font-size:14px;color:#4A5578">De gratis ' + wat + ' kun je één keer per vak doen.</p></div></div>';
+  const k = document.getElementById('opnTestKoppel'); if (k) k.onclick = () => { if (typeof go === 'function') go('gezinKoppel'); };
+  const a = document.getElementById('opnAlle'); if (a) a.hidden = true;
+  window.scrollTo(0, 0);
+}
+// Het adres van het startscherm, met de voortgang van dit vak erbij (alleen getallen: niveau, procent, per onderdeel).
+function opnStartUrl() {
+  let u = OPN_APP ? OPN_START : 'https://op-niveau.nl/app/';
+  if (location.hostname === 'raw.githack.com') u = 'https://raw.githack.com/Groefsema1984/doorsturen-op-niveau/claude/project-thread-jfgxyj/app/index.html';   // alleen de testlink
+  try {
+    const v = typeof OPN_VAK !== 'undefined' && OPN_VAK.voortgang && OPN_VAK.voortgang();
+    if (v && v.d) u += (u.indexOf('?') > -1 ? '&' : '?') + 'vg=' + [OPN_VAK.id, v.n || 0, Math.round(v.p || 0), v.d.map(x => Math.max(0, Math.min(100, Math.round(x || 0)))).join('.'), Math.max(0, Math.min(999, Math.round(v.h || 0)))].join('~');
+  } catch (e) { }
+  return u;
+}
+// na het koppelen (of als dit apparaat al gekoppeld was): terug naar de koppelpagina op op-niveau.nl voor het volgende vak
+function opnNaKoppelen() { if (!OPN_TERUG) return false; try { sessionStorage.removeItem('opn-terug'); } catch (e) { } location.href = OPN_TERUG; return true; }
+// knop "Alle vakken" (in de winkel-app en vanaf het startscherm, alleen op het beginscherm van het vak).
+// reclame: dit scherm is de voorpagina of het koopscherm van het vak (standaard: schermnaam 'voorpagina' of 'kopen').
+function opnKnop(scherm, reclame) {
+  if (opnTestStap(scherm)) return;
+  if (!OPN_SCHIL || typeof document === 'undefined' || !document.body) return;
+  if (OPN_KOPPELEN && scherm !== 'gezinKoppel') {
+    OPN_KOPPELEN = false;
+    const al = typeof S !== 'undefined' && S && S.gezin;
+    if (al && opnNaKoppelen()) return;   // al gekoppeld: meteen terug
+    if (!al && typeof go === 'function') { setTimeout(() => go('gezinKoppel'), 0); return; }
+  }
+  if (OPN_APP) {
+    // de voorpagina en het koopscherm van een vak (met prijzen en aanmelden) horen niet in de winkel-app: terug naar alle vakken
+    if (reclame === undefined ? (scherm === 'voorpagina' || scherm === 'kopen') : reclame) { location.replace(OPN_START); return; }
+    // winkelregels: geen links naar prijzen, het ouderportaal of aanmelden, ook niet in het menu of de voettekst
+    document.querySelectorAll('a[href]').forEach(l => { if (/prijzen|account\.html|aanmelden|kopen/.test(l.getAttribute('href') || '')) l.style.display = 'none'; });
+  }
+  // Slimme Start: zodra het kind op het beginscherm van het vak is (ingelogd), meteen beginnen (herhalen of slim oefenen)
+  try {
+    if (scherm === 'home' && sessionStorage.getItem('opn-slim-start') && typeof OPN_VAK !== 'undefined' && OPN_VAK.slim) {
+      sessionStorage.removeItem('opn-slim-start');
+      const herhaal = opnSlimDeel() === 'herhaal' && OPN_VAK.herhaal;
+      setTimeout(() => herhaal ? OPN_VAK.herhaal() : OPN_VAK.slim(), 0);
+    }
+  } catch (e) { }
+  let a = document.getElementById('opnAlle');
+  if (!a) {
+    a = document.createElement('a'); a.id = 'opnAlle'; a.textContent = '← Alle vakken';
+    a.style.cssText = 'position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#0C1D48;color:#fff;font:700 15px/1 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)';
+    a.onclick = () => { a.href = opnStartUrl(); };
+    document.body.appendChild(a);
+  }
+  a.href = opnStartUrl();
+  a.hidden = !['home', 'welkom', 'voorpagina', 'instapIntro'].includes(scherm);
+  opnSlimBalk();
+}
+// Knopje rechtsboven tijdens Slimme Start: hoeveel minuten nog, daarna terug naar alle vakken (of door naar deel 2).
+function opnSlimBalk() {
+  const tot = opnSlimTot(); let b = document.getElementById('opnSlim');
+  if (!tot) { if (b) b.hidden = true; return; }
+  const deel = opnSlimDeel(), volgend = opnSlimVolgend();
+  const klaarUrl = () => { const u = opnStartUrl(); return volgend ? u + (u.indexOf('?') > -1 ? '&' : '?') + 'verder=1' : u; };
+  if (!b) {
+    b = document.createElement('a'); b.id = 'opnSlim'; b.setAttribute('role', 'status');
+    b.style.cssText = 'position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:61;background:#F28C28;color:#0C1D48;font:700 15px/1.2 system-ui,sans-serif;padding:12px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:70vw';
+    b.onclick = e => { if (Date.now() < opnSlimTot()) { e.preventDefault(); return; } b.href = klaarUrl(); try { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); } catch (x) { } };
+    document.body.appendChild(b);
+    setInterval(opnSlimBalk, 20000);
+  }
+  b.hidden = false;
+  const rest = Math.ceil((tot - Date.now()) / 60000);
+  const wat = deel === 'herhaal' ? 'Deel 1 · herhalen' : deel === 'nieuw' ? 'Deel 2 · nieuwe stof' : 'Slimme Start';
+  if (rest > 0) { b.textContent = '⏱ ' + wat + ' · nog ' + rest + ' min'; b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
+  else {
+    b.textContent = volgend ? '✓ Deel 1 klaar! Door naar deel 2: ' + volgend : deel === 'nieuw' ? '✓ Klaar voor vandaag! Terug naar alle vakken' : '✓ Kwartier geoefend! Terug naar alle vakken';
+    b.href = klaarUrl(); b.style.pointerEvents = 'auto'; b.style.opacity = '1';
+  }
+}

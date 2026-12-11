@@ -4903,6 +4903,8 @@ NL_SIMPLE_REPLACE_MOLENBERG | molenberg | De molen stond op een molenberg.
 NL_SIMPLE_REPLACE_MOLENBERG | molenberg | Een molenberg
 NL_SIMPLE_REPLACE_MOLENBERG | molenberg | In 1291 kreeg de abdij toestemming om bij de Halderberg een molen te bouwen. Een pachter maalde er het graan. Het was een standaardmolen: de houten kast rustte 
 NL_SIMPLE_REPLACE_NIEUWE_NIEDORP | Nieuwe Niedorp | Op 30 oktober 1898 reed de eerste stoomtram van Schagen via Barsingerhorn, Winkel en Nieuwe Niedorp naar Wognum. Op 1 maart 1912 kwam er een tweede lijn van Sch
+NL_SIMPLE_REPLACE_NL_EEN | nl een | Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.
+NL_SIMPLE_REPLACE_NL_EEN | nl een | Let op bij de iPad en iPhone: eerst op het beginscherm zetten, dan pas koppelen. De app op je beginscherm heeft een eigen geheugen, los van Safari. Koppel daaro
 NL_SIMPLE_REPLACE_OP_T | op t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
 NL_SIMPLE_REPLACE_OUD_GEMEENTEHUIS | oud gemeentehuis | Over welk venster uit de Canon van Lochem gaat dit? Het museum zit in een oud gemeentehuis.
 NL_SIMPLE_REPLACE_PETER_PAUL | Peter Paul | De Nederlandse schilderkunst van de Gouden Eeuw is wereldberoemd. Het boegbeeld is Rembrandt, bekend om het sterke verschil tussen licht en donker. Hij en zijn 
