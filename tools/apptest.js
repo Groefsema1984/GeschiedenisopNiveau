@@ -29,7 +29,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   if(process.env.FOTO) await p.screenshot({path:process.env.FOTO+'/uitslag.png'});
   await p.waitForTimeout(2500);
   ok(posts>=1&&bladen.Data.getLastRow()===2,'staat na de ronde naar de server ('+posts+' verzoeken)');
-  await p.evaluate(()=>{ event({t:'fout',niveau:7,domein:'S',leerdoel:LDS.find(l=>l.niv===7).id,opgave:'x',type:'open',trede:3,gegeven:'1',juist:'2',zeker:true,misc:'Werkwoord tegenwoordige tijd: t vergeten of te veel'}); sync() });
+  await p.evaluate(()=>{ event({t:'fout',niveau:7,domein:'S',leerdoel:LDS.find(l=>l.niv===7).id,opgave:'x',type:'open',trede:3,gegeven:'1',juist:'2',zeker:true,misc:'Jaartal en eeuw door elkaar (1450 ligt in de 15e eeuw)'}); sync() });
   await p.waitForTimeout(1500);
   ok(bladen.Foutenlog.getLastRow()===2&&await p.evaluate(()=>outbox().length)===0,'fout komt in de Foutenlog, wachtrij leeg');
   await c.setOffline(true); await p.waitForTimeout(300);
@@ -51,7 +51,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p2.evaluate(async()=>{ DOC.code='geheim'; DOC.data=await api('overzicht',{docentcode:'geheim'}); go('docent') });
   await p2.waitForTimeout(300);
   const tb=await p2.locator('.kaart',{hasText:'Terugblik van vandaag'}).innerText().catch(()=>'');
-  ok(/Werkwoord tegenwoordige tijd/.test(tb),'docent: terugblik van vandaag');
+  ok(/Jaartal en eeuw door elkaar/.test(tb),'docent: terugblik van vandaag');
   ok(!(await p2.locator('.servermelding').count()),'geen melding over een oude server');
   await p2.click('button:has-text("Op het bord")'); await p2.waitForTimeout(200); await p2.click('#bord >> text=Toon de uitwerking');
   const bord=await p2.locator('#bord').innerText();

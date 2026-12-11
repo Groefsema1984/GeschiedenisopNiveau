@@ -105,11 +105,11 @@ function vensterLD(c){
 CANON.forEach(vensterLD);
 // Niveau 1 heeft maar twee vensters: daar ook een leerdoel over wat de canon is
 MC({id:'C1.canon',niv:1,dom:'C',sub:'tv1',tv:1,naam:'Wat is de Canon van Nederland?',uitleg:'De Canon van Nederland is een lijst van vijftig vensters: personen, gebeurtenissen en voorwerpen die samen het verhaal van Nederland vertellen. Elk venster hoort bij een tijdvak.',
-  maak:r=>lijstMC(r.pick(['Wat is de Canon van Nederland?|Een lijst van vijftig belangrijke onderwerpen uit de geschiedenis van Nederland|Een groot kanon uit de Gouden Eeuw|Een boek met alle koningen|Een museum in Amsterdam|uitleg:De canon heeft vijftig vensters, van Trijntje tot het Oranjegevoel.',
+  maak:r=>lijstMC(r.pick(['Wat is de Canon van Nederland?|Een lijst van vijftig onderwerpen uit onze geschiedenis|Een groot kanon dat schoot in de Gouden Eeuw|Een boek met alle koningen van Nederland|Een museum in Amsterdam vol oude spullen|uitleg:De canon heeft vijftig vensters, van Trijntje tot het Oranjegevoel.',
     'Hoeveel vensters heeft de Canon van Nederland?|50|10|12|100|uitleg:De canon heeft vijftig vensters.',
     'Wat is het oudste venster van de canon?|Trijntje|De hunebedden|Karel de Grote|De Romeinse limes|uitleg:Trijntje leefde rond 5500 v.Chr. en is het oudste venster.',
-    'Waarom heet een onderwerp in de canon een venster?|Je kijkt erdoor naar een stukje van het verleden|Het hangt in een museum achter glas|Het is gemaakt van glas|Je mag het alleen van buiten bekijken|uitleg:Een venster is als een raam: je kijkt erdoorheen naar een stukje geschiedenis.',
-    'Welk venster gaat over de eerste boeren in Nederland?|De hunebedden|Trijntje|De Hanze|Anne Frank|uitleg:De hunebedden werden gebouwd door de eerste boeren.'])),
+    'Waarom heet een onderwerp in de canon een venster?|Je kijkt erdoor naar een stukje van het verleden|Het hangt in een museum veilig achter glas|Elk onderwerp is gemaakt van gekleurd glas|Je mag het alleen van buitenaf bekijken|uitleg:Een venster is als een raam: je kijkt erdoorheen naar een stukje geschiedenis.',
+    'Welk venster gaat over de eerste boeren in Nederland?|De hunebedden|Trijntje|De Romeinse limes|Karel de Grote|uitleg:De hunebedden werden gebouwd door de eerste boeren. Trijntje was nog een jager-verzamelaar.'])),
   volgMaak:r=>{ const s=r.shuffle(CANON.filter(x=>x.niv<=2)).slice(0,3).sort((a,b)=>a.j-b.j);
     return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} }});
 
