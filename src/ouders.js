@@ -35,7 +35,7 @@ const NIET_DOEN = {
   verbanden:'Sla de kleine woorden (omdat, toch, dus) niet over; daar zit de betekenis.',
   kritisch:'Zeg niet wat de goede mening is; vraag naar argumenten.',
   fictie:'Overhoor niet na elk hoofdstuk; praat over het verhaal zoals je met een volwassene over een film praat.',
-  betekenis:'Laat geen woordenlijstjes stampen zonder voorbeeldzinnen. Woorden blijven hangen als ze vaak in een zin terugkomen.',
+  betekenis:'Laat geen woordenlijstjes stampen zonder voorbeeldzinnen. Kinderen onthouden woorden beter als die vaak in een zin terugkomen.',
   context:'Pak niet meteen het woordenboek; eerst raden met de zin erbij, dan controleren.',
   relaties:'Verbeter niet elk woord; prijs het als je kind een nieuw woord probeert.',
   vorming:'Leer geen losse regels zonder voorbeelden; werk vanuit woorden die je kind kent.',

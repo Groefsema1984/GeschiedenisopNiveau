@@ -25,7 +25,12 @@ const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld
     ok(await p.locator('.osvraag').count()===2,'op stap: 6–8 jaar krijgt 2 vragen');
     await p.click('.lkeuze button:has-text("12–15 jaar")'); await p.waitForTimeout(150);
     ok(/1679/.test(await p.locator('.regioles').innerText()),'op stap: 12–15 jaar krijgt de uitgebreide les');
-    ok(await p.locator('.osvraag').count()===4,'op stap: 12–15 jaar krijgt 4 vragen');
+    ok(await p.locator('.osvraag').count()===3&&await p.locator('.osopen').count()===1,'op stap: 12–15 jaar krijgt 3 vragen en een bespreekvraag');
+    ok(await p.locator('.ostijd').count()===1,'op stap: er is een tijdvraag (wat gebeurde eerder?)');
+    const soorten=await p.locator('.kaart:has(.osvraag) > div').evaluateAll(d=>d.map(x=>x.classList.contains('ostijd')||x.classList.contains('osopen')?'x':'mc').join(''));
+    ok(!/mcmcmc/.test(soorten),'op stap: nooit meer dan twee meerkeuzevragen op rij ('+soorten+')');
+    await p.locator('.ostijd .optie[data-goed="1"]').click();
+    ok(/:/.test(await p.locator('.ostijd .osuitleg').innerText()),'op stap: tijdvraag legt uit met de jaartallen');
     await p.locator('.osvraag').first().locator('.optie[data-goed="1"]').click();
     ok(await p.locator('.osvraag').first().locator('.osuitleg').isVisible(),'op stap: na een antwoord volgt uitleg');
     await p.locator('.vinklijst input').first().check();
@@ -35,6 +40,7 @@ const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld
     await foto(p,'opstap-venster');
     await p.click('button:has-text("Werkblad printen")'); await p.waitForTimeout(150);
     ok(await p.locator('.wbantw').isVisible(),'op stap: werkblad voor de ouder heeft de antwoorden');
+    ok(await p.locator('.wbvolgorde li').count()===3&&await p.locator('.wbkeuze:not(.wbvolgorde)').count()===2,'op stap: werkblad 12–15 jaar: 2 meerkeuze, dan volgorde, dan open vraag');
     ok(await p.locator('.bronregel a[href*="canonvannederland.nl/nl/noord-holland/alkmaar/venster-20"]').count()===1,'op stap: werkblad linkt naar het venster als bron');
     await foto(p,'opstap-werkblad');
     ok(verzoeken===0,'op stap: er gaat niets naar een server');
