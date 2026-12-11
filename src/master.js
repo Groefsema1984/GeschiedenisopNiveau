@@ -28,3 +28,11 @@ async function gsMasterIn(code){
 }
 // vergrendelt dit apparaat weer (in alle apps tegelijk)
 function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} }
+// Makerstoegang vanaf het startscherm van de Op Niveau-app: het startscherm opent het vak met #gsm=<code>.
+// De code gaat meteen uit het adres. Is hij nieuw op dit apparaat, dan stopt de app even (de rest van dit script
+// draait niet, zodat het vak niet doorstuurt), wordt de code gecontroleerd tegen GS_MASTER en laadt de pagina opnieuw.
+if(/^#gsm=/.test(location.hash)){
+  const c=gsMasterNorm(decodeURIComponent(location.hash.slice(5)));
+  history.replaceState(null,'',location.pathname+location.search);
+  if(c!==gsMasterCode()){ gsMasterIn(c).then(()=>location.reload()); throw new Error('De code wordt gecontroleerd'); }
+}
