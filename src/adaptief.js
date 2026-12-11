@@ -187,6 +187,8 @@ function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0
     if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>TIKVORMEN.includes(v));
     for(const vorm of shuffle(vs)){ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break } } }
   if(h){ h.push(it.vorm); if(h.length>10) h.shift(); const f=SES.figs=SES.figs||[]; f.push(!!it.fig); if(f.length>10) f.shift(); const g=SES.films=SES.films||[]; g.push(/<video/.test(it.fig||'')); if(g.length>10) g.shift() }
+  // nieuw leerdoel: eerst een korte uitleg, één keer per leerdoel (Rosenshine; zoals Rekenen, Taal en Engels)
+  if(x.tr===0&&opt.bron==='nieuw'&&LD[id].uitleg&&!(S.lo&&S.lo[id])){ it.leeropdracht=true; S.lo=Object.assign({},S.lo,{[id]:1}) }
   return it }
 
 // ---------- niveau omlaag ----------
