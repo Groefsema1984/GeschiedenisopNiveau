@@ -35,7 +35,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'e5225e3a49';
+const BOUW = '31833c4efc';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -50351,7 +50351,7 @@ const NIET_DOEN = {
   verbanden:'Sla de kleine woorden (omdat, toch, dus) niet over; daar zit de betekenis.',
   kritisch:'Zeg niet wat de goede mening is; vraag naar argumenten.',
   fictie:'Overhoor niet na elk hoofdstuk; praat over het verhaal zoals je met een volwassene over een film praat.',
-  betekenis:'Laat geen woordenlijstjes stampen zonder voorbeeldzinnen. Woorden blijven hangen als ze vaak in een zin terugkomen.',
+  betekenis:'Laat geen woordenlijstjes stampen zonder voorbeeldzinnen. Kinderen onthouden woorden beter als die vaak in een zin terugkomen.',
   context:'Pak niet meteen het woordenboek; eerst raden met de zin erbij, dan controleren.',
   relaties:'Verbeter niet elk woord; prijs het als je kind een nieuw woord probeert.',
   vorming:'Leer geen losse regels zonder voorbeelden; werk vanuit woorden die je kind kent.',
@@ -50777,23 +50777,36 @@ SCHERMEN.regioVenster=function(p){
    </div>${VOET()}`;
 };
 
+// ---------- afwisselen: nooit meer dan twee meerkeuzevragen op rij ----------
+// Tijdvraag: welk van twee vensters uit dezelfde canon was eerder? Alleen met een duidelijk verschil in jaar.
+const tijdPartners = (r,c,n,seed) => { const rg=RNG(seed), ander=r.uitgewerkt.filter(x=>x.nr!==c.nr&&Math.abs(x.j-c.j)>=25), gekozen=[];
+  for(const x of rg.shuffle(ander.slice())){ if(gekozen.every(y=>Math.abs(y.j-x.j)>=25)) gekozen.push(x); if(gekozen.length>=n) break }
+  return gekozen.length>=n?gekozen:null };
+const tijdVraagHtml = (r,c,i,lt) => { const pr=tijdPartners(r,c,1,c.nr*7+lt.charCodeAt(0)); if(!pr) return '';
+  const d=pr[0], eerst=c.j<d.j?c:d, r2=RNG(c.nr*13+d.nr);
+  return `<div class="osvraag ostijd" data-i="${i}"><p><b>${i+1}.</b> Wat gebeurde eerder?</p><div class="osopties">${r2.shuffle([c,d]).map(x=>`<button class="optie" data-goed="${x===eerst?1:0}" onclick="opstapAntwoord(this)">${esc(x.titel)}</button>`).join('')}</div><p class="osuitleg klein" hidden>${esc(c.titel)}: ${esc(c.periode)}. ${esc(d.titel)}: ${esc(d.periode)}.</p></div>` };
+const openVraagHtml = (c,i) => `<div class="osopen" data-i="${i}"><p><b>${i+1}.</b> ${esc(c.open[0])}</p><p class="klein zacht">Bespreek het samen. Er is geen fout antwoord.</p><button class="knop zacht klein" onclick="this.nextElementSibling.hidden=false;this.remove()">Tip</button><p class="klein" hidden>Denk aan: ${esc(c.open.slice(1).join(', '))}.</p></div>`;
+
 // ---------- werkblad op papier (leerling, ouder of leerkracht) ----------
 // wie: 'leerling' (zonder antwoorden), 'ouder' (antwoorden onderaan), 'docent' (lesbrief: voorbereiden, uitje, verwerken en antwoorden)
 SCHERMEN.werkblad=function(p){
   const r=REGIO[p.regio], c=vensterVan(p.regio,p.nr); if(!c) return SCHERMEN.regio();
   const lt=p.lt||'c', L=LEEFTIJDEN.find(x=>x.id===lt), wie=p.wie||'leerling', jong=['a','b'].includes(lt);
-  const vragen=c.vragen.map(lijstMC).slice(0,jong?2:3);
+  const vragen=c.vragen.map(lijstMC).slice(0,2);
   const terug=wie==='leerling'?`go('regioVenster',{regio:'${r.id}',nr:${c.nr}})`:wie==='docent'?`go('regioDocent')`:`go('opstapVenster',{regio:'${r.id}',nr:${c.nr}})`;
   const r2=RNG(c.nr*31+lt.charCodeAt(0)), opties=q=>r2.shuffle([q.goed].concat(q.fout));
   const lijnen=n=>`<div class="wblijnen">${'<i></i>'.repeat(n)}</div>`;
-  const antwoorden=`<div class="wbantw"><h3>Antwoorden</h3><ol>${vragen.map(q=>`<li>${esc(q.goed)}</li>`).join('')}<li>${esc(c.open[1])}</li></ol></div>`;
+  const volg=jong?null:tijdPartners(r,c,2,c.nr*19+lt.charCodeAt(0)), rij=volg?RNG(c.nr*23).shuffle([c].concat(volg)):[], letters='ABC';
+  const volgGoed=rij.slice().sort((a,b)=>a.j-b.j).map(x=>letters[rij.indexOf(x)]).join(' – ');
+  const volgHtml=volg?`<li><p>Zet in de goede volgorde. Schrijf de letters op, van vroeg naar laat.</p><ul class="wbkeuze wbvolgorde">${rij.map((x,i)=>`<li>${letters[i]}. ${esc(x.titel)}</li>`).join('')}</ul>${lijnen(1)}</li>`:'';
+  const antwoorden=`<div class="wbantw"><h3>Antwoorden</h3><ol>${vragen.map(q=>`<li>${esc(q.goed)}</li>`).join('')}${volg?`<li>${esc(volgGoed)} (${rij.slice().sort((a,b)=>a.j-b.j).map(x=>esc(x.periode)).join(', ')})</li>`:''}<li>${esc(c.open.slice(1).join(', '))}</li></ol></div>`;
   return `<div class="wrap smal werkblad"><div class="noprint top"><button class="terug" onclick="${terug}">← Terug</button><button class="knop" onclick="window.print()">🖨 Printen</button></div>
    <div class="wbkop"><span>Geschiedenis op Niveau · ${esc(r.naam)}</span><span>${esc(L.kort)} (${esc(L.groep)})</span></div>
    <h1>${esc(c.titel)}</h1><p class="klein zacht">Venster ${c.nr} · ${esc(c.periode)} · tijdvak ${c.tv}: ${esc(TV(c.tv).naam)}</p>
    ${wie==='docent'?`<div class="wbblok"><h3>Voor de leerkracht</h3><p><b>Voorbereiden in de klas:</b> ${esc(c.klas.voor)}</p><p><b>Het uitje:</b> ${esc(c.plek.naam)}. ${esc(c.plek.waar)}. ${esc(c.plek.let)}</p><p><b>Terug in de klas:</b> ${esc(c.klas.na)}</p></div>`:''}
    <div class="wbblok"><h3>Lees</h3><p>${esc(lesVoor(c,lt))}</p></div>
-   <div class="wbblok"><h3>Kruis het goede antwoord aan</h3><ol>${vragen.map(q=>`<li><p>${q.vraag}</p><ul class="wbkeuze">${opties(q).map(o=>`<li>☐ ${esc(o)}</li>`).join('')}</ul></li>`).join('')}
-     <li><p>${c.open[0]}</p>${lijnen(1)}</li></ol></div>
+   <div class="wbblok"><h3>Vragen</h3><ol>${vragen.map(q=>`<li><p>${q.vraag} <span class="zacht">Kruis het goede antwoord aan.</span></p><ul class="wbkeuze">${opties(q).map(o=>`<li>☐ ${esc(o)}</li>`).join('')}</ul></li>`).join('')}
+     ${volgHtml}<li><p>${c.open[0]}</p>${lijnen(1)}</li></ol></div>
    <div class="wbblok"><h3>Op pad: ${esc(c.plek.naam)}</h3><p class="klein">${esc(c.plek.waar)}</p><ol>${doeVoor(c,lt).map(x=>`<li><p>${esc(x)}</p>${lijnen(jong?1:2)}</li>`).join('')}</ol></div>
    <div class="wbblok"><h3>${jong?'Teken wat je hebt gezien':'Wat wist je nog niet? Schrijf of teken het op'}</h3><div class="wbteken"></div></div>
    ${wie!=='leerling'?antwoorden:''}
@@ -50840,13 +50853,16 @@ SCHERMEN.opstap=function(){
 SCHERMEN.opstapVenster=function(p){
   const r=REGIO[p.regio], c=vensterVan(p.regio,p.nr); if(!c) return SCHERMEN.opstap();
   const o=opstapStaat(), lt=p.lt||o.lt||'c', doe=doeVoor(c,lt), sleutel=r.id+'.'+c.nr, gedaan=(o.vink||{})[sleutel]||[];
-  const vragen=c.vragen.map(lijstMC).slice(0,['a','b'].includes(lt)?2:4), r2=RNG(c.nr*17+lt.charCodeAt(0));
+  const jong=['a','b'].includes(lt), mc=c.vragen.map(lijstMC), r2=RNG(c.nr*17+lt.charCodeAt(0));
+  const mcHtml=(q,i)=>`<div class="osvraag" data-i="${i}"><p><b>${i+1}.</b> ${q.vraag}</p><div class="osopties">${r2.shuffle([q.goed].concat(q.fout)).map(x=>`<button class="optie" data-goed="${x===q.goed?1:0}" onclick="opstapAntwoord(this)">${esc(x)}</button>`).join('')}</div><p class="osuitleg klein" hidden>${esc(q.uitleg||Cap(c.kern)+".")}</p></div>`;
+  // volgorde: meerkeuze, tijdvraag, meerkeuze, open bespreekvraag (jong: meerkeuze en tijdvraag); nooit meer dan twee meerkeuze op rij
+  const tijd=tijdVraagHtml(r,c,1,lt), blokken=jong?[mcHtml(mc[0],0),tijd||mcHtml(mc[1],1)]:(tijd?[mcHtml(mc[0],0),tijd,mcHtml(mc[1],2),openVraagHtml(c,3)]:[mcHtml(mc[0],0),mcHtml(mc[1],1),openVraagHtml(c,2)]);
   return `<section class="foto paginakop regiokop" style="border-radius:0;min-height:200px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('opstap')">← Alle plekken</button>
      <span class="eyebrow" style="display:block;margin-top:10px">${esc(c.titel)} · ${esc(c.periode)}</span><h1>${esc(c.plek.naam)}</h1></div></section>
    <div class="wrap smal">
     <div class="kaart">${leeftijdKeuze(lt,'opstapLeeftijd')}<p class="klein"><b>Waar:</b> ${esc(c.plek.waar)}</p><p class="klein zacht">${esc(c.plek.let)}</p></div>
     <div class="kaart"><h3 class="kaartkop">Lees samen</h3><p class="regioles">${esc(lesVoor(c,lt))}</p><button class="rmknop" onclick="opstapVoorlezen(this)">🔊 Lees voor</button></div>
-    <div class="kaart"><h3 class="kaartkop">Weet je het?</h3>${vragen.map((q,i)=>`<div class="osvraag" data-i="${i}"><p><b>${i+1}.</b> ${q.vraag}</p><div class="osopties">${r2.shuffle([q.goed].concat(q.fout)).map(x=>`<button class="optie" data-goed="${x===q.goed?1:0}" onclick="opstapAntwoord(this)">${esc(x)}</button>`).join('')}</div><p class="osuitleg klein" hidden>${esc(q.uitleg||Cap(c.kern)+".")}</p></div>`).join('')}</div>
+    <div class="kaart"><h3 class="kaartkop">Weet je het?</h3>${blokken.join('')}</div>
     <div class="kaart"><h3 class="kaartkop">Doe het op de plek zelf</h3><ul class="vinklijst">${doe.map((x,i)=>`<li><label><input type="checkbox" ${gedaan.includes(i)?'checked':''} onchange="opstapVink('${sleutel}',${i},this.checked)"> ${esc(x)}</label></li>`).join('')}</ul></div>
     <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go('werkblad',{regio:'${r.id}',nr:${c.nr},lt:'${lt}',wie:'ouder'})">Werkblad printen</button></div>
     ${bronRegel(r,c)}
