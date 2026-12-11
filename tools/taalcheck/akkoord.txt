@@ -47,6 +47,7 @@ DE_WKW | De Wieden | Wat is er veel in De Wieden?
 DE_WKW | de Chatten | De Kattenbelt is een oude veldnaam aan de weg van Ruurlo naar Vorden. In 1822 schreef de dichter A.C.W. Staring over urnen die daar waren opgegraven. Het waren 
 DE_WKW | de Wieden | In de kop van Overijssel haalden mensen eeuwenlang turf uit het veen. Zo ontstonden meren en smalle stroken land. Toen de turfwinning stopte, bleef een groot mo
 DE_WKW | de Wieden | Wanneer werden de Weerribben en de Wieden samen één nationaal park?
+DE_WKW | de overlaten | Al in 1549 wordt in een oude rekening het doorbreken van het water bij Beers genoemd. Bij hoog water stroomde de Maas tussen Cuijk en Grave over lage stukken di
 DIKKEN_MAN | kleinen Boer | Rond 1900 tot 1930 was ongeveer zestig procent van de grond in handen van eigenaren die er niet woonden. Kleine boeren werkten als dagloner of pachtten kleine s
 DOOR_DOR | Dor | In de negentiende eeuw kwamen er overal in Brabant fabrieken. Elke streek kreeg zijn eigen industrie. In West-Brabant werden suikerbieten verwerkt. In de Langst
 DROOGSCHEUREN_DROOGSCHUREN | droogschuren | Broeibakken en droogschuren
@@ -199,6 +200,8 @@ MORFOLOGIK_RULE_NL_NL | Albertsdorp | Nederland deed niet mee aan de Eerste Were
 MORFOLOGIK_RULE_NL_NL | Alcuinus | Ik haalde geleerden zoals Alcuinus naar mijn hof.
 MORFOLOGIK_RULE_NL_NL | Alcuinus | Karel de Grote werd in 768 koning van de Franken. In het jaar 800 kroonde de paus hem tot keizer. Zijn hof lag in Aken, waar hij een paleiskapel liet bouwen. Ka
 MORFOLOGIK_RULE_NL_NL | Aldengoor | Karel Lodewijk van Keverberg werd in 1768 geboren en gedoopt in kasteel Aldengoor in Haelen. Onder de Fransen was hij onder meer burgemeester van Haelen en best
+MORFOLOGIK_RULE_NL_NL | Alendonk | Bij Alendonk vond men een grote nederzetting met grafvelden.
+MORFOLOGIK_RULE_NL_NL | Alendonk | Na de Romeinen woonden hier Franken. Hun koningen heetten de Merovingen. Uit die tijd zijn weinig geschreven bronnen, dus vondsten zijn belangrijk. In 1897 groe
 MORFOLOGIK_RULE_NL_NL | Alfger | Al in de vroege middeleeuwen lagen er dorpen op de zandruggen bij de Maas en de Dieze: Empel, Engelen, Orthen en Rosmalen. Rond 815 schonk een rijke man, Alfger
 MORFOLOGIK_RULE_NL_NL | Alkmaarderhout | In 1954 werd in Nederland betaald voetbal toegestaan. Alkmaar ’54 speelde op 14 augustus 1954 de allereerste profwedstrijd van Nederland en won met 3-0 van Venl
 MORFOLOGIK_RULE_NL_NL | Alkmaarderhout | Naar welke dieren kun je kijken in de Alkmaarderhout?
@@ -320,6 +323,7 @@ MORFOLOGIK_RULE_NL_NL | Badhoeve | De Badhoeve trekt internationaal bekijks
 MORFOLOGIK_RULE_NL_NL | Badhoeve | Drie zinnen over het venster De Badhoeve trekt internationaal bekijks. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Badhoeve | Hoe heet het dorp dat rond De Badhoeve ontstond?
 MORFOLOGIK_RULE_NL_NL | Badhoeve | In 1854 kocht de Amsterdamse advocaat Jacob Paulus Amersfoordt ruim tweehonderd hectare in de nieuwe Haarlemmermeerpolder. Zijn boerderij kreeg de naam De Badho
+MORFOLOGIK_RULE_NL_NL | Bagijnenkerk | Rond 1290 stichtte Jan I van Cuijk een begijnhof aan de Hoofschestraat. Begijnen waren vrome vrouwen die samen leefden, maar geen kloostergeloften aflegden. Ze 
 MORFOLOGIK_RULE_NL_NL | Bakelnaren | Veel Bakelnaren waren tegen.
 MORFOLOGIK_RULE_NL_NL | Bakelnaren | Waarom waren veel Bakelnaren tegen?
 MORFOLOGIK_RULE_NL_NL | Bakkersstraatje | Canon van West Betuwe: Het Bakkersstraatje
@@ -469,6 +473,8 @@ MORFOLOGIK_RULE_NL_NL | Biesboschcrossers | Wat deden de Biesboschcrossers?
 MORFOLOGIK_RULE_NL_NL | Bijstein | Rond Putten lagen drie buitenplaatsen: Oldenaller, Bijstein en de Vanenburg. Het oude huis Oldenaller werd rond 1650 vervangen door een nieuw huis, dat sinds di
 MORFOLOGIK_RULE_NL_NL | Bijstein | Wat was Bijstein eerst?
 MORFOLOGIK_RULE_NL_NL | Bikbergerbos | Het landschap van het Gooi is gevormd door wind, water en ijs, maar ook door mensen. De erfgooiers maakten akkers en weiden. Door het afsteken van plaggen ontst
+MORFOLOGIK_RULE_NL_NL | Bikkelkamp | In 1946 stond in de krant een tekening van de eerste huizen in een nieuwe wijk van Grave. Officieel heten de buurten De Zittert en De Bikkelkamp, maar iedereen 
+MORFOLOGIK_RULE_NL_NL | Bikkelkamp | Over welk venster uit de Canon van Grave gaat dit? De wijken heten officieel De Zittert en De Bikkelkamp.
 MORFOLOGIK_RULE_NL_NL | Bildts | Het Fries ontstond in de vroege middeleeuwen. In de late middeleeuwen schreven Friezen hun wetten en brieven in het Oudfries. In de zestiende eeuw werd er bijna
 MORFOLOGIK_RULE_NL_NL | Bisschopskooi | In het Gelderse rivierengebied zijn 164 plekken van oude eendenkooien bekend, waarvan 78 in West Betuwe. De oudste zijn uit de vijftiende eeuw. Een kooi is een 
 MORFOLOGIK_RULE_NL_NL | Blatumsedijk | In 2000 en 2003 vonden archeologen bij de Blatumsedijk, aan de overkant van de Korne, veel graven uit de vroege middeleeuwen. Daar moest dus ooit een nederzetti
@@ -501,6 +507,9 @@ MORFOLOGIK_RULE_NL_NL | Boelo | Boelo Tijdens zette zich voor de plannen in.
 MORFOLOGIK_RULE_NL_NL | Boelo | In het oosten van Groningen was de grond drassig. De Ruiten Aa en de Mussel Aa konden het water niet snel genoeg afvoeren. Boelo Tijdens uit Nieuw-Beerta, lid v
 MORFOLOGIK_RULE_NL_NL | Bollengoed | Rond Putten lagen drie buitenplaatsen: Oldenaller, Bijstein en de Vanenburg. Het oude huis Oldenaller werd rond 1650 vervangen door een nieuw huis, dat sinds di
 MORFOLOGIK_RULE_NL_NL | Bolmeer | Rond 1990 maakte Nederland een plan tegen het verdwijnen van de natuur: de Ecologische Hoofdstructuur. Natuurgebieden werden aan elkaar gekoppeld, met ecoducten
+MORFOLOGIK_RULE_NL_NL | Bons-kazerne | Canon van Grave: De Generaal de Bons-kazerne
+MORFOLOGIK_RULE_NL_NL | Bons-kazerne | De Generaal de Bons-kazerne
+MORFOLOGIK_RULE_NL_NL | Bons-kazerne | Drie zinnen over het venster De Generaal de Bons-kazerne. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Boorndiep | Leeuwarden lag honderden jaren aan de Middelzee, een zeearm midden in Friesland, ook wel Boorndiep genoemd. In de vroege middeleeuwen bloeide de handel: schepen
 MORFOLOGIK_RULE_NL_NL | Boorndiep | Over welk venster uit de Canon van Leeuwarden gaat dit? De Middelzee heette ook Boorndiep.
 MORFOLOGIK_RULE_NL_NL | Boosheit | Drie zinnen over het venster Helsche Boosheit. Eén zin klopt niet.
@@ -612,6 +621,10 @@ MORFOLOGIK_RULE_NL_NL | Claesdochter | Uit welke stad kwam Wendelmoet Claesdocht
 MORFOLOGIK_RULE_NL_NL | Claesdochter | Wendelmoet Claesdochter
 MORFOLOGIK_RULE_NL_NL | Claesdochter | Wendelmoet Claesdochter werd om haar geloof gedood.
 MORFOLOGIK_RULE_NL_NL | Clarenwater | In de veertiende eeuw ontstond in Deventer de Moderne Devotie, een beweging van Geert Grote en Floris Radewijns. Ze wilden eenvoudig en vroom leven. In 1387 wer
+MORFOLOGIK_RULE_NL_NL | Cloveniers | Canon van Grave: De Cloveniers of Schutterye tot Grave
+MORFOLOGIK_RULE_NL_NL | Cloveniers | De Cloveniers of Schutterye tot Grave
+MORFOLOGIK_RULE_NL_NL | Cloveniers | Drie zinnen over het venster De Cloveniers of Schutterye tot Grave. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Cloveniers | In 1527 richtte Floris van Egmond, de heer van Grave, een schuttersgilde op: de Cloveniers. Het begon met 40 schutters met handvuurwapens, die klovers heetten. 
 MORFOLOGIK_RULE_NL_NL | Coberco | De boterfabriek aan de Stationsstraat was de oudste moderne fabriek van Putten. Ze werd in 1904 opgericht als deel van de boterfabrieken van Nijkerk en Putten. 
 MORFOLOGIK_RULE_NL_NL | Coendersborg | Canon van het Westerkwartier: Opvallende verkaveling bij de Coendersborg
 MORFOLOGIK_RULE_NL_NL | Coendersborg | Drie zinnen over het venster Opvallende verkaveling bij de Coendersborg. Eén zin klopt niet.
@@ -838,9 +851,15 @@ MORFOLOGIK_RULE_NL_NL | Ermelosche | Hoeveel grafheuvels liggen er op de Ermelos
 MORFOLOGIK_RULE_NL_NL | Ermelosche | Op de Ermelosche Heide ligt een aarden wal die ruim 9 hectare omsluit. Het is een Romeins marskamp, waar een legeronderdeel waarschijnlijk één nacht verbleef, r
 MORFOLOGIK_RULE_NL_NL | Ermgard | De eerste graaf die zich ‘van Gelre’ noemde, was Gerard de Lange. Hij overleed in 1129. Volgens een oude kroniek kwam zijn familie uit Vlaanderen. In de twaalfd
 MORFOLOGIK_RULE_NL_NL | Esaias | In de zestiende eeuw volgden sommige Rotterdammers een nieuw geloof: dat van de wederdopers. Zij doopten alleen volwassenen. Het geloof was verboden en vanaf 15
+MORFOLOGIK_RULE_NL_NL | Escharense | Het Estersveld is de grootste wijk van Grave. In 2012 woonden er meer dan drieduizend mensen. De wijk ligt op grond die vroeger bij Escharen hoorde: het Eschare
+MORFOLOGIK_RULE_NL_NL | Escharense | Over welk venster uit de Canon van Grave gaat dit? De naam komt van het Escharense veld.
 MORFOLOGIK_RULE_NL_NL | Esdonkse | In de oude steentijd wisselden koude ijstijden en warmere periodes elkaar af. Kleine groepen mensen trokken rond. Ze leefden van jagen, vissen en verzamelen. Oo
 MORFOLOGIK_RULE_NL_NL | Essenpas | Na de Tweede Wereldoorlog was er een groot tekort aan woningen. Ook omdat gezinnen kleiner werden en ouderen langer zelfstandig woonden, was er steeds meer vraa
 MORFOLOGIK_RULE_NL_NL | Esserheem | Veenhuizen begon als kolonie van de Maatschappij van Weldadigheid, waar arme mensen werden opgevangen. Ze moesten er werken op het land. De Maatschappij had te 
+MORFOLOGIK_RULE_NL_NL | Estersveld | Canon van Grave: Het Estersveld
+MORFOLOGIK_RULE_NL_NL | Estersveld | Drie zinnen over het venster Het Estersveld. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Estersveld | Het Estersveld
+MORFOLOGIK_RULE_NL_NL | Estersveld | Het Estersveld is de grootste wijk van Grave. In 2012 woonden er meer dan drieduizend mensen. De wijk ligt op grond die vroeger bij Escharen hoorde: het Eschare
 MORFOLOGIK_RULE_NL_NL | Esvelderbeek | In de ijzertijd was de Gelderse Vallei nat en drassig. Boeren woonden daarom op droge zandruggen, bijvoorbeeld langs de Esvelderbeek bij Harselaar. Daar vonden 
 MORFOLOGIK_RULE_NL_NL | Etstoel | Boeren spreken recht in de Etstoel (1450).
 MORFOLOGIK_RULE_NL_NL | Etstoel | Boeren spreken recht in de Etstoel (1450). Typ de naam of het nummer van het tijdvak.
@@ -1106,9 +1125,19 @@ MORFOLOGIK_RULE_NL_NL | Gosinus | Rond 1600 werden steeds meer dorpen in het Lan
 MORFOLOGIK_RULE_NL_NL | Goudestein | In Europa was veel vraag naar suiker, koffie en katoen. Op plantages in het Caribisch gebied moesten tot slaaf gemaakte mensen uit Afrika werken. De West-Indisc
 MORFOLOGIK_RULE_NL_NL | Goyerwetering | Het Kromme Rijngebied was in de middeleeuwen een groot moeras. Na de ontginning van het Lange Broek kwam er akkerbouw. Het veen verdween langzaam, doordat het i
 MORFOLOGIK_RULE_NL_NL | Graafschapse | Kerst Zwart (1859-1935) kwam uit Nije Haske in Friesland. In 1889 werd hij hoofd van de Dorpsschool in Ruurlo. Hij zwierf graag door de natuur en schreef poëtis
+MORFOLOGIK_RULE_NL_NL | Graafsche | Canon van Grave: De Graafsche Courant
+MORFOLOGIK_RULE_NL_NL | Graafsche | De Graafsche Courant
+MORFOLOGIK_RULE_NL_NL | Graafsche | Drie zinnen over het venster De Graafsche Courant. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Graafsche | Jan Alexander Krieger begon in 1791 de eerste drukkerij van Grave. In de Franse tijd gaf hij de Graafsche Courant uit, een revolutionair weekblad met de woorden
+MORFOLOGIK_RULE_NL_NL | Graafsche | Later kreeg het weer de oude naam Graafsche Courant.
+MORFOLOGIK_RULE_NL_NL | Graafse | Canon van Grave: De Graafse Maasbrug
+MORFOLOGIK_RULE_NL_NL | Graafse | De Graafse Maasbrug
+MORFOLOGIK_RULE_NL_NL | Graafse | Drie zinnen over het venster De Graafse Maasbrug. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Graafse | In 1859 kwam in Grave het instituut Sint-Henricus voor blinde jongens en mannen. De Fraters van Tilburg verzorgden hen en gaven les. Voor meisjes en vrouwen was
 MORFOLOGIK_RULE_NL_NL | Graefenthal | De orde van de cisterciënzers ontstond rond 1100 in Frankrijk. In Duitsland lagen de abdij Camp en het vrouwenklooster Graefenthal, dat in 1248 werd gesticht do
 MORFOLOGIK_RULE_NL_NL | Graefenthal | Wie stichtte het klooster Graefenthal?
 MORFOLOGIK_RULE_NL_NL | Granpré | Veel arbeiders woonden rond 1900 in plaggenhutten, woonwagens of krotten. Het was er vochtig en ongezond. De Woningwet van 1901 moest dat verbeteren, maar in We
+MORFOLOGIK_RULE_NL_NL | Gravenaren | Grave werd vroeger de meest belegerde stad van Nederland genoemd. Kunstenaars legden de stad al eeuwen vast. In 1649 werd een gravure gemaakt waarop elk huis va
 MORFOLOGIK_RULE_NL_NL | Grebbedijk | De Gelderse Vallei is laag en nat. Rond Veenendaal werd zoveel turf gestoken dat het water niet meer werd tegengehouden. In 1651 bezweek de Grebbedijk bij de Ri
 MORFOLOGIK_RULE_NL_NL | Grebbedijk | In 1651 brak de Grebbedijk langs de Rijn door. Een groot deel van de Gelderse Vallei liep onder water. Daarna legden de Staten van Utrecht een reservedijk aan: 
 MORFOLOGIK_RULE_NL_NL | Grebbedijk | Over welk venster uit de Regio Eemland gaat dit? In 1651 bezweek de Grebbedijk.
@@ -1195,6 +1224,17 @@ MORFOLOGIK_RULE_NL_NL | Haithabu | Tussen ongeveer 450 en 900 waren Friese koopl
 MORFOLOGIK_RULE_NL_NL | Hamaland | De graaf van Hamaland
 MORFOLOGIK_RULE_NL_NL | Hamaland | De graven van Hamaland
 MORFOLOGIK_RULE_NL_NL | Hamaland | Wanneer de eerste kerk van Putten precies werd gebouwd, weet niemand. Waarschijnlijk stond er rond 800 een kerkje, betaald door de graaf van Hamaland. Vaak bouw
+MORFOLOGIK_RULE_NL_NL | Hampoort | Aan welke weg lag de Hampoort?
+MORFOLOGIK_RULE_NL_NL | Hampoort | Canon van Grave: De Hampoort
+MORFOLOGIK_RULE_NL_NL | Hampoort | De Hampoort
+MORFOLOGIK_RULE_NL_NL | Hampoort | Dit venster is gemaakt met kinderen. Leerlingen van een basisschool in Grave tekenden een plek die zij bijzonder vinden en legden uit waarom. Veel kinderen koze
+MORFOLOGIK_RULE_NL_NL | Hampoort | Drie zinnen over het venster De Hampoort. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Hampoort | Het clubhuis zit in de Hampoort.
+MORFOLOGIK_RULE_NL_NL | Hampoort | In 1527 richtte Floris van Egmond, de heer van Grave, een schuttersgilde op: de Cloveniers. Het begon met 40 schutters met handvuurwapens, die klovers heetten. 
+MORFOLOGIK_RULE_NL_NL | Hampoort | In de Hampoort
+MORFOLOGIK_RULE_NL_NL | Hampoort | Rond 1300 kreeg Grave een stenen muur met poorten en torens. Omdat Grave op de grens van Brabant en Gelre lag, werd de stad vaak belegerd. Na het beleg van 1674
+MORFOLOGIK_RULE_NL_NL | Hampoort | Veel kinderen kozen de Hampoort met de gang eronder.
+MORFOLOGIK_RULE_NL_NL | Hampoort | Wat zit er onder de Hampoort?
 MORFOLOGIK_RULE_NL_NL | Hangest | Canon van Nijkerk: Cornelia Maria barones van Hangest d'Yvoy
 MORFOLOGIK_RULE_NL_NL | Hangest | Cornelia Maria barones van Hangest d'Yvoy
 MORFOLOGIK_RULE_NL_NL | Hangest | Cornelia Maria barones van Hangest d'Yvoy woonde op landhuis De Salentein, aan de weg naar Putten. Ze werd de weldadige freule genoemd vanwege haar goede werken
@@ -1580,6 +1620,9 @@ MORFOLOGIK_RULE_NL_NL | Langewold | Langewold loopt van Opende tot Niekerk.
 MORFOLOGIK_RULE_NL_NL | Langewold | Rond 800 voerde Karel de Grote in zijn rijk het leenstelsel in: heren kregen land en boeren moesten voor hen werken. In de Friese landen sloeg dat niet aan. Daa
 MORFOLOGIK_RULE_NL_NL | Langewold | Vanaf de negende eeuw bouwden christenen houten kerken op de wierden. Vanaf de tiende eeuw trokken mensen het veen in, in Langewold en Vredewold. Daar kwamen la
 MORFOLOGIK_RULE_NL_NL | Langewold | Vredewold en Langewold
+MORFOLOGIK_RULE_NL_NL | Langven | Het Langven werd weer opengegraven.
+MORFOLOGIK_RULE_NL_NL | Langven | Vanaf de jaren zestig gingen overheid en waterschap anders denken over natuur. In de jaren zeventig begon het werk aan het Raamdal, een gebied langs de Raam tus
+MORFOLOGIK_RULE_NL_NL | Langven | Wat gebeurde er met het Langven?
 MORFOLOGIK_RULE_NL_NL | Lanxmeer | Canon van Culemborg: Ecologische wijk Lanxmeer
 MORFOLOGIK_RULE_NL_NL | Lanxmeer | Drie zinnen over het venster Ecologische wijk Lanxmeer. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Lanxmeer | Ecologische wijk Lanxmeer
@@ -1899,8 +1942,10 @@ MORFOLOGIK_RULE_NL_NL | Meppelers | Waarom zingen de Meppelers een lied over hun
 MORFOLOGIK_RULE_NL_NL | Mepsche | De edelman Rudolf de Mepsche
 MORFOLOGIK_RULE_NL_NL | Mepsche | In 1730 begon in de Republiek een grote vervolging van mannen die relaties hadden met mannen. Dat was toen streng verboden. In 1731 liet de edelman Rudolf de Me
 MORFOLOGIK_RULE_NL_NL | Merlenhoven | Na de Tweede Wereldoorlog was er grote woningnood. Nederland groeide van 8,8 miljoen inwoners in 1940 naar 12,3 miljoen in 1965. In Heemstede kwamen nieuwe wijk
+MORFOLOGIK_RULE_NL_NL | Merletcollege | Grave had een Latijnse school. Daar bereidden jongens zich voor op de universiteit, waar alle lessen in het Latijn waren. Ze kregen ook Grieks en wiskunde, maar
 MORFOLOGIK_RULE_NL_NL | Merovingen | Canon van Nijmegen: Rijke Merovingen
 MORFOLOGIK_RULE_NL_NL | Merovingen | Drie zinnen over het venster Rijke Merovingen. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Merovingen | Na de Romeinen woonden hier Franken. Hun koningen heetten de Merovingen. Uit die tijd zijn weinig geschreven bronnen, dus vondsten zijn belangrijk. In 1897 groe
 MORFOLOGIK_RULE_NL_NL | Merovingen | Rijke Merovingen
 MORFOLOGIK_RULE_NL_NL | Mettray | In 1851 richtte de Amsterdammer Willem Hendrik Suringar op landgoed 't Rijsselt in Eefde een landbouwkolonie op voor verwaarloosde en criminele jongens: Nederla
 MORFOLOGIK_RULE_NL_NL | Mettray | Nederlandsch Mettray
@@ -2322,6 +2367,7 @@ MORFOLOGIK_RULE_NL_NL | Papiamentu | In het Papiamentu heet ik Trinta di Mei.
 MORFOLOGIK_RULE_NL_NL | Papiamentu | Na 1634 zette de WIC plantages op om voedsel te verbouwen. Al snel kwamen er ook particuliere plantages, vaak van vrienden en familie van de bestuurders. Een pl
 MORFOLOGIK_RULE_NL_NL | Papiamentu | Ook het Papiamentu werd meer gewaardeerd.
 MORFOLOGIK_RULE_NL_NL | Papiamentu | Uit welke talen ontstond het Papiamentu onder meer?
+MORFOLOGIK_RULE_NL_NL | Paringet | Diederik Paringet werd in 1657 in Ravenstein gedoopt. In Grave werd hij notaris en later rentmeester, die het geld van de stad beheerde. Als notaris moest hij d
 MORFOLOGIK_RULE_NL_NL | Pasqualini | Canon van Buren: Pasqualini
 MORFOLOGIK_RULE_NL_NL | Pasqualini | Drie zinnen over het venster Pasqualini. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Pasqualini | In 1367 liet Allard van Buren een nieuwe kerk bouwen op de plek van een oudere kapel. In 1395 werd het een parochiekerk, gewijd aan de heilige Lambertus. Rond 1
@@ -2432,6 +2478,11 @@ MORFOLOGIK_RULE_NL_NL | Quarles | Door de ringdijk kon het water in het westen v
 MORFOLOGIK_RULE_NL_NL | Quarles | Na de oorlog wilde de regering de landbouw moderniseren. Door de ruilverkavelingswet van 1954 moesten alle eigenaren meedoen. Het plan kwam van Johannes de Leeu
 MORFOLOGIK_RULE_NL_NL | Quellinus | In 1648, het jaar van de Vrede van Münster, begon de bouw van een nieuw stadhuis op de Dam. Architect Jacob van Campen ontwierp het in klassieke stijl, en beeld
 MORFOLOGIK_RULE_NL_NL | Quietus | De Romeinen kozen de Rijn als noordgrens van hun rijk. Langs de zuidoever legden ze forten en een weg aan: de Limes. Die weg stond in verbinding met Nijmegen, w
+MORFOLOGIK_RULE_NL_NL | Raamdal | Canon van Grave: Het Raamdal
+MORFOLOGIK_RULE_NL_NL | Raamdal | Drie zinnen over het venster Het Raamdal. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Raamdal | Het Raamdal
+MORFOLOGIK_RULE_NL_NL | Raamdal | Molen Bergzicht in Gassel is de enige molen die nog over is in de omgeving van Grave. Het is een korenmolen op een bakstenen heuvel. De naam verwijst waarschijn
+MORFOLOGIK_RULE_NL_NL | Raamdal | Vanaf de jaren zestig gingen overheid en waterschap anders denken over natuur. In de jaren zeventig begon het werk aan het Raamdal, een gebied langs de Raam tus
 MORFOLOGIK_RULE_NL_NL | Rabenhaupt | In 1672 vielen Frankrijk, Engeland, Münster en Keulen de Republiek aan. Bisschop Bernhard von Galen uit Münster, Bommen Berend, trok op naar Groningen. Coevorde
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod
 MORFOLOGIK_RULE_NL_NL | Radbod | De Friese koning Radbod verwoestte mijn kerk.
@@ -2671,6 +2722,9 @@ MORFOLOGIK_RULE_NL_NL | Schrassertfonds | Coop Schrassertfonds
 MORFOLOGIK_RULE_NL_NL | Schrassertfonds | Drie zinnen over het venster Coop Schrassertfonds. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Schrasserthuis | Coop Schrassert kwam uit een rijke familie en was onder meer dijkgraaf van de polder Arkemheen. Hij trouwde nooit. In zijn testament van 24 maart 1647 regelde h
 MORFOLOGIK_RULE_NL_NL | Schultehuis | In de zeventiende eeuw groeide Meppel uit tot een echte handelsstad. Langs de grachten stonden meer dan honderd pakhuizen, waarin handelaren hun goederen opsloe
+MORFOLOGIK_RULE_NL_NL | Schutterye | Canon van Grave: De Cloveniers of Schutterye tot Grave
+MORFOLOGIK_RULE_NL_NL | Schutterye | De Cloveniers of Schutterye tot Grave
+MORFOLOGIK_RULE_NL_NL | Schutterye | Drie zinnen over het venster De Cloveniers of Schutterye tot Grave. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Schöneveld | Na de bombardementen plaatste de gemeente eerst noodwoningen. In 1948 kwam de eerste echte nieuwbouwwijk: De Hoop, aan de overkant van de Oude IJssel, met strat
 MORFOLOGIK_RULE_NL_NL | Scorel | De Zijpe, ongeveer 6600 hectare, werd de grootste landwinning van de zestiende eeuw. Van Scorel noemde zijn plan Nova Roma. In de zomer van 1552 werd een zeedij
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
@@ -2851,6 +2905,10 @@ MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Drie zinnen over het venster Het Stuerghe
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | Het Stuerghewalt
 MORFOLOGIK_RULE_NL_NL | Stuerghewalt | In de zestiende eeuw voerde Den Bosch oorlog met het hertogdom Gelre. In 1511 maakte de smid Jan Fick uit Keulen een enorm ijzeren kanon voor de stad: het Stuer
 MORFOLOGIK_RULE_NL_NL | Stuitbos | Na de Tweede Wereldoorlog was er een groot tekort aan woningen. Ook omdat gezinnen kleiner werden en ouderen langer zelfstandig woonden, was er steeds meer vraa
+MORFOLOGIK_RULE_NL_NL | Suchtelen | Canon van Grave: Cornelis en Jan Pieter van Suchtelen
+MORFOLOGIK_RULE_NL_NL | Suchtelen | Cornelis en Jan Pieter van Suchtelen
+MORFOLOGIK_RULE_NL_NL | Suchtelen | Drie zinnen over het venster Cornelis en Jan Pieter van Suchtelen. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Suchtelen | In 1749 maakte majoor Cornelis van Suchtelen, een ingenieur van het leger, de eerste kaart van Grave die op driehoeksmeting was gebaseerd. Daarbij meet je één l
 MORFOLOGIK_RULE_NL_NL | Suryoye | Na de Tweede Wereldoorlog werden Indonesië (1949) en Suriname (1975) onafhankelijk. Veel mensen uit die landen kwamen naar Nederland, ook naar Overijssel. Rond 
 MORFOLOGIK_RULE_NL_NL | Suthwalda | Canon van Zuidwolde: Suthwalda op de kaart
 MORFOLOGIK_RULE_NL_NL | Suthwalda | Drie zinnen over het venster Suthwalda op de kaart. Eén zin klopt niet.
@@ -3391,6 +3449,8 @@ MORFOLOGIK_RULE_NL_NL | Zijper | Oudheidkamer Zijpe wordt Zijper Museum
 MORFOLOGIK_RULE_NL_NL | Zijper | Zijper Museum
 MORFOLOGIK_RULE_NL_NL | Zinzendorf | De Duitse graaf Zinzendorf stichtte de Evangelische Broedergemeente. Zijn volgelingen heten hernhutters, naar het plaatsje Herrnhut. Zij vonden een persoonlijk 
 MORFOLOGIK_RULE_NL_NL | Zinzendorf | Over welk venster uit de Regio Zuidoost gaat dit? Graaf Zinzendorf stichtte de Evangelische Broedergemeente.
+MORFOLOGIK_RULE_NL_NL | Zittert | In 1946 stond in de krant een tekening van de eerste huizen in een nieuwe wijk van Grave. Officieel heten de buurten De Zittert en De Bikkelkamp, maar iedereen 
+MORFOLOGIK_RULE_NL_NL | Zittert | Over welk venster uit de Canon van Grave gaat dit? De wijken heten officieel De Zittert en De Bikkelkamp.
 MORFOLOGIK_RULE_NL_NL | Zocher | Beets en Zocher
 MORFOLOGIK_RULE_NL_NL | Zocher | Canon van Haarlem: Beets en Zocher
 MORFOLOGIK_RULE_NL_NL | Zocher | Drie zinnen over het venster Beets en Zocher. Eén zin klopt niet.
@@ -3588,6 +3648,8 @@ MORFOLOGIK_RULE_NL_NL | eu | Tweetekenklanken: ie, oe, eu, ui, ei/ij, au/ou. Eé
 MORFOLOGIK_RULE_NL_NL | fields | Heide groeit op schrale zandgrond. Vroeger graasden er overal schapen, die jonge bomen opaten. Zonder begrazing wordt heide vanzelf bos. Rond 1930 wilde natuurk
 MORFOLOGIK_RULE_NL_NL | fields | Vanaf ongeveer 800 voor Christus groeide de bevolking rond Ede. Doordat er steeds werd geoogst, raakten de akkers uitgeput. Boeren legden daarom kleine akkers a
 MORFOLOGIK_RULE_NL_NL | fields | Wie bedacht de naam Celtic fields?
+MORFOLOGIK_RULE_NL_NL | galigaam | De zeldzame plant galigaam kwam terug.
+MORFOLOGIK_RULE_NL_NL | galigaam | Vanaf de jaren zestig gingen overheid en waterschap anders denken over natuur. In de jaren zeventig begon het werk aan het Raamdal, een gebied langs de Raam tus
 MORFOLOGIK_RULE_NL_NL | geoefendkomt | venster beheerstmee bezignog niet geoefendkomt op een hoger niveau
 MORFOLOGIK_RULE_NL_NL | gestartnog | beheerst (80%+)op weg (50%+)gestartnog niet gestart
 MORFOLOGIK_RULE_NL_NL | geuzenzwaard | Een geuzenzwaard in de kerk (1572).
@@ -3848,6 +3910,8 @@ MORFOLOGIK_RULE_NL_NL | ponchi's | Vanaf 1884 reed er een paardentram door de Br
 MORFOLOGIK_RULE_NL_NL | potstalmethode | Van de vroege middeleeuwen tot ongeveer 1900 gebruikten de boeren rond Drie de potstalmethode. Overdag liepen de schapen met een herder door de bossen en over d
 MORFOLOGIK_RULE_NL_NL | pottenbakkerswijk | In 1594 wordt in Gennep voor het eerst een pottenbakker genoemd. In de eeuwen daarna werkten er tientallen pottenbakkers, sommigen kwamen uit Duitsland. Rond 18
 MORFOLOGIK_RULE_NL_NL | proostgoed | Aan het eind van de zevende eeuw werd de Frankische vorst Pepijn II steeds machtiger. Met zijn steun gingen missionarissen als Willibrord en Bonifatius aan het 
+MORFOLOGIK_RULE_NL_NL | redemptoristinnen | De redemptoristinnen werden de rooie nonnen genoemd.
+MORFOLOGIK_RULE_NL_NL | redemptoristinnen | Wie naar het oude Velp kijkt, ziet drie torenspitsen: één van het oude parochiekerkje en twee van kloosters. Het Sint-Vincentiuskerkje komt grotendeels uit de l
 MORFOLOGIK_RULE_NL_NL | ries | Drie zinnen over het venster Elsijn kumm' ries gauw van 't Faarken. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | ries | Elsijn kumm' ries gauw van 't Faarken
 MORFOLOGIK_RULE_NL_NL | ries | Land van Vollenhove: Elsijn kumm' ries gauw van 't Faarken
@@ -3974,6 +4038,12 @@ MORFOLOGIK_RULE_NL_NL | sproake | Drie zinnen over het venster ‘Oonze eigen sp
 MORFOLOGIK_RULE_NL_NL | sproake | In Overijssel spreken mensen Nedersaksisch, zoals Twents en Sallands. In de negentiende eeuw moest iedereen Nederlands leren, en op school was dialect verboden.
 MORFOLOGIK_RULE_NL_NL | sproake | Wie schreef het gedicht Oonze eigen sproake?
 MORFOLOGIK_RULE_NL_NL | sproake | ‘Oonze eigen sproake’
+MORFOLOGIK_RULE_NL_NL | staakmadonna | Canon van Grave: De staakmadonna van Gassel
+MORFOLOGIK_RULE_NL_NL | staakmadonna | De staakmadonna van Gassel
+MORFOLOGIK_RULE_NL_NL | staakmadonna | Drie zinnen over het venster De staakmadonna van Gassel. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | staakmadonna | Over welk venster uit de Canon van Grave gaat dit? Een staakmadonna heeft alleen een hoofd en handen op een stok.
+MORFOLOGIK_RULE_NL_NL | staakmadonna's | In 1853 kreeg Nederland weer bisschoppen. Katholieken kregen meer ruimte, maar processies op straat waren in grote delen van het land nog lang verboden. In het 
+MORFOLOGIK_RULE_NL_NL | staakmadonna's | Waarom maakte men staakmadonna's?
 MORFOLOGIK_RULE_NL_NL | steelbandmuziek | Het carnaval wordt in 1872 voor het eerst op papier genoemd. In 1945 trokken werknemers van de raffinaderij voor het eerst met steelbandmuziek door de straten. 
 MORFOLOGIK_RULE_NL_NL | symfonievereniging | Harderwijk had een lange traditie van kunst en cultuur, mede dankzij de kloosters, de Latijnse school en de universiteit. De dichter Staring studeerde er vanaf 
 MORFOLOGIK_RULE_NL_NL | taol | Canon van Zuidwolde: Drentse taol
@@ -4229,6 +4299,12 @@ NL_SIMPLE_REPLACE_HENDRIK_JAN | Hendrik Jan | In 1853 maakte stadsarchitect Hend
 NL_SIMPLE_REPLACE_IN_REGIO | in Regio | Hoeveel gemeenten werken samen in Regio Foodvalley?
 NL_SIMPLE_REPLACE_IN_REGIO | in Regio | Nu werkt Nijkerk samen in Regio Foodvalley.
 NL_SIMPLE_REPLACE_JAN_PETERS | Jan Peters | In 2004 schreef een landelijke krant dat Groesbeek voetbalgek was. Drie clubs uit het dorp speelden in de hoofdklasse, de hoogste klasse voor amateurs. Dat was 
+NL_SIMPLE_REPLACE_JAN_PIETER | Jan Pieter | Canon van Grave: Cornelis en Jan Pieter van Suchtelen
+NL_SIMPLE_REPLACE_JAN_PIETER | Jan Pieter | Cornelis en Jan Pieter van Suchtelen
+NL_SIMPLE_REPLACE_JAN_PIETER | Jan Pieter | Drie zinnen over het venster Cornelis en Jan Pieter van Suchtelen. Eén zin klopt niet.
+NL_SIMPLE_REPLACE_JAN_PIETER | Jan Pieter | In 1749 maakte majoor Cornelis van Suchtelen, een ingenieur van het leger, de eerste kaart van Grave die op driehoeksmeting was gebaseerd. Daarbij meet je één l
+NL_SIMPLE_REPLACE_JAN_PIETER | Jan Pieter | In dienst van wie ging Jan Pieter?
+NL_SIMPLE_REPLACE_JAN_PIETER | Jan Pieter | Naar welk land ging Jan Pieter in 1783?
 NL_SIMPLE_REPLACE_JAN_PIETER | Jan Pieter | Tussen 1832 en 1867 waren er vier cholera-epidemieën, waarbij duizenden mensen stierven. In 1839 begonnen katholieke zusters zieken te verplegen. In 1843 richtt
 NL_SIMPLE_REPLACE_KLEIN_GARNWERD | Klein Garnwerd | Geert Reinders (1737-1815) was boer in Klein Garnwerd bij Winsum. In zijn tijd stierven heel veel koeien aan de runderpest. Reinders zag dat koeien die de ziekt
 NL_SIMPLE_REPLACE_LIEVE_HEER | Lieve Heer | Na de Alteratie van 1578 werd de katholieke kerk verboden en werden de kerken protestants. Binnen twintig jaar kwamen er nieuwe kerken: de Zuiderkerk, de Noorde
