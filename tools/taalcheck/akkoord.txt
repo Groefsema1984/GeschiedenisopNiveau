@@ -319,6 +319,8 @@ MORFOLOGIK_RULE_NL_NL | Badhoeve | De Badhoeve trekt internationaal bekijks
 MORFOLOGIK_RULE_NL_NL | Badhoeve | Drie zinnen over het venster De Badhoeve trekt internationaal bekijks. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Badhoeve | Hoe heet het dorp dat rond De Badhoeve ontstond?
 MORFOLOGIK_RULE_NL_NL | Badhoeve | In 1854 kocht de Amsterdamse advocaat Jacob Paulus Amersfoordt ruim tweehonderd hectare in de nieuwe Haarlemmermeerpolder. Zijn boerderij kreeg de naam De Badho
+MORFOLOGIK_RULE_NL_NL | Bakelnaren | Veel Bakelnaren waren tegen.
+MORFOLOGIK_RULE_NL_NL | Bakelnaren | Waarom waren veel Bakelnaren tegen?
 MORFOLOGIK_RULE_NL_NL | Bakkersstraatje | Canon van West Betuwe: Het Bakkersstraatje
 MORFOLOGIK_RULE_NL_NL | Bakkersstraatje | Drie zinnen over het venster Het Bakkersstraatje. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Bakkersstraatje | Het Bakkersstraatje
@@ -833,6 +835,7 @@ MORFOLOGIK_RULE_NL_NL | Ermelosche | Hoeveel grafheuvels liggen er op de Ermelos
 MORFOLOGIK_RULE_NL_NL | Ermelosche | Op de Ermelosche Heide ligt een aarden wal die ruim 9 hectare omsluit. Het is een Romeins marskamp, waar een legeronderdeel waarschijnlijk één nacht verbleef, r
 MORFOLOGIK_RULE_NL_NL | Ermgard | De eerste graaf die zich ‘van Gelre’ noemde, was Gerard de Lange. Hij overleed in 1129. Volgens een oude kroniek kwam zijn familie uit Vlaanderen. In de twaalfd
 MORFOLOGIK_RULE_NL_NL | Esaias | In de zestiende eeuw volgden sommige Rotterdammers een nieuw geloof: dat van de wederdopers. Zij doopten alleen volwassenen. Het geloof was verboden en vanaf 15
+MORFOLOGIK_RULE_NL_NL | Esdonkse | In de oude steentijd wisselden koude ijstijden en warmere periodes elkaar af. Kleine groepen mensen trokken rond. Ze leefden van jagen, vissen en verzamelen. Oo
 MORFOLOGIK_RULE_NL_NL | Essenpas | Na de Tweede Wereldoorlog was er een groot tekort aan woningen. Ook omdat gezinnen kleiner werden en ouderen langer zelfstandig woonden, was er steeds meer vraa
 MORFOLOGIK_RULE_NL_NL | Esserheem | Veenhuizen begon als kolonie van de Maatschappij van Weldadigheid, waar arme mensen werden opgevangen. Ze moesten er werken op het land. De Maatschappij had te 
 MORFOLOGIK_RULE_NL_NL | Esvelderbeek | In de ijzertijd was de Gelderse Vallei nat en drassig. Boeren woonden daarom op droge zandruggen, bijvoorbeeld langs de Esvelderbeek bij Harselaar. Daar vonden 
@@ -1047,6 +1050,7 @@ MORFOLOGIK_RULE_NL_NL | Genneperhuis | Rond 1020 wordt de burcht het Genneperhui
 MORFOLOGIK_RULE_NL_NL | Gennepermolen | Eindhoven ontstond waar de Gender in de Dommel stroomt. De Dommel was voor de eerste bewoners een bron van drinkwater. Mensen wasten er zichzelf en hun spullen 
 MORFOLOGIK_RULE_NL_NL | Gentsepoort | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
 MORFOLOGIK_RULE_NL_NL | Gerbrandus | Ameland was lange tijd een vrije heerlijkheid: het eiland viel niet onder Friesland, maar had een eigen heer. Eeuwenlang was dat de familie Cammingha, die in Ba
+MORFOLOGIK_RULE_NL_NL | Gerlacus | In de middeleeuwen kregen boeren vaste akkers. Ze verbouwden rogge, boekweit en koolzaad. Akkerbouw en vee hielden elkaar in stand: het vee leverde mest, de akk
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Canon van de stad Utrecht: Gertrudiskapel
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Drie zinnen over het venster Gertrudiskapel. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Katholieken komen samen in de verborgen Gertrudiskapel (1645).
@@ -1145,6 +1149,8 @@ MORFOLOGIK_RULE_NL_NL | Grunnens | Het Grunnens laid
 MORFOLOGIK_RULE_NL_NL | Gruoninga | Canon van Groningen: De Villa Gruoninga: het begin van Stad
 MORFOLOGIK_RULE_NL_NL | Gruoninga | De Villa Gruoninga: het begin van Stad
 MORFOLOGIK_RULE_NL_NL | Gruoninga | Drie zinnen over het venster De Villa Gruoninga: het begin van Stad. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Gruun | De Rooj en De Gruun
+MORFOLOGIK_RULE_NL_NL | Gruun | Gilden zijn de oudste verenigingen van de gemeente. Er zijn broederschappen, die een heilige vereren, schuttersgilden, die vroeger huis en haard beschermden, en
 MORFOLOGIK_RULE_NL_NL | Gudulakerk | Sinds 2015 is museum MORE gevestigd in het vroegere gemeentehuis van Gorssel. Het museum toont moderne realistische kunst. Een oud gebouw kreeg zo een nieuwe fu
 MORFOLOGIK_RULE_NL_NL | Guisveld | Eind jaren zestig groeide de Zaanstreek snel, met nieuwe wijken verder van de Zaan. Volgens plannen uit 1966 en 1968 moesten ook groene polders worden bebouwd, 
 MORFOLOGIK_RULE_NL_NL | Guisveld | Het Guisveld
@@ -1446,6 +1452,7 @@ MORFOLOGIK_RULE_NL_NL | Kerkenbosch | Al in de zeventiende eeuw stond er een sch
 MORFOLOGIK_RULE_NL_NL | Kerkenbosch | Na 1850 wilden steeds meer mensen boter en varkensvlees kopen. Boeren gingen samenwerken in coöperaties: bedrijven die van henzelf waren. Rond 1900 richtten ong
 MORFOLOGIK_RULE_NL_NL | Kerkenbosch | Vanaf de achtste eeuw maakten mensen open plekken in het bos, om er te wonen en akkers aan te leggen. Zo'n open plek heette een lo. Je ziet dat woord nog in nam
 MORFOLOGIK_RULE_NL_NL | Kerkenhooft | Tussen 1590 en 1609 liet prins Maurits tientallen wachtposten, redoutes, langs de Waal bouwen. Ze moesten Spaanse aanvallen en plunderaars tegenhouden. De linie
+MORFOLOGIK_RULE_NL_NL | Keskesdijk | De Duitse Orde begon in Handel een verering van Maria, rond een houten beeld van Maria met kind. Volgens de traditie begon dat rond 1220, maar het oudste bewijs
 MORFOLOGIK_RULE_NL_NL | Keugat | Tussen 1970 en 1990 groeide Huizen van ongeveer 20.000 naar bijna 42.000 inwoners. Het aantal winkels groeide niet mee, en in het Oude Dorp dreigden leegstand e
 MORFOLOGIK_RULE_NL_NL | Keuredag | In 1242 gaf gravin Johanna van Constantinopel de Vier Ambachten een keur. Dat was een document met regels voor bestuur, rechtspraak en de dijken. De Vier Ambach
 MORFOLOGIK_RULE_NL_NL | Kezennest | Canon van Meppel: Kezennest
@@ -2319,6 +2326,10 @@ MORFOLOGIK_RULE_NL_NL | Paulusabdij | In 1050 verhuisde de Paulusabdij naar Utre
 MORFOLOGIK_RULE_NL_NL | Paushuize | Adriaan Florisz werd in 1459 in Utrecht geboren als zoon van een timmerman. Hij studeerde en werd hoogleraar in Leuven. Vanaf 1507 was hij de leraar van de jong
 MORFOLOGIK_RULE_NL_NL | Pavijen | Sinds 1936 ligt Culemborg aan de A2, een belangrijke weg van noord naar zuid. De auto werd steeds belangrijker. Meteen na de Tweede Wereldoorlog werd aan de wes
 MORFOLOGIK_RULE_NL_NL | Pavijen | Willem Hendrik Gispen (1890-1981) was een Nederlandse meubelontwerper. Hij hield van strakke, eenvoudige vormen die goed werkten. Dat heet De Nieuwe Zakelijkhei
+MORFOLOGIK_RULE_NL_NL | Peeldetachement | Nadat Hitler in 1933 aan de macht kwam, ging Duitsland zich bewapenen. Nederland trok geld uit voor het leger. In de Peel moest het Peeldetachement bij een aanv
+MORFOLOGIK_RULE_NL_NL | Peeldorpen | In 721 schonk een rijke man het kerkje op zijn landgoed in Bakel aan de missionaris Willibrord. Bakel werd de moederparochie van een groot gebied. Gemert werd i
+MORFOLOGIK_RULE_NL_NL | Peelrandbreuk | Canon van Gemert-Bakel: Peelrandbreuk
+MORFOLOGIK_RULE_NL_NL | Peelrandbreuk | Onder de gemeente loopt de Peelrandbreuk. Ten oosten ervan wordt de grond heel langzaam omhooggedrukt, ten westen zakt hij weg. Je ziet het hoogteverschil nauwe
 MORFOLOGIK_RULE_NL_NL | Peerke | Nederland werd mede rijk door koloniën, zoals Indonesië, Suriname en de Antillen. Dat had een heel donkere kant. Nederlanders deden mee aan de slavenhandel: mil
 MORFOLOGIK_RULE_NL_NL | Peerke | Peerke Donders kwam uit Tilburg.
 MORFOLOGIK_RULE_NL_NL | Peerke | Uit welke stad kwam Peerke Donders?
@@ -2565,6 +2576,8 @@ MORFOLOGIK_RULE_NL_NL | Rolduc | Bossen worden akkers en de abdij Rolduc ontstaa
 MORFOLOGIK_RULE_NL_NL | Rolduc | Daar ontstond de abdij Rolduc.
 MORFOLOGIK_RULE_NL_NL | Rolduc | Tussen ongeveer 1000 en 1300 werden in Limburg veel bossen en woeste gronden ontgonnen. Zo kwam er meer akkerland, en er ontstond een netwerk van dorpen en sted
 MORFOLOGIK_RULE_NL_NL | Rolinbrug | In april 1945 rukten de geallieerden op naar het noorden. In Westerwolde waren dat vooral soldaten van de Eerste Poolse Pantserdivisie, samen met Canadezen en B
+MORFOLOGIK_RULE_NL_NL | Rooj | De Rooj en De Gruun
+MORFOLOGIK_RULE_NL_NL | Rooj | Gilden zijn de oudste verenigingen van de gemeente. Er zijn broederschappen, die een heilige vereren, schuttersgilden, die vroeger huis en haard beschermden, en
 MORFOLOGIK_RULE_NL_NL | Rorik | Bij Westerklief op Wieringen zijn twee Vikingschatten gevonden. De eerste, uit 1996, is de grootste Vikingschat van Nederland: in een aardewerken potje zaten ar
 MORFOLOGIK_RULE_NL_NL | Rorik | Mijn eigenaren hoorden misschien bij de Viking Rorik.
 MORFOLOGIK_RULE_NL_NL | Rorik | Na de dood van Karel de Grote werd zijn rijk zwakker. Tussen 800 en 1000 plunderden Noormannen uit Scandinavië de streken langs de rivieren. In 847 verwoestten 
@@ -2584,6 +2597,8 @@ MORFOLOGIK_RULE_NL_NL | Ruighenrode | Drie zinnen over het venster Ruighenrode. 
 MORFOLOGIK_RULE_NL_NL | Ruighenrode | Het toerisme in Lochem begon rond 1885 met een vereniging die de stad mooier wilde maken. Dankzij de stoomtram ontstonden hotels in Lochem, Laren, Barchem en Go
 MORFOLOGIK_RULE_NL_NL | Ruighenrode | Ruighenrode was een bekende camping.
 MORFOLOGIK_RULE_NL_NL | Ruighenrode | Wat is Ruighenrode?
+MORFOLOGIK_RULE_NL_NL | Ruijschenbergh | Hendrik van Ruijschenbergh
+MORFOLOGIK_RULE_NL_NL | Ruijschenbergh | In 1587 stichtte landcommandeur Hendrik van Ruijschenbergh de Latijnse School in Gemert. Ook jongens uit arme gezinnen moesten goed onderwijs kunnen krijgen. Ee
 MORFOLOGIK_RULE_NL_NL | Rumah | In De Lors staat Rumah Maluku.
 MORFOLOGIK_RULE_NL_NL | Rumah | Molukse soldaten hadden in het Nederlandse leger in Indië gediend. Toen Indonesië onafhankelijk werd, konden velen niet terug naar huis. In 1951 kwamen zij met 
 MORFOLOGIK_RULE_NL_NL | Ruytenburgh | In de veertiende eeuw liet graaf Willem V een Mariakapel bouwen op de plek van het huidige Wilhelminaplein. Bij het beleg van Haarlem in 1573 werd de kapel verw
@@ -2756,6 +2771,9 @@ MORFOLOGIK_RULE_NL_NL | Sphaera | De Leidse Sphaera
 MORFOLOGIK_RULE_NL_NL | Sphaera | Drie zinnen over het venster De Leidse Sphaera. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Sphaera | Waar staat de Sphaera nu?
 MORFOLOGIK_RULE_NL_NL | Spinbaarg | In 1665 viel bisschop Bernhard von Galen van Münster, bijgenaamd Bommen Berend, Westerwolde binnen. Bij Jipsinghuizen overviel verkenner Meerten Willems een wac
+MORFOLOGIK_RULE_NL_NL | Spitfires | Canadese Spitfires landden bij De Rips.
+MORFOLOGIK_RULE_NL_NL | Spitfires | De Duitsers legden bij De Sijp een klein vliegveld aan. Na de bevrijding in september 1944 maakten Britse soldaten bij Groeskuilen in een paar uur een landingss
+MORFOLOGIK_RULE_NL_NL | Spitfires | Waarom vertrokken de Spitfires snel?
 MORFOLOGIK_RULE_NL_NL | Spitholterbrug | Canon van Lochem: Slag bij de Spitholterbrug
 MORFOLOGIK_RULE_NL_NL | Spitholterbrug | De Spitholterbrug bij Almen was lange tijd de enige plek waar je in de winter de Berkel kon oversteken. Zutphen en Deventer streden eeuwenlang om het handelsver
 MORFOLOGIK_RULE_NL_NL | Spitholterbrug | Drie zinnen over het venster Slag bij de Spitholterbrug. Eén zin klopt niet.
@@ -3492,6 +3510,7 @@ MORFOLOGIK_RULE_NL_NL | brune | Drie zinnen over het venster Ik bid nie veur bru
 MORFOLOGIK_RULE_NL_NL | brune | Ik bid nie veur brune bonen
 MORFOLOGIK_RULE_NL_NL | brune | Onderwijscanon van Drenthe (po): Ik bid nie veur brune bonen
 MORFOLOGIK_RULE_NL_NL | brune | Onderwijscanon van Drenthe (vo): Ik bid nie veur brune bonen
+MORFOLOGIK_RULE_NL_NL | burenregel | Wat was slim aan de burenregel?
 MORFOLOGIK_RULE_NL_NL | ch | Klank-tekenkoppeling (ei/ij, au/ou, g/ch, d/t aan het eind)
 MORFOLOGIK_RULE_NL_NL | ch | Verleden tijd van zwakke werkwoorden: zit de laatste letter van de stam in 't kofschip (t k f s ch p)? Dan -te(n), anders -de(n): fietste, woonde.
 MORFOLOGIK_RULE_NL_NL | cheese | Canon van Alkmaar: Say cheese, say Alkmaar
@@ -3933,6 +3952,10 @@ MORFOLOGIK_RULE_NL_NL | soldatenfamilies | Ambachtslieden, handelaren en soldate
 MORFOLOGIK_RULE_NL_NL | spotbeker | Een spotbeker (1566).
 MORFOLOGIK_RULE_NL_NL | spotbeker | Een spotbeker (1566). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | spotbeker | Een spotbeker.
+MORFOLOGIK_RULE_NL_NL | spotgilde | Er bestond ook een grappig spotgilde.
+MORFOLOGIK_RULE_NL_NL | spotgilde | Gilden zijn de oudste verenigingen van de gemeente. Er zijn broederschappen, die een heilige vereren, schuttersgilden, die vroeger huis en haard beschermden, en
+MORFOLOGIK_RULE_NL_NL | sprenk | Onder de gemeente loopt de Peelrandbreuk. Ten oosten ervan wordt de grond heel langzaam omhooggedrukt, ten westen zakt hij weg. Je ziet het hoogteverschil nauwe
+MORFOLOGIK_RULE_NL_NL | sprenk | Wijst of sprenk
 MORFOLOGIK_RULE_NL_NL | sproake | Canon van Overijssel: ‘Oonze eigen sproake’
 MORFOLOGIK_RULE_NL_NL | sproake | Drie zinnen over het venster ‘Oonze eigen sproake’. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | sproake | In Overijssel spreken mensen Nedersaksisch, zoals Twents en Sallands. In de negentiende eeuw moest iedereen Nederlands leren, en op school was dialect verboden.
