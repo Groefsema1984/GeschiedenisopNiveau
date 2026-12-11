@@ -59,3 +59,6 @@ jobs:
           node tools/regiotest.js
           node tools/toetsdubbeltest.js
           node tools/voorleestest.js
+          node tools/terugtest.js
+          node tools/winkelapptest.js
+          node tools/steuntest.js
