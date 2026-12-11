@@ -1,38 +1,21 @@
-// ===== Taalsteun: voorlezen, dictee en een woordenlijst met taalbegrippen =====
-// Voorlezen (stem Roos via de server, of de Nederlandse stem van het apparaat) helpt leerlingen met dyslexie en NT2-leerlingen.
-// Bij leesopgaven op niveau 1-2 leest de app de leestekst niet voor: daar is het zelf lezen de oefening.
-// Taalbegrippen (persoonsvorm, signaalwoord, ...) zijn aan te tikken voor een korte uitleg (begrippenlijst referentiekader).
+// ===== Leessteun: voorlezen, dictee en een woordenlijst met geschiedenisbegrippen =====
+// Voorlezen helpt leerlingen met dyslexie en NT2-leerlingen.
+// Lastige vakwoorden over tijd en bronnen (anachronisme, primaire bron, ...) zijn aan te tikken voor een korte uitleg.
+// Alleen woorden die de leerling in de vraag nodig heeft; begrippen uit de tijdvakken zelf oefent de leerling in het domein Begrippen.
 const WOORDEN = {
-  'persoonsvorm':'Het werkwoord dat verandert als je de zin in een andere tijd zet. In een vraagzin staat hij vooraan.',
-  'onderwerp':'Wie of wat iets doet (of is) in de zin. Vraag: wie of wat + persoonsvorm?',
-  'lijdend voorwerp':'Wie of wat ondergaat de handeling. Vraag: wie of wat + gezegde + onderwerp?',
-  'meewerkend voorwerp':'Aan wie of voor wie iets gedaan wordt. Vaak kun je er "aan" of "voor" voor zetten.',
-  'gezegde':'Alle werkwoorden in de zin samen (werkwoordelijk gezegde). Bij een koppelwerkwoord (zijn, worden, blijven, lijken) het naamwoordelijk gezegde.',
-  'bijwoordelijke bepaling':'Een zinsdeel dat zegt waar, wanneer, hoe of waarom iets gebeurt.',
-  'zelfstandig naamwoord':'Een woord voor een mens, dier, ding of begrip. Je kunt er de, het of een voor zetten.',
-  'bijvoeglijk naamwoord':'Een woord dat iets zegt over een zelfstandig naamwoord: de grote hond.',
-  'stam':'Het hele werkwoord min -en: lopen → loop, fietsen → fiets, verhuizen → verhuis.',
-  'voltooid deelwoord':'De vorm van het werkwoord na hebben of zijn: ik heb gefietst, het is gebeurd.',
-  'hoofdzin':'Een zin die alleen kan staan.',
-  'bijzin':'Een zin die niet alleen kan staan. Begint vaak met een voegwoord (omdat, als, dat) en de persoonsvorm staat achteraan.',
-  'voegwoord':'Een woord dat zinnen of zinsdelen verbindt: en, maar, want, omdat, als, dat.',
-  'verwijswoord':'Een woord dat verwijst naar iets wat al eerder genoemd is: hij, die, dat, dit, daar, deze.',
-  'signaalwoord':'Een woord dat het verband tussen zinnen aangeeft: maar (tegenstelling), want (reden), daardoor (gevolg), dus (conclusie).',
-  'hoofdgedachte':'Het belangrijkste dat de schrijver in de tekst wil zeggen, in één zin.',
-  'kernzin':'De zin in een alinea met de belangrijkste informatie. Vaak de eerste zin.',
-  'alinea':'Een stukje tekst over één deelonderwerp. Tussen alinea\'s staat een witregel of een inspringing.',
-  'standpunt':'De mening die de schrijver verdedigt.',
-  'tegenargument':'Een argument tegen het standpunt van de schrijver.',
-  'drogreden':'Een argument dat overtuigend lijkt, maar niet deugt.',
-  'synoniem':'Een woord met (bijna) dezelfde betekenis: blij en vrolijk.',
-  'figuurlijk':'Niet echt bedoeld, maar als beeld: "Hij heeft een hart van goud."',
-  'tekstdoel':'Waarom iemand de tekst schreef: informeren, overtuigen, amuseren of instrueren.',
-  'tekstsoort':'Het soort tekst: verhaal, nieuwsbericht, betoog, uitleg, instructie, brief.',
-  'verkleinwoord':'Een woord voor iets kleins: huisje, boompje, bloemetje.',
-  'samenstelling':'Een woord dat uit twee (of meer) woorden bestaat: voetbal + veld = voetbalveld.',
-  'voorvoegsel':'Een stukje voor een woord dat de betekenis verandert: on- (oneerlijk), ver- (verkopen).',
-  'achtervoegsel':'Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).',
-  'klankgroep':'Een stukje van een woord dat je in één keer zegt: ba-naan, bak-ker.',
+  'primaire bron':'Een bron uit de tijd zelf, gemaakt door iemand die erbij was: een brief, foto of dagboek uit die tijd.',
+  'secundaire bron':'Een bron die later is gemaakt, door iemand die er niet bij was: een schoolboek of een documentaire.',
+  'anachronisme':'Iets wat niet in die tijd past, zoals een ridder met een horloge.',
+  'continuïteit':'Iets wat hetzelfde blijft, terwijl andere dingen wel veranderen.',
+  'tijdgenoot':'Iemand die in dezelfde tijd leefde.',
+  'tijdvak':'Een van de tien perioden waarin de geschiedenis is verdeeld, van jagers en boeren tot televisie en computer.',
+  'decennium':'Een periode van tien jaar, bijvoorbeeld de jaren tachtig (1980-1989).',
+  'millennium':'Een periode van duizend jaar.',
+  'jaartelling':'De manier van jaren tellen. Wij tellen vanaf de geboorte van Christus: vóór Christus (v.Chr.) en na Christus (n.Chr.).',
+  'archeoloog':'Iemand die het verleden onderzoekt door in de grond te zoeken naar resten en voorwerpen.',
+  'propaganda':'Berichten, posters of films die mensen een bepaalde mening willen laten aannemen. Ze laten vaak maar één kant zien.',
+  'kenmerkend aspect':'Iets wat typisch is voor een tijdvak en wat je gebruikt om dat tijdvak te herkennen.',
+  'canonvenster':'Eén onderwerp uit de Canon van Nederland, bijvoorbeeld Karel de Grote of de Watersnood.',
 };
 const WOORD_RE = new RegExp('\\b('+Object.keys(WOORDEN).sort((a,b)=>b.length-a.length).map(w=>w.replace(/ /g,'\\s')).join('|')+')\\b','i');
 function woordenMarkeren(root){
@@ -49,10 +32,12 @@ function toonWoord(k){ melding(`<b>${esc(k)}</b>: ${esc(WOORDEN[k])}`) }
 let STEM={uit:false,audio:null,bezig:false,actief:(()=>{ try{ return localStorage.getItem('gon-stem-actief')==='1' }catch(e){ return false } })()};
 function voorleesTekst(){
   const el=document.querySelector('#qbody'); if(!el) return '';
-  const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l').forEach(x=>x.remove());
-  if(Q&&Q.it&&Q.it.dom==='L'&&Q.it.niv<=2) kloon.querySelectorAll('.leestekst').forEach(x=>x.remove());   // zelf lezen is hier de oefening
-  kloon.querySelectorAll('.optie,.sabstap,li').forEach(o=>{ o.textContent=' '+o.textContent.trim().replace(/[.?!]?$/,'. ') }); kloon.querySelectorAll('p,div,h2,h3').forEach(e=>e.append(' '));
-  return kloon.textContent.replace(/…+|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').trim();
+  // Standaard voor alle vakken: alleen wat het kind ziet, één keer, in losse stukjes, zonder plaatjes.
+  const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l,[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
+  kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
+  kloon.querySelectorAll('.optie,.sabstap,.kp,li,td,th,button').forEach(o=>{ const t=o.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').trim(); o.textContent=t?' '+t.replace(/^(\d+)(?=\p{Lu})/u,'$1. ').replace(/[.?!:]?$/,'. '):' ' });
+  kloon.querySelectorAll('p,div,h2,h3,span').forEach(e=>e.append(' '));
+  return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').replace(/(\s*\.\s*){2,}/g,'. ').trim();
 }
 function stopVoorlezen(){ try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
