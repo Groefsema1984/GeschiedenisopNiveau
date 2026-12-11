@@ -377,6 +377,7 @@ MORFOLOGIK_RULE_NL_NL | Bandabou | Na 1634 kwamen er overal op het eiland planta
 MORFOLOGIK_RULE_NL_NL | Barbarossaruïne | De laatste vorst die op het Valkhof woonde, was stadhouder Willem V, in 1786 en 1787. In 1795 besloot Gelderland de vervallen burcht te slopen, omdat herstel en
 MORFOLOGIK_RULE_NL_NL | Barlham | Wat is er over van kasteel Barlham?
 MORFOLOGIK_RULE_NL_NL | Barrahuis | Na 1498 hoorde Friesland bij het grote rijk van de Habsburgers. Twee Friezen maakten daar carrière. Bucho Aytta, geboren in Swichum, werd in 1499 raadsheer bij 
+MORFOLOGIK_RULE_NL_NL | Bartholomeuskerk | Tot ongeveer 1575 was iedereen in de Langstraat katholiek. In de Tachtigjarige Oorlog kregen Capelle, Sprang en Besoijen veel protestanten, terwijl Baardwijk, W
 MORFOLOGIK_RULE_NL_NL | Bataafsch | Windmolens pompten het water uit de polders, maar zonder wind stonden ze stil. De Rotterdamse uurwerkmaker Steven Hoogendijk was gefascineerd door stoommachines
 MORFOLOGIK_RULE_NL_NL | Batafabriek | Batafabriek en Batadorp
 MORFOLOGIK_RULE_NL_NL | Batafabriek | Canon van Best: Batafabriek en Batadorp
@@ -467,14 +468,18 @@ MORFOLOGIK_RULE_NL_NL | Bentheim | In 1843 en 1844 verscheen een boek over Drent
 MORFOLOGIK_RULE_NL_NL | Bentheim | Johan Picardt werd in 1600 geboren in Bentheim, net over de grens. Hij werd dominee, en mocht zich ook arts noemen. Omdat hij in Holland niet allebei mocht zijn
 MORFOLOGIK_RULE_NL_NL | Bentinckslaan | Vanaf de jaren vijftig kwamen Indische Nederlanders naar Hoogeveen. In 1962 volgde een grotere groep Molukkers, die eerst in opvangkampen hadden gewoond, zoals 
 MORFOLOGIK_RULE_NL_NL | Bentvueghels | In de Gouden Eeuw bestelde de kerk na de Reformatie geen schilderijen meer. Rijke kooplieden werden de nieuwe klanten. Ze kochten stillevens, portretten en land
+MORFOLOGIK_RULE_NL_NL | Bergsche | Aan de Bergsche Maas
 MORFOLOGIK_RULE_NL_NL | Bergsche | De Bergsche Maas (1904).
 MORFOLOGIK_RULE_NL_NL | Bergsche | De Bergsche Maas (1904). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | Bergsche | De Bergsche Maas is ongeveer 25 kilometer lang.
 MORFOLOGIK_RULE_NL_NL | Bergsche | De Bergsche Maas.
 MORFOLOGIK_RULE_NL_NL | Bergsche | Het Land van Heusden en Altena overstroomde vaak. Een plan uit 1883 moest het water sneller naar zee brengen. Maas en Waal werden gescheiden: bij Andel kwam een
+MORFOLOGIK_RULE_NL_NL | Bergsche | Het laatste oorlogsjaar was voor Waalwijk het zwaarst: de meeste oorlogsslachtoffers vielen tijdens of na de bevrijding. Op 5 september 1944, Dolle Dinsdag, wer
+MORFOLOGIK_RULE_NL_NL | Bergsche | In de middeleeuwen werd veel turf gestoken, waardoor de grond zakte en natter werd. Na de overstromingen vanaf 1421 werden de polders ten noorden van de Winterd
 MORFOLOGIK_RULE_NL_NL | Bergsche | In het begin van 1945 lag het front bij de Bergsche Maas. De inwoners van een deel van Andel moesten weg. Notaris Gerard Hollestelle vond met zijn vrouw onderda
 MORFOLOGIK_RULE_NL_NL | Bergsche | In oktober 1944 trokken de geallieerden Brabant binnen, maar ze bleven staan bij de Bergsche Maas. Genderen lag precies aan het front. De Duitsers stuurden de i
 MORFOLOGIK_RULE_NL_NL | Bergsche | Over welk venster uit de Canon van Altena gaat dit? De soldaten bleven maanden bij de Bergsche Maas staan.
+MORFOLOGIK_RULE_NL_NL | Bergsche | Waalwijk is het economische hart van de Langstraat, met ongeveer drieduizend bedrijven. Eeuwenlang draaide alles om schoenen en leer, maar na 1966 werden schoen
 MORFOLOGIK_RULE_NL_NL | Bergsham | Rond vierduizend jaar geleden begroeven de boeren op de Veluwe hun doden onder grafheuvels. Op de Bergsham bij Garderen, op het Sol en langs de Houtbeek liggen 
 MORFOLOGIK_RULE_NL_NL | Bergumermeer | Tussen 1573 en 1576 liet de Spaanse stadhouder Caspar de Robles het Kolonelsdiep graven. Zo konden schepen de zeeroutes vermijden, waar de watergeuzen op de loe
 MORFOLOGIK_RULE_NL_NL | Berkelneven | Canon van Lochem: Berkelneven
@@ -486,6 +491,10 @@ MORFOLOGIK_RULE_NL_NL | Bertken | Bertken werd rond 1426 geboren als buitenechte
 MORFOLOGIK_RULE_NL_NL | Beschryvinghe | Canon van Culemborg: Historische Beschryvinghe van Culemborg
 MORFOLOGIK_RULE_NL_NL | Beschryvinghe | Drie zinnen over het venster Historische Beschryvinghe van Culemborg. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Beschryvinghe | Historische Beschryvinghe van Culemborg
+MORFOLOGIK_RULE_NL_NL | Besoijen | De synagoge stond in Besoijen.
+MORFOLOGIK_RULE_NL_NL | Besoijen | Lang geleden lag hier een groot moeras met veen. Vanaf de zandruggen langs de Maas trokken ontginners het moeras in. Ze kapten bos en groeven sloten, zodat het 
+MORFOLOGIK_RULE_NL_NL | Besoijen | Tot ongeveer 1575 was iedereen in de Langstraat katholiek. In de Tachtigjarige Oorlog kregen Capelle, Sprang en Besoijen veel protestanten, terwijl Baardwijk, W
+MORFOLOGIK_RULE_NL_NL | Besoijen | Voor de komst van tram en trein gingen reizigers met de postkoets. In 1881 ging een stoomtram rijden van Tilburg naar Besoijen en de haven van Waalwijk. Vanaf 1
 MORFOLOGIK_RULE_NL_NL | Betuwewaard | In 1966 telde dit gebied nog zeventien gemeenten. Door herindelingen bleven er steeds minder over. In 1986 ontstond de gemeente Vuren, die in 1987 Lingewaal gin
 MORFOLOGIK_RULE_NL_NL | Betuwsche | Betuwsche Stoomtramweg Maatschappij
 MORFOLOGIK_RULE_NL_NL | Betuwsche | Canon van Lingewaard: Betuwsche Stoomtramweg Maatschappij
@@ -1403,6 +1412,7 @@ MORFOLOGIK_RULE_NL_NL | Halderberg | In het begin gingen de monniken en dorpsbew
 MORFOLOGIK_RULE_NL_NL | Halderberg | Over welk venster uit de Canon van Hoeven gaat dit? De naam komt van de Halderberg.
 MORFOLOGIK_RULE_NL_NL | Halderberg | Rond 1300 ontgonnen de monniken van de abdij vanuit Bovendonk een gebied dat veel lijkt op het latere Halderberge. Later hoorde Hoeven bij het Land van Bergen o
 MORFOLOGIK_RULE_NL_NL | Halderbergselaan | Rond 1925 groeide het autoverkeer snel. In Hoeven hadden toen veertig mensen een auto of motor. Jacobus Vermunt was smid, fietsenhandelaar, garagehouder en had 
+MORFOLOGIK_RULE_NL_NL | Halvezolenpad | Voor de komst van tram en trein gingen reizigers met de postkoets. In 1881 ging een stoomtram rijden van Tilburg naar Besoijen en de haven van Waalwijk. Vanaf 1
 MORFOLOGIK_RULE_NL_NL | Hamaland | De graaf van Hamaland
 MORFOLOGIK_RULE_NL_NL | Hamaland | De graven van Hamaland
 MORFOLOGIK_RULE_NL_NL | Hamaland | Wanneer de eerste kerk van Putten precies werd gebouwd, weet niemand. Waarschijnlijk stond er rond 800 een kerkje, betaald door de graaf van Hamaland. Vaak bouw
@@ -1697,6 +1707,7 @@ MORFOLOGIK_RULE_NL_NL | Kalverbos | In de negentiende eeuw werd Tiel een belangr
 MORFOLOGIK_RULE_NL_NL | Kalverpolder | Eind jaren zestig groeide de Zaanstreek snel, met nieuwe wijken verder van de Zaan. Volgens plannen uit 1966 en 1968 moesten ook groene polders worden bebouwd, 
 MORFOLOGIK_RULE_NL_NL | Kanalisatiewet | In het oosten van Groningen was de grond drassig. De Ruiten Aa en de Mussel Aa konden het water niet snel genoeg afvoeren. Boelo Tijdens uit Nieuw-Beerta, lid v
 MORFOLOGIK_RULE_NL_NL | Kanalisatiewet | In welk jaar kwam de Kanalisatiewet?
+MORFOLOGIK_RULE_NL_NL | Kapelsche | Het laatste oorlogsjaar was voor Waalwijk het zwaarst: de meeste oorlogsslachtoffers vielen tijdens of na de bevrijding. Op 5 september 1944, Dolle Dinsdag, wer
 MORFOLOGIK_RULE_NL_NL | Kasterenbrug | Een stad met veel water heeft veel bruggen. De lange spoorbrug door de Moerputten werd gebouwd zodat bij hoog water veel water onder de brug door kon stromen. D
 MORFOLOGIK_RULE_NL_NL | Katershorst | In 1627 belegerde het Staatse leger de stad Groenlo. Soldaten van Ernst Casimir, stadhouder van Friesland, trokken door het Ruurlose Broek. Volgens de overlever
 MORFOLOGIK_RULE_NL_NL | Keezen | Over welk venster uit de Canon van Meppel gaat dit? Patriotten werden ook wel Keezen genoemd.
@@ -2224,6 +2235,8 @@ MORFOLOGIK_RULE_NL_NL | Mieden | Vroeger hadden boeren vaak kleine stukken land 
 MORFOLOGIK_RULE_NL_NL | Mienskip | Douwe Kalma werd in 1896 in Boksum geboren. In 1915 richtte hij de Jongfryske Mienskip op, een groep jonge Friezen die het Fries een moderne taal wilden maken. 
 MORFOLOGIK_RULE_NL_NL | Minderbroederskerk | In september 1566 kwam de calvinistische prediker Jan Aertszoon naar Harderwijk. Na zijn preek werd de Minderbroederskerk leeggehaald. In de nacht van 25 op 26 
 MORFOLOGIK_RULE_NL_NL | Miralles | Kort na 1122 kreeg het stadsbestuur van Utrecht een eigen gebouw. In 1343 verhuisden de schepenen naar huis Hasenberg, aan de Oudegracht. Later werden er twee b
+MORFOLOGIK_RULE_NL_NL | Mollercollege | Toen schoen- en leerbedrijven fabrieken werden, was naast praktijk ook meer kennis nodig. Een tekenschool gaf technisch onderwijs en kreeg in 1889 een groot nie
+MORFOLOGIK_RULE_NL_NL | Mollercollege | Wie was leerling en leraar op het Dr. Mollercollege?
 MORFOLOGIK_RULE_NL_NL | Molukkenkamp | Canon van De Kempen: Molukkenkamp
 MORFOLOGIK_RULE_NL_NL | Molukkenkamp | Drie zinnen over het venster Molukkenkamp. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Molukkerkamp | De Zeeuwse Canon: Molukkerkamp in Westkapelle
@@ -2991,9 +3004,13 @@ MORFOLOGIK_RULE_NL_NL | Sabelspoort | Alleen de Sabelspoort bleef staan.
 MORFOLOGIK_RULE_NL_NL | Sabelspoort | De Sabelspoort
 MORFOLOGIK_RULE_NL_NL | Sabelspoort | De Sabelspoort is de enige middeleeuwse poort die nog staat.
 MORFOLOGIK_RULE_NL_NL | Sabelspoort | In de negentiende eeuw had Arnhem zijn muren niet meer nodig om zich te verdedigen. Ze zaten de groei van de stad juist in de weg. Vanaf 1829 werden de muren, d
+MORFOLOGIK_RULE_NL_NL | Sacrum | Canon van Waalwijk: Musis Sacrum: bron van cultuur
+MORFOLOGIK_RULE_NL_NL | Sacrum | Drie zinnen over het venster Musis Sacrum: bron van cultuur. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Sacrum | In 1847 werd Musis Sacrum gebouwd.
+MORFOLOGIK_RULE_NL_NL | Sacrum | In 1878 opende aan de Grotestraat in Waalwijk het gebouw Musis Sacrum, met een zaal voor concerten, toneel en cabaret. Een drukker en een bestuurder namen het i
 MORFOLOGIK_RULE_NL_NL | Sacrum | In de negentiende eeuw had Arnhem zijn muren niet meer nodig om zich te verdedigen. Ze zaten de groei van de stad juist in de weg. Vanaf 1829 werden de muren, d
 MORFOLOGIK_RULE_NL_NL | Sacrum | Multatuli gaf een lezing in Musis Sacrum.
+MORFOLOGIK_RULE_NL_NL | Sacrum | Musis Sacrum: bron van cultuur
 MORFOLOGIK_RULE_NL_NL | Sacrum | Tussen ongeveer 1845 en 1875 kwamen veel rijke Nederlanders terug uit Nederlands-Indië, zoals handelaren, officieren en planters. Veel van hen gingen in Arnhem 
 MORFOLOGIK_RULE_NL_NL | Sacrum | Vanaf ongeveer 1870 kwamen groepen op voor hun rechten. Dat heet emancipatie. Arbeiders richtten verenigingen op. Katholieke arbeiders kregen in 1896 een eigen 
 MORFOLOGIK_RULE_NL_NL | Saeftinghe | Al ongeveer zesduizend jaar geleden woonden er mensen in Zeeland. In het Land van Saeftinghe vonden onderzoekers aardewerk, vuursteen en houtskool uit die tijd.
@@ -3631,6 +3648,8 @@ MORFOLOGIK_RULE_NL_NL | Warnsborn | Canon van Arnhem: Grafheuvels Warnsborn
 MORFOLOGIK_RULE_NL_NL | Warnsborn | Grafheuvels Warnsborn
 MORFOLOGIK_RULE_NL_NL | Warnsborn | Hij ligt op landgoed Warnsborn.
 MORFOLOGIK_RULE_NL_NL | Warnsborn | In de zeventiende eeuw werden middeleeuwse kastelen op de Veluwezoom verbouwd tot luxe buitenplaatsen. Ze hoefden geen vijand meer tegen te houden. De stadhoude
+MORFOLOGIK_RULE_NL_NL | Waspikkers | Scheepvaart en scheepsbouw waren eeuwenlang belangrijk in Waspik, Capelle en Waalwijk. Het begon met het vervoer van turf. In 1744 begon Jan Ruijtenberg een sch
+MORFOLOGIK_RULE_NL_NL | Waspikkers | Veel Waspikkers waren schipper.
 MORFOLOGIK_RULE_NL_NL | Watze | Naar wie stuurde Watze van Cammingha in 1654 twee eilanders?
 MORFOLOGIK_RULE_NL_NL | Wedderborg | In de tweede helft van de veertiende eeuw werd de familie Addinga de baas in Westerwolde. Ze woonden in een steenhuis in Wedde: de Wedderborg. Er was veel strij
 MORFOLOGIK_RULE_NL_NL | Wederdopersoproer | Drie zinnen over het venster Wederdopersoproer. Eén zin klopt niet.
@@ -4591,6 +4610,8 @@ NL_CHECKCASE_DE_SCHEPPER | de schepper | Dick Bruna, de schepper van nijntje
 NL_CHECKCASE_DE_SCHEPPER | de schepper | Drie zinnen over het venster Dick Bruna, de schepper van nijntje. Eén zin klopt niet.
 NL_CHECKCASE_DR_ | Dr. | Canon van Curaçao: Dr. M.F. da Costa Gomez
 NL_CHECKCASE_DR_ | Dr. | Drie zinnen over het venster Dr. M.F. da Costa Gomez. Eén zin klopt niet.
+NL_CHECKCASE_DR_ | Dr. | Toen schoen- en leerbedrijven fabrieken werden, was naast praktijk ook meer kennis nodig. Een tekenschool gaf technisch onderwijs en kreeg in 1889 een groot nie
+NL_CHECKCASE_DR_ | Dr. | Wie was leerling en leraar op het Dr. Mollercollege?
 NL_CHECKCASE_GEMEENTE | Gemeente | Canon van Borger-Odoorn (groep 5 en 6): Gemeente Borger-Odoorn
 NL_CHECKCASE_GEMEENTE | Gemeente | Canon van Borger-Odoorn (groep 7 en 8): Gemeente Borger-Odoorn
 NL_CHECKCASE_GEMEENTE | Gemeente | Canon van Ede: Gemeente Ede
