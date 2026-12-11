@@ -34,5 +34,5 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 if(/^#gsm=/.test(location.hash)){
   const c=gsMasterNorm(decodeURIComponent(location.hash.slice(5)));
   history.replaceState(null,'',location.pathname+location.search);
-  if(c!==gsMasterCode()){ gsMasterIn(c).then(()=>location.reload()); throw new Error('Makerscode wordt gecontroleerd'); }
+  if(c!==gsMasterCode()){ gsMasterIn(c).then(()=>location.reload()); throw new Error('De code wordt gecontroleerd'); }
 }
