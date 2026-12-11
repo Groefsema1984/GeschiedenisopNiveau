@@ -188,7 +188,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f50f86348b';
+const BOUW = '73a1dedeb8';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -226,7 +226,7 @@ const TV_SUBS = [['tv1','1 Jagers en boeren'],['tv2','2 Grieken en Romeinen'],['
 const SUBDOMEINEN = {
   T:[{id:'eeuwen',naam:'Eeuwen en jaartallen'},{id:'ordenen',naam:'Ordenen op de tijdlijn'},{id:'rekenen',naam:'Rekenen met tijd'},{id:'perioden',naam:'Perioden en indelingen'}],
   P:TV_SUBS, C:TV_SUBS, B:TV_SUBS,
-  R:[{id:'inhoud',naam:'Wat vertelt de bron?'},{id:'maker',naam:'Maker en bedoeling'},{id:'betrouwbaar',naam:'Betrouwbaar en bruikbaar'}],
+  R:[{id:'inhoud',naam:'Wat vertelt de bron?'},{id:'maker',naam:'Maker en bedoeling'},{id:'betrouwbaar',naam:'Betrouwbaar en bruikbaar'},{id:'beeld',naam:'Kijken naar plaatjes'},{id:'film',naam:'Kijken naar een filmpje'}],
   V:[{id:'oorzaak',naam:'Oorzaak en gevolg'},{id:'verandering',naam:'Verandering en continuïteit'},{id:'nu',naam:'Het verleden in het heden'}]
 };
 // Startniveau van de instaptoets: groep 5 = Niveau 1, groep 6 = 3, groep 7 = 5, groep 8 = 7; klas 1 = 9, klas 2 = 10, klas 3 = 11.
@@ -941,6 +941,11 @@ function volgende(ctx){
     const opties=(LD[laatste[0]].verwar||[]).filter(id=>LD[id]&&LD[id].niv<=niv);
     if(opties.length) return itemVoor(opties[Math.floor(Math.random()*opties.length)]);
   }
+  // 2b. plaatjesregel (geschiedenis): bij slim oefenen is minstens één op de drie vragen een vraag met een afbeelding
+  if(ctx.modus==='slim'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen'){ const f=SES.figs||[];
+    const film=LD['R'+niv+'.film'], vs=SES.films||[];   // en ongeveer één op de zes een kijkvraag bij een eigen filmpje
+    if(film&&vs.length>=5&&!vs.slice(-5).some(Boolean)) return itemVoor(film.id);
+    if(f.length>=2&&!f.slice(-2).some(Boolean)){ const b=LD['R'+niv+'.beeld']; if(b) return itemVoor(b.id) } }
   // 3. domein kiezen (slim: zwakste domein krijgt voorrang) en daarbinnen het zwakste leerdoel
   let doms=ctx.dom?[ctx.dom]:DOMEINEN.map(d=>d.id);
   if(doms.length>1){
@@ -964,7 +969,7 @@ function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0
     const ld=LD[id]; let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
     if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>TIKVORMEN.includes(v));
     for(const vorm of shuffle(vs)){ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break } } }
-  if(h){ h.push(it.vorm); if(h.length>10) h.shift() }
+  if(h){ h.push(it.vorm); if(h.length>10) h.shift(); const f=SES.figs=SES.figs||[]; f.push(!!it.fig); if(f.length>10) f.shift(); const g=SES.films=SES.films||[]; g.push(/<video/.test(it.fig||'')); if(g.length>10) g.shift() }
   return it }
 
 // ---------- niveau omlaag ----------
@@ -1839,6 +1844,102 @@ for(let n=1;n<=12;n++){
     uitleg:'Het verleden zie je overal terug: in plaatsnamen, gebouwen, feestdagen, onze taal en onze wetten. En mensen kijken soms verschillend naar hetzelfde verleden.',
     maak:r=>{ const q=r.pick(binnenBand(PH,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
     koppel:(v,r)=>({vraag:'Koppel wat je nu ziet aan waar het vandaan komt.',paren:r.shuffle(HEDEN_KOPPEL).slice(0,4)}) });
+}
+
+// ===== Beeldbank Geschiedenis (gemaakt met werk/beeld/maakdata.py): plaatjes in de map beeld/, publiek domein of CC0 =====
+// Velden: id, tv, soort (persoon/plek/voorwerp/gebeurtenis), wat, naam (om te typen), alt, uitleg (eigen tekst), maker, bron, licentie, w, h, pagina.
+const BEELDEN = [
+ {"id": "hunebed", "tv": 1, "soort": "plek", "wat": "een hunebed", "naam": null, "alt": [], "uitleg": "Een hunebed is een graf van grote zwerfstenen. De eerste boeren in Drenthe bouwden hunebedden ruim 5000 jaar geleden.", "maker": "Minko Soomers", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 640, "h": 428, "pagina": "https://commons.wikimedia.org/wiki/File:Hunebed_D27_in_Borger_flickr.jpg"},
+ {"id": "vuistbijl", "tv": 1, "soort": "voorwerp", "wat": "een vuistbijl van steen", "naam": null, "alt": [], "uitleg": "Een vuistbijl is een stuk steen dat aan twee kanten scherp is gemaakt. Jagers en verzamelaars gebruikten hem om te hakken, te snijden en te schrapen.", "maker": "", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 512, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Hand_ax,_Egypt_MET_25.10.12r_EGDP011358.jpg"},
+ {"id": "augustus", "tv": 2, "soort": "persoon", "wat": "keizer Augustus", "naam": "Augustus", "alt": ["keizer Augustus"], "uitleg": "Dit beeld laat keizer Augustus zien, de eerste keizer van het Romeinse Rijk. Hij staat er als een sterke legeraanvoerder.", "maker": "Till Niermann", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 427, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg"},
+ {"id": "colosseum", "tv": 2, "soort": "plek", "wat": "het Colosseum in Rome", "naam": null, "alt": [], "uitleg": "Het Colosseum in Rome is een groot stadion uit de tijd van de Romeinen. Er werden gevechten tussen gladiatoren gehouden.", "maker": "Wilfredo Rodríguez (Wilfredor)", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 640, "h": 379, "pagina": "https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome_and_Roman_forum.jpg"},
+ {"id": "parthenon", "tv": 2, "soort": "plek", "wat": "het Parthenon in Athene", "naam": null, "alt": [], "uitleg": "Het Parthenon is een tempel van de Grieken op de Akropolis in Athene. De Grieken bouwden hem in de 5e eeuw voor Christus voor de godin Athena.", "maker": "Jebulon", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 640, "h": 413, "pagina": "https://commons.wikimedia.org/wiki/File:Restoration_work_Parthenon_facade_Acropolis_Athens_Greece.jpg"},
+ {"id": "karel-de-grote", "tv": 3, "soort": "persoon", "wat": "Karel de Grote", "naam": "Karel de Grote", "alt": ["Karel", "Charlemagne"], "uitleg": "Dit is Karel de Grote, met een kroon, een zwaard en een rijksappel. Hij regeerde rond 800 over een groot rijk. De schilder Albrecht Dürer maakte dit schilderij ruim 700 jaar later.", "maker": "Albrecht Dürer", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 289, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Emperor_Charlemagne_-_WGA06998.jpg"},
+ {"id": "monnik-schrijft", "tv": 3, "soort": "gebeurtenis", "wat": "een monnik die een boek overschrijft", "naam": null, "alt": [], "uitleg": "Een monnik schrijft een boek met de hand over. Voordat de boekdrukkunst bestond, maakten monniken in kloosters zo alle boeken.", "maker": "Jean Le Tavernier", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 600, "h": 464, "pagina": "https://commons.wikimedia.org/wiki/File:Escribano.jpg"},
+ {"id": "utrechts-psalter", "tv": 3, "soort": "voorwerp", "wat": "het Utrechts Psalter", "naam": null, "alt": [], "uitleg": "Het Utrechts Psalter is een boek met psalmen dat monniken rond 830 met de hand schreven en tekenden. Het ligt nu in Utrecht.", "maker": "", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 477, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Utrecht_Psalter.jpg"},
+ {"id": "kogge", "tv": 4, "soort": "voorwerp", "wat": "een kogge, een handelsschip van de Hanze", "naam": null, "alt": [], "uitleg": "Een kogge is een handelsschip uit de middeleeuwen. Kooplieden van de Hanze vervoerden er graan, hout, vis en laken mee.", "maker": "Lüder Arenhold (1854-1915)", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 480, "h": 360, "pagina": "https://commons.wikimedia.org/wiki/File:Hansekogge_1480.jpg"},
+ {"id": "kruistocht", "tv": 4, "soort": "gebeurtenis", "wat": "ridders op kruistocht", "naam": null, "alt": [], "uitleg": "Op deze tekening uit de middeleeuwen belegeren ridders een stad. Op kruistocht trokken ridders naar het Midden-Oosten om Jeruzalem te veroveren.", "maker": "Jean Colombe", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 603, "pagina": "https://commons.wikimedia.org/wiki/File:SiegeofAntioch.jpeg"},
+ {"id": "maria-van-bourgondie", "tv": 4, "soort": "persoon", "wat": "Maria van Bourgondië", "naam": "Maria van Bourgondië", "alt": ["Maria"], "uitleg": "Dit is Maria van Bourgondië. Zij regeerde over de Nederlanden en moest in 1477 de steden en gewesten meer rechten geven: het Groot Privilege.", "maker": "Bernhard Strigel", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 354, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Strigel_-_Portrait_of_Mary_of_Burgundy.jpg"},
+ {"id": "columbus", "tv": 5, "soort": "persoon", "wat": "Christoffel Columbus", "naam": "Columbus", "alt": ["Christoffel Columbus", "Christopher Columbus"], "uitleg": "Op dit schilderij staat volgens de overlevering Christoffel Columbus. Hij zeilde in 1492 naar Amerika, terwijl hij dacht dat hij in Azië aankwam.", "maker": "Sebastiano del Piombo", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 529, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Man,_Said_to_be_Christopher_Columbus.jpg"},
+ {"id": "erasmus", "tv": 5, "soort": "persoon", "wat": "Erasmus", "naam": "Erasmus", "alt": ["Desiderius Erasmus"], "uitleg": "Dit is Erasmus, een geleerde uit Rotterdam. Hij schreef boeken in het Latijn en vond dat mensen zelf moesten nadenken. De schilder Hans Holbein maakte dit portret.", "maker": "Hans Holbein the Younger", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 452, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Holbein-erasmus.jpg"},
+ {"id": "gutenberg-bijbel", "tv": 5, "soort": "voorwerp", "wat": "een bladzijde uit de Gutenbergbijbel", "naam": null, "alt": [], "uitleg": "Dit is een bladzijde uit de Gutenbergbijbel, rond 1455 een van de eerste boeken die met losse letters is gedrukt. Door de boekdrukkunst werden boeken veel goedkoper.", "maker": "Johannes Gutenberg", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 447, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Gutenberg_bible_Old_Testament_Epistle_of_St_Jerome.jpg"},
+ {"id": "karel-v", "tv": 5, "soort": "persoon", "wat": "keizer Karel V", "naam": "Karel V", "alt": ["Karel de Vijfde", "keizer Karel"], "uitleg": "Dit is keizer Karel V. Hij was de baas over een enorm rijk, ook over de Nederlanden. Na hem werd zijn zoon Filips II koning.", "maker": "Attributed to Titian", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 378, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Titian_-_Portrait_of_Charles_V_Seated_-_WGA22964.jpg"},
+ {"id": "luther", "tv": 5, "soort": "persoon", "wat": "Maarten Luther", "naam": "Luther", "alt": ["Maarten Luther", "Martin Luther"], "uitleg": "Dit is Maarten Luther. In 1517 kwam hij met kritiek op de katholieke kerk. Zo begon de Reformatie. De schilder Lucas Cranach maakte dit portret.", "maker": "Lucas Cranach the Elder", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 404, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Martin_Luther,_1528_(Veste_Coburg).jpg"},
+ {"id": "willem-van-oranje", "tv": 5, "soort": "persoon", "wat": "Willem van Oranje", "naam": "Willem van Oranje", "alt": ["Willem de Zwijger", "Oranje"], "uitleg": "Dit is Willem van Oranje. Hij leidde de Opstand tegen de Spaanse koning Filips II en wordt de Vader des Vaderlands genoemd.", "maker": "Adriaen Thomasz. Key", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 471, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:William_I,_Prince_of_Orange_by_Adriaen_Thomasz._Key_Museo_Thyssen-Bornemisza_208_(1928.7)_-_WGA12161.jpg"},
+ {"id": "grachtenpand", "tv": 6, "soort": "plek", "wat": "de grachten van Amsterdam in de Gouden Eeuw", "naam": null, "alt": [], "uitleg": "Op dit schilderij zie je de Herengracht in Amsterdam. Rijke kooplieden en regenten bouwden er in de Gouden Eeuw grote huizen.", "maker": "Gerrit Adriaenszoon Berckheyde", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 461, "pagina": "https://commons.wikimedia.org/wiki/File:Gerrit_Adriaensz._Berckheyde_-_Gezicht_op_de_Herengracht_in_Amsterdam,_vanaf_de_Vijzelstraat_-_Google_Art_Project.jpg"},
+ {"id": "lodewijk-xiv", "tv": 6, "soort": "persoon", "wat": "koning Lodewijk XIV", "naam": "Lodewijk XIV", "alt": ["Lodewijk de Veertiende", "Lodewijk 14", "de Zonnekoning", "Zonnekoning"], "uitleg": "Dit is Lodewijk XIV, de koning van Frankrijk, in zijn mantel met lelies. Hij wilde alle macht zelf hebben: hij was een absolute vorst.", "maker": "Hyacinthe Rigaud", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 450, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Louis_XIV_of_France.jpg"},
+ {"id": "melkmeisje", "tv": 6, "soort": "voorwerp", "wat": "Het melkmeisje van Vermeer", "naam": null, "alt": [], "uitleg": "Dit is Het melkmeisje van Johannes Vermeer, rond 1660. Vermeer schilderde in de Gouden Eeuw gewone mensen in hun huis.", "maker": "Johannes Vermeer", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 571, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg"},
+ {"id": "nachtwacht", "tv": 6, "soort": "voorwerp", "wat": "De Nachtwacht van Rembrandt", "naam": null, "alt": [], "uitleg": "Dit is De Nachtwacht, een groot schilderij van Rembrandt uit 1642. Je ziet Amsterdamse schutters, burgers die hun stad moesten verdedigen.", "maker": "Rembrandt", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 521, "pagina": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg"},
+ {"id": "bastille", "tv": 7, "soort": "gebeurtenis", "wat": "de bestorming van de Bastille", "naam": null, "alt": [], "uitleg": "Op dit schilderij bestormen inwoners van Parijs de Bastille, een gevangenis van de koning. Dat gebeurde op 14 juli 1789, het begin van de Franse Revolutie.", "maker": "Jean-Pierre Houël", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 487, "pagina": "https://commons.wikimedia.org/wiki/File:Prise_de_la_Bastille.jpg"},
+ {"id": "encyclopedie", "tv": 7, "soort": "voorwerp", "wat": "de Encyclopédie van de verlichting", "naam": null, "alt": [], "uitleg": "Dit is de titelplaat van de Encyclopédie. Denkers van de verlichting verzamelden daarin alle kennis van hun tijd.", "maker": "Long List of Contributors to the Encyclopédie", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 402, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:ENC_1-NA5_600px.jpeg"},
+ {"id": "napoleon", "tv": 7, "soort": "persoon", "wat": "Napoleon", "naam": "Napoleon", "alt": ["Napoleon Bonaparte", "Bonaparte"], "uitleg": "Dit is Napoleon Bonaparte op een steigerend paard. Hij werd keizer van Frankrijk en veroverde ook Nederland. De schilder Jacques-Louis David maakte het schilderij.", "maker": "Jacques-Louis David", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 526, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg"},
+ {"id": "slavenschip", "tv": 7, "soort": "voorwerp", "wat": "een tekening van een slavenschip", "naam": null, "alt": [], "uitleg": "Deze tekening uit 1788 laat zien hoe tot slaaf gemaakte mensen op een schip werden vervoerd: liggend, dicht op elkaar. Tegenstanders van de slavernij gebruikten de tekening.", "maker": "Plymouth Chapter of the Society for Effecting the Abolition ", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 541, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Slaveshipposter.jpg"},
+ {"id": "willem-v", "tv": 7, "soort": "persoon", "wat": "stadhouder Willem V, met pruik", "naam": "Willem V", "alt": ["stadhouder Willem V", "Willem de Vijfde"], "uitleg": "Dit is stadhouder Willem V, met een gepoederde pruik. De patriotten wilden hem en de regenten minder macht geven.", "maker": "Johann Friedrich August Tischbein", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 526, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Willem_V_(1748-1806),_prins_van_Oranje-Nassau_Rijksmuseum_SK-A-408.jpeg"},
+ {"id": "aletta-jacobs", "tv": 8, "soort": "persoon", "wat": "Aletta Jacobs", "naam": "Aletta Jacobs", "alt": ["Jacobs"], "uitleg": "Dit is Aletta Jacobs, de eerste vrouw in Nederland die arts werd. Ze streed ervoor dat vrouwen mochten stemmen.", "maker": "", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 539, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Aletta_Jacobs.jpg"},
+ {"id": "kinderarbeid", "tv": 8, "soort": "gebeurtenis", "wat": "kinderen die in een fabriek werken", "naam": null, "alt": [], "uitleg": "Op deze foto uit Amerika, rond 1910, werken jonge kinderen in een fabriek. Ook in Nederland werkten in de 19e eeuw veel kinderen lange dagen, tot er wetten tegen kinderarbeid kwamen.", "maker": "Lewis Hine", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 427, "pagina": "https://commons.wikimedia.org/wiki/File:Mill_Children_in_Macon.jpg"},
+ {"id": "van-gogh", "tv": 8, "soort": "persoon", "wat": "Vincent van Gogh", "naam": "Vincent van Gogh", "alt": ["Van Gogh", "Vincent"], "uitleg": "Dit is een zelfportret van Vincent van Gogh. Hij schilderde met dikke streken en felle kleuren.", "maker": "Vincent van Gogh", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 507, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_(454045).jpg"},
+ {"id": "willem-i", "tv": 8, "soort": "persoon", "wat": "koning Willem I", "naam": "Willem I", "alt": ["koning Willem I", "Willem de Eerste"], "uitleg": "Dit is Willem I, in 1815 de eerste koning van het Koninkrijk der Nederlanden.", "maker": "Rijksmuseum", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 465, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Portret_van_Willem_I_Frederik,_koning_der_Nederlanden,_RP-P-1905-6638.jpg"},
+ {"id": "bevrijding", "tv": 9, "soort": "gebeurtenis", "wat": "de bevrijding in 1945", "naam": null, "alt": [], "uitleg": "Canadese soldaten in Deventer, april 1945. Zij bevrijdden het oosten en noorden van Nederland. Op 5 mei 1945 was heel Nederland bevrijd.", "maker": "Nationaal Archief", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 635, "pagina": "https://commons.wikimedia.org/wiki/File:Canadese_bevrijders_doorzoeken_binnenstad_van_Deventer_-_Canadian_liberators_search_Deventer_city_centre_(4502667218).jpg"},
+ {"id": "loopgraven", "tv": 9, "soort": "gebeurtenis", "wat": "soldaten in de loopgraven", "naam": null, "alt": [], "uitleg": "Soldaten in een loopgraaf tijdens de Eerste Wereldoorlog. Legers lagen jarenlang in zulke greppels tegenover elkaar.", "maker": "John Warwick Brooke", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 489, "pagina": "https://commons.wikimedia.org/wiki/File:Cheshire_Regiment_trench_Somme_1916.jpg"},
+ {"id": "rotterdam-1940", "tv": 9, "soort": "gebeurtenis", "wat": "het bombardement op Rotterdam", "naam": null, "alt": [], "uitleg": "Na het Duitse bombardement van 14 mei 1940 lag de binnenstad van Rotterdam in puin. Daarna gaf Nederland zich over.", "maker": "", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 484, "pagina": "https://commons.wikimedia.org/wiki/File:Rotterdam,_Laurenskerk,_na_bombardement_van_mei_1940.jpg"},
+ {"id": "eniac", "tv": 10, "soort": "voorwerp", "wat": "een van de eerste computers", "naam": null, "alt": [], "uitleg": "De ENIAC was een van de eerste computers, uit 1946. Hij vulde een hele zaal; een telefoon van nu kan veel meer.", "maker": "", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 489, "pagina": "https://commons.wikimedia.org/wiki/File:Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg"},
+ {"id": "maanlanding", "tv": 10, "soort": "gebeurtenis", "wat": "de eerste mensen op de maan", "naam": null, "alt": [], "uitleg": "In 1969 liepen voor het eerst mensen op de maan. Op deze foto staat astronaut Buzz Aldrin.", "maker": "Neil Armstrong", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 636, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg"},
+ {"id": "suriname-1975", "tv": 10, "soort": "gebeurtenis", "wat": "de onafhankelijkheid van Suriname", "naam": null, "alt": [], "uitleg": "Op 25 november 1975 werd Suriname onafhankelijk van Nederland.", "maker": "Bert Verhoeff / Anefo", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 640, "h": 425, "pagina": "https://commons.wikimedia.org/wiki/File:Suriname_onafhankelijkheid_op_2511_etc_plechtigheden_in_stadion_van_Paramari,_Bestanddeelnr_928-3015.jpg"}
+];
+
+// ===== Kijkvragen bij onze eigen filmpjes (map film/): één filmpje per tijdvak, met twee à drie vragen per filmpje =====
+// Velden: tv, bestand (film/<naam>.mp4), duur (seconden), vragen: 'vraag|goed|fout|fout|fout|seconde|uitleg'.
+// Alleen eigen filmpjes (geen YouTube of Schooltv: die volgen kinderen). Leeg = nog geen filmpjes: dan geen kijkvragen.
+const FILMS = [];
+
+// ===== Kijken naar plaatjes (domein Bronnen, sub 'beeld') =====
+// Bij geschiedenis hoort kijken: wie staat op dit schilderij, wat zie je, uit welk tijdvak komt het? De plaatjes staan in
+// BEELDEN (g4-beeld-data.js): alleen publiek domein of CC0, op onze eigen site (map beeld/), met bron en licentie.
+// Op elk niveau komen de plaatjes uit de tijdvakken die de leerling al gehad heeft; die van de eigen focus vaker.
+// De alt-tekst verklapt het antwoord niet: een schermlezer leest "Afbeelding bij de vraag".
+const BEELD_SOORT = {persoon:'Wie zie je op dit schilderij?', plek:'Wat zie je op deze afbeelding?', voorwerp:'Wat zie je op deze afbeelding?', gebeurtenis:'Wat zie je op deze afbeelding?'};
+const beeldFig = b => `<img class="beeldvraag" src="beeld/${b.id}.jpg" width="${b.w}" height="${b.h}" alt="Afbeelding bij de vraag" loading="lazy" decoding="async">`;
+const beeldBron = b => `<span class="zacht klein">Afbeelding: ${b.maker?b.maker+', ':''}${b.bron} (${b.licentie}).</span>`;
+const beeldTot = n => Math.max(tvTot(n),3);   // groep 5 kent vanaf het begin ook Romeinen, monniken en ridders
+const beeldenVoor = n => { const tot=beeldTot(n), f=FOCUS[n]; const l=BEELDEN.filter(b=>b.tv<=tot);
+  return l.concat(l.filter(b=>f.includes(b.tv)), l.filter(b=>f.includes(b.tv))) };   // eigen tijdvakken drie keer zo vaak
+
+for(let n=1;n<=12;n++){
+  if(!BEELDEN.some(b=>b.tv<=beeldTot(n))) continue;
+  MC({id:`R${n}.beeld`,niv:n,dom:'R',sub:'beeld',naam:'Kijken naar plaatjes uit het verleden',open:true,beeld:true,
+    uitleg:'Een schilderij, foto of voorwerp is ook een bron. Kijk goed: wie of wat zie je, welke kleding, gebouwen of spullen? Daaraan herken je uit welk tijdvak het komt.',
+    maak:r=>{ const pool=beeldenVoor(n), b=r.pick(pool);
+      const soortgenoten=BEELDEN.filter(x=>x.id!==b.id&&x.soort===b.soort&&x.tv<=Math.max(beeldTot(n),b.tv+2));
+      const anders=BEELDEN.filter(x=>x.id!==b.id&&x.soort!=='persoon'&&b.soort!=='persoon'&&x.tv<=Math.max(beeldTot(n),b.tv+2));
+      const uitleg=`${b.uitleg} ${beeldBron(b)}`;
+      // jonge leerlingen (niveau 1-2) alleen 'wie of wat'; daarna ook 'uit welk tijdvak'
+      const tijdvakVraag = n>=2 && r.f()<.35;
+      if(tijdvakVraag){ const ander=buren(b.tv,beeldTot(n)).slice(0,5);
+        return {fig:beeldFig(b),vraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?`,goed:tvNaam(b.tv),fout:ander.map(x=>tvNaam(x.nr)),
+          openVraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?${TYP_TV}`,open:TV(b.tv).naam,alt:tvAlt(b.tv),uitleg} }
+      const fout=(b.soort==='persoon'?soortgenoten:soortgenoten.concat(anders)).map(x=>x.wat);
+      return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),
+        openVraag:b.soort==='persoon'?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
+        open:b.soort==='persoon'?b.naam:null,alt:b.alt||[],uitleg,b} },
+    // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
+    tweeMaak:(r,v)=>{ const b=v.b; if(!b) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
+      const zelfde=BEELDEN.filter(x=>x.id!==b.id&&(b.soort==='persoon')===(x.soort==='persoon')).map(x=>Cap(x.wat));
+      return {intro:`<div class="figuur">${beeldFig(b)}</div>Bekijk de afbeelding en beantwoord twee vragen.`,uitleg:v.uitleg,
+        delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),fout:zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),fout:ander.map(x=>tvNaam(x.nr))}]} },
+    fig:v=>v.fig });
+}
+
+// ===== Kijkvragen bij een filmpje (sub 'film'): ongeveer één op de zes vragen bij slim oefenen =====
+const filmFig = f => `<video class="filmvraag" src="film/${f.bestand}" controls playsinline preload="metadata" width="640" height="360"></video>`;
+const FILMV = FILMS.flatMap(f=>f.vragen.map(x=>{ const d=x.split('|'); return {f,vraag:d[0],goed:d[1],fout:d.slice(2,5),sec:+d[5]||0,uitleg:d[6]||''} }));
+for(let n=1;n<=12;n++){
+  const pool=FILMV.filter(x=>x.f.tv<=tvTot(n)); if(!pool.length) continue;
+  MC({id:`R${n}.film`,niv:n,dom:'R',sub:'film',naam:'Kijken en luisteren: een filmpje over het verleden',oefen:true,film:true,
+    uitleg:'Kijk eerst het hele filmpje. Lees dan de vraag en kijk zo nodig het stukje nog een keer.',
+    maak:r=>{ const f=FILMS.filter(x=>x.tv<=tvTot(n)), foc=f.filter(x=>FOCUS[n].includes(x.tv)); const kies=r.pick(foc.length&&r.f()<.6?foc:f);
+      const q=r.pick(FILMV.filter(x=>x.f===kies));
+      return {fig:filmFig(kies),vraag:`Bekijk het filmpje. ${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:`${q.uitleg} <span class="zacht klein">Je ziet het rond seconde ${q.sec} in het filmpje.</span>`} },
+    fig:v=>v.fig });
 }
 
 // ===== Mijn regio: de regiocanons van canonvannederland.nl =====
@@ -55661,6 +55762,8 @@ const THUISTIP = {
   inhoud:['Bekijk samen een oude foto of brief: wat zie je precies, voordat je gaat uitleggen?','Vraag bij een bron: wat staat er letterlijk, en wat denk je erbij?'],
   maker:['Vraag bij een reclame of filmpje: wie heeft dit gemaakt en wat wil die maker dat jij denkt?','Vergelijk een foto van vroeger met een schilderij: wie maakte het en waarom?'],
   betrouwbaar:['Vergelijk samen twee berichten over hetzelfde nieuws. Waar zijn ze het over eens?','Vraag: was de maker erbij, en had die een reden om te overdrijven?'],
+  beeld:['Bekijk samen een oud schilderij of een oude foto (in een museum, boek of op internet). Vraag: wat zie je, en uit welke tijd komt het?','Laat uw kind uitleggen waaraan het de tijd herkent: kleding, gebouwen, vervoer of spullen.'],
+  film:['Kijk samen een kort filmpje over het verleden en vraag daarna: wat is je het meest bijgebleven?','Laat uw kind in eigen woorden vertellen wat er in het filmpje gebeurde, in de goede volgorde.'],
   oorzaak:['Vraag bij een gebeurtenis in het nieuws: waardoor kwam dit, en wat zijn de gevolgen?','Zoek samen meer dan één oorzaak: bijna niets in de geschiedenis heeft maar één reden.'],
   verandering:['Vergelijk samen jullie straat of woonplaats met een oude foto: wat is veranderd, wat is gebleven?','Praat over iets wat al heel lang hetzelfde is, zoals een feestdag of een gebouw.'],
   nu:['Zoek samen straatnamen in jullie buurt die naar het verleden verwijzen.','Vraag bij een feestdag of monument: waar komt dit vandaan?'],
@@ -55684,6 +55787,8 @@ const NIET_DOEN = {
   inhoud:'Vertel niet meteen wat de bron betekent; laat eerst goed kijken.',
   maker:'Neem een bron niet zomaar aan als waarheid; vraag altijd wie de maker was.',
   betrouwbaar:'Zeg niet dat een bron "fout" is; vraag of hij betrouwbaar en bruikbaar is voor deze vraag.',
+  beeld:'Noem het antwoord niet meteen; vraag eerst wat uw kind zelf op het plaatje ziet.',
+  film:'Zet het filmpje niet stil om het antwoord voor te zeggen; laat uw kind het stukje zelf nog eens kijken.',
   oorzaak:'Verwar niet "eerder gebeurd" met "de oorzaak"; vraag of het echt iets veroorzaakte.',
   verandering:'Kijk niet alleen naar wat veranderde; wat hetzelfde bleef is ook belangrijk.',
   nu:'Leg niet alles zelf uit; laat uw kind eerst bedenken waarom iets er nog is.',

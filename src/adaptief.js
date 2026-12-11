@@ -158,6 +158,11 @@ function volgende(ctx){
     const opties=(LD[laatste[0]].verwar||[]).filter(id=>LD[id]&&LD[id].niv<=niv);
     if(opties.length) return itemVoor(opties[Math.floor(Math.random()*opties.length)]);
   }
+  // 2b. plaatjesregel (geschiedenis): bij slim oefenen is minstens één op de drie vragen een vraag met een afbeelding
+  if(ctx.modus==='slim'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen'){ const f=SES.figs||[];
+    const film=LD['R'+niv+'.film'], vs=SES.films||[];   // en ongeveer één op de zes een kijkvraag bij een eigen filmpje
+    if(film&&vs.length>=5&&!vs.slice(-5).some(Boolean)) return itemVoor(film.id);
+    if(f.length>=2&&!f.slice(-2).some(Boolean)){ const b=LD['R'+niv+'.beeld']; if(b) return itemVoor(b.id) } }
   // 3. domein kiezen (slim: zwakste domein krijgt voorrang) en daarbinnen het zwakste leerdoel
   let doms=ctx.dom?[ctx.dom]:DOMEINEN.map(d=>d.id);
   if(doms.length>1){
@@ -181,7 +186,7 @@ function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0
     const ld=LD[id]; let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
     if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>TIKVORMEN.includes(v));
     for(const vorm of shuffle(vs)){ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break } } }
-  if(h){ h.push(it.vorm); if(h.length>10) h.shift() }
+  if(h){ h.push(it.vorm); if(h.length>10) h.shift(); const f=SES.figs=SES.figs||[]; f.push(!!it.fig); if(f.length>10) f.shift(); const g=SES.films=SES.films||[]; g.push(/<video/.test(it.fig||'')); if(g.length>10) g.shift() }
   return it }
 
 // ---------- niveau omlaag ----------

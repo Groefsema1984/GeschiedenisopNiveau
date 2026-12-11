@@ -1,0 +1,49 @@
+// ===== Kijken naar plaatjes (domein Bronnen, sub 'beeld') =====
+// Bij geschiedenis hoort kijken: wie staat op dit schilderij, wat zie je, uit welk tijdvak komt het? De plaatjes staan in
+// BEELDEN (g4-beeld-data.js): alleen publiek domein of CC0, op onze eigen site (map beeld/), met bron en licentie.
+// Op elk niveau komen de plaatjes uit de tijdvakken die de leerling al gehad heeft; die van de eigen focus vaker.
+// De alt-tekst verklapt het antwoord niet: een schermlezer leest "Afbeelding bij de vraag".
+const BEELD_SOORT = {persoon:'Wie zie je op dit schilderij?', plek:'Wat zie je op deze afbeelding?', voorwerp:'Wat zie je op deze afbeelding?', gebeurtenis:'Wat zie je op deze afbeelding?'};
+const beeldFig = b => `<img class="beeldvraag" src="beeld/${b.id}.jpg" width="${b.w}" height="${b.h}" alt="Afbeelding bij de vraag" loading="lazy" decoding="async">`;
+const beeldBron = b => `<span class="zacht klein">Afbeelding: ${b.maker?b.maker+', ':''}${b.bron} (${b.licentie}).</span>`;
+const beeldTot = n => Math.max(tvTot(n),3);   // groep 5 kent vanaf het begin ook Romeinen, monniken en ridders
+const beeldenVoor = n => { const tot=beeldTot(n), f=FOCUS[n]; const l=BEELDEN.filter(b=>b.tv<=tot);
+  return l.concat(l.filter(b=>f.includes(b.tv)), l.filter(b=>f.includes(b.tv))) };   // eigen tijdvakken drie keer zo vaak
+
+for(let n=1;n<=12;n++){
+  if(!BEELDEN.some(b=>b.tv<=beeldTot(n))) continue;
+  MC({id:`R${n}.beeld`,niv:n,dom:'R',sub:'beeld',naam:'Kijken naar plaatjes uit het verleden',open:true,beeld:true,
+    uitleg:'Een schilderij, foto of voorwerp is ook een bron. Kijk goed: wie of wat zie je, welke kleding, gebouwen of spullen? Daaraan herken je uit welk tijdvak het komt.',
+    maak:r=>{ const pool=beeldenVoor(n), b=r.pick(pool);
+      const soortgenoten=BEELDEN.filter(x=>x.id!==b.id&&x.soort===b.soort&&x.tv<=Math.max(beeldTot(n),b.tv+2));
+      const anders=BEELDEN.filter(x=>x.id!==b.id&&x.soort!=='persoon'&&b.soort!=='persoon'&&x.tv<=Math.max(beeldTot(n),b.tv+2));
+      const uitleg=`${b.uitleg} ${beeldBron(b)}`;
+      // jonge leerlingen (niveau 1-2) alleen 'wie of wat'; daarna ook 'uit welk tijdvak'
+      const tijdvakVraag = n>=2 && r.f()<.35;
+      if(tijdvakVraag){ const ander=buren(b.tv,beeldTot(n)).slice(0,5);
+        return {fig:beeldFig(b),vraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?`,goed:tvNaam(b.tv),fout:ander.map(x=>tvNaam(x.nr)),
+          openVraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?${TYP_TV}`,open:TV(b.tv).naam,alt:tvAlt(b.tv),uitleg} }
+      const fout=(b.soort==='persoon'?soortgenoten:soortgenoten.concat(anders)).map(x=>x.wat);
+      return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),
+        openVraag:b.soort==='persoon'?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
+        open:b.soort==='persoon'?b.naam:null,alt:b.alt||[],uitleg,b} },
+    // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
+    tweeMaak:(r,v)=>{ const b=v.b; if(!b) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
+      const zelfde=BEELDEN.filter(x=>x.id!==b.id&&(b.soort==='persoon')===(x.soort==='persoon')).map(x=>Cap(x.wat));
+      return {intro:`<div class="figuur">${beeldFig(b)}</div>Bekijk de afbeelding en beantwoord twee vragen.`,uitleg:v.uitleg,
+        delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),fout:zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),fout:ander.map(x=>tvNaam(x.nr))}]} },
+    fig:v=>v.fig });
+}
+
+// ===== Kijkvragen bij een filmpje (sub 'film'): ongeveer één op de zes vragen bij slim oefenen =====
+const filmFig = f => `<video class="filmvraag" src="film/${f.bestand}" controls playsinline preload="metadata" width="640" height="360"></video>`;
+const FILMV = FILMS.flatMap(f=>f.vragen.map(x=>{ const d=x.split('|'); return {f,vraag:d[0],goed:d[1],fout:d.slice(2,5),sec:+d[5]||0,uitleg:d[6]||''} }));
+for(let n=1;n<=12;n++){
+  const pool=FILMV.filter(x=>x.f.tv<=tvTot(n)); if(!pool.length) continue;
+  MC({id:`R${n}.film`,niv:n,dom:'R',sub:'film',naam:'Kijken en luisteren: een filmpje over het verleden',oefen:true,film:true,
+    uitleg:'Kijk eerst het hele filmpje. Lees dan de vraag en kijk zo nodig het stukje nog een keer.',
+    maak:r=>{ const f=FILMS.filter(x=>x.tv<=tvTot(n)), foc=f.filter(x=>FOCUS[n].includes(x.tv)); const kies=r.pick(foc.length&&r.f()<.6?foc:f);
+      const q=r.pick(FILMV.filter(x=>x.f===kies));
+      return {fig:filmFig(kies),vraag:`Bekijk het filmpje. ${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:`${q.uitleg} <span class="zacht klein">Je ziet het rond seconde ${q.sec} in het filmpje.</span>`} },
+    fig:v=>v.fig });
+}
