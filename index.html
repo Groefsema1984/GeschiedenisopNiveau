@@ -1,10 +1,11 @@
 <!doctype html>
 <!-- Geschiedenis op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE. -->
-<html lang="nl" data-vak="geschiedenis">
+<html lang="nl" data-vak="geschiedenis" data-thema="licht">
 <head>
 <meta name="author" content="Op Niveau">
 <meta name="copyright" content="© 2026 Op Niveau. Alle rechten voorbehouden.">
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <!-- Beveiligingsregel: scripts alleen van de eigen site (inline nodig voor de knoppen), verbinding alleen met de eigen servers -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://pgdnappzbdlukhtjpkhk.supabase.co https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https://images.unsplash.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -475,7 +476,6 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 .brontab th{font-size:.85em;color:#666;font-weight:600;background:#faf9f7}
 .bronvoet{font-size:.88em;color:#555}
 .bronvoet .actie{background:#F08A09;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700}
-@media (prefers-color-scheme:dark){.bron{background:transparent}}
 /* Taalflits */
 .fitbalk{height:8px;background:#e9e6e0;border-radius:6px;overflow:hidden;margin:6px 0 18px}
 .fitbalk i{display:block;height:100%;background:#F08A09;width:100%;transition:width .25s linear}
@@ -989,7 +989,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.c8ad500f73.js"></script>
+<script src="app.d9cff14b4a.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
