@@ -614,6 +614,7 @@ MORFOLOGIK_RULE_NL_NL | Coendersborg | In 1668 kocht Ludolph Coenders, raadsheer
 MORFOLOGIK_RULE_NL_NL | Coendersborg | Opvallende verkaveling bij de Coendersborg
 MORFOLOGIK_RULE_NL_NL | Coevern | Over welk venster uit de Canon van Coevorden gaat dit? Coevorden heet in het Drents Coevern.
 MORFOLOGIK_RULE_NL_NL | Coevern | Rond 1600 ontstond het Nederlands als standaardtaal, met ook woorden uit streektalen. Het Drents hoort bij het Nedersaksisch, net als het Gronings en streektale
+MORFOLOGIK_RULE_NL_NL | Collse | Eindhoven ontstond waar de Gender in de Dommel stroomt. De Dommel was voor de eerste bewoners een bron van drinkwater. Mensen wasten er zichzelf en hun spullen 
 MORFOLOGIK_RULE_NL_NL | Colyn | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw, gemaakt
 MORFOLOGIK_RULE_NL_NL | Commandementsgebouw | In 1780 kwam het plan om bij Den Helder een haven aan te leggen. In 1782 kwam er in het Nieuwe Diep een oorlogshaven. Napoleon liet ingenieur Jan Blanken er van
 MORFOLOGIK_RULE_NL_NL | Commanderie | De Commanderie van Sint-Jan
@@ -789,6 +790,7 @@ MORFOLOGIK_RULE_NL_NL | Ekelenberg | Graven op de Ekelenberg.
 MORFOLOGIK_RULE_NL_NL | Ekelenberg | In 1898 waren arbeiders op de Ekelenberg bezig de grond klaar te maken voor een bos. Ze vonden in een grafheuvel een urn, een pot met de as van een overledene. 
 MORFOLOGIK_RULE_NL_NL | Ekelenberg | Lange tijd liepen er schapen op de heide. Hun mest werd met heideplaggen gemengd om de akkers vruchtbaar te houden. Aan het eind van de negentiende eeuw kwam ku
 MORFOLOGIK_RULE_NL_NL | Ekelenberg | Over welk venster uit de Canon van Zuidwolde gaat dit? In 1898 vonden arbeiders een urn op de Ekelenberg.
+MORFOLOGIK_RULE_NL_NL | Eliasterrein | De industriële revolutie begon met machines die werkten op stoom. In Eindhoven kwam dat pas na 1850 echt op gang. Rond 1858 ontstonden er fabrieken dicht bij he
 MORFOLOGIK_RULE_NL_NL | Elisabethsdorp | Nederland deed niet mee aan de Eerste Wereldoorlog, maar merkte de oorlog wel. In het najaar van 1914 vluchtten ongeveer een miljoen Belgen naar Nederland, voor
 MORFOLOGIK_RULE_NL_NL | Elsijn | Drie zinnen over het venster Elsijn kumm' ries gauw van 't Faarken. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Elsijn | Elsijn kumm' ries gauw van 't Faarken
@@ -858,6 +860,7 @@ MORFOLOGIK_RULE_NL_NL | Faarken | Elsijn kumm' ries gauw van 't Faarken
 MORFOLOGIK_RULE_NL_NL | Faarken | Land van Vollenhove: Elsijn kumm' ries gauw van 't Faarken
 MORFOLOGIK_RULE_NL_NL | Falieberg | In Zuidwolde wordt Zuidwest-Drents gesproken, een streektaal die bij het Nedersaksisch hoort. Een kenmerk is de e aan het begin van een voltooid deelwoord: in p
 MORFOLOGIK_RULE_NL_NL | Falieberg | Lange tijd liepen er schapen op de heide. Hun mest werd met heideplaggen gemengd om de akkers vruchtbaar te houden. Aan het eind van de negentiende eeuw kwam ku
+MORFOLOGIK_RULE_NL_NL | Fazantlaan | Rond 1900 bloeide het katholieke leven in Eindhoven, met nieuwe kerken, kloosters en scholen. Door de groei van Philips kwamen er veel nieuwkomers, vaak met een
 MORFOLOGIK_RULE_NL_NL | Fectio | De Rijn was de grens van het Romeinse Rijk, de limes. Langs de rivier lagen forten, verbonden door een weg met wachttorens. De weg was stevig gebouwd, met zand 
 MORFOLOGIK_RULE_NL_NL | Fectio | In Vechten stond het fort Fectio.
 MORFOLOGIK_RULE_NL_NL | Feggelen | De Diemer IJsclub uit 1887 is waarschijnlijk de oudste sportvereniging van Diemen. In 1931 werd een voetbal- en atletiekvereniging opgericht, nu SV Diemen. Diem
@@ -1041,6 +1044,7 @@ MORFOLOGIK_RULE_NL_NL | Genneperhuis | Norbertus werd rond 1082 geboren in het G
 MORFOLOGIK_RULE_NL_NL | Genneperhuis | Over welk venster uit de Canon van Gennep gaat dit? De burcht heette het Genneperhuis.
 MORFOLOGIK_RULE_NL_NL | Genneperhuis | Over welk venster uit de Canon van Gennep gaat dit? Hij werd geboren in het Genneperhuis.
 MORFOLOGIK_RULE_NL_NL | Genneperhuis | Rond 1020 wordt de burcht het Genneperhuis al genoemd. Vanaf ongeveer 1120 noemde een familie zich de heren van Gennep. In 1356 maakte keizer Karel IV Gennep ee
+MORFOLOGIK_RULE_NL_NL | Gennepermolen | Eindhoven ontstond waar de Gender in de Dommel stroomt. De Dommel was voor de eerste bewoners een bron van drinkwater. Mensen wasten er zichzelf en hun spullen 
 MORFOLOGIK_RULE_NL_NL | Gentsepoort | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
 MORFOLOGIK_RULE_NL_NL | Gerbrandus | Ameland was lange tijd een vrije heerlijkheid: het eiland viel niet onder Friesland, maar had een eigen heer. Eeuwenlang was dat de familie Cammingha, die in Ba
 MORFOLOGIK_RULE_NL_NL | Gertrudiskapel | Canon van de stad Utrecht: Gertrudiskapel
@@ -1170,6 +1174,10 @@ MORFOLOGIK_RULE_NL_NL | Haeze | De Grote of Andreaskerk in Hattem is heel oud en
 MORFOLOGIK_RULE_NL_NL | Haeze | Drie zinnen over het venster Bernardus die Haeze en de nieuwe leer in Hattem. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Haeze | In de zestiende eeuw kregen de ideeën van Luther en Calvijn ook in Hattem steeds meer aanhang, vooral onder geestelijken. Pastoor Die Haeze werd in 1539 door de
 MORFOLOGIK_RULE_NL_NL | Haeze | Over welk venster uit de Canon van Hattem gaat dit? Die Haeze werd een tijd verbannen.
+MORFOLOGIK_RULE_NL_NL | Haghe | Canon van Eindhoven: Het klooster, Ten Haghe
+MORFOLOGIK_RULE_NL_NL | Haghe | Drie zinnen over het venster Het klooster, Ten Haghe. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Haghe | Het klooster Mariënhage, ook Ten Haghe genoemd, is een van de oudste gebouwen van Eindhoven. Het werd in 1420 gesticht. Op deze plek woonden eerder de heren van
+MORFOLOGIK_RULE_NL_NL | Haghe | Het klooster, Ten Haghe
 MORFOLOGIK_RULE_NL_NL | Hairlem | Canon van Haarlem: Haerlem of Hairlem, of deftig Harlemum
 MORFOLOGIK_RULE_NL_NL | Hairlem | Drie zinnen over het venster Haerlem of Hairlem, of deftig Harlemum. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Hairlem | Haerlem of Hairlem, of deftig Harlemum
@@ -1758,6 +1766,7 @@ MORFOLOGIK_RULE_NL_NL | Manpad | Amsterdamse kooplieden kochten langs de Herenwe
 MORFOLOGIK_RULE_NL_NL | Manpad | De Hartekamp en Huis te Manpad bestaan nog.
 MORFOLOGIK_RULE_NL_NL | Marcnesse | In de middeleeuwen heette het oude Flevomeer Almere. Door overstromingen kwam het via de Waddeneilanden in verbinding met de Noordzee. Het water werd zout en he
 MORFOLOGIK_RULE_NL_NL | Mariëngaarde | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
+MORFOLOGIK_RULE_NL_NL | Mariënhage | Het klooster Mariënhage, ook Ten Haghe genoemd, is een van de oudste gebouwen van Eindhoven. Het werd in 1420 gesticht. Op deze plek woonden eerder de heren van
 MORFOLOGIK_RULE_NL_NL | Mariënthal | Pastoor Kersten schreef over arme meisjes in Groesbeek die bezems verkochten en geen onderwijs kregen. Daarom stuurden de Zusters van Liefde uit Tilburg zusters
 MORFOLOGIK_RULE_NL_NL | Mariënwaerdt | Canon van West Betuwe: Heerlijkheid Mariënwaerdt
 MORFOLOGIK_RULE_NL_NL | Mariënwaerdt | Drie zinnen over het venster Heerlijkheid Mariënwaerdt. Eén zin klopt niet.
@@ -2367,6 +2376,7 @@ MORFOLOGIK_RULE_NL_NL | Pniëlkerk | De eerste nieuwkomers in Huizen waren Moluk
 MORFOLOGIK_RULE_NL_NL | Pniëlkerk | In de tijd van de verzuiling was Nederland verdeeld in vier groepen: katholieken, protestanten, socialisten en liberalen. Elke groep had eigen scholen, kranten 
 MORFOLOGIK_RULE_NL_NL | Pompenbuurten | Canon van Doetinchem: Pompenbuurten
 MORFOLOGIK_RULE_NL_NL | Pompenbuurten | Drie zinnen over het venster Pompenbuurten. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Ponti | Hoe zag Ponti een goed warenhuis?
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Ik kwam uit een Portugees-joodse familie in Amsterdam.
 MORFOLOGIK_RULE_NL_NL | Portugees-joodse | Wie of wat ben ik? Typ de naam. Ik kwam uit een Portugees-joodse familie in Amsterdam.
 MORFOLOGIK_RULE_NL_NL | Potstalmethode | Canon van Ermelo: Potstalmethode
@@ -2409,6 +2419,8 @@ MORFOLOGIK_RULE_NL_NL | Radbod | Na het vertrek van de Romeinen woonden Franken 
 MORFOLOGIK_RULE_NL_NL | Radbod | Rond 690 versloegen de Franken de Friese koning Radbod.
 MORFOLOGIK_RULE_NL_NL | Radbod | Willibrord werd in 658 in Northumbria in Engeland geboren en groeide op in een klooster. In 690 kwam hij naar het land van de Franken en de Friezen om het chris
 MORFOLOGIK_RULE_NL_NL | Rauwenhof | Na de oorlog bleef Tiel groeien. In 1954 had de stad 15.000 inwoners, in 1976 al 25.000. Er kwamen nieuwe wijken zoals Tiel-West, De Hennepe, de Kloosterbuurt e
+MORFOLOGIK_RULE_NL_NL | Ravensdonck | Op de plek staat nu Huis Ravensdonck.
+MORFOLOGIK_RULE_NL_NL | Ravensdonck | Tussen 1413 en 1420 werd in Eindhoven een kasteel gebouwd. Het verving een ouder kasteel dat iets verderop stond. In 1486 werd de stad veroverd, geplunderd en i
 MORFOLOGIK_RULE_NL_NL | Ravesteyn | In 1946 gebruikte de kerk van Buurmalsen het huis Klein Ravenstein aan de Lingedijk als rusthuis voor dertig ouderen. Het huis was in 1850 gebouwd. In 1963 verh
 MORFOLOGIK_RULE_NL_NL | Redichem | Al in de tiende eeuw stonden er boerderijen bij Redichem, in de buurt van het huidige landgoed De Bol. Na het jaar 1000 begonnen boeren de natte wildernis te on
 MORFOLOGIK_RULE_NL_NL | Redichem | Over welk venster uit de Canon van Culemborg gaat dit? Al in de tiende eeuw stonden er boerderijen bij Redichem.
@@ -2639,6 +2651,7 @@ MORFOLOGIK_RULE_NL_NL | Scorel | De Zijpe, ongeveer 6600 hectare, werd de groots
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | De server is ouder dan de app. Plak de nieuwe server/Code.gs in Apps Script en kies Implementeren › Implementaties beheren › bewerken › Nieuwe versie. Zet daarn
 MORFOLOGIK_RULE_NL_NL | Scripteigenschappen | Vul in Apps Script bij Projectinstellingen › Scripteigenschappen ELEVENLABS_KEY en ELEVENLABS_VOICE in en implementeer opnieuw.
 MORFOLOGIK_RULE_NL_NL | Scroll | Scroll omlaag en kies Zet op beginscherm 3.
+MORFOLOGIK_RULE_NL_NL | Seaport | Over welk venster uit de Canon van Eindhoven gaat dit? De naam lijkt op Airport en Seaport.
 MORFOLOGIK_RULE_NL_NL | Seeratt | Eeuwenlang troffen stormvloeden het Oldambt. Er vielen vaak slachtoffers en het herstel van de dijken duurde soms jaren. De Sint-Maartensvloed van 1686 was de z
 MORFOLOGIK_RULE_NL_NL | Seeratt | Op Kerstavond 1717 trof een zware stormvloed het hele Noordzeegebied. De dijken bezweken. In Groningen verdronken 2276 mensen en meer dan 30.000 dieren. Mensen 
 MORFOLOGIK_RULE_NL_NL | Seeratt | Rond Kerstmis 1717 brak een zware stormvloed de dijken langs de Waddenkust door. Het water kwam tot aan de stad Groningen. Meer dan 2100 mensen verdronken, onge
@@ -2676,6 +2689,10 @@ MORFOLOGIK_RULE_NL_NL | Sigismund | Een havezate was een groot herenhuis van een
 MORFOLOGIK_RULE_NL_NL | Signac | In de 19e eeuw ontdekten toeristen Waterland. Eerst Broek in Waterland, waar zelfs keizer Napoleon kwam kijken. Rond 1900 werden Marken en Volendam populair van
 MORFOLOGIK_RULE_NL_NL | Simonsdochter | Toen Holland in opstand kwam tegen koning Filips II, belegerden de Spanjaarden Haarlem van december 1572 tot juli 1573. De stad gaf zich uiteindelijk over door 
 MORFOLOGIK_RULE_NL_NL | Sindicho | Op 27 mei 1040 werd een oorkonde geschreven: een officieel stuk waarin de Duitse koning een grote hoeve met veel grond schonk aan Sindicho, een bosopzichter. In
+MORFOLOGIK_RULE_NL_NL | Sinterklaasbombardement | Het Sinterklaasbombardement (1942).
+MORFOLOGIK_RULE_NL_NL | Sinterklaasbombardement | Het Sinterklaasbombardement (1942). Typ de naam of het nummer van het tijdvak.
+MORFOLOGIK_RULE_NL_NL | Sinterklaasbombardement | Het Sinterklaasbombardement.
+MORFOLOGIK_RULE_NL_NL | Sinterklaasbombardement | In de oorlog moest Philips ook spullen maken voor de Duitsers, zoals radiobuizen. Op 6 december 1942 viel de Britse luchtmacht de Philipsfabrieken aan. Ruim neg
 MORFOLOGIK_RULE_NL_NL | Sionsheuvel | In Groesbeek kwamen er in de loop van de twintigste eeuw meer kerken bij, zoals een kerk op Sionsheuvel uit 1968. Maar steeds minder mensen gingen naar de kerk.
 MORFOLOGIK_RULE_NL_NL | Skanör | De Hanze was een verbond van kooplieden en steden rond de Noordzee en de Oostzee. Harderwijk was al voor 1280 lid. In 1316 kreeg de stad van de Deense koning ee
 MORFOLOGIK_RULE_NL_NL | Slavernijverzet | Canon van Curaçao: Slavernijverzet
@@ -3948,6 +3965,8 @@ MORFOLOGIK_RULE_NL_NL | ug | -ig klinkt als /ug/ (aardig), -lijk klinkt als /luk
 MORFOLOGIK_RULE_NL_NL | uitlegopgave | De denkfouten die vandaag het vaakst voorkwamen. Bespreek de bovenste klassikaal: zet een uitlegopgave op het bord, laat leerlingen eerst zelf antwoorden en too
 MORFOLOGIK_RULE_NL_NL | umme | Net als in andere streken verdwijnt het Groesbeekse dialect langzaam. Het woordje umme is er typisch voor. Om het dialect te bewaren kwam in 1982 een langspeelp
 MORFOLOGIK_RULE_NL_NL | uu | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
+MORFOLOGIK_RULE_NL_NL | variomatic | De DAF 600 had een variomatic.
+MORFOLOGIK_RULE_NL_NL | variomatic | Hub van Doorne werd in 1900 geboren in het Limburgse dorp America. Hij werd smid en begon in 1928 een eigen bedrijf in Eindhoven, samen met zijn broer Wim. Phil
 MORFOLOGIK_RULE_NL_NL | veetentoonstelling | In 1597 werd de Zijpe definitief ingedijkt. In 1947 vierde men het 350-jarig bestaan met vier feestdagen in Schagerbrug, met een veemarkt, een kermis en vuurwer
 MORFOLOGIK_RULE_NL_NL | verpondingscohier | Na de oorlog was Ruurlo verarmd. Rond 1645 werd in een verpondingscohier opgeschreven wat iedereen bezat. Zo kon de belasting worden bepaald. In 1641 maakte lan
 MORFOLOGIK_RULE_NL_NL | verzetsgevangenen | In het najaar van 1944 kwam de oorlog naar Limburg. Ongeveer 300 inwoners van het dorp Velden moesten vluchten. Ze werden ondergebracht in Leek en andere dorpen
