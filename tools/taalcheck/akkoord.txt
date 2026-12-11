@@ -111,8 +111,10 @@ IN_DE_BAN_VAN | In de ban van | Verhaal tussen Maas en Waal: In de ban van de ri
 IN_DE_RIJ | stonden werklozen in de rij voor | In de jaren dertig stonden werklozen in de rij voor steun.
 JAREN_APO_80 | jaren '60 | Sociaal-culturele veranderingen en toenemende pluriformiteit vanaf de jaren '60
 JAREN_APO_80 | jaren '60 | Sociaal-culturele veranderingen en toenemende pluriformiteit vanaf de jaren '60.
+KERSTMAN | god | Hercules Magusanus was de belangrijkste god van de Bataven. De Romeinen vereerden de Griekse held Herakles onder de naam Hercules: een held met enorme kracht. D
 KERSTMAN | god | Naar welke god is donderdag genoemd?
 KERSTMAN | god | Naar welke god is het Solse Gat misschien genoemd?
+KERSTMAN | god | Waarom zouden de Bataven hun god met een Romeinse held verbinden?
 KOGEL_KERK | kogel is door de kerk | Gebruik af en toe een uitdrukking ("de kogel is door de kerk") en vraag wat die betekent.
 KOMMA_MAAR | Heijen maar | Heijen wordt voor het eerst genoemd in 1271. Lange tijd waren de heren van Heijen maar half heer: ze moesten de macht delen. Daarom heette Heijen een halve heer
 KOMMA_MAAR | dachten maar | In 1951 kwamen ongeveer twintig Molukse gezinnen naar Gennep. Veel vaders waren militair geweest in het KNIL, het Nederlandse leger in Indië. Ze dachten maar ko
@@ -133,6 +135,7 @@ MACHTE | motte | Over welk venster uit de Canon van Altena gaat dit? Het kasteel
 MACHTE | motte | Over welk venster uit de Canon van Coevorden gaat dit? Een motte is een kasteel op een opgeworpen heuvel.
 MACHTE | motte | Sinds de Tachtigjarige Oorlog zette Nederland bij gevaar land onder water: te diep om door te lopen, te ondiep om te varen. Zo ontstond de Hollandse Waterlinie.
 MACHTE | motte | Sittard kreeg in 1243 stadsrechten. In de veertiende eeuw kwam er een stadsmuur omheen en werd Sittard een vestingstad van het hertogdom Gulik. Eerder woonden h
+MACHTE | motte | Wat is een motte?
 MACHTE | proeve | Berent Wildrik (1754-1831) zat in het landsbestuur van de Bataafse Republiek. Hij werkte mee aan de eerste proeve van een grondwet. Hij erfde bezit in Ruurlo en
 MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -dam | Waarom eindigen veel plaatsnamen op -dam?
@@ -211,6 +214,9 @@ MORFOLOGIK_RULE_NL_NL | Aldengoor | Karel Lodewijk van Keverberg werd in 1768 ge
 MORFOLOGIK_RULE_NL_NL | Alendonk | Bij Alendonk vond men een grote nederzetting met grafvelden.
 MORFOLOGIK_RULE_NL_NL | Alendonk | Na de Romeinen woonden hier Franken. Hun koningen heetten de Merovingen. Uit die tijd zijn weinig geschreven bronnen, dus vondsten zijn belangrijk. In 1897 groe
 MORFOLOGIK_RULE_NL_NL | Alfger | Al in de vroege middeleeuwen lagen er dorpen op de zandruggen bij de Maas en de Dieze: Empel, Engelen, Orthen en Rosmalen. Rond 815 schonk een rijke man, Alfger
+MORFOLOGIK_RULE_NL_NL | Alfger | In 815 komt Rosmalen voor het eerst op schrift voor, in het Latijn als Rosmalla. Dat gebeurt in een oorkonde van het klooster Lorsch in Duitsland. De oorkonde w
+MORFOLOGIK_RULE_NL_NL | Alfger | Over welk venster uit de Canon van Rosmalen gaat dit? Ridder Alfger schonk een boerderij met varkens.
+MORFOLOGIK_RULE_NL_NL | Alfger | Volgens de oorkonde van 815 schonk ridder Alfger een boerderij met zes varkens in Rosmalen aan het klooster Lorsch. Over Alfger zelf is verder weinig bekend. In
 MORFOLOGIK_RULE_NL_NL | Alkmaarderhout | In 1954 werd in Nederland betaald voetbal toegestaan. Alkmaar ’54 speelde op 14 augustus 1954 de allereerste profwedstrijd van Nederland en won met 3-0 van Venl
 MORFOLOGIK_RULE_NL_NL | Alkmaarderhout | Naar welke dieren kun je kijken in de Alkmaarderhout?
 MORFOLOGIK_RULE_NL_NL | Alkmaarderhout | Welke dieren kun je in de Alkmaarderhout bekijken?
@@ -259,6 +265,9 @@ MORFOLOGIK_RULE_NL_NL | Andelius | De watergeuzen waren opstandelingen met schep
 MORFOLOGIK_RULE_NL_NL | Andelius | Dominee Andelius heet de hervormer van het Land van Heusden.
 MORFOLOGIK_RULE_NL_NL | Andruw | Curaçao heeft veel bekende sporters voortgebracht. Ergilio Hato was een beroemde voetbalkeeper. Zwemster Enith Brigitha won in 1976 twee bronzen medailles op de
 MORFOLOGIK_RULE_NL_NL | Angelen | Rond 50 voor Christus kwamen de legers van Julius Caesar tot aan de Rijn. In 47 na Christus maakte keizer Claudius de Rijn tot grens van het rijk: de limes. Het
+MORFOLOGIK_RULE_NL_NL | Annenborch | Canon van Rosmalen: Klooster Annenborch
+MORFOLOGIK_RULE_NL_NL | Annenborch | Drie zinnen over het venster Klooster Annenborch. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Annenborch | Klooster Annenborch
 MORFOLOGIK_RULE_NL_NL | Annenborch | Vanaf ongeveer 1577 wilde 's-Hertogenbosch geen soldaten binnen de eigen muren. Er kwam een kring van legerplaatsen in de dorpen rond de stad, die de stad op af
 MORFOLOGIK_RULE_NL_NL | Ansfried | Gravin Hildewaris, ook Hilsondis genoemd, woonde in Gilze en bezat veel land in de streek. Rond 990 bezocht ze met haar man, graaf Ansfried, haar bezittingen. Z
 MORFOLOGIK_RULE_NL_NL | Ansfried | Rond het jaar 1000 bezat Hilsondis een groot hof in Gilze, het middelpunt van veel land en boerderijen in de omgeving. In 992 schonk ze alles aan de abdij van T
@@ -337,6 +346,8 @@ MORFOLOGIK_RULE_NL_NL | Badhoeve | De Badhoeve trekt internationaal bekijks
 MORFOLOGIK_RULE_NL_NL | Badhoeve | Drie zinnen over het venster De Badhoeve trekt internationaal bekijks. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Badhoeve | Hoe heet het dorp dat rond De Badhoeve ontstond?
 MORFOLOGIK_RULE_NL_NL | Badhoeve | In 1854 kocht de Amsterdamse advocaat Jacob Paulus Amersfoordt ruim tweehonderd hectare in de nieuwe Haarlemmermeerpolder. Zijn boerderij kreeg de naam De Badho
+MORFOLOGIK_RULE_NL_NL | Baexen | Ridder Jan van Baexen
+MORFOLOGIK_RULE_NL_NL | Baexen | Volgens de oorkonde van 815 schonk ridder Alfger een boerderij met zes varkens in Rosmalen aan het klooster Lorsch. Over Alfger zelf is verder weinig bekend. In
 MORFOLOGIK_RULE_NL_NL | Bagijnenkerk | Rond 1290 stichtte Jan I van Cuijk een begijnhof aan de Hoofschestraat. Begijnen waren vrome vrouwen die samen leefden, maar geen kloostergeloften aflegden. Ze 
 MORFOLOGIK_RULE_NL_NL | Bakelnaren | Veel Bakelnaren waren tegen.
 MORFOLOGIK_RULE_NL_NL | Bakelnaren | Waarom waren veel Bakelnaren tegen?
@@ -938,6 +949,7 @@ MORFOLOGIK_RULE_NL_NL | Emmius | De universiteit van Groningen werd in 1614 opge
 MORFOLOGIK_RULE_NL_NL | Emmius | In 1614 richtten de Staten van Stad en Lande een universiteit op. Ze wilden goed opgeleide dominees, artsen en bestuurders. De eerste rector was Ubbo Emmius, ee
 MORFOLOGIK_RULE_NL_NL | Emmius | Mijn eerste rector was Ubbo Emmius.
 MORFOLOGIK_RULE_NL_NL | Emmius | Ubbo Emmius
+MORFOLOGIK_RULE_NL_NL | Empele | Empel heette toen Empele.
 MORFOLOGIK_RULE_NL_NL | Eneasroman | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij voor mensen in Maastricht de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor g
 MORFOLOGIK_RULE_NL_NL | Engelmundus | De kerk is genoemd naar Engelmundus.
 MORFOLOGIK_RULE_NL_NL | Engelmundus | Het wapen van Velsen toont het Lam Gods met een vaandel, een teken uit het vroege christendom. Willibrord en Engelmundus brachten volgens de overlevering het ge
@@ -2028,6 +2040,8 @@ MORFOLOGIK_RULE_NL_NL | Maas- | In 1906 erkende het stamboek voor koeien het Maa
 MORFOLOGIK_RULE_NL_NL | Maasbochten | Vanaf de jaren zeventig verzetten mensen zich tegen zware dijken, omdat huizen en natuur moesten verdwijnen. De hoogwaters van 1993 en 1995 waren een keerpunt: 
 MORFOLOGIK_RULE_NL_NL | Maasheggen | Rond 1960 bleek dat de boerderijen uit de jaren vijftig te klein waren. Er volgden grotere bedrijven die zich op één soort werk richtten. Het oosten van Maas en
 MORFOLOGIK_RULE_NL_NL | Magistra | In 1838 richtten een boekhandelaar, een horlogemaker en een koopman de dierentuin Artis op, in de Plantagebuurt. De naam komt uit het Latijn: Natura Artis Magis
+MORFOLOGIK_RULE_NL_NL | Magusanus | Hercules Magusanus
+MORFOLOGIK_RULE_NL_NL | Magusanus | Hercules Magusanus was de belangrijkste god van de Bataven. De Romeinen vereerden de Griekse held Herakles onder de naam Hercules: een held met enorme kracht. D
 MORFOLOGIK_RULE_NL_NL | Maior | Atlas Maior
 MORFOLOGIK_RULE_NL_NL | Maliebaanstation | In december 1843 reed de eerste trein van Amsterdam naar Utrecht. Daarna volgden lijnen naar Rotterdam, Den Bosch en Zwolle. Utrecht lag midden in het land en w
 MORFOLOGIK_RULE_NL_NL | Malorix | Aan het begin van onze jaartelling bouwden de Romeinen bij Velsen een fort aan het Oer-IJ: Castellum Flevum. De Friezen moesten belasting betalen in de vorm van
@@ -2218,7 +2232,11 @@ MORFOLOGIK_RULE_NL_NL | Murmellius | Hoe heet het bekende schoolboek van Murmell
 MORFOLOGIK_RULE_NL_NL | Murmellius | In 1513 kwam de geleerde Johannes Murmellius uit Münster naar Alkmaar om rector te worden van de Latijnse school. Hij was een humanist: hij vond dat leerlingen 
 MORFOLOGIK_RULE_NL_NL | Murmellius | Johannes Murmellius
 MORFOLOGIK_RULE_NL_NL | Murmellius | Waarom vertrok Murmellius in 1517?
+MORFOLOGIK_RULE_NL_NL | Máximakanaal | Canon van Rosmalen: Het Máximakanaal
 MORFOLOGIK_RULE_NL_NL | Máximakanaal | De oude Zuid-Willemsvaart liep dwars door Den Bosch, en grote schepen pasten er niet door. Daarom werd een nieuw kanaal aangelegd aan de oostkant van de stad: h
+MORFOLOGIK_RULE_NL_NL | Máximakanaal | Drie zinnen over het venster Het Máximakanaal. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Máximakanaal | Het Máximakanaal
+MORFOLOGIK_RULE_NL_NL | Máximakanaal | In 1822 liet koning Willem I de Zuid-Willemsvaart graven, een vaarweg van Maastricht naar Den Bosch. Het kanaal liep dwars door de stad, en grote schepen konden
 MORFOLOGIK_RULE_NL_NL | Münsterse | Canon van Westerwolde: Münsterse oorlogen
 MORFOLOGIK_RULE_NL_NL | Münsterse | Drie zinnen over het venster Münsterse oorlogen. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Münsterse | Münsterse oorlogen
@@ -2553,6 +2571,7 @@ MORFOLOGIK_RULE_NL_NL | Oudorperpolder | Van welke twee kastelen kun je in de Ou
 MORFOLOGIK_RULE_NL_NL | Overijsselsch | Op 14 juli 1858 richtten vijf juristen uit het provinciebestuur de Vereeniging tot beoefening van Overijsselsch Regt en Geschiedenis op: de VORG. Ze wilden de g
 MORFOLOGIK_RULE_NL_NL | Overkwartier | In 1701 begon een lange oorlog om de troon van Spanje. Die eindigde in 1713 met de Vrede van Utrecht. Daarna werd het Gelderse Overkwartier, met steden als Roer
 MORFOLOGIK_RULE_NL_NL | Overkwartier | In hoeveel stukken werd het Gelderse Overkwartier verdeeld?
+MORFOLOGIK_RULE_NL_NL | Overlaet | Na de Tweede Wereldoorlog werd Rosmalen weer opgebouwd. Boerderijen die na de oorlog zijn herbouwd, hebben vaak een plaquette met het jaartal 1947. Hulp uit Ame
 MORFOLOGIK_RULE_NL_NL | Overmarsen | De kerk op de Rug trok bewoners aan. Langs de weg kwamen boerderijen, ambachtslieden en een school met een huis voor de meester. Rond 1900 waren niet alle inwon
 MORFOLOGIK_RULE_NL_NL | Oversticht | Canon van Overijssel: Het Oversticht
 MORFOLOGIK_RULE_NL_NL | Oversticht | De bisschop van Utrecht had in de middeleeuwen twee soorten macht: hij leidde de kerk en hij bestuurde een groot gebied. Het deel ten oosten van de IJssel heett
@@ -2877,6 +2896,7 @@ MORFOLOGIK_RULE_NL_NL | Ritz and | Eind jaren vijftig zochten jongeren een eigen
 MORFOLOGIK_RULE_NL_NL | Roblesdiep | Canon van het Westerkwartier: Caspar de Roblesdiep
 MORFOLOGIK_RULE_NL_NL | Roblesdiep | Caspar de Roblesdiep
 MORFOLOGIK_RULE_NL_NL | Roblesdiep | Drie zinnen over het venster Caspar de Roblesdiep. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Rodenborch | Over welk venster uit de Canon van Rosmalen gaat dit? Eerst heette de burcht Rodenborch.
 MORFOLOGIK_RULE_NL_NL | Roderlo | Canon van Ruurlo: Kerspel Roderlo en Dorpskerk
 MORFOLOGIK_RULE_NL_NL | Roderlo | Canon van Ruurlo: Roderlo op landkaarten
 MORFOLOGIK_RULE_NL_NL | Roderlo | Canon van Ruurlo: Roderlo verlaten in tachtigjarige oorlog
@@ -2918,6 +2938,10 @@ MORFOLOGIK_RULE_NL_NL | Rooj | Gilden zijn de oudste verenigingen van de gemeent
 MORFOLOGIK_RULE_NL_NL | Rorik | Bij Westerklief op Wieringen zijn twee Vikingschatten gevonden. De eerste, uit 1996, is de grootste Vikingschat van Nederland: in een aardewerken potje zaten ar
 MORFOLOGIK_RULE_NL_NL | Rorik | Mijn eigenaren hoorden misschien bij de Viking Rorik.
 MORFOLOGIK_RULE_NL_NL | Rorik | Na de dood van Karel de Grote werd zijn rijk zwakker. Tussen 800 en 1000 plunderden Noormannen uit Scandinavië de streken langs de rivieren. In 847 verwoestten 
+MORFOLOGIK_RULE_NL_NL | Rosmalla | Canon van Rosmalen: De naam Rosmalla
+MORFOLOGIK_RULE_NL_NL | Rosmalla | De naam Rosmalla
+MORFOLOGIK_RULE_NL_NL | Rosmalla | Drie zinnen over het venster De naam Rosmalla. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Rosmalla | In 815 komt Rosmalen voor het eerst op schrift voor, in het Latijn als Rosmalla. Dat gebeurt in een oorkonde van het klooster Lorsch in Duitsland. De oorkonde w
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Canon van Rotterdam: Rotterdamgevoel
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Drie zinnen over het venster Rotterdamgevoel. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Rotterdamgevoel | Rotterdam is altijd gebouwd door nieuwkomers. Rond 1900 kwamen veel mensen uit Zeeland en Brabant in de haven werken. Ze woonden op Zuid. Later kwamen er Kaapve
@@ -3759,6 +3783,8 @@ MORFOLOGIK_RULE_NL_NL | Zaangemeenten | Drie zinnen over het venster De drie Zaa
 MORFOLOGIK_RULE_NL_NL | Zaanlanden | Eeuwenlang was de Zaanstreek een verzameling losse dorpen. Arbeiders kwamen er zelden buiten, en de dorpen hadden vaak ruzie. In Amsterdam noemde men de Zaanse 
 MORFOLOGIK_RULE_NL_NL | Zaanlanden | Wie schreef in 1849 over de geschiedenis van de Zaanlanden?
 MORFOLOGIK_RULE_NL_NL | Zaanlands | Eeuwenlang was de Zaanstreek een verzameling losse dorpen. Arbeiders kwamen er zelden buiten, en de dorpen hadden vaak ruzie. In Amsterdam noemde men de Zaanse 
+MORFOLOGIK_RULE_NL_NL | Zandhazendurp | In 815 komt Rosmalen voor het eerst op schrift voor, in het Latijn als Rosmalla. Dat gebeurt in een oorkonde van het klooster Lorsch in Duitsland. De oorkonde w
+MORFOLOGIK_RULE_NL_NL | Zandhazendurp | Sinds 1300 had Rosmalen een eigen gemeenschap, en later een eigen gemeente. In 1996 besloot de regering dat Rosmalen geen zelfstandige gemeente meer zou zijn, e
 MORFOLOGIK_RULE_NL_NL | Zandwijkse | In 1968 kreeg de Tielse jeugd een eigen beatcentrum in een oud hotel bij de Zandwijkse poort. Popmuziek was toen erg populair onder jongeren. Op 22 augustus 197
 MORFOLOGIK_RULE_NL_NL | Zeemanserve | Canon van Vlissingen: Zeemanserve
 MORFOLOGIK_RULE_NL_NL | Zeemanserve | Drie zinnen over het venster Zeemanserve. Eén zin klopt niet.
@@ -4522,6 +4548,8 @@ NL_CHECKCASE_DE_GROOTE | de Groote | Rond Den Bosch werd het water op veel plekk
 NL_CHECKCASE_DE_GROOTE | de Groote | Vanaf het midden van de achttiende eeuw kwamen er kranten in Nederland. Ze waren dun en duur. Op 27 maart 1764 richtten Tielse heren een sociëteit op: een club 
 NL_CHECKCASE_DE_GROOTE | de Groote | Wat gebeurde er op de Groote Heide bij Leende?
 NL_CHECKCASE_DE_KERK | De kerk | Canon van Groesbeek: De kerk sluit
+NL_CHECKCASE_DE_KERK | De kerk | Canon van Rosmalen: De kerk afgepakt
+NL_CHECKCASE_DE_KERK | De kerk | Drie zinnen over het venster De kerk afgepakt. Eén zin klopt niet.
 NL_CHECKCASE_DE_KERK | De kerk | Drie zinnen over het venster De kerk in het midden. Eén zin klopt niet.
 NL_CHECKCASE_DE_KERK | De kerk | Drie zinnen over het venster De kerk sluit. Eén zin klopt niet.
 NL_CHECKCASE_DE_KERK | De kerk | Onderwijscanon van Diemen: De kerk in het midden
@@ -4632,6 +4660,7 @@ NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Utrecht was vroeger via de Kromme Ri
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Van 917 tot 1528 waren de bisschoppen van Utrecht ook wereldlijke heersers. In 1122 liet bisschop Godebald bij Wijk bij Duurstede een dam in de Kromme Rijn legg
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Waarom was de Vaartse Rijn zo belangrijk voor Utrecht?
 NL_MULTITOKEN_SPELLING_TWO | Vaartse Rijn | Welke route vormde de Vaartse Rijn samen met de Vecht?
+NL_MULTITOKEN_SPELLING_TWO | Willem I | In 1795 joegen de patriotten, die meer democratie wilden, met steun van een groot Frans leger stadhouder Willem V weg. In Brabant zag men dat als een bevrijding
 NL_SIMPLE_REPLACE_ACCOORD | Accoord | Accoord over de Heerlijkheid Echtens-Hoogeveen
 NL_SIMPLE_REPLACE_ACCOORD | Accoord | Canon van Hoogeveen: Accoord over de Heerlijkheid Echtens-Hoogeveen
 NL_SIMPLE_REPLACE_ACCOORD | Accoord | Drie zinnen over het venster Accoord over de Heerlijkheid Echtens-Hoogeveen. Eén zin klopt niet.
@@ -4771,11 +4800,17 @@ STRAAT_HL | handelsweg | Herbergen aan de handelsweg.
 STRAAT_HL | hoofdstraat | Buren hief tol op zijn hoofdstraat.
 STRAAT_HL | hoofdstraat | Rond 1750 gingen Tiel, Buren en Culemborg praten over de weg tussen hun steden. Het was een zandweg, die bij regen slecht begaanbaar was. In 1773 spraken ze af 
 STRAAT_HL | hoofdweg | Eeuwenlang gebruikten boeren de heide voor schapen, turf en mest. Toen er kunstmest kwam, was de heide niet meer nodig. Vanaf 1898 kocht verzekeraar De Utrecht 
+STRAAT_HL | keienweg | Van zandweg naar keienweg (1835).
+STRAAT_HL | keienweg | Van zandweg naar keienweg (1835). Typ de naam of het nummer van het tijdvak.
+STRAAT_HL | keienweg | Van zandweg naar keienweg.
 STRAAT_HL | klinkerweg | In 1831 kwam de eerste klinkerweg.
 STRAAT_HL | klinkerweg | In de middeleeuwen waren wegen vaak modderig en slecht. Boeren reden met paard en wagen plaggen en hout van de heide naar hun boerderij. Koning-stadhouder Wille
 STRAAT_HL | marktplein | Culemborg heeft drie marktpleinen, die samen het hart van de oude binnenstad vormen. Na 1250 bouwden kooplieden hun eerste huizen bij het grote marktplein. Elke
 STRAAT_HL | marktplein | In 1231 werd de hertog van Brabant heer van Sint-Oedenrode. Hij gaf het dorp dezelfde vrijheidsrechten als Den Bosch. De inwoners werden vrije burgers, met een 
 STRAAT_HL | marktplein | In de oorlog werd het centrum van Schijndel zwaar beschadigd. Het werd niet nagebouwd zoals het was: er kwam een modern centrum met een groot, leeg marktplein. 
+STRAAT_HL | rijksweg | Canon van Rosmalen: De rijksweg naar Grave
+STRAAT_HL | rijksweg | De rijksweg naar Grave
+STRAAT_HL | rijksweg | Drie zinnen over het venster De rijksweg naar Grave. Eén zin klopt niet.
 STRAAT_HL | straatweg | De straatweg van De Bilt naar Utrecht was lang de enige verharde weg in de omgeving. Koning Willem I wilde het land moderniseren en liet wegen verbeteren. In 18
 T | t | Laat de leerling hardop de vaste stappen doorlopen: zoek de persoonsvorm, zoek het onderwerp, kies ik → stam, hij/zij/het → stam + t, jij achter de pv → stam. O
 T | t | Stam die al op t eindigt (zetten): geen extra t (hij zet). Stam op d: wel een t erachter (hij wordt, hij vindt).
