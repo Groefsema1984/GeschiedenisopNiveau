@@ -139,7 +139,11 @@ MACHTE | motte | Over welk venster uit de Canon van Altena gaat dit? Het kasteel
 MACHTE | motte | Over welk venster uit de Canon van Coevorden gaat dit? Een motte is een kasteel op een opgeworpen heuvel.
 MACHTE | motte | Sinds de Tachtigjarige Oorlog zette Nederland bij gevaar land onder water: te diep om door te lopen, te ondiep om te varen. Zo ontstond de Hollandse Waterlinie.
 MACHTE | motte | Sittard kreeg in 1243 stadsrechten. In de veertiende eeuw kwam er een stadsmuur omheen en werd Sittard een vestingstad van het hertogdom Gulik. Eerder woonden h
+MACHTE | motte | Van motte tot stenen burcht (1000).
+MACHTE | motte | Van motte tot stenen burcht (1000). Typ de naam of het nummer van het tijdvak.
+MACHTE | motte | Van motte tot stenen burcht.
 MACHTE | motte | Wat is een motte?
+MACHTE | motte | Zo'n heuvel heet een motte.
 MACHTE | proeve | Berent Wildrik (1754-1831) zat in het landsbestuur van de Bataafse Republiek. Hij werkte mee aan de eerste proeve van een grondwet. Hij erfde bezit in Ruurlo en
 MORFOLOGIK_RULE_NL_NL | -baar | Een stukje achter een woord: -heid (vrijheid), -baar (leesbaar), -lijk (eerlijk).
 MORFOLOGIK_RULE_NL_NL | -dam | Waarom eindigen veel plaatsnamen op -dam?
@@ -215,6 +219,8 @@ MORFOLOGIK_RULE_NL_NL | Agnietenklooster | In 1231 werd Harderwijk een eigen par
 MORFOLOGIK_RULE_NL_NL | Agnietenklooster | In de late middeleeuwen waren er in en rond Arnhem verschillende kloosters. In klooster Bethanië was een schrijfkamer waar boeken met de hand werden overgeschre
 MORFOLOGIK_RULE_NL_NL | Agnietenklooster | Maria Duijst van Voorhout, vrouwe van Renswoude, liet in 1754 haar vermogen na aan de weeshuizen van Utrecht, Delft en Den Haag. Met het geld moesten slimme wee
 MORFOLOGIK_RULE_NL_NL | Agriport | De Noordkop is het deel van Noord-Holland boven de Westfriese Omringdijk, samen met Texel. Hier ligt het oudste en het nieuwste land van de provincie. De keilee
+MORFOLOGIK_RULE_NL_NL | Akademie | Op 8 januari 1842 richtte koning Willem II in Delft de Koninklijke Akademie op: de eerste opleiding voor burgerlijke ingenieurs in Nederland. Die ingenieurs gin
+MORFOLOGIK_RULE_NL_NL | Akademie | Wat leerden studenten aan de Akademie?
 MORFOLOGIK_RULE_NL_NL | Albertsdorp | Nederland deed niet mee aan de Eerste Wereldoorlog, maar merkte de oorlog wel. In het najaar van 1914 vluchtten ongeveer een miljoen Belgen naar Nederland, voor
 MORFOLOGIK_RULE_NL_NL | Alcuinus | Ik haalde geleerden zoals Alcuinus naar mijn hof.
 MORFOLOGIK_RULE_NL_NL | Alcuinus | Karel de Grote werd in 768 koning van de Franken. In het jaar 800 kroonde de paus hem tot keizer. Zijn hof lag in Aken, waar hij een paleiskapel liet bouwen. Ka
@@ -390,6 +396,10 @@ MORFOLOGIK_RULE_NL_NL | Batafabriek | Drie zinnen over het venster Batafabriek e
 MORFOLOGIK_RULE_NL_NL | Batau | Langs de Vaartse Rijn stonden kastelen en woontorens, zoals Rijnenburg, De Batau, Plettenburg en Oudegein. Toen de Spaanse dreiging voorbij was, werden veel kas
 MORFOLOGIK_RULE_NL_NL | Batavialand | In de Gouden Eeuw was de Zuiderzee een druk verkeersplein. De schepen van de VOC en de WIC voeren erover naar Amsterdam en de andere havens. Vervoer over water 
 MORFOLOGIK_RULE_NL_NL | Bautoen | Begin veertiende eeuw vond turfsteker Jan Bautoen in Niervaert, bij het huidige Klundert, volgens het verhaal een hostie in de grond die begon te bloeden. De pa
+MORFOLOGIK_RULE_NL_NL | Bayle | Bayle kwam uit Frankrijk.
+MORFOLOGIK_RULE_NL_NL | Bayle | Canon van Zuid-Holland: Grensverleggende filosofen: Spinoza en Bayle
+MORFOLOGIK_RULE_NL_NL | Bayle | Drie zinnen over het venster Grensverleggende filosofen: Spinoza en Bayle. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Bayle | Grensverleggende filosofen: Spinoza en Bayle
 MORFOLOGIK_RULE_NL_NL | Bayle | Pierre Bayle was protestant in het katholieke Frankrijk. In 1681 sloot koning Lodewijk XIV de protestantse school waar hij werkte. De Rotterdamse bestuurder Adr
 MORFOLOGIK_RULE_NL_NL | Bayle | Waarvoor pleitte Bayle?
 MORFOLOGIK_RULE_NL_NL | Bayle | Welke Franse denker zag Bayle als voorloper?
@@ -626,6 +636,7 @@ MORFOLOGIK_RULE_NL_NL | Bovendonk | Ze plunderden en staken de kerk en Bovendonk
 MORFOLOGIK_RULE_NL_NL | Brammert | Hij schreef over Ellert en Brammert.
 MORFOLOGIK_RULE_NL_NL | Brammert | Johan Picardt werd in 1600 geboren in Bentheim, net over de grens. Hij werd dominee, en mocht zich ook arts noemen. Omdat hij in Holland niet allebei mocht zijn
 MORFOLOGIK_RULE_NL_NL | Breukelerwaard | In 1718 werkte er een chirurgijn in Velp en in 1768 kreeg Rheden een vroedvrouw. Pas in de negentiende eeuw kwamen er vaste artsen in de dorpen. In 1850 stichtt
+MORFOLOGIK_RULE_NL_NL | Brienenoord | In de jaren zestig groeide de welvaart en steeg het aantal auto's in Nederland snel. Het woon-werkverkeer nam enorm toe en er kwamen veel snelwegen bij. Rotterd
 MORFOLOGIK_RULE_NL_NL | Britannia | Op 10 mei 1940 bombardeerden Duitse vliegtuigen het vliegveld, twee dagen later ook de haven en de binnenstad. De burgemeester liet de stad evacueren. Later bom
 MORFOLOGIK_RULE_NL_NL | Broekcommissie | W.C.H. Staring (1808-1877) werd geboren op De Wildenborch. Hij was de zoon van dichter Antoni Staring. Hij legde de basis voor de geologie en landbouwkunde in N
 MORFOLOGIK_RULE_NL_NL | Broekermolen | In 1556 kreeg een bestuurder van een klooster toestemming om bij de Groevenbeek een windmolen te bouwen. Molens waren de eerste machines in Putten. De Allermole
@@ -776,6 +787,8 @@ MORFOLOGIK_RULE_NL_NL | Cosmas- | Cosmas- en Damianusvloed
 MORFOLOGIK_RULE_NL_NL | Cosmas- | Drie zinnen over het venster Cosmas- en Damianusvloed. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Cosmas- | In de vijftiende eeuw overstroomde het Oldambt vaak. Veel dorpen waren al naar hoger gelegen grond verhuisd. De dijken waren zwak en de Dollard, een grote baai 
 MORFOLOGIK_RULE_NL_NL | Cosmas- | Vanaf de twaalfde eeuw maakten boeren het veen aan de randen droog. Daardoor zakte de bodem. Bij stormvloeden kon de zee het land binnendringen. In 1277 verdwee
+MORFOLOGIK_RULE_NL_NL | Crabeth | De broers Crabeth
+MORFOLOGIK_RULE_NL_NL | Crabeth | De broers Crabeth maakten er veel.
 MORFOLOGIK_RULE_NL_NL | Cranevelt | In 1929 crashte de beurs in New York. Daarna ging het overal slecht met de economie. Ook in Arnhem raakten veel mensen hun baan kwijt. Werklozen moesten dagelij
 MORFOLOGIK_RULE_NL_NL | Cranevelt | Sportpark Cranevelt
 MORFOLOGIK_RULE_NL_NL | Cranevelt | Sportpark Cranevelt werd aangelegd door werklozen.
@@ -1016,6 +1029,7 @@ MORFOLOGIK_RULE_NL_NL | Esdonkse | In de oude steentijd wisselden koude ijstijde
 MORFOLOGIK_RULE_NL_NL | Esrand | Canon van Nuenen, Gerwen en Nederwetten: De Esrand in Nederwetten
 MORFOLOGIK_RULE_NL_NL | Esrand | De Esrand in Nederwetten
 MORFOLOGIK_RULE_NL_NL | Esrand | Drie zinnen over het venster De Esrand in Nederwetten. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Essalam | De Essalam Moskee staat in Rotterdam.
 MORFOLOGIK_RULE_NL_NL | Essenpas | Na de Tweede Wereldoorlog was er een groot tekort aan woningen. Ook omdat gezinnen kleiner werden en ouderen langer zelfstandig woonden, was er steeds meer vraa
 MORFOLOGIK_RULE_NL_NL | Esserheem | Veenhuizen begon als kolonie van de Maatschappij van Weldadigheid, waar arme mensen werden opgevangen. Ze moesten er werken op het land. De Maatschappij had te 
 MORFOLOGIK_RULE_NL_NL | Estersveld | Canon van Grave: Het Estersveld
@@ -1393,6 +1407,9 @@ MORFOLOGIK_RULE_NL_NL | Haansberg | De naam Hulten betekent misschien nederzetti
 MORFOLOGIK_RULE_NL_NL | Haarlemsche | Op 1 maart 1888 werd op de Leidsevaart tussen Haarlem en Leiden de eerste internationale schaatswedstrijd voor amateurs gereden. De 21-jarige Klaas Pander uit H
 MORFOLOGIK_RULE_NL_NL | Haarlemsche | Voetbal kwam in de negentiende eeuw uit Engeland. In 1879 richtte de veertienjarige Pim Mulier in Haarlem de Haarlemsche Football Club op, de eerste voetbalclub
 MORFOLOGIK_RULE_NL_NL | Haarlemsche | Volgens een Haarlems verhaal ontdekte Laurens Janszoon Coster rond 1440 dat je met losse letters kunt drukken: een letter van beukenschors liet een afdruk achte
+MORFOLOGIK_RULE_NL_NL | Hadriani | Forum Hadriani
+MORFOLOGIK_RULE_NL_NL | Hadriani | Forum Hadriani lag bij het huidige Voorburg.
+MORFOLOGIK_RULE_NL_NL | Hadriani | In het jaar 47 werd besloten dat de grens van het Romeinse Rijk, de Limes, langs de Oude Rijn zou lopen. Langs de rivier kwamen forten, onder meer bij Katwijk, 
 MORFOLOGIK_RULE_NL_NL | Haerlem | Canon van Haarlem: Haerlem of Hairlem, of deftig Harlemum
 MORFOLOGIK_RULE_NL_NL | Haerlem | Drie zinnen over het venster Haerlem of Hairlem, of deftig Harlemum. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Haerlem | Haerlem of Hairlem, of deftig Harlemum
@@ -1577,6 +1594,8 @@ MORFOLOGIK_RULE_NL_NL | Hoenwaard | Hertog Willem schenkt de Hoenwaard
 MORFOLOGIK_RULE_NL_NL | Hoenwaard | Over welk venster uit de Canon van Hattem gaat dit? De Hoenwaard was ongeveer 300 hectare.
 MORFOLOGIK_RULE_NL_NL | Hoenwaard | Over welk venster uit de Canon van Hattem gaat dit? Hattemers mochten de Hoenwaard gebruiken.
 MORFOLOGIK_RULE_NL_NL | Hoenwaard | Wat mochten de burgers in de Hoenwaard doen?
+MORFOLOGIK_RULE_NL_NL | Hofwijck | Hofwijck was van Constantijn Huygens.
+MORFOLOGIK_RULE_NL_NL | Hofwijck | Wie ontwierp zelf de buitenplaats Hofwijck?
 MORFOLOGIK_RULE_NL_NL | Hohenlohe | In de Tachtigjarige Oorlog kozen Erp, Schijndel, Sint-Oedenrode en Veghel, net als Den Bosch, de kant van Spanje. Om Den Bosch uit te hongeren, staken de troepe
 MORFOLOGIK_RULE_NL_NL | Hohenlohe | Vanaf 1572 trokken legers plunderend en brandend door de Meierij. Zulke tochten heetten brandtochten. In de zomer van 1587 leidde graaf Filips van Hohenlohe, di
 MORFOLOGIK_RULE_NL_NL | Hohowart | In 772 schonk graaf Hohowart twee boerderijen aan het klooster van Lorsch, ver weg in Duitsland. Een van die boerderijen heette Villa Buria, in de gouw Teisterb
@@ -1849,6 +1868,9 @@ MORFOLOGIK_RULE_NL_NL | Kroezeboom | Drie zinnen over het venster De Kroezeboom 
 MORFOLOGIK_RULE_NL_NL | Kroezeboom | Over welk venster uit de Canon van Ruurlo gaat dit? De Kroezeboom is een heel oude eik.
 MORFOLOGIK_RULE_NL_NL | Kruidberg | Rijke kooplieden uit Amsterdam en Haarlem lieten in Velsen buitenplaatsen bouwen: grote huizen met tuinen waar ze ’s zomers woonden. Op zijn hoogtepunt had Vels
 MORFOLOGIK_RULE_NL_NL | Kruisstraathoeve | Het Geefhuis in 's-Hertogenbosch hielp de armsten in de stad, een beetje zoals een voedselbank nu. Het bezat tientallen boerderijen in de Meierij, die het verpa
+MORFOLOGIK_RULE_NL_NL | Kruitschipramp | Canon van Zuid-Holland: Nationale Ramp: de Kruitschipramp van Leiden
+MORFOLOGIK_RULE_NL_NL | Kruitschipramp | Drie zinnen over het venster Nationale Ramp: de Kruitschipramp van Leiden. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Kruitschipramp | Nationale Ramp: de Kruitschipramp van Leiden
 MORFOLOGIK_RULE_NL_NL | Kruysenhuis | In 1923 kwam de schilder Jan Kruysen met zijn vrouw en zestien kinderen in Oirschot wonen. Hij maakte vooral portretten en landschappen, en ook zijn kinderen An
 MORFOLOGIK_RULE_NL_NL | Kruysenhuis | Wat is het Kruysenhuis?
 MORFOLOGIK_RULE_NL_NL | Kuinderbos | In het Kuinderbos zie je nog resten van de burcht.
@@ -1982,6 +2004,7 @@ MORFOLOGIK_RULE_NL_NL | Leuvenumse | Leuvenumse beek
 MORFOLOGIK_RULE_NL_NL | Leuvenumse | Ongeveer 200.000 jaar geleden lag het gebied in een brede vlakte waar rivieren zand en grind aanvoerden. In de voorlaatste ijstijd schoof landijs vanuit het noo
 MORFOLOGIK_RULE_NL_NL | Leuvenumse | Wat schuurde het dal van de Leuvenumse Beek uit?
 MORFOLOGIK_RULE_NL_NL | Levefanum | De Rijn was de grens van het Romeinse Rijk, de limes. Langs de rivier lagen forten, verbonden door een weg met wachttorens. De weg was stevig gebouwd, met zand 
+MORFOLOGIK_RULE_NL_NL | Libertatis | Wat betekent het motto Praesidium Libertatis?
 MORFOLOGIK_RULE_NL_NL | Lichterschippers | Vanaf het begin van de zeventiende eeuw moesten schepen bij Texel een loods aan boord nemen. Rond 1780 stonden er op Texel meer dan 250 loodsen ingeschreven, en
 MORFOLOGIK_RULE_NL_NL | Lidlum | Rond 1500 had Friesland ongeveer vijftig kloosters. Ze hadden veel grond: soms wel een vijfde van al het land. De monniken en nonnen bouwden boerderijen, groeve
 MORFOLOGIK_RULE_NL_NL | Limp | Canon van Doetinchem: De schoen van Limp
@@ -2284,6 +2307,7 @@ MORFOLOGIK_RULE_NL_NL | Mondriaanhuis | Piet Mondriaan werd in 1872 in Amersfoor
 MORFOLOGIK_RULE_NL_NL | Monulfus | Bisschop Monulfus
 MORFOLOGIK_RULE_NL_NL | Monulfus | Volgens oude verhalen was Servatius in de vierde eeuw bisschop van Tongeren en vertrok hij naar Maastricht. Hij werd begraven op een oud Romeins grafveld buiten
 MORFOLOGIK_RULE_NL_NL | Mooksebaan | Na de luchtlandingen lag Groesbeek in de vuurlinie. Op 2 oktober 1944 moesten alle inwoners het dorp verlaten. In de laatste nacht vielen er duizenden granaten.
+MORFOLOGIK_RULE_NL_NL | Motions | Begin jaren zestig brachten de Beatles en de Rolling Stones hun eerste platen uit. Beatmuziek werd de muziek van jongeren. Piratenzenders als Radio Veronica en 
 MORFOLOGIK_RULE_NL_NL | Muiderpoort | Amsterdam was eeuwenlang een belangrijke stad voor Joden. In 1940 woonden er ongeveer 80.000. Na de Duitse inval moesten Joden zich laten registreren en kwamen 
 MORFOLOGIK_RULE_NL_NL | Mulderkazerne | Tussen 1941 en 1943 legden de Duitsers tussen Garderen en Stroe een grote opslagplaats voor munitie aan, met bunkers verstopt in de bossen. Kort voor de bevrijd
 MORFOLOGIK_RULE_NL_NL | Munnikhof-boerderijen | De orde van de cisterciënzers ontstond rond 1100 in Frankrijk. In Duitsland lagen de abdij Camp en het vrouwenklooster Graefenthal, dat in 1248 werd gesticht do
@@ -2829,6 +2853,7 @@ MORFOLOGIK_RULE_NL_NL | Potstalmethode | Canon van Ermelo: Potstalmethode
 MORFOLOGIK_RULE_NL_NL | Potstalmethode | Drie zinnen over het venster Potstalmethode. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Pottekaai | In 1555 maakte keizer Karel V van Vlissingen en Veere een markizaat. Na de dood van de markies kwam de stad aan koning Filips II van Spanje. In de nacht van 5 o
 MORFOLOGIK_RULE_NL_NL | Pottere | Het afgraven van veen maakte het land bij Hoeven laag en nat. Rond 1400 kwam het land in handen van bewoners uit Hoeven, die het bedijkten en er landbouw bedrev
+MORFOLOGIK_RULE_NL_NL | Praesidium | Wat betekent het motto Praesidium Libertatis?
 MORFOLOGIK_RULE_NL_NL | Princessehof | Het Princessehof
 MORFOLOGIK_RULE_NL_NL | Princessehof | Maria Louise kwam uit Kassel in Duitsland en trouwde op haar 21e met stadhouder Johan Willem Friso. Hij verdronk tijdens een reis toen zij hoogzwanger was. Zeve
 MORFOLOGIK_RULE_NL_NL | Princessehof | Ze liet het Princessehof bouwen.
@@ -2849,6 +2874,7 @@ MORFOLOGIK_RULE_NL_NL | Prémontré | Norbertus werd rond 1082 geboren in het Ge
 MORFOLOGIK_RULE_NL_NL | Puerorum | Joannes Murmellius werd in 1480 in Roermond geboren. Hij studeerde in Deventer en Keulen. Hij was een humanist: iemand die de oude Griekse en Latijnse schrijver
 MORFOLOGIK_RULE_NL_NL | Puerorum | Mijn bekendste schoolboek heet Pappa Puerorum.
 MORFOLOGIK_RULE_NL_NL | Puerorum | Pappa Puerorum
+MORFOLOGIK_RULE_NL_NL | Pulchri | In 1847 richtten Haagse schilders de kunstenaarsvereniging Pulchri Studio op. Tussen ongeveer 1860 en 1890 wilden jonge schilders niet meer alleen historische t
 MORFOLOGIK_RULE_NL_NL | Punda | Arbeiders van een bedrijf dat voor Shell werkte, kregen minder loon dan Shell-arbeiders voor hetzelfde werk. Op 30 mei 1969 liepen ongeveer 5000 stakers in een 
 MORFOLOGIK_RULE_NL_NL | Punda | De WIC begon in 1635 met Fort Amsterdam bij de Sint Annabaai. Daaromheen groeide het stadje Willemstad, dat aan drie kanten een stadsmuur kreeg. Rond 1700 werd 
 MORFOLOGIK_RULE_NL_NL | Punda | Hoe heet de kade in Punda met de bekende gekleurde huizen?
@@ -3625,6 +3651,8 @@ MORFOLOGIK_RULE_NL_NL | Vischpoort | De Vischpoort staat aan de kant van het wat
 MORFOLOGIK_RULE_NL_NL | Vischpoort | Harderwijk had eerst waarschijnlijk een aarden wal met houten palen. Rond 1300 kwamen er stenen muren. De stad had vijf poorten: drie aan de landkant en twee aa
 MORFOLOGIK_RULE_NL_NL | Vitringasingel | Harderwijk had eerst waarschijnlijk een aarden wal met houten palen. Rond 1300 kwamen er stenen muren. De stad had vijf poorten: drie aan de landkant en twee aa
 MORFOLOGIK_RULE_NL_NL | Vlaardingencultuur | Bij het graven van de Westbroekplas in 1990 vond stadsarcheoloog Wim Bosman na weken zoeken een pijlpunt, potscherven en ploegsporen van een akker. De vondsten 
+MORFOLOGIK_RULE_NL_NL | Vlaardingencultuur | Canon van Zuid-Holland: De Vlaardingencultuur
+MORFOLOGIK_RULE_NL_NL | Vlaardingencultuur | De Vlaardingencultuur
 MORFOLOGIK_RULE_NL_NL | Vlaardingencultuur | Door het stijgen van de zeespiegel na de ijstijd ontstond langs de kust een landschap van strandwallen: lange zandruggen van Alkmaar tot Leiden. Vanaf ongeveer 
 MORFOLOGIK_RULE_NL_NL | Vlaardingers | De bewoners heten Vlaardingers.
 MORFOLOGIK_RULE_NL_NL | Vlaardingers | Zo'n 5000 jaar geleden was het Land van Heusden en Altena een moeras. Er waren nog geen dijken en de rivieren stroomden vrij. Hier en daar stak een zandheuvel b
@@ -3824,6 +3852,10 @@ MORFOLOGIK_RULE_NL_NL | Widukind | In de achtste eeuw hoorde het latere Gelderla
 MORFOLOGIK_RULE_NL_NL | Widukind | Karels strijd tegen Widukind
 MORFOLOGIK_RULE_NL_NL | Wielrevelt | Bij Wielrevelt is te zien waar een boerderij stond.
 MORFOLOGIK_RULE_NL_NL | Wierdenland | Vanaf ongeveer 600 voor Christus wierpen boeren aan de Waddenkust wierden op, heuvels van klei en mest. Zo bleven ze droog bij hoog water. Rond 325 voor Christu
+MORFOLOGIK_RULE_NL_NL | Wierickerschans | Canon van Zuid-Holland: Fort Wierickerschans en de Oude Hollandse Waterlinie
+MORFOLOGIK_RULE_NL_NL | Wierickerschans | Drie zinnen over het venster Fort Wierickerschans en de Oude Hollandse Waterlinie. Eén zin klopt niet.
+MORFOLOGIK_RULE_NL_NL | Wierickerschans | Fort Wierickerschans en de Oude Hollandse Waterlinie
+MORFOLOGIK_RULE_NL_NL | Wierickerschans | In juni 1672 viel het leger van de Franse koning Lodewijk XIV de Republiek binnen. Holland zette een brede strook land van Muiden tot Brabant onder water: de Ou
 MORFOLOGIK_RULE_NL_NL | Wieringers | In de Waddenzee groeiden grote velden zeegras, ook wel wier genoemd. Wiervissers haalden er elk jaar zo’n 2000 ton van op. Het wier werd gedroogd, in zoet water
 MORFOLOGIK_RULE_NL_NL | Wieven | Canon van Lochem: Witte Wieven van Zwiep
 MORFOLOGIK_RULE_NL_NL | Wieven | Drie zinnen over het venster Witte Wieven van Zwiep. Eén zin klopt niet.
@@ -4212,6 +4244,8 @@ MORFOLOGIK_RULE_NL_NL | koeienvoorde | De naam Coevorden staat in 1148 voor het 
 MORFOLOGIK_RULE_NL_NL | koeienvoorde | Over welk venster uit de Canon van Coevorden gaat dit? De naam betekent koeienvoorde.
 MORFOLOGIK_RULE_NL_NL | kofschip-regel | Voltooid deelwoord: ge + stam + t of d (zelfde kofschip-regel): gefietst, gewoond. Verleng het woord als bijvoeglijk naamwoord: de gefietste route, het verhuisd
 MORFOLOGIK_RULE_NL_NL | koggewrakken | In de middeleeuwen voeren koggen van de Hanzesteden over de Zuiderzee. De heren van Kuinre hadden een burcht aan de rivier de Kuinder. Ze namen soms handelssche
+MORFOLOGIK_RULE_NL_NL | koning-koopman | Op 30 november 1813 kwam prins Willem Frederik van Oranje met een Engels schip aan op het strand van Scheveningen. Op datzelfde strand was zijn vader, stadhoude
+MORFOLOGIK_RULE_NL_NL | koning-koopman | Waarom heette hij de koning-koopman?
 MORFOLOGIK_RULE_NL_NL | koodief | Bisschop Bernhard von Galen van Münster viel in 1665 Overijssel binnen. Zijn soldaten roofden zoveel vee dat hij de bijnaam Beernke de koodief kreeg: Bernard de
 MORFOLOGIK_RULE_NL_NL | koodief | Canon van Overijssel: ‘Beernke de koodief’
 MORFOLOGIK_RULE_NL_NL | koodief | Daarom kreeg ik de bijnaam Beernke de koodief.
@@ -4657,6 +4691,9 @@ NASI_NAZI | nasi | Na de Tweede Wereldoorlog werden Indonesië (1949) en Surinam
 NL_CHECKCASE_BATAAFSE_REVOLUTIE | Bataafse revolutie | Het streven naar grondrechten en naar politieke invloed van de burgerij in de Franse en Bataafse revolutie.
 NL_CHECKCASE_CARNAVAL | Carnaval | Canon van Curaçao: Carnaval
 NL_CHECKCASE_CARNAVAL | Carnaval | Drie zinnen over het venster Carnaval. Eén zin klopt niet.
+NL_CHECKCASE_CHRISTENDOM | Christendom | Canon van Zuid-Holland: Het Christendom komt: Willibrord landt nabij het huidige Katwijk
+NL_CHECKCASE_CHRISTENDOM | Christendom | Drie zinnen over het venster Het Christendom komt: Willibrord landt nabij het huidige Katwijk. Eén zin klopt niet.
+NL_CHECKCASE_CHRISTENDOM | Christendom | Het Christendom komt: Willibrord landt nabij het huidige Katwijk
 NL_CHECKCASE_CHRISTENDOM | Christendom | Het innige Christendom
 NL_CHECKCASE_CHRISTENDOM | Christendom | In 1723 werd Wilhelmus Schortinghuis dominee in Weener, net over de grens in Duitsland. Hij werd een bekende stem van het piëtisme. Piëtisten vonden het eigen, 
 NL_CHECKCASE_CHRISTENDOM | Christendom | In 1740 schreef hij Het innige Christendom.
@@ -4920,6 +4957,9 @@ SINT_X | Sint Annabaai | Voor een eiland zijn schepen onmisbaar. De zuidkust van
 SINT_X | Sint Cecilia | De Nieuwe Canon van Limburg: Harmonie Sint Cecilia uit Mheer
 SINT_X | Sint Cecilia | Drie zinnen over het venster Harmonie Sint Cecilia uit Mheer. Eén zin klopt niet.
 SINT_X | Sint Cecilia | Harmonie Sint Cecilia uit Mheer
+SINT_X | Sint Elizabethsvloeden | Canon van Zuid-Holland: De Sint Elizabethsvloeden
+SINT_X | Sint Elizabethsvloeden | De Sint Elizabethsvloeden
+SINT_X | Sint Elizabethsvloeden | Drie zinnen over het venster De Sint Elizabethsvloeden. Eén zin klopt niet.
 SINT_X | Sint Eustatius | Bonaire, Sint Eustatius en Saba
 SINT_X | Sint Eustatius | Het eerste saluut van Sint Eustatius (1776).
 SINT_X | Sint Eustatius | Het eerste saluut van Sint Eustatius (1776). Typ de naam of het nummer van het tijdvak.
