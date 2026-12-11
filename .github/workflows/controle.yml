@@ -50,6 +50,7 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 &
           sleep 1
           node tools/apptest.js
+          node tools/itemtest.js
           node tools/installtest.js
           node tools/xsstest.js
           node tools/contacttest.js
