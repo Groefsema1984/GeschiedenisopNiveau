@@ -82,27 +82,27 @@ function tikVier(r,lijst,soortGoed){ const sp=lijst.map(x=>x.split('|')); const 
 const binnenBand = (lijst,n) => { const b=band(n); const l=lijst.filter(x=>x.b===b); return l.length?l.concat(lijst.filter(x=>x.b===b-1)):lijst.filter(x=>x.b<b) };
 
 for(let n=1;n<=12;n++){
-  MC({id:`R${n}.inhoud`,niv:n,dom:'R',sub:'inhoud',naam:'Wat vertelt deze bron?',
+  MC({id:`R${n}.inhoud`,niv:n,dom:'R',sub:'inhoud',naam:'Wat vertelt deze bron?',waarom:'Dat staat niet in de bron en is er ook niet aan te zien. Kijk alleen naar wat er echt staat of te zien is.',
     uitleg:'Een bron is alles wat uit het verleden overgebleven is: voorwerpen, teksten, afbeeldingen. Lees of bekijk de bron goed en kijk alleen naar wat er echt staat of te zien is.',
     maak:r=>{ const q=r.pick(binnenBand(PI,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:q.uitleg,_q:q} },
     tweeMaak:(r,v)=>bronTwee(v,n) });
   MC({id:`R${n}.soort`,niv:n,dom:'R',sub:'maker',naam:n<=4?'Uit die tijd of later gemaakt?':'Primaire en secundaire bronnen',flits:true,
     uitleg:'Een bron uit de tijd zelf heet een primaire bron (een munt, een brief, een foto van toen). Iets wat later over het verleden is gemaakt, zoals je geschiedenisboek of een film van nu, is een secundaire bron.',
     maak:r=>{ const [b,s]=r.pick(BRON_SOORT).split('|'); const p=s==='p';
-      return n<=4 ? {vraag:`<b>${b}</b>. Is deze bron gemaakt in de tijd zelf, of later?`,goed:p?'In de tijd zelf':'Later, over het verleden',fout:p?['Later, over het verleden','Dat kun je nooit weten']:['In de tijd zelf','Dat kun je nooit weten'],uitleg:p?'Deze bron is gemaakt in de tijd zelf.':'Deze bron is later gemaakt, over het verleden.'}
-        : {vraag:`<b>${b}</b>. Wat voor bron is dit?`,goed:p?'Een primaire bron':'Een secundaire bron',fout:p?['Een secundaire bron','Geen bron']:['Een primaire bron','Geen bron'],uitleg:p?'Gemaakt in de tijd zelf: een primaire bron.':'Later gemaakt over het verleden: een secundaire bron.'} },
+      return n<=4 ? {vraag:`<b>${b}</b>. Is deze bron gemaakt in de tijd zelf, of later?`,goed:p?'In de tijd zelf':'Later, over het verleden',fout:p?['Later, over het verleden','Dat kun je nooit weten']:['In de tijd zelf','Dat kun je nooit weten'],fbs:{'Later, over het verleden':'Deze bron komt uit de tijd zelf: hij is gemaakt toen het gebeurde.','In de tijd zelf':'Deze bron is pas later gemaakt, door iemand die er zelf niet bij was.','Dat kun je nooit weten':'Dat kun je wel weten: kijk wanneer de bron gemaakt is. Toen het gebeurde, of pas later?'},uitleg:p?'Deze bron is gemaakt in de tijd zelf.':'Deze bron is later gemaakt, over het verleden.'}
+        : {vraag:`<b>${b}</b>. Wat voor bron is dit?`,goed:p?'Een primaire bron':'Een secundaire bron',fout:p?['Een secundaire bron','Geen bron']:['Een primaire bron','Geen bron'],fbs:{'Een secundaire bron':'Deze bron komt uit de tijd zelf. Dan is het een primaire bron.','Een primaire bron':'Deze bron is later gemaakt, over het verleden. Dan is het een secundaire bron.','Geen bron':'Alles wat iets vertelt over het verleden is een bron: voorwerpen, teksten, beelden, ook boeken en films van nu.'},uitleg:p?'Gemaakt in de tijd zelf: een primaire bron.':'Later gemaakt over het verleden: een secundaire bron.'} },
     tikMaak:r=>Object.assign(tikVier(r,BRON_SOORT,'p'),{vraag:n<=4?'Tik alle bronnen aan die gemaakt zijn <b>in de tijd zelf</b>.':'Tik alle <b>primaire</b> bronnen aan.',zinnen:true,
       uitleg:'Primair (uit de tijd zelf): voorwerpen, brieven, foto\'s en kranten van toen. Secundair: alles wat later over het verleden is gemaakt, zoals boeken, films en websites van nu.'}) });
-  if(n>=2) MC({id:`R${n}.maker`,niv:n,dom:'R',sub:'maker',naam:'Wie maakte de bron, en waarom?',
+  if(n>=2) MC({id:`R${n}.maker`,niv:n,dom:'R',sub:'maker',naam:'Wie maakte de bron, en waarom?',waarom:'Dat past niet bij deze maker. Vraag je af: wie maakte dit, wanneer, en wat wilde hij of zij bereiken?',
     uitleg:'Elke bron is door iemand gemaakt, met een bedoeling. Vraag je af: wie maakte dit, wanneer, en wat wilde de maker bereiken?',
     maak:r=>{ const q=r.pick(binnenBand(PM,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:q.uitleg,_q:q} },
     tweeMaak:(r,v)=>bronTwee(v,n) });
   MC({id:`R${n}.feit`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Feit of mening?',flits:true,
     uitleg:'Een feit kun je controleren: het is waar of niet waar. Een mening is wat iemand ervan vindt; daar kun je het mee oneens zijn. Woorden als mooiste, beste en saai wijzen vaak op een mening.',
-    maak:r=>{ const [z,s]=r.pick(FEIT_MENING).split('|'); const f=s==='f'; return {vraag:`<i>${z}</i><br>Is dit een feit of een mening?`,goed:f?'Een feit':'Een mening',fout:f?['Een mening','Allebei niet']:['Een feit','Allebei niet'],uitleg:f?'Dit kun je controleren in bronnen: een feit.':'Dit is wat iemand ervan vindt: een mening.'} },
+    maak:r=>{ const [z,s]=r.pick(FEIT_MENING).split('|'); const f=s==='f'; return {vraag:`<i>${z}</i><br>Is dit een feit of een mening?`,goed:f?'Een feit':'Een mening',fout:f?['Een mening','Allebei niet']:['Een feit','Allebei niet'],fbs:{'Een mening':'Dit kun je controleren in bronnen. Dan is het een feit, geen mening.','Een feit':'Dit kun je niet controleren: het is wat iemand ervan vindt. Woorden als mooiste, beste of saai wijzen op een mening.','Allebei niet':'Elke zin is een feit (te controleren) of een mening (wat iemand ervan vindt).'},uitleg:f?'Dit kun je controleren in bronnen: een feit.':'Dit is wat iemand ervan vindt: een mening.'} },
     tikMaak:r=>Object.assign(tikVier(r,FEIT_MENING,'m'),{vraag:'Tik alle <b>meningen</b> aan.',zinnen:true,
       uitleg:'Een mening herken je aan woorden als mooiste, beste, saai of gezellig: daar kun je het mee oneens zijn. Een feit kun je controleren.'}) });
-  if(n>=5) MC({id:`R${n}.betrouwbaar`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Betrouwbaar en bruikbaar',
+  if(n>=5) MC({id:`R${n}.betrouwbaar`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Betrouwbaar en bruikbaar',waarom:'Kijk naar de maker: was die erbij, had die er verstand van, en had die een reden om te overdrijven? En helpt de bron echt bij deze vraag?',
     uitleg:'Betrouwbaar: kun je erop aan dat het klopt? Kijk naar de maker, of die erbij was en of die een reden had om te overdrijven. Bruikbaar: helpt de bron jou bij je vraag?',
     maak:r=>{ const q=r.pick(binnenBand(PB,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
     tikMaak:r=>Object.assign(tikVier(r,BETROUW_TIK,'j'),{vraag:'Tik alles aan wat een bron <b>betrouwbaarder</b> maakt.',zinnen:true,
@@ -165,15 +165,15 @@ for(let n=1;n<=12;n++){
   const po=binnenBand(PO,n);
   MC({id:`V${n}.oorzaak`,niv:n,dom:'V',sub:'oorzaak',naam:'Oorzaak en gevolg',
     uitleg:'Een oorzaak is de reden waarom iets gebeurt. Een gevolg is wat er daardoor gebeurt. Test het met het woord "daardoor": oorzaak, daardoor gevolg.',
-    maak:r=>{ const q=r.pick(po), ander=PO.filter(x=>x!==q); return r.ja() ? {vraag:`<i>${q.o}.</i><br>Wat was daarvan een <b>gevolg</b>?`,goed:Cap(q.g),fout:ander.map(x=>Cap(x.g)),uitleg:`${q.o}. Daardoor ${q.g}.`}
-      : {vraag:`<i>${Cap(q.g)}.</i><br>Wat was daarvan de <b>oorzaak</b>?`,goed:q.o,fout:ander.map(x=>x.o),uitleg:`${q.o}. Daardoor ${q.g}.`} },
+    maak:r=>{ const q=r.pick(po), ander=PO.filter(x=>x!==q); return r.ja() ? {vraag:`<i>${q.o}.</i><br>Wat was daarvan een <b>gevolg</b>?`,goed:Cap(q.g),...FB(ander,x=>Cap(x.g),x=>`Dat is een gevolg van iets anders, namelijk: ${x.o}.`),uitleg:`${q.o}. Daardoor ${q.g}.`}
+      : {vraag:`<i>${Cap(q.g)}.</i><br>Wat was daarvan de <b>oorzaak</b>?`,goed:q.o,...FB(ander,x=>x.o,x=>`Dat is de oorzaak van iets anders: daardoor ${x.g}.`),uitleg:`${q.o}. Daardoor ${q.g}.`} },
     koppel:(v,r)=>{ const ks=r.shuffle(po).slice(0,4); return {vraag:'Koppel elke oorzaak aan het gevolg.',paren:ks.map(x=>[x.o,Cap(x.g)])} } });
-  MC({id:`V${n}.verandering`,niv:n,dom:'V',sub:'verandering',naam:'Wat veranderde er en wat bleef hetzelfde?',
+  MC({id:`V${n}.verandering`,niv:n,dom:'V',sub:'verandering',naam:'Wat veranderde er en wat bleef hetzelfde?',waarom:'Vergelijk het voor en het na: wat was er daarna anders dan ervoor, en wat bleef hetzelfde?',
     uitleg:'Geschiedenis gaat over verandering: wat was anders dan ervoor? Maar ook over continuïteit: wat bleef hetzelfde? Vergelijk steeds het "voor" en het "na".',
     maak:r=>{ const q=r.pick(binnenBand(PV,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
     tikMaak:r=>Object.assign(tikVier(r,VERANDER_TIK,'v'),{vraag:'Tik alle zinnen aan die over een <b>verandering</b> gaan. De andere zinnen gaan over iets wat hetzelfde bleef.',zinnen:true,
       uitleg:'Een verandering: na een bepaald moment was het anders dan ervoor. Continuïteit: iets bleef lange tijd hetzelfde.'}) });
-  MC({id:`V${n}.heden`,niv:n,dom:'V',sub:'nu',naam:'Het verleden in het heden',
+  MC({id:`V${n}.heden`,niv:n,dom:'V',sub:'nu',naam:'Het verleden in het heden',waarom:'Dat komt niet uit deze geschiedenis. Zoek het spoor: uit welke tijd komt het, en wat herinnert eraan?',
     uitleg:'Het verleden zie je overal terug: in plaatsnamen, gebouwen, feestdagen, onze taal en onze wetten. En mensen kijken soms verschillend naar hetzelfde verleden.',
     maak:r=>{ const q=r.pick(binnenBand(PH,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
     koppel:(v,r)=>({vraag:'Koppel wat je nu ziet aan waar het vandaan komt.',paren:r.shuffle(HEDEN_KOPPEL).slice(0,4)}) });
