@@ -79,7 +79,7 @@ const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld
       const f=await p.evaluate(id=>{ const r=REGIO[id], u=r.uitgewerkt, fout=[];
         if(u.length!==r.vensters.length) fout.push(u.length+' van '+r.vensters.length+' uitgewerkt');
         if(new Set(u.map(c=>c.plek.naam)).size!==u.length) fout.push('plekken niet uniek');
-        r.vensters.forEach(v=>{ if(!u.find(c=>c.nr===v.nr)) fout.push('venster '+v.nr+' mist'); if(!/^https:\/\/(www\.(canonvannederland\.nl\/nl|zeeuwseankers\.nl|canonvanoirschot\.nl|zijpermuseum\.nl|verhaaltussenmaasenwaal\.nl|mijngelderland\.nl)|canoncuracao\.cw|huisvanhilde\.nl)\//.test(regioUrl(r,v.nr))) fout.push('link '+v.nr) });
+        r.vensters.forEach(v=>{ if(!u.find(c=>c.nr===v.nr)) fout.push('venster '+v.nr+' mist'); if(!/^https:\/\/(www\.(canonvannederland\.nl\/nl|zeeuwseankers\.nl|canonvanoirschot\.nl|zijpermuseum\.nl|verhaaltussenmaasenwaal\.nl|mijngelderland\.nl)|canoncuracao\.cw|canonvanmoerdijk\.nl|huisvanhilde\.nl)\//.test(regioUrl(r,v.nr))) fout.push('link '+v.nr) });
         u.forEach(c=>{ if(c.vragen.length<4||!c.open||c.hints.length!==3||!c.les.jong||!c.les.oud||!c.doe.length||!c.klas) fout.push('velden '+c.nr); if(!LD[regioLdId(r,c.nr)]) fout.push('leerdoel '+c.nr) });
         return fout },id);
       ok(!f.length,'canon '+id+': compleet uitgewerkt '+f.join(', '));
