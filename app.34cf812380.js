@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1e7176d8b2';
+const BOUW = '34cf812380';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -2020,11 +2020,15 @@ const VERANDER_TIK = ['Na 1848 kreeg het parlement meer macht en de koning minde
 const HEDEN_KOPPEL = [['Het Wilhelmus','Willem van Oranje'],['Keti Koti op 1 juli','het einde van de slavernij in 1863'],['Dodenherdenking op 4 mei','de Tweede Wereldoorlog'],['De Deltawerken','de watersnood van 1953'],
  ['De naam Utrecht','een Romeins fort'],['Stadsmuren en stadspoorten','de middeleeuwen'],['Schiphol onder zeeniveau','de drooggemalen Haarlemmermeer'],['Nederlands in Suriname','de koloniale tijd'],
  ['Een parlement dat beslist, niet de koning','de grondwet van 1848'],['Hunebedden in Drenthe','de eerste boeren'],['De grachten van Amsterdam','de Gouden Eeuw'],['Betalen met de euro','de Europese samenwerking']];
+<<<<<<< HEAD
 const PO = OORZAAK.map(x=>{ const [b,tv,o,g]=x.split('|'); return {b:+b,tv:+tv,o,g} });
 // Elk niveau oefent vooral met de tijdvakken die het nu leert (FOCUS), zodat niveaus niet dezelfde vragen krijgen.
 // Groep 5-8 (niveau 1-8): band 1 en 2. Klas 1-2 (9-11): band 2 en 3. Klas 3 (12): band 3. Te weinig? Dan de oude bandkeuze.
 const bandOk = (b,n) => n<=8 ? b<=2 : n<=11 ? b>=2 : b===3;
 const nivPool = (lijst,n,min=5) => { const l=lijst.filter(x=>FOCUS[n].includes(x.tv)&&bandOk(x.b,n)); return l.length>=min?l:binnenBand(lijst,n) };
+=======
+const PO = OORZAAK.map(x=>{ const [b,o,g]=x.split('|'); return {b:+b,o,g} });
+>>>>>>> origin/claude/project-thread-dosm4m
 const PV = VERANDER.map(x=>{ const d=x.split('|'); return Object.assign({b:+d[0],vraag:d[1],goed:d[2],uitleg:d[6]},foutFb(d.slice(3,6))) });
 const PH = HEDEN.map(x=>{ const d=x.split('|'); return Object.assign({b:+d[0],vraag:d[1],goed:d[2],uitleg:d[6]},foutFb(d.slice(3,6))) });
 for(let n=1;n<=12;n++){
@@ -54940,7 +54944,7 @@ function gezinStand(t){ if(!S||!S.gezin||!t) return; const was=gezinToegang(); S
   if(was&&!gezinToegang()&&scherm!=='quiz') go('gezinGesloten'); else if(!was&&gezinToegang()&&scherm==='gezinGesloten') go(S.niv?'home':'instapIntro') }
 // iPad/iPhone in de browser: de app op het beginscherm heeft een eigen geheugen, los van Safari.
 // Daarom eerst op het beginscherm zetten en dan in die app koppelen, anders moet het twee keer.
-function gezinEerstBeginscherm(){ try{ const a=apparaat(); return (a==='ios'||a==='ios-ander')&&!alsApp() }catch(e){ return false } }
+function gezinEerstBeginscherm(){ if(typeof OPN_TERUG!=='undefined'&&OPN_TERUG) return false; try{ const a=apparaat(); return (a==='ios'||a==='ios-ander')&&!alsApp() }catch(e){ return false } }
 function gezinBeginschermUitleg(){
   return `<div class="kaart" id="gzIos" style="border:2px solid var(--knop)"><h3 style="margin-top:0">📲 Zet ${esc(INST_APP)} op je beginscherm</h3>
    <ol class="inststappen"><li>Tik op de deelknop ${INST_DEEL} en kies <b>Zet op beginscherm</b> ${INST_PLUS}, daarna <b>Voeg toe</b>.</li>
