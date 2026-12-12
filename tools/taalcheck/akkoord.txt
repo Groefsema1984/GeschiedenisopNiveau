@@ -17,7 +17,9 @@ CROP_KROP | Krop | Wie was Hildo Krop?
 DEN | den | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schrijver noemt zich Willem. De vos Reynaert bedriegt de andere dieren aan het hof van koning Nob
 DER | der | Assen begon als een dorp rond het klooster Maria in Campis. Na 1602 kwamen de kloostergebouwen in handen van het bestuur van Drenthe. Na 1750 werd Assen het bes
 DER | der | Bij de tijd van pruiken en revoluties horen begrippen als abolitionisme, grondrechten, scheiding der machten. Ken je de betekenis, dan begrijp je de verhalen en
+DER | der | Dat is de betekenis van scheiding der machten.
 DER | der | De tuin der lusten
+DER | der | De tuin der lusten is van Jeroen Bosch.
 DER | der | Jeroen Bosch leefde van ongeveer 1450 tot 1516 in 's-Hertogenbosch. Zijn echte naam was Jheronimus van Aken. Hij noemde zich naar zijn stad. Bosch schilderde ee
 DER | der | Jeroen Bosch schildert De tuin der lusten
 DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. Aletta Jacobs gaat als eerste vrouw naar de universiteit in 1871. Hoeveel jaar zit daartussen?
@@ -28,6 +30,7 @@ DER | der | Karel de Grote wordt tot keizer gekroond in 800. Jeroen Bosch schild
 DER | der | Maria van Bourgondië tekent het Groot Privilege in 1477. Jeroen Bosch schildert De tuin der lusten in 1500. Hoeveel jaar zit daartussen?
 DER | der | Mijn bekendste schilderij heet De tuin der lusten.
 DER | der | Rond 970 wordt een kerk in Varik al genoemd. De dikke toren is vanaf ongeveer 1300 in fasen gebouwd, onderaan van tufsteen en hoger van baksteen. Op een kaart v
+DER | der | Scheiding der machten betekent iets anders: het verdelen van de macht over wetgevende, uitvoerende en rechtsprekende organen.
 DES | des | In 1872 opende Vlissingen een badplaats en ging de stad zich richten op toerisme. Er kwamen meer badkoetsen, een weg van de stad naar het strand en het Grand Ho
 DES | des | Willem van Heeckeren van Kell was directeur van het Kabinet des Konings van Willem III. Ook was hij minister van Buitenlandse Zaken en lid van de Tweede Kamer. 
 DEZE_WASMIDDEL | die | Afval van iemand die gewei bewerkte
@@ -991,6 +994,8 @@ MORFOLOGIK_RULE_NL_NL | Emmius | In 1614 richtten de Staten van Stad en Lande ee
 MORFOLOGIK_RULE_NL_NL | Emmius | Mijn eerste rector was Ubbo Emmius.
 MORFOLOGIK_RULE_NL_NL | Emmius | Ubbo Emmius
 MORFOLOGIK_RULE_NL_NL | Empele | Empel heette toen Empele.
+MORFOLOGIK_RULE_NL_NL | Encyclopédie | De Encyclopédie van de verlichting
+MORFOLOGIK_RULE_NL_NL | Encyclopédie | De Encyclopédie van de verlichting ziet er anders uit en hoort bij tijdvak 7. Kijk nog eens goed naar wat je op de afbeelding ziet.
 MORFOLOGIK_RULE_NL_NL | Eneasroman | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij voor mensen in Maastricht de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor g
 MORFOLOGIK_RULE_NL_NL | Engelmundus | De kerk is genoemd naar Engelmundus.
 MORFOLOGIK_RULE_NL_NL | Engelmundus | Het wapen van Velsen toont het Lam Gods met een vaandel, een teken uit het vroege christendom. Willibrord en Engelmundus brachten volgens de overlevering het ge
@@ -1424,6 +1429,7 @@ MORFOLOGIK_RULE_NL_NL | Haghe | Canon van Eindhoven: Het klooster, Ten Haghe
 MORFOLOGIK_RULE_NL_NL | Haghe | Drie zinnen over het venster Het klooster, Ten Haghe. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Haghe | Het klooster Mariënhage, ook Ten Haghe genoemd, is een van de oudste gebouwen van Eindhoven. Het werd in 1420 gesticht. Op deze plek woonden eerder de heren van
 MORFOLOGIK_RULE_NL_NL | Haghe | Het klooster, Ten Haghe
+MORFOLOGIK_RULE_NL_NL | Hagunnan | Hagunnan betekent begonnen. De zin gaat over vogels en nesten, niet over de oogst.
 MORFOLOGIK_RULE_NL_NL | Hairlem | Canon van Haarlem: Haerlem of Hairlem, of deftig Harlemum
 MORFOLOGIK_RULE_NL_NL | Hairlem | Drie zinnen over het venster Haerlem of Hairlem, of deftig Harlemum. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Hairlem | Haerlem of Hairlem, of deftig Harlemum
@@ -2374,6 +2380,7 @@ MORFOLOGIK_RULE_NL_NL | Nekkermenneke | Het Nekkermenneke woont in het water.
 MORFOLOGIK_RULE_NL_NL | Nekkermenneke | Vooral in de winter vertelden familie en buren elkaar verhalen rond de kachel. Die gingen over dansende katten, dwaallichten, kabouters, heksen, heiligen en dui
 MORFOLOGIK_RULE_NL_NL | Nekkermenneke | Waarvoor diende het verhaal van het Nekkermenneke?
 MORFOLOGIK_RULE_NL_NL | Nellefabriek | Van Nellefabriek
+MORFOLOGIK_RULE_NL_NL | Nestas | Nestas betekent nesten. De zin gaat niet over ridders.
 MORFOLOGIK_RULE_NL_NL | Nierspoort | Rond 800 stond er een klein kerkje op de plek van de huidige Martinustoren. Om de stad kwam een aarden wal met een gracht en drie poorten: de Maaspoort, de Nier
 MORFOLOGIK_RULE_NL_NL | Niervaert | Begin veertiende eeuw vond turfsteker Jan Bautoen in Niervaert, bij het huidige Klundert, volgens het verhaal een hostie in de grond die begon te bloeden. De pa
 MORFOLOGIK_RULE_NL_NL | Niervaert | De kernen van Moerdijk hebben pas sinds 1997 één bestuur, maar hun geschiedenis loopt al eeuwen samen. Klundert heette eerst Die Overdraghe, Zevenbergen werd in
@@ -3663,6 +3670,7 @@ MORFOLOGIK_RULE_NL_NL | Vlie | In 944 liet koning Otto I de bezittingen van de U
 MORFOLOGIK_RULE_NL_NL | Vlisco | Na de Eerste Wereldoorlog groeide de welvaart en dat gaf de kunst nieuwe energie. Een bekende stroming was De Stijl, met strakke lijnen en de primaire kleuren r
 MORFOLOGIK_RULE_NL_NL | Vlisco | Philips en Vlisco waren sterk in ontwerp.
 MORFOLOGIK_RULE_NL_NL | Voetius | In 1634 richtte het stadsbestuur een Illustre School op. In 1636 werd die een universiteit. De lessen werden gegeven in de oude kapittelzaal van de Dom. De stad
+MORFOLOGIK_RULE_NL_NL | Vogala | Vogala lijkt op vogels: de zin gaat over vogels die nesten maken.
 MORFOLOGIK_RULE_NL_NL | Vogelensangh | De bekende architect Pierre Cuypers ontwierp de Ewaldenkerk in Druten. Om genoeg stenen te hebben, liet hij eerst een steenfabriek bouwen. Na de bouw ging die v
 MORFOLOGIK_RULE_NL_NL | Volkerakdam | In de nacht van 31 januari op 1 februari 1953 zorgde een zware storm samen met springtij voor een enorme vloed. Dijken braken en grote delen van Zeeland, Zuid-H
 MORFOLOGIK_RULE_NL_NL | Volkerakdam | Na 1953 maakte de regering het Deltaplan: zeegaten werden met dammen afgesloten. Bij Willemstad kwamen grote bouwwerken. In 1964 werd de Haringvlietbrug geopend
@@ -4400,7 +4408,10 @@ MORFOLOGIK_RULE_NL_NL | oer-Rijn | Een zomerkamp aan de oer-Rijn (4500 voor Chri
 MORFOLOGIK_RULE_NL_NL | oer-Rijn | Een zomerkamp aan de oer-Rijn (4500 voor Christus). Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | oer-Rijn | Een zomerkamp aan de oer-Rijn.
 MORFOLOGIK_RULE_NL_NL | olla | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | olla | Bij Hebban olla vogala horen de jaartallen ca. 1100.
 MORFOLOGIK_RULE_NL_NL | olla | Canonvenster 6: Hebban olla vogala
+MORFOLOGIK_RULE_NL_NL | olla | Dat is Hebban olla vogala (ca. 1100).
+MORFOLOGIK_RULE_NL_NL | olla | Dat past niet bij Hebban olla vogala: een van de oudste geschreven zinnen in het Nederlands (ca. 1100).
 MORFOLOGIK_RULE_NL_NL | olla | Drie zinnen over Hebban olla vogala. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala"
 MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" in 1100. De Opstand tegen de Spaanse koning begint in 1568. Hoeveel jaar zit daartussen?
@@ -4409,6 +4420,9 @@ MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" i
 MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Willem van Oranje wordt vermoord in Delft in 1584. Hoeveel jaar zit daartussen?
 MORFOLOGIK_RULE_NL_NL | olla | Een van de oudste zinnen in het Nederlands is Hebban olla vogala: alle vogels zijn al aan hun nest begonnen. Een monnik schreef hem rond 1100 op, waarschijnlijk
 MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala
+MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala (ca. 1100) gaat over iets anders: een van de oudste geschreven zinnen in het Nederlands.
+MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala hoort bij tijdvak 4: een van de oudste geschreven zinnen in het Nederlands.
+MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala is een van de oudste Nederlandse zinnen, geen lied over Willem van Oranje.
 MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala? Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | olla | In welke grote periode hoort Hebban olla vogala?
@@ -4640,7 +4654,10 @@ MORFOLOGIK_RULE_NL_NL | vicus | Naast het castellum lag een burgerlijke nederzet
 MORFOLOGIK_RULE_NL_NL | vicus | Over welk venster uit de Canon van Leidsche Rijn gaat dit? Naast het fort lag een burgerdorp, een vicus.
 MORFOLOGIK_RULE_NL_NL | vlöggeln | Al in 1846 schreef een journalist over het vlöggeln in Ootmarsum. Dat gebeurt nog elk jaar: met Pasen lopen ongetrouwde jonge mannen, de paaskerels, hand in han
 MORFOLOGIK_RULE_NL_NL | vogala | "Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een b
+MORFOLOGIK_RULE_NL_NL | vogala | Bij Hebban olla vogala horen de jaartallen ca. 1100.
 MORFOLOGIK_RULE_NL_NL | vogala | Canonvenster 6: Hebban olla vogala
+MORFOLOGIK_RULE_NL_NL | vogala | Dat is Hebban olla vogala (ca. 1100).
+MORFOLOGIK_RULE_NL_NL | vogala | Dat past niet bij Hebban olla vogala: een van de oudste geschreven zinnen in het Nederlands (ca. 1100).
 MORFOLOGIK_RULE_NL_NL | vogala | Drie zinnen over Hebban olla vogala. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala"
 MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala" in 1100. De Opstand tegen de Spaanse koning begint in 1568. Hoeveel jaar zit daartussen?
@@ -4649,6 +4666,9 @@ MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala"
 MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Willem van Oranje wordt vermoord in Delft in 1584. Hoeveel jaar zit daartussen?
 MORFOLOGIK_RULE_NL_NL | vogala | Een van de oudste zinnen in het Nederlands is Hebban olla vogala: alle vogels zijn al aan hun nest begonnen. Een monnik schreef hem rond 1100 op, waarschijnlijk
 MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala
+MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala (ca. 1100) gaat over iets anders: een van de oudste geschreven zinnen in het Nederlands.
+MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala hoort bij tijdvak 4: een van de oudste geschreven zinnen in het Nederlands.
+MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala is een van de oudste Nederlandse zinnen, geen lied over Willem van Oranje.
 MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala? Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | vogala | In welke grote periode hoort Hebban olla vogala?
@@ -4700,6 +4720,7 @@ NL_CHECKCASE_CHRISTENDOM | Christendom | In 1740 schreef hij Het innige Christen
 NL_CHECKCASE_CHRISTENEN | Christenen | Canon van Velsen: Eerste Christenen
 NL_CHECKCASE_CHRISTENEN | Christenen | Drie zinnen over het venster Eerste Christenen. Eén zin klopt niet.
 NL_CHECKCASE_CHRISTENEN | Christenen | Eerste Christenen
+NL_CHECKCASE_CHRISTUS_ZIJN | Christus zijn | Jaren na Christus zijn altijd later dan jaren voor Christus.
 NL_CHECKCASE_DE_CLERCQ | de Clercq | Boeren in Twente weefden al eeuwenlang 's avonds linnen om wat bij te verdienen. In de negentiende eeuw werd katoen populair. De handelaar Willem de Clercq wild
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock
 NL_CHECKCASE_DE_COCK | de Cock | Hendrik de Cock was dominee in Ulrum. Hij vond dat de Hervormde Kerk te ver afweek van het oude geloof. In 1833 werd hij geschorst. In 1834 stapte hij met een d
@@ -4755,6 +4776,7 @@ NL_CHECKCASE_GEMEENTE | Gemeente | Drie zinnen over het venster Gemeente Ede. E�
 NL_CHECKCASE_GEMEENTE | Gemeente | Drie zinnen over het venster Gemeente Moerdijk. Eén zin klopt niet.
 NL_CHECKCASE_GEMEENTE | Gemeente | Drie zinnen over het venster Gemeente in de groei. Eén zin klopt niet.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Canon van Rotterdam: Vluchten voor de grote oorlog
+NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Dat past niet bij de Eerste Wereldoorlog: een grote oorlog in Europa waarin Nederland neutraal bleef (1914 – 1918).
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Drie zinnen over het venster Vluchten voor de grote oorlog. Eén zin klopt niet.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef.

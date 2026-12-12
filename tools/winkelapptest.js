@@ -52,6 +52,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     await t.route('https://op-niveau.nl/**',r=>r.fulfill({status:200,contentType:'text/html',body:'<title>op-niveau</title>'}));
     const q=await t.newPage(); q.on('pageerror',e=>errs.push(e.message)); await q.goto(URL+'?test=1'); await q.waitForTimeout(1000);
     ok(await q.evaluate(()=>scherm==='klasKiezen'&&S.opnTest&&S.demo&&S.naam==='Gast'),'niveautest: anoniem beginnen met groep kiezen');
+    await q.evaluate(()=>{ S.klas='groep 6'; bewaar(false); go('instapIntro') });
+    await q.goto(URL); await q.waitForTimeout(900);
+    ok(!q.url().startsWith('http://127.0.0.1')||await q.evaluate(()=>typeof scherm!=='undefined'&&scherm==='welkom'),'daarna zonder ?test=1: niet de instaptoets (in de app terug naar alle vakken)');
+    await q.goto(URL+'?test=1'); await q.waitForTimeout(900);
+    ok(await q.evaluate(()=>scherm==='klasKiezen'&&S.opnTest),'opnieuw naar de instaptoets: begint weer met groep of klas kiezen');
     await q.selectOption('#kKlas','groep 6'); await q.evaluate(()=>kiesKlas()); await q.waitForTimeout(300);
     await q.evaluate(()=>startInstap()); await q.evaluate(()=>instapKlaar(4)); await q.waitForTimeout(300);
     ok(await q.evaluate(()=>scherm==='uitslag')&&/"n":4/.test(await q.evaluate(()=>localStorage.getItem('opn-test-geschiedenis')||'')),'niveautest: uitslag van de instaptoets, bewaard op het apparaat');

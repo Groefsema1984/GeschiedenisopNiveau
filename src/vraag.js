@@ -132,6 +132,11 @@ function invoerVak(id,extra=''){
 }
 const tekstBlok = it => it.tekst?`<div class="leestekst" tabindex="0">${it.tekst}</div>`:'';
 const dicteeKnop = it => it.dictee?`<button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 ${it.dom==='L'?'Luister (nog een keer)':'Luister nog een keer'}</button>`:'';
+// Korte uitleg vooraf bij een nieuw leerdoel (één keer per leerdoel), daarna zelf proberen.
+function leeropdrachtHtml(it){
+  if(!it.leeropdracht) return ''; const ld=LD[it.ld]; if(!ld||!ld.uitleg) return '';
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Dit ga je leren</span><p>${ld.uitleg}</p></div><p class="eyebrow">Nu jij!</p>`;
+}
 function itemHtml(it){
   const ld=LD[it.ld]; let h='';
   const vraag=`${tekstBlok(it)}<div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}${dicteeKnop(it)}`;

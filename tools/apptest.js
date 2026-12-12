@@ -22,6 +22,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const wk=await p.locator('.weekkaart').innerText().catch(()=>'');
   ok(/Op weg naar Niveau 8/.test(wk)&&/4 oefendagen/.test(wk)&&!/Weekdoel/.test(wk),'dashboard toont progressiemeter en dagenteller: '+wk.replace(/\n+/g,' | ').slice(0,140));
   if(process.env.FOTO) await p.locator('.weekkaart').screenshot({path:process.env.FOTO+'/home.png'});
+  { let lo=false; for(let k=0;k<12&&!lo;k++){ await p.evaluate(()=>{ startOefen({modus:'slim'}) }); await p.waitForTimeout(200); lo=await p.locator('#qbody .leeropdracht').count()>0 }
+    ok(lo,'nieuw leerdoel begint met uitleg vooraf ("Nieuw! Dit ga je leren")') }
   await p.evaluate(()=>{ startOefen({modus:'slim'}); for(let k=0;k<10;k++){ const it=Q.it; onthoudBegin(it); verwerk(it,{goed:true,zeker:true,gegeven:'',juist:''}); SES.res.push(true); SES.recent.push(it.ld); if(k<9) volgendeItem() } eindeSessie() });
   await p.waitForTimeout(300);
   const uit=await p.locator('#app').innerText();

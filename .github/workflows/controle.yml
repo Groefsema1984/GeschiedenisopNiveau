@@ -65,3 +65,4 @@ jobs:
           node tools/terugtest.js
           node tools/winkelapptest.js
           node tools/steuntest.js
+          node tools/waaromtest.js

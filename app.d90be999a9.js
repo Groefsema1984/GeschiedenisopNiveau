@@ -6,6 +6,7 @@
 const OPN_APP = /OpNiveauApp/.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
 const OPN_START = 'https://op-niveau.nl/app/?winkel=1';
 const OPN_SCHIL = OPN_APP || (() => { try {
+  if (/[?&]schil=0/.test(location.search)) { ['opn-schil', 'opn-test', 'opn-terug', 'opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); return false; }   // ?schil=0: gewone site (bv. 'Meer over' na de instaptoets)
   if (/[?&]schil=1/.test(location.search)) sessionStorage.setItem('opn-schil', '1');
   return sessionStorage.getItem('opn-schil') === '1';
 } catch (e) { return false; } })();
@@ -151,6 +152,13 @@ function opnSlimBalk() {
   }
 }
 
+// Groep uit de app: op-niveau.nl/app geeft ?groep= mee, alleen een getal 3-14 (3-8 = groep 3-8, 9-14 = klas 1-6).
+// Het vak kiest daarmee zelf de groep voor als die nog niet bekend is. Er wordt niets anders bewaard dan dit getal, alleen in deze sessie.
+globalThis.OPN_GROEP = (() => { try {
+  const q = new URLSearchParams(location.search).get('groep'), n = +(q || sessionStorage.getItem('opn-groep') || 0);
+  if (n >= 3 && n <= 14) { if (q) sessionStorage.setItem('opn-groep', String(n)); return n; }
+} catch (e) { } return 0; })();
+
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -181,6 +189,14 @@ async function gsMasterIn(code){
 }
 // vergrendelt dit apparaat weer (in alle apps tegelijk)
 function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} }
+// Makerstoegang vanaf het startscherm van de Op Niveau-app: het startscherm opent het vak met #gsm=<code>.
+// De code gaat meteen uit het adres. Is hij nieuw op dit apparaat, dan stopt de app even (de rest van dit script
+// draait niet, zodat het vak niet doorstuurt), wordt de code gecontroleerd tegen GS_MASTER en laadt de pagina opnieuw.
+if(/^#gsm=/.test(location.hash)){
+  const c=gsMasterNorm(decodeURIComponent(location.hash.slice(5)));
+  history.replaceState(null,'',location.pathname+location.search);
+  if(c!==gsMasterCode()){ gsMasterIn(c).then(()=>location.reload()); throw new Error('De code wordt gecontroleerd'); }
+}
 
 // Geschiedenis op Niveau © 2026 Op Niveau. Alle rechten voorbehouden. Zie LICENSE.
 // ===== Geschiedenis op Niveau · kern: instellingen, hulpfuncties, staat, opslag en synchronisatie =====
@@ -188,7 +204,7 @@ function gsMasterUit(){ try{ localStorage.removeItem(GS_MASTER_KEY) }catch(e){} 
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'd9cff14b4a';
+const BOUW = 'd90be999a9';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -226,7 +242,7 @@ const TV_SUBS = [['tv1','1 Jagers en boeren'],['tv2','2 Grieken en Romeinen'],['
 const SUBDOMEINEN = {
   T:[{id:'eeuwen',naam:'Eeuwen en jaartallen'},{id:'ordenen',naam:'Ordenen op de tijdlijn'},{id:'rekenen',naam:'Rekenen met tijd'},{id:'perioden',naam:'Perioden en indelingen'}],
   P:TV_SUBS, C:TV_SUBS, B:TV_SUBS,
-  R:[{id:'inhoud',naam:'Wat vertelt de bron?'},{id:'maker',naam:'Maker en bedoeling'},{id:'betrouwbaar',naam:'Betrouwbaar en bruikbaar'}],
+  R:[{id:'inhoud',naam:'Wat vertelt de bron?'},{id:'maker',naam:'Maker en bedoeling'},{id:'betrouwbaar',naam:'Betrouwbaar en bruikbaar'},{id:'beeld',naam:'Kijken naar plaatjes'},{id:'film',naam:'Kijken naar een filmpje'}],
   V:[{id:'oorzaak',naam:'Oorzaak en gevolg'},{id:'verandering',naam:'Verandering en continuïteit'},{id:'nu',naam:'Het verleden in het heden'}]
 };
 // Startniveau van de instaptoets: groep 5 = Niveau 1, groep 6 = 3, groep 7 = 5, groep 8 = 7; klas 1 = 9, klas 2 = 10, klas 3 = 11.
@@ -604,6 +620,11 @@ function invoerVak(id,extra=''){
 }
 const tekstBlok = it => it.tekst?`<div class="leestekst" tabindex="0">${it.tekst}</div>`:'';
 const dicteeKnop = it => it.dictee?`<button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 ${it.dom==='L'?'Luister (nog een keer)':'Luister nog een keer'}</button>`:'';
+// Korte uitleg vooraf bij een nieuw leerdoel (één keer per leerdoel), daarna zelf proberen.
+function leeropdrachtHtml(it){
+  if(!it.leeropdracht) return ''; const ld=LD[it.ld]; if(!ld||!ld.uitleg) return '';
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Dit ga je leren</span><p>${ld.uitleg}</p></div><p class="eyebrow">Nu jij!</p>`;
+}
 function itemHtml(it){
   const ld=LD[it.ld]; let h='';
   const vraag=`${tekstBlok(it)}<div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}${dicteeKnop(it)}`;
@@ -941,6 +962,12 @@ function volgende(ctx){
     const opties=(LD[laatste[0]].verwar||[]).filter(id=>LD[id]&&LD[id].niv<=niv);
     if(opties.length) return itemVoor(opties[Math.floor(Math.random()*opties.length)]);
   }
+  // 2b. plaatjesregel (geschiedenis): bij slim oefenen is minstens één op de drie vragen een vraag met een afbeelding
+  if(ctx.modus==='slim'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen'){ const f=SES.figs||[];
+    const film=LD['R'+niv+'.film'], vs=SES.films||[];   // en ongeveer één op de zes een kijkvraag bij een eigen filmpje
+    const mc2=(SES.vormen||[]).length>=2&&SES.vormen.slice(-2).every(v=>v==='mc');   // een filmvraag is meerkeuze: nooit als derde meerkeuze op rij
+    if(film&&!mc2&&vs.length>=5&&!vs.slice(-5).some(Boolean)) return itemVoor(film.id);
+    if(f.length>=2&&!f.slice(-2).some(Boolean)){ const b=LD['R'+niv+'.beeld']; if(b) return itemVoor(b.id) } }
   // 3. domein kiezen (slim: zwakste domein krijgt voorrang) en daarbinnen het zwakste leerdoel
   let doms=ctx.dom?[ctx.dom]:DOMEINEN.map(d=>d.id);
   if(doms.length>1){
@@ -964,7 +991,9 @@ function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0
     const ld=LD[id]; let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
     if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>TIKVORMEN.includes(v));
     for(const vorm of shuffle(vs)){ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break } } }
-  if(h){ h.push(it.vorm); if(h.length>10) h.shift() }
+  if(h){ h.push(it.vorm); if(h.length>10) h.shift(); const f=SES.figs=SES.figs||[]; f.push(!!it.fig); if(f.length>10) f.shift(); const g=SES.films=SES.films||[]; g.push(/<video/.test(it.fig||'')); if(g.length>10) g.shift() }
+  // nieuw leerdoel: eerst een korte uitleg, één keer per leerdoel (Rosenshine; zoals Rekenen, Taal en Engels)
+  if(x.tr===0&&opt.bron==='nieuw'&&LD[id].uitleg&&!(S.lo&&S.lo[id])){ it.leeropdracht=true; S.lo=Object.assign({},S.lo,{[id]:1}) }
   return it }
 
 // ---------- niveau omlaag ----------
@@ -1089,203 +1118,203 @@ const CANON = [
  {nr:1,naam:'Trijntje',jaar:'ca. 5500 v.Chr.',tv:1,niv:1,soort:'persoon',kern:'het oudste skelet dat in Nederland is gevonden',
   g:'Trijntje leeft als jager-verzamelaar bij de rivieren',j:-5500,hints:['Ik werd in 1997 gevonden bij het graven van de Betuweroute.','Ik leefde ruim 7000 jaar geleden van jagen, vissen en verzamelen.','Ik ben het oudste skelet van Nederland en kreeg een meisjesnaam.'],ka:1,
   uitleg:'Trijntje is het oudste bijna complete skelet dat in Nederland is gevonden, bij Hardinxveld-Giessendam. Ze leefde rond 5500 v.Chr. als jager-verzamelaar langs de rivieren. Uit haar graf weten we hoe deze mensen leefden.',
-  vragen:['Hoe kwam Trijntje aan eten?|Door te jagen, vissen en verzamelen|Door graan te kopen op de markt|Door koeien te houden in een stal|Door groente te kweken in een kas','Waar werd Trijntje gevonden?|Bij de rivieren in Zuid-Holland|In een hunebed in Drenthe|In een Romeins fort|Onder een kerk in Utrecht']},
+  vragen:['Hoe kwam Trijntje aan eten?|Door te jagen, vissen en verzamelen|Door graan te kopen op de markt§Markten met geld bestonden in de tijd van Trijntje nog lang niet.|Door koeien te houden in een stal§Boeren met vee kwamen pas later. Trijntje leefde van wat de natuur gaf.|Door groente te kweken in een kas§Kassen bestaan pas een paar honderd jaar. Trijntje leefde ruim 7000 jaar geleden.','Waar werd Trijntje gevonden?|Bij de rivieren in Zuid-Holland|In een hunebed in Drenthe§Hunebedden zijn later gebouwd, en Trijntje lag bij de rivieren.|In een Romeins fort§De Romeinen kwamen pas duizenden jaren na Trijntje.|Onder een kerk in Utrecht§Kerken kwamen pas met het christendom, heel lang na Trijntje.']},
  {nr:2,naam:'Hunebedden',alt:['hunebed','de hunebedden'],jaar:'ca. 3000 v.Chr.',tv:1,niv:1,soort:'voorwerp',kern:'grafkamers van grote zwerfkeien, gebouwd door de eerste boeren in Drenthe',
   g:'De eerste boeren bouwen hunebedden in Drenthe',j:-3200,hints:['Wij zijn meer dan 5000 jaar oud.','De stenen waarvan wij gemaakt zijn, kwamen in de ijstijd mee met het ijs uit Scandinavië.','Je vindt de meeste van ons in Drenthe.'],ka:2,
   uitleg:'Hunebedden zijn grafkamers van enorme zwerfkeien. Ze werden rond 3000 v.Chr. gebouwd door de eerste boeren, het trechterbekervolk. De keien kwamen in de ijstijd mee met het landijs uit Scandinavië.',
-  vragen:['Waarvoor gebruikten de bouwers een hunebed?|Om hun doden te begraven|Om in te wonen|Om graan in te bewaren|Om de zon te aanbidden als tempel','Hoe kwamen de grote stenen in Drenthe?|Het landijs nam ze in de ijstijd mee uit Scandinavië|Romeinen brachten ze per schip|Reuzen gooiden ze daarheen|Boeren hakten ze uit de bergen in Drenthe']},
+  vragen:['Waarvoor gebruikten de bouwers een hunebed?|Om hun doden te begraven|Om in te wonen§Een hunebed is een graf. De mensen woonden in boerderijen in de buurt.|Om graan in te bewaren§Graan bewaarden ze in potten in hun huis, niet in een graf.|Om de zon te aanbidden als tempel§In hunebedden zijn resten van doden en grafgiften gevonden: het waren graven.','Hoe kwamen de grote stenen in Drenthe?|Het landijs nam ze in de ijstijd mee uit Scandinavië|Romeinen brachten ze per schip§De hunebedden zijn duizenden jaren ouder dan de Romeinen in ons land.|Reuzen gooiden ze daarheen§Dat is een oude sage. Echt was het het landijs dat de stenen meenam.|Boeren hakten ze uit de bergen in Drenthe§Drenthe heeft geen bergen. De stenen kwamen met het ijs mee.']},
  {nr:3,naam:'De Romeinse limes',alt:['limes','romeinse limes','de limes'],jaar:'47 – ca. 400',tv:2,niv:2,soort:'gebeurtenis',kern:'de grens van het Romeinse Rijk langs de Rijn, met forten en wachttorens',
   g:'De Romeinen maken de Rijn tot grens van hun rijk',j:47,hints:['Ik was bijna 400 jaar lang een grens.','Langs mij stonden forten, wachttorens en een weg.','Ik liep langs de Rijn, dwars door Nederland.'],ka:7,
   uitleg:'Vanaf het jaar 47 was de Rijn de noordgrens van het Romeinse Rijk: de limes. Langs de rivier stonden forten, zoals in Utrecht en Valkenburg. Ten zuiden ervan leefden mensen als Romeinen, ten noorden leefden Germanen.',
-  vragen:['Welke rivier vormde de limes in Nederland?|De Rijn|De Maas|De IJssel|De Schelde','Wie woonden er ten noorden van de limes?|Germaanse stammen zoals de Friezen|Romeinse soldaten|Grieken|Vikingen uit Amerika']},
+  vragen:['Welke rivier vormde de limes in Nederland?|De Rijn|De Maas§De Maas ligt zuidelijker. De grens van de Romeinen volgde de Rijn.|De IJssel§De limes liep langs de Rijn, van Duitsland tot de zee bij Katwijk.|De Schelde§De Schelde ligt in Zeeland en België, ver ten zuiden van de limes.','Wie woonden er ten noorden van de limes?|Germaanse stammen zoals de Friezen|Romeinse soldaten§Romeinse soldaten zaten juist ten zuiden van de Rijn, in hun forten.|Grieken§Grieken woonden rond de Middellandse Zee, niet hier.|Vikingen uit Amerika§Vikingen kwamen uit Scandinavië, en pas veel later, rond 800.']},
  {nr:4,naam:'Willibrord',jaar:'658 – 739',tv:3,niv:2,soort:'persoon',kern:'een Engelse monnik die het christendom naar Nederland bracht',
   g:'Willibrord wordt de eerste bisschop van Utrecht',j:695,geb:658,sterf:739,hints:['Ik kwam als monnik over zee uit Engeland.','Ik wilde de Friezen bekeren tot het christendom.','Ik werd de eerste bisschop van Utrecht.'],ka:9,
   uitleg:'Willibrord was een monnik uit Engeland. Rond 690 kwam hij naar ons land om de Friezen te bekeren tot het christendom. Hij werd de eerste bisschop van Utrecht; Utrecht werd zo het centrum van de kerk in de Nederlanden.',
-  vragen:['Van welke stad werd Willibrord bisschop?|Utrecht|Amsterdam|Rome|Dorestad','Wat wilde Willibrord?|De Friezen bekeren tot het christendom|De Romeinen verdrijven|Een handelsstad stichten|Koning van Friesland worden']},
+  vragen:['Van welke stad werd Willibrord bisschop?|Utrecht|Amsterdam§Amsterdam bestond toen nog niet. Die stad ontstond pas rond 1250.|Rome§In Rome werd hij tot bisschop gewijd, maar zijn kerk stond in Utrecht.|Dorestad§Dorestad was een handelsplaats. De kerk van Willibrord stond in Utrecht.','Wat wilde Willibrord?|De Friezen bekeren tot het christendom|De Romeinen verdrijven§De Romeinen waren al lang weg toen Willibrord rond 700 kwam.|Een handelsstad stichten§Willibrord was een monnik die het geloof bracht, geen koopman.|Koning van Friesland worden§Willibrord was zendeling en bisschop, geen koning.']},
  {nr:5,naam:'Karel de Grote',jaar:'742 – 814',tv:3,niv:2,soort:'persoon',kern:'de koning van de Franken die in 800 keizer werd van een groot rijk',
   g:'Karel de Grote wordt tot keizer gekroond',j:800,geb:742,sterf:814,hints:['Ik was koning van de Franken.','Mijn rijk was zo groot dat ik het liet besturen door graven.','In het jaar 800 zette de paus mij een keizerskroon op.'],ka:12,
   uitleg:'Karel de Grote was koning van de Franken. Hij veroverde een groot rijk, van Nederland tot Italië, en liet het besturen door graven die hun gebied in leen kregen. In 800 kroonde de paus hem in Rome tot keizer.',
-  vragen:['Wie kroonde Karel de Grote tot keizer?|De paus|De koning van Engeland|De bisschop van Utrecht|Het volk van de Franken','Hoe liet Karel de Grote zijn grote rijk besturen?|Door graven die land in leen kregen|Door een gekozen parlement|Door de gilden in de steden|Door Romeinse soldaten']},
+  vragen:['Wie kroonde Karel de Grote tot keizer?|De paus|De koning van Engeland§De koning van Engeland had niets te zeggen in Rome. De paus zette de kroon op.|De bisschop van Utrecht§De kroning was in Rome, in het jaar 800, door de paus zelf.|Het volk van de Franken§Keizers werden toen niet door het volk gekozen. De paus kroonde Karel.','Hoe liet Karel de Grote zijn grote rijk besturen?|Door graven die land in leen kregen|Door een gekozen parlement§Een gekozen parlement kwam pas veel later, na 1800.|Door de gilden in de steden§Gilden ontstonden pas later in de steden, en zij bestuurden geen rijk.|Door Romeinse soldaten§Het West-Romeinse Rijk bestond toen al lang niet meer.']},
  {nr:6,naam:'Hebban olla vogala',alt:['hebban olla uogala'],jaar:'ca. 1100',tv:4,niv:3,soort:'voorwerp',kern:'een van de oudste geschreven zinnen in het Nederlands',
   g:'Een monnik schrijft de zin "Hebban olla vogala"',j:1100,hints:['Ik werd rond 1100 opgeschreven door een monnik.','Ik sta achter in een boek dat in Engeland werd bewaard.','Mijn betekenis is: alle vogels zijn nesten begonnen, behalve ik en jij.'],ka:13,
   uitleg:'"Hebban olla vogala nestas hagunnan hinase hic enda thu" is een van de oudste zinnen in het Nederlands. Een Vlaamse monnik schreef hem rond 1100 achter in een boek. Hij betekent: alle vogels zijn nesten begonnen, behalve ik en jij.',
-  vragen:['Wat betekent "Hebban olla vogala nestas hagunnan"?|Alle vogels zijn nesten begonnen|Alle mensen zijn op reis gegaan|Alle ridders zijn ten strijde getrokken|Alle boeren zijn gaan oogsten','Wie schreef de zin "Hebban olla vogala" op?|Een monnik|Een koning|Een Romeinse soldaat|Een koopman van de Hanze']},
+  vragen:['Wat betekent "Hebban olla vogala nestas hagunnan"?|Alle vogels zijn nesten begonnen|Alle mensen zijn op reis gegaan§Vogala lijkt op vogels: de zin gaat over vogels die nesten maken.|Alle ridders zijn ten strijde getrokken§Nestas betekent nesten. De zin gaat niet over ridders.|Alle boeren zijn gaan oogsten§Hagunnan betekent begonnen. De zin gaat over vogels en nesten, niet over de oogst.','Wie schreef de zin "Hebban olla vogala" op?|Een monnik|Een koning§De zin stond als pennenproefje in een boek uit een klooster. Monniken schreven zulke boeken over.|Een Romeinse soldaat§De zin is van rond 1100, lang na de Romeinen.|Een koopman van de Hanze§De Hanze kwam later, en de zin stond in een boek uit een klooster.']},
  {nr:7,naam:'De Hanze',alt:['hanze'],jaar:'1356 – ca. 1450',tv:4,niv:3,soort:'gebeurtenis',kern:'een samenwerkingsverband van handelssteden rond de Noordzee en de Oostzee',
   g:'Handelssteden zoals Deventer en Kampen werken samen in de Hanze',j:1356,hints:['Ik was een groep van wel 200 steden.','Kooplieden uit mijn steden handelden in hout, graan en vis rond de Oostzee.','Kampen, Zwolle en Deventer hoorden bij mij.'],ka:13,
   uitleg:'De Hanze was een samenwerking van handelssteden rond de Noordzee en de Oostzee. De kooplieden beschermden elkaar en kregen samen handelsvoordelen. Steden aan de IJssel, zoals Deventer, Kampen en Zwolle, werden er rijk van.',
-  vragen:['Welke steden in Nederland hoorden bij de Hanze?|Deventer, Kampen en Zwolle|Amsterdam, Rotterdam en Den Haag|Maastricht, Eindhoven en Breda|Leiden, Delft en Haarlem','Waarom werkten de Hanzesteden samen?|Om elkaar te beschermen en samen beter te handelen|Om samen oorlog te voeren tegen de Romeinen|Om een nieuwe kerk te stichten|Om de stadhouder te kiezen']},
+  vragen:['Welke steden in Nederland hoorden bij de Hanze?|Deventer, Kampen en Zwolle|Amsterdam, Rotterdam en Den Haag§Die steden waren geen Hanzesteden. De Hanzesteden lagen vooral aan de IJssel.|Maastricht, Eindhoven en Breda§Die steden liggen in het zuiden. De Hanzesteden lagen vooral aan de IJssel.|Leiden, Delft en Haarlem§Die Hollandse steden hoorden niet bij de Hanze. Deventer, Kampen en Zwolle wel.','Waarom werkten de Hanzesteden samen?|Om elkaar te beschermen en samen beter te handelen|Om samen oorlog te voeren tegen de Romeinen§De Romeinen waren al eeuwen weg toen de Hanze ontstond.|Om een nieuwe kerk te stichten§De Hanze was een verbond van kooplieden, geen kerk.|Om de stadhouder te kiezen§De Hanze ging over handel. Een stadhouder kozen ze niet.']},
  {nr:8,naam:'Jeroen Bosch',alt:['hieronymus bosch','bosch'],jaar:'ca. 1450 – 1516',tv:4,niv:3,soort:'persoon',kern:'een schilder uit Den Bosch van fantasierijke schilderijen over goed en kwaad',
   g:'Jeroen Bosch schildert De tuin der lusten',j:1500,geb:1450,sterf:1516,hints:['Ik woonde en werkte in \'s-Hertogenbosch.','Op mijn schilderijen zie je vreemde monsters, duivels en mensen die straf krijgen.','Mijn bekendste schilderij heet De tuin der lusten.'],ka:14,
   uitleg:'Jeroen Bosch was een schilder uit \'s-Hertogenbosch. Hij schilderde fantasierijke taferelen met monsters en duivels die mensen waarschuwden voor zonde en de hel. Zijn werk was al in zijn eigen tijd beroemd in heel Europa.',
-  vragen:['Waar waarschuwden de schilderijen van Jeroen Bosch voor?|Voor zonde en de straf in de hel|Voor de Spaanse koning|Voor de pest en het water|Voor de Romeinen']},
+  vragen:['Waar waarschuwden de schilderijen van Jeroen Bosch voor?|Voor zonde en de straf in de hel|Voor de Spaanse koning§Bosch schilderde rond 1500, nog voor de Opstand tegen Spanje.|Voor de pest en het water§Op zijn schilderijen draait het om goed en kwaad, zonde en de hel.|Voor de Romeinen§Bosch leefde rond 1500, lang na de Romeinen.']},
  {nr:9,naam:'Maria van Bourgondië',alt:['maria van bourgondie'],jaar:'1457 – 1482',tv:4,niv:3,soort:'persoon',kern:'de hertogin die in 1477 het Groot Privilege tekende',
   g:'Maria van Bourgondië tekent het Groot Privilege',j:1477,geb:1457,sterf:1482,hints:['Mijn vader Karel de Stoute sneuvelde in een veldslag.','Ik moest de gewesten en steden meer rechten geven: het Groot Privilege.','Door mijn huwelijk met Maximiliaan kwamen de Nederlanden bij de Habsburgers.'],ka:17,
   uitleg:'Maria van Bourgondië was hertogin over de Nederlanden. In 1477 moest ze de gewesten en steden meer rechten geven in het Groot Privilege. Door haar huwelijk met Maximiliaan van Oostenrijk kwamen de Nederlanden bij de Habsburgers, de familie van Karel V.',
-  vragen:['Wat was het Groot Privilege?|Een lijst met rechten voor de gewesten en steden|Een verbod op handel met Spanje|Een bijbel in het Nederlands|Een vredesverdrag met de Romeinen','Met wie trouwde Maria van Bourgondië?|Maximiliaan van Oostenrijk|Willem van Oranje|Karel de Grote|Filips II']},
+  vragen:['Wat was het Groot Privilege?|Een lijst met rechten voor de gewesten en steden|Een verbod op handel met Spanje§Het ging om rechten, en de strijd met Spanje kwam pas later.|Een bijbel in het Nederlands§Het was een wettekst met rechten, geen bijbel.|Een vredesverdrag met de Romeinen§Het Groot Privilege is van 1477, eeuwen na de Romeinen.','Met wie trouwde Maria van Bourgondië?|Maximiliaan van Oostenrijk|Willem van Oranje§Willem van Oranje werd pas in 1533 geboren, lang na de dood van Maria.|Karel de Grote§Karel de Grote leefde rond 800, bijna zevenhonderd jaar eerder.|Filips II§Filips II was haar achterkleinzoon. Hij leefde later.']},
  {nr:10,naam:'Erasmus',alt:['desiderius erasmus','erasmus van rotterdam'],jaar:'ca. 1469 – 1536',tv:5,niv:4,soort:'persoon',kern:'een geleerde uit Rotterdam die de kerk bekritiseerde met verstand en humor',
   g:'Erasmus schrijft de Lof der Zotheid',j:1509,geb:1469,sterf:1536,hints:['Ik was een geleerde die in heel Europa woonde en schreef, in het Latijn.','Ik vond dat de kerk moest verbeteren, maar ik wilde geen ruzie of geweld.','Een universiteit en een brug in Rotterdam zijn naar mij genoemd.'],ka:19,
   uitleg:'Erasmus was een humanist uit Rotterdam: een geleerde die de klassieke teksten bestudeerde. In de Lof der Zotheid (1509) lachte hij om de fouten van de kerk en de machtigen. Hij wilde verbetering door verstand en verdraagzaamheid, niet door geweld.',
-  vragen:['Hoe heet het bekendste boek van Erasmus?|Lof der Zotheid|Max Havelaar|Het Achterhuis|Sara Burgerhart','Wat wilde Erasmus?|De kerk verbeteren met verstand, zonder geweld|De kerk met geweld vernietigen|Koning van de Nederlanden worden|De Spaanse koning helpen']},
+  vragen:['Hoe heet het bekendste boek van Erasmus?|Lof der Zotheid|Max Havelaar§Max Havelaar is van Multatuli, uit 1860.|Het Achterhuis§Het Achterhuis is het dagboek van Anne Frank.|Sara Burgerhart§Sara Burgerhart schreven Betje Wolff en Aagje Deken in 1782.','Wat wilde Erasmus?|De kerk verbeteren met verstand, zonder geweld|De kerk met geweld vernietigen§Erasmus was tegen geweld. Hij wilde de kerk met verstand verbeteren.|Koning van de Nederlanden worden§Erasmus was een geleerde die boeken schreef, geen vorst.|Alle boeken over geloof verbieden§Erasmus schreef zelf juist veel boeken over geloof.']},
  {nr:11,naam:'De Opstand',alt:['opstand','de tachtigjarige oorlog','tachtigjarige oorlog'],jaar:'1568 – 1648',tv:5,niv:4,soort:'gebeurtenis',kern:'de strijd van de Nederlanden tegen de Spaanse koning Filips II',
   g:'De Opstand tegen de Spaanse koning begint',j:1568,hints:['Ik begon na de Beeldenstorm van 1566.','Ik duurde tachtig jaar.','Na mij was de Republiek der Zeven Verenigde Nederlanden een eigen staat.'],ka:22,
   uitleg:'In 1568 kwamen de Nederlanden in opstand tegen de Spaanse koning Filips II. Ze verzetten zich tegen hoge belastingen en tegen de vervolging van protestanten. De strijd duurde tachtig jaar; in 1648 erkende Spanje de Republiek.',
-  vragen:['Tegen wie kwamen de Nederlanden in opstand?|De Spaanse koning Filips II|De Franse keizer Napoleon|De paus in Rome|De Duitse bezetter','Wat gebeurde er in 1566, vlak voor de Opstand?|De Beeldenstorm|De watersnood|De eerste treinrit|De oprichting van de VOC','In welk jaar eindigde de Opstand?|1648|1568|1795|1815']},
+  vragen:['Tegen wie kwamen de Nederlanden in opstand?|De Spaanse koning Filips II|De Franse keizer Napoleon§Napoleon kwam pas rond 1800, meer dan twee eeuwen later.|De paus in Rome§De Opstand ging tegen de koning en zijn bestuur, niet tegen de paus.|De Duitse bezetter§Dat was in de Tweede Wereldoorlog, van 1940 tot 1945.','Wat gebeurde er in 1566, vlak voor de Opstand?|De Beeldenstorm|De watersnood§De grote watersnood was in 1953.|De eerste treinrit§De eerste trein reed pas in 1839.|De oprichting van de VOC§De VOC werd pas in 1602 opgericht.','In welk jaar eindigde de Opstand?|1648|1568§In 1568 begon de Opstand juist.|1795§In 1795 kwamen de Fransen. De Opstand was toen al lang voorbij.|1815§In 1815 werd Nederland een koninkrijk.']},
  {nr:12,naam:'Willem van Oranje',alt:['willem de zwijger','prins willem van oranje'],jaar:'1533 – 1584',tv:5,niv:4,soort:'persoon',kern:'de prins die de leider werd van de Opstand tegen Spanje',
   g:'Willem van Oranje wordt vermoord in Delft',j:1584,geb:1533,sterf:1584,hints:['Ik was eerst een trouwe dienaar van de Spaanse koning.','Ik werd de leider van de Opstand en wordt de Vader des Vaderlands genoemd.','Ik werd in 1584 in Delft doodgeschoten.'],ka:22,
   uitleg:'Willem van Oranje was een rijke edelman die eerst de Spaanse koning diende. Hij werd de leider van de Opstand en betaalde legers uit eigen zak. In 1584 werd hij in Delft vermoord door Balthasar Gerards. Het Wilhelmus gaat over hem.',
-  vragen:['Waar werd Willem van Oranje vermoord?|In Delft|In Den Haag|In Brussel|In Madrid','Welk lied gaat over Willem van Oranje?|Het Wilhelmus|Hebban olla vogala|Waar de blanke top der duinen|Het Wien Neêrlands bloed']},
+  vragen:['Waar werd Willem van Oranje vermoord?|In Delft|In Den Haag§Hij werd in 1584 in Delft doodgeschoten, in het Prinsenhof.|In Brussel§Brussel was in Spaanse handen. Willem woonde toen in Delft.|In Madrid§Willem was niet in Madrid. Hij werd in Delft vermoord.','Welk lied gaat over Willem van Oranje?|Het Wilhelmus|Hebban olla vogala§Dat is een oud zinnetje over vogels, geen lied over Willem.|Waar de blanke top der duinen§Dat is een later lied over het vaderland, niet over Willem.|Het Wien Neêrlands bloed§Dat was het volkslied in de negentiende eeuw, maar het gaat niet over Willem.']},
  {nr:13,naam:'Johan van Oldenbarnevelt',alt:['oldenbarnevelt','van oldenbarnevelt'],jaar:'1547 – 1619',tv:6,niv:5,soort:'persoon',kern:'de landsadvocaat van Holland die in 1619 werd onthoofd',
   g:'Johan van Oldenbarnevelt wordt onthoofd in Den Haag',j:1619,geb:1547,sterf:1619,hints:['Ik was de belangrijkste bestuurder van Holland: landsadvocaat.','Ik sloot een bestand van twaalf jaar met Spanje.','Na ruzie met prins Maurits werd ik onthoofd.'],ka:24,
   uitleg:'Johan van Oldenbarnevelt was landsadvocaat van Holland, de machtigste bestuurder van de jonge Republiek. Hij sloot het Twaalfjarig Bestand met Spanje. Na een conflict over geloof en macht met stadhouder Maurits werd hij in 1619 onthoofd.',
-  vragen:['Met wie kreeg Van Oldenbarnevelt ruzie?|Met stadhouder Maurits|Met Napoleon|Met Karel de Grote|Met Michiel de Ruyter','Wat was het Twaalfjarig Bestand?|Een wapenstilstand met Spanje van twaalf jaar|Een handelsreis van twaalf jaar|Een school voor twaalfjarigen|Een belasting van twaalf procent']},
+  vragen:['Met wie kreeg Van Oldenbarnevelt ruzie?|Met stadhouder Maurits|Met Napoleon§Napoleon leefde bijna twee eeuwen later.|Met Karel de Grote§Karel de Grote leefde rond 800, eeuwen eerder.|Met Michiel de Ruyter§De Ruyter was toen nog een kind. De ruzie was met stadhouder Maurits.','Wat was het Twaalfjarig Bestand?|Een wapenstilstand met Spanje van twaalf jaar|Een handelsreis van twaalf jaar§Een bestand is een wapenstilstand: twaalf jaar geen oorlog.|Een school voor twaalfjarigen§Het woord bestand betekent hier: stoppen met vechten.|Een belasting van twaalf procent§Het ging om twaalf jaar zonder oorlog (1609-1621), niet om geld.']},
  {nr:14,naam:'De VOC en de WIC',alt:['voc','wic','voc en wic','de voc','de wic'],jaar:'1602 – 1799',tv:6,niv:5,soort:'gebeurtenis',kern:'handelscompagnieën die met geweld handel dreven in Azië, Afrika en Amerika',
   g:'De VOC wordt opgericht',j:1602,hints:['Wij waren bedrijven van kooplieden met aandeelhouders.','Wij mochten forten bouwen, verdragen sluiten en oorlog voeren.','De ene handelde in Azië, de andere in Afrika en Amerika.'],ka:25,
   uitleg:'De Verenigde Oost-Indische Compagnie (VOC, 1602) handelde in Azië in specerijen, de West-Indische Compagnie (WIC, 1621) in Afrika en Amerika, ook in tot slaaf gemaakte mensen. Ze maakten de Republiek rijk, maar gebruikten daarbij veel geweld.',
-  vragen:['Waar handelde de VOC vooral?|In Azië|In Noord-Amerika|Rond de Oostzee|In Zuid-Europa','Waarin handelde de WIC onder andere?|In tot slaaf gemaakte Afrikanen|In auto\'s|In aardgas|In televisies','Waarom is de VOC een omstreden onderwerp?|Ze maakte veel winst maar gebruikte veel geweld|Ze verloor altijd geld|Ze handelde alleen in tulpen|Ze was een kerk']},
+  vragen:['Waar handelde de VOC vooral?|In Azië|In Noord-Amerika§In Amerika handelde vooral de WIC, de West-Indische Compagnie.|Rond de Oostzee§De handel op de Oostzee was ouder en hoorde niet bij de VOC.|In Zuid-Europa§VOC betekent Verenigde Oost-Indische Compagnie. Ze voer naar Azië.','Waarin handelde de WIC onder andere?|In tot slaaf gemaakte Afrikanen|In auto\'s§Auto\'s bestaan pas sinds ongeveer 1900. De WIC is veel ouder.|In aardgas§Aardgas werd pas in de twintigste eeuw gewonnen.|In televisies§Televisie bestaat pas sinds de twintigste eeuw.','Waarom is de VOC een omstreden onderwerp?|Ze maakte veel winst maar gebruikte veel geweld|Ze verloor altijd geld§De VOC maakte juist heel veel winst.|Ze handelde alleen in tulpen§De VOC handelde vooral in specerijen uit Azië, niet in tulpen.|Ze was een kerk§De VOC was een handelsbedrijf, geen kerk.']},
  {nr:15,naam:'De Beemster',alt:['beemster','beemsterpolder','de beemsterpolder'],jaar:'1612',tv:6,niv:5,soort:'gebeurtenis',kern:'een groot meer dat met windmolens werd drooggemalen tot polder',
   g:'De Beemster wordt drooggemalen',j:1612,hints:['Ik was eerst een groot meer.','Rijke kooplieden lieten mij leegpompen met wel 43 windmolens.','Ik ben nu een polder met rechte wegen en sloten in Noord-Holland.'],ka:24,
   uitleg:'De Beemster was een groot meer in Noord-Holland. Rijke Amsterdamse kooplieden lieten het in 1612 droogmalen met windmolens. Zo ontstond een polder met rechte wegen en vruchtbaar land; nu staat hij op de Werelderfgoedlijst.',
-  vragen:['Hoe werd de Beemster drooggemalen?|Met windmolens|Met stoomgemalen|Met emmers door soldaten|Met elektrische pompen','Wie betaalden het droogmalen van de Beemster?|Rijke Amsterdamse kooplieden|De Spaanse koning|De Romeinen|Monniken']},
+  vragen:['Hoe werd de Beemster drooggemalen?|Met windmolens|Met stoomgemalen§Stoommachines kwamen pas veel later, na 1800.|Met emmers door soldaten§Een heel meer leegscheppen met emmers kan niet. Molens deden het werk.|Met elektrische pompen§Elektriciteit gebruikte men pas ruim twee eeuwen later.','Wie betaalden het droogmalen van de Beemster?|Rijke Amsterdamse kooplieden|De Spaanse koning§Nederland vocht toen juist tegen Spanje.|De Romeinen§De Romeinen waren al lang weg.|Monniken§Rijke kooplieden betaalden, omdat ze met het nieuwe land geld wilden verdienen.']},
  {nr:16,naam:'Hugo de Groot',alt:['hugo grotius','grotius','de groot'],jaar:'1583 – 1645',tv:6,niv:5,soort:'persoon',kern:'een rechtsgeleerde die schreef over het recht van oorlog en vrede',
   g:'Hugo de Groot ontsnapt in een boekenkist uit Slot Loevestein',j:1621,geb:1583,sterf:1645,hints:['Ik was al als kind een wonderkind en ging op mijn elfde studeren.','Ik werd gevangengezet in Slot Loevestein.','Ik ontsnapte in een boekenkist.'],ka:24,
   uitleg:'Hugo de Groot was een slimme rechtsgeleerde. Hij werd gevangengezet in Slot Loevestein omdat hij Van Oldenbarnevelt steunde, maar ontsnapte in 1621 in een boekenkist. Hij schreef over de vrije zee en over regels voor oorlog en vrede tussen landen.',
-  vragen:['Hoe ontsnapte Hugo de Groot uit Slot Loevestein?|In een boekenkist|Via een tunnel|Verkleed als soldaat|Met een luchtballon','Waarover schreef Hugo de Groot?|Over regels voor oorlog en vrede tussen landen|Over de sterren en planeten|Over schilderkunst|Over het droogmalen van meren']},
+  vragen:['Hoe ontsnapte Hugo de Groot uit Slot Loevestein?|In een boekenkist|Via een tunnel§Hij lag in een kist waarin boeken werden gebracht en gehaald.|Verkleed als soldaat§Hij verstopte zich in een boekenkist, niet in een uniform.|Met een luchtballon§Luchtballonnen bestonden in 1621 nog niet.','Waarover schreef Hugo de Groot?|Over regels voor oorlog en vrede tussen landen|Over de sterren en planeten§Over sterren en planeten schreef Huygens. De Groot schreef over recht.|Over schilderkunst§De Groot was jurist en schreef over recht en wetten.|Over het droogmalen van meren§Dat deed Leeghwater. De Groot schreef over recht tussen landen.']},
  {nr:17,naam:'De Statenbijbel',alt:['statenbijbel'],jaar:'1637',tv:6,niv:5,soort:'voorwerp',kern:'de eerste bijbel die uit de oorspronkelijke talen in het Nederlands werd vertaald',
   g:'De Statenbijbel verschijnt',j:1637,hints:['Ik werd betaald door de Staten-Generaal.','Geleerden vertaalden mij uit het Hebreeuws en Grieks.','In bijna elk protestants gezin lag ik op tafel.'],ka:24,
   uitleg:'De Statenbijbel verscheen in 1637. De Staten-Generaal betaalden de vertaling uit het Hebreeuws en Grieks. Hij werd in protestantse gezinnen veel gelezen en had grote invloed op de Nederlandse taal.',
-  vragen:['Wie betaalde de Statenbijbel?|De Staten-Generaal|De paus|De VOC|De koning van Spanje','Waarom was de Statenbijbel belangrijk voor de taal?|Veel mensen lazen hem, daardoor werd het Nederlands eenvormiger|Hij was in het Latijn geschreven|Hij verbood het Nederlands|Hij was alleen voor geleerden']},
+  vragen:['Wie betaalde de Statenbijbel?|De Staten-Generaal|De paus§De Statenbijbel was voor protestanten. De paus betaalde die niet.|De VOC§Het woord Staten zit in de naam: de Staten-Generaal betaalden.|De koning van Spanje§Spanje was katholiek en de vijand. Het betaalde geen protestantse bijbel.','Waarom was de Statenbijbel belangrijk voor de taal?|Veel mensen lazen hem, daardoor werd het Nederlands eenvormiger|Hij was in het Latijn geschreven§Hij was juist in het Nederlands geschreven.|Hij verbood het Nederlands§Hij was zelf in het Nederlands, dus hij verbood het niet.|Hij was alleen voor geleerden§Hij lag in heel veel huizen en kerken, voor gewone mensen.']},
  {nr:18,naam:'Rembrandt',alt:['rembrandt van rijn'],jaar:'1606 – 1669',tv:6,niv:5,soort:'persoon',kern:'de beroemde schilder van De Nachtwacht',
   g:'Rembrandt schildert De Nachtwacht',j:1642,geb:1606,sterf:1669,hints:['Ik werd geboren in Leiden en werkte in Amsterdam.','Ik was een meester in licht en donker.','Mijn bekendste schilderij toont een schutterij en hangt in het Rijksmuseum.'],ka:24,
   uitleg:'Rembrandt van Rijn is de bekendste schilder van de Gouden Eeuw. Hij was een meester in licht en donker. Zijn grootste schilderij, De Nachtwacht (1642), toont een Amsterdamse schutterij en hangt in het Rijksmuseum.',
-  vragen:['Welk schilderij maakte Rembrandt?|De Nachtwacht|De aardappeleters|De tuin der lusten|Het meisje met de parel','Waar hangt De Nachtwacht?|In het Rijksmuseum in Amsterdam|In het Louvre in Parijs|In het Achterhuis|In Slot Loevestein']},
+  vragen:['Welk schilderij maakte Rembrandt?|De Nachtwacht|De aardappeleters§De aardappeleters is van Vincent van Gogh.|De tuin der lusten§De tuin der lusten is van Jeroen Bosch.|Het meisje met de parel§Het meisje met de parel is van Johannes Vermeer.','Waar hangt De Nachtwacht?|In het Rijksmuseum in Amsterdam|In het Louvre in Parijs§Het Louvre heeft veel schilderijen, maar De Nachtwacht hangt in Amsterdam.|In het Achterhuis§Het Achterhuis is het huis waar Anne Frank onderdook.|In Slot Loevestein§Slot Loevestein is het kasteel waar Hugo de Groot gevangenzat.']},
  {nr:19,naam:'De Atlas Maior van Blaeu',alt:['atlas maior','blaeu','de atlas maior'],jaar:'1662',tv:6,niv:5,soort:'voorwerp',kern:'de grootste en duurste atlas van de zeventiende eeuw',
   g:'Joan Blaeu geeft de Atlas Maior uit',j:1662,hints:['Ik besta uit elf grote boeken met kaarten.','Ik was het duurste boek van mijn tijd.','Joan Blaeu maakte mij in Amsterdam.'],ka:25,
   uitleg:'De Atlas Maior van Joan Blaeu (1662) was de grootste atlas van zijn tijd, met zo\'n 600 kaarten in elf delen. Amsterdam was toen het centrum van de kaartenmakers, omdat de handelsschepen er alle kennis over de wereld binnenbrachten.',
-  vragen:['Waarom werden in Amsterdam zulke goede kaarten gemaakt?|Handelsschepen brachten er kennis over de hele wereld binnen|Er waren geen schepen|De Romeinen hadden er kaarten achtergelaten|De koning verbood kaarten in andere steden']},
+  vragen:['Waarom werden in Amsterdam zulke goede kaarten gemaakt?|Handelsschepen brachten er kennis over de hele wereld binnen|Er waren geen schepen§Amsterdam had juist heel veel schepen.|De Romeinen hadden er kaarten achtergelaten§De Romeinen kenden de wereld veel minder. De kennis kwam met de eigen schepen.|De koning verbood kaarten in andere steden§De Republiek had toen geen koning.']},
  {nr:20,naam:'Michiel de Ruyter',alt:['de ruyter','michiel adriaenszoon de ruyter'],jaar:'1607 – 1676',tv:6,niv:5,soort:'persoon',kern:'de admiraal die zeeslagen won tegen de Engelsen',
   g:'Michiel de Ruyter vaart met de vloot naar Chatham',j:1667,geb:1607,sterf:1676,hints:['Ik begon als scheepsjongen in Vlissingen.','Ik werd de belangrijkste admiraal van de Republiek.','In 1667 voer ik de rivier op naar Chatham en nam het Engelse vlaggenschip mee.'],ka:24,
   uitleg:'Michiel de Ruyter begon als scheepsjongen en werd admiraal van de vloot van de Republiek. Hij won zeeslagen tegen Engeland, zoals de Tocht naar Chatham in 1667. Hij is een held, maar voer ook mee bij de verovering van slavenforten in West-Afrika.',
-  vragen:['Tegen welk land vocht Michiel de Ruyter vooral op zee?|Engeland|Duitsland|Indonesië|België']},
+  vragen:['Tegen welk land vocht Michiel de Ruyter vooral op zee?|Engeland|Duitsland§Duitsland bestond toen nog niet als één land. De zeeoorlogen gingen tegen Engeland.|Indonesië§Daar voer de VOC. De Ruyter vocht vooral tegen de Engelsen.|België§België bestond toen nog niet. Het werd pas in 1830 een land.']},
  {nr:21,naam:'Christiaan Huygens',alt:['huygens'],jaar:'1629 – 1695',tv:6,niv:5,soort:'persoon',kern:'een wetenschapper die het slingeruurwerk uitvond',
   g:'Christiaan Huygens vindt het slingeruurwerk uit',j:1656,geb:1629,sterf:1695,hints:['Ik was een wis- en natuurkundige uit Den Haag.','Met mijn zelfgemaakte telescoop zag ik de ring om Saturnus.','Ik vond een klok uit die heel precies de tijd aangaf.'],ka:26,
   uitleg:'Christiaan Huygens was een van de grootste wetenschappers van zijn tijd. Hij ontdekte de ring van Saturnus en vond in 1656 het slingeruurwerk uit, een klok die veel preciezer was dan alle klokken ervoor. Hij deed proeven en rekende ze na: de wetenschappelijke revolutie.',
-  vragen:['Wat ontdekte Christiaan Huygens met zijn telescoop?|De ring om Saturnus|Amerika|De Noordpool|Het aardgas in Slochteren']},
+  vragen:['Wat ontdekte Christiaan Huygens met zijn telescoop?|De ring om Saturnus|Amerika§Columbus bereikte Amerika al in 1492.|De Noordpool§De Noordpool bereikte men pas rond 1900.|Het aardgas in Slochteren§Het gas bij Slochteren werd pas in 1959 gevonden.']},
  {nr:22,naam:'Spinoza',alt:['baruch de spinoza','baruch spinoza'],jaar:'1632 – 1677',tv:6,niv:5,soort:'persoon',kern:'een filosoof die opkwam voor vrijheid van denken',
   g:'Spinoza pleit in een boek voor vrijheid van denken',j:1670,geb:1632,sterf:1677,hints:['Ik kwam uit een Portugees-joodse familie in Amsterdam.','Ik verdiende mijn geld met het slijpen van lenzen.','Ik vond dat iedereen vrij moest kunnen denken en schrijven.'],ka:26,
   uitleg:'Baruch de Spinoza was een filosoof uit Amsterdam. Hij werd uit de joodse gemeenschap gezet om zijn ideeën over God. In 1670 schreef hij dat de staat vrijheid van denken en meningsuiting moet beschermen. Hij verdiende zijn geld als lenzenslijper.',
-  vragen:['Waarvoor kwam Spinoza op?|Vrijheid van denken en meningsuiting|Een sterke koning met alle macht|Meer belasting voor boeren|Oorlog met Engeland']},
+  vragen:['Waarvoor kwam Spinoza op?|Vrijheid van denken en meningsuiting|Een sterke koning met alle macht§Spinoza wilde juist vrijheid, niet één man met alle macht.|Meer belasting voor boeren§Spinoza was filosoof en schreef over denken en geloof.|Oorlog met Engeland§Spinoza schreef over vrijheid en vrede, niet over oorlog.']},
  {nr:23,naam:'Slavernij',alt:['de slavernij','het slavernijverleden'],jaar:'ca. 1637 – 1863',tv:6,niv:5,soort:'gebeurtenis',kern:'het onvrij maken, verhandelen en uitbuiten van mensen, onder meer op plantages in Suriname',
   g:'De WIC verovert fort Elmina en gaat handelen in tot slaaf gemaakte mensen',j:1637,hints:['Ik begon voor Nederland rond 1637 aan de kust van West-Afrika.','Mensen werden over de oceaan gebracht en moesten werken op plantages.','Op 1 juli 1863 kwam er een einde aan mij in Suriname: Keti Koti.'],ka:29,
   uitleg:'Nederlanders hebben meer dan 500.000 Afrikanen als slaaf verhandeld. Ze moesten onder dwang werken op plantages in Suriname en op de Antillen. Op 1 juli 1863 werd de slavernij afgeschaft; dat wordt herdacht en gevierd met Keti Koti.',
-  vragen:['Waar moesten tot slaaf gemaakte mensen werken?|Op plantages in Suriname en op de Antillen|In de fabrieken van Twente|Op de schepen van de Hanze|In de kerken van Utrecht','Wanneer werd de slavernij in Suriname afgeschaft?|1 juli 1863|5 mei 1945|17 augustus 1945|1 februari 1953','Wat betekent Keti Koti?|De ketenen zijn gebroken|Lang leve de koning|Vrede op aarde|Alle vogels zijn nesten begonnen']},
+  vragen:['Waar moesten tot slaaf gemaakte mensen werken?|Op plantages in Suriname en op de Antillen|In de fabrieken van Twente§Die fabrieken kwamen later. Tot slaaf gemaakte mensen werkten overzee op plantages.|Op de schepen van de Hanze§De Hanze lag rond de Oostzee en was toen al voorbij.|In de kerken van Utrecht§Ze moesten zwaar werk doen op plantages, ver van Nederland.','Wanneer werd de slavernij in Suriname afgeschaft?|1 juli 1863|5 mei 1945§Op 5 mei 1945 werd Nederland bevrijd.|17 augustus 1945§Op 17 augustus 1945 riep Indonesië de onafhankelijkheid uit.|1 februari 1953§Op 1 februari 1953 was de watersnood in Zeeland.','Wat betekent Keti Koti?|De ketenen zijn gebroken|Lang leve de koning§Keti Koti komt uit het Sranantongo en gaat over ketenen.|Vrede op aarde§Keti betekent keten en koti betekent gebroken.|Alle vogels zijn nesten begonnen§Dat is Hebban olla vogala, een oud zinnetje over vogels.']},
  {nr:24,naam:'Eise Eisinga',alt:['eisinga'],jaar:'1744 – 1828',tv:7,niv:6,soort:'persoon',kern:'een wolkammer die in zijn huis een planetarium bouwde',
   g:'Eise Eisinga bouwt een planetarium in Franeker',j:1774,geb:1744,sterf:1828,hints:['Ik was wolkammer in Franeker.','Ik wilde mensen laten zien dat ze niet bang hoefden te zijn voor een stand van de planeten.','Mijn planetarium aan het plafond werkt nog steeds.'],ka:27,
   uitleg:'Eise Eisinga was wolkammer in Franeker. Mensen dachten dat de aarde zou vergaan door een bijzondere stand van de planeten. Om te laten zien hoe de planeten echt bewegen, bouwde hij vanaf 1774 een planetarium in zijn huiskamer. Het werkt nog steeds.',
-  vragen:['Waarom bouwde Eise Eisinga een planetarium?|Om mensen met kennis gerust te stellen over de planeten|Om geld te verdienen met kaartjes|Omdat de koning dat beval|Om het weer te voorspellen']},
+  vragen:['Waarom bouwde Eise Eisinga een planetarium?|Om mensen met kennis gerust te stellen over de planeten|Om geld te verdienen met kaartjes§Hij deed het niet voor geld, maar om mensen gerust te stellen. Ze dachten dat de wereld zou vergaan.|Omdat de koning dat beval§De Republiek had in 1774 geen koning. Hij deed het uit zichzelf.|Om het weer te voorspellen§Het planetarium laat de planeten zien, niet het weer.']},
  {nr:25,naam:'Sara Burgerhart',jaar:'1782',tv:7,niv:6,soort:'voorwerp',kern:'een roman in brieven van Betje Wolff en Aagje Deken',
   g:'Betje Wolff en Aagje Deken schrijven de roman Sara Burgerhart',j:1782,hints:['Ik ben een boek dat bestaat uit brieven.','Ik werd geschreven door twee vrouwen.','Ik vertel over een jonge vrouw die zelf wil nadenken en beslissen.'],ka:27,
   uitleg:'Sara Burgerhart (1782) is een roman van Betje Wolff en Aagje Deken. Het boek bestaat uit brieven en gaat over een jonge vrouw die zelfstandig wil zijn. Het wordt gezien als de eerste moderne Nederlandse roman en past bij de verlichting.',
-  vragen:['Wie schreven Sara Burgerhart?|Betje Wolff en Aagje Deken|Annie M.G. Schmidt|Multatuli|Erasmus en Spinoza']},
+  vragen:['Wie schreven Sara Burgerhart?|Betje Wolff en Aagje Deken|Annie M.G. Schmidt§Annie M.G. Schmidt schreef in de twintigste eeuw, bijvoorbeeld Pluk van de Petteflet.|Multatuli§Multatuli schreef Max Havelaar.|Erasmus en Spinoza§Erasmus en Spinoza waren geleerden en leefden veel eerder.']},
  {nr:26,naam:'De patriotten',alt:['patriotten'],jaar:'1780 – 1787',tv:7,niv:6,soort:'gebeurtenis',kern:'burgers die meer invloed wilden en zich verzetten tegen stadhouder Willem V',
   g:'Pruisische soldaten maken een einde aan de macht van de patriotten',j:1787,hints:['Wij waren burgers die vonden dat het volk meer te zeggen moest krijgen.','Wij oefenden in schuttersgroepen met wapens.','Wij waren tegen stadhouder Willem V.'],ka:30,
   uitleg:'De patriotten waren burgers die vonden dat het volk meer invloed moest krijgen. Ze verzetten zich tegen stadhouder Willem V en vormden gewapende burgerwachten. In 1787 maakte een Pruisisch leger een einde aan hun macht; in 1795 kwamen ze met Franse hulp terug (de Bataafse Republiek).',
-  vragen:['Tegen wie verzetten de patriotten zich?|Stadhouder Willem V|Filips II|Napoleon|Karel de Grote','Wat wilden de patriotten?|Meer invloed voor burgers in het bestuur|Een keizer uit Duitsland|Terug naar de tijd van de Romeinen|Meer macht voor de stadhouder']},
+  vragen:['Tegen wie verzetten de patriotten zich?|Stadhouder Willem V|Filips II§Filips II leefde twee eeuwen eerder, in de tijd van de Opstand.|Napoleon§De patriotten zochten juist steun bij Frankrijk.|Karel de Grote§Karel de Grote leefde rond 800.','Wat wilden de patriotten?|Meer invloed voor burgers in het bestuur|Een keizer uit Duitsland§Ze wilden juist meer inspraak voor burgers, geen keizer.|Terug naar de tijd van de Romeinen§Ze wilden iets nieuws: burgers die meebeslissen.|Meer macht voor de stadhouder§Ze wilden de stadhouder juist minder macht geven.']},
  {nr:27,naam:'Napoleon Bonaparte',alt:['napoleon','bonaparte'],jaar:'1769 – 1821',tv:8,niv:6,soort:'persoon',kern:'de Franse keizer die Nederland bij Frankrijk inlijfde',
   g:'Napoleon lijft Nederland in bij Frankrijk',j:1810,geb:1769,sterf:1821,hints:['Ik was generaal in Frankrijk en werd keizer.','Ik maakte mijn broer Lodewijk koning van Holland.','Door mij moest iedereen in Nederland een achternaam hebben.'],ka:30,
   uitleg:'Napoleon Bonaparte werd keizer van Frankrijk. Zijn broer Lodewijk werd in 1806 koning van Holland, en in 1810 lijfde Napoleon Nederland in bij Frankrijk. Hij voerde nieuwe wetten in: de burgerlijke stand, één wetboek en een vaste achternaam voor iedereen.',
-  vragen:['Wat moest iedereen in Nederland door Napoleon hebben?|Een vaste achternaam|Een paard|Een eigen schip|Een televisie','Wie maakte Napoleon koning van Holland?|Zijn broer Lodewijk|Willem I|Willem van Oranje|Karel de Grote']},
+  vragen:['Wat moest iedereen in Nederland door Napoleon hebben?|Een vaste achternaam|Een paard§Het ging om het inschrijven van alle mensen. Daarvoor was een vaste achternaam nodig.|Een eigen schip§Napoleon wilde iedereen goed kunnen inschrijven, met een vaste achternaam.|Een televisie§Televisie bestond in 1811 nog lang niet.','Wie maakte Napoleon koning van Holland?|Zijn broer Lodewijk|Willem I§Willem I werd pas in 1815 koning, na Napoleon.|Willem van Oranje§Willem van Oranje leefde in de zestiende eeuw en was nooit koning.|Karel de Grote§Karel de Grote leefde rond 800.']},
  {nr:28,naam:'Koning Willem I',alt:['willem i','willem 1','koning willem 1','willem de eerste'],jaar:'1772 – 1843',tv:8,niv:6,soort:'persoon',kern:'de eerste koning van Nederland, die kanalen en wegen liet aanleggen',
   g:'Willem I wordt koning der Nederlanden',j:1815,geb:1772,sterf:1843,hints:['Ik kwam na de Franse tijd terug uit Engeland.','Ik was koning over Nederland en België samen.','Ik liet zoveel kanalen graven dat ik de koopman-koning werd genoemd.'],ka:35,
   uitleg:'Willem I werd in 1815 de eerste koning van het Verenigd Koninkrijk der Nederlanden, met België erbij. Hij liet kanalen, wegen en fabrieken aanleggen en heette daarom de koopman-koning. In 1830 scheidde België zich af.',
-  vragen:['Welk land hoorde eerst bij het koninkrijk van Willem I en scheidde zich in 1830 af?|België|Duitsland|Indonesië|Luxemburg en Frankrijk','Waarom heette Willem I de koopman-koning?|Hij liet kanalen, wegen en fabrieken aanleggen voor de economie|Hij verkocht zelf vis op de markt|Hij was eerst koopman bij de VOC|Hij handelde in tulpen']},
+  vragen:['Welk land hoorde eerst bij het koninkrijk van Willem I en scheidde zich in 1830 af?|België|Duitsland§Duitsland hoorde nooit bij het koninkrijk van Willem I.|Indonesië§Indonesië was een kolonie en werd pas na 1945 onafhankelijk.|Luxemburg en Frankrijk§Frankrijk hoorde er nooit bij. In 1830 scheidde België zich af.','Waarom heette Willem I de koopman-koning?|Hij liet kanalen, wegen en fabrieken aanleggen voor de economie|Hij verkocht zelf vis op de markt§De bijnaam komt van zijn zorg voor handel en economie.|Hij was eerst koopman bij de VOC§De VOC bestond toen niet meer, en hij was prins, geen koopman.|Hij handelde in tulpen§Hij liet kanalen en fabrieken bouwen. Daar komt de bijnaam vandaan.']},
  {nr:29,naam:'De eerste spoorlijn',alt:['eerste spoorlijn','de spoorlijn','spoorlijn'],jaar:'1839',tv:8,niv:6,soort:'gebeurtenis',kern:'de eerste trein in Nederland, tussen Amsterdam en Haarlem',
   g:'De eerste trein rijdt tussen Amsterdam en Haarlem',j:1839,hints:['Ik was er in 1839 voor het eerst in Nederland.','Mijn locomotief heette De Arend.','Ik reed tussen Amsterdam en Haarlem.'],ka:31,
   uitleg:'In 1839 reed de eerste trein van Nederland, tussen Amsterdam en Haarlem. De locomotief heette De Arend. Treinen en stoommachines hoorden bij de industriële revolutie: reizen en vervoer werden veel sneller.',
-  vragen:['Tussen welke steden reed de eerste trein van Nederland?|Amsterdam en Haarlem|Rotterdam en Den Haag|Utrecht en Arnhem|Groningen en Zwolle','Hoe heette de eerste locomotief in Nederland?|De Arend|De Halve Maen|De Nachtwacht|De Ruyter']},
+  vragen:['Tussen welke steden reed de eerste trein van Nederland?|Amsterdam en Haarlem|Rotterdam en Den Haag§Die lijn kwam later. De eerste trein reed in 1839 van Amsterdam naar Haarlem.|Utrecht en Arnhem§De eerste trein reed van Amsterdam naar Haarlem.|Groningen en Zwolle§De eerste trein reed in Noord-Holland, van Amsterdam naar Haarlem.','Hoe heette de eerste locomotief in Nederland?|De Arend|De Halve Maen§De Halve Maen was het schip van Henry Hudson.|De Nachtwacht§De Nachtwacht is een schilderij van Rembrandt.|De Ruyter§De Ruyter was een zeeheld, geen trein.']},
  {nr:30,naam:'De Grondwet',alt:['grondwet','de grondwet van 1848'],jaar:'1848',tv:8,niv:6,soort:'gebeurtenis',kern:'de grondwet van Thorbecke die de macht van de koning beperkte',
   g:'Thorbecke schrijft een nieuwe grondwet',j:1848,hints:['Ik ben een wet waar alle andere wetten zich aan moeten houden.','Door mij kreeg de koning minder macht en het parlement meer.','Thorbecke schreef mij in 1848.'],ka:35,
   uitleg:'In 1848 schreef Thorbecke een nieuwe grondwet. Daarin staat dat de ministers verantwoordelijk zijn, niet de koning, en dat de Tweede Kamer rechtstreeks wordt gekozen. Zo werd Nederland een parlementaire democratie, al mochten eerst alleen rijke mannen stemmen.',
-  vragen:['Wie schreef de grondwet van 1848?|Thorbecke|Willem I|Napoleon|Hugo de Groot','Wat veranderde er door de grondwet van 1848?|De ministers in plaats van de koning werden verantwoordelijk|Iedereen moest een achternaam hebben|De slavernij werd afgeschaft|Nederland kreeg de euro','Wie mochten er na 1848 eerst stemmen?|Alleen rijke mannen|Iedereen vanaf 18 jaar|Alleen vrouwen|Alleen de koning']},
+  vragen:['Wie schreef de grondwet van 1848?|Thorbecke|Willem I§Willem I was toen al geen koning meer. Willem II liet Thorbecke de grondwet schrijven.|Napoleon§Napoleon was in 1848 al lang dood.|Hugo de Groot§Hugo de Groot leefde in de zeventiende eeuw.','Wat veranderde er door de grondwet van 1848?|De ministers in plaats van de koning werden verantwoordelijk|Iedereen moest een achternaam hebben§De vaste achternaam kwam in 1811, door Napoleon.|De slavernij werd afgeschaft§De slavernij werd pas in 1863 afgeschaft.|Nederland kreeg de euro§De euro kwam pas in 2002.','Wie mochten er na 1848 eerst stemmen?|Alleen rijke mannen|Iedereen vanaf 18 jaar§Dat kwam pas veel later. Eerst mochten alleen mannen stemmen die veel belasting betaalden.|Alleen vrouwen§Vrouwen mochten pas vanaf 1919 stemmen.|Alleen de koning§De koning stemt niet. Na 1848 ging het om stemmen van burgers.']},
  {nr:31,naam:'Max Havelaar',alt:['multatuli'],jaar:'1860',tv:8,niv:6,soort:'voorwerp',kern:'een boek van Multatuli over het onrecht in Nederlands-Indië',
   g:'Multatuli schrijft Max Havelaar',j:1860,hints:['Ik ben een boek uit 1860.','Mijn schrijver gebruikte de naam Multatuli: ik heb veel gedragen.','Ik vertel over de uitbuiting van boeren op Java.'],ka:33,
   uitleg:'Max Havelaar (1860) is een boek van Multatuli, de schuilnaam van Eduard Douwes Dekker. Hij was ambtenaar op Java en beschreef hoe Javaanse boeren werden uitgebuit voor de Nederlandse winst. Het boek zette mensen aan het denken over de koloniën.',
-  vragen:['Wat is de echte naam van Multatuli?|Eduard Douwes Dekker|Johan Thorbecke|Anton de Kom|Vincent van Gogh','Waarover gaat Max Havelaar?|De uitbuiting van boeren op Java|De bouw van de Beemster|Een koffiezaak in Rotterdam|De watersnood in Zeeland']},
+  vragen:['Wat is de echte naam van Multatuli?|Eduard Douwes Dekker|Johan Thorbecke§Thorbecke schreef de grondwet van 1848.|Anton de Kom§Anton de Kom schreef Wij slaven van Suriname.|Vincent van Gogh§Vincent van Gogh was schilder.','Waarover gaat Max Havelaar?|De uitbuiting van boeren op Java|De bouw van de Beemster§Het boek gaat over Java, in Nederlands-Indië.|Een koffiezaak in Rotterdam§Er komt een koffiehandelaar in voor, maar het boek gaat over het onrecht op Java.|De watersnood in Zeeland§De watersnood was in 1953. Het boek is van 1860.']},
  {nr:32,naam:'Het Kinderwetje van Van Houten',alt:['kinderwetje','het kinderwetje','kinderwetje van van houten'],jaar:'1874',tv:8,niv:6,soort:'gebeurtenis',kern:'de wet die fabriekswerk verbood voor kinderen jonger dan twaalf',
   g:'Het Kinderwetje van Van Houten verbiedt fabriekswerk voor jonge kinderen',j:1874,hints:['Ik ben een wet uit 1874.','Ik ben genoemd naar het Kamerlid Samuel van Houten.','Door mij mochten kinderen onder de twaalf niet meer in een fabriek werken.'],ka:32,
   uitleg:'In de negentiende eeuw werkten veel kinderen lange dagen in fabrieken. Het Kinderwetje van Samuel van Houten verbood in 1874 fabriekswerk voor kinderen jonger dan twaalf. Pas in 1901 kwam de leerplicht.',
-  vragen:['Wat verbood het Kinderwetje van Van Houten?|Fabriekswerk voor kinderen jonger dan twaalf|Spelen op straat|Naar school gaan|Kinderarbeid op de boerderij','Wat kwam er in 1901 bij, na het Kinderwetje?|De leerplicht|De televisie|De euro|Het vrouwenkiesrecht']},
+  vragen:['Wat verbood het Kinderwetje van Van Houten?|Fabriekswerk voor kinderen jonger dan twaalf|Spelen op straat§Het wetje beschermde kinderen tegen zwaar werk, niet tegen spelen.|Naar school gaan§Het wetje verbood werken in fabrieken, niet leren.|Kinderarbeid op de boerderij§Werk op de boerderij bleef nog toegestaan. Het ging om fabrieken.','Wat kwam er in 1901 bij, na het Kinderwetje?|De leerplicht|De televisie§Televisie kwam pas na 1950.|De euro§De euro kwam pas in 2002.|Het vrouwenkiesrecht§Vrouwen mochten pas vanaf 1919 stemmen.']},
  {nr:33,naam:'Vincent van Gogh',alt:['van gogh'],jaar:'1853 – 1890',tv:8,niv:6,soort:'persoon',kern:'de schilder van De aardappeleters en de Zonnebloemen',
   g:'Vincent van Gogh schildert De aardappeleters',j:1885,geb:1853,sterf:1890,hints:['Ik was de zoon van een dominee uit Brabant.','In mijn leven verkocht ik bijna niets; nu ben ik wereldberoemd.','Ik schilderde zonnebloemen en sterrennachten met felle kleuren.'],ka:34,
   uitleg:'Vincent van Gogh schilderde eerst donkere doeken zoals De aardappeleters (1885). In Frankrijk ging hij met felle kleuren werken: de Zonnebloemen en De sterrennacht. Tijdens zijn leven verkocht hij bijna niets, nu is hij een van de beroemdste schilders ter wereld.',
-  vragen:['Welk schilderij is van Vincent van Gogh?|De aardappeleters|De Nachtwacht|De tuin der lusten|De Atlas Maior']},
+  vragen:['Welk schilderij is van Vincent van Gogh?|De aardappeleters|De Nachtwacht§De Nachtwacht is van Rembrandt.|De tuin der lusten§De tuin der lusten is van Jeroen Bosch.|De Atlas Maior§De Atlas Maior is een groot atlasboek van Blaeu, geen schilderij.']},
  {nr:34,naam:'Aletta Jacobs',alt:['jacobs'],jaar:'1854 – 1929',tv:8,niv:6,soort:'persoon',kern:'de eerste vrouw die in Nederland mocht studeren en arts werd',
   g:'Aletta Jacobs gaat als eerste vrouw naar de universiteit',j:1871,hints:['Ik kreeg als meisje toestemming van de minister om te studeren.','Ik werd de eerste vrouwelijke arts van Nederland.','Ik streed voor het vrouwenkiesrecht, dat er in 1919 kwam.'],ka:34,
   uitleg:'Aletta Jacobs was in 1871 de eerste vrouw die in Nederland aan een universiteit mocht studeren. Ze werd de eerste vrouwelijke arts. Ze streed voor gelijke rechten en voor vrouwenkiesrecht; in 1919 mochten vrouwen stemmen.',
-  vragen:['Waarvoor streed Aletta Jacobs?|Vrouwenkiesrecht en gelijke rechten|Meer macht voor de koning|Kinderarbeid in fabrieken|Een oorlog met Engeland','Sinds wanneer mogen vrouwen in Nederland stemmen?|1919|1848|1945|1863']},
+  vragen:['Waarvoor streed Aletta Jacobs?|Vrouwenkiesrecht en gelijke rechten|Meer macht voor de koning§Zij wilde juist meer rechten voor vrouwen.|Kinderarbeid in fabrieken§Zij wilde mensen helpen, niet kinderen laten werken.|Een oorlog met Engeland§Zij was arts en streed voor vrede en vrouwenrechten.','Sinds wanneer mogen vrouwen in Nederland stemmen?|1919|1848§In 1848 mochten alleen rijke mannen stemmen.|1945§Vrouwen mochten al eerder stemmen, sinds 1919.|1863§In 1863 werd de slavernij afgeschaft.']},
  {nr:35,naam:'De Eerste Wereldoorlog',alt:['eerste wereldoorlog','wo1','wo i','de eerste wereldoorlog'],jaar:'1914 – 1918',tv:9,niv:7,soort:'gebeurtenis',kern:'een grote oorlog in Europa waarin Nederland neutraal bleef',
   g:'De Eerste Wereldoorlog begint',j:1914,hints:['Ik duurde van 1914 tot 1918.','Soldaten lagen jarenlang in loopgraven tegenover elkaar.','Nederland deed niet mee, maar ving wel een miljoen Belgische vluchtelingen op.'],ka:40,
   uitleg:'De Eerste Wereldoorlog (1914–1918) was een gruwelijke oorlog in Europa met miljoenen doden in de loopgraven. Nederland bleef neutraal, maar mobiliseerde het leger. Er kwamen een miljoen Belgische vluchtelingen en er was voedseltekort.',
-  vragen:['Wat deed Nederland in de Eerste Wereldoorlog?|Het bleef neutraal|Het vocht mee met Duitsland|Het vocht mee met Frankrijk|Het werd bezet','Waar vochten soldaten in de Eerste Wereldoorlog vaak?|In loopgraven|Op hunebedden|Op plantages|In de Beemster']},
+  vragen:['Wat deed Nederland in de Eerste Wereldoorlog?|Het bleef neutraal|Het vocht mee met Duitsland§Nederland koos geen kant en bleef neutraal.|Het vocht mee met Frankrijk§Nederland deed niet mee en bleef neutraal.|Het werd bezet§Nederland werd pas in de Tweede Wereldoorlog bezet.','Waar vochten soldaten in de Eerste Wereldoorlog vaak?|In loopgraven|Op hunebedden§Hunebedden zijn graven uit de prehistorie.|Op plantages§Plantages lagen in de koloniën. De oorlog woedde in Europa.|In de Beemster§Nederland deed niet mee, en de strijd was in België en Frankrijk.']},
  {nr:36,naam:'Anton de Kom',alt:['de kom'],jaar:'1898 – 1945',tv:9,niv:7,soort:'persoon',kern:'een Surinaamse schrijver en verzetsstrijder die streed tegen onrecht',
   g:'Anton de Kom schrijft Wij slaven van Suriname',j:1934,geb:1898,sterf:1945,hints:['Ik werd geboren in Paramaribo, mijn vader was nog als slaaf geboren.','Ik schreef een boek over het onrecht in Suriname.','In de Tweede Wereldoorlog zat ik in het verzet en ik stierf in een Duits kamp.'],ka:43,
   uitleg:'Anton de Kom kwam uit Suriname. In zijn boek Wij slaven van Suriname (1934) schreef hij over slavernij en uitbuiting in de kolonie. In de Tweede Wereldoorlog zat hij in het Nederlandse verzet; hij stierf in 1945 in een Duits concentratiekamp.',
-  vragen:['Welk boek schreef Anton de Kom?|Wij slaven van Suriname|Max Havelaar|Het Achterhuis|Jip en Janneke']},
+  vragen:['Welk boek schreef Anton de Kom?|Wij slaven van Suriname|Max Havelaar§Max Havelaar is van Multatuli.|Het Achterhuis§Het Achterhuis is het dagboek van Anne Frank.|Jip en Janneke§Jip en Janneke is van Annie M.G. Schmidt.']},
  {nr:37,naam:'De Tweede Wereldoorlog',alt:['tweede wereldoorlog','wo2','wo ii','de tweede wereldoorlog'],jaar:'1940 – 1945',tv:9,niv:7,soort:'gebeurtenis',kern:'de oorlog waarin Duitsland Nederland vijf jaar bezette',
   g:'Duitsland valt Nederland binnen',j:1940,hints:['Ik begon voor Nederland op 10 mei 1940.','Rotterdam werd gebombardeerd en het land werd bezet.','Op 5 mei 1945 kwam er een einde aan mij: de bevrijding.'],ka:42,
   uitleg:'Op 10 mei 1940 viel Duitsland Nederland binnen. Na het bombardement op Rotterdam gaf Nederland zich over. Vijf jaar lang was het land bezet: Joden werden weggevoerd, mensen moesten in Duitsland werken en in de Hongerwinter was er weinig eten. Op 5 mei 1945 was Nederland bevrijd.',
-  vragen:['Op welke dag vieren we de bevrijding?|5 mei|4 mei|10 mei|1 juli','Welke stad werd in mei 1940 gebombardeerd?|Rotterdam|Amsterdam|Groningen|Maastricht','Wat herdenken we op 4 mei?|De doden van de oorlog|Het einde van de slavernij|De watersnood|De verjaardag van de koning']},
+  vragen:['Op welke dag vieren we de bevrijding?|5 mei|4 mei§Op 4 mei herdenken we de doden.|10 mei§Op 10 mei 1940 viel Duitsland Nederland binnen.|1 juli§Op 1 juli vieren we Keti Koti, het einde van de slavernij.','Welke stad werd in mei 1940 gebombardeerd?|Rotterdam|Amsterdam§Amsterdam werd in mei 1940 niet platgebombardeerd. Rotterdam wel, op 14 mei.|Groningen§Groningen werd in mei 1940 niet gebombardeerd. Rotterdam wel, op 14 mei.|Maastricht§Maastricht werd in mei 1940 niet gebombardeerd. Rotterdam wel, op 14 mei.','Wat herdenken we op 4 mei?|De doden van de oorlog|Het einde van de slavernij§Het einde van de slavernij vieren we op 1 juli, Keti Koti.|De watersnood§De watersnood was op 1 februari 1953.|De verjaardag van de koning§Koningsdag is op 27 april.']},
  {nr:38,naam:'Anne Frank',alt:['frank'],jaar:'1929 – 1945',tv:9,niv:7,soort:'persoon',kern:'een joods meisje dat een dagboek schreef toen ze ondergedoken zat',
   g:'Anne Frank duikt met haar familie onder in het Achterhuis',j:1942,geb:1929,sterf:1945,hints:['Ik kreeg op mijn dertiende verjaardag een dagboek.','Ik zat twee jaar ondergedoken in een huis aan de Prinsengracht.','Mijn dagboek is een van de meest gelezen boeken ter wereld.'],ka:42,
   uitleg:'Anne Frank was een joods meisje. Met haar familie zat ze vanaf 1942 ondergedoken in het Achterhuis in Amsterdam. Daar schreef ze haar dagboek. In 1944 werden ze verraden; Anne stierf in 1945 in kamp Bergen-Belsen. Alleen haar vader overleefde.',
-  vragen:['Waar zat Anne Frank ondergedoken?|In het Achterhuis aan de Prinsengracht|In Slot Loevestein|In een hunebed|In Suriname','Wie van de familie Frank overleefde de oorlog?|Haar vader Otto|Anne|Haar zus Margot|Niemand']},
+  vragen:['Waar zat Anne Frank ondergedoken?|In het Achterhuis aan de Prinsengracht|In Slot Loevestein§In Slot Loevestein zat Hugo de Groot gevangen.|In een hunebed§Hunebedden zijn graven uit de prehistorie.|In Suriname§Anne zat in Amsterdam ondergedoken, niet in Suriname.','Wie van de familie Frank overleefde de oorlog?|Haar vader Otto|Anne§Anne stierf in 1945 in kamp Bergen-Belsen.|Haar zus Margot§Margot stierf ook in Bergen-Belsen, net als Anne.|Niemand§Haar vader Otto kwam terug en liet het dagboek uitgeven.']},
  {nr:39,naam:'Indonesië',alt:['indonesie','de onafhankelijkheid van indonesië'],jaar:'1945 – 1949',tv:9,niv:7,soort:'gebeurtenis',kern:'de oude kolonie Nederlands-Indië die na een oorlog onafhankelijk werd',
   g:'Nederland erkent de onafhankelijkheid van Indonesië',j:1949,hints:['Ik was meer dan 300 jaar een kolonie van Nederland.','Op 17 augustus 1945 riep Soekarno mijn onafhankelijkheid uit.','Na vier jaar oorlog erkende Nederland mij in 1949.'],ka:46,
   uitleg:'Na de Tweede Wereldoorlog riep Soekarno op 17 augustus 1945 de onafhankelijkheid van Indonesië uit. Nederland stuurde soldaten om de kolonie te houden; bij dit geweld vielen veel slachtoffers. In december 1949 erkende Nederland de onafhankelijkheid.',
-  vragen:['Wie riep de onafhankelijkheid van Indonesië uit?|Soekarno|Anton de Kom|Multatuli|Willem Drees','Hoe heette Indonesië toen het een kolonie was?|Nederlands-Indië|Suriname|Nieuw-Amsterdam|De Antillen']},
+  vragen:['Wie riep de onafhankelijkheid van Indonesië uit?|Soekarno|Anton de Kom§Anton de Kom kwam uit Suriname en stierf in 1945 in een kamp.|Multatuli§Multatuli leefde in de negentiende eeuw.|Willem Drees§Drees was minister-president van Nederland, niet van Indonesië.','Hoe heette Indonesië toen het een kolonie was?|Nederlands-Indië|Suriname§Suriname is een ander land, in Zuid-Amerika.|Nieuw-Amsterdam§Nieuw-Amsterdam was de oude naam van New York.|De Antillen§De Antillen zijn eilanden in het Caribisch gebied.']},
  {nr:40,naam:'De watersnood',alt:['watersnood','watersnoodramp','de watersnoodramp'],jaar:'1953',tv:10,niv:8,soort:'gebeurtenis',kern:'de overstroming van 1953 in Zeeland en Zuid-Holland, waarna de Deltawerken kwamen',
   g:'Bij de watersnood breken de dijken in Zeeland',j:1953,hints:['Ik gebeurde in de nacht van 31 januari op 1 februari.','Een zware storm en springtij lieten de dijken doorbreken.','Na mij werden de Deltawerken gebouwd.'],ka:48,
   uitleg:'In de nacht van 31 januari op 1 februari 1953 braken bij een zware storm de dijken in Zeeland en Zuid-Holland door. Er stierven 1836 mensen. Om zo\'n ramp te voorkomen, werden de Deltawerken gebouwd, met de Oosterscheldekering.',
-  vragen:['Wat werd er na de watersnood van 1953 gebouwd?|De Deltawerken|De Afsluitdijk|De Beemster|Het Achterhuis','Welke provincie werd het zwaarst getroffen door de watersnood?|Zeeland|Drenthe|Limburg|Groningen']},
+  vragen:['Wat werd er na de watersnood van 1953 gebouwd?|De Deltawerken|De Afsluitdijk§De Afsluitdijk was al in 1932 klaar.|De Beemster§De Beemster werd al in 1612 drooggemalen.|Het Achterhuis§Het Achterhuis is het huis waar Anne Frank onderdook.','Welke provincie werd het zwaarst getroffen door de watersnood?|Zeeland|Drenthe§Drenthe ligt hoog en ver van de zee.|Limburg§Limburg ligt in het zuiden, ver van de Noordzee.|Groningen§Ook Groningen ligt aan zee, maar Zeeland werd in 1953 het zwaarst getroffen.']},
  {nr:41,naam:'De televisie',alt:['televisie','tv'],jaar:'vanaf 1948',tv:10,niv:8,soort:'voorwerp',kern:'het apparaat dat vanaf de jaren vijftig het leven in de huiskamer veranderde',
   g:'De eerste officiële televisie-uitzending in Nederland',j:1951,hints:['Ik kwam na de Tweede Wereldoorlog in de Nederlandse huiskamers.','Eerst was ik zwart-wit en had ik maar één zender.','Het hele land kon tegelijk naar hetzelfde kijken.'],ka:48,
   uitleg:'In 1951 begonnen de officiële televisie-uitzendingen in Nederland. Eerst hadden weinig mensen een toestel, maar in de jaren zestig stond er in bijna elke huiskamer een tv. Iedereen zag hetzelfde nieuws en dezelfde programma\'s; de televisie veranderde hoe mensen leefden.',
-  vragen:['Hoe was de televisie in het begin?|Zwart-wit, met één zender|In kleur, met honderd zenders|Alleen op de telefoon|Alleen in de bioscoop']},
+  vragen:['Hoe was de televisie in het begin?|Zwart-wit, met één zender|In kleur, met honderd zenders§Kleurentelevisie kwam pas later. Eerst was alles zwart-wit.|Alleen op de telefoon§Telefoons met een scherm bestonden toen nog lang niet.|Alleen in de bioscoop§Televisie keek je thuis, al hadden eerst maar weinig mensen er een.']},
  {nr:42,naam:'De haven van Rotterdam',alt:['haven van rotterdam','rotterdamse haven'],jaar:'vanaf ca. 1880',tv:10,niv:8,soort:'gebeurtenis',kern:'een van de grootste havens ter wereld, poort naar Europa',
   g:'De haven van Rotterdam wordt de grootste haven ter wereld',j:1962,hints:['Door de Nieuwe Waterweg kon ik vanaf 1872 groeien.','Ik werd lange tijd de grootste haven ter wereld.','Schepen brengen hier containers en olie voor heel Europa.'],ka:47,
   uitleg:'Door het graven van de Nieuwe Waterweg (1872) groeide de haven van Rotterdam enorm. Van 1962 tot 2004 was het de grootste haven ter wereld. Via Rotterdam gaan containers, olie en grondstoffen naar heel Europa.',
-  vragen:['Welk kanaal zorgde ervoor dat de haven van Rotterdam kon groeien?|De Nieuwe Waterweg|De Afsluitdijk|De Limes|Het Noordzeekanaal in Amsterdam']},
+  vragen:['Welk kanaal zorgde ervoor dat de haven van Rotterdam kon groeien?|De Nieuwe Waterweg|De Afsluitdijk§De Afsluitdijk ligt in het noorden en sluit de Zuiderzee af.|De Limes§De limes was de grens van het Romeinse Rijk.|Het Noordzeekanaal in Amsterdam§Het Noordzeekanaal is voor Amsterdam, niet voor Rotterdam.']},
  {nr:43,naam:'Marga Klompé',alt:['klompe','marga klompe'],jaar:'1912 – 1986',tv:10,niv:8,soort:'persoon',kern:'de eerste vrouwelijke minister van Nederland, die de bijstandswet maakte',
   g:'Marga Klompé wordt de eerste vrouwelijke minister',j:1956,geb:1912,sterf:1986,hints:['Ik was lerares scheikunde en zat in het verzet.','In 1956 werd ik de eerste vrouwelijke minister.','Ik maakte een wet zodat mensen zonder werk niet meer afhankelijk waren van liefdadigheid.'],ka:48,
   uitleg:'Marga Klompé werd in 1956 de eerste vrouwelijke minister van Nederland. Ze maakte de Algemene Bijstandswet (1965): mensen zonder inkomen kregen recht op geld van de overheid in plaats van liefdadigheid. Dat hoort bij de opbouw van de verzorgingsstaat.',
-  vragen:['Welke wet maakte Marga Klompé?|De Algemene Bijstandswet|Het Kinderwetje|De grondwet van 1848|De leerplicht']},
+  vragen:['Welke wet maakte Marga Klompé?|De Algemene Bijstandswet|Het Kinderwetje§Het Kinderwetje was van Van Houten, in 1874.|De grondwet van 1848§De grondwet van 1848 schreef Thorbecke.|De leerplicht§De leerplicht kwam in 1901.']},
  {nr:44,naam:'Gastarbeiders',alt:['de gastarbeiders','gastarbeider'],jaar:'1960 – 1975',tv:10,niv:8,soort:'gebeurtenis',kern:'arbeiders uit onder meer Turkije en Marokko die in de jaren zestig naar Nederland kwamen om te werken',
   g:'Nederland sluit een akkoord met Turkije om arbeiders te werven',j:1964,hints:['Wij kwamen vooral in de jaren zestig naar Nederland.','De fabrieken hadden ons nodig, omdat er te weinig arbeiders waren.','Wij kwamen onder meer uit Italië, Spanje, Turkije en Marokko.'],ka:48,
   uitleg:'In de jaren zestig was er in Nederland te weinig personeel voor fabrieken en mijnen. Bedrijven haalden arbeiders uit Italië, Spanje, Turkije en Marokko: gastarbeiders. Het idee was dat ze terug zouden gaan, maar veel bleven en haalden hun gezin over.',
-  vragen:['Waarom kwamen er gastarbeiders naar Nederland?|Er waren te weinig arbeiders voor fabrieken en mijnen|Er was oorlog in Nederland|Ze kwamen op vakantie|Ze werden gedwongen door de VOC','Waarom heetten ze gastarbeiders?|Men dacht dat ze maar tijdelijk zouden blijven|Ze werkten in hotels|Ze waren te gast bij de koning|Ze kregen geen loon']},
+  vragen:['Waarom kwamen er gastarbeiders naar Nederland?|Er waren te weinig arbeiders voor fabrieken en mijnen|Er was oorlog in Nederland§Er was toen geen oorlog in Nederland, maar wel veel werk.|Ze kwamen op vakantie§Ze kwamen om te werken in fabrieken en mijnen.|Ze werden gedwongen door de VOC§De VOC bestond toen al lang niet meer.','Waarom heetten ze gastarbeiders?|Men dacht dat ze maar tijdelijk zouden blijven|Ze werkten in hotels§Ze werkten vooral in fabrieken en mijnen.|Ze waren te gast bij de koning§Gast betekent hier: je blijft maar even.|Ze kregen geen loon§Ze kregen wel loon. Daarvoor kwamen ze juist.']},
  {nr:45,naam:'Annie M.G. Schmidt',alt:['annie mg schmidt','annie m. g. schmidt','annie schmidt'],jaar:'1911 – 1995',tv:10,niv:8,soort:'persoon',kern:'de schrijfster van Jip en Janneke en Pluk van de Petteflet',
   g:'De eerste verhaaltjes van Jip en Janneke verschijnen',j:1952,geb:1911,sterf:1995,hints:['Ik schreef versjes, liedjes en toneelstukken.','In mijn verhalen hebben kinderen vaak meer verstand dan de grote mensen.','Ik bedacht Jip en Janneke, Pluk en Otje.'],ka:48,
   uitleg:'Annie M.G. Schmidt schreef vanaf de jaren vijftig kinderboeken, liedjes en musicals, zoals Jip en Janneke, Pluk van de Petteflet en Ja zuster, nee zuster. Ze nam het op voor kinderen en eigenwijze mensen, en lachte om stijve regels.',
-  vragen:['Welk boek is van Annie M.G. Schmidt?|Pluk van de Petteflet|Het Achterhuis|Max Havelaar|Sara Burgerhart']},
+  vragen:['Welk boek is van Annie M.G. Schmidt?|Pluk van de Petteflet|Het Achterhuis§Het Achterhuis is het dagboek van Anne Frank.|Max Havelaar§Max Havelaar is van Multatuli.|Sara Burgerhart§Sara Burgerhart is van Betje Wolff en Aagje Deken.']},
  {nr:46,naam:'Kolen en gas',alt:['kolen en aardgas','aardgas','de gasbel'],jaar:'1959 – nu',tv:10,niv:8,soort:'gebeurtenis',kern:'de mijnen in Limburg en het aardgas uit Groningen, dat Nederland rijk maakte',
   g:'In Slochteren wordt een enorme gasbel ontdekt',j:1959,hints:['In Limburg haalden mijnwerkers mij diep uit de grond.','In 1959 werd onder Groningen een grote voorraad van mij gevonden.','Door mijn winning kwamen er aardbevingen in Groningen.'],ka:47,
   uitleg:'Eerst haalde Nederland steenkool uit mijnen in Limburg. In 1959 werd bij Slochteren een enorme gasbel ontdekt; de mijnen sloten en bijna alle huizen gingen op aardgas. Het gas maakte Nederland rijk, maar de winning veroorzaakte aardbevingen in Groningen.',
-  vragen:['Waar werd in 1959 een enorme gasbel ontdekt?|Bij Slochteren in Groningen|In Zuid-Limburg|In de Beemster|In Rotterdam','Wat was een nadeel van de gaswinning in Groningen?|Aardbevingen die huizen beschadigden|Er kwam te weinig gas|Er werd geen geld mee verdiend|De mijnen gingen open']},
+  vragen:['Waar werd in 1959 een enorme gasbel ontdekt?|Bij Slochteren in Groningen|In Zuid-Limburg§In Zuid-Limburg zaten de steenkoolmijnen.|In de Beemster§De Beemster is een droogmakerij in Noord-Holland.|In Rotterdam§Rotterdam is een havenstad. Het gas zat in Groningen.','Wat was een nadeel van de gaswinning in Groningen?|Aardbevingen die huizen beschadigden|Er kwam te weinig gas§Het was juist een enorme gasbel.|Er werd geen geld mee verdiend§De staat verdiende er juist heel veel geld mee.|De mijnen gingen open§De kolenmijnen in Limburg gingen juist dicht, ook door het gas.']},
  {nr:47,naam:'Het Caribisch gebied',alt:['caribisch gebied','suriname en de antillen','suriname'],jaar:'vanaf 1945',tv:10,niv:8,soort:'gebeurtenis',kern:'Suriname en de eilanden in de Caribische Zee en hun band met Nederland',
   g:'Suriname wordt onafhankelijk',j:1975,hints:['Ik hoor al sinds de zeventiende eeuw bij de geschiedenis van Nederland.','In 1954 kreeg ik zelfbestuur binnen het Koninkrijk.','Suriname werd in 1975 onafhankelijk; Aruba, Curaçao en Sint Maarten horen nog bij het Koninkrijk.'],ka:46,
   uitleg:'Suriname en de eilanden in de Caribische Zee waren lang Nederlandse koloniën met plantages. In 1954 kregen ze zelfbestuur binnen het Koninkrijk. Suriname werd in 1975 onafhankelijk; Aruba, Curaçao en Sint Maarten zijn landen binnen het Koninkrijk.',
-  vragen:['Wanneer werd Suriname onafhankelijk?|1975|1863|1949|1815','Welke eilanden horen nog bij het Koninkrijk der Nederlanden?|Aruba, Curaçao en Sint Maarten|Java en Sumatra|Cuba en Jamaica|Ierland en IJsland']},
+  vragen:['Wanneer werd Suriname onafhankelijk?|1975|1863§In 1863 werd de slavernij afgeschaft.|1949§In 1949 erkende Nederland de onafhankelijkheid van Indonesië.|1815§In 1815 werd Nederland een koninkrijk.','Welke eilanden horen nog bij het Koninkrijk der Nederlanden?|Aruba, Curaçao en Sint Maarten|Java en Sumatra§Java en Sumatra horen bij Indonesië, dat onafhankelijk is.|Cuba en Jamaica§Cuba en Jamaica hoorden nooit bij Nederland.|Ierland en IJsland§Ierland en IJsland hoorden nooit bij Nederland.']},
  {nr:48,naam:'Srebrenica',jaar:'1995',tv:10,niv:8,soort:'gebeurtenis',kern:'de stad in Bosnië waar in 1995 duizenden moslimmannen werden vermoord terwijl Nederlandse VN-soldaten er waren',
   g:'In Srebrenica worden duizenden moslimmannen vermoord',j:1995,hints:['Ik ben een stad in Bosnië.','Nederlandse VN-soldaten (Dutchbat) moesten mij beschermen.','In juli 1995 werden hier ruim 8000 moslimmannen en jongens vermoord.'],ka:44,
   uitleg:'In de oorlog in Joegoslavië moesten Nederlandse VN-soldaten (Dutchbat) de stad Srebrenica beschermen. In juli 1995 veroverde het Bosnisch-Servische leger de stad en vermoordde ruim 8000 moslimmannen en jongens. Het is de grootste massamoord in Europa sinds de Tweede Wereldoorlog.',
-  vragen:['Wie moesten Srebrenica beschermen?|Nederlandse VN-soldaten (Dutchbat)|De VOC|Patriotten|Romeinse legioenen']},
+  vragen:['Wie moesten Srebrenica beschermen?|Nederlandse VN-soldaten (Dutchbat)|De VOC§De VOC bestond in 1995 al lang niet meer.|Patriotten§Patriotten leefden in de achttiende eeuw.|Romeinse legioenen§Srebrenica gebeurde in 1995, niet in de Romeinse tijd.']},
  {nr:49,naam:'Europa',alt:['europese unie','de europese unie','de eu','eu'],jaar:'vanaf 1945',tv:10,niv:8,soort:'gebeurtenis',kern:'de samenwerking tussen Europese landen na de Tweede Wereldoorlog, nu de Europese Unie',
   g:'Nederland betaalt voortaan met de euro',j:2002,hints:['Na de Tweede Wereldoorlog wilden landen nooit meer oorlog met elkaar.','Het begon met samenwerken in kolen en staal en later een gemeenschappelijke markt.','Nu heten we de Europese Unie en betalen veel landen met de euro.'],ka:47,
   uitleg:'Na de Tweede Wereldoorlog gingen Europese landen samenwerken, zodat er nooit meer oorlog zou komen. Nederland was er vanaf het begin bij: eerst kolen en staal (1951), later de EEG (1957). Nu is het de Europese Unie, en sinds 2002 betalen we met de euro.',
-  vragen:['Waarom begonnen Europese landen na 1945 samen te werken?|Om nooit meer oorlog met elkaar te voeren|Om samen koloniën te veroveren|Om één koning te kiezen|Om de televisie uit te vinden','Sinds wanneer betalen we in Nederland met de euro?|2002|1948|1975|1995']},
+  vragen:['Waarom begonnen Europese landen na 1945 samen te werken?|Om nooit meer oorlog met elkaar te voeren|Om samen koloniën te veroveren§Na 1945 werden koloniën juist onafhankelijk.|Om één koning te kiezen§Elk land bleef zichzelf besturen. Ze gingen alleen samenwerken.|Om de televisie uit te vinden§Het ging om vrede en handel, niet om uitvindingen.','Sinds wanneer betalen we in Nederland met de euro?|2002|1948§In 1948 betaalden we nog met de gulden.|1975§In 1975 betaalden we nog met de gulden.|1995§De euro werd eerder afgesproken, maar munten en briefjes kwamen pas in 2002.']},
  {nr:50,naam:'Het Oranjegevoel',alt:['oranjegevoel','oranje gevoel'],jaar:'1974 – nu',tv:10,niv:8,soort:'gebeurtenis',kern:'het samen supporteren in oranje bij sport en op Koningsdag',
   g:'Het Nederlands elftal speelt de WK-finale in West-Duitsland',j:1974,hints:['Ik ontstond vooral bij het voetbal vanaf 1974.','Dan kleuren straten oranje en hangen er vlaggen.','Op Koningsdag en bij grote toernooien voelen veel mensen mij.'],ka:48,
   uitleg:'Bij het WK voetbal van 1974 trok het Nederlands elftal massa\'s supporters in het oranje. Sindsdien kleuren straten oranje bij grote toernooien en op Koningsdag. Het oranjegevoel laat zien hoe mensen zich samen Nederlander voelen, ook al is Nederland heel divers.',
-  vragen:['Waar komt de kleur oranje vandaan?|Van het koningshuis, het Huis van Oranje|Van de vlag van Spanje|Van de kleur van tulpen|Van de VOC-vlag']}
+  vragen:['Waar komt de kleur oranje vandaan?|Van het koningshuis, het Huis van Oranje|Van de vlag van Spanje§Spanje was de vijand in de Opstand. De kleur komt van Oranje.|Van de kleur van tulpen§Tulpen hebben veel kleuren. Oranje komt van de naam Oranje.|Van de VOC-vlag§Oranje komt van het Huis van Oranje, niet van de VOC.']}
 ];
 CANON.forEach(c=>{ c.id='c'+c.nr; c.alt=c.alt||[] });
 const VENSTER = Object.fromEntries(CANON.map(c=>[c.nr,c]));
@@ -1334,7 +1363,11 @@ const KA = [
 ];
 const KAN = Object.fromEntries(KA.map(k=>[k.nr,k]));
 // de canon-ka's die niet in de SLO-onderbouwlijst staan, worden aan het dichtstbijzijnde aspect gekoppeld
-CANON.forEach(c=>{ if(!KAN[c.ka]){ const k=KA.filter(x=>x.tv===c.tv); c.ka=k.length?k[0].nr:null } if(c.ka&&KAN[c.ka].tv!==c.tv){ const k=KA.filter(x=>x.tv===c.tv); if(k.length) c.ka=k.find(x=>x.nr>=c.ka)?k.find(x=>x.nr>=c.ka).nr:k[k.length-1].nr } });
+// Vensters waarvan het kenmerkend aspect niet in de onderbouwlijst staat of in een ander tijdvak valt: vast gekozen, of geen
+// (dan geen KA-vragen bij dat venster). Zo komt er nooit een verkeerde koppeling zoals "Indonesië = Duitse bezetting".
+const KA_VAST = {23:29, 27:null, 32:31, 35:null, 36:null, 39:null, 48:null};
+CANON.forEach(c=>{ if(c.nr in KA_VAST){ c.ka=KA_VAST[c.nr]; c.kaVast=true } });
+CANON.forEach(c=>{ if(c.kaVast) return; if(!KAN[c.ka]){ const k=KA.filter(x=>x.tv===c.tv); c.ka=k.length?k[0].nr:null } if(c.ka&&KAN[c.ka].tv!==c.tv){ const k=KA.filter(x=>x.tv===c.tv); if(k.length) c.ka=k.find(x=>x.nr>=c.ka)?k.find(x=>x.nr>=c.ka).nr:k[k.length-1].nr } });
 
 // ===== Hulpfuncties voor de vragenbank en het domein Tijd (eeuwen, ordenen, rekenen met tijd, perioden) =====
 // Eeuwen: het jaar 1450 ligt in de 15e eeuw. Jaren die op 00 eindigen laten we weg: methodes rekenen 1600 de ene
@@ -1354,21 +1387,25 @@ function MC(def){
       if(def.tweeMaak){ const t=def.tweeMaak(r,v); if(t) t.delen.forEach(x=>{ x.fout=ODD(x.fout,3,r,[x.goed]) }); v.twee=t }
       return v },
     vraag:(v,vorm)=>vorm==='open'&&v.openVraag?v.openVraag:v.vraag,
-    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,v.fb||'',def.tag||''])),
+    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,(v.fbs&&v.fbs[f])||v.fb||(typeof def.waarom==='function'?def.waarom(v,f):def.waarom)||'',def.tag||''])),
     goedUitleg:v=>v._u||v.uitleg||''
   },def);
   if(def.open){ d.antw=v=>v.open; d.alt=v=>v.alt||[]; d.tikfout=true }
   if(def.volgMaak) d.volg=v=>v.volg; if(def.sabMaak) d.sab=v=>v.sab; if(def.tikMaak) d.tik=v=>v.tik; if(def.tweeMaak) d.twee=v=>v.twee;
   return L(d);
 }
-// meerkeuze uit een lijst met regels 'vraag|goed|fout|fout|fout|uitleg:...'
-function lijstMC(regel){ const d=regel.split('|').map(x=>x.trim()); let uitleg=''; if(/^uitleg:/.test(d[d.length-1])) uitleg=d.pop().slice(7).trim(); const [vraag,goed,...fout]=d; return {vraag,goed,fout,uitleg} }
+// waarom-uitleg per foute keuze: van een lijst andere dingen maak je de foute opties, met bij elke optie waarom die niet klopt
+const FB = (lijst,tekst,waarom) => { const fout=[], fbs={}; lijst.forEach(x=>{ const t=tekst(x); if(t&&!(t in fbs)){ fout.push(t); fbs[t]=waarom(x) } }); return {fout,fbs} };
+// meerkeuze uit een lijst met regels 'vraag|goed|fout§waarom|fout§waarom|fout|uitleg:...' (het stuk na § is de waarom-uitleg bij die foute keuze)
+function lijstMC(regel){ const d=regel.split('|').map(x=>x.trim()); let uitleg=''; if(/^uitleg:/.test(d[d.length-1])) uitleg=d.pop().slice(7).trim(); const [vraag,goed,...ruw]=d;
+  const fbs={}, fout=ruw.map(f=>{ const [t,w]=f.split('§').map(x=>x.trim()); if(w) fbs[t]=w; return t }); return {vraag,goed,fout,uitleg,fbs} }
 const Cap = s => s.charAt(0).toUpperCase()+s.slice(1);
 const mid = s => s.replace(/^(De|Het) (?=[A-Z])/, m=>m.toLowerCase()); // canontitel midden in een zin: "de Hanze"
 const eeuwVan = j => j>0 ? Math.floor((j-1)/100)+1 : Math.floor((-j-1)/100)+1;
 const jTekst = j => j<0 ? `${-j} v.Chr.` : String(j);
 const eeuwTekst = j => j<0 ? `${eeuwVan(j)}e eeuw v.Chr.` : `${eeuwVan(j)}e eeuw`;
 const TELW = ['','eerste','tweede','derde','vierde','vijfde','zesde','zevende','achtste','negende','tiende','elfde','twaalfde','dertiende','veertiende','vijftiende','zestiende','zeventiende','achttiende','negentiende','twintigste','eenentwintigste'];
+const PER_TV = {prehistorie:'tijdvak 1 (tot 3000 v.Chr.)',oudheid:'tijdvak 2 (3000 v.Chr. tot 500)',middeleeuwen:'tijdvak 3 en 4 (500 tot 1500)','vroegmoderne tijd':'tijdvak 5 tot en met 7 (1500 tot 1800)','moderne tijd':'tijdvak 8 tot en met 10 (vanaf 1800)'};
 const tvVanJaar = j => TIJDVAKKEN.find(t=>j>=t.van&&j<t.tot)||TIJDVAKKEN[9];
 // focus: welke tijdvakken horen bij een niveau
 const FOCUS = {1:[1],2:[2,3],3:[4],4:[5],5:[6],6:[7,8],7:[9],8:[10],9:[1,2,3,4],10:[5,6,7],11:[8,9,10],12:[1,2,3,4,5,6,7,8,9,10]};
@@ -1382,6 +1419,7 @@ for(let n=1;n<=12;n++){
     maak:r=>{ let j; do{ j = n<=2 ? r.int(1000,2025) : r.int(101,2025) }while(j%100===0);
       const e=eeuwVan(j); const vb=Math.floor(j/100);
       return {vraag:`In welke eeuw ligt het jaar <b>${j}</b>?`,goed:`${e}e eeuw`,fout:[`${e-1}e eeuw`,`${e+1}e eeuw`,`${e+2}e eeuw`].filter(x=>!/^0|^-/.test(x)),
+        fbs:{[`${e-1}e eeuw`]:`Je nam alleen de honderdtallen (${vb}). Tel er nog één bij op: ${vb} + 1 = ${e}.`,[`${e+1}e eeuw`]:`Eén te veel: ${j} begint met ${vb}, en ${vb} + 1 = ${e}.`,[`${e+2}e eeuw`]:`Te ver: ${j} begint met ${vb}, en ${vb} + 1 = ${e}.`},
         open:String(e),alt:[`${e}e`,`${e}de`,`${e}e eeuw`,`${e}de eeuw`,TELW[e]||'',(TELW[e]||'')+' eeuw'].filter(Boolean),
         uitleg:`${j} begint met ${vb}. Tel er één bij op: ${vb} + 1 = ${e}. Het jaar ${j} ligt dus in de ${e}e eeuw.`} },
     koppel:(v,r)=>{ const es=r.shuffle(Array.from({length:n<=2?10:20},(x,i)=>i+(n<=2?11:2))).slice(0,4);
@@ -1391,6 +1429,7 @@ for(let n=1;n<=12;n++){
     uitleg:'De 15e eeuw zijn de jaren 1401 tot en met 1500, ongeveer de jaren veertienhonderd. De eeuw is altijd één hoger dan de honderdtallen.',
     maak:r=>{ const e=r.int(n<=2?11:2,21); const a=(e-1)*100;
       return {vraag:`Welke jaren horen bij de <b>${e}e eeuw</b>?`,openVraag:`Met welk jaar <b>begint</b> de ${e}e eeuw? Typ het jaartal.`,open:String(a+1),goed:`De jaren ${a+1} tot en met ${a+100}`,fout:[`De jaren ${a+101} tot en met ${a+200}`,`De jaren ${a-99} tot en met ${a}`,`De jaren ${e*10} tot en met ${e*10+9}`,`De jaren ${e}01 tot en met ${e+1}00`],
+        fbs:{[`De jaren ${a-99} tot en met ${a}`]:`Dat is de ${e-1}e eeuw. De ${e}e eeuw begint pas bij ${a+1}.`,[`De jaren ${e*10} tot en met ${e*10+9}`]:`Dat zijn maar tien jaar: een decennium. Een eeuw duurt honderd jaar.`,[`De jaren ${e}01 tot en met ${e+1}00`]:`Dat is de ${e+1}e eeuw. De eeuw is altijd één hoger dan de honderdtallen, dus de ${e}e eeuw zijn de jaren ${a+1} tot en met ${a+100}.`,[`De jaren ${a+101} tot en met ${a+200}`]:`Dat is de ${e+1}e eeuw: één eeuw te laat. De eeuw is altijd één hoger dan de honderdtallen.`},
         uitleg:`De ${e}e eeuw zijn de jaren ${a+1} tot en met ${a+100}, ongeveer de jaren ${a}–${a+99}.`} },
     koppel:(v,r)=>{ const es=r.shuffle(Array.from({length:21-(n<=2?11:2)+1},(x,i)=>i+(n<=2?11:2))).slice(0,4);
       return {vraag:'Koppel elke eeuw aan de goede jaren.',paren:es.map(e=>[`${e}e eeuw`,`${(e-1)*100+1} – ${e*100}`])} } });
@@ -1416,7 +1455,7 @@ for(let n=1;n<=12;n++){
   if(n>=2) MC({id:`T${n}.tijdvakjaar`,niv:n,dom:'T',sub:'perioden',naam:'In welk tijdvak valt dit jaar?',flits:true,open:true,
     uitleg:'Elk tijdvak heeft vaste jaren. Tijdvak 3 is 500–1000 en tijdvak 4 is 1000–1500. Daarna duurt elk tijdvak een eeuw: 1500–1600 is tijdvak 5, 1600–1700 tijdvak 6, enzovoort. Alleen tijdvak 9 (1900–1950) en tijdvak 10 (1950–nu) zijn anders.',
     maak:r=>{ const max=tvTot(n); let j,t; do{ j = r.ja(.15)&&max>=2 ? -r.int(1,29)*100-r.int(1,99) : r.int(1,2024); t=tvVanJaar(j) }while(t.nr>max||j%50===0);
-      return {vraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>?`,openVraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>? <span class="zacht klein">Typ de naam of het nummer van het tijdvak.</span>`,open:t.naam,alt:tvAlt(t.nr),goed:tvNaam(t.nr),fout:TIJDVAKKEN.filter(x=>x.nr!==t.nr&&Math.abs(x.nr-t.nr)<=3).map(x=>tvNaam(x.nr)),
+      return {vraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>?`,openVraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>? <span class="zacht klein">Typ de naam of het nummer van het tijdvak.</span>`,open:t.naam,alt:tvAlt(t.nr),goed:tvNaam(t.nr),...FB(TIJDVAKKEN.filter(x=>x.nr!==t.nr&&Math.abs(x.nr-t.nr)<=3),x=>tvNaam(x.nr),x=>`Tijdvak ${x.nr} loopt ${/^tot /.test(x.jaren)?'':'van '}${x.jaren}. Het jaar ${jTekst(j)} ligt ${x.van>j?'eerder':'later'}.`),
         uitleg:`${jTekst(j)} valt in tijdvak ${t.nr}, de tijd van ${tvKlein(t)} (${t.jaren}).`} },
     koppel:(v,r)=>{ const ts=r.shuffle(TIJDVAKKEN.filter(x=>x.nr<=Math.max(4,tvTot(n))&&x.nr>=2)).slice(0,4);
       return {vraag:'Koppel elk jaartal aan het goede tijdvak.',paren:ts.map(t=>{ const lo=Math.max(t.van,-2900), j=lo+Math.floor((t.tot-lo)*(.2+.6*r.f()))||1; return [jTekst(j),tvNaam(t.nr)] })} } });
@@ -1428,9 +1467,9 @@ for(let n=1;n<=12;n++){
   if(n>=5){
     MC({id:`T${n}.periode`,niv:n,dom:'T',sub:'perioden',naam:'Prehistorie, oudheid, middeleeuwen, vroegmoderne en moderne tijd',
       uitleg:'Historici delen de tijd ook in grote perioden in: prehistorie (tijdvak 1), oudheid (tijdvak 2), middeleeuwen (tijdvak 3 en 4), vroegmoderne tijd (tijdvak 5 tot en met 7) en moderne tijd (tijdvak 8 tot en met 10).',
-      maak:r=>{ const t=r.pick(TIJDVAKKEN.filter(x=>x.nr<=tvTot(n))); const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd'];
-        return r.ja() ? {vraag:`Bij welke grote periode hoort tijdvak ${t.nr}, de tijd van ${tvKlein(t)}?`,goed:Cap(t.periode),fout:P.filter(p=>p!==t.periode).map(Cap),uitleg:`Tijdvak ${t.nr} hoort bij de ${t.periode}.`}
-          : (()=>{ const c=r.pick(vensterTot(n).filter(c=>c.tv<=tvTot(n))); const p=TV(c.tv).periode; return {vraag:`In welke grote periode hoort <b>${mid(c.naam)}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),uitleg:`${c.naam} hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(TV(c.tv))}: dat is de ${p}.`} })() },
+      maak:r=>{ const t=r.pick(TIJDVAKKEN.filter(x=>x.nr<=tvTot(n))); const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd'], fbs=Object.fromEntries(P.map(p=>[Cap(p),`De ${p} is ${PER_TV[p]}.`]));
+        return r.ja() ? {vraag:`Bij welke grote periode hoort tijdvak ${t.nr}, de tijd van ${tvKlein(t)}?`,goed:Cap(t.periode),fout:P.filter(p=>p!==t.periode).map(Cap),fbs,uitleg:`Tijdvak ${t.nr} hoort bij de ${t.periode}.`}
+          : (()=>{ const c=r.pick(vensterTot(n).filter(c=>c.tv<=tvTot(n))); const p=TV(c.tv).periode; return {vraag:`In welke grote periode hoort <b>${mid(c.naam)}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),fbs,uitleg:`${c.naam} hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(TV(c.tv))}: dat is de ${p}.`} })() },
       volgMaak:r=>{ const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd']; const k=r.int(3,4), weg=r.shuffle(P).slice(0,5-k); const s=P.filter(p=>!weg.includes(p));
         return {vraag:'Zet deze grote perioden op de tijdlijn: de oudste bovenaan.',delen:s.map(Cap),uitleg:'Prehistorie → oudheid → middeleeuwen → vroegmoderne tijd → moderne tijd.'} } });
   }
@@ -1440,6 +1479,7 @@ for(let n=1;n<=12;n++){
       uitleg:'Hoeveel jaar tussen twee jaartallen? Trek het kleinste jaartal af van het grootste. Van 1568 tot 1648 is 1648 − 1568 = 80 jaar.',
       maak:r=>{ const pool=(n>=9?CANON:vensterTot(n)).filter(c=>c.j>0); let a,b; do{ [a,b]=r.shuffle(pool).slice(0,2) }while(a.j===b.j); if(a.j>b.j)[a,b]=[b,a];
         const d=b.j-a.j; return {vraag:`${a.g} in ${a.j}. ${b.g} in ${b.j}. <b>Hoeveel jaar</b> zit daartussen?`,goed:`${d} jaar`,fout:[`${d+100} jaar`,`${Math.max(1,d-10)} jaar`,`${d+10} jaar`,`${d*2} jaar`],
+          fbs:Object.assign({[`${d*2} jaar`]:'Dat is het dubbele. Trek alleen het kleinste jaartal af van het grootste.'},{[`${d+100} jaar`]:'Honderd jaar te veel: let bij het aftrekken goed op de honderdtallen.',[`${Math.max(1,d-10)} jaar`]:'Te weinig: kijk bij het aftrekken goed naar de tientallen.',[`${d+10} jaar`]:'Tien jaar te veel: kijk bij het aftrekken goed naar de tientallen.'}),
           open:String(d),alt:[`${d} jaar`],uitleg:`${b.j} − ${a.j} = ${d} jaar.`} },
       koppel:(v,r)=>{ const ds=new Set(), paren=[]; let k=0; while(paren.length<4&&k++<50){ const a=r.int(1,19)*100+r.int(0,9)*10, d=r.int(1,30)*5; if(ds.has(d)) continue; ds.add(d); paren.push([`${a} → ${a+d}`,`${d} jaar`]) }
         return {vraag:'Hoeveel jaar zit ertussen? Koppel elk tweetal jaartallen aan het goede aantal jaren.',paren} } });
@@ -1449,15 +1489,17 @@ for(let n=1;n<=12;n++){
       uitleg:'Hoe oud iemand werd, reken je uit met het sterfjaar min het geboortejaar. Was de persoon nog niet jarig geweest in dat jaar, dan is hij een jaar jonger; daarom tellen beide antwoorden goed.',
       maak:r=>{ const c=r.pick(vensterTot(n).filter(c=>c.geb&&c.sterf)); const d=c.sterf-c.geb;
         return {vraag:`${c.naam} werd geboren in ${c.geb} en stierf in ${c.sterf}. <b>Hoe oud</b> werd ${c.naam} ongeveer?`,goed:`${d} jaar`,fout:[`${d+10} jaar`,`${Math.max(5,d-10)} jaar`,`${d+20} jaar`,`${d+30} jaar`],
+          fbs:Object.fromEntries([d+10,Math.max(5,d-10),d+20,d+30].map(x=>[`${x} jaar`,`${x>d?'Te oud':'Te jong'}. Reken het sterfjaar min het geboortejaar: ${c.sterf} − ${c.geb}.`])),
           open:String(d),alt:[`${d} jaar`,String(d-1),`${d-1} jaar`,`ongeveer ${d} jaar`,`ongeveer ${d}`],uitleg:`${c.sterf} − ${c.geb} = ${d}. ${c.naam} werd ${d} jaar (of ${d-1}, als de verjaardag in dat jaar nog niet geweest was).`} } });
   }
   if(n>=4){
     MC({id:`T${n}.vchr`,niv:n,dom:'T',sub:'eeuwen',naam:'Jaren voor Christus',
       uitleg:'Voor Christus tel je terug: 500 v.Chr. is langer geleden dan 300 v.Chr. Het jaar 450 v.Chr. ligt in de 5e eeuw v.Chr.',
       maak:r=>{ if(r.ja()){ let j; do{ j=-r.int(101,3000) }while(j%100===0); const e=eeuwVan(j);
-          return {vraag:`In welke eeuw ligt het jaar <b>${jTekst(j)}</b>?`,goed:`${e}e eeuw v.Chr.`,fout:[`${e}e eeuw na Chr.`,`${e+1}e eeuw v.Chr.`,`${Math.max(1,e-1)===e?e+2:e-1}e eeuw v.Chr.`],uitleg:`Ook voor Christus tel je één bij de honderdtallen op: ${jTekst(j)} ligt in de ${e}e eeuw v.Chr.`} }
+          return {vraag:`In welke eeuw ligt het jaar <b>${jTekst(j)}</b>?`,goed:`${e}e eeuw v.Chr.`,fout:[`${e}e eeuw na Chr.`,`${e+1}e eeuw v.Chr.`,`${Math.max(1,e-1)===e?e+2:e-1}e eeuw v.Chr.`],
+            fbs:{[`${e}e eeuw na Chr.`]:'Let op v.Chr.: dit jaar ligt vóór het begin van onze jaartelling, dus in een eeuw voor Christus.',[`${e+1}e eeuw v.Chr.`]:'Eén te veel. Ook voor Christus tel je maar één bij de honderdtallen op.',[`${e-1}e eeuw v.Chr.`]:'Eén te weinig. Ook voor Christus tel je één bij de honderdtallen op.',[`${e+2}e eeuw v.Chr.`]:'Te ver. Ook voor Christus tel je maar één bij de honderdtallen op.'},uitleg:`Ook voor Christus tel je één bij de honderdtallen op: ${jTekst(j)} ligt in de ${e}e eeuw v.Chr.`} }
         const a=r.int(2,30)*100, b=a+r.int(1,9)*100; const z=[`${b} v.Chr.`,`${a} v.Chr.`,`${r.int(1,9)*100} n.Chr.`,`${a+50} n.Chr.`];
-        return {vraag:'Welk jaartal is <b>het langst geleden</b>?',goed:z[0],fout:z.slice(1),uitleg:`${b} v.Chr. is het langst geleden: bij jaren voor Christus is een groter getal langer geleden.`} },
+        return {vraag:'Welk jaartal is <b>het langst geleden</b>?',goed:z[0],fout:z.slice(1),fbs:{[z[1]]:`${a} v.Chr. is minder lang geleden dan ${b} v.Chr. Bij jaren voor Christus is een groter getal langer geleden.`,[z[2]]:'Jaren na Christus zijn altijd later dan jaren voor Christus.',[z[3]]:'Jaren na Christus zijn altijd later dan jaren voor Christus.'},uitleg:`${b} v.Chr. is het langst geleden: bij jaren voor Christus is een groter getal langer geleden.`} },
       volgMaak:r=>{ const a=r.int(3,30)*100, b=a-r.int(1,2)*100, c=r.int(1,9)*100, d=c+r.int(3,9)*100+50;
         const s=[`${a} v.Chr.`,`${b} v.Chr.`,`${c} n.Chr.`,`${d} n.Chr.`];
         return {vraag:'Zet deze jaartallen op de tijdlijn: het langst geleden bovenaan.',delen:s,uitleg:`${s.join(' → ')}. Voor Christus: hoe groter het getal, hoe langer geleden.`} } });
@@ -1465,20 +1507,20 @@ for(let n=1;n<=12;n++){
 }
 // woorden over tijd: n = vanaf welk niveau
 const TIJDWOORDEN = [
- {n:1,r:'Hoeveel jaar is een eeuw?|100 jaar|10 jaar|1000 jaar|50 jaar|uitleg:Een eeuw is honderd jaar.'},
- {n:1,r:'Hoeveel jaar is een decennium?|10 jaar|100 jaar|1000 jaar|12 jaar|uitleg:Een decennium is tien jaar, bijvoorbeeld de jaren zestig.'},
- {n:1,r:'Hoeveel jaar is een millennium?|1000 jaar|100 jaar|10 jaar|10.000 jaar|uitleg:Een millennium is duizend jaar.'},
- {n:1,r:'Wat betekent v.Chr.?|Voor Christus: voor het jaar 1|Van Christus: in het jaar 1|Vandaag: dit jaar|Voorgaande eeuw|uitleg:v.Chr. betekent voor Christus: de jaren vóór het begin van onze jaartelling.'},
- {n:1,r:'Wat is een tijdlijn?|Een lijn met gebeurtenissen op volgorde van tijd|Een klok die precies laat zien hoe laat het is|Een lijst met de namen van alle koningen|Een kaart met de grenzen van een land|uitleg:Op een tijdlijn zet je gebeurtenissen van lang geleden naar nu.'},
- {n:1,r:'Wat is de prehistorie?|De tijd waarin mensen nog niet konden schrijven|De tijd waarin de Romeinen hier woonden|De tijd van de ridders en de kastelen|De tijd van de eerste computers|uitleg:Prehistorie is de tijd vóór het schrift. We weten er alleen iets van door wat er in de grond is gevonden.'},
- {n:2,r:'Hoeveel tijdvakken zijn er?|10|5|12|20|uitleg:Er zijn tien tijdvakken, van jagers en boeren tot televisie en computer.'},
- {n:2,r:'Wat is een generatie?|Ongeveer 25 tot 30 jaar: van ouder tot kind|Precies 100 jaar: zo lang als een eeuw|Eén jaar: van verjaardag tot verjaardag|Ongeveer 10 jaar: zo lang als een decennium|uitleg:Een generatie is de tijd tussen ouders en hun kinderen, ongeveer 25 tot 30 jaar.'},
- {n:2,r:'Wat is een archeoloog?|Iemand die resten van vroeger opgraaft en onderzoekt|Iemand die boeken schrijft over de toekomst|Iemand die oude kastelen opnieuw opbouwt|Iemand die oude munten verzamelt en verkoopt|uitleg:Archeologen graven voorwerpen en resten van vroeger op en onderzoeken die.'},
- {n:3,r:'Met welk jaar begint onze jaartelling?|Met het jaar 1: de geboorte van Christus, zoals men vroeger rekende|Met het jaar 0: het jaar waarin Christus werd geboren|Met het jaar waarin de eerste koning van Nederland begon|Met het jaar waarin de eerste hunebedden werden gebouwd|uitleg:Onze jaartelling begint met het jaar 1. Een jaar 0 bestaat niet.'},
- {n:3,r:'Wat zijn de jaren zestig?|De jaren 1960 tot en met 1969|De 60e eeuw|De jaren 1600 tot en met 1699|60 jaar geleden|uitleg:De jaren zestig zijn de jaren 1960–1969.'},
- {n:4,r:'Is 300 v.Chr. eerder of later dan 200 v.Chr.?|Eerder|Later|Hetzelfde jaar|Dat kun je niet zeggen|uitleg:Voor Christus tel je terug naar het jaar 1. 300 v.Chr. ligt verder weg dan 200 v.Chr., dus eerder.'},
- {n:4,r:'Wat is een tijdgenoot?|Iemand die in dezelfde tijd leefde|Iemand die precies even oud is als jij|Een klok die de tijd van vroeger laat zien|Een historicus die nu over vroeger schrijft|uitleg:Tijdgenoten leefden in dezelfde tijd. Rembrandt en Michiel de Ruyter waren tijdgenoten.'},
- {n:5,r:'Wat is een anachronisme?|Iets wat niet in die tijd past, zoals een ridder met een horloge|Een heel oude kaart waarop een land anders getekend is|Een tijdvak waarin veel verschillende dingen gebeurden|Een jaartal van vóór het begin van onze jaartelling|uitleg:Een anachronisme is iets wat in de verkeerde tijd is geplaatst.'}
+ {n:1,r:'Hoeveel jaar is een eeuw?|100 jaar|10 jaar§Tien jaar is een decennium.|1000 jaar§Duizend jaar is een millennium.|50 jaar§Dat is een halve eeuw.|uitleg:Een eeuw is honderd jaar.'},
+ {n:1,r:'Hoeveel jaar is een decennium?|10 jaar|100 jaar§Honderd jaar is een eeuw.|1000 jaar§Duizend jaar is een millennium.|12 jaar§Een decennium is tien jaar, net als de jaren zestig (1960 tot en met 1969).|uitleg:Een decennium is tien jaar, bijvoorbeeld de jaren zestig.'},
+ {n:1,r:'Hoeveel jaar is een millennium?|1000 jaar|100 jaar§Honderd jaar is een eeuw.|10 jaar§Tien jaar is een decennium.|10.000 jaar§Te veel: een millennium is tien eeuwen.|uitleg:Een millennium is duizend jaar.'},
+ {n:1,r:'Wat betekent v.Chr.?|Voor Christus: voor het jaar 1|Van Christus: in het jaar 1§v.Chr. betekent voor Christus, niet van Christus.|Vandaag: dit jaar§Jaren v.Chr. zijn juist heel lang geleden.|Voorgaande eeuw§v.Chr. gaat over alle jaren vóór het jaar 1, niet over één eeuw.|uitleg:v.Chr. betekent voor Christus: de jaren vóór het begin van onze jaartelling.'},
+ {n:1,r:'Wat is een tijdlijn?|Een lijn met gebeurtenissen op volgorde van tijd|Een klok die precies laat zien hoe laat het is§Een klok meet uren en minuten. Een tijdlijn laat jaren en gebeurtenissen zien.|Een lijst met de namen van alle koningen§Op een tijdlijn staan allerlei gebeurtenissen, niet alleen koningen.|Een kaart met de grenzen van een land§Een kaart gaat over plaatsen. Een tijdlijn gaat over tijd.|uitleg:Op een tijdlijn zet je gebeurtenissen van lang geleden naar nu.'},
+ {n:1,r:'Wat is de prehistorie?|De tijd waarin mensen nog niet konden schrijven|De tijd waarin de Romeinen hier woonden§De Romeinen konden al schrijven. Dat is de oudheid, na de prehistorie.|De tijd van de ridders en de kastelen§Ridders en kastelen horen bij de middeleeuwen.|De tijd van de eerste computers§Computers horen bij tijdvak 10, het laatste tijdvak.|uitleg:Prehistorie is de tijd vóór het schrift. We weten er alleen iets van door wat er in de grond is gevonden.'},
+ {n:2,r:'Hoeveel tijdvakken zijn er?|10|5§Vijf is het aantal grote perioden, zoals oudheid en middeleeuwen. Tijdvakken zijn er tien.|12§Er zijn tien tijdvakken. Twaalf is het aantal niveaus in deze app.|20§Zoveel zijn het er niet: er zijn tien tijdvakken.|uitleg:Er zijn tien tijdvakken, van jagers en boeren tot televisie en computer.'},
+ {n:2,r:'Wat is een generatie?|Ongeveer 25 tot 30 jaar: van ouder tot kind|Precies 100 jaar: zo lang als een eeuw§In honderd jaar passen ongeveer vier generaties.|Eén jaar: van verjaardag tot verjaardag§Een generatie is veel langer: de tijd van ouder tot kind.|Ongeveer 10 jaar: zo lang als een decennium§Op je tiende heb je nog geen kinderen: een generatie is ongeveer 25 tot 30 jaar.|uitleg:Een generatie is de tijd tussen ouders en hun kinderen, ongeveer 25 tot 30 jaar.'},
+ {n:2,r:'Wat is een archeoloog?|Iemand die resten van vroeger opgraaft en onderzoekt|Iemand die boeken schrijft over de toekomst§Een archeoloog onderzoekt juist het verleden.|Iemand die oude kastelen opnieuw opbouwt§Een archeoloog graaft resten op en onderzoekt ze, maar bouwt ze niet opnieuw op.|Iemand die oude munten verzamelt en verkoopt§Een archeoloog verkoopt vondsten niet, maar onderzoekt ze.|uitleg:Archeologen graven voorwerpen en resten van vroeger op en onderzoeken die.'},
+ {n:3,r:'Met welk jaar begint onze jaartelling?|Met het jaar 1: de geboorte van Christus, zoals men vroeger rekende|Met het jaar 0: het jaar waarin Christus werd geboren§Een jaar 0 bestaat niet: na 1 v.Chr. komt meteen het jaar 1.|Met het jaar waarin de eerste koning van Nederland begon§Nederland kreeg pas na 1800 een koning, heel lang na het jaar 1.|Met het jaar waarin de eerste hunebedden werden gebouwd§De hunebedden zijn ruim 3000 jaar vóór het jaar 1 gebouwd.|uitleg:Onze jaartelling begint met het jaar 1. Een jaar 0 bestaat niet.'},
+ {n:3,r:'Wat zijn de jaren zestig?|De jaren 1960 tot en met 1969|De 60e eeuw§Die bestaat nog lang niet: wij leven in de 21e eeuw.|De jaren 1600 tot en met 1699§Dat zijn de jaren zestienhonderd, de 17e eeuw.|60 jaar geleden§De jaren zestig zijn een vast decennium: 1960 tot en met 1969.|uitleg:De jaren zestig zijn de jaren 1960–1969.'},
+ {n:4,r:'Is 300 v.Chr. eerder of later dan 200 v.Chr.?|Eerder|Later§Voor Christus tel je terug: een groter getal is langer geleden.|Hetzelfde jaar§300 en 200 zijn verschillende jaren.|Dat kun je niet zeggen§Dat kun je wel: voor Christus is een groter getal langer geleden.|uitleg:Voor Christus tel je terug naar het jaar 1. 300 v.Chr. ligt verder weg dan 200 v.Chr., dus eerder.'},
+ {n:4,r:'Wat is een tijdgenoot?|Iemand die in dezelfde tijd leefde|Iemand die precies even oud is als jij§Tijdgenoten leefden in dezelfde tijd, maar hoeven niet even oud te zijn.|Een klok die de tijd van vroeger laat zien§Een tijdgenoot is een mens, geen klok.|Een historicus die nu over vroeger schrijft§Een historicus van nu leefde niet in dezelfde tijd als de mensen over wie hij schrijft.|uitleg:Tijdgenoten leefden in dezelfde tijd. Rembrandt en Michiel de Ruyter waren tijdgenoten.'},
+ {n:5,r:'Wat is een anachronisme?|Iets wat niet in die tijd past, zoals een ridder met een horloge|Een heel oude kaart waarop een land anders getekend is§Een oude kaart past juist wel bij zijn eigen tijd.|Een tijdvak waarin veel verschillende dingen gebeurden§Een anachronisme is één ding op de verkeerde plek in de tijd, geen tijdvak.|Een jaartal van vóór het begin van onze jaartelling§Dat is een jaartal voor Christus, geen anachronisme.|uitleg:Een anachronisme is iets wat in de verkeerde tijd is geplaatst.'}
 ];
 
 // ===== Domeinen Tijdvakken (P), Canon van Nederland (C) en Begrippen (B) =====
@@ -1487,6 +1529,10 @@ const TIJDWOORDEN = [
 // kenmerkende aspecten centraal en worden de vensters daaraan gekoppeld.
 const buren = (nr,max=10) => TIJDVAKKEN.filter(x=>x.nr!==nr&&x.nr<=Math.max(max,4)).sort((a,b)=>Math.abs(a.nr-nr)-Math.abs(b.nr-nr));
 
+// waarom-uitleg bij een fout tijdvak, een foute periode van jaren en een fout canonvenster
+const fbTv = x => `Tijdvak ${x.nr} is de tijd van ${tvKlein(x)} (${x.jaren}).`;
+const fbVenster = x => `${x.naam} (${x.jaar}) gaat over iets anders: ${x.kern}.`;
+const fbKa = x => `Dat kenmerkend aspect hoort bij tijdvak ${x.tv}, de tijd van ${tvKlein(TV(x.tv))}.`;
 // ---------- hulp voor de extra vraagvormen ----------
 // goede antwoorden bij een getypt tijdvak: naam, nummer, 'tijdvak 3', 'de tijd van monniken en ridders'
 const tvAlt = k => { const t=TV(k); return [tvNaam(k),String(k),'tijdvak '+k,'tijdvak '+k+': '+t.naam,'de tijd van '+tvKlein(t),'tijd van '+tvKlein(t)] };
@@ -1509,14 +1555,14 @@ function tijdvakLD(n,k){
       let soort=r.pick(vormen); const vs=CANON.filter(c=>c.tv===k); if(soort==='venster'&&!vs.length) soort='kenmerk';
       const ka=KA.filter(x=>x.tv===k); if(soort.startsWith('ka')&&!ka.length) soort='kenmerk';
       const ander=buren(k,tvTot(n));
-      if(soort==='kenmerk'){ const m=r.pick(t.kenmerken); return {vraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>`,openVraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),fout:ander.map(x=>tvNaam(x.nr)),uitleg:`Dit hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}).`} }
-      if(soort==='jaren') return {vraag:`Welke jaren horen bij tijdvak ${k}, de tijd van ${tvKlein(t)}?`,goed:t.jaren,fout:ander.map(x=>x.jaren),uitleg:`De tijd van ${tvKlein(t)} loopt ${/^tot /.test(t.jaren)?'':'van '}${t.jaren}.`};
-      if(soort==='naam') return {vraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?`,openVraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:`De tijd van ${tvKlein(t)}`,fout:ander.map(x=>`De tijd van ${tvKlein(x)}`),uitleg:`${t.jaren} is tijdvak ${k}, de tijd van ${tvKlein(t)}.`};
-      if(soort==='venster'){ const c=r.pick(vs); return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),fout:ander.map(x=>tvNaam(x.nr)),uitleg:`${c.naam}: ${c.kern}. Dat hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)}.`} }
+      if(soort==='kenmerk'){ const m=r.pick(t.kenmerken); return {vraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>`,openVraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`Dit hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}).`} }
+      if(soort==='jaren') return {vraag:`Welke jaren horen bij tijdvak ${k}, de tijd van ${tvKlein(t)}?`,goed:t.jaren,...FB(ander,x=>x.jaren,x=>`${x.jaren} zijn de jaren van tijdvak ${x.nr}, de tijd van ${tvKlein(x)}.`),uitleg:`De tijd van ${tvKlein(t)} loopt ${/^tot /.test(t.jaren)?'':'van '}${t.jaren}.`};
+      if(soort==='naam') return {vraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?`,openVraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:`De tijd van ${tvKlein(t)}`,...FB(ander,x=>`De tijd van ${tvKlein(x)}`,fbTv),uitleg:`${t.jaren} is tijdvak ${k}, de tijd van ${tvKlein(t)}.`};
+      if(soort==='venster'){ const c=r.pick(vs); return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam}: ${c.kern}. Dat hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)}.`} }
       const a=r.pick(ka), anderKa=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3);
-      if(soort==='ka') return {vraag:`Bij welk tijdvak hoort dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:tvNaam(k),fout:ander.map(x=>tvNaam(x.nr)),uitleg:`"${a.ka}" is kenmerkend aspect ${a.nr} van tijdvak ${k}. ${a.uitleg}`};
-      if(soort==='kavb') return {vraag:`Bij welk kenmerkend aspect past dit voorbeeld?<br><i>${a.vb}</i>`,goed:a.ka,fout:anderKa.map(x=>x.ka),uitleg:`${a.vb} Dat is een voorbeeld van: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
-      return {vraag:`Wat betekent dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:a.uitleg,fout:anderKa.map(x=>x.uitleg),uitleg:`${a.ka}: ${a.uitleg.charAt(0).toLowerCase()+a.uitleg.slice(1)} Voorbeeld: ${a.vb}`};
+      if(soort==='ka') return {vraag:`Bij welk tijdvak hoort dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`"${a.ka}" is kenmerkend aspect ${a.nr} van tijdvak ${k}. ${a.uitleg}`};
+      if(soort==='kavb') return {vraag:`Bij welk kenmerkend aspect past dit voorbeeld?<br><i>${a.vb}</i>`,goed:a.ka,...FB(anderKa,x=>x.ka,fbKa),uitleg:`${a.vb} Dat is een voorbeeld van: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
+      return {vraag:`Wat betekent dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:a.uitleg,...FB(anderKa,x=>x.uitleg,x=>`Dat is de uitleg van een ander kenmerkend aspect: ${x.ka.charAt(0).toLowerCase()+x.ka.slice(1)} (tijdvak ${x.tv}).`),uitleg:`${a.ka}: ${a.uitleg.charAt(0).toLowerCase()+a.uitleg.slice(1)} Voorbeeld: ${a.vb}`};
     },
     volgMaak:r=>{ const pool=TIJDVAKKEN.filter(x=>x.nr!==k&&x.nr<=Math.max(4,tvTot(n)));
       if(r.ja()){ const s=r.shuffle(pool).slice(0,n<=2?2:3).concat([t]).sort((a,b)=>a.nr-b.nr);
@@ -1544,8 +1590,8 @@ for(let n=1;n<=12;n++){
   // Niveau 1: nog maar één tijdvak; daarom ook het grote overzicht (tien tijdvakken met hun pictogram)
   if(n<=2) MC({id:`P${n}.overzicht`,niv:n,dom:'P',sub:'tv'+FOCUS[n][0],tv:FOCUS[n][0],naam:'De tien tijdvakken op een rij',
     uitleg:'De geschiedenis is verdeeld in tien tijdvakken. Elk tijdvak heeft een naam die vertelt wie er toen belangrijk waren, zoals jagers en boeren of monniken en ridders.',
-    maak:r=>{ const t=r.pick(TIJDVAKKEN); return r.ja() ? {vraag:`Welk nummer heeft het tijdvak <b>${t.naam}</b>?`,goed:`Tijdvak ${t.nr}`,fout:buren(t.nr).map(x=>`Tijdvak ${x.nr}`),uitleg:`${t.naam} is tijdvak ${t.nr} (${t.jaren}).`}
-      : {vraag:`Wat is de naam van tijdvak ${t.nr}?`,goed:t.naam,fout:buren(t.nr).map(x=>x.naam),uitleg:`Tijdvak ${t.nr} is de tijd van ${tvKlein(t)} (${t.jaren}).`} },
+    maak:r=>{ const t=r.pick(TIJDVAKKEN); return r.ja() ? {vraag:`Welk nummer heeft het tijdvak <b>${t.naam}</b>?`,goed:`Tijdvak ${t.nr}`,...FB(buren(t.nr),x=>`Tijdvak ${x.nr}`,x=>`Tijdvak ${x.nr} is ${x.naam} (${x.jaren}).`),uitleg:`${t.naam} is tijdvak ${t.nr} (${t.jaren}).`}
+      : {vraag:`Wat is de naam van tijdvak ${t.nr}?`,goed:t.naam,...FB(buren(t.nr),x=>x.naam,x=>`${x.naam} is tijdvak ${x.nr}.`),uitleg:`Tijdvak ${t.nr} is de tijd van ${tvKlein(t)} (${t.jaren}).`} },
     volgMaak:r=>{ const s=r.shuffle(TIJDVAKKEN).slice(0,4).sort((a,b)=>a.nr-b.nr);
       return {vraag:'Zet deze tijdvakken op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>`${x.ic||''} ${x.naam}`),uitleg:s.map(x=>`${x.nr}. ${x.naam}`).join(' · ')} }});
 }
@@ -1560,12 +1606,12 @@ function vensterLD(c){
     maak:r=>{
       const soorten=['hints','kern','wat','tijdvak','jaar'].concat(extra.length?['extra','extra','extra']:[]);
       const s=r.pick(soorten), a=anderen();
-      if(s==='hints'){ const zelfde=a.filter(x=>x.soort===c.soort); return {vraag:`<b>Wie of wat ben ik?</b>${hintBlok(c.hints)}`,openVraag:`<b>Wie of wat ben ik?</b> Typ de naam.${hintBlok(c.hints)}`,open:c.naam,alt:naamAlt(c),goed:c.naam,fout:(zelfde.length>=3?zelfde:a).map(x=>x.naam),uitleg:`Het gaat over ${c.naam} (${c.jaar}): ${c.kern}.`} }
-      if(s==='kern') return {vraag:`Welk canonvenster is dit?<br><i>${Cap(c.kern)}.</i>`,openVraag:`Welk canonvenster is dit? Typ de naam.<br><i>${Cap(c.kern)}.</i>`,open:c.naam,alt:naamAlt(c),goed:c.naam,fout:a.map(x=>x.naam),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
-      if(s==='wat') return {vraag:`Wie of wat was <b>${mid(c.naam)}</b>?`,goed:Cap(c.kern),fout:a.map(x=>Cap(x.kern)),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
-      if(s==='tijdvak') return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(c.tv),goed:tvNaam(c.tv),fout:buren(c.tv).map(x=>tvNaam(x.nr)),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(t)}.`};
-      if(s==='jaar') return {vraag:`Welke jaartallen horen bij <b>${mid(c.naam)}</b>?`,goed:c.jaar,fout:a.filter(x=>x.jaar!==c.jaar).map(x=>x.jaar),uitleg:`${c.naam}: ${c.jaar}. ${c.g} in ${jTekst(c.j)}.`};
-      const q=r.pick(extra); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg});
+      if(s==='hints'){ const zelfde=a.filter(x=>x.soort===c.soort); return {vraag:`<b>Wie of wat ben ik?</b>${hintBlok(c.hints)}`,openVraag:`<b>Wie of wat ben ik?</b> Typ de naam.${hintBlok(c.hints)}`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(zelfde.length>=3?zelfde:a,x=>x.naam,fbVenster),uitleg:`Het gaat over ${c.naam} (${c.jaar}): ${c.kern}.`} }
+      if(s==='kern') return {vraag:`Welk canonvenster is dit?<br><i>${Cap(c.kern)}.</i>`,openVraag:`Welk canonvenster is dit? Typ de naam.<br><i>${Cap(c.kern)}.</i>`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(a,x=>x.naam,fbVenster),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
+      if(s==='wat') return {vraag:`Wie of wat was <b>${mid(c.naam)}</b>?`,goed:Cap(c.kern),...FB(a,x=>Cap(x.kern),x=>`Dat is ${mid(x.naam)} (${x.jaar}).`),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
+      if(s==='tijdvak') return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(c.tv),goed:tvNaam(c.tv),...FB(buren(c.tv),x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(t)}.`};
+      if(s==='jaar') return {vraag:`Welke jaartallen horen bij <b>${mid(c.naam)}</b>?`,goed:c.jaar,...FB(a.filter(x=>x.jaar!==c.jaar),x=>x.jaar,x=>`Bij ${mid(x.naam)} horen de jaartallen ${x.jaar}.`),uitleg:`${c.naam}: ${c.jaar}. ${c.g} in ${jTekst(c.j)}.`};
+      const q=r.pick(extra); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)}: ${c.kern} (${c.jaar}).`});
     },
     volgMaak:r=>{ const s=tijdlijnReeks(r,c,CANON.filter(x=>x.niv<=Math.max(c.niv,2)),c.niv<=4?2:3); if(!s) return null;
       return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} },
@@ -1588,11 +1634,11 @@ function vensterLD(c){
 CANON.forEach(vensterLD);
 // Niveau 1 heeft maar twee vensters: daar ook een leerdoel over wat de canon is
 MC({id:'C1.canon',niv:1,dom:'C',sub:'tv1',tv:1,naam:'Wat is de Canon van Nederland?',uitleg:'De Canon van Nederland is een lijst van vijftig vensters: personen, gebeurtenissen en voorwerpen die samen het verhaal van Nederland vertellen. Elk venster hoort bij een tijdvak.',
-  maak:r=>lijstMC(r.pick(['Wat is de Canon van Nederland?|Een lijst van vijftig onderwerpen uit onze geschiedenis|Een groot kanon dat schoot in de Gouden Eeuw|Een boek met alle koningen van Nederland|Een museum in Amsterdam vol oude spullen|uitleg:De canon heeft vijftig vensters, van Trijntje tot het Oranjegevoel.',
-    'Hoeveel vensters heeft de Canon van Nederland?|50|10|12|100|uitleg:De canon heeft vijftig vensters.',
-    'Wat is het oudste venster van de canon?|Trijntje|De hunebedden|Karel de Grote|De Romeinse limes|uitleg:Trijntje leefde rond 5500 v.Chr. en is het oudste venster.',
-    'Waarom heet een onderwerp in de canon een venster?|Je kijkt erdoor naar een stukje van het verleden|Het hangt in een museum veilig achter glas|Elk onderwerp is gemaakt van gekleurd glas|Je mag het alleen van buitenaf bekijken|uitleg:Een venster is als een raam: je kijkt erdoorheen naar een stukje geschiedenis.',
-    'Welk venster gaat over de eerste boeren in Nederland?|De hunebedden|Trijntje|De Romeinse limes|Karel de Grote|uitleg:De hunebedden werden gebouwd door de eerste boeren. Trijntje was nog een jager-verzamelaar.'])),
+  maak:r=>lijstMC(r.pick(['Wat is de Canon van Nederland?|Een lijst van vijftig onderwerpen uit onze geschiedenis|Een groot kanon dat schoot in de Gouden Eeuw§Een kanon is een wapen. De canon is een lijst met vijftig onderwerpen.|Een boek met alle koningen van Nederland§In de canon staan niet alleen koningen, maar ook gewone mensen, gebeurtenissen en voorwerpen.|Een museum in Amsterdam vol oude spullen§De canon is geen gebouw, maar een lijst met vijftig vensters.|uitleg:De canon heeft vijftig vensters, van Trijntje tot het Oranjegevoel.',
+    'Hoeveel vensters heeft de Canon van Nederland?|50|10§Tien is het aantal tijdvakken, niet het aantal vensters.|12§De canon heeft veel meer vensters: vijftig.|100§Zoveel zijn het er niet: de canon heeft vijftig vensters.|uitleg:De canon heeft vijftig vensters.',
+    'Wat is het oudste venster van de canon?|Trijntje|De hunebedden§De hunebedden zijn jonger. De eerste boeren bouwden ze, na de tijd van Trijntje.|Karel de Grote§Karel de Grote leefde rond 800, veel later.|De Romeinse limes§De limes is uit de tijd van de Romeinen, rond het begin van onze jaartelling.|uitleg:Trijntje leefde rond 5500 v.Chr. en is het oudste venster.',
+    'Waarom heet een onderwerp in de canon een venster?|Je kijkt erdoor naar een stukje van het verleden|Het hangt in een museum veilig achter glas§Een venster in de canon is geen echt raam. Het is een manier van kijken naar een stukje van het verleden.|Elk onderwerp is gemaakt van gekleurd glas§De vensters zijn onderwerpen, geen ramen van glas.|Je mag het alleen van buitenaf bekijken§Juist niet: je kijkt door het venster naar binnen, naar een stukje van het verleden.|uitleg:Een venster is als een raam: je kijkt erdoorheen naar een stukje geschiedenis.',
+    'Welk venster gaat over de eerste boeren in Nederland?|De hunebedden|Trijntje§Trijntje was nog een jager-verzamelaar, geen boer.|De Romeinse limes§De limes is de grens van het Romeinse Rijk, veel later dan de eerste boeren.|Karel de Grote§Karel de Grote was een keizer rond 800, geen boer uit de prehistorie.|uitleg:De hunebedden werden gebouwd door de eerste boeren. Trijntje was nog een jager-verzamelaar.'])),
   volgMaak:r=>{ const s=r.shuffle(CANON.filter(x=>x.niv<=2)).slice(0,3).sort((a,b)=>a.j-b.j);
     return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} }});
 
@@ -1602,11 +1648,11 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
   MC({id:`C${n}.tv${k}`,niv:n,dom:'C',sub:'tv'+k,tv:k,naam:`Canon verdiept: tijdvak ${k}`,
     uitleg:`De vensters uit tijdvak ${k} zijn voorbeelden van de kenmerkende aspecten van de tijd van ${tvKlein(TV(k))}. Met een venster kun je een kenmerkend aspect uitleggen.`,
     maak:r=>{ const c=r.pick(vs), a=KAN[c.ka], s=r.pick(['ka','ka','venster','extra','hints']);
-      const kaFout=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.ka), vFout=CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.naam);
-      if(s==='ka'&&a) return {vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,fout:kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
-      if(s==='venster'&&a) return {vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,fout:vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
-      if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,fout:CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2).map(x=>x.naam),uitleg:`Het gaat over ${c.naam}: ${c.kern}.`};
-      const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg}); },
+      const kaFout=FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa), vFout=FB(CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.naam,x=>`${x.naam} hoort bij tijdvak ${x.tv}: ${x.kern}.`);
+      if(s==='ka'&&a) return {vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,...kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
+      if(s==='venster'&&a) return {vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
+      if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster),uitleg:`Het gaat over ${c.naam}: ${c.kern}.`};
+      const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)}: ${c.kern} (${c.jaar}).`}); },
     volgMaak:r=>{ const s=tijdlijnReeks(r,r.pick(vs),CANON,3); if(!s) return null;
       return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} },
     tweeMaak:r=>{ const c=r.pick(vs), a=KAN[c.ka]; if(!a) return null;
@@ -1650,8 +1696,8 @@ function begripLD(n,k,lv){
     uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen als ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je de betekenis, dan begrijp je de verhalen en de toetsvragen beter.`,
     maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
       // om en om: van uitleg naar begrip, of van begrip naar uitleg (typen vraagt altijd het begrip)
-      if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),fout:anderen().filter(y=>y.b!==x.b).map(y=>Cap(y.u))},basis);
-      return Object.assign({vraag:vraagB,goed:x.b,fout:anderen().filter(y=>y.b!==x.b).map(y=>y.b)},basis) },
+      if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),...FB(anderen().filter(y=>y.b!==x.b),y=>Cap(y.u),y=>`Dat is de betekenis van ${y.b}.`)},basis);
+      return Object.assign({vraag:vraagB,goed:x.b,...FB(anderen().filter(y=>y.b!==x.b),y=>y.b,y=>`${Cap(y.b)} betekent iets anders: ${y.u}.`)},basis) },
     koppel:(v,r)=>{ const ks=r.shuffle(eigen).slice(0,4); return {vraag:'Koppel elk begrip aan de goede betekenis.',paren:ks.map(x=>[x.b,Cap(x.u)])} }
   });
 }
@@ -1667,69 +1713,174 @@ for(let n=1;n<=12;n++){
 const BRON = s => `<div class="leestekst bron">${s}</div>`;
 // ---------- Wat vertelt de bron? 'b|bron|vraag|goed|fout|fout|fout|uitleg' ----------
 const BRON_INHOUD = [
- '1|Een archeoloog vindt in een graf bij het skelet van een vrouw stenen messen, botten van herten en visgraten.|Wat vertelt deze vondst over de manier van leven?|Deze mensen leefden van jagen en vissen|Deze mensen kochten hun eten in een winkel|Deze mensen waren rijke kooplieden|Deze mensen woonden in een kasteel|De botten van herten en de visgraten laten zien dat ze jaagden en visten.',
- '1|Op een Romeinse grafsteen bij Nijmegen staat een soldaat afgebeeld met een helm, schild en zwaard.|Wie werd hier begraven?|Een Romeinse soldaat|Een monnik|Een boer uit de prehistorie|Een koopman van de VOC|De helm, het schild en het zwaard laten zien dat het een soldaat was.',
- '1|Een tekening uit een middeleeuws boek: een boer ploegt een akker, op de achtergrond staat een groot kasteel.|Wat laat deze tekening zien?|Boeren werkten op het land van een heer die in een kasteel woonde|Boeren woonden zelf in het kasteel|Er waren geen boeren in de middeleeuwen|Ridders ploegden zelf de akkers|De boer werkt op het land, de heer woont in het kasteel: dat is het hofstelsel.',
- '1|In een oude stadsrekening staat: "Betaald aan de metselaars voor het repareren van de stadsmuur: 40 gulden."|Wat weten we door deze bron?|De stad had een stadsmuur die werd onderhouden|De stad had geen geld|De stad werd door de Romeinen gebouwd|De metselaars werkten gratis|In de rekening staat dat er betaald is voor het repareren van de stadsmuur.',
- '1|Een schilderij uit 1650 laat een haven zien met heel veel grote zeilschepen en kooplieden met balen goederen.|Wat kun je uit dit schilderij afleiden?|Er werd veel handel gedreven|Er was oorlog in de haven|Er waren nog geen schepen|De mensen waren arm|De vele schepen en goederen laten zien dat er veel handel was.',
- '1|Uit een brief van een monnik, rond 700: "Wij hebben vandaag weer twintig Friezen gedoopt."|Wat deed deze monnik?|Hij bekeerde Friezen tot het christendom|Hij leerde Friezen zwemmen|Hij vocht tegen de Romeinen|Hij bouwde een hunebed|Dopen betekent dat iemand christen wordt.',
- '2|Dagboek, 1942: "Joden moeten hun fietsen inleveren. Joden mogen niet met de tram. Joden mogen niet in hun eigen auto rijden."|Wat vertelt deze bron?|Joden kregen tijdens de bezetting steeds meer verboden|Joden kregen een gratis fiets|De tram reed niet meer|Iedereen moest de fiets inleveren|De schrijver somt verboden op die alleen voor Joden golden.',
- '2|Een foto uit 1890 toont kinderen van ongeveer tien jaar aan het werk bij een machine in een textielfabriek.|Wat laat deze foto zien?|Kinderen werkten in fabrieken|Kinderen speelden in de fabriek|Er waren geen machines|Kinderen gingen elke dag naar school|De foto toont kinderen die bij een machine werken: kinderarbeid.',
- '2|Uit een advertentie van 1760: "Te koop op de plantage Rust en Werk: twaalf slaven, sterk en gezond."|Wat vertelt deze bron over de slavernij?|Mensen werden verkocht alsof ze spullen waren|Slaven waren vrij om te gaan|Plantages verkochten groente|Slavernij bestond niet in Suriname|Er worden mensen te koop aangeboden: dat is slavernij.',
- '2|Een affiche uit 1919: een vrouw stopt een stembiljet in een stembus. Erboven staat: "Eindelijk!"|Wat viert dit affiche?|Dat vrouwen mochten stemmen|Het einde van de oorlog|De eerste trein|De komst van de televisie|In 1919 kregen vrouwen in Nederland kiesrecht.',
- '2|Krantenbericht, 2 februari 1953: "Dijken bezweken. Honderden doden in Zeeland. Hulp onderweg."|Over welke gebeurtenis gaat dit bericht?|De watersnood|De Tweede Wereldoorlog|De Opstand|De aanleg van de Beemster|Dijken die bezwijken in Zeeland in 1953: de watersnood.',
- '2|Een spotprent uit 1860 toont een dikke Nederlandse ambtenaar die op de rug van een Javaanse boer zit.|Wat bedoelt de tekenaar?|Dat Nederland Javaanse boeren uitbuitte|Dat Javanen sterk waren|Dat ambtenaren graag reisden|Dat Java een rijk land was|De ambtenaar laat zich dragen door de boer: de boer moet het werk doen en de ambtenaar profiteert.',
- '3|Uit een toespraak van Hitler, 1933: "Er is maar één volk dat recht heeft op deze grond: het Duitse volk."|Welk kenmerk van het nationaalsocialisme zie je in deze bron?|Racisme: alleen het eigen volk zou rechten hebben|Democratie: iedereen mag meebeslissen|Liberalisme: zo min mogelijk overheid|Socialisme: gelijkheid voor arbeiders|Hitler zegt dat alleen het Duitse volk rechten heeft: dat is racistisch denken.',
- '3|Uit de Verklaring van de rechten van de mens en de burger, Frankrijk 1789: "De mensen worden vrij en gelijk in rechten geboren."|Bij welk kenmerkend aspect past deze bron?|Het streven naar grondrechten in de Franse revolutie|Het streven van vorsten naar absolute macht|De opkomst van handel en steden|De Koude Oorlog|Vrijheid en gelijke rechten voor iedereen: de grondrechten van de Franse revolutie.',
- '3|Uit een brief van Jan Pieterszoon Coen aan de Heren Zeventien, 1614: "Er kan geen handel zijn zonder oorlog, noch oorlog zonder handel."|Wat zegt Coen over de handel van de VOC?|Geweld hoorde voor hem bij de handel|De VOC wilde vreedzaam handelen|De VOC moest stoppen met handelen|Oorlog was slecht voor de handel|Coen vindt dat handel en oorlog samengaan.',
- '3|Een Sovjet-affiche uit 1935 toont een glimlachende Stalin tussen blije arbeiders voor een nieuwe fabriek.|Met welk doel werd dit affiche gemaakt?|Propaganda: mensen moesten positief denken over Stalin|Om een fabriek te verkopen|Om kritiek op Stalin te geven|Om te laten zien hoe arm de arbeiders waren|Een vrolijk beeld van de leider om mensen te beïnvloeden is propaganda.',
- '3|Statistiek: in 1960 woonden in Nederland ongeveer 1.000 mensen uit Turkije en Marokko, in 1980 ruim 200.000.|Welke ontwikkeling laat deze bron zien?|De komst van gastarbeiders en hun gezinnen|De dekolonisatie van Indonesië|De Europese eenwording|De watersnood|Het aantal steeg sterk door de komst van gastarbeiders en later hun gezinnen.',
- '3|Uit een rede van Churchill, 1946: "Van Stettin aan de Oostzee tot Triëst aan de Adriatische Zee is een IJzeren Gordijn over Europa neergedaald."|Wat bedoelt Churchill?|Europa was verdeeld in een Oost- en een West-blok|Er werd een muur van ijzer gebouwd door heel Europa|De Oostzee was bevroren|Europa ging samenwerken|Het IJzeren Gordijn staat voor de scheiding tussen het communistische Oosten en het Westen.'
+ '1|Een archeoloog vindt in een graf bij het skelet van een vrouw stenen messen, botten van herten en visgraten.|Wat vertelt deze vondst over de manier van leven?|Deze mensen leefden van jagen en vissen|Deze mensen kochten hun eten in een winkel§Er waren nog geen winkels: in het graf liggen messen van steen en botten van wilde dieren.|Deze mensen waren rijke kooplieden§Kooplieden zie je aan handel en geld, niet aan stenen messen en visgraten.|Deze mensen woonden in een kasteel§Kastelen kwamen pas duizenden jaren later, in de middeleeuwen.|De botten van herten en de visgraten laten zien dat ze jaagden en visten.',
+ '1|Op een Romeinse grafsteen bij Nijmegen staat een soldaat afgebeeld met een helm, schild en zwaard.|Wie werd hier begraven?|Een Romeinse soldaat|Een monnik§Een monnik draagt geen helm, schild en zwaard.|Een boer uit de prehistorie§Boeren uit de prehistorie kenden geen Romeinse grafstenen: de Romeinen kwamen veel later.|Een koopman van de VOC§De VOC bestond pas vanaf 1602, ruim 1500 jaar later.|De helm, het schild en het zwaard laten zien dat het een soldaat was.',
+ '1|Een tekening uit een middeleeuws boek: een boer ploegt een akker, op de achtergrond staat een groot kasteel.|Wat laat deze tekening zien?|Boeren werkten op het land van een heer die in een kasteel woonde|Boeren woonden zelf in het kasteel§De boer staat op de akker; het kasteel op de achtergrond is van de heer.|Er waren geen boeren in de middeleeuwen§Op de tekening ploegt juist een boer de akker.|Ridders ploegden zelf de akkers§Ridders vochten voor hun heer. Het land bewerken deden de boeren.|De boer werkt op het land, de heer woont in het kasteel: dat is het hofstelsel.',
+ '1|In een oude stadsrekening staat: "Betaald aan de metselaars voor het repareren van de stadsmuur: 40 gulden."|Wat weten we door deze bron?|De stad had een stadsmuur die werd onderhouden|De stad had geen geld§De stad betaalde 40 gulden, dus er was wel geld.|De stad werd door de Romeinen gebouwd§In de rekening staat niets over Romeinen.|De metselaars werkten gratis§In de rekening staat dat de metselaars betaald werden.|In de rekening staat dat er betaald is voor het repareren van de stadsmuur.',
+ '1|Een schilderij uit 1650 laat een haven zien met heel veel grote zeilschepen en kooplieden met balen goederen.|Wat kun je uit dit schilderij afleiden?|Er werd veel handel gedreven|Er was oorlog in de haven§Je ziet kooplieden en goederen, geen gevechten.|Er waren nog geen schepen§Op het schilderij staan juist heel veel schepen.|De mensen waren arm§Grote schepen en balen goederen wijzen op rijkdom, niet op armoede.|De vele schepen en goederen laten zien dat er veel handel was.',
+ '1|Uit een brief van een monnik, rond 700: "Wij hebben vandaag weer twintig Friezen gedoopt."|Wat deed deze monnik?|Hij bekeerde Friezen tot het christendom|Hij leerde Friezen zwemmen§Dopen betekent iemand christen maken. Met zwemles heeft het niets te maken.|Hij vocht tegen de Romeinen§De Romeinen waren rond 700 al lang weg uit Nederland.|Hij bouwde een hunebed§Hunebedden werden duizenden jaren eerder gebouwd door de eerste boeren.|Dopen betekent dat iemand christen wordt.',
+ '2|Dagboek, 1942: "Joden moeten hun fietsen inleveren. Joden mogen niet met de tram. Joden mogen niet in hun eigen auto rijden."|Wat vertelt deze bron?|Joden kregen tijdens de bezetting steeds meer verboden|Joden kregen een gratis fiets§Er staat dat Joden hun fietsen moesten inleveren.|De tram reed niet meer§De tram reed wel, maar Joden mochten er niet meer in.|Iedereen moest de fiets inleveren§Het verbod gold alleen voor Joden, niet voor iedereen.|De schrijver somt verboden op die alleen voor Joden golden.',
+ '2|Een foto uit 1890 toont kinderen van ongeveer tien jaar aan het werk bij een machine in een textielfabriek.|Wat laat deze foto zien?|Kinderen werkten in fabrieken|Kinderen speelden in de fabriek§De kinderen staan aan een machine te werken, niet te spelen.|Er waren geen machines§Op de foto staat juist een machine.|Kinderen gingen elke dag naar school§De kinderen zijn op de foto aan het werk in de fabriek, niet op school.|De foto toont kinderen die bij een machine werken: kinderarbeid.',
+ '2|Uit een advertentie van 1760: "Te koop op de plantage Rust en Werk: twaalf slaven, sterk en gezond."|Wat vertelt deze bron over de slavernij?|Mensen werden verkocht alsof ze spullen waren|Slaven waren vrij om te gaan§Wie te koop wordt aangeboden, is niet vrij.|Plantages verkochten groente§Er worden mensen verkocht, geen groente.|Slavernij bestond niet in Suriname§De advertentie laat zien dat slavernij er wel bestond.|Er worden mensen te koop aangeboden: dat is slavernij.',
+ '2|Een affiche uit 1919: een vrouw stopt een stembiljet in een stembus. Erboven staat: "Eindelijk!"|Wat viert dit affiche?|Dat vrouwen mochten stemmen|Het einde van de oorlog§Er staat een vrouw met een stembiljet, niets over oorlog.|De eerste trein§Op het affiche staat geen trein, maar een stembus.|De komst van de televisie§Televisie kwam pas veel later, na 1950.|In 1919 kregen vrouwen in Nederland kiesrecht.',
+ '2|Krantenbericht, 2 februari 1953: "Dijken bezweken. Honderden doden in Zeeland. Hulp onderweg."|Over welke gebeurtenis gaat dit bericht?|De watersnood|De Tweede Wereldoorlog§In 1953 was de oorlog al acht jaar voorbij. Het bericht gaat over dijken die doorbraken.|De Opstand§De Opstand was in de zestiende eeuw, niet in 1953.|De aanleg van de Beemster§De Beemster werd in 1612 drooggemalen. Het bericht gaat over dijken die bezweken.|Dijken die bezwijken in Zeeland in 1953: de watersnood.',
+ '2|Een spotprent uit 1860 toont een dikke Nederlandse ambtenaar die op de rug van een Javaanse boer zit.|Wat bedoelt de tekenaar?|Dat Nederland Javaanse boeren uitbuitte|Dat Javanen sterk waren§De boer draagt de ambtenaar: dat zegt iets over wie het zware werk moest doen.|Dat ambtenaren graag reisden§De tekenaar wil iets laten zien over de verhouding tussen ambtenaar en boer, niet over reizen.|Dat Java een rijk land was§De tekening gaat over wie er rijk werd: de ambtenaar, niet de boer.|De ambtenaar laat zich dragen door de boer: de boer moet het werk doen en de ambtenaar profiteert.',
+ '3|Uit een toespraak van Hitler, 1933: "Er is maar één volk dat recht heeft op deze grond: het Duitse volk."|Welk kenmerk van het nationaalsocialisme zie je in deze bron?|Racisme: alleen het eigen volk zou rechten hebben|Democratie: iedereen mag meebeslissen§Hitler zegt juist dat maar één volk rechten heeft. Dat is het tegenovergestelde van democratie.|Liberalisme: zo min mogelijk overheid§De bron gaat over welk volk rechten heeft, niet over de rol van de overheid.|Socialisme: gelijkheid voor arbeiders§De bron gaat over één volk boven alle anderen, niet over gelijkheid voor arbeiders.|Hitler zegt dat alleen het Duitse volk rechten heeft: dat is racistisch denken.',
+ '3|Uit de Verklaring van de rechten van de mens en de burger, Frankrijk 1789: "De mensen worden vrij en gelijk in rechten geboren."|Bij welk kenmerkend aspect past deze bron?|Het streven naar grondrechten in de Franse revolutie|Het streven van vorsten naar absolute macht§Vrij en gelijk geboren is het tegenovergestelde van een vorst met alle macht.|De opkomst van handel en steden§De bron gaat over rechten van mensen, niet over handel.|De Koude Oorlog§De Koude Oorlog begon pas na 1945.|Vrijheid en gelijke rechten voor iedereen: de grondrechten van de Franse revolutie.',
+ '3|Uit een brief van Jan Pieterszoon Coen aan de Heren Zeventien, 1614: "Er kan geen handel zijn zonder oorlog, noch oorlog zonder handel."|Wat zegt Coen over de handel van de VOC?|Geweld hoorde voor hem bij de handel|De VOC wilde vreedzaam handelen§Coen zegt juist dat handel niet zonder oorlog kan.|De VOC moest stoppen met handelen§Coen wil doorgaan met handelen, met geweld.|Oorlog was slecht voor de handel§Coen vindt juist dat oorlog bij de handel hoort.|Coen vindt dat handel en oorlog samengaan.',
+ '3|Een Sovjet-affiche uit 1935 toont een glimlachende Stalin tussen blije arbeiders voor een nieuwe fabriek.|Met welk doel werd dit affiche gemaakt?|Propaganda: mensen moesten positief denken over Stalin|Om een fabriek te verkopen§Op het affiche staat Stalin, niet een fabriek die te koop is.|Om kritiek op Stalin te geven§Stalin glimlacht tussen blije arbeiders: dat is lof, geen kritiek.|Om te laten zien hoe arm de arbeiders waren§De arbeiders zijn blij afgebeeld, niet arm.|Een vrolijk beeld van de leider om mensen te beïnvloeden is propaganda.',
+ '3|Statistiek: in 1960 woonden in Nederland ongeveer 1.000 mensen uit Turkije en Marokko, in 1980 ruim 200.000.|Welke ontwikkeling laat deze bron zien?|De komst van gastarbeiders en hun gezinnen|De dekolonisatie van Indonesië§Indonesië werd onafhankelijk rond 1949. De bron gaat over mensen uit Turkije en Marokko.|De Europese eenwording§De bron gaat over mensen die naar Nederland kwamen, niet over samenwerking tussen landen.|De watersnood§De watersnood was in 1953 en had niets met Turkije of Marokko te maken.|Het aantal steeg sterk door de komst van gastarbeiders en later hun gezinnen.',
+ '3|Uit een rede van Churchill, 1946: "Van Stettin aan de Oostzee tot Triëst aan de Adriatische Zee is een IJzeren Gordijn over Europa neergedaald."|Wat bedoelt Churchill?|Europa was verdeeld in een Oost- en een West-blok|Er werd een muur van ijzer gebouwd door heel Europa§Een ijzeren gordijn is beeldspraak. Er werd geen ijzeren muur door heel Europa gebouwd.|De Oostzee was bevroren§Churchill heeft het over een grens die Europa verdeelt, niet over het weer.|Europa ging samenwerken§Churchill zegt juist dat Europa verdeeld raakte.|Het IJzeren Gordijn staat voor de scheiding tussen het communistische Oosten en het Westen.'
 ];
 // ---------- primaire of secundaire bron: 'beschrijving|p of s' ----------
-const BRON_SOORT = [
- 'Een Romeinse munt die bij Nijmegen is opgegraven|p','Een stenen bijl van 5000 jaar oud|p','Het dagboek van Anne Frank|p','Een foto van de bevrijding in mei 1945|p','De Nachtwacht van Rembrandt|p',
- 'Een brief van Willem van Oranje uit 1572|p','Een krant van 2 februari 1953|p','Het reisverslag van een VOC-schipper uit 1620|p','Een affiche uit de verkiezingen van 1919|p','Een kaart uit de Atlas Maior van 1662|p',
- 'Een tekening van een ridder in een middeleeuws boek|p','Een filmpje van de eerste televisie-uitzending|p',
- 'Je geschiedenisboek over de Romeinen|s','Een documentaire uit 2020 over de Tweede Wereldoorlog|s','Een tekening in een kinderboek uit 2015 van hoe de hunebedden werden gebouwd|s',
- 'Een website over de Gouden Eeuw, geschreven in 2022|s','Een spreekbeurt van een leerling over Karel de Grote|s','Een film uit 2019 over Michiel de Ruyter|s','Een nagebouwd Romeins fort in een museumpark|s','Een strip uit 1990 over de Opstand|s'
+const BRON_SOORT_TV = [ // 'tijdvak|bron|p of s'
+ '1|Een stenen bijl van 5000 jaar oud|p',
+ '1|Een pijlpunt van vuursteen, gevonden op een plek waar vroeger jagers woonden|p',
+ '1|Een pot van klei van de eerste boeren, gevonden in een hunebed|p',
+ '1|Een tekening in een kinderboek uit 2015 van hoe de hunebedden werden gebouwd|s',
+ '1|Een tekening van een jagerskamp op een informatiebord uit 2018|s',
+ '2|Een Romeinse munt die bij Nijmegen is opgegraven|p',
+ '2|Een Romeinse helm die bij de Rijn in de grond is gevonden|p',
+ '2|Een Romeinse grafsteen van een soldaat uit Nijmegen|p',
+ '2|Je geschiedenisboek over de Romeinen|s',
+ '2|Een nagebouwd Romeins fort in een museumpark|s',
+ '3|Een munt uit de tijd van Karel de Grote|p',
+ '3|Een bijbel die rond 800 door monniken met de hand is overgeschreven|p',
+ '3|Een zwaard van een Viking, gevonden in een rivier|p',
+ '3|Een spreekbeurt van een leerling over Karel de Grote|s',
+ '3|Een tekenfilm uit 2010 over de Vikingen|s',
+ '4|Een tekening van een ridder in een middeleeuws boek|p',
+ '4|De oorkonde waarmee een stad in 1300 stadsrechten kreeg|p',
+ '4|Een stuk van de oude stadsmuur van een middeleeuwse stad|p',
+ '4|Een poster uit 2021 over het leven in een middeleeuwse stad|s',
+ '4|Een historische roman uit 2005 over een ridder|s',
+ '5|Een brief van Willem van Oranje uit 1572|p',
+ '5|Een spotprent uit 1570 over de hertog van Alva|p',
+ '5|Een pamflet tegen de Spaanse koning, gedrukt in 1581|p',
+ '5|Een strip uit 1990 over de Opstand|s',
+ '5|Een toneelstuk uit 2019 over Willem van Oranje|s',
+ '6|De Nachtwacht van Rembrandt|p',
+ '6|Het reisverslag van een VOC-schipper uit 1620|p',
+ '6|Een kaart uit de Atlas Maior van 1662|p',
+ '6|Een website over de Gouden Eeuw, geschreven in 2022|s',
+ '6|Een film uit 2019 over Michiel de Ruyter|s',
+ '7|Een pamflet van de patriotten uit 1785|p',
+ '7|Een kaart van een plantage in Suriname uit 1750|p',
+ '7|Het planetarium dat Eise Eisinga in 1774 bouwde|p',
+ '7|Een boek uit 2020 over de slavernij in Suriname|s',
+ '7|Een les op YouTube uit 2021 over de pruikentijd|s',
+ '8|Een foto van kinderen in een textielfabriek uit 1890|p',
+ '8|Een treinkaartje van Amsterdam naar Haarlem uit 1839|p',
+ '8|Het boek met de grondwet van 1848, gedrukt in dat jaar|p',
+ '8|Een schoolplaat uit 1960 over Napoleon in Nederland|s',
+ '8|Een museumfilm uit 2015 over stoommachines|s',
+ '9|Het dagboek van Anne Frank|p',
+ '9|Een foto van de bevrijding in mei 1945|p',
+ '9|Een affiche uit de verkiezingen van 1919|p',
+ '9|Een documentaire uit 2020 over de Tweede Wereldoorlog|s',
+ '9|Een stripboek uit 2010 over het verzet|s',
+ '10|Een krant van 2 februari 1953|p',
+ '10|Een filmpje van de eerste televisie-uitzending|p',
+ '10|Een krant uit 1969 met een foto van de eerste mens op de maan|p',
+ '10|Een documentaire uit 2023 over de watersnood van 1953|s',
+ '10|Een website uit 2022 over de eerste gastarbeiders|s'
 ];
+const BRON_SOORT = BRON_SOORT_TV.map(x=>x.slice(x.indexOf('|')+1));
 const BRON_MAKER = [
- '1|Op een muurschildering in een kerk uit 1400 staat een heilige die een draak verslaat.|Waarom liet de kerk dit schilderen?|Om de gelovigen een les te leren over goed en kwaad|Om te laten zien hoe draken er echt uitzagen|Om de schilder van de kerk beroemd te maken|Om de kerkmuur te beschermen tegen vocht|Kerken gebruikten schilderingen om verhalen uit het geloof te vertellen.',
- '1|Een portret van een rijke koopman in een mooie zwarte jas met een witte kraag, geschilderd in 1640.|Waarom liet de koopman dit portret maken?|Om te laten zien hoe rijk en belangrijk hij was|Omdat de stadhouder dat van elke koopman eiste|Om reclame te maken voor de stof van zijn jas|Om het portret later met winst te verkopen|Een duur portret liet zien dat je rijk en belangrijk was.',
- '1|Een prent uit 1584 laat zien hoe Willem van Oranje wordt vermoord, met een engel die hem naar de hemel brengt.|Wat vond de maker van Willem van Oranje?|Hij zag Willem als een held|Hij was blij dat Willem dood was|Hij vond Willem een verrader|Hij kende Willem niet|De engel laat zien dat de maker Willem een goed mens vond.',
- '1|Een Romeinse munt met het hoofd van keizer Augustus en de tekst "Augustus, zoon van een god".|Waarom liet de keizer dit op zijn munten zetten?|Zo zag iedereen die ermee betaalde hoe machtig hij was|Omdat er op de munt anders geen ruimte meer was|Om de munt zwaarder en dus meer waard te maken|Omdat hij zelf in de muntwerkplaats werkte|Munten gingen door veel handen: een handige manier om je macht te laten zien.',
- '1|Een monnik schrijft rond 800 in een kroniek: "Onze goede keizer Karel overwon de heidense Saksen, God zij dank."|Wat vond de monnik van Karel de Grote?|Hij vond Karel een goede, christelijke keizer|Hij vond Karel een slechte en wrede keizer|Hij was zelf een Saks en koos hun kant|Hij schreef alleen feiten op, zonder mening|Woorden als "onze goede keizer" en "God zij dank" laten zien dat hij aan Karels kant stond.',
- '1|Een reclameplaat van de spoorwegen uit 1900 toont een snelle trein en blije reizigers: "Reis snel en veilig!"|Waarom moet je oppassen met deze bron?|Het is reclame: de maker wil dat je met de trein gaat|De trein bestond in 1900 nog helemaal niet|De maker van de plaat reisde zelf nooit met de trein|De plaat is te oud om nog goed te kunnen lezen|Reclame laat alleen de goede kanten zien.',
- '2|Een Duitse krant in bezet Nederland, 1942: "De Duitse troepen beschermen Nederland tegen de vijand."|Waarom is deze bron eenzijdig?|De krant moest schrijven wat de Duitse bezetter wilde|De journalist was zelf niet bij de troepen|Het is een oude krant, dus hij klopt niet meer|De krant was alleen bedoeld voor kinderen|In bezet Nederland werden kranten gecontroleerd door de bezetter.',
- '2|Een schilderij van een plantage in Suriname, gemaakt in opdracht van de plantage-eigenaar, met vrolijk dansende tot slaaf gemaakte mensen.|Waarom geeft dit schilderij geen eerlijk beeld?|De eigenaar wilde zijn plantage mooier laten lijken|De schilder kon mensen nog niet goed schilderen|Er werkten in die tijd geen mensen op de plantage|Het schilderij is te klein om alles te laten zien|De opdrachtgever had er belang bij om de slavernij mooier voor te stellen dan hij was.',
- '2|Een verkiezingsaffiche uit 1918 van een arbeiderspartij: "Stem op ons voor de achturige werkdag!"|Wat wilde de maker bereiken?|Dat mensen op de arbeiderspartij gingen stemmen|Dat mensen langer en harder gingen werken|Dat de koning weer meer macht kreeg|Dat er minder fabrieken in Nederland kwamen|Een verkiezingsaffiche is gemaakt om stemmen te winnen.',
- '3|Een geschiedenisboek uit 1910 noemt de VOC "de trots van ons land" en zegt niets over geweld.|Hoe verklaar je deze kijk op de VOC?|Hij keek met de ideeën van 1910, toen men trots was op de koloniën|De schrijver had alle bronnen over de VOC zorgvuldig gelezen|In 1910 was er nog niets over de VOC bekend uit bronnen|Het boek gaat over een andere handelscompagnie dan de VOC|Elke tijd kijkt anders naar het verleden; dat heet standplaatsgebondenheid.',
- '3|Een Amerikaanse en een Russische krant schrijven in 1962 allebei over de Cubacrisis. Elk land geeft de ander de schuld.|Wat leer je hiervan over bronnen?|Je moet bronnen van beide kanten vergelijken|Kranten liegen altijd over andere landen|Alleen de Amerikaanse krant is betrouwbaar|Kranten zijn geen bruikbare bronnen|Door bronnen van verschillende kanten te vergelijken, krijg je een vollediger beeld.'
+ '1|Op een muurschildering in een kerk uit 1400 staat een heilige die een draak verslaat.|Waarom liet de kerk dit schilderen?|Om de gelovigen een les te leren over goed en kwaad|Om te laten zien hoe draken er echt uitzagen§Draken bestaan niet: de draak staat voor het kwaad.|Om de schilder van de kerk beroemd te maken§Kerken lieten schilderingen maken om gelovigen iets te leren, niet om de schilder beroemd te maken.|Om de kerkmuur te beschermen tegen vocht§Een schildering beschermt de muur niet tegen vocht.|Kerken gebruikten schilderingen om verhalen uit het geloof te vertellen.',
+ '1|Een portret van een rijke koopman in een mooie zwarte jas met een witte kraag, geschilderd in 1640.|Waarom liet de koopman dit portret maken?|Om te laten zien hoe rijk en belangrijk hij was|Omdat de stadhouder dat van elke koopman eiste§De stadhouder bepaalde niet welke portretten kooplieden lieten maken.|Om reclame te maken voor de stof van zijn jas§Het portret gaat over de koopman zelf, niet over de stof.|Om het portret later met winst te verkopen§Een portret van jezelf maak je om te laten zien wie je bent, niet om te verkopen.|Een duur portret liet zien dat je rijk en belangrijk was.',
+ '1|Een prent uit 1584 laat zien hoe Willem van Oranje wordt vermoord, met een engel die hem naar de hemel brengt.|Wat vond de maker van Willem van Oranje?|Hij zag Willem als een held|Hij was blij dat Willem dood was§De engel laat zien dat de maker Willem een goed mens vond.|Hij vond Willem een verrader§Een verrader breng je niet met een engel naar de hemel.|Hij kende Willem niet§De maker tekent Willem als een held, dus hij wist wie Willem was.|De engel laat zien dat de maker Willem een goed mens vond.',
+ '1|Een Romeinse munt met het hoofd van keizer Augustus en de tekst "Augustus, zoon van een god".|Waarom liet de keizer dit op zijn munten zetten?|Zo zag iedereen die ermee betaalde hoe machtig hij was|Omdat er op de munt anders geen ruimte meer was§Er was genoeg ruimte op de munt: de keizer koos zelf deze tekst.|Om de munt zwaarder en dus meer waard te maken§De tekst maakt de munt niet zwaarder.|Omdat hij zelf in de muntwerkplaats werkte§Een keizer werkte niet zelf in de muntwerkplaats.|Munten gingen door veel handen: een handige manier om je macht te laten zien.',
+ '1|Een monnik schrijft rond 800 in een kroniek: "Onze goede keizer Karel overwon de heidense Saksen, God zij dank."|Wat vond de monnik van Karel de Grote?|Hij vond Karel een goede, christelijke keizer|Hij vond Karel een slechte en wrede keizer§De monnik noemt Karel "onze goede keizer".|Hij was zelf een Saks en koos hun kant§Een Saks zou de Saksen geen heidenen noemen en God niet danken voor hun nederlaag.|Hij schreef alleen feiten op, zonder mening§"Onze goede keizer" en "God zij dank" zijn meningen, geen feiten.|Woorden als "onze goede keizer" en "God zij dank" laten zien dat hij aan Karels kant stond.',
+ '1|Een reclameplaat van de spoorwegen uit 1900 toont een snelle trein en blije reizigers: "Reis snel en veilig!"|Waarom moet je oppassen met deze bron?|Het is reclame: de maker wil dat je met de trein gaat|De trein bestond in 1900 nog helemaal niet§In 1900 reden er al ruim zestig jaar treinen in Nederland.|De maker van de plaat reisde zelf nooit met de trein§Of de maker zelf reisde, maakt niet uit. Het gaat erom dat het reclame is.|De plaat is te oud om nog goed te kunnen lezen§Je kunt de plaat goed lezen. Het probleem is dat reclame alleen de mooie kant laat zien.|Reclame laat alleen de goede kanten zien.',
+ '2|Een Duitse krant in bezet Nederland, 1942: "De Duitse troepen beschermen Nederland tegen de vijand."|Waarom is deze bron eenzijdig?|De krant moest schrijven wat de Duitse bezetter wilde|De journalist was zelf niet bij de troepen§Ook een journalist die erbij is, moest in bezet Nederland schrijven wat de Duitsers wilden.|Het is een oude krant, dus hij klopt niet meer§Een oude krant kan wel kloppen. Deze krant is eenzijdig omdat de bezetter bepaalde wat erin stond.|De krant was alleen bedoeld voor kinderen§De krant was voor iedereen bedoeld.|In bezet Nederland werden kranten gecontroleerd door de bezetter.',
+ '2|Een schilderij van een plantage in Suriname, gemaakt in opdracht van de plantage-eigenaar, met vrolijk dansende tot slaaf gemaakte mensen.|Waarom geeft dit schilderij geen eerlijk beeld?|De eigenaar wilde zijn plantage mooier laten lijken|De schilder kon mensen nog niet goed schilderen§Schilders konden toen heel goed mensen schilderen. Het gaat om wat de eigenaar wilde laten zien.|Er werkten in die tijd geen mensen op de plantage§Op plantages moesten juist tot slaaf gemaakte mensen werken.|Het schilderij is te klein om alles te laten zien§Het gaat niet om de grootte, maar om wie het schilderij liet maken en waarom.|De opdrachtgever had er belang bij om de slavernij mooier voor te stellen dan hij was.',
+ '2|Een verkiezingsaffiche uit 1918 van een arbeiderspartij: "Stem op ons voor de achturige werkdag!"|Wat wilde de maker bereiken?|Dat mensen op de arbeiderspartij gingen stemmen|Dat mensen langer en harder gingen werken§Een arbeiderspartij wilde juist kortere werkdagen: acht uur.|Dat de koning weer meer macht kreeg§Het affiche gaat over werktijden, niet over de koning.|Dat er minder fabrieken in Nederland kwamen§Het affiche gaat over betere werktijden in fabrieken, niet over minder fabrieken.|Een verkiezingsaffiche is gemaakt om stemmen te winnen.',
+ '3|Een geschiedenisboek uit 1910 noemt de VOC "de trots van ons land" en zegt niets over geweld.|Hoe verklaar je deze kijk op de VOC?|Hij keek met de ideeën van 1910, toen men trots was op de koloniën|De schrijver had alle bronnen over de VOC zorgvuldig gelezen§Juist omdat hij niets zegt over geweld, heeft de schrijver niet alle kanten bekeken.|In 1910 was er nog niets over de VOC bekend uit bronnen§Er waren in 1910 al veel bronnen over de VOC.|Het boek gaat over een andere handelscompagnie dan de VOC§Het boek noemt de VOC zelf.|Elke tijd kijkt anders naar het verleden; dat heet standplaatsgebondenheid.',
+ '3|Een Amerikaanse en een Russische krant schrijven in 1962 allebei over de Cubacrisis. Elk land geeft de ander de schuld.|Wat leer je hiervan over bronnen?|Je moet bronnen van beide kanten vergelijken|Kranten liegen altijd over andere landen§Niet altijd. Elke krant kiest wel een kant, daarom vergelijk je ze.|Alleen de Amerikaanse krant is betrouwbaar§Ook de Amerikaanse krant gaf de ander de schuld en koos een kant.|Kranten zijn geen bruikbare bronnen§Kranten zijn wel bruikbaar, als je bronnen van beide kanten vergelijkt.|Door bronnen van verschillende kanten te vergelijken, krijg je een vollediger beeld.'
 ];
 // ---------- feit of mening ----------
-const FEIT_MENING = [
- 'Willem van Oranje werd in 1584 vermoord.|f','De Nachtwacht is het mooiste schilderij ooit gemaakt.|m','De VOC werd in 1602 opgericht.|f','Karel de Grote was de beste koning die er ooit was.|m','In 1953 braken in Zeeland de dijken door.|f',
- 'De Romeinen waren slimmer dan de Germanen.|m','Op 1 juli 1863 werd de slavernij in Suriname afgeschaft.|f','Het was vroeger veel gezelliger dan nu.|m','Napoleon lijfde Nederland in 1810 in bij Frankrijk.|f','Ridders waren de dapperste mensen van de middeleeuwen.|m',
- 'Anne Frank schreef een dagboek in het Achterhuis.|f','De Gouden Eeuw was de beste tijd voor iedereen in Nederland.|m','De eerste trein in Nederland reed tussen Amsterdam en Haarlem.|f','Hunebedden zijn saai om te bekijken.|m','In 1919 kregen vrouwen in Nederland kiesrecht.|f',
- 'Thorbecke had gelijk dat de koning minder macht moest krijgen.|m','De Hanze was een samenwerking van handelssteden.|f','Erasmus was de wijste man van zijn tijd.|m'
+const FEIT_MENING_TV = [ // 'tijdvak|zin|f of m'
+ '1|Hunebedden zijn saai om te bekijken.|m',
+ '1|Hunebedden zijn gebouwd met zwerfstenen uit de ijstijd.|f',
+ '1|De eerste boeren hielden koeien, schapen en geiten.|f',
+ '1|Jagers maakten pijlpunten van vuursteen.|f',
+ '1|Jagen was een leuker leven dan boer zijn.|m',
+ '1|Een hunebed is het indrukwekkendste bouwwerk van Drenthe.|m',
+ '2|De Romeinen waren slimmer dan de Germanen.|m',
+ '2|De Romeinen bouwden forten langs de Rijn.|f',
+ '2|De Romeinen spraken Latijn.|f',
+ '2|De Rijn was in Nederland de grens van het Romeinse Rijk.|f',
+ '2|Romeinse badhuizen waren fijner dan onze zwembaden.|m',
+ '2|Julius Caesar was de belangrijkste Romein ooit.|m',
+ '3|Karel de Grote was de beste koning die er ooit was.|m',
+ '3|Willibrord werd bisschop van Utrecht.|f',
+ '3|Karel de Grote werd in het jaar 800 tot keizer gekroond.|f',
+ '3|Vikingen vielen Dorestad meerdere keren aan.|f',
+ '3|Monniken hadden het saaiste leven van iedereen.|m',
+ '3|De Vikingen waren de stoerste mensen van hun tijd.|m',
+ '4|De Hanze was een samenwerking van handelssteden.|f',
+ '4|Ridders waren de dapperste mensen van de middeleeuwen.|m',
+ '4|In de middeleeuwen kregen veel steden stadsrechten.|f',
+ '4|Ridders vochten te paard met een zwaard en een lans.|f',
+ '4|Wonen in een kasteel was veel leuker dan wonen in een stad.|m',
+ '4|De middeleeuwen waren een donkere en domme tijd.|m',
+ '5|Willem van Oranje werd in 1584 vermoord.|f',
+ '5|Erasmus was de wijste man van zijn tijd.|m',
+ '5|In 1566 was de Beeldenstorm.|f',
+ '5|De Opstand begon in 1568.|f',
+ '5|Filips II was een slechte koning.|m',
+ '5|De Beeldenstorm was een goed idee.|m',
+ '6|De Nachtwacht is het mooiste schilderij ooit gemaakt.|m',
+ '6|De VOC werd in 1602 opgericht.|f',
+ '6|De Gouden Eeuw was de beste tijd voor iedereen in Nederland.|m',
+ '6|Rembrandt schilderde De Nachtwacht.|f',
+ '6|De Beemster werd in 1612 drooggemalen.|f',
+ '6|Michiel de Ruyter was de grootste held van Nederland.|m',
+ '7|Eise Eisinga bouwde een planetarium in Franeker.|f',
+ '7|De patriotten verzetten zich tegen stadhouder Willem V.|f',
+ '7|In Suriname moesten tot slaaf gemaakte mensen op plantages werken.|f',
+ '7|De pruikentijd had de mooiste kleren.|m',
+ '7|De patriotten hadden gelijk.|m',
+ '7|Eise Eisinga was de slimste man van Friesland.|m',
+ '8|Op 1 juli 1863 werd de slavernij in Suriname afgeschaft.|f',
+ '8|Napoleon lijfde Nederland in 1810 in bij Frankrijk.|f',
+ '8|De eerste trein in Nederland reed tussen Amsterdam en Haarlem.|f',
+ '8|Thorbecke had gelijk dat de koning minder macht moest krijgen.|m',
+ '8|De trein was de beste uitvinding van de negentiende eeuw.|m',
+ '8|Het Kinderwetje kwam veel te laat.|m',
+ '9|Anne Frank schreef een dagboek in het Achterhuis.|f',
+ '9|In 1919 kregen vrouwen in Nederland kiesrecht.|f',
+ '9|Rotterdam werd op 14 mei 1940 gebombardeerd.|f',
+ '9|Het verzet was het dapperste wat iemand kon doen.|m',
+ '9|De jaren twintig waren de leukste jaren van de eeuw.|m',
+ '9|Anne Frank schreef het mooiste dagboek ooit.|m',
+ '10|In 1953 braken in Zeeland de dijken door.|f',
+ '10|Het was vroeger veel gezelliger dan nu.|m',
+ '10|Suriname werd in 1975 onafhankelijk.|f',
+ '10|Sinds 2002 betalen we in Nederland met de euro.|f',
+ '10|Televisie was vroeger leuker dan nu.|m',
+ '10|De euro is beter dan de gulden.|m'
 ];
+const FEIT_MENING = FEIT_MENING_TV.map(x=>x.slice(x.indexOf('|')+1));
 const BRON_BETROUW = [
- '2|Een leerling wil weten hoe kinderen in 1880 in fabrieken werkten. Welke bron is het meest bruikbaar?|Een verslag van een fabrieksinspecteur uit 1880|Een sprookjesboek over een fabriek uit 1880|Een foto van een moderne fabriek van nu|Een folder van een museum over fabrieken|Het verslag is gemaakt in die tijd door iemand die het met eigen ogen zag.',
- '2|Over de watersnood van 1953 zijn twee bronnen: een krantenbericht van 2 februari 1953 en een strip uit 2020. Welke is betrouwbaarder over wat er gebeurde?|Het krantenbericht van 1953|De strip uit 2020|Ze zijn allebei even betrouwbaar|Geen van beide is betrouwbaar|Het krantenbericht is uit de tijd zelf, gemaakt door verslaggevers die erbij waren.',
- '2|Een soldaat schrijft in 1916 een brief naar huis: "Het gaat prima hier, maak je geen zorgen." Waarom is dit misschien niet de hele waarheid?|Hij wilde thuis niemand ongerust maken|Het was echt heel gezellig in de loopgraven|Soldaten konden in 1916 nog niet schrijven|Brieven van soldaten kwamen nooit aan|Een maker kan redenen hebben om iets mooier te maken dan het was.',
- '2|Iemand vertelt in 2020 aan zijn kleinkind over de bevrijding van 1945, toen hij zes jaar was. Waar moet je op letten?|Hij was jong en kan na zo lang dingen vergeten|Ouderen vertellen altijd precies de waarheid|Hij was er zelf helemaal niet bij geweest|Het is een secundaire bron van een historicus|Herinneringen zijn waardevol, maar na 75 jaar kunnen ze veranderen.',
- '2|Je wilt weten hoe een Romeins fort eruitzag. Welke bron helpt het meest?|De opgegraven resten van een Romeins fort|Een tekenfilm over het leven van de Romeinen|Een foto van een kasteel uit de middeleeuwen|Een Romeins kookboek met recepten|De resten van het fort zelf vertellen hoe het gebouwd was.',
- '2|Twee kronieken beschrijven dezelfde veldslag. De ene zegt dat er 1000 vijanden waren, de andere 10.000. Wat doe je?|Meer bronnen zoeken en kijken wie ze schreef|Het hoogste aantal kiezen, want dat is spannender|Allebei de kronieken als onbruikbaar weggooien|Altijd de oudste van de twee kronieken geloven|Bij tegenstrijdige bronnen zoek je meer bronnen en kijk je naar de makers.',
- '3|Een historicus onderzoekt hoe Nederlanders in 1945 over de bevrijding dachten. Welke bron is het meest representatief?|Honderden dagboeken en brieven uit 1945|Eén dagboek van een burgemeester uit 1945|Een speelfilm over de bevrijding uit 2015|Een interview met een kind van nu|Veel bronnen van verschillende mensen geven een representatief beeld.',
- '3|Een bron is betrouwbaar als ... Welke aanvulling klopt?|de maker erbij was en niets wilde overdrijven|hij heel oud is en in een archief bewaard is|hij in een groot en bekend museum ligt|hij mooi en duidelijk is gemaakt|Betrouwbaarheid hangt af van de maker, zijn kennis en zijn bedoeling.',
- '3|Waarom is propaganda geen betrouwbare bron over hoe het echt was, maar wel een bruikbare bron?|Ze laat zien wat de makers wilden dat je dacht|Ze laat altijd precies zien hoe het echt was|Ze is gemaakt door eerlijke historici|Ze is nooit bruikbaar voor een historicus|Propaganda vertelt niet hoe het echt was, maar wel wat de machthebbers wilden: dat kun je onderzoeken.'
+ '2|Een leerling wil weten hoe kinderen in 1880 in fabrieken werkten. Welke bron is het meest bruikbaar?|Een verslag van een fabrieksinspecteur uit 1880|Een sprookjesboek over een fabriek uit 1880§Een sprookje is verzonnen, ook al speelt het zich af in 1880.|Een foto van een moderne fabriek van nu§Een fabriek van nu laat niet zien hoe het in 1880 was.|Een folder van een museum over fabrieken§Een folder van nu is later gemaakt. De inspecteur was er zelf bij, in 1880.|Het verslag is gemaakt in die tijd door iemand die het met eigen ogen zag.',
+ '2|Over de watersnood van 1953 zijn twee bronnen: een krantenbericht van 2 februari 1953 en een strip uit 2020. Welke is betrouwbaarder over wat er gebeurde?|Het krantenbericht van 1953|De strip uit 2020§Een strip uit 2020 is veel later gemaakt en kan dingen verzinnen.|Ze zijn allebei even betrouwbaar§De krant was er in 1953 zelf bij, de strip niet.|Geen van beide is betrouwbaar§Het krantenbericht is uit de tijd zelf en gemaakt door mensen die het meemaakten.|Het krantenbericht is uit de tijd zelf, gemaakt door verslaggevers die erbij waren.',
+ '2|Een soldaat schrijft in 1916 een brief naar huis: "Het gaat prima hier, maak je geen zorgen." Waarom is dit misschien niet de hele waarheid?|Hij wilde thuis niemand ongerust maken|Het was echt heel gezellig in de loopgraven§In de loopgraven was het vies, koud en gevaarlijk.|Soldaten konden in 1916 nog niet schrijven§Soldaten schreven in 1916 juist veel brieven naar huis.|Brieven van soldaten kwamen nooit aan§Er zijn duizenden brieven van soldaten bewaard gebleven.|Een maker kan redenen hebben om iets mooier te maken dan het was.',
+ '2|Iemand vertelt in 2020 aan zijn kleinkind over de bevrijding van 1945, toen hij zes jaar was. Waar moet je op letten?|Hij was jong en kan na zo lang dingen vergeten|Ouderen vertellen altijd precies de waarheid§Niemand onthoudt alles precies, ook ouderen niet.|Hij was er zelf helemaal niet bij geweest§Hij was er wel bij: hij was toen zes jaar.|Het is een secundaire bron van een historicus§Hij vertelt over wat hij zelf meemaakte. Dan is het geen bron van een historicus.|Herinneringen zijn waardevol, maar na 75 jaar kunnen ze veranderen.',
+ '2|Je wilt weten hoe een Romeins fort eruitzag. Welke bron helpt het meest?|De opgegraven resten van een Romeins fort|Een tekenfilm over het leven van de Romeinen§Een tekenfilm is veel later gemaakt en kan dingen verzinnen.|Een foto van een kasteel uit de middeleeuwen§Een middeleeuws kasteel is iets anders dan een Romeins fort.|Een Romeins kookboek met recepten§Een kookboek vertelt over eten, niet over hoe een fort eruitzag.|De resten van het fort zelf vertellen hoe het gebouwd was.',
+ '2|Twee kronieken beschrijven dezelfde veldslag. De ene zegt dat er 1000 vijanden waren, de andere 10.000. Wat doe je?|Meer bronnen zoeken en kijken wie ze schreef|Het hoogste aantal kiezen, want dat is spannender§Spannend is niet hetzelfde als waar.|Allebei de kronieken als onbruikbaar weggooien§Je gooit ze niet weg: je zoekt uit welke betrouwbaarder is.|Altijd de oudste van de twee kronieken geloven§Oud is niet altijd betrouwbaar. Kijk wie de kroniek schreef en of die erbij was.|Bij tegenstrijdige bronnen zoek je meer bronnen en kijk je naar de makers.',
+ '3|Een historicus onderzoekt hoe Nederlanders in 1945 over de bevrijding dachten. Welke bron is het meest representatief?|Honderden dagboeken en brieven uit 1945|Eén dagboek van een burgemeester uit 1945§Eén dagboek laat zien wat één persoon dacht, niet wat veel Nederlanders dachten.|Een speelfilm over de bevrijding uit 2015§Een speelfilm uit 2015 is veel later gemaakt.|Een interview met een kind van nu§Een kind van nu was er in 1945 niet bij.|Veel bronnen van verschillende mensen geven een representatief beeld.',
+ '3|Een bron is betrouwbaar als ... Welke aanvulling klopt?|de maker erbij was en niets wilde overdrijven|hij heel oud is en in een archief bewaard is§Oud zijn maakt een bron niet betrouwbaar. Kijk naar de maker.|hij in een groot en bekend museum ligt§Ook in een museum liggen bronnen die overdrijven.|hij mooi en duidelijk is gemaakt§Mooi gemaakt is niet hetzelfde als waar.|Betrouwbaarheid hangt af van de maker, zijn kennis en zijn bedoeling.',
+ '3|Waarom is propaganda geen betrouwbare bron over hoe het echt was, maar wel een bruikbare bron?|Ze laat zien wat de makers wilden dat je dacht|Ze laat altijd precies zien hoe het echt was§Propaganda laat juist een mooie of eenzijdige kant zien.|Ze is gemaakt door eerlijke historici§Propaganda wordt gemaakt door een regering of partij die iets wil bereiken.|Ze is nooit bruikbaar voor een historicus§Propaganda is wel bruikbaar: ze laat zien wat de makers wilden dat mensen dachten.|Propaganda vertelt niet hoe het echt was, maar wel wat de machthebbers wilden: dat kun je onderzoeken.'
 ];
 // wat maakt een bron betrouwbaarder? 'zin|j' = ja, 'zin|n' = nee
 const BETROUW_TIK = ['De maker was er zelf bij|j','De bron is gemaakt in de tijd zelf|j','De maker had geen reden om te overdrijven|j','Andere bronnen zeggen hetzelfde|j','De maker had verstand van het onderwerp|j',
  'De bron is heel mooi gemaakt|n','Het is reclame of propaganda|n','De maker hoorde het jaren later van iemand anders|n','De bron is spannend geschreven|n','De maker wilde iets verkopen|n','De bron ligt in een groot museum|n'];
-const parseB = x => { const d=x.split('|'); return {b:+d[0],bron:d[1],vraag:d[2],goed:d[3],fout:d.slice(4,7),uitleg:d[7]} };
-const PI = BRON_INHOUD.map(parseB), PM = BRON_MAKER.map(parseB), PB = BRON_BETROUW.map(x=>{ const d=x.split('|'); return {b:+d[0],vraag:d[1],goed:d[2],fout:d.slice(3,6),uitleg:d[6]} });
+// foute opties met waarom-uitleg: 'fout§waarom'
+const foutFb = l => { const fbs={}, fout=l.map(f=>{ const [t,w]=f.split('§'); if(w) fbs[t]=w; return t }); return {fout,fbs} };
+const parseB = x => { const d=x.split('|'); return Object.assign({b:+d[0],bron:d[1],vraag:d[2],goed:d[3],uitleg:d[7]},foutFb(d.slice(4,7))) };
+const PI = BRON_INHOUD.map(parseB), PM = BRON_MAKER.map(parseB), PB = BRON_BETROUW.map(x=>{ const d=x.split('|'); return Object.assign({b:+d[0],vraag:d[1],goed:d[2],uitleg:d[6]},foutFb(d.slice(3,6))) });
 // uit welk tijdvak komt de bron? (null = niet eenduidig; dan geen combinatievraag)
 [1,2,null,null,6,3,9,8,7,9,10,8,9,7,6,9,10,9].forEach((t,i)=>{ PI[i].tv=t });
 [4,6,5,2,3,null,9,null,9,null,10].forEach((t,i)=>{ PM[i].tv=t });
@@ -1743,73 +1894,126 @@ function tikVier(r,lijst,soortGoed){ const sp=lijst.map(x=>x.split('|')); const 
   const ng=r.int(1,3), z=r.shuffle(g.slice(0,ng).concat(f.slice(0,4-ng))); return {woorden:z.map(x=>x[0]),goed:z.map((x,i)=>x[1]===soortGoed?i:-1).filter(i=>i>=0)} }
 const binnenBand = (lijst,n) => { const b=band(n); const l=lijst.filter(x=>x.b===b); return l.length?l.concat(lijst.filter(x=>x.b===b-1)):lijst.filter(x=>x.b<b) };
 
+// zinnen bij de tijdvakken die niveau n nu leert (FOCUS); te weinig, dan alles
+const nivZinnen = (L,n) => { const l=L.filter(x=>FOCUS[n].includes(+x.split('|')[0])).map(x=>x.slice(x.indexOf('|')+1)); return l.length>=5?l:L.map(x=>x.slice(x.indexOf('|')+1)) };
 for(let n=1;n<=12;n++){
-  MC({id:`R${n}.inhoud`,niv:n,dom:'R',sub:'inhoud',naam:'Wat vertelt deze bron?',
+  const bsN=nivZinnen(BRON_SOORT_TV,n), fmN=nivZinnen(FEIT_MENING_TV,n);
+  MC({id:`R${n}.inhoud`,niv:n,dom:'R',sub:'inhoud',naam:'Wat vertelt deze bron?',waarom:'Dat staat niet in de bron en is er ook niet aan te zien. Kijk alleen naar wat er echt staat of te zien is.',
     uitleg:'Een bron is alles wat uit het verleden overgebleven is: voorwerpen, teksten, afbeeldingen. Lees of bekijk de bron goed en kijk alleen naar wat er echt staat of te zien is.',
-    maak:r=>{ const q=r.pick(binnenBand(PI,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:q.uitleg,_q:q} },
+    maak:r=>{ const q=r.pick(binnenBand(PI,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:q.uitleg,_q:q} },
     tweeMaak:(r,v)=>bronTwee(v,n) });
   MC({id:`R${n}.soort`,niv:n,dom:'R',sub:'maker',naam:n<=4?'Uit die tijd of later gemaakt?':'Primaire en secundaire bronnen',flits:true,
     uitleg:'Een bron uit de tijd zelf heet een primaire bron (een munt, een brief, een foto van toen). Iets wat later over het verleden is gemaakt, zoals je geschiedenisboek of een film van nu, is een secundaire bron.',
-    maak:r=>{ const [b,s]=r.pick(BRON_SOORT).split('|'); const p=s==='p';
-      return n<=4 ? {vraag:`<b>${b}</b>. Is deze bron gemaakt in de tijd zelf, of later?`,goed:p?'In de tijd zelf':'Later, over het verleden',fout:p?['Later, over het verleden','Dat kun je nooit weten']:['In de tijd zelf','Dat kun je nooit weten'],uitleg:p?'Deze bron is gemaakt in de tijd zelf.':'Deze bron is later gemaakt, over het verleden.'}
-        : {vraag:`<b>${b}</b>. Wat voor bron is dit?`,goed:p?'Een primaire bron':'Een secundaire bron',fout:p?['Een secundaire bron','Geen bron']:['Een primaire bron','Geen bron'],uitleg:p?'Gemaakt in de tijd zelf: een primaire bron.':'Later gemaakt over het verleden: een secundaire bron.'} },
-    tikMaak:r=>Object.assign(tikVier(r,BRON_SOORT,'p'),{vraag:n<=4?'Tik alle bronnen aan die gemaakt zijn <b>in de tijd zelf</b>.':'Tik alle <b>primaire</b> bronnen aan.',zinnen:true,
+    maak:r=>{ const [b,s]=r.pick(bsN).split('|'); const p=s==='p';
+      return n<=4 ? {vraag:`<b>${b}</b>. Is deze bron gemaakt in de tijd zelf, of later?`,goed:p?'In de tijd zelf':'Later, over het verleden',fout:p?['Later, over het verleden','Dat kun je nooit weten']:['In de tijd zelf','Dat kun je nooit weten'],fbs:{'Later, over het verleden':'Deze bron komt uit de tijd zelf: hij is gemaakt toen het gebeurde.','In de tijd zelf':'Deze bron is pas later gemaakt, door iemand die er zelf niet bij was.','Dat kun je nooit weten':'Dat kun je wel weten: kijk wanneer de bron gemaakt is. Toen het gebeurde, of pas later?'},uitleg:p?'Deze bron is gemaakt in de tijd zelf.':'Deze bron is later gemaakt, over het verleden.'}
+        : {vraag:`<b>${b}</b>. Wat voor bron is dit?`,goed:p?'Een primaire bron':'Een secundaire bron',fout:p?['Een secundaire bron','Geen bron']:['Een primaire bron','Geen bron'],fbs:{'Een secundaire bron':'Deze bron komt uit de tijd zelf. Dan is het een primaire bron.','Een primaire bron':'Deze bron is later gemaakt, over het verleden. Dan is het een secundaire bron.','Geen bron':'Alles wat iets vertelt over het verleden is een bron: voorwerpen, teksten, beelden, ook boeken en films van nu.'},uitleg:p?'Gemaakt in de tijd zelf: een primaire bron.':'Later gemaakt over het verleden: een secundaire bron.'} },
+    tikMaak:r=>Object.assign(tikVier(r,bsN,'p'),{vraag:n<=4?'Tik alle bronnen aan die gemaakt zijn <b>in de tijd zelf</b>.':'Tik alle <b>primaire</b> bronnen aan.',zinnen:true,
       uitleg:'Primair (uit de tijd zelf): voorwerpen, brieven, foto\'s en kranten van toen. Secundair: alles wat later over het verleden is gemaakt, zoals boeken, films en websites van nu.'}) });
-  if(n>=2) MC({id:`R${n}.maker`,niv:n,dom:'R',sub:'maker',naam:'Wie maakte de bron, en waarom?',
+  if(n>=2) MC({id:`R${n}.maker`,niv:n,dom:'R',sub:'maker',naam:'Wie maakte de bron, en waarom?',waarom:'Dat past niet bij deze maker. Vraag je af: wie maakte dit, wanneer, en wat wilde hij of zij bereiken?',
     uitleg:'Elke bron is door iemand gemaakt, met een bedoeling. Vraag je af: wie maakte dit, wanneer, en wat wilde de maker bereiken?',
-    maak:r=>{ const q=r.pick(binnenBand(PM,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:q.uitleg,_q:q} },
+    maak:r=>{ const q=r.pick(binnenBand(PM,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:q.uitleg,_q:q} },
     tweeMaak:(r,v)=>bronTwee(v,n) });
   MC({id:`R${n}.feit`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Feit of mening?',flits:true,
     uitleg:'Een feit kun je controleren: het is waar of niet waar. Een mening is wat iemand ervan vindt; daar kun je het mee oneens zijn. Woorden als mooiste, beste en saai wijzen vaak op een mening.',
-    maak:r=>{ const [z,s]=r.pick(FEIT_MENING).split('|'); const f=s==='f'; return {vraag:`<i>${z}</i><br>Is dit een feit of een mening?`,goed:f?'Een feit':'Een mening',fout:f?['Een mening','Allebei niet']:['Een feit','Allebei niet'],uitleg:f?'Dit kun je controleren in bronnen: een feit.':'Dit is wat iemand ervan vindt: een mening.'} },
-    tikMaak:r=>Object.assign(tikVier(r,FEIT_MENING,'m'),{vraag:'Tik alle <b>meningen</b> aan.',zinnen:true,
+    maak:r=>{ const [z,s]=r.pick(fmN).split('|'); const f=s==='f'; return {vraag:`<i>${z}</i><br>Is dit een feit of een mening?`,goed:f?'Een feit':'Een mening',fout:f?['Een mening','Allebei niet']:['Een feit','Allebei niet'],fbs:{'Een mening':'Dit kun je controleren in bronnen. Dan is het een feit, geen mening.','Een feit':'Dit kun je niet controleren: het is wat iemand ervan vindt. Woorden als mooiste, beste of saai wijzen op een mening.','Allebei niet':'Elke zin is een feit (te controleren) of een mening (wat iemand ervan vindt).'},uitleg:f?'Dit kun je controleren in bronnen: een feit.':'Dit is wat iemand ervan vindt: een mening.'} },
+    tikMaak:r=>Object.assign(tikVier(r,fmN,'m'),{vraag:'Tik alle <b>meningen</b> aan.',zinnen:true,
       uitleg:'Een mening herken je aan woorden als mooiste, beste, saai of gezellig: daar kun je het mee oneens zijn. Een feit kun je controleren.'}) });
-  if(n>=5) MC({id:`R${n}.betrouwbaar`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Betrouwbaar en bruikbaar',
+  if(n>=5) MC({id:`R${n}.betrouwbaar`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Betrouwbaar en bruikbaar',waarom:'Kijk naar de maker: was die erbij, had die er verstand van, en had die een reden om te overdrijven? En helpt de bron echt bij deze vraag?',
     uitleg:'Betrouwbaar: kun je erop aan dat het klopt? Kijk naar de maker, of die erbij was en of die een reden had om te overdrijven. Bruikbaar: helpt de bron jou bij je vraag?',
-    maak:r=>{ const q=r.pick(binnenBand(PB,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
+    maak:r=>{ const q=r.pick(binnenBand(PB,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:q.uitleg} },
     tikMaak:r=>Object.assign(tikVier(r,BETROUW_TIK,'j'),{vraag:'Tik alles aan wat een bron <b>betrouwbaarder</b> maakt.',zinnen:true,
       uitleg:'Een bron is betrouwbaarder als de maker erbij was of er verstand van had, als hij geen reden had om te overdrijven en als andere bronnen hetzelfde zeggen.'}) });
 }
 
 // ---------- Verbanden ----------
 // oorzaak en gevolg: 'b|oorzaak|gevolg'
-const OORZAAK = [
- '1|Mensen gingen landbouw bedrijven|ze gingen op één vaste plek wonen','1|De Romeinen wilden hun rijk beschermen|ze bouwden forten langs de Rijn','1|Monniken schreven boeken met de hand over|boeken waren zeldzaam en duur',
- '1|Er kwam meer handel|steden groeiden','1|De boekdrukkunst werd uitgevonden|boeken werden goedkoper en meer mensen konden lezen','1|De Spaanse koning vervolgde protestanten en hief hoge belastingen|de Nederlanden kwamen in opstand',
- '2|De VOC handelde in specerijen uit Azië|de Republiek werd rijk','2|Er werden fabrieken met stoommachines gebouwd|veel mensen trokken van het platteland naar de stad','2|Kinderen werkten lange dagen in fabrieken|Van Houten maakte een wet tegen kinderarbeid',
- '2|Het Duitse leger bombardeerde Rotterdam in mei 1940|Nederland gaf zich over','2|De dijken waren te zwak bij een zware storm in 1953|de Deltawerken werden gebouwd','2|Fabrieken hadden in de jaren zestig te weinig arbeiders|er kwamen gastarbeiders naar Nederland',
- '2|In 1959 werd bij Slochteren een enorme gasbel gevonden|bijna alle huizen gingen koken en stoken op aardgas','2|Napoleon lijfde Nederland in bij Frankrijk|iedereen moest een vaste achternaam hebben','2|Thorbecke schreef de grondwet van 1848|de koning kreeg minder macht',
- '3|De beurskrach van 1929|miljoenen mensen werden werkloos in de economische wereldcrisis','3|Na de Tweede Wereldoorlog wilden Europese landen nooit meer oorlog|ze gingen economisch samenwerken','3|Japan bezette Nederlands-Indië in de Tweede Wereldoorlog|de onafhankelijkheidsbeweging werd sterker',
- '3|De industrialisatie zorgde voor slechte omstandigheden voor arbeiders|er ontstonden vakbonden en socialistische partijen','3|Luther verspreidde zijn kritiek op de kerk met gedrukte pamfletten|zijn ideeën verspreidden zich snel door Europa','3|Vorsten wilden alle macht hebben|ze bouwden een eigen leger en bestuur op met ambtenaren',
- '3|Europeanen zochten een zeeroute naar de specerijen in Azië|de Europese overzeese expansie begon'
+const OORZAAK = [ // 'band|tijdvak|oorzaak|gevolg'
+ '1|1|Mensen gingen landbouw bedrijven|ze gingen op één vaste plek wonen',
+ '1|1|Jagers trokken achter de kuddes dieren aan|ze hadden geen vaste woonplaats',
+ '1|1|Mensen wilden hun doden eren|ze bouwden hunebedden als graven',
+ '1|1|Mensen leerden vuursteen te bewerken|ze maakten scherpe bijlen, messen en pijlpunten',
+ '1|1|Het werd na de laatste ijstijd warmer|er groeiden meer bossen en er kwamen andere dieren',
+ '1|2|De Romeinen wilden hun rijk beschermen|ze bouwden forten langs de Rijn',
+ '1|2|De Romeinen veroverden het zuiden van Nederland|er kwamen wegen, steden en badhuizen',
+ '1|2|Romeinse soldaten hadden veel eten nodig|boeren in de buurt verkochten graan en vee aan het leger',
+ '1|3|Monniken schreven boeken met de hand over|boeken waren zeldzaam en duur',
+ '1|3|Karel de Grote wilde dat iedereen christen werd|er werden overal kerken en kloosters gebouwd',
+ '1|3|Vikingen vielen plaatsen aan de kust en langs rivieren aan|mensen bouwden burgen met wallen om zich te beschermen',
+ '1|4|Er kwam meer handel|steden groeiden',
+ '1|4|De boekdrukkunst werd uitgevonden|boeken werden goedkoper en meer mensen konden lezen',
+ '1|4|Steden kregen stadsrechten|ze mochten zelf rechtspreken en een markt houden',
+ '1|4|In de steden woonden veel mensen dicht op elkaar, zonder riool|de pest kon zich snel verspreiden',
+ '2|4|Ambachtslieden wilden hun vak en hun prijzen beschermen|ze richtten gilden op',
+ '1|5|De Spaanse koning vervolgde protestanten en hief hoge belastingen|de Nederlanden kwamen in opstand',
+ '1|5|Willem van Oranje leidde de Opstand tegen Spanje|Filips II zette een prijs op zijn hoofd',
+ '1|5|Veel mensen waren boos op de rijke katholieke kerk|in 1566 werden in de Beeldenstorm beelden in kerken vernield',
+ '2|5|De watergeuzen veroverden in 1572 Den Briel|veel steden in Holland kozen de kant van de Opstand',
+ '2|5|Antwerpen viel in 1585 in Spaanse handen|veel kooplieden vluchtten naar Amsterdam',
+ '2|6|De VOC handelde in specerijen uit Azië|de Republiek werd rijk',
+ '1|6|Kooplieden wilden geld verdienen met nieuw land|ze lieten de Beemster droogmalen',
+ '1|6|Rijke burgers wilden laten zien hoe rijk ze waren|ze lieten portretten van zichzelf schilderen',
+ '2|6|Engeland wilde de handel op zee niet aan de Republiek overlaten|er kwamen zeeoorlogen tussen Engeland en de Republiek',
+ '2|6|Frankrijk, Engeland, Munster en Keulen vielen tegelijk de Republiek aan|het jaar 1672 heet het Rampjaar',
+ '2|7|De patriotten wilden meer inspraak voor burgers|ze kregen ruzie met stadhouder Willem V',
+ '2|7|Geleerden vertrouwden op hun verstand en deden proeven|er kwamen veel nieuwe ontdekkingen',
+ '2|7|Handelaren wilden veel suiker en koffie verkopen|tot slaaf gemaakte Afrikanen moesten op plantages in Suriname werken',
+ '2|8|Er werden fabrieken met stoommachines gebouwd|veel mensen trokken van het platteland naar de stad',
+ '2|8|Kinderen werkten lange dagen in fabrieken|Van Houten maakte een wet tegen kinderarbeid',
+ '2|8|Napoleon lijfde Nederland in bij Frankrijk|iedereen moest een vaste achternaam hebben',
+ '2|8|Thorbecke schreef de grondwet van 1848|de koning kreeg minder macht',
+ '2|9|Het Duitse leger bombardeerde Rotterdam in mei 1940|Nederland gaf zich over',
+ '1|9|Het verzet wilde de bezetter tegenwerken|verzetsmensen maakten verboden kranten',
+ '1|9|De bezetter vervolgde Joodse mensen|veel Joodse mensen moesten onderduiken, zoals Anne Frank',
+ '1|9|In de winter van 1944 op 1945 was er in het westen bijna geen eten|die winter heet de Hongerwinter',
+ '2|9|Vrouwen streden lang voor kiesrecht|vrouwen mochten vanaf 1919 stemmen',
+ '2|10|De dijken waren te zwak bij een zware storm in 1953|de Deltawerken werden gebouwd',
+ '2|10|Fabrieken hadden in de jaren zestig te weinig arbeiders|er kwamen gastarbeiders naar Nederland',
+ '2|10|In 1959 werd bij Slochteren een enorme gasbel gevonden|bijna alle huizen gingen koken en stoken op aardgas',
+ '1|10|Na de oorlog was er een groot tekort aan huizen|er werden snel nieuwe wijken met flats gebouwd',
+ '1|10|Steeds meer mensen kregen een auto|er werden veel snelwegen aangelegd',
+ '3|1|Boeren maakten meer voedsel dan ze zelf nodig hadden|er ontstond ruilhandel en mensen konden zich toeleggen op een ambacht',
+ '3|2|Rome bouwde in veroverde gebieden wegen, steden en tempels|de Romeinse cultuur verspreidde zich over het rijk (romanisering)',
+ '3|3|Het West-Romeinse Rijk viel uiteen|handel en steden namen af en bijna iedereen leefde van de landbouw',
+ '3|3|Koningen konden hun grote rijk niet alleen besturen|ze gaven land in leen aan edelen in ruil voor trouw (leenstelsel)',
+ '3|4|Steden werden rijk door handel en ambacht|vorsten zochten steun bij de steden en kregen er belastinggeld van',
+ '3|4|De kruistochten brachten Europeanen in contact met het Midden-Oosten|de handel tussen Europa en het oosten groeide',
+ '3|5|Luther verspreidde zijn kritiek op de kerk met gedrukte pamfletten|zijn ideeën verspreidden zich snel door Europa',
+ '3|5|Europeanen zochten een zeeroute naar de specerijen in Azië|de Europese overzeese expansie begon',
+ '3|6|De Republiek gaf meer vrijheid van geloof dan andere landen|veel vluchtelingen, zoals protestanten uit Antwerpen en Joden uit Portugal, kwamen naar Amsterdam',
+ '3|7|Vorsten wilden alle macht hebben|ze bouwden een eigen leger en bestuur op met ambtenaren',
+ '3|7|Verlichtingsdenkers vonden dat de macht bij het volk hoort|er kwamen revoluties in Amerika en Frankrijk',
+ '3|8|De industrialisatie zorgde voor slechte omstandigheden voor arbeiders|er ontstonden vakbonden en socialistische partijen',
+ '3|9|De beurskrach van 1929|miljoenen mensen werden werkloos in de economische wereldcrisis',
+ '3|9|Japan bezette Nederlands-Indië in de Tweede Wereldoorlog|de onafhankelijkheidsbeweging werd sterker',
+ '3|10|Na de Tweede Wereldoorlog wilden Europese landen nooit meer oorlog|ze gingen economisch samenwerken'
 ];
 const VERANDER = [
- '1|Wat veranderde er toen jagers boeren werden?|Ze gingen op één plek wonen|Ze gingen in grote steden wonen|Ze trokken vaker rond|Er veranderde eigenlijk niets|Boeren moesten bij hun akkers en dieren blijven.',
- '1|Wat bleef hetzelfde tussen de tijd van monniken en ridders en de tijd van steden en staten?|De meeste mensen bleven boer|Iedereen ging in de stad wonen|Er kwamen overal fabrieken|Iedereen leerde lezen en schrijven|Ook toen steden groeiden, woonden de meeste mensen nog op het platteland.',
- '1|Hoe veranderde het reizen door de eerste trein in 1839?|Reizen ging veel sneller|Reizen werd langzamer|Mensen gingen niet meer reizen|Er kwamen meer paarden|De trein was veel sneller dan de trekschuit of de koets.',
- '1|Wat veranderde er toen de Romeinen in Nederland kwamen?|Er kwamen stenen gebouwen, wegen en forten|Er kwamen fabrieken met stoommachines|Iedereen werd meteen christen|Er kwamen kastelen met ridders|De Romeinen bouwden in steen; daarvoor woonden mensen in houten boerderijen.',
- '1|Wat veranderde er door de boekdrukkunst?|Boeken werden goedkoper en sneller gemaakt|Monniken gingen meer boeken overschrijven|Mensen lazen veel minder boeken dan eerst|Boeken werden alleen nog van perkament|Met losse letters kon je in korte tijd veel boeken drukken.',
- '1|Wat bleef in Nederland al eeuwenlang hetzelfde?|Mensen moesten zich beschermen tegen het water|Er was altijd een keizer die de baas was|Iedereen werkte als ridder voor een heer|Mensen woonden vooral in grote kastelen|Van terpen en dijken tot de Deltawerken: de strijd tegen het water loopt door de hele geschiedenis.',
- '2|Wat veranderde er door de grondwet van 1848?|De koning kreeg minder macht, het parlement meer|De koning kreeg juist alle macht in handen|Alle mannen en vrouwen mochten gaan stemmen|Nederland werd een republiek zonder koning|De ministers werden verantwoordelijk, niet meer de koning.',
- '2|Wat veranderde er in de jaren zestig in de huiskamer?|Bijna iedereen kreeg een televisie|Iedereen kreeg een eigen computer|Er kwamen open haarden in huis|Iedereen kreeg een mobiele telefoon|In de jaren zestig stond in bijna elke huiskamer een tv.',
- '2|Wat veranderde er voor vrouwen in 1919?|Ze mochten stemmen|Ze mochten voor het eerst werken|Ze mochten voor het eerst trouwen|Er veranderde niets|In 1919 kregen vrouwen kiesrecht.',
- '2|Na 1863 was de slavernij in Suriname afgeschaft. Wat bleef nog tien jaar hetzelfde?|Ze moesten nog tien jaar op de plantages werken|Ze mochten meteen gaan en staan waar ze wilden|Ze kregen allemaal land van de regering|Ze verhuisden allemaal naar Nederland|Tot 1873 moesten zij onder Staatstoezicht verplicht doorwerken.',
- '3|Welke verandering hoort bij de industriële revolutie?|Van handwerk thuis naar machines in fabrieken|Van fabrieken terug naar handwerk thuis|Van steden terug naar jagen en verzamelen|Van democratie naar een absolute koning|Machines namen het werk over en de productie verhuisde naar fabrieken.',
- '3|Wat is een voorbeeld van continuïteit (iets wat bleef) in de Republiek na de Opstand?|De gewesten en steden hielden hun eigen rechten|Er kwam een absolute koning aan de macht|Iedereen moest weer katholiek worden|De handel met andere landen stopte|De steden en gewesten behielden hun oude rechten, ook zonder koning.',
- '3|Hoe veranderde de positie van Nederland in de wereld na de dekolonisatie?|Nederland verloor zijn koloniën en richtte zich op Europa|Nederland kreeg er juist nieuwe koloniën in Azië bij|Nederland werd een wereldmacht met een grote vloot|Er veranderde niets aan de plaats van Nederland|Na Indonesië (1949) en Suriname (1975) richtte Nederland zich meer op Europa.'
+ '1|Wat veranderde er toen jagers boeren werden?|Ze gingen op één plek wonen|Ze gingen in grote steden wonen§Grote steden kwamen pas duizenden jaren later.|Ze trokken vaker rond§Boeren trokken juist minder rond: ze bleven bij hun akkers.|Er veranderde eigenlijk niets§Er veranderde veel: mensen gingen op één plek wonen.|Boeren moesten bij hun akkers en dieren blijven.',
+ '1|Wat bleef hetzelfde tussen de tijd van monniken en ridders en de tijd van steden en staten?|De meeste mensen bleven boer|Iedereen ging in de stad wonen§Ook in de tijd van steden en staten woonden de meeste mensen op het platteland.|Er kwamen overal fabrieken§Fabrieken kwamen pas na 1800.|Iedereen leerde lezen en schrijven§De meeste mensen konden toen nog niet lezen en schrijven.|Ook toen steden groeiden, woonden de meeste mensen nog op het platteland.',
+ '1|Hoe veranderde het reizen door de eerste trein in 1839?|Reizen ging veel sneller|Reizen werd langzamer§De trein was juist veel sneller dan lopen of de koets.|Mensen gingen niet meer reizen§Mensen gingen juist meer reizen.|Er kwamen meer paarden§Paarden waren juist minder nodig voor het reizen.|De trein was veel sneller dan de trekschuit of de koets.',
+ '1|Wat veranderde er toen de Romeinen in Nederland kwamen?|Er kwamen stenen gebouwen, wegen en forten|Er kwamen fabrieken met stoommachines§Stoommachines en fabrieken kwamen pas na 1800.|Iedereen werd meteen christen§Het christendom kwam pas later, en niet meteen voor iedereen.|Er kwamen kastelen met ridders§Kastelen en ridders horen bij de middeleeuwen, na de Romeinen.|De Romeinen bouwden in steen; daarvoor woonden mensen in houten boerderijen.',
+ '1|Wat veranderde er door de boekdrukkunst?|Boeken werden goedkoper en sneller gemaakt|Monniken gingen meer boeken overschrijven§Monniken hoefden juist minder over te schrijven.|Mensen lazen veel minder boeken dan eerst§Mensen gingen juist meer lezen, omdat boeken goedkoper werden.|Boeken werden alleen nog van perkament§Gedrukte boeken werden vooral van papier gemaakt.|Met losse letters kon je in korte tijd veel boeken drukken.',
+ '1|Wat bleef in Nederland al eeuwenlang hetzelfde?|Mensen moesten zich beschermen tegen het water|Er was altijd een keizer die de baas was§Nederland heeft nooit altijd een keizer gehad.|Iedereen werkte als ridder voor een heer§Ridders zijn er al lang niet meer.|Mensen woonden vooral in grote kastelen§De meeste mensen woonden in dorpen en steden, niet in kastelen.|Van terpen en dijken tot de Deltawerken: de strijd tegen het water loopt door de hele geschiedenis.',
+ '2|Wat veranderde er door de grondwet van 1848?|De koning kreeg minder macht, het parlement meer|De koning kreeg juist alle macht in handen§Het was juist andersom: de koning kreeg minder macht.|Alle mannen en vrouwen mochten gaan stemmen§Vrouwen mochten pas in 1919 stemmen, en alle mannen vanaf 1917.|Nederland werd een republiek zonder koning§Nederland bleef een koninkrijk.|De ministers werden verantwoordelijk, niet meer de koning.',
+ '2|Wat veranderde er in de jaren zestig in de huiskamer?|Bijna iedereen kreeg een televisie|Iedereen kreeg een eigen computer§Een eigen computer kwam pas veel later, rond 1990.|Er kwamen open haarden in huis§Open haarden waren er al veel langer.|Iedereen kreeg een mobiele telefoon§Mobiele telefoons kwamen pas rond het jaar 2000.|In de jaren zestig stond in bijna elke huiskamer een tv.',
+ '2|Wat veranderde er voor vrouwen in 1919?|Ze mochten stemmen|Ze mochten voor het eerst werken§Veel vrouwen werkten al lang, bijvoorbeeld op het land of in fabrieken.|Ze mochten voor het eerst trouwen§Trouwen mochten vrouwen al eeuwenlang.|Er veranderde niets§Er veranderde wel iets: vanaf 1919 mochten vrouwen stemmen.|In 1919 kregen vrouwen kiesrecht.',
+ '2|Na 1863 was de slavernij in Suriname afgeschaft. Wat bleef nog tien jaar hetzelfde?|Ze moesten nog tien jaar op de plantages werken|Ze mochten meteen gaan en staan waar ze wilden§Ze moesten nog tien jaar op de plantages blijven werken.|Ze kregen allemaal land van de regering§Ze kregen geen land van de regering.|Ze verhuisden allemaal naar Nederland§De meeste mensen bleven in Suriname wonen.|Tot 1873 moesten zij onder Staatstoezicht verplicht doorwerken.',
+ '3|Welke verandering hoort bij de industriële revolutie?|Van handwerk thuis naar machines in fabrieken|Van fabrieken terug naar handwerk thuis§Het ging juist van handwerk naar machines.|Van steden terug naar jagen en verzamelen§Steden groeiden juist door de fabrieken.|Van democratie naar een absolute koning§Een absolute koning heeft niets met fabrieken te maken.|Machines namen het werk over en de productie verhuisde naar fabrieken.',
+ '3|Wat is een voorbeeld van continuïteit (iets wat bleef) in de Republiek na de Opstand?|De gewesten en steden hielden hun eigen rechten|Er kwam een absolute koning aan de macht§De Republiek had juist geen koning.|Iedereen moest weer katholiek worden§In de Republiek mochten mensen thuis hun eigen geloof hebben.|De handel met andere landen stopte§De handel groeide juist sterk in de Gouden Eeuw.|De steden en gewesten behielden hun oude rechten, ook zonder koning.',
+ '3|Hoe veranderde de positie van Nederland in de wereld na de dekolonisatie?|Nederland verloor zijn koloniën en richtte zich op Europa|Nederland kreeg er juist nieuwe koloniën in Azië bij§Nederland verloor juist koloniën, zoals Indonesië.|Nederland werd een wereldmacht met een grote vloot§Na de dekolonisatie werd Nederland juist kleiner in de wereld.|Er veranderde niets aan de plaats van Nederland§Er veranderde veel: Nederland ging meer samenwerken in Europa.|Na Indonesië (1949) en Suriname (1975) richtte Nederland zich meer op Europa.'
 ];
 const HEDEN = [
- '1|In veel steden staat nog een stadsmuur of een stadspoort. Uit welke tijd komen die meestal?|De tijd van steden en staten|De tijd van jagers en boeren|De tijd van televisie en computer|De tijd van de wereldoorlogen|Steden bouwden muren in de middeleeuwen, vooral in de tijd van steden en staten.',
- '1|Waarom heten veel plaatsen in Nederland bijvoorbeeld "Utrecht" of "Nijmegen"?|Ze komen van Romeinse forten en nederzettingen|Die namen zijn rond het jaar 2000 bedacht|Ze zijn genoemd naar ridders uit de middeleeuwen|Ze komen van handelsposten van de VOC|Utrecht (Traiectum) en Nijmegen (Noviomagus) waren Romeinse plaatsen.',
- '1|Welk lied herinnert nog steeds aan Willem van Oranje?|Het Wilhelmus|Hebban olla vogala|Lang zal ze leven|Sinterklaasliedjes|Het Wilhelmus is ons volkslied en gaat over Willem van Oranje.',
- '1|Waarom zijn de Deltawerken nu nog belangrijk?|Ze beschermen Zeeland en Zuid-Holland tegen de zee|Ze maken met water stroom voor heel Nederland|Ze zijn lang geleden gebouwd door de Romeinen|Ze zijn vooral bedoeld als brug voor treinen|Sinds de watersnood van 1953 beschermen ze het land tegen overstromingen.',
- '2|Wat herdenken we op 4 mei?|De mensen die omkwamen in oorlogen sinds 1940|Het einde van de slavernij in 1863|De verjaardag van de koning of koningin|De slachtoffers van de watersnood van 1953|Op 4 mei is de Nationale Dodenherdenking.',
- '2|Waarom wordt Keti Koti op 1 juli gevierd?|Het viert het einde van de slavernij in 1863|Het is de dag van de bevrijding in 1945|Het viert dat Suriname onafhankelijk werd|Het herdenkt de watersnood van 1953|Op 1 juli 1863 werd de slavernij in Suriname en op de Antillen afgeschaft.',
- '2|Waarom heet een vliegveld bij Amsterdam Schiphol en ligt het onder zeeniveau?|Het ligt in de drooggemalen Haarlemmermeer|Het is gebouwd op een oud Romeins fort|Er stond vroeger een groot kasteel|Het ligt op een oude zandbank in de zee|Net als de Beemster werd de Haarlemmermeer drooggemalen; daar ligt nu Schiphol.',
- '2|Waarom spreken veel mensen in Suriname Nederlands?|Suriname was lang een Nederlandse kolonie|Suriname ligt vlak naast Nederland|Ze leerden het via de televisie|Nederlands is de taal van heel Zuid-Amerika|Door de koloniale geschiedenis is Nederlands de officiële taal van Suriname.',
- '3|Waarom wordt er nu gediscussieerd over standbeelden van bijvoorbeeld J.P. Coen?|Hij wordt geëerd, maar deed veel geweld in Azië|Hij was de eerste koning van Nederland|Het standbeeld is te klein en te oud|Hij heeft in werkelijkheid nooit bestaan|Mensen geven verschillende betekenissen aan het verleden; daarover gaat de discussie.',
- '3|Waarom heeft Nederland nu nog een koning, maar beslist het parlement?|Dat staat sinds 1848 in de grondwet|De koning heeft nog steeds alle macht|Het parlement is pas in het jaar 2000 bedacht|Dat besliste de koning zelf in 1990|De grondwet van 1848 legde de basis: de koning is onschendbaar, de ministers zijn verantwoordelijk.',
- '3|Welke ontwikkeling uit het verleden verklaart dat Nederland nu een veelkleurige samenleving is?|Migratie uit de koloniën en van gastarbeiders|De komst van de Romeinen naar Nederland|Het hofstelsel in de middeleeuwen|De uitvinding van de boekdrukkunst|Mensen uit Indonesië, Suriname, de Antillen en gastarbeiders en hun gezinnen vestigden zich in Nederland.'
+ '1|In veel steden staat nog een stadsmuur of een stadspoort. Uit welke tijd komen die meestal?|De tijd van steden en staten|De tijd van jagers en boeren§Jagers en boeren bouwden nog geen steden met muren.|De tijd van televisie en computer§In de tijd van televisie en computer bouwde men geen stadsmuren meer.|De tijd van de wereldoorlogen§Stadsmuren zijn veel ouder dan de wereldoorlogen.|Steden bouwden muren in de middeleeuwen, vooral in de tijd van steden en staten.',
+ '1|Waarom heten veel plaatsen in Nederland bijvoorbeeld "Utrecht" of "Nijmegen"?|Ze komen van Romeinse forten en nederzettingen|Die namen zijn rond het jaar 2000 bedacht§Die namen zijn al bijna 2000 jaar oud.|Ze zijn genoemd naar ridders uit de middeleeuwen§De namen komen al van de Romeinen, nog voor de ridders.|Ze komen van handelsposten van de VOC§De VOC handelde in Azië, niet in Utrecht of Nijmegen.|Utrecht (Traiectum) en Nijmegen (Noviomagus) waren Romeinse plaatsen.',
+ '1|Welk lied herinnert nog steeds aan Willem van Oranje?|Het Wilhelmus|Hebban olla vogala§Hebban olla vogala is een van de oudste Nederlandse zinnen, geen lied over Willem van Oranje.|Lang zal ze leven§Lang zal ze leven zing je op een verjaardag.|Sinterklaasliedjes§Sinterklaasliedjes gaan over Sinterklaas.|Het Wilhelmus is ons volkslied en gaat over Willem van Oranje.',
+ '1|Waarom zijn de Deltawerken nu nog belangrijk?|Ze beschermen Zeeland en Zuid-Holland tegen de zee|Ze maken met water stroom voor heel Nederland§De Deltawerken zijn er om het water tegen te houden, niet om stroom te maken.|Ze zijn lang geleden gebouwd door de Romeinen§De Deltawerken zijn gebouwd na de watersnood van 1953.|Ze zijn vooral bedoeld als brug voor treinen§De Deltawerken zijn dammen en keringen tegen de zee.|Sinds de watersnood van 1953 beschermen ze het land tegen overstromingen.',
+ '2|Wat herdenken we op 4 mei?|De mensen die omkwamen in oorlogen sinds 1940|Het einde van de slavernij in 1863§Het einde van de slavernij herdenken we op 1 juli met Keti Koti.|De verjaardag van de koning of koningin§De verjaardag van de koning vieren we op Koningsdag, 27 april.|De slachtoffers van de watersnood van 1953§De watersnood herdenken we op 1 februari.|Op 4 mei is de Nationale Dodenherdenking.',
+ '2|Waarom wordt Keti Koti op 1 juli gevierd?|Het viert het einde van de slavernij in 1863|Het is de dag van de bevrijding in 1945§De bevrijding vieren we op 5 mei.|Het viert dat Suriname onafhankelijk werd§Suriname werd onafhankelijk op 25 november 1975.|Het herdenkt de watersnood van 1953§De watersnood was op 1 februari 1953.|Op 1 juli 1863 werd de slavernij in Suriname en op de Antillen afgeschaft.',
+ '2|Waarom heet een vliegveld bij Amsterdam Schiphol en ligt het onder zeeniveau?|Het ligt in de drooggemalen Haarlemmermeer|Het is gebouwd op een oud Romeins fort§Schiphol ligt in de Haarlemmermeer, niet op een Romeins fort.|Er stond vroeger een groot kasteel§Er stond geen kasteel: het was een meer dat is drooggemalen.|Het ligt op een oude zandbank in de zee§Het was geen zandbank, maar een meer dat is drooggemalen.|Net als de Beemster werd de Haarlemmermeer drooggemalen; daar ligt nu Schiphol.',
+ '2|Waarom spreken veel mensen in Suriname Nederlands?|Suriname was lang een Nederlandse kolonie|Suriname ligt vlak naast Nederland§Suriname ligt in Zuid-Amerika, ver weg van Nederland.|Ze leerden het via de televisie§Ze spreken Nederlands door de tijd dat Suriname een kolonie was.|Nederlands is de taal van heel Zuid-Amerika§In de meeste landen van Zuid-Amerika spreken ze Spaans of Portugees.|Door de koloniale geschiedenis is Nederlands de officiële taal van Suriname.',
+ '3|Waarom wordt er nu gediscussieerd over standbeelden van bijvoorbeeld J.P. Coen?|Hij wordt geëerd, maar deed veel geweld in Azië|Hij was de eerste koning van Nederland§Coen was geen koning: hij leidde de VOC in Azië.|Het standbeeld is te klein en te oud§Het gaat niet om het beeld zelf, maar om wat Coen deed.|Hij heeft in werkelijkheid nooit bestaan§Coen heeft echt bestaan: hij leidde de VOC in Azië.|Mensen geven verschillende betekenissen aan het verleden; daarover gaat de discussie.',
+ '3|Waarom heeft Nederland nu nog een koning, maar beslist het parlement?|Dat staat sinds 1848 in de grondwet|De koning heeft nog steeds alle macht§Sinds 1848 beslist het parlement, niet de koning.|Het parlement is pas in het jaar 2000 bedacht§Het parlement, de Staten-Generaal, bestaat al eeuwen.|Dat besliste de koning zelf in 1990§Dat staat sinds 1848 in de grondwet.|De grondwet van 1848 legde de basis: de koning is onschendbaar, de ministers zijn verantwoordelijk.',
+ '3|Welke ontwikkeling uit het verleden verklaart dat Nederland nu een veelkleurige samenleving is?|Migratie uit de koloniën en van gastarbeiders|De komst van de Romeinen naar Nederland§De Romeinen woonden hier bijna 2000 jaar geleden. Dat verklaart de samenleving van nu niet.|Het hofstelsel in de middeleeuwen§Het hofstelsel gaat over boeren en heren, niet over migratie.|De uitvinding van de boekdrukkunst§De boekdrukkunst gaat over boeken, niet over migratie.|Mensen uit Indonesië, Suriname, de Antillen en gastarbeiders en hun gezinnen vestigden zich in Nederland.'
 ];
 // verandering (v) of continuïteit (c)
 const VERANDER_TIK = ['Na 1848 kreeg het parlement meer macht en de koning minder|v','Door de trein ging reizen veel sneller|v','Vanaf 1919 mochten vrouwen stemmen|v','Door de boekdrukkunst werden boeken goedkoper|v',
@@ -1820,25 +2024,140 @@ const VERANDER_TIK = ['Na 1848 kreeg het parlement meer macht en de koning minde
 const HEDEN_KOPPEL = [['Het Wilhelmus','Willem van Oranje'],['Keti Koti op 1 juli','het einde van de slavernij in 1863'],['Dodenherdenking op 4 mei','de Tweede Wereldoorlog'],['De Deltawerken','de watersnood van 1953'],
  ['De naam Utrecht','een Romeins fort'],['Stadsmuren en stadspoorten','de middeleeuwen'],['Schiphol onder zeeniveau','de drooggemalen Haarlemmermeer'],['Nederlands in Suriname','de koloniale tijd'],
  ['Een parlement dat beslist, niet de koning','de grondwet van 1848'],['Hunebedden in Drenthe','de eerste boeren'],['De grachten van Amsterdam','de Gouden Eeuw'],['Betalen met de euro','de Europese samenwerking']];
-const PO = OORZAAK.map(x=>{ const [b,o,g]=x.split('|'); return {b:+b,o,g} });
-const PV = VERANDER.map(x=>{ const d=x.split('|'); return {b:+d[0],vraag:d[1],goed:d[2],fout:d.slice(3,6),uitleg:d[6]} });
-const PH = HEDEN.map(x=>{ const d=x.split('|'); return {b:+d[0],vraag:d[1],goed:d[2],fout:d.slice(3,6),uitleg:d[6]} });
+const PO = OORZAAK.map(x=>{ const [b,tv,o,g]=x.split('|'); return {b:+b,tv:+tv,o,g} });
+// Elk niveau oefent vooral met de tijdvakken die het nu leert (FOCUS), zodat niveaus niet dezelfde vragen krijgen.
+// Groep 5-8 (niveau 1-8): band 1 en 2. Klas 1-2 (9-11): band 2 en 3. Klas 3 (12): band 3. Te weinig? Dan de oude bandkeuze.
+const bandOk = (b,n) => n<=8 ? b<=2 : n<=11 ? b>=2 : b===3;
+const nivPool = (lijst,n,min=5) => { const l=lijst.filter(x=>FOCUS[n].includes(x.tv)&&bandOk(x.b,n)); return l.length>=min?l:binnenBand(lijst,n) };
+const PV = VERANDER.map(x=>{ const d=x.split('|'); return Object.assign({b:+d[0],vraag:d[1],goed:d[2],uitleg:d[6]},foutFb(d.slice(3,6))) });
+const PH = HEDEN.map(x=>{ const d=x.split('|'); return Object.assign({b:+d[0],vraag:d[1],goed:d[2],uitleg:d[6]},foutFb(d.slice(3,6))) });
 for(let n=1;n<=12;n++){
-  const po=binnenBand(PO,n);
+  const po=nivPool(PO,n);
   MC({id:`V${n}.oorzaak`,niv:n,dom:'V',sub:'oorzaak',naam:'Oorzaak en gevolg',
     uitleg:'Een oorzaak is de reden waarom iets gebeurt. Een gevolg is wat er daardoor gebeurt. Test het met het woord "daardoor": oorzaak, daardoor gevolg.',
-    maak:r=>{ const q=r.pick(po), ander=PO.filter(x=>x!==q); return r.ja() ? {vraag:`<i>${q.o}.</i><br>Wat was daarvan een <b>gevolg</b>?`,goed:Cap(q.g),fout:ander.map(x=>Cap(x.g)),uitleg:`${q.o}. Daardoor ${q.g}.`}
-      : {vraag:`<i>${Cap(q.g)}.</i><br>Wat was daarvan de <b>oorzaak</b>?`,goed:q.o,fout:ander.map(x=>x.o),uitleg:`${q.o}. Daardoor ${q.g}.`} },
+    maak:r=>{ const q=r.pick(po), ander=PO.filter(x=>x.tv!==q.tv); return r.ja() ? {vraag:`<i>${q.o}.</i><br>Wat was daarvan een <b>gevolg</b>?`,goed:Cap(q.g),...FB(ander,x=>Cap(x.g),x=>`Dat is een gevolg van iets anders, namelijk: ${x.o}.`),uitleg:`${q.o}. Daardoor ${q.g}.`}
+      : {vraag:`<i>${Cap(q.g)}.</i><br>Wat was daarvan de <b>oorzaak</b>?`,goed:q.o,...FB(ander,x=>x.o,x=>`Dat is de oorzaak van iets anders: daardoor ${x.g}.`),uitleg:`${q.o}. Daardoor ${q.g}.`} },
     koppel:(v,r)=>{ const ks=r.shuffle(po).slice(0,4); return {vraag:'Koppel elke oorzaak aan het gevolg.',paren:ks.map(x=>[x.o,Cap(x.g)])} } });
-  MC({id:`V${n}.verandering`,niv:n,dom:'V',sub:'verandering',naam:'Wat veranderde er en wat bleef hetzelfde?',
+  MC({id:`V${n}.verandering`,niv:n,dom:'V',sub:'verandering',naam:'Wat veranderde er en wat bleef hetzelfde?',waarom:'Vergelijk het voor en het na: wat was er daarna anders dan ervoor, en wat bleef hetzelfde?',
     uitleg:'Geschiedenis gaat over verandering: wat was anders dan ervoor? Maar ook over continuïteit: wat bleef hetzelfde? Vergelijk steeds het "voor" en het "na".',
-    maak:r=>{ const q=r.pick(binnenBand(PV,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
+    maak:r=>{ const q=r.pick(binnenBand(PV,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:q.uitleg} },
     tikMaak:r=>Object.assign(tikVier(r,VERANDER_TIK,'v'),{vraag:'Tik alle zinnen aan die over een <b>verandering</b> gaan. De andere zinnen gaan over iets wat hetzelfde bleef.',zinnen:true,
       uitleg:'Een verandering: na een bepaald moment was het anders dan ervoor. Continuïteit: iets bleef lange tijd hetzelfde.'}) });
-  MC({id:`V${n}.heden`,niv:n,dom:'V',sub:'nu',naam:'Het verleden in het heden',
+  MC({id:`V${n}.heden`,niv:n,dom:'V',sub:'nu',naam:'Het verleden in het heden',waarom:'Dat komt niet uit deze geschiedenis. Zoek het spoor: uit welke tijd komt het, en wat herinnert eraan?',
     uitleg:'Het verleden zie je overal terug: in plaatsnamen, gebouwen, feestdagen, onze taal en onze wetten. En mensen kijken soms verschillend naar hetzelfde verleden.',
-    maak:r=>{ const q=r.pick(binnenBand(PH,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
+    maak:r=>{ const q=r.pick(binnenBand(PH,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:q.uitleg} },
     koppel:(v,r)=>({vraag:'Koppel wat je nu ziet aan waar het vandaan komt.',paren:r.shuffle(HEDEN_KOPPEL).slice(0,4)}) });
+}
+
+// ===== Beeldbank Geschiedenis (gemaakt met werk/beeld/maakdata.py): plaatjes in de map beeld/, publiek domein of CC0 =====
+// Velden: id, tv, soort (persoon/plek/voorwerp/gebeurtenis), wat, naam (om te typen), alt, uitleg (eigen tekst), maker, bron, licentie, w, h, pagina.
+const BEELDEN = [
+ {"id": "hunebed", "tv": 1, "soort": "plek", "wat": "een hunebed", "naam": null, "alt": [], "uitleg": "Een hunebed is een graf van grote zwerfstenen. De eerste boeren in Drenthe bouwden hunebedden ruim 5000 jaar geleden.", "maker": "Minko Soomers", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 640, "h": 428, "pagina": "https://commons.wikimedia.org/wiki/File:Hunebed_D27_in_Borger_flickr.jpg"},
+ {"id": "vuistbijl", "tv": 1, "soort": "voorwerp", "wat": "een vuistbijl van steen", "naam": null, "alt": [], "uitleg": "Een vuistbijl is een stuk steen dat aan twee kanten scherp is gemaakt. Jagers en verzamelaars gebruikten hem om te hakken, te snijden en te schrapen.", "maker": "", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 512, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Hand_ax,_Egypt_MET_25.10.12r_EGDP011358.jpg"},
+ {"id": "augustus", "tv": 2, "soort": "persoon", "wat": "keizer Augustus", "naam": "Augustus", "alt": ["keizer Augustus"], "uitleg": "Dit beeld laat keizer Augustus zien, de eerste keizer van het Romeinse Rijk. Hij staat er als een sterke legeraanvoerder.", "maker": "Till Niermann", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 427, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg"},
+ {"id": "colosseum", "tv": 2, "soort": "plek", "wat": "het Colosseum in Rome", "naam": null, "alt": [], "uitleg": "Het Colosseum in Rome is een groot stadion uit de tijd van de Romeinen. Er werden gevechten tussen gladiatoren gehouden.", "maker": "Wilfredo Rodríguez (Wilfredor)", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 640, "h": 379, "pagina": "https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome_and_Roman_forum.jpg"},
+ {"id": "parthenon", "tv": 2, "soort": "plek", "wat": "het Parthenon in Athene", "naam": null, "alt": [], "uitleg": "Het Parthenon is een tempel van de Grieken op de Akropolis in Athene. De Grieken bouwden hem in de 5e eeuw voor Christus voor de godin Athena.", "maker": "Jebulon", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 640, "h": 413, "pagina": "https://commons.wikimedia.org/wiki/File:Restoration_work_Parthenon_facade_Acropolis_Athens_Greece.jpg"},
+ {"id": "karel-de-grote", "tv": 3, "soort": "persoon", "wat": "Karel de Grote", "naam": "Karel de Grote", "alt": ["Karel", "Charlemagne"], "uitleg": "Dit is Karel de Grote, met een kroon, een zwaard en een rijksappel. Hij regeerde rond 800 over een groot rijk. De schilder Albrecht Dürer maakte dit schilderij ruim 700 jaar later.", "maker": "Albrecht Dürer", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 289, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Emperor_Charlemagne_-_WGA06998.jpg"},
+ {"id": "monnik-schrijft", "tv": 3, "soort": "gebeurtenis", "wat": "een monnik die een boek overschrijft", "naam": null, "alt": [], "uitleg": "Een monnik schrijft een boek met de hand over. Voordat de boekdrukkunst bestond, maakten monniken in kloosters zo alle boeken.", "maker": "Jean Le Tavernier", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 600, "h": 464, "pagina": "https://commons.wikimedia.org/wiki/File:Escribano.jpg"},
+ {"id": "utrechts-psalter", "tv": 3, "soort": "voorwerp", "wat": "het Utrechts Psalter", "naam": null, "alt": [], "uitleg": "Het Utrechts Psalter is een boek met psalmen dat monniken rond 830 met de hand schreven en tekenden. Het ligt nu in Utrecht.", "maker": "", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 477, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Utrecht_Psalter.jpg"},
+ {"id": "kogge", "tv": 4, "soort": "voorwerp", "wat": "een kogge, een handelsschip van de Hanze", "naam": null, "alt": [], "uitleg": "Een kogge is een handelsschip uit de middeleeuwen. Kooplieden van de Hanze vervoerden er graan, hout, vis en laken mee.", "maker": "Lüder Arenhold (1854-1915)", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 480, "h": 360, "pagina": "https://commons.wikimedia.org/wiki/File:Hansekogge_1480.jpg"},
+ {"id": "kruistocht", "tv": 4, "soort": "gebeurtenis", "wat": "ridders op kruistocht", "naam": null, "alt": [], "uitleg": "Op deze tekening uit de middeleeuwen belegeren ridders een stad. Op kruistocht trokken ridders naar het Midden-Oosten om Jeruzalem te veroveren.", "maker": "Jean Colombe", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 603, "pagina": "https://commons.wikimedia.org/wiki/File:SiegeofAntioch.jpeg"},
+ {"id": "maria-van-bourgondie", "tv": 4, "soort": "persoon", "wat": "Maria van Bourgondië", "naam": "Maria van Bourgondië", "alt": ["Maria"], "uitleg": "Dit is Maria van Bourgondië. Zij regeerde over de Nederlanden en moest in 1477 de steden en gewesten meer rechten geven: het Groot Privilege.", "maker": "Bernhard Strigel", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 354, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Strigel_-_Portrait_of_Mary_of_Burgundy.jpg"},
+ {"id": "columbus", "tv": 5, "soort": "persoon", "wat": "Christoffel Columbus", "naam": "Columbus", "alt": ["Christoffel Columbus", "Christopher Columbus"], "uitleg": "Op dit schilderij staat volgens de overlevering Christoffel Columbus. Hij zeilde in 1492 naar Amerika, terwijl hij dacht dat hij in Azië aankwam.", "maker": "Sebastiano del Piombo", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 529, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Man,_Said_to_be_Christopher_Columbus.jpg"},
+ {"id": "erasmus", "tv": 5, "soort": "persoon", "wat": "Erasmus", "naam": "Erasmus", "alt": ["Desiderius Erasmus"], "uitleg": "Dit is Erasmus, een geleerde uit Rotterdam. Hij schreef boeken in het Latijn en vond dat mensen zelf moesten nadenken. De schilder Hans Holbein maakte dit portret.", "maker": "Hans Holbein the Younger", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 452, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Holbein-erasmus.jpg"},
+ {"id": "gutenberg-bijbel", "tv": 5, "soort": "voorwerp", "wat": "een bladzijde uit de Gutenbergbijbel", "naam": null, "alt": [], "uitleg": "Dit is een bladzijde uit de Gutenbergbijbel, rond 1455 een van de eerste boeken die met losse letters is gedrukt. Door de boekdrukkunst werden boeken veel goedkoper.", "maker": "Johannes Gutenberg", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 447, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Gutenberg_bible_Old_Testament_Epistle_of_St_Jerome.jpg"},
+ {"id": "karel-v", "tv": 5, "soort": "persoon", "wat": "keizer Karel V", "naam": "Karel V", "alt": ["Karel de Vijfde", "keizer Karel"], "uitleg": "Dit is keizer Karel V. Hij was de baas over een enorm rijk, ook over de Nederlanden. Na hem werd zijn zoon Filips II koning.", "maker": "Attributed to Titian", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 378, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Titian_-_Portrait_of_Charles_V_Seated_-_WGA22964.jpg"},
+ {"id": "luther", "tv": 5, "soort": "persoon", "wat": "Maarten Luther", "naam": "Luther", "alt": ["Maarten Luther", "Martin Luther"], "uitleg": "Dit is Maarten Luther. In 1517 kwam hij met kritiek op de katholieke kerk. Zo begon de Reformatie. De schilder Lucas Cranach maakte dit portret.", "maker": "Lucas Cranach the Elder", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 404, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Martin_Luther,_1528_(Veste_Coburg).jpg"},
+ {"id": "willem-van-oranje", "tv": 5, "soort": "persoon", "wat": "Willem van Oranje", "naam": "Willem van Oranje", "alt": ["Willem de Zwijger", "Oranje"], "uitleg": "Dit is Willem van Oranje. Hij leidde de Opstand tegen de Spaanse koning Filips II en wordt de Vader des Vaderlands genoemd.", "maker": "Adriaen Thomasz. Key", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 471, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:William_I,_Prince_of_Orange_by_Adriaen_Thomasz._Key_Museo_Thyssen-Bornemisza_208_(1928.7)_-_WGA12161.jpg"},
+ {"id": "grachtenpand", "tv": 6, "soort": "plek", "wat": "de grachten van Amsterdam in de Gouden Eeuw", "naam": null, "alt": [], "uitleg": "Op dit schilderij zie je de Herengracht in Amsterdam. Rijke kooplieden en regenten bouwden er in de Gouden Eeuw grote huizen.", "maker": "Gerrit Adriaenszoon Berckheyde", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 461, "pagina": "https://commons.wikimedia.org/wiki/File:Gerrit_Adriaensz._Berckheyde_-_Gezicht_op_de_Herengracht_in_Amsterdam,_vanaf_de_Vijzelstraat_-_Google_Art_Project.jpg"},
+ {"id": "lodewijk-xiv", "tv": 6, "soort": "persoon", "wat": "koning Lodewijk XIV", "naam": "Lodewijk XIV", "alt": ["Lodewijk de Veertiende", "Lodewijk 14", "de Zonnekoning", "Zonnekoning"], "uitleg": "Dit is Lodewijk XIV, de koning van Frankrijk, in zijn mantel met lelies. Hij wilde alle macht zelf hebben: hij was een absolute vorst.", "maker": "Hyacinthe Rigaud", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 450, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Louis_XIV_of_France.jpg"},
+ {"id": "melkmeisje", "tv": 6, "soort": "voorwerp", "wat": "Het melkmeisje van Vermeer", "naam": null, "alt": [], "uitleg": "Dit is Het melkmeisje van Johannes Vermeer, rond 1660. Vermeer schilderde in de Gouden Eeuw gewone mensen in hun huis.", "maker": "Johannes Vermeer", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 571, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg"},
+ {"id": "nachtwacht", "tv": 6, "soort": "voorwerp", "wat": "De Nachtwacht van Rembrandt", "naam": null, "alt": [], "uitleg": "Dit is De Nachtwacht, een groot schilderij van Rembrandt uit 1642. Je ziet Amsterdamse schutters, burgers die hun stad moesten verdedigen.", "maker": "Rembrandt", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 521, "pagina": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg"},
+ {"id": "bastille", "tv": 7, "soort": "gebeurtenis", "wat": "de bestorming van de Bastille", "naam": null, "alt": [], "uitleg": "Op dit schilderij bestormen inwoners van Parijs de Bastille, een gevangenis van de koning. Dat gebeurde op 14 juli 1789, het begin van de Franse Revolutie.", "maker": "Jean-Pierre Houël", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 487, "pagina": "https://commons.wikimedia.org/wiki/File:Prise_de_la_Bastille.jpg"},
+ {"id": "encyclopedie", "tv": 7, "soort": "voorwerp", "wat": "de Encyclopédie van de verlichting", "naam": null, "alt": [], "uitleg": "Dit is de titelplaat van de Encyclopédie. Denkers van de verlichting verzamelden daarin alle kennis van hun tijd.", "maker": "Long List of Contributors to the Encyclopédie", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 402, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:ENC_1-NA5_600px.jpeg"},
+ {"id": "napoleon", "tv": 7, "soort": "persoon", "wat": "Napoleon", "naam": "Napoleon", "alt": ["Napoleon Bonaparte", "Bonaparte"], "uitleg": "Dit is Napoleon Bonaparte op een steigerend paard. Hij werd keizer van Frankrijk en veroverde ook Nederland. De schilder Jacques-Louis David maakte het schilderij.", "maker": "Jacques-Louis David", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 526, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:David_-_Napoleon_crossing_the_Alps_-_Malmaison2.jpg"},
+ {"id": "slavenschip", "tv": 7, "soort": "voorwerp", "wat": "een tekening van een slavenschip", "naam": null, "alt": [], "uitleg": "Deze tekening uit 1788 laat zien hoe tot slaaf gemaakte mensen op een schip werden vervoerd: liggend, dicht op elkaar. Tegenstanders van de slavernij gebruikten de tekening.", "maker": "Plymouth Chapter of the Society for Effecting the Abolition ", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 541, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Slaveshipposter.jpg"},
+ {"id": "willem-v", "tv": 7, "soort": "persoon", "wat": "stadhouder Willem V, met pruik", "naam": "Willem V", "alt": ["stadhouder Willem V", "Willem de Vijfde"], "uitleg": "Dit is stadhouder Willem V, met een gepoederde pruik. De patriotten wilden hem en de regenten minder macht geven.", "maker": "Johann Friedrich August Tischbein", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 526, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Willem_V_(1748-1806),_prins_van_Oranje-Nassau_Rijksmuseum_SK-A-408.jpeg"},
+ {"id": "aletta-jacobs", "tv": 8, "soort": "persoon", "wat": "Aletta Jacobs", "naam": "Aletta Jacobs", "alt": ["Jacobs"], "uitleg": "Dit is Aletta Jacobs, de eerste vrouw in Nederland die arts werd. Ze streed ervoor dat vrouwen mochten stemmen.", "maker": "", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 539, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Aletta_Jacobs.jpg"},
+ {"id": "kinderarbeid", "tv": 8, "soort": "gebeurtenis", "wat": "kinderen die in een fabriek werken", "naam": null, "alt": [], "uitleg": "Op deze foto uit Amerika, rond 1910, werken jonge kinderen in een fabriek. Ook in Nederland werkten in de 19e eeuw veel kinderen lange dagen, tot er wetten tegen kinderarbeid kwamen.", "maker": "Lewis Hine", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 427, "pagina": "https://commons.wikimedia.org/wiki/File:Mill_Children_in_Macon.jpg"},
+ {"id": "van-gogh", "tv": 8, "soort": "persoon", "wat": "Vincent van Gogh", "naam": "Vincent van Gogh", "alt": ["Van Gogh", "Vincent"], "uitleg": "Dit is een zelfportret van Vincent van Gogh. Hij schilderde met dikke streken en felle kleuren.", "maker": "Vincent van Gogh", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 507, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Self-Portrait_-_Google_Art_Project_(454045).jpg"},
+ {"id": "willem-i", "tv": 8, "soort": "persoon", "wat": "koning Willem I", "naam": "Willem I", "alt": ["koning Willem I", "Willem de Eerste"], "uitleg": "Dit is Willem I, in 1815 de eerste koning van het Koninkrijk der Nederlanden.", "maker": "Rijksmuseum", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 465, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Portret_van_Willem_I_Frederik,_koning_der_Nederlanden,_RP-P-1905-6638.jpg"},
+ {"id": "bevrijding", "tv": 9, "soort": "gebeurtenis", "wat": "de bevrijding in 1945", "naam": null, "alt": [], "uitleg": "Canadese soldaten in Deventer, april 1945. Zij bevrijdden het oosten en noorden van Nederland. Op 5 mei 1945 was heel Nederland bevrijd.", "maker": "Nationaal Archief", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 635, "pagina": "https://commons.wikimedia.org/wiki/File:Canadese_bevrijders_doorzoeken_binnenstad_van_Deventer_-_Canadian_liberators_search_Deventer_city_centre_(4502667218).jpg"},
+ {"id": "loopgraven", "tv": 9, "soort": "gebeurtenis", "wat": "soldaten in de loopgraven", "naam": null, "alt": [], "uitleg": "Soldaten in een loopgraaf tijdens de Eerste Wereldoorlog. Legers lagen jarenlang in zulke greppels tegenover elkaar.", "maker": "John Warwick Brooke", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 489, "pagina": "https://commons.wikimedia.org/wiki/File:Cheshire_Regiment_trench_Somme_1916.jpg"},
+ {"id": "rotterdam-1940", "tv": 9, "soort": "gebeurtenis", "wat": "het bombardement op Rotterdam", "naam": null, "alt": [], "uitleg": "Na het Duitse bombardement van 14 mei 1940 lag de binnenstad van Rotterdam in puin. Daarna gaf Nederland zich over.", "maker": "", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 484, "pagina": "https://commons.wikimedia.org/wiki/File:Rotterdam,_Laurenskerk,_na_bombardement_van_mei_1940.jpg"},
+ {"id": "eniac", "tv": 10, "soort": "voorwerp", "wat": "een van de eerste computers", "naam": null, "alt": [], "uitleg": "De ENIAC was een van de eerste computers, uit 1946. Hij vulde een hele zaal; een telefoon van nu kan veel meer.", "maker": "", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 489, "pagina": "https://commons.wikimedia.org/wiki/File:Glen_Beck_and_Betty_Snyder_program_the_ENIAC_in_building_328_at_the_Ballistic_Research_Laboratory.jpg"},
+ {"id": "maanlanding", "tv": 10, "soort": "gebeurtenis", "wat": "de eerste mensen op de maan", "naam": null, "alt": [], "uitleg": "In 1969 liepen voor het eerst mensen op de maan. Op deze foto staat astronaut Buzz Aldrin.", "maker": "Neil Armstrong", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 636, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg"},
+ {"id": "suriname-1975", "tv": 10, "soort": "gebeurtenis", "wat": "de onafhankelijkheid van Suriname", "naam": null, "alt": [], "uitleg": "Op 25 november 1975 werd Suriname onafhankelijk van Nederland.", "maker": "Bert Verhoeff / Anefo", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 640, "h": 425, "pagina": "https://commons.wikimedia.org/wiki/File:Suriname_onafhankelijkheid_op_2511_etc_plechtigheden_in_stadion_van_Paramari,_Bestanddeelnr_928-3015.jpg"}
+];
+
+// ===== Kijkvragen bij onze eigen filmpjes (map film/): één filmpje per tijdvak, met twee à drie vragen per filmpje =====
+// Velden: tv, bestand (film/<naam>.mp4), duur (seconden), vragen: 'vraag|goed|fout|fout|fout|seconde|uitleg'.
+// Alleen eigen filmpjes (gemaakt door Uitlegfilmpjes; geen YouTube of Schooltv: die volgen kinderen).
+const FILMS = [
+ {tv:1,bestand:"gs5-hunebedden.mp4",duur:66,vragen:["Wie bouwden de hunebedden?|De eerste boeren|De Romeinen|Jagers en verzamelaars|Ridders|20|Jagers trokken rond; pas boeren woonden op één plek en bouwden hunebedden.", "Waarvoor gebruikten de mensen een hunebed?|Als graf|Als huis|Als kerk|Als fort|28|Een hunebed was een graf, geen woning."]},
+ {tv:2,bestand:"gs5-romeinen.mp4",duur:61,vragen:["Welke rivier was in Nederland de grens van het Romeinse Rijk?|De Rijn|De Maas|De IJssel|De Amstel|12|Langs de Rijn lag de limes.", "Waarom weten we zoveel over de Romeinen?|Ze schreven veel op|Ze bouwden hunebedden|Ze leven nog steeds|Ze maakten foto's|25|Geschreven bronnen vertellen ons veel over de Romeinen."]},
+ {tv:3,bestand:"gs5-monniken-ridders.mp4",duur:62,vragen:["Waar woonde een monnik?|In een klooster|In een kasteel|In een fort|In een gilde|7|Een kasteel was van een heer; een monnik woonde in een klooster.", "Wat moest een leenman doen in ruil voor land?|Trouw zijn en meevechten|Belasting betalen aan de keizer|Boeken overschrijven|Een stad bouwen|21|Land in ruil voor trouw en meevechten: zo kwamen er ridders."]},
+ {tv:4,bestand:"gs6-steden-staten.mp4",duur:59,vragen:["Wat mocht een stad met stadsrechten bijvoorbeeld zelf doen?|Markt houden en recht spreken|Een koning kiezen|Oorlog voeren met de keizer|Geld drukken voor het hele land|13|Stadsrechten gaven een stad eigen regels, zoals markt houden en recht spreken.", "Waarom bouwden steden muren?|Om zich te beschermen|Om de markt te verbergen|Om het gilde binnen te houden|Om water tegen te houden|7|De stadsmuur beschermde de stad tegen aanvallers."]},
+ {tv:5,bestand:"gs6-ontdekkers-hervormers.mp4",duur:74,vragen:["Wie wilden de kerk veranderen?|Luther en Calvijn|Karel de Grote en de paus|Willem van Oranje en de Spaanse koning|Columbus en Magellaan|24|Luther en Calvijn wilden de kerk hervormen.", "Tegen wie kwamen de Nederlanden in opstand?|De Spaanse koning|De Franse koning|De Romeinse keizer|De Duitse keizer|33|Willem van Oranje leidde de opstand tegen de Spaanse koning."]},
+ {tv:6,bestand:"gs6-gouden-eeuw.mp4",duur:59,vragen:["Waarom werd Nederland in de Gouden Eeuw zo rijk?|Door de handel|Door goud uit eigen mijnen|Door de stoommachine|Door fabrieken|11|De naam Gouden Eeuw komt van de rijkdom door handel, niet van goudmijnen.", "Wat was een schaduwkant van de Gouden Eeuw?|Nederlanders handelden ook in mensen|Er waren geen schepen|Niemand kon lezen|Er was geen handel met Azië|21|Mensen werden tot slaaf gemaakt; dat hoort ook bij deze tijd."]},
+ {tv:7,bestand:"gs7-pruiken-revoluties.mp4",duur:68,vragen:["Wat vonden de denkers van de verlichting?|Dat je je eigen verstand moest gebruiken|Dat de koning altijd gelijk had|Dat iedereen een pruik moest dragen|Dat boeken verboden moesten worden|8|Verlichting: zelf nadenken, niet zomaar alles aannemen.", "In welk jaar begon de Franse Revolutie?|1789|1602|1874|1940|23|1602 is de VOC, 1874 het Kinderwetje, 1940 de Tweede Wereldoorlog."]},
+ {tv:8,bestand:"gs7-fabrieken.mp4",duur:63,vragen:["Wat regelde het Kinderwetje van Van Houten in 1874?|Kinderen onder de 12 mochten niet in fabrieken werken|Alle kinderen moesten naar school|Kinderen mochten alleen 's ochtends werken|Kinderen kregen meer loon|18|De leerplicht kwam later, in 1901; het Kinderwetje ging over fabriekswerk.", "Wat kwam er naast grote fabrieken door de stoommachine?|Treinen|Auto's|Vliegtuigen|Computers|11|Stoom dreef ook de eerste treinen aan; auto's en vliegtuigen kwamen later."]},
+ {tv:9,bestand:"gs8-tweede-wereldoorlog.mp4",duur:68,vragen:["In welk jaar viel Duitsland Nederland binnen?|1940|1945|1914|1939|6|1945 is de bevrijding; 1914 de Eerste Wereldoorlog; 1939 begon de oorlog elders in Europa.", "Wat schreef Anne Frank in haar schuilplaats?|Een dagboek|Een krant|Een wet|Een liedboek|18|Haar dagboek wordt nu over de hele wereld gelezen."]},
+];
+
+// ===== Kijken naar plaatjes (domein Bronnen, sub 'beeld') =====
+// Bij geschiedenis hoort kijken: wie staat op dit schilderij, wat zie je, uit welk tijdvak komt het? De plaatjes staan in
+// BEELDEN (g4-beeld-data.js): alleen publiek domein of CC0, op onze eigen site (map beeld/), met bron en licentie.
+// Op elk niveau komen de plaatjes uit de tijdvakken die de leerling al gehad heeft; die van de eigen focus vaker.
+// De alt-tekst verklapt het antwoord niet: een schermlezer leest "Afbeelding bij de vraag".
+const BEELD_SOORT = {persoon:'Wie zie je op dit schilderij?', plek:'Wat zie je op deze afbeelding?', voorwerp:'Wat zie je op deze afbeelding?', gebeurtenis:'Wat zie je op deze afbeelding?'};
+const beeldFig = b => `<img class="beeldvraag" src="beeld/${b.id}.jpg" width="${b.w}" height="${b.h}" alt="Afbeelding bij de vraag" loading="lazy" decoding="async">`;
+const beeldBron = b => `<span class="zacht klein">Afbeelding: ${b.maker?b.maker+', ':''}${b.bron} (${b.licentie}).</span>`;
+const beeldTot = n => Math.max(tvTot(n),3);   // groep 5 kent vanaf het begin ook Romeinen, monniken en ridders
+const beeldenVoor = n => { const tot=beeldTot(n), f=FOCUS[n]; const l=BEELDEN.filter(b=>b.tv<=tot);
+  return l.concat(l.filter(b=>f.includes(b.tv)), l.filter(b=>f.includes(b.tv))) };   // eigen tijdvakken drie keer zo vaak
+
+for(let n=1;n<=12;n++){
+  if(!BEELDEN.some(b=>b.tv<=beeldTot(n))) continue;
+  MC({id:`R${n}.beeld`,niv:n,dom:'R',sub:'beeld',naam:'Kijken naar plaatjes uit het verleden',open:true,beeld:true,
+    uitleg:'Een schilderij, foto of voorwerp is ook een bron. Kijk goed: wie of wat zie je, welke kleding, gebouwen of spullen? Daaraan herken je uit welk tijdvak het komt.',
+    maak:r=>{ const pool=beeldenVoor(n), b=r.pick(pool);
+      const soortgenoten=BEELDEN.filter(x=>x.id!==b.id&&x.soort===b.soort&&x.tv<=Math.max(beeldTot(n),b.tv+2));
+      const anders=BEELDEN.filter(x=>x.id!==b.id&&x.soort!=='persoon'&&b.soort!=='persoon'&&x.tv<=Math.max(beeldTot(n),b.tv+2));
+      const uitleg=`${b.uitleg} ${beeldBron(b)}`;
+      // jonge leerlingen (niveau 1-2) alleen 'wie of wat'; daarna ook 'uit welk tijdvak'
+      const tijdvakVraag = n>=2 && r.f()<.35;
+      if(tijdvakVraag){ const ander=buren(b.tv,beeldTot(n)).slice(0,5);
+        return {fig:beeldFig(b),vraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?`,goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv),
+          openVraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?${TYP_TV}`,open:TV(b.tv).naam,alt:tvAlt(b.tv),uitleg} }
+      const fout=(b.soort==='persoon'?soortgenoten:soortgenoten.concat(anders)).map(x=>x.wat);
+      const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`${Cap(x.wat)} leefde in tijdvak ${x.tv}, de tijd van ${tvKlein(TV(x.tv))}${x.tv!==b.tv?`, en deze persoon in tijdvak ${b.tv}`:''}. Let op kleding, houding en wat er om de persoon heen staat.`:`${Cap(x.wat)} ziet er anders uit${x.tv!==b.tv?` en hoort bij tijdvak ${x.tv}`:''}. Kijk nog eens goed naar wat je op de afbeelding ziet.`]));
+      return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),fbs,
+        openVraag:b.soort==='persoon'?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
+        open:b.soort==='persoon'?b.naam:null,alt:b.alt||[],uitleg,b} },
+    // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
+    tweeMaak:(r,v)=>{ const b=v.b; if(!b) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
+      const zelfde=BEELDEN.filter(x=>x.id!==b.id&&(b.soort==='persoon')===(x.soort==='persoon')).map(x=>Cap(x.wat));
+      return {intro:`<div class="figuur">${beeldFig(b)}</div>Bekijk de afbeelding en beantwoord twee vragen.`,uitleg:v.uitleg,
+        delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),fout:zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),fout:ander.map(x=>tvNaam(x.nr))}]} },
+    fig:v=>v.fig });
+}
+
+// ===== Kijkvragen bij een filmpje (sub 'film'): ongeveer één op de zes vragen bij slim oefenen =====
+const filmFig = f => `<video class="filmvraag" src="film/${f.bestand}" controls playsinline preload="metadata" width="640" height="360"></video>`;
+const FILMV = FILMS.flatMap(f=>f.vragen.map(x=>{ const d=x.split('|'); return {f,vraag:d[0],goed:d[1],fout:d.slice(2,5),sec:+d[5]||0,uitleg:d[6]||''} }));
+for(let n=1;n<=12;n++){
+  const pool=FILMV.filter(x=>x.f.tv<=tvTot(n)); if(!pool.length) continue;
+  MC({id:`R${n}.film`,niv:n,dom:'R',sub:'film',naam:'Kijken en luisteren: een filmpje over het verleden',oefen:true,film:true,
+    uitleg:'Kijk eerst het hele filmpje. Lees dan de vraag en kijk zo nodig het stukje nog een keer.',
+    maak:r=>{ const f=FILMS.filter(x=>x.tv<=tvTot(n)), foc=f.filter(x=>FOCUS[n].includes(x.tv)); const kies=r.pick(foc.length&&r.f()<.6?foc:f);
+      const q=r.pick(FILMV.filter(x=>x.f===kies));
+      return {fig:filmFig(kies),vraag:`Bekijk het filmpje. ${q.vraag}`,goed:q.goed,fout:q.fout,fb:`Kijk het stukje rond seconde ${q.sec} nog een keer en luister goed.`,uitleg:q.uitleg,_f:kies} },
+    // combinatievraag: twee kijkvragen bij hetzelfde filmpje
+    tweeMaak:(r,v)=>{ const qs=FILMV.filter(x=>x.f===v._f); if(qs.length<2) return null;
+      return {intro:`<div class="figuur">${filmFig(v._f)}</div>Bekijk het filmpje en beantwoord twee vragen.`,uitleg:qs.slice(0,2).map(q=>q.uitleg).join(' '),
+        delen:qs.slice(0,2).map(q=>({vraag:q.vraag,goed:q.goed,fout:q.fout}))} },
+    fig:v=>v.fig });
 }
 
 // ===== Mijn regio: de regiocanons van canonvannederland.nl =====
@@ -54196,17 +54515,22 @@ function menu(){
 }
 function profiel(){
   const p=$('#profiel'); if(!p) return;
-  if(!S||!S.naam){ p.innerHTML=`<a class="vpnavlink" href="https://taalenrekenenopniveau.nl/">Voor ouders</a>${['inloggen','docentLogin','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen</a>`}`; return }
+  if(!S||!S.naam){ p.innerHTML=`<a class="vpnavlink" href="https://op-niveau.nl/">Voor ouders</a>${['inloggen','docentLogin','gezinKoppel'].includes(scherm)?'':`<a class="knop klein vpinlogknop" href="#inloggen" onclick="vpNaarInloggen();return false">Inloggen</a>`}`; return }
   p.innerHTML=`<span id="syncStatus">${syncLabel()}</span><button class="profiel" onclick="go('account')"><span class="avatar">${esc(S.naam.trim()[0]||'?').toUpperCase()}</span><span>${esc(S.naam.split(' ')[0])}${S.niv?' · Niveau '+S.niv:''}</span></button>`;
 }
 function melding(t,ms=3500){ const d=document.createElement('div'); d.className='melding'; d.innerHTML=t; document.body.appendChild(d); setTimeout(()=>d.remove(),ms) }
 const balk=(b,k)=>`<div class="balk"><i style="width:${Math.max(0,Math.min(100,b))}%;${k?`background:${k}`:''}"></i></div>`;
 
 // ---------- account ----------
-function klasSelect(id,gekozen=''){ const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
-  return `<select id="${id}"><option value="" disabled ${gekozen?'':'selected'}>Kies…</option><optgroup label="Basisschool">${GROEPEN.map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
+// Groep 3 en 4 staan wel in de keuzelijst, maar Geschiedenis begint in groep 5: dan leggen we dat uit.
+const TE_JONG = ['groep 3','groep 4'];
+const TE_JONG_TEKST = 'Geschiedenis op Niveau begint in groep 5. Zit je in groep 3 of 4? Oefen dan eerst met Rekenen, Taal en Begrijpend Lezen. Vanaf groep 5 ben je hier welkom!';
+function teJong(k){ if(!TE_JONG.includes(k)) return false; const m=$('#teJong'); if(m){ m.hidden=false; m.textContent=TE_JONG_TEKST } else melding(TE_JONG_TEKST); return true }
+function klasSelect(id,gekozen=''){ if(!gekozen&&globalThis.OPN_GROEP&&KLASSEN.includes('groep '+OPN_GROEP)) gekozen='groep '+OPN_GROEP; const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
+  return `<select id="${id}" onchange="teJong(this.value)"><option value="" disabled ${gekozen?'':'selected'}>Kies…</option><optgroup label="Basisschool">${TE_JONG.concat(GROEPEN).map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
 async function nieuwAccount(){
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
+  if(teJong(klas)) return;
   if(!KLASSEN.includes(klas)){ melding('Kies je groep of klas.'); return }
   if(naam.length<3||!naam.includes(' ')){ melding('Vul je voor- én achternaam in.'); return }
   const inschrijfcode=($('#wCode')&&$('#wCode').value||'').trim();
@@ -54228,7 +54552,7 @@ async function herstelAccount(){
   try{ const j=await api('herstel2',{id,code}); S=Object.assign(nieuweStaat(),migreer(j.staat)); S.id=id; S.code=code; S.klasinst=j.klasinst; bewaar(false); melding('Welkom terug, '+esc(S.naam.split(' ')[0])+'!'); go(S.niv?'home':'instapIntro') }
   catch(e){ melding(esc(e.message)) }
 }
-function kiesKlas(){ const k=$('#kKlas').value; if(!KLASSEN.includes(k)){ melding('Kies je groep of klas.'); return } S.klas=k; S.klasU=Date.now(); bewaar(); go(S.niv?'home':'instapIntro') }
+function kiesKlas(){ const k=$('#kKlas').value; if(teJong(k)) return; if(!KLASSEN.includes(k)){ melding('Kies je groep of klas.'); return } S.klas=k; S.klasU=Date.now(); bewaar(); go(S.niv?'home':'instapIntro') }
 function uitloggen(){ if(!confirm(S&&S.school?'Weet je zeker dat je wilt uitloggen? Met de inlogcode van je kaartje kom je later weer binnen.':S&&S.gezin?'Weet je zeker dat je dit apparaat wilt ontkoppelen? Je voortgang blijft bewaard; met een nieuwe koppelcode van je ouder ga je verder.':'Weet je zeker dat je wilt uitloggen? Schrijf eerst je leerling-ID en herstelcode op.')) return; sync().finally(()=>{ try{localStorage.removeItem(KEY);localStorage.removeItem(KEY+'-reserve');localStorage.removeItem(OUTBOX);localStorage.removeItem(SYNC_KEY)}catch(e){} S=null; go('welkom') }) }
 
 const SCHERMEN = {
@@ -54328,6 +54652,7 @@ fouten(){
 klasKiezen(){
   return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">Nieuw in Geschiedenis op Niveau</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
    <p>Geschiedenis op Niveau loopt van groep 5 tot en met klas 3. Kies je groep of klas. Je voortgang blijft gewoon bewaard.</p>${klasSelect('kKlas',S.klas)}
+   <p id="teJong" class="uitlegblok" role="status" hidden></p>
    <div class="voet"><button class="knop vol" onclick="kiesKlas()">Opslaan</button></div></div></div>`;
 },
 account(){
@@ -54374,7 +54699,7 @@ function quizHtml(){
      : `<button class="knop zekerknop" onclick="indienen(true)" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="knop gokknop" onclick="indienen(false)" title="Ik gok"><b>?</b> Gok</button>`;
   return `<div class="wrap" id="qz"><div class="top"><button class="terug" onclick="stopSessie()">← Stoppen</button><h1>${esc(SES.titel)}</h1>${SES.soort==='instap'?`<span class="chip">Niveau ${it.niv}</span>`:''}${SES.soort==='toets'?`<span class="chip">Vraag ${SES.i+1} van ${SES.n}</span>`:''}</div>${dots}
    <div class="kaart" style="--k:${d.k}"><div class="qkop"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(subVan(it.dom,it.sub).naam)}</span><span class="zacht klein">${esc(label)}${fase?' · '+fase:''}</span><button class="rmknop" onclick="voorlezen()" title="Lees de opgave voor">🔊 Lees voor</button>${tk}</div>
-   <div id="qbody">${modelSteun(it)}${itemHtml(it)}</div>
+   <div id="qbody">${leeropdrachtHtml(it)}${modelSteun(it)}${itemHtml(it)}</div>
    <div id="modelpaneel" class="modelpaneel" hidden></div>
    <div id="qfb"></div>
    <div class="voet" id="qknoppen">${knoppen}</div></div></div><div id="rekenmachine" hidden></div>`;
@@ -54538,6 +54863,11 @@ function kiesV3(j,x){ Q.v3k=Q.v3k||{}; Q.v3k[j]=x; $$(`.segment[data-j="${j}"] b
 // ---------- opstart ----------
 function start(){
   laad();
+  // gratis instaptoets (opnapp.js): een Gast-toestand op dit apparaat mag de gewone site niet overnemen
+  try { const metTest=/[?&]test=1/.test(location.search);
+    if(S&&S.opnTest&&!metTest){ OPN_TEST=false; try{ sessionStorage.removeItem('opn-test') }catch(e){} S=null; return go(location.hash==='#inloggen'?'inloggen':'welkom') }   // Uitleg: de voorpagina
+    if(S&&S.opnTest&&metTest&&!S.niv){ S=null; try{ localStorage.removeItem(KEY); localStorage.removeItem(KEY+'-reserve') }catch(e){} }   // opnieuw: weer groep of klas kiezen
+  }catch(e){}
   hulpstandToepassen();
   if(location.hash==='#docent') return go('docentLogin');
   if(gezinOpstart()) return;
@@ -54593,10 +54923,18 @@ const GEZIN_KOPPEL = (()=>{ try{
   const m=GEZIN_IOS_SAFARI?null:document.cookie.match(/(?:^|;\s*)opn-koppel=([A-Z0-9-]{8,12})/);
   return m?GEZIN_SCHOON(m[1]):'';
 }catch(e){ return '' } })();
+// Koppelen in één keer: het startscherm op op-niveau.nl geeft de apparaatsleutel van dit vak mee in het #-deel (#opnk=id.sleutel).
+// Is dit apparaat nog niet gekoppeld, dan haalt het vak daarmee naam, groep en voortgang op. De sleutel verloopt niet.
+let GEZIN_SLEUTEL = (()=>{ try{
+  const m=/[#&]opnk=([0-9a-fA-F-]{8,40})\.([A-Za-z0-9_-]{16,100})/.exec(decodeURIComponent(location.hash||''));
+  if(!m) return null;
+  try{ history.replaceState(null,'',location.pathname+location.search) }catch(e){}
+  return {i:m[1],t:m[2]};
+}catch(e){ return null } })();
 function gezinKoekjeWeg(){ try{ document.cookie='opn-koppel=;max-age=0;path=/;SameSite=Lax;Secure' }catch(e){} }
 // opstart met een koppelcode (uit de link of het cookie): al gekoppeld → negeren; anders koppelen (op de iPad in Safari eerst naar het beginscherm)
 function gezinOpstart(){
-  if(!GEZIN_KOPPEL||!GEZIN.url) return false;
+  if(!(GEZIN_KOPPEL||GEZIN_SLEUTEL)||!GEZIN.url) return false;
   if(S&&S.gezin&&S.id&&!gezinIsOntkoppeld()){ gezinKoekjeWeg(); if(opnNaKoppelen()) return true; try{ if(location.search) history.replaceState(null,'',location.pathname) }catch(e){} return false }
   go('gezinKoppel');
   if(!gezinEerstBeginscherm()) setTimeout(()=>{ if(scherm==='gezinKoppel'&&$('#gzCode')) gezinStart() },60);
@@ -54613,7 +54951,7 @@ function gezinStand(t){ if(!S||!S.gezin||!t) return; const was=gezinToegang(); S
   if(was&&!gezinToegang()&&scherm!=='quiz') go('gezinGesloten'); else if(!was&&gezinToegang()&&scherm==='gezinGesloten') go(S.niv?'home':'instapIntro') }
 // iPad/iPhone in de browser: de app op het beginscherm heeft een eigen geheugen, los van Safari.
 // Daarom eerst op het beginscherm zetten en dan in die app koppelen, anders moet het twee keer.
-function gezinEerstBeginscherm(){ try{ const a=apparaat(); return (a==='ios'||a==='ios-ander')&&!alsApp() }catch(e){ return false } }
+function gezinEerstBeginscherm(){ if((typeof OPN_TERUG!=='undefined'&&OPN_TERUG)||(typeof OPN_SCHIL!=='undefined'&&OPN_SCHIL)) return false; try{ const a=apparaat(); return (a==='ios'||a==='ios-ander')&&!alsApp() }catch(e){ return false } }
 function gezinBeginschermUitleg(){
   return `<div class="kaart" id="gzIos" style="border:2px solid var(--knop)"><h3 style="margin-top:0">📲 Zet ${esc(INST_APP)} op je beginscherm</h3>
    <ol class="inststappen"><li>Tik op de deelknop ${INST_DEEL} en kies <b>Zet op beginscherm</b> ${INST_PLUS}, daarna <b>Voeg toe</b>.</li>
@@ -54621,11 +54959,11 @@ function gezinBeginschermUitleg(){
    ${GEZIN_KOPPEL?`<p class="klein zacht">Vraagt de app toch om een code? Typ dan <b style="letter-spacing:1px">${esc(GEZIN_KOPPEL)}</b>. De code werkt 7 dagen, één keer.</p>`:''}</div>`;
 }
 async function gezinStart(){
-  const code=$('#gzCode').value.trim();
-  if(code.replace(/[^A-Za-z0-9]/g,'').length!==8){ melding('Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'); return }
+  const sl=GEZIN_SLEUTEL, code=sl?'':$('#gzCode').value.trim();
+  if(!sl&&code.replace(/[^A-Za-z0-9]/g,'').length!==8){ melding('Een koppelcode heeft 8 tekens, bijvoorbeeld ABCD-EFGH.'); return }
   if(S&&S.id&&!S.gezin&&!S.demo&&!confirm('Op dit apparaat staat al een account van '+S.naam+'. Dat wordt vervangen door het account van je ouder. Doorgaan?')) return;
   const btn=$('#gzStart'); btn.disabled=true; btn.textContent='Bezig…';
-  try{ const url=gezinUrl(), j=await api('koppel',{code},url);
+  try{ const url=gezinUrl(), j=await api('koppel',sl?{id:sl.i,token:sl.t}:{code},url);
     S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
     Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
     try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
@@ -54633,14 +54971,14 @@ async function gezinStart(){
     bewaar(false); hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}
     if(opnNaKoppelen()) return;
     melding((j.staat?'Welkom terug, ':'Welkom, ')+esc(j.naam)+'!'); go(S.niv?'home':'instapIntro'); planSync(1500,true);
-  }catch(e){ btn.disabled=false; btn.textContent='Koppelen'; if(navigator.onLine!==false) gezinKoekjeWeg(); melding(esc(e.message),6000) }
+  }catch(e){ GEZIN_SLEUTEL=null; btn.disabled=false; btn.textContent='Koppelen'; if(navigator.onLine!==false) gezinKoekjeWeg(); melding(esc(e.message),6000) }
 }
 Object.assign(SCHERMEN,{
 gezinKoppel(){
   return `<div class="wrap" style="max-width:600px"><div class="kaart">
    <span class="eyebrow" style="color:var(--knop)">Thuis met ouderaccount</span><h2 style="margin-top:6px">Koppel dit apparaat</h2>
    ${gezinEerstBeginscherm()?gezinBeginschermUitleg():''}
-   <p>${gezinEerstBeginscherm()?'Liever gewoon hier in de browser oefenen? Dat kan ook: koppel dan hieronder.':GEZIN_KOPPEL?'Even geduld, we koppelen dit apparaat…':'Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.'}</p>
+   <p>${gezinEerstBeginscherm()?'Liever gewoon hier in de browser oefenen? Dat kan ook: koppel dan hieronder.':(GEZIN_KOPPEL||GEZIN_SLEUTEL)?'Even geduld, we koppelen dit apparaat…':'Je ouder of verzorger maakt op op-niveau.nl een koppelcode voor jou. Vul die hier in.'}</p>
    <label class="label">Koppelcode</label><input type="text" id="gzCode" data-code="2" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABCD-EFGH" maxlength="30" style="font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase" onkeydown="if(event.key==='Enter')gezinStart()" value="${esc(GEZIN_KOPPEL)}">
    <div class="voet"><button class="knop vol${gezinEerstBeginscherm()?' zacht':''}" id="gzStart" onclick="gezinStart()">${gezinEerstBeginscherm()?'Toch hier in de browser koppelen':'Koppelen'}</button></div>
    <p class="klein zacht">Nog geen code? Je ouder maakt die op ${OPN_APP?'op-niveau.nl':`<a href="${esc(GEZIN.portaal)}" target="_blank" rel="noopener">op-niveau.nl</a>`}. Een code werkt één keer en 7 dagen lang.</p></div>
@@ -55220,7 +55558,7 @@ const _volgendeItem=volgendeItem;
 volgendeItem=function(){ if(SES&&SES.soort==='toets'&&SES.i>=SES.n) return eindeToets(); return _volgendeItem() };
 
 // ===== Tijdflits: ronde van 2 minuten (eeuwen, jaartallen, tijdvakken, feit of mening: snel en foutloos) =====
-// Wie eeuwen en tijdvakken vlot herkent, heeft een stevig kader om nieuwe kennis aan op te hangen.
+// Wie eeuwen en tijdvakken vlot herkent, heeft een stevig kader waarmee je nieuwe kennis beter onthoudt.
 // De flits gebruikt korte leerdoelen (vlag flits:true) van het eigen niveau en de twee niveaus eronder.
 const FIT_TIJD = 120;
 let FIT=null;
@@ -55660,6 +55998,8 @@ const THUISTIP = {
   inhoud:['Bekijk samen een oude foto of brief: wat zie je precies, voordat je gaat uitleggen?','Vraag bij een bron: wat staat er letterlijk, en wat denk je erbij?'],
   maker:['Vraag bij een reclame of filmpje: wie heeft dit gemaakt en wat wil die maker dat jij denkt?','Vergelijk een foto van vroeger met een schilderij: wie maakte het en waarom?'],
   betrouwbaar:['Vergelijk samen twee berichten over hetzelfde nieuws. Waar zijn ze het over eens?','Vraag: was de maker erbij, en had die een reden om te overdrijven?'],
+  beeld:['Bekijk samen een oud schilderij of een oude foto (in een museum, boek of op internet). Vraag: wat zie je, en uit welke tijd komt het?','Laat uw kind uitleggen waaraan het de tijd herkent: kleding, gebouwen, vervoer of spullen.'],
+  film:['Kijk samen een kort filmpje over het verleden en vraag daarna: wat is je het meest bijgebleven?','Laat uw kind in eigen woorden vertellen wat er in het filmpje gebeurde, in de goede volgorde.'],
   oorzaak:['Vraag bij een gebeurtenis in het nieuws: waardoor kwam dit, en wat zijn de gevolgen?','Zoek samen meer dan één oorzaak: bijna niets in de geschiedenis heeft maar één reden.'],
   verandering:['Vergelijk samen jullie straat of woonplaats met een oude foto: wat is veranderd, wat is gebleven?','Praat over iets wat al heel lang hetzelfde is, zoals een feestdag of een gebouw.'],
   nu:['Zoek samen straatnamen in jullie buurt die naar het verleden verwijzen.','Vraag bij een feestdag of monument: waar komt dit vandaan?'],
@@ -55683,6 +56023,8 @@ const NIET_DOEN = {
   inhoud:'Vertel niet meteen wat de bron betekent; laat eerst goed kijken.',
   maker:'Neem een bron niet zomaar aan als waarheid; vraag altijd wie de maker was.',
   betrouwbaar:'Zeg niet dat een bron "fout" is; vraag of hij betrouwbaar en bruikbaar is voor deze vraag.',
+  beeld:'Noem het antwoord niet meteen; vraag eerst wat uw kind zelf op het plaatje ziet.',
+  film:'Zet het filmpje niet stil om het antwoord voor te zeggen; laat uw kind het stukje zelf nog eens kijken.',
   oorzaak:'Verwar niet "eerder gebeurd" met "de oorzaak"; vraag of het echt iets veroorzaakte.',
   verandering:'Kijk niet alleen naar wat veranderde; wat hetzelfde bleef is ook belangrijk.',
   nu:'Leg niet alles zelf uit; laat uw kind eerst bedenken waarom iets er nog is.',
@@ -56294,8 +56636,8 @@ function regioKaart(){
 const VP = {
   app: 'Geschiedenis op Niveau', ander: 'Taal op Niveau', anderUrl: 'https://taal-op-niveau.nl/',
   anderTekst: 'Lezen, woordenschat, spelling en grammatica. Dezelfde aanpak: op het eigen niveau, met uitleg bij elke fout.',
-  basis: 'https://taalenrekenenopniveau.nl/',
-  kop: 'Geschiedenis die blijft hangen',
+  basis: 'https://op-niveau.nl/',
+  kop: 'Geschiedenis die je onthoudt',
   intro: 'Geschiedenis op Niveau is een online oefenprogramma voor groep 5 tot en met klas 3. Leerlingen leren de tien tijdvakken, de vijftig vensters van de Canon van Nederland en historisch denken, precies op hun eigen niveau, met uitleg bij elke fout. Hun tijdlijn loopt zichtbaar vol.',
   usp: ['Op jouw niveau', 'Alle 50 canonvensters', 'Een tijdlijn die volloopt'],
   domeinen: 'Tijd · Tijdvakken · Canon · Begrippen · Bronnen · Verbanden',
@@ -56316,6 +56658,20 @@ const VP = {
   startKop: 'Al een account?',
   scholen: 'Scholen kunnen Geschiedenis op Niveau naast hun methode gebruiken. De leerkracht ziet in een dashboard hoe de groep ervoor staat en welke tijdvakken nog wankel zijn. Een proefperiode is gratis. Neem contact op voor de mogelijkheden.'
 };
+// Alle tien vakken (zelfde lijst in alle vakken, beheer via Platform)
+const VP_VAKKEN = [
+  ['rekenen', 'Rekenen op Niveau', 'Groep 3 tot en met 6 vwo', 'Getallen, verhoudingen, meten en meetkunde, verbanden.', 'https://rekenenopniveau.nl/'],
+  ['taal', 'Taal op Niveau', 'Groep 3 tot en met 6 vwo', 'Lezen, woordenschat, spelling en grammatica, met voorleesknop.', 'https://taal-op-niveau.nl/'],
+  ['topo', 'Topo op Niveau', 'Groep 4 tot en met de brugklas', 'Nederland, Europa en de wereld op een echte kaart.', 'https://topoopniveau.nl/'],
+  ['engels', 'Engels op Niveau', 'Groep 3 tot en met 6 vwo', 'Woorden, grammatica, lezen en luisteren, met een Britse voorleesstem.', 'https://engelsopniveau.nl/'],
+  ['lezen', 'Begrijpend Lezen op Niveau', 'Groep 3 tot en met 6 vwo', 'Teksten begrijpen met vaste leesstrategieën, stap voor stap.', 'https://op-niveau.nl/begrijpend-lezen/uitleg/'],
+  ['natuur', 'Natuur & Techniek op Niveau', 'Groep 3 tot en met klas 3', 'Planten, dieren, het lichaam, techniek en proefjes om zelf te doen.', 'https://natuurentechniekopniveau.nl/'],
+  ['burgerschap', 'Burgerschap op Niveau', 'Groep 3 tot en met 6 vwo', 'Samenleven, democratie, rechten en mediawijsheid.', 'https://burgerschapopniveau.nl/'],
+  ['geschiedenis', 'Geschiedenis op Niveau', 'Groep 5 tot en met klas 3', 'De tien tijdvakken en de canon, met tijdlijnen en bronnen.', 'https://geschiedenisopniveau.nl/'],
+  ['verkeer', 'Verkeer op Niveau', 'Groep 3 tot en met klas 4', 'Borden, voorrang en veilig fietsen, tot verkeersexamen en brommertheorie.', 'https://verkeeropniveau.nl/'],
+  ['typen', 'Typen op Niveau', 'Groep 5 tot volwassen', 'Blind typen met tien vingers, tot het typdiploma.', 'https://typenopniveau.nl/']
+];
+
 
 const vpSchool = () => typeof SCHOOL !== 'undefined' && !!SCHOOL;
 const vpNaarInloggen = () => { try { if (location.hash !== '#inloggen') history.pushState(null, '', '#inloggen') } catch (e) {} go('inloggen') };
@@ -56341,6 +56697,7 @@ SCHERMEN.welkom = function () {
     <span class="eyebrow vpey">Wat is ${esc(VP.app)}?</span>
     <h2>Eén leerlijn zonder klasgrenzen</h2>
     <p class="vplead">Niet het niveau van de klas telt, maar dat van de leerling. Wie verder is, gaat door. Wie iets nog lastig vindt, krijgt extra oefening en uitleg. Het werkt in de browser op Chromebook, iPad, laptop en telefoon.</p>
+    <p><a href="uitleg/">Zo werkt Geschiedenis op Niveau, met schermafbeeldingen</a></p>
     <div class="vpkenmerken">${VP.kenmerken.map(([i, t, x]) => `<div class="kaart vpkenmerk"><span class="vpicoon" aria-hidden="true">${i}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div>
    </div></section>
    <section class="vpblok vpgrijs"><div class="vpin">
@@ -56369,7 +56726,9 @@ SCHERMEN.welkom = function () {
      <li>Van een leerling bewaren we zo weinig mogelijk: geen foto's, geen adres, geen geboortedatum.</li>
      ${VP.privacy ? `<li>${esc(VP.privacy)}</li>` : ''}</ul></div>
     <div class="kaart vpstart"><div><h3>${esc(VP.startKop)}</h3><p class="zacht">Log in en ga verder waar je gebleven was.</p></div><button class="knop" onclick="vpNaarInloggen()">Inloggen</button></div>
-    <div class="kaart zusje vpzus"><div style="flex:1;min-width:220px"><span class="eyebrow vpey">Ook op niveau oefenen</span><h3 style="margin:6px 0 4px">${esc(VP.ander)}</h3><p class="zacht" style="margin:0">${esc(VP.anderTekst)}</p></div><a class="knop zacht" href="${VP.anderUrl}" rel="noopener">Naar ${esc(VP.ander)} →</a></div>
+    <span class="eyebrow vpey">Ook Op Niveau</span>
+    <h2>Combineer met een andere app</h2>
+    <div class="vpzussen">${VP_VAKKEN.filter(v => v[0] !== 'geschiedenis').map(([k, n, g, x, u]) => `<a class="kaart vpzuskaart" data-vak="${k}" href="${u}"><span class="eyebrow">${esc(g)}</span><h3>${esc(n)}</h3><p>${esc(x)}</p><b>Meer over ${esc(n.replace(' op Niveau', ''))} →</b></a>`).join('')}</div>
     ${installLink()}
    </div></section></main>${VOET()}`;
 };

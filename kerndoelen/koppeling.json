@@ -1,0 +1,2160 @@
+{
+ "versie": "2026-12-12",
+ "vak": "geschiedenis",
+ "status": "concept",
+ "bron": [
+  "https://www.eerstekamer.nl/nonav/overig/20251121/kerndoelen_en_toelichting_mens_en_2/document"
+ ],
+ "toelichting": "Conceptkerndoelen mens en maatschappij (SLO, 2025): po-kerndoel 27, onderbouw-vo-kerndoel 26. Niveau 1-6 = po, 7-12 = onderbouw vo (voor 10-12 dichtstbijzijnde). Nog niet wettelijk vastgesteld; nummers kunnen wijzigen. Geschiedenis heeft geen referentieniveaus.",
+ "codes": {
+  "MM-PO-27A": "Mens en maatschappij po 27A: historische ontwikkelingen beschrijven (gebeurtenissen, personen, voorwerpen)",
+  "MM-PO-27B": "Mens en maatschappij po 27B: redeneren met tijdsaanduidingen en bronnen (tijdlijn, tijdsduur, maker, perspectief)",
+  "MM-PO-27C": "Mens en maatschappij po 27C: verbanden verleden en heden, betekenis van erfgoed en herdenken",
+  "MM-VO-26A": "Mens en maatschappij onderbouw vo 26A: historische ontwikkelingen beschrijven, prehistorie tot moderne tijd",
+  "MM-VO-26B": "Mens en maatschappij onderbouw vo 26B: redeneren met tijdsaanduidingen, tijdlijnen, kaarten en bronnen",
+  "MM-VO-26C": "Mens en maatschappij onderbouw vo 26C: verbanden verleden en heden, erfgoed, wat bewaard en herdacht wordt"
+ },
+ "leerdoelen": {
+  "T1.eeuw": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T1.jaren": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T1.orden": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T1.begrip": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T2.eeuw": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T2.jaren": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T2.orden": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T2.tijdvakjaar": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T2.begrip": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T3.eeuw": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T3.jaren": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T3.orden": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T3.tijdvakjaar": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T3.begrip": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T3.reken": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T4.eeuw": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T4.jaren": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T4.orden": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T4.tijdvakjaar": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T4.begrip": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T4.reken": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T4.vchr": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T5.eeuw": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T5.jaren": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T5.orden": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T5.tijdvakjaar": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T5.begrip": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T5.periode": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T5.reken": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T5.leeftijd": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T5.vchr": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T6.eeuw": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T6.jaren": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T6.orden": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T6.tijdvakjaar": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T6.periode": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T6.reken": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T6.leeftijd": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T6.vchr": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "T7.eeuw": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T7.jaren": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T7.orden": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T7.tijdvakjaar": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T7.periode": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T7.reken": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T7.leeftijd": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T7.vchr": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T8.eeuw": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T8.jaren": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T8.orden": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T8.tijdvakjaar": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T8.periode": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T8.reken": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T8.leeftijd": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T8.vchr": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T9.eeuw": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T9.jaren": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T9.orden": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T9.tijdvakjaar": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T9.periode": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T9.reken": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T9.leeftijd": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T9.vchr": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T10.eeuw": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T10.jaren": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T10.orden": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T10.tijdvakjaar": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T10.periode": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T10.reken": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T10.leeftijd": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T10.vchr": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T11.eeuw": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T11.jaren": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T11.orden": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T11.tijdvakjaar": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T11.periode": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T11.reken": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T11.leeftijd": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T11.vchr": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T12.eeuw": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T12.jaren": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T12.orden": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T12.tijdvakjaar": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T12.periode": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T12.reken": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T12.leeftijd": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "T12.vchr": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "P1.tv1": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P1.overzicht": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P2.tv2": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P2.tv3": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P2.tv1": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P2.overzicht": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P3.tv4": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P3.tv2": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P3.tv3": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P4.tv5": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P4.tv4": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P5.tv6": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P5.tv5": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P6.tv7": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P6.tv8": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P6.tv6": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "P7.tv9": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P7.tv7": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P7.tv8": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P8.tv1": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P8.tv2": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P8.tv3": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P8.tv4": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P8.tv5": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P8.tv6": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P8.tv7": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P8.tv8": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P8.tv9": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P8.tv10": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P9.tv1": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P9.tv2": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P9.tv3": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P9.tv4": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P10.tv5": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P10.tv6": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P10.tv7": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P11.tv8": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P11.tv9": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P11.tv10": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P12.tv1": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P12.tv2": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P12.tv3": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P12.tv4": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P12.tv5": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P12.tv6": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P12.tv7": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P12.tv8": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P12.tv9": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "P12.tv10": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "C.1": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.2": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.3": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.4": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.5": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.6": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.7": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.8": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.9": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.10": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.11": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.12": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.13": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.14": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.15": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.16": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.17": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.18": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.19": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.20": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.21": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.22": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.23": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.24": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.25": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.26": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.27": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.28": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.29": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.30": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.31": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.32": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.33": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.34": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C.35": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.36": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.37": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.38": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.39": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.40": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.41": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.42": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.43": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.44": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.45": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.46": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.47": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.48": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.49": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C.50": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C1.canon": {
+   "kd": [
+    "MM-PO-27A",
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "C9.tv1": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C9.tv2": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C9.tv3": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C9.tv4": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C10.tv5": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C10.tv6": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C10.tv7": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C11.tv8": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C11.tv9": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C11.tv10": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C12.tv1": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C12.tv2": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C12.tv3": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C12.tv4": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C12.tv5": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C12.tv6": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C12.tv7": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C12.tv8": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C12.tv9": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "C12.tv10": {
+   "kd": [
+    "MM-VO-26A",
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "B1.tv1": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B2.tv2": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B2.tv3": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B2.tv1": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B3.tv4": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B3.tv2": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B3.tv3": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B4.tv5": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B4.tv4": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B5.tv6": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B5.tv5": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B6.tv7": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B6.tv8": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B6.tv6": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "B7.tv9": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B7.tv7": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B7.tv8": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B8.tv10": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B8.tv1": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B8.tv2": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B8.tv3": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B8.tv4": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B8.tv5": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B8.tv6": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B8.tv7": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B8.tv8": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B8.tv9": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B9.tv1": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B9.tv2": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B9.tv3": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B9.tv4": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B10.tv5": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B10.tv6": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B10.tv7": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B11.tv8": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B11.tv9": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B11.tv10": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B12.tv1": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B12.tv2": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B12.tv3": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B12.tv4": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B12.tv5": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B12.tv6": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B12.tv7": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B12.tv8": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B12.tv9": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "B12.tv10": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "R1.inhoud": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R1.soort": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R1.feit": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R2.inhoud": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R2.soort": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R2.maker": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R2.feit": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R3.inhoud": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R3.soort": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R3.maker": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R3.feit": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R4.inhoud": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R4.soort": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R4.maker": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R4.feit": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R5.inhoud": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R5.soort": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R5.maker": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R5.feit": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R5.betrouwbaar": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R6.inhoud": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R6.soort": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R6.maker": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R6.feit": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R6.betrouwbaar": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R7.inhoud": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R7.soort": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R7.maker": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R7.feit": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R7.betrouwbaar": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R8.inhoud": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R8.soort": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R8.maker": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R8.feit": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R8.betrouwbaar": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R9.inhoud": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R9.soort": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R9.maker": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R9.feit": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R9.betrouwbaar": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R10.inhoud": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R10.soort": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R10.maker": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R10.feit": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R10.betrouwbaar": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R11.inhoud": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R11.soort": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R11.maker": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R11.feit": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R11.betrouwbaar": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R12.inhoud": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R12.soort": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R12.maker": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R12.feit": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R12.betrouwbaar": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "V1.oorzaak": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "V1.verandering": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "V1.heden": {
+   "kd": [
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "V2.oorzaak": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "V2.verandering": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "V2.heden": {
+   "kd": [
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "V3.oorzaak": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "V3.verandering": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "V3.heden": {
+   "kd": [
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "V4.oorzaak": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "V4.verandering": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "V4.heden": {
+   "kd": [
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "V5.oorzaak": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "V5.verandering": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "V5.heden": {
+   "kd": [
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "V6.oorzaak": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "V6.verandering": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "V6.heden": {
+   "kd": [
+    "MM-PO-27C"
+   ],
+   "ref": ""
+  },
+  "V7.oorzaak": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "V7.verandering": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "V7.heden": {
+   "kd": [
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "V8.oorzaak": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "V8.verandering": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "V8.heden": {
+   "kd": [
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "V9.oorzaak": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "V9.verandering": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "V9.heden": {
+   "kd": [
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "V10.oorzaak": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "V10.verandering": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "V10.heden": {
+   "kd": [
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "V11.oorzaak": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "V11.verandering": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "V11.heden": {
+   "kd": [
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "V12.oorzaak": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "V12.verandering": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "V12.heden": {
+   "kd": [
+    "MM-VO-26C"
+   ],
+   "ref": ""
+  }
+ }
+}
