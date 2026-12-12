@@ -172,7 +172,6 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 .brontab th{font-size:.85em;color:#666;font-weight:600;background:#faf9f7}
 .bronvoet{font-size:.88em;color:#555}
 .bronvoet .actie{background:#F08A09;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700}
-@media (prefers-color-scheme:dark){.bron{background:transparent}}
 /* Taalflits */
 .fitbalk{height:8px;background:#e9e6e0;border-radius:6px;overflow:hidden;margin:6px 0 18px}
 .fitbalk i{display:block;height:100%;background:#F08A09;width:100%;transition:width .25s linear}
