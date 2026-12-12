@@ -6,6 +6,7 @@
 const OPN_APP = /OpNiveauApp/.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
 const OPN_START = 'https://op-niveau.nl/app/?winkel=1';
 const OPN_SCHIL = OPN_APP || (() => { try {
+  if (/[?&]schil=0/.test(location.search)) { ['opn-schil', 'opn-test', 'opn-terug', 'opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); return false; }   // ?schil=0: gewone site (bv. 'Meer over' na de instaptoets)
   if (/[?&]schil=1/.test(location.search)) sessionStorage.setItem('opn-schil', '1');
   return sessionStorage.getItem('opn-schil') === '1';
 } catch (e) { return false; } })();

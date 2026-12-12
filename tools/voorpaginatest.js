@@ -14,7 +14,7 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   ok(await p.locator('.vpladder li').count()===12,'twaalf niveaus in beeld');
   const imgs=await p.evaluate(async()=>{ const r=[]; for(const i of document.querySelectorAll('.vpschermen img')) r.push((await fetch(i.src,{method:'HEAD'})).ok); return r });
   ok(imgs.length===4&&imgs.every(Boolean),'vier schermafbeeldingen aanwezig');
-  ok(await p.locator('.vp a[href*="taalenrekenenopniveau.nl"]').count()>=2,'ouders gaan voor prijzen en aanmelden naar taalenrekenenopniveau.nl');
+  ok(await p.locator('.vp a[href*="op-niveau.nl"]').count()>=2,'ouders gaan voor prijzen en aanmelden naar op-niveau.nl');
   ok(!/€/.test(t),'geen prijzen op de voorpagina');
   ok(await p.locator('.topnav .vpinlogknop').isVisible(),'knop Inloggen rechtsboven');
   await p.click('.topnav .vpinlogknop'); await p.waitForTimeout(300);
