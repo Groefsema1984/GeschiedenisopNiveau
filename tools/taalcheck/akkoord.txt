@@ -4407,6 +4407,7 @@ MORFOLOGIK_RULE_NL_NL | olla | "Hebban olla vogala nestas hagunnan hinase hic en
 MORFOLOGIK_RULE_NL_NL | olla | Bij Hebban olla vogala horen de jaartallen ca. 1100.
 MORFOLOGIK_RULE_NL_NL | olla | Canonvenster 6: Hebban olla vogala
 MORFOLOGIK_RULE_NL_NL | olla | Dat is Hebban olla vogala (ca. 1100).
+MORFOLOGIK_RULE_NL_NL | olla | Dat past niet bij Hebban olla vogala: een van de oudste geschreven zinnen in het Nederlands (ca. 1100).
 MORFOLOGIK_RULE_NL_NL | olla | Drie zinnen over Hebban olla vogala. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala"
 MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" in 1100. De Opstand tegen de Spaanse koning begint in 1568. Hoeveel jaar zit daartussen?
@@ -4651,6 +4652,7 @@ MORFOLOGIK_RULE_NL_NL | vogala | "Hebban olla vogala nestas hagunnan hinase hic 
 MORFOLOGIK_RULE_NL_NL | vogala | Bij Hebban olla vogala horen de jaartallen ca. 1100.
 MORFOLOGIK_RULE_NL_NL | vogala | Canonvenster 6: Hebban olla vogala
 MORFOLOGIK_RULE_NL_NL | vogala | Dat is Hebban olla vogala (ca. 1100).
+MORFOLOGIK_RULE_NL_NL | vogala | Dat past niet bij Hebban olla vogala: een van de oudste geschreven zinnen in het Nederlands (ca. 1100).
 MORFOLOGIK_RULE_NL_NL | vogala | Drie zinnen over Hebban olla vogala. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala"
 MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala" in 1100. De Opstand tegen de Spaanse koning begint in 1568. Hoeveel jaar zit daartussen?
@@ -4768,6 +4770,7 @@ NL_CHECKCASE_GEMEENTE | Gemeente | Drie zinnen over het venster Gemeente Ede. E�
 NL_CHECKCASE_GEMEENTE | Gemeente | Drie zinnen over het venster Gemeente Moerdijk. Eén zin klopt niet.
 NL_CHECKCASE_GEMEENTE | Gemeente | Drie zinnen over het venster Gemeente in de groei. Eén zin klopt niet.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Canon van Rotterdam: Vluchten voor de grote oorlog
+NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Dat past niet bij de Eerste Wereldoorlog: een grote oorlog in Europa waarin Nederland neutraal bleef (1914 – 1918).
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Drie zinnen over het venster Vluchten voor de grote oorlog. Eén zin klopt niet.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef.
