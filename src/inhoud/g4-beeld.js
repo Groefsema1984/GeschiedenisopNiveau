@@ -45,6 +45,6 @@ for(let n=1;n<=12;n++){
     uitleg:'Kijk eerst het hele filmpje. Lees dan de vraag en kijk zo nodig het stukje nog een keer.',
     maak:r=>{ const f=FILMS.filter(x=>x.tv<=tvTot(n)), foc=f.filter(x=>FOCUS[n].includes(x.tv)); const kies=r.pick(foc.length&&r.f()<.6?foc:f);
       const q=r.pick(FILMV.filter(x=>x.f===kies));
-      return {fig:filmFig(kies),vraag:`Bekijk het filmpje. ${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:`${q.uitleg} <span class="zacht klein">Je ziet het rond seconde ${q.sec} in het filmpje.</span>`} },
+      return {fig:filmFig(kies),vraag:`Bekijk het filmpje. ${q.vraag}`,goed:q.goed,fout:q.fout,fb:`Kijk het stukje rond seconde ${q.sec} nog een keer en luister goed.`,uitleg:q.uitleg} },
     fig:v=>v.fig });
 }

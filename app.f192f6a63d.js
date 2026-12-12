@@ -197,7 +197,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '2be2a52150';
+const BOUW = 'f192f6a63d';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -958,7 +958,8 @@ function volgende(ctx){
   // 2b. plaatjesregel (geschiedenis): bij slim oefenen is minstens één op de drie vragen een vraag met een afbeelding
   if(ctx.modus==='slim'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen'){ const f=SES.figs||[];
     const film=LD['R'+niv+'.film'], vs=SES.films||[];   // en ongeveer één op de zes een kijkvraag bij een eigen filmpje
-    if(film&&vs.length>=5&&!vs.slice(-5).some(Boolean)) return itemVoor(film.id);
+    const mc2=(SES.vormen||[]).length>=2&&SES.vormen.slice(-2).every(v=>v==='mc');   // een filmvraag is meerkeuze: nooit als derde meerkeuze op rij
+    if(film&&!mc2&&vs.length>=5&&!vs.slice(-5).some(Boolean)) return itemVoor(film.id);
     if(f.length>=2&&!f.slice(-2).some(Boolean)){ const b=LD['R'+niv+'.beeld']; if(b) return itemVoor(b.id) } }
   // 3. domein kiezen (slim: zwakste domein krijgt voorrang) en daarbinnen het zwakste leerdoel
   let doms=ctx.dom?[ctx.dom]:DOMEINEN.map(d=>d.id);
@@ -1920,8 +1921,18 @@ const BEELDEN = [
 
 // ===== Kijkvragen bij onze eigen filmpjes (map film/): één filmpje per tijdvak, met twee à drie vragen per filmpje =====
 // Velden: tv, bestand (film/<naam>.mp4), duur (seconden), vragen: 'vraag|goed|fout|fout|fout|seconde|uitleg'.
-// Alleen eigen filmpjes (geen YouTube of Schooltv: die volgen kinderen). Leeg = nog geen filmpjes: dan geen kijkvragen.
-const FILMS = [];
+// Alleen eigen filmpjes (gemaakt door Uitlegfilmpjes; geen YouTube of Schooltv: die volgen kinderen).
+const FILMS = [
+ {tv:1,bestand:"gs5-hunebedden.mp4",duur:66,vragen:["Wie bouwden de hunebedden?|De eerste boeren|De Romeinen|Jagers en verzamelaars|Ridders|20|Jagers trokken rond; pas boeren woonden op één plek en bouwden hunebedden.", "Waarvoor gebruikten de mensen een hunebed?|Als graf|Als huis|Als kerk|Als fort|28|Een hunebed was een graf, geen woning."]},
+ {tv:2,bestand:"gs5-romeinen.mp4",duur:61,vragen:["Welke rivier was in Nederland de grens van het Romeinse Rijk?|De Rijn|De Maas|De IJssel|De Amstel|12|Langs de Rijn lag de limes.", "Waarom weten we zoveel over de Romeinen?|Ze schreven veel op|Ze bouwden hunebedden|Ze leven nog steeds|Ze maakten foto's|25|Geschreven bronnen vertellen ons veel over de Romeinen."]},
+ {tv:3,bestand:"gs5-monniken-ridders.mp4",duur:62,vragen:["Waar woonde een monnik?|In een klooster|In een kasteel|In een fort|In een gilde|7|Een kasteel was van een heer; een monnik woonde in een klooster.", "Wat moest een leenman doen in ruil voor land?|Trouw zijn en meevechten|Belasting betalen aan de keizer|Boeken overschrijven|Een stad bouwen|21|Land in ruil voor trouw en meevechten: zo kwamen er ridders."]},
+ {tv:4,bestand:"gs6-steden-staten.mp4",duur:59,vragen:["Wat mocht een stad met stadsrechten bijvoorbeeld zelf doen?|Markt houden en recht spreken|Een koning kiezen|Oorlog voeren met de keizer|Geld drukken voor het hele land|13|Stadsrechten gaven een stad eigen regels, zoals markt houden en recht spreken.", "Waarom bouwden steden muren?|Om zich te beschermen|Om de markt te verbergen|Om het gilde binnen te houden|Om water tegen te houden|7|De stadsmuur beschermde de stad tegen aanvallers."]},
+ {tv:5,bestand:"gs6-ontdekkers-hervormers.mp4",duur:74,vragen:["Wie wilden de kerk veranderen?|Luther en Calvijn|Karel de Grote en de paus|Willem van Oranje en de Spaanse koning|Columbus en Magellaan|24|Luther en Calvijn wilden de kerk hervormen.", "Tegen wie kwamen de Nederlanden in opstand?|De Spaanse koning|De Franse koning|De Romeinse keizer|De Duitse keizer|33|Willem van Oranje leidde de opstand tegen de Spaanse koning."]},
+ {tv:6,bestand:"gs6-gouden-eeuw.mp4",duur:59,vragen:["Waarom werd Nederland in de Gouden Eeuw zo rijk?|Door de handel|Door goud uit eigen mijnen|Door de stoommachine|Door fabrieken|11|De naam Gouden Eeuw komt van de rijkdom door handel, niet van goudmijnen.", "Wat was een schaduwkant van de Gouden Eeuw?|Nederlanders handelden ook in mensen|Er waren geen schepen|Niemand kon lezen|Er was geen handel met Azië|21|Mensen werden tot slaaf gemaakt; dat hoort ook bij deze tijd."]},
+ {tv:7,bestand:"gs7-pruiken-revoluties.mp4",duur:68,vragen:["Wat vonden de denkers van de verlichting?|Dat je je eigen verstand moest gebruiken|Dat de koning altijd gelijk had|Dat iedereen een pruik moest dragen|Dat boeken verboden moesten worden|8|Verlichting: zelf nadenken, niet zomaar alles aannemen.", "In welk jaar begon de Franse Revolutie?|1789|1602|1874|1940|23|1602 is de VOC, 1874 het Kinderwetje, 1940 de Tweede Wereldoorlog."]},
+ {tv:8,bestand:"gs7-fabrieken.mp4",duur:63,vragen:["Wat regelde het Kinderwetje van Van Houten in 1874?|Kinderen onder de 12 mochten niet in fabrieken werken|Alle kinderen moesten naar school|Kinderen mochten alleen 's ochtends werken|Kinderen kregen meer loon|18|De leerplicht kwam later, in 1901; het Kinderwetje ging over fabriekswerk.", "Wat kwam er naast grote fabrieken door de stoommachine?|Treinen|Auto's|Vliegtuigen|Computers|11|Stoom dreef ook de eerste treinen aan; auto's en vliegtuigen kwamen later."]},
+ {tv:9,bestand:"gs8-tweede-wereldoorlog.mp4",duur:68,vragen:["In welk jaar viel Duitsland Nederland binnen?|1940|1945|1914|1939|6|1945 is de bevrijding; 1914 de Eerste Wereldoorlog; 1939 begon de oorlog elders in Europa.", "Wat schreef Anne Frank in haar schuilplaats?|Een dagboek|Een krant|Een wet|Een liedboek|18|Haar dagboek wordt nu over de hele wereld gelezen."]},
+];
 
 // ===== Kijken naar plaatjes (domein Bronnen, sub 'beeld') =====
 // Bij geschiedenis hoort kijken: wie staat op dit schilderij, wat zie je, uit welk tijdvak komt het? De plaatjes staan in
@@ -1970,7 +1981,7 @@ for(let n=1;n<=12;n++){
     uitleg:'Kijk eerst het hele filmpje. Lees dan de vraag en kijk zo nodig het stukje nog een keer.',
     maak:r=>{ const f=FILMS.filter(x=>x.tv<=tvTot(n)), foc=f.filter(x=>FOCUS[n].includes(x.tv)); const kies=r.pick(foc.length&&r.f()<.6?foc:f);
       const q=r.pick(FILMV.filter(x=>x.f===kies));
-      return {fig:filmFig(kies),vraag:`Bekijk het filmpje. ${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:`${q.uitleg} <span class="zacht klein">Je ziet het rond seconde ${q.sec} in het filmpje.</span>`} },
+      return {fig:filmFig(kies),vraag:`Bekijk het filmpje. ${q.vraag}`,goed:q.goed,fout:q.fout,fb:`Kijk het stukje rond seconde ${q.sec} nog een keer en luister goed.`,uitleg:q.uitleg} },
     fig:v=>v.fig });
 }
 
