@@ -29,7 +29,7 @@ function maakToetsVolgensWijzer(e,bron){
 const maakToetsItems=(niveaus,n,bron)=>maakToetsVolgensWijzer({n,niveaus,verdeling:{L:.4,W:.2,S:.2,Z:.2}},bron);
 function startOefentoets(id){
   const e=EXAMENS.find(x=>x.id===id); const items=maakToetsVolgensWijzer(e,'toets');
-  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items,antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(extraTijd()?1.5:1)};
+  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items:zonderTweelingen(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 const REF_GRENS=70;   // eigen indicatiegrens per referentieniveau (geen officiële cesuur)

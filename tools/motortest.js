@@ -10,7 +10,7 @@
 const fs=require('fs'), path=require('path'), crypto=require('crypto');
 const MAP=path.join(__dirname,'..','src'), REF=path.join(__dirname,'motor-vingerafdruk.json');
 const GEDEELD={
-  'adaptief.js':['GEWICHT','MC_FACTOR','AUTO_SEC','heeftOpen','ldS','domKey','telMee','domB','subB','medaille','domStatus','aandachtspunten','werkDomBij','foutenbank','NOODREM_DAGEN','succesItem','fbOpen','fbDue','checkVastgelopen','checkNiveauOmlaag','badgesBijwerken'],
+  'adaptief.js':['GEWICHT','tweelingSleutels','geenTweeling','zonderTweelingen','MC_FACTOR','AUTO_SEC','heeftOpen','ldS','domKey','telMee','domB','subB','medaille','domStatus','aandachtspunten','werkDomBij','foutenbank','NOODREM_DAGEN','succesItem','fbOpen','fbDue','checkVastgelopen','checkNiveauOmlaag','badgesBijwerken'],
   'herhalen.js':['HERHAAL_DAGEN','DAG','onderhoudBij','onderhoudDue','herhaalNu','herhaalPlanning','dagStart','dagenTot','wanneerTekst','intervalLadder','herhaalInfo','planningKaart'],
   'motivatie.js':['OEFENDAG_SEC','dagSleutel','oefendag','oefendagen','opWeg','klaarVoorToets','groeiWeek','groeiTekst','weekKaart','onthoudBegin','ditKunJeNuHtml'],
   'kwaliteit.js':['SJ','sjKey','sjGeblokkeerd','sjabloonFilter','haalSjablonen','leerlingSterk','itemEvent','itemExtra','UITGEZET','VRIJGEGEVEN','vraagCode','GEMELD_KEY','GEMELD','vraagUit','MELD','MELD_REDENEN','meldKnop','meldOpen','meldDicht','meldTekst','meldStuur']
