@@ -286,4 +286,8 @@ const KA = [
 ];
 const KAN = Object.fromEntries(KA.map(k=>[k.nr,k]));
 // de canon-ka's die niet in de SLO-onderbouwlijst staan, worden aan het dichtstbijzijnde aspect gekoppeld
-CANON.forEach(c=>{ if(!KAN[c.ka]){ const k=KA.filter(x=>x.tv===c.tv); c.ka=k.length?k[0].nr:null } if(c.ka&&KAN[c.ka].tv!==c.tv){ const k=KA.filter(x=>x.tv===c.tv); if(k.length) c.ka=k.find(x=>x.nr>=c.ka)?k.find(x=>x.nr>=c.ka).nr:k[k.length-1].nr } });
+// Vensters waarvan het kenmerkend aspect niet in de onderbouwlijst staat of in een ander tijdvak valt: vast gekozen, of geen
+// (dan geen KA-vragen bij dat venster). Zo komt er nooit een verkeerde koppeling zoals "Indonesië = Duitse bezetting".
+const KA_VAST = {23:29, 27:null, 32:31, 35:null, 36:null, 39:null, 48:null};
+CANON.forEach(c=>{ if(c.nr in KA_VAST){ c.ka=KA_VAST[c.nr]; c.kaVast=true } });
+CANON.forEach(c=>{ if(c.kaVast) return; if(!KAN[c.ka]){ const k=KA.filter(x=>x.tv===c.tv); c.ka=k.length?k[0].nr:null } if(c.ka&&KAN[c.ka].tv!==c.tv){ const k=KA.filter(x=>x.tv===c.tv); if(k.length) c.ka=k.find(x=>x.nr>=c.ka)?k.find(x=>x.nr>=c.ka).nr:k[k.length-1].nr } });
