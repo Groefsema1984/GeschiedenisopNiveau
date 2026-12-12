@@ -152,6 +152,28 @@ function opnSlimBalk() {
   }
 }
 
+// ===== Kop voor bezoekers van een vaksite: hetzelfde menu als op op-niveau.nl (gedeeld bestand, in elk vak gelijk) =====
+// Nodig in shell.html: <nav class="opmenu" id="opmenu" aria-label="Hoofdmenu"></nav> in .topnav .rij1, na de logoknop.
+// Roep opnMenuVul() aan bij elke render (bijvoorbeeld in ui.js naast het vullen van #menu).
+const OPN_SITE = 'https://op-niveau.nl/';
+function opnMenuHtml() {
+  return '<a href="' + OPN_SITE + '#apps">De apps</a>'
+    + '<a href="' + OPN_SITE + '#zo-werkt-het" onclick="return opnZoWerktHet()">Zo werkt het</a>'
+    + '<a href="' + OPN_SITE + 'prijzen.html">Prijzen</a>'
+    + '<a href="' + OPN_SITE + 'scholen.html">Voor scholen</a>';
+}
+// "Zo werkt het": naar het blok op de eigen voorpagina als dat er is, anders naar op-niveau.nl
+function opnZoWerktHet() {
+  if (typeof vpNaar === 'function') { vpNaar('zo-werkt-het'); if (document.getElementById('zo-werkt-het')) return false; }
+  return true;
+}
+// alleen voor bezoekers: niet als een kind is ingelogd en niet op een schoolaccount
+function opnMenuVul() {
+  const om = document.getElementById('opmenu'); if (!om) return;
+  const kind = typeof S !== 'undefined' && S && S.naam, school = typeof SCHOOL !== 'undefined' && SCHOOL;
+  om.innerHTML = !kind && !school ? opnMenuHtml() : '';
+}
+
 // ===== Master-ontwikkelaarsinlog van Op Niveau (in alle apps precies hetzelfde bestand) =====
 // Eén persoonlijke code die in elke app alles opent: alle niveaus en levels, alles bekijken, het docentscherm.
 // - In de app staat alleen een PBKDF2-hash van de code (SHA-256, 310.000 rondes, eigen zout). De code zelf staat nergens.
@@ -197,7 +219,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '452fd00f61';
+const BOUW = 'bb4b3eecd4';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -54297,6 +54319,7 @@ function toegankelijk(root){
   $$('button',root).forEach(b=>{ if(!b.getAttribute('aria-label')&&b.title&&!/[A-Za-z]{3}/.test(b.textContent)) b.setAttribute('aria-label',b.title) });
 }
 function menu(){
+  opnMenuVul();
   const m=$('#menu'); if(!m) return;
   if(!S||!S.naam||!S.niv){ m.innerHTML=''; return }
   const items=[['home','Dashboard'],['niveaus','Niveaus'],['regio','Mijn regio'],['planning','Planning'],['fouten','Foutenbank'],['oefentoets','Oefentoets'],['ouders','Ouders'],['account','Account']];

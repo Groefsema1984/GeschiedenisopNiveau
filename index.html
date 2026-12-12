@@ -675,7 +675,7 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 .opmenu a:hover{background:rgba(255,255,255,.08);color:#fff}
 .topnav .rij1:has(.opmenu:not(:empty)) .logo .vak{display:none}
 .topnav .vpnavlink{color:#fff;font:700 16px var(--kop)}
-.topnav .knop.vpinlogknop{background:var(--oranje);color:#1B1206}
+.topnav .knop.vpinlogknop{background:var(--knop);color:#fff}
 .topnav .rechts{gap:22px}
 /* voettekst zoals op-niveau.nl: logo, © 2026 Op Niveau, rechts Prijzen, Contact, Privacy, Voorwaarden */
 .voettekst .in{align-items:center}
@@ -989,10 +989,11 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
 <body class="on-body">
 <header class="topnav"><div class="rij1">
  <button class="logo" onclick="if(S&&S.niv&&scherm!=='quiz')go('home')" aria-label="Geschiedenis op Niveau, naar het dashboard"><img src="huisstijl/logo/woordmerk-geschiedenis-licht.svg" alt="Geschiedenis op Niveau" width="156" height="40"><span class="vak">Tijdvakken · canon · bronnen</span></button>
+ <nav class="opmenu" id="opmenu" aria-label="Hoofdmenu"></nav>
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.452fd00f61.js"></script>
+<script src="app.bb4b3eecd4.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
