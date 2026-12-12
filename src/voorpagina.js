@@ -66,6 +66,7 @@ SCHERMEN.welkom = function () {
     <span class="eyebrow vpey">Wat is ${esc(VP.app)}?</span>
     <h2>Eén leerlijn zonder klasgrenzen</h2>
     <p class="vplead">Niet het niveau van de klas telt, maar dat van de leerling. Wie verder is, gaat door. Wie iets nog lastig vindt, krijgt extra oefening en uitleg. Het werkt in de browser op Chromebook, iPad, laptop en telefoon.</p>
+    <p><a href="uitleg/">Zo werkt Geschiedenis op Niveau, met schermafbeeldingen</a></p>
     <div class="vpkenmerken">${VP.kenmerken.map(([i, t, x]) => `<div class="kaart vpkenmerk"><span class="vpicoon" aria-hidden="true">${i}</span><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div>
    </div></section>
    <section class="vpblok vpgrijs"><div class="vpin">

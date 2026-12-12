@@ -161,7 +161,8 @@ function volgende(ctx){
   // 2b. plaatjesregel (geschiedenis): bij slim oefenen is minstens één op de drie vragen een vraag met een afbeelding
   if(ctx.modus==='slim'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen'){ const f=SES.figs||[];
     const film=LD['R'+niv+'.film'], vs=SES.films||[];   // en ongeveer één op de zes een kijkvraag bij een eigen filmpje
-    if(film&&vs.length>=5&&!vs.slice(-5).some(Boolean)) return itemVoor(film.id);
+    const mc2=(SES.vormen||[]).length>=2&&SES.vormen.slice(-2).every(v=>v==='mc');   // een filmvraag is meerkeuze: nooit als derde meerkeuze op rij
+    if(film&&!mc2&&vs.length>=5&&!vs.slice(-5).some(Boolean)) return itemVoor(film.id);
     if(f.length>=2&&!f.slice(-2).some(Boolean)){ const b=LD['R'+niv+'.beeld']; if(b) return itemVoor(b.id) } }
   // 3. domein kiezen (slim: zwakste domein krijgt voorrang) en daarbinnen het zwakste leerdoel
   let doms=ctx.dom?[ctx.dom]:DOMEINEN.map(d=>d.id);
