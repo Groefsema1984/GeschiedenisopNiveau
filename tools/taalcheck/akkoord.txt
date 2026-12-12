@@ -4418,6 +4418,7 @@ MORFOLOGIK_RULE_NL_NL | olla | Een van de oudste zinnen in het Nederlands is Heb
 MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala
 MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala (ca. 1100) gaat over iets anders: een van de oudste geschreven zinnen in het Nederlands.
 MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala hoort bij tijdvak 4: een van de oudste geschreven zinnen in het Nederlands.
+MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala is een van de oudste Nederlandse zinnen, geen lied over Willem van Oranje.
 MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala? Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | olla | In welke grote periode hoort Hebban olla vogala?
@@ -4663,6 +4664,7 @@ MORFOLOGIK_RULE_NL_NL | vogala | Een van de oudste zinnen in het Nederlands is H
 MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala
 MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala (ca. 1100) gaat over iets anders: een van de oudste geschreven zinnen in het Nederlands.
 MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala hoort bij tijdvak 4: een van de oudste geschreven zinnen in het Nederlands.
+MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala is een van de oudste Nederlandse zinnen, geen lied over Willem van Oranje.
 MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala? Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | vogala | In welke grote periode hoort Hebban olla vogala?
