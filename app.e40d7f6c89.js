@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '23e61379fe';
+const BOUW = 'e40d7f6c89';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -941,11 +941,11 @@ function volgende(ctx){
   // 1. foutenbank (Zeker én fout eerst)
   const due=fbDue().filter(([k])=>inScope(k)).sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t));
   const kans = ctx.modus==='fouten'||ctx.modus==='herhaal'?1 : due.length&&due[0][1].zf?.6:.35;
-  if(due.length&&Math.random()<kans) return maakItem(due[0][0],{trede:3,vorm:LD[due[0][0]].antw?'open':'mc',bron:'herhaal'});
-  if(ctx.modus==='fouten'){ const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t)); if(open.length) return maakItem(open[0][0],{trede:3,vorm:LD[open[0][0]].antw?'open':'mc',bron:'herhaal'}); return null }
+  if(due.length&&Math.random()<kans) return oefenUniek(()=>maakItem(due[0][0],{trede:3,vorm:LD[due[0][0]].antw?'open':'mc',bron:'herhaal'}));
+  if(ctx.modus==='fouten'){ const open=fbOpen().sort((a,b)=>(b[1].zf-a[1].zf)||(a[1].t-b[1].t)); if(open.length) return oefenUniek(()=>maakItem(open[0][0],{trede:3,vorm:LD[open[0][0]].antw?'open':'mc',bron:'herhaal'})); return null }
   // 1b. herhaalmomenten (gespreide herhaling van beheerste leerdoelen)
   if(['slim','domein','herhaal'].includes(ctx.modus)){ const od=onderhoudDue().filter(([k])=>ctx.modus==='herhaal'||(LD[k].niv<=niv&&(!ctx.dom||LD[k].dom===ctx.dom)&&!recent.includes(k)));
-    if(od.length&&(ctx.modus==='herhaal'||Math.random()<.3)) return maakItem(od[0][0],{trede:3,bron:'onderhoud'}); }
+    if(od.length&&(ctx.modus==='herhaal'||Math.random()<.3)) return oefenUniek(()=>maakItem(od[0][0],{trede:3,bron:'onderhoud'})); }
   if(ctx.modus==='herhaal') return null;
   if(ctx.modus==='ld') return itemVoor(ctx.ld);
   // oefenen met de regiocanon (Mijn regio): de vensters van de gekozen regio, zwakste eerst
@@ -985,12 +985,12 @@ function volgende(ctx){
 }
 // Afwisselregel: nooit meer dan twee keer achter elkaar meerkeuze als het leerdoel ook een andere vorm heeft.
 function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0?'nieuw':'oefen'};
-  let it=maakItem(id,opt);
+  let it=oefenUniek(()=>maakItem(id,opt));
   const h=(typeof SES!=='undefined'&&SES&&SES.soort==='oefen')?(SES.vormen=SES.vormen||[]):null;
   if(h&&it.vorm==='mc'&&h.slice(-2).length===2&&h.slice(-2).every(v=>v==='mc')){
     const ld=LD[id]; let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
     if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>TIKVORMEN.includes(v));
-    for(const vorm of shuffle(vs)){ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break } } }
+    for(const vorm of shuffle(vs)){ const n=oefenUniek(()=>maakItem(id,Object.assign({},opt,{vorm}))); if(n.vorm!=='mc'){ it=n; break } } }
   if(h){ h.push(it.vorm); if(h.length>10) h.shift(); const f=SES.figs=SES.figs||[]; f.push(!!it.fig); if(f.length>10) f.shift(); const g=SES.films=SES.films||[]; g.push(/<video/.test(it.fig||'')); if(g.length>10) g.shift() }
   // nieuw leerdoel: eerst een korte uitleg, één keer per leerdoel (Rosenshine; zoals Rekenen, Taal en Engels)
   if(x.tr===0&&opt.bron==='nieuw'&&LD[id].uitleg&&!(S.lo&&S.lo[id])){ it.leeropdracht=true; S.lo=Object.assign({},S.lo,{[id]:1}) }
@@ -1363,7 +1363,11 @@ const KA = [
 ];
 const KAN = Object.fromEntries(KA.map(k=>[k.nr,k]));
 // de canon-ka's die niet in de SLO-onderbouwlijst staan, worden aan het dichtstbijzijnde aspect gekoppeld
-CANON.forEach(c=>{ if(!KAN[c.ka]){ const k=KA.filter(x=>x.tv===c.tv); c.ka=k.length?k[0].nr:null } if(c.ka&&KAN[c.ka].tv!==c.tv){ const k=KA.filter(x=>x.tv===c.tv); if(k.length) c.ka=k.find(x=>x.nr>=c.ka)?k.find(x=>x.nr>=c.ka).nr:k[k.length-1].nr } });
+// Vensters waarvan het kenmerkend aspect niet in de onderbouwlijst staat of in een ander tijdvak valt: vast gekozen, of geen
+// (dan geen KA-vragen bij dat venster). Zo komt er nooit een verkeerde koppeling zoals "Indonesië = Duitse bezetting".
+const KA_VAST = {23:29, 27:null, 32:31, 35:null, 36:null, 39:null, 48:null};
+CANON.forEach(c=>{ if(c.nr in KA_VAST){ c.ka=KA_VAST[c.nr]; c.kaVast=true } });
+CANON.forEach(c=>{ if(c.kaVast) return; if(!KAN[c.ka]){ const k=KA.filter(x=>x.tv===c.tv); c.ka=k.length?k[0].nr:null } if(c.ka&&KAN[c.ka].tv!==c.tv){ const k=KA.filter(x=>x.tv===c.tv); if(k.length) c.ka=k.find(x=>x.nr>=c.ka)?k.find(x=>x.nr>=c.ka).nr:k[k.length-1].nr } });
 
 // ===== Hulpfuncties voor de vragenbank en het domein Tijd (eeuwen, ordenen, rekenen met tijd, perioden) =====
 // Eeuwen: het jaar 1450 ligt in de 15e eeuw. Jaren die op 00 eindigen laten we weg: methodes rekenen 1600 de ene
@@ -1646,7 +1650,7 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
     maak:r=>{ const c=r.pick(vs), a=KAN[c.ka], s=r.pick(['ka','ka','venster','extra','hints']);
       const kaFout=FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa), vFout=FB(CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.naam,x=>`${x.naam} hoort bij tijdvak ${x.tv}: ${x.kern}.`);
       if(s==='ka'&&a) return {vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,...kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
-      if(s==='venster'&&a) return {vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
+      if(s==='venster'&&a) return {kern:'ka-venster '+a.nr,vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
       if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster),uitleg:`Het gaat over ${c.naam}: ${c.kern}.`};
       const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)}: ${c.kern} (${c.jaar}).`}); },
     volgMaak:r=>{ const s=tijdlijnReeks(r,r.pick(vs),CANON,3); if(!s) return null;
@@ -1690,7 +1694,7 @@ function begripLD(n,k,lv){
   const anderen=()=>eigen.concat(begr(k===1?2:k-1,lv),begr(k===10?9:k+1,lv));
   return MC({id:`B${n}.tv${k}`,niv:n,dom:'B',sub:'tv'+k,tv:k,naam:`Begrippen bij tijdvak ${k}: ${TV(k).naam}`,open:true,
     uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen als ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je de betekenis, dan begrijp je de verhalen en de toetsvragen beter.`,
-    maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
+    maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={kern:'begrip '+x.b,open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
       // om en om: van uitleg naar begrip, of van begrip naar uitleg (typen vraagt altijd het begrip)
       if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),...FB(anderen().filter(y=>y.b!==x.b),y=>Cap(y.u),y=>`Dat is de betekenis van ${y.b}.`)},basis);
       return Object.assign({vraag:vraagB,goed:x.b,...FB(anderen().filter(y=>y.b!==x.b),y=>y.b,y=>`${Cap(y.b)} betekent iets anders: ${y.u}.`)},basis) },
@@ -55359,8 +55363,23 @@ const VAST = it => { const l=LD[it.ld]; if(!l.antw) return 'mc'; return !l.optie
 // Vaste regel: nooit twee keer dezelfde vraag in één toets of meting. Dezelfde kenmerkende-aspectzin kan op twee niveaus
 // voorkomen (bewuste herhaling); dan trekt de toets bij een herhaling een andere vraag (hooguit 15 pogingen).
 // Een sjabloonvraag (zelfde vraagzin, andere opties of ander jaartal) telt niet als dubbel: de opties en het antwoord horen bij de sleutel.
-const itemSleutel = it => [it.vraag,it.tekst,it.sab&&it.sab.intro,it.vo&&it.vo.vraag,it.antw,(it.opties||[]).map(o=>o.t).sort().join('|')].map(x=>String(x||'').replace(/<[^>]+>/g,' ')).join(' ').toLowerCase().replace(/[^a-zà-ÿ0-9]+/g,' ').trim();
-function uniekItem(maak,gezien){ let it; for(let i=0;i<15;i++){ it=maak(); if(!gezien.has(itemSleutel(it))) break } gezien.add(itemSleutel(it)); return it }
+// Vaste regel Sander 12-12: dezelfde vraag komt hooguit één keer per oefenronde, toets of instaptoets, ook niet in een
+// andere vorm of met andere keuzes. De sleutel kijkt daarom alleen naar de inhoud: vraag (zoals bij meerkeuze), leestekst en
+// goed antwoord. Vorm, keuzes en volgorde tellen niet mee.
+const sleutelNorm = s => String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
+function itemSleutel(it){ const ld=typeof LD!=='undefined'&&LD[it.ld], v=it.v, o=v&&typeof v==='object'?v:null;
+  // een vraag kan zelf zeggen waar hij over gaat (kern), bijv. een begrip dat in twee richtingen gevraagd wordt
+  if(o&&o.kern) return [sleutelNorm(o.kern),sleutelNorm(it.tekst)].join(' | ');
+  let vraag=o&&typeof o.vraag==='string'?o.vraag:null; if(vraag==null&&ld&&ld.vraag){ try{ vraag=ld.vraag(v,'mc') }catch(e){} } if(vraag==null) vraag=it.vraag;
+  let goed=o?(o.goed!=null?o.goed:o.open):null;
+  if(goed==null&&ld&&ld.opties){ try{ const g=ld.opties(v).find(x=>x[1]); if(g) goed=g[0] }catch(e){} }
+  if(goed==null) goed=it.antw!=null?it.antw:(it.opties||[]).filter(x=>x.goed).map(x=>x.t).join(' ');
+  if(Array.isArray(goed)) goed=goed.join(' ');
+  // vraag en antwoord omgedraaid (begrip → uitleg of uitleg → begrip) is ook dezelfde vraag
+  const [a,b]=[sleutelNorm(vraag),sleutelNorm(goed)].sort(); return [a,sleutelNorm(it.tekst),b].join(' | ') }
+function uniekItem(maak,gezien){ let it; for(let i=0;i<15;i++){ it=maak(); if(!it||!gezien.has(itemSleutel(it))) break } if(it) gezien.add(itemSleutel(it)); return it }
+// oefenen, herhalen en Leer van je fouten: binnen één oefenronde nooit twee keer dezelfde vraag
+function oefenUniek(maak){ const ses=typeof SES!=='undefined'&&SES?SES:null; if(!ses) return maak(); ses.gezien=ses.gezien||new Set(); return uniekItem(maak,ses.gezien) }
 
 const nivMax=()=>Math.max(...LDS.map(l=>l.niv));
 const nivMin=()=>Math.min(...LDS.map(l=>l.niv));
@@ -55540,7 +55559,7 @@ function naReview(){
   const ctx={modus:'ld',ld:ld.id,niv:t.niveau};
   SES={soort:'oefen',ctx,titel:'Gericht oefenen: '+ld.naam,n:2,i:0,res:[],recent:[],start:{b:DOMEINEN.map(x=>domB(t.niveau,x.id))}};
   melding('Nu 2 gerichte opgaven uit je zwakste onderdeel.');
-  toonItem(maakItem(ld.id,{trede:3,vorm:LD[ld.id].antw?'open':'mc',bron:'oefen'}));
+  toonItem(oefenUniek(()=>maakItem(ld.id,{trede:3,vorm:LD[ld.id].antw?'open':'mc',bron:'oefen'})));
 }
 // toets: na de laatste vraag naar de uitslag
 const _volgendeItem=volgendeItem;

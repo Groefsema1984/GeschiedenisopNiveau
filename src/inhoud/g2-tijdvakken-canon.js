@@ -125,7 +125,7 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
     maak:r=>{ const c=r.pick(vs), a=KAN[c.ka], s=r.pick(['ka','ka','venster','extra','hints']);
       const kaFout=FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa), vFout=FB(CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.naam,x=>`${x.naam} hoort bij tijdvak ${x.tv}: ${x.kern}.`);
       if(s==='ka'&&a) return {vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,...kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
-      if(s==='venster'&&a) return {vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
+      if(s==='venster'&&a) return {kern:'ka-venster '+a.nr,vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
       if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster),uitleg:`Het gaat over ${c.naam}: ${c.kern}.`};
       const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)}: ${c.kern} (${c.jaar}).`}); },
     volgMaak:r=>{ const s=tijdlijnReeks(r,r.pick(vs),CANON,3); if(!s) return null;
@@ -169,7 +169,7 @@ function begripLD(n,k,lv){
   const anderen=()=>eigen.concat(begr(k===1?2:k-1,lv),begr(k===10?9:k+1,lv));
   return MC({id:`B${n}.tv${k}`,niv:n,dom:'B',sub:'tv'+k,tv:k,naam:`Begrippen bij tijdvak ${k}: ${TV(k).naam}`,open:true,
     uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen als ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je de betekenis, dan begrijp je de verhalen en de toetsvragen beter.`,
-    maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
+    maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={kern:'begrip '+x.b,open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
       // om en om: van uitleg naar begrip, of van begrip naar uitleg (typen vraagt altijd het begrip)
       if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),...FB(anderen().filter(y=>y.b!==x.b),y=>Cap(y.u),y=>`Dat is de betekenis van ${y.b}.`)},basis);
       return Object.assign({vraag:vraagB,goed:x.b,...FB(anderen().filter(y=>y.b!==x.b),y=>y.b,y=>`${Cap(y.b)} betekent iets anders: ${y.u}.`)},basis) },

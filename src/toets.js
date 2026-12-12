@@ -4,8 +4,23 @@ const VAST = it => { const l=LD[it.ld]; if(!l.antw) return 'mc'; return !l.optie
 // Vaste regel: nooit twee keer dezelfde vraag in één toets of meting. Dezelfde kenmerkende-aspectzin kan op twee niveaus
 // voorkomen (bewuste herhaling); dan trekt de toets bij een herhaling een andere vraag (hooguit 15 pogingen).
 // Een sjabloonvraag (zelfde vraagzin, andere opties of ander jaartal) telt niet als dubbel: de opties en het antwoord horen bij de sleutel.
-const itemSleutel = it => [it.vraag,it.tekst,it.sab&&it.sab.intro,it.vo&&it.vo.vraag,it.antw,(it.opties||[]).map(o=>o.t).sort().join('|')].map(x=>String(x||'').replace(/<[^>]+>/g,' ')).join(' ').toLowerCase().replace(/[^a-zà-ÿ0-9]+/g,' ').trim();
-function uniekItem(maak,gezien){ let it; for(let i=0;i<15;i++){ it=maak(); if(!gezien.has(itemSleutel(it))) break } gezien.add(itemSleutel(it)); return it }
+// Vaste regel Sander 12-12: dezelfde vraag komt hooguit één keer per oefenronde, toets of instaptoets, ook niet in een
+// andere vorm of met andere keuzes. De sleutel kijkt daarom alleen naar de inhoud: vraag (zoals bij meerkeuze), leestekst en
+// goed antwoord. Vorm, keuzes en volgorde tellen niet mee.
+const sleutelNorm = s => String(s==null?'':s).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
+function itemSleutel(it){ const ld=typeof LD!=='undefined'&&LD[it.ld], v=it.v, o=v&&typeof v==='object'?v:null;
+  // een vraag kan zelf zeggen waar hij over gaat (kern), bijv. een begrip dat in twee richtingen gevraagd wordt
+  if(o&&o.kern) return [sleutelNorm(o.kern),sleutelNorm(it.tekst)].join(' | ');
+  let vraag=o&&typeof o.vraag==='string'?o.vraag:null; if(vraag==null&&ld&&ld.vraag){ try{ vraag=ld.vraag(v,'mc') }catch(e){} } if(vraag==null) vraag=it.vraag;
+  let goed=o?(o.goed!=null?o.goed:o.open):null;
+  if(goed==null&&ld&&ld.opties){ try{ const g=ld.opties(v).find(x=>x[1]); if(g) goed=g[0] }catch(e){} }
+  if(goed==null) goed=it.antw!=null?it.antw:(it.opties||[]).filter(x=>x.goed).map(x=>x.t).join(' ');
+  if(Array.isArray(goed)) goed=goed.join(' ');
+  // vraag en antwoord omgedraaid (begrip → uitleg of uitleg → begrip) is ook dezelfde vraag
+  const [a,b]=[sleutelNorm(vraag),sleutelNorm(goed)].sort(); return [a,sleutelNorm(it.tekst),b].join(' | ') }
+function uniekItem(maak,gezien){ let it; for(let i=0;i<15;i++){ it=maak(); if(!it||!gezien.has(itemSleutel(it))) break } if(it) gezien.add(itemSleutel(it)); return it }
+// oefenen, herhalen en Leer van je fouten: binnen één oefenronde nooit twee keer dezelfde vraag
+function oefenUniek(maak){ const ses=typeof SES!=='undefined'&&SES?SES:null; if(!ses) return maak(); ses.gezien=ses.gezien||new Set(); return uniekItem(maak,ses.gezien) }
 
 const nivMax=()=>Math.max(...LDS.map(l=>l.niv));
 const nivMin=()=>Math.min(...LDS.map(l=>l.niv));
@@ -185,7 +200,7 @@ function naReview(){
   const ctx={modus:'ld',ld:ld.id,niv:t.niveau};
   SES={soort:'oefen',ctx,titel:'Gericht oefenen: '+ld.naam,n:2,i:0,res:[],recent:[],start:{b:DOMEINEN.map(x=>domB(t.niveau,x.id))}};
   melding('Nu 2 gerichte opgaven uit je zwakste onderdeel.');
-  toonItem(maakItem(ld.id,{trede:3,vorm:LD[ld.id].antw?'open':'mc',bron:'oefen'}));
+  toonItem(oefenUniek(()=>maakItem(ld.id,{trede:3,vorm:LD[ld.id].antw?'open':'mc',bron:'oefen'})));
 }
 // toets: na de laatste vraag naar de uitslag
 const _volgendeItem=volgendeItem;

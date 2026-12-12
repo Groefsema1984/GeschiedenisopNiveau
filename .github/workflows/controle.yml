@@ -66,3 +66,4 @@ jobs:
           node tools/winkelapptest.js
           node tools/steuntest.js
           node tools/waaromtest.js
+          node tools/tweeling.js http://127.0.0.1:8765/ 5
