@@ -197,7 +197,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '452fd00f61';
+const BOUW = '57a8466161';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -613,6 +613,11 @@ function invoerVak(id,extra=''){
 }
 const tekstBlok = it => it.tekst?`<div class="leestekst" tabindex="0">${it.tekst}</div>`:'';
 const dicteeKnop = it => it.dictee?`<button type="button" class="knop zacht dicteeknop" onclick="spreekDictee()">🔊 ${it.dom==='L'?'Luister (nog een keer)':'Luister nog een keer'}</button>`:'';
+// Korte uitleg vooraf bij een nieuw leerdoel (één keer per leerdoel), daarna zelf proberen.
+function leeropdrachtHtml(it){
+  if(!it.leeropdracht) return ''; const ld=LD[it.ld]; if(!ld||!ld.uitleg) return '';
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Dit ga je leren</span><p>${ld.uitleg}</p></div><p class="eyebrow">Nu jij!</p>`;
+}
 function itemHtml(it){
   const ld=LD[it.ld]; let h='';
   const vraag=`${tekstBlok(it)}<div class="vraag">${it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}${dicteeKnop(it)}`;
@@ -979,6 +984,8 @@ function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0
     if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>TIKVORMEN.includes(v));
     for(const vorm of shuffle(vs)){ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break } } }
   if(h){ h.push(it.vorm); if(h.length>10) h.shift(); const f=SES.figs=SES.figs||[]; f.push(!!it.fig); if(f.length>10) f.shift(); const g=SES.films=SES.films||[]; g.push(/<video/.test(it.fig||'')); if(g.length>10) g.shift() }
+  // nieuw leerdoel: eerst een korte uitleg, één keer per leerdoel (Rosenshine; zoals Rekenen, Taal en Engels)
+  if(x.tr===0&&opt.bron==='nieuw'&&LD[id].uitleg&&!(S.lo&&S.lo[id])){ it.leeropdracht=true; S.lo=Object.assign({},S.lo,{[id]:1}) }
   return it }
 
 // ---------- niveau omlaag ----------
@@ -1368,21 +1375,25 @@ function MC(def){
       if(def.tweeMaak){ const t=def.tweeMaak(r,v); if(t) t.delen.forEach(x=>{ x.fout=ODD(x.fout,3,r,[x.goed]) }); v.twee=t }
       return v },
     vraag:(v,vorm)=>vorm==='open'&&v.openVraag?v.openVraag:v.vraag,
-    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,v.fb||'',def.tag||''])),
+    opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,(v.fbs&&v.fbs[f])||v.fb||(typeof def.waarom==='function'?def.waarom(v,f):def.waarom)||'',def.tag||''])),
     goedUitleg:v=>v._u||v.uitleg||''
   },def);
   if(def.open){ d.antw=v=>v.open; d.alt=v=>v.alt||[]; d.tikfout=true }
   if(def.volgMaak) d.volg=v=>v.volg; if(def.sabMaak) d.sab=v=>v.sab; if(def.tikMaak) d.tik=v=>v.tik; if(def.tweeMaak) d.twee=v=>v.twee;
   return L(d);
 }
-// meerkeuze uit een lijst met regels 'vraag|goed|fout|fout|fout|uitleg:...'
-function lijstMC(regel){ const d=regel.split('|').map(x=>x.trim()); let uitleg=''; if(/^uitleg:/.test(d[d.length-1])) uitleg=d.pop().slice(7).trim(); const [vraag,goed,...fout]=d; return {vraag,goed,fout,uitleg} }
+// waarom-uitleg per foute keuze: van een lijst andere dingen maak je de foute opties, met bij elke optie waarom die niet klopt
+const FB = (lijst,tekst,waarom) => { const fout=[], fbs={}; lijst.forEach(x=>{ const t=tekst(x); if(t&&!(t in fbs)){ fout.push(t); fbs[t]=waarom(x) } }); return {fout,fbs} };
+// meerkeuze uit een lijst met regels 'vraag|goed|fout§waarom|fout§waarom|fout|uitleg:...' (het stuk na § is de waarom-uitleg bij die foute keuze)
+function lijstMC(regel){ const d=regel.split('|').map(x=>x.trim()); let uitleg=''; if(/^uitleg:/.test(d[d.length-1])) uitleg=d.pop().slice(7).trim(); const [vraag,goed,...ruw]=d;
+  const fbs={}, fout=ruw.map(f=>{ const [t,w]=f.split('§').map(x=>x.trim()); if(w) fbs[t]=w; return t }); return {vraag,goed,fout,uitleg,fbs} }
 const Cap = s => s.charAt(0).toUpperCase()+s.slice(1);
 const mid = s => s.replace(/^(De|Het) (?=[A-Z])/, m=>m.toLowerCase()); // canontitel midden in een zin: "de Hanze"
 const eeuwVan = j => j>0 ? Math.floor((j-1)/100)+1 : Math.floor((-j-1)/100)+1;
 const jTekst = j => j<0 ? `${-j} v.Chr.` : String(j);
 const eeuwTekst = j => j<0 ? `${eeuwVan(j)}e eeuw v.Chr.` : `${eeuwVan(j)}e eeuw`;
 const TELW = ['','eerste','tweede','derde','vierde','vijfde','zesde','zevende','achtste','negende','tiende','elfde','twaalfde','dertiende','veertiende','vijftiende','zestiende','zeventiende','achttiende','negentiende','twintigste','eenentwintigste'];
+const PER_TV = {prehistorie:'tijdvak 1 (tot 3000 v.Chr.)',oudheid:'tijdvak 2 (3000 v.Chr. tot 500)',middeleeuwen:'tijdvak 3 en 4 (500 tot 1500)','vroegmoderne tijd':'tijdvak 5 tot en met 7 (1500 tot 1800)','moderne tijd':'tijdvak 8 tot en met 10 (vanaf 1800)'};
 const tvVanJaar = j => TIJDVAKKEN.find(t=>j>=t.van&&j<t.tot)||TIJDVAKKEN[9];
 // focus: welke tijdvakken horen bij een niveau
 const FOCUS = {1:[1],2:[2,3],3:[4],4:[5],5:[6],6:[7,8],7:[9],8:[10],9:[1,2,3,4],10:[5,6,7],11:[8,9,10],12:[1,2,3,4,5,6,7,8,9,10]};
@@ -1396,6 +1407,7 @@ for(let n=1;n<=12;n++){
     maak:r=>{ let j; do{ j = n<=2 ? r.int(1000,2025) : r.int(101,2025) }while(j%100===0);
       const e=eeuwVan(j); const vb=Math.floor(j/100);
       return {vraag:`In welke eeuw ligt het jaar <b>${j}</b>?`,goed:`${e}e eeuw`,fout:[`${e-1}e eeuw`,`${e+1}e eeuw`,`${e+2}e eeuw`].filter(x=>!/^0|^-/.test(x)),
+        fbs:{[`${e-1}e eeuw`]:`Je nam alleen de honderdtallen (${vb}). Tel er nog één bij op: ${vb} + 1 = ${e}.`,[`${e+1}e eeuw`]:`Eén te veel: ${j} begint met ${vb}, en ${vb} + 1 = ${e}.`,[`${e+2}e eeuw`]:`Te ver: ${j} begint met ${vb}, en ${vb} + 1 = ${e}.`},
         open:String(e),alt:[`${e}e`,`${e}de`,`${e}e eeuw`,`${e}de eeuw`,TELW[e]||'',(TELW[e]||'')+' eeuw'].filter(Boolean),
         uitleg:`${j} begint met ${vb}. Tel er één bij op: ${vb} + 1 = ${e}. Het jaar ${j} ligt dus in de ${e}e eeuw.`} },
     koppel:(v,r)=>{ const es=r.shuffle(Array.from({length:n<=2?10:20},(x,i)=>i+(n<=2?11:2))).slice(0,4);
@@ -1405,6 +1417,7 @@ for(let n=1;n<=12;n++){
     uitleg:'De 15e eeuw zijn de jaren 1401 tot en met 1500, ongeveer de jaren veertienhonderd. De eeuw is altijd één hoger dan de honderdtallen.',
     maak:r=>{ const e=r.int(n<=2?11:2,21); const a=(e-1)*100;
       return {vraag:`Welke jaren horen bij de <b>${e}e eeuw</b>?`,openVraag:`Met welk jaar <b>begint</b> de ${e}e eeuw? Typ het jaartal.`,open:String(a+1),goed:`De jaren ${a+1} tot en met ${a+100}`,fout:[`De jaren ${a+101} tot en met ${a+200}`,`De jaren ${a-99} tot en met ${a}`,`De jaren ${e*10} tot en met ${e*10+9}`,`De jaren ${e}01 tot en met ${e+1}00`],
+        fbs:{[`De jaren ${a-99} tot en met ${a}`]:`Dat is de ${e-1}e eeuw. De ${e}e eeuw begint pas bij ${a+1}.`,[`De jaren ${e*10} tot en met ${e*10+9}`]:`Dat zijn maar tien jaar: een decennium. Een eeuw duurt honderd jaar.`,[`De jaren ${e}01 tot en met ${e+1}00`]:`Dat is de ${e+1}e eeuw. De eeuw is altijd één hoger dan de honderdtallen, dus de ${e}e eeuw zijn de jaren ${a+1} tot en met ${a+100}.`,[`De jaren ${a+101} tot en met ${a+200}`]:`Dat is de ${e+1}e eeuw: één eeuw te laat. De eeuw is altijd één hoger dan de honderdtallen.`},
         uitleg:`De ${e}e eeuw zijn de jaren ${a+1} tot en met ${a+100}, ongeveer de jaren ${a}–${a+99}.`} },
     koppel:(v,r)=>{ const es=r.shuffle(Array.from({length:21-(n<=2?11:2)+1},(x,i)=>i+(n<=2?11:2))).slice(0,4);
       return {vraag:'Koppel elke eeuw aan de goede jaren.',paren:es.map(e=>[`${e}e eeuw`,`${(e-1)*100+1} – ${e*100}`])} } });
@@ -1430,7 +1443,7 @@ for(let n=1;n<=12;n++){
   if(n>=2) MC({id:`T${n}.tijdvakjaar`,niv:n,dom:'T',sub:'perioden',naam:'In welk tijdvak valt dit jaar?',flits:true,open:true,
     uitleg:'Elk tijdvak heeft vaste jaren. Tijdvak 3 is 500–1000 en tijdvak 4 is 1000–1500. Daarna duurt elk tijdvak een eeuw: 1500–1600 is tijdvak 5, 1600–1700 tijdvak 6, enzovoort. Alleen tijdvak 9 (1900–1950) en tijdvak 10 (1950–nu) zijn anders.',
     maak:r=>{ const max=tvTot(n); let j,t; do{ j = r.ja(.15)&&max>=2 ? -r.int(1,29)*100-r.int(1,99) : r.int(1,2024); t=tvVanJaar(j) }while(t.nr>max||j%50===0);
-      return {vraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>?`,openVraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>? <span class="zacht klein">Typ de naam of het nummer van het tijdvak.</span>`,open:t.naam,alt:tvAlt(t.nr),goed:tvNaam(t.nr),fout:TIJDVAKKEN.filter(x=>x.nr!==t.nr&&Math.abs(x.nr-t.nr)<=3).map(x=>tvNaam(x.nr)),
+      return {vraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>?`,openVraag:`In welk tijdvak valt het jaar <b>${jTekst(j)}</b>? <span class="zacht klein">Typ de naam of het nummer van het tijdvak.</span>`,open:t.naam,alt:tvAlt(t.nr),goed:tvNaam(t.nr),...FB(TIJDVAKKEN.filter(x=>x.nr!==t.nr&&Math.abs(x.nr-t.nr)<=3),x=>tvNaam(x.nr),x=>`Tijdvak ${x.nr} loopt ${/^tot /.test(x.jaren)?'':'van '}${x.jaren}. Het jaar ${jTekst(j)} ligt ${x.van>j?'eerder':'later'}.`),
         uitleg:`${jTekst(j)} valt in tijdvak ${t.nr}, de tijd van ${tvKlein(t)} (${t.jaren}).`} },
     koppel:(v,r)=>{ const ts=r.shuffle(TIJDVAKKEN.filter(x=>x.nr<=Math.max(4,tvTot(n))&&x.nr>=2)).slice(0,4);
       return {vraag:'Koppel elk jaartal aan het goede tijdvak.',paren:ts.map(t=>{ const lo=Math.max(t.van,-2900), j=lo+Math.floor((t.tot-lo)*(.2+.6*r.f()))||1; return [jTekst(j),tvNaam(t.nr)] })} } });
@@ -1442,9 +1455,9 @@ for(let n=1;n<=12;n++){
   if(n>=5){
     MC({id:`T${n}.periode`,niv:n,dom:'T',sub:'perioden',naam:'Prehistorie, oudheid, middeleeuwen, vroegmoderne en moderne tijd',
       uitleg:'Historici delen de tijd ook in grote perioden in: prehistorie (tijdvak 1), oudheid (tijdvak 2), middeleeuwen (tijdvak 3 en 4), vroegmoderne tijd (tijdvak 5 tot en met 7) en moderne tijd (tijdvak 8 tot en met 10).',
-      maak:r=>{ const t=r.pick(TIJDVAKKEN.filter(x=>x.nr<=tvTot(n))); const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd'];
-        return r.ja() ? {vraag:`Bij welke grote periode hoort tijdvak ${t.nr}, de tijd van ${tvKlein(t)}?`,goed:Cap(t.periode),fout:P.filter(p=>p!==t.periode).map(Cap),uitleg:`Tijdvak ${t.nr} hoort bij de ${t.periode}.`}
-          : (()=>{ const c=r.pick(vensterTot(n).filter(c=>c.tv<=tvTot(n))); const p=TV(c.tv).periode; return {vraag:`In welke grote periode hoort <b>${mid(c.naam)}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),uitleg:`${c.naam} hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(TV(c.tv))}: dat is de ${p}.`} })() },
+      maak:r=>{ const t=r.pick(TIJDVAKKEN.filter(x=>x.nr<=tvTot(n))); const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd'], fbs=Object.fromEntries(P.map(p=>[Cap(p),`De ${p} is ${PER_TV[p]}.`]));
+        return r.ja() ? {vraag:`Bij welke grote periode hoort tijdvak ${t.nr}, de tijd van ${tvKlein(t)}?`,goed:Cap(t.periode),fout:P.filter(p=>p!==t.periode).map(Cap),fbs,uitleg:`Tijdvak ${t.nr} hoort bij de ${t.periode}.`}
+          : (()=>{ const c=r.pick(vensterTot(n).filter(c=>c.tv<=tvTot(n))); const p=TV(c.tv).periode; return {vraag:`In welke grote periode hoort <b>${mid(c.naam)}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),fbs,uitleg:`${c.naam} hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(TV(c.tv))}: dat is de ${p}.`} })() },
       volgMaak:r=>{ const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd']; const k=r.int(3,4), weg=r.shuffle(P).slice(0,5-k); const s=P.filter(p=>!weg.includes(p));
         return {vraag:'Zet deze grote perioden op de tijdlijn: de oudste bovenaan.',delen:s.map(Cap),uitleg:'Prehistorie → oudheid → middeleeuwen → vroegmoderne tijd → moderne tijd.'} } });
   }
@@ -1454,6 +1467,7 @@ for(let n=1;n<=12;n++){
       uitleg:'Hoeveel jaar tussen twee jaartallen? Trek het kleinste jaartal af van het grootste. Van 1568 tot 1648 is 1648 − 1568 = 80 jaar.',
       maak:r=>{ const pool=(n>=9?CANON:vensterTot(n)).filter(c=>c.j>0); let a,b; do{ [a,b]=r.shuffle(pool).slice(0,2) }while(a.j===b.j); if(a.j>b.j)[a,b]=[b,a];
         const d=b.j-a.j; return {vraag:`${a.g} in ${a.j}. ${b.g} in ${b.j}. <b>Hoeveel jaar</b> zit daartussen?`,goed:`${d} jaar`,fout:[`${d+100} jaar`,`${Math.max(1,d-10)} jaar`,`${d+10} jaar`,`${d*2} jaar`],
+          fbs:Object.assign({[`${d*2} jaar`]:'Dat is het dubbele. Trek alleen het kleinste jaartal af van het grootste.'},{[`${d+100} jaar`]:'Honderd jaar te veel: let bij het aftrekken goed op de honderdtallen.',[`${Math.max(1,d-10)} jaar`]:'Te weinig: kijk bij het aftrekken goed naar de tientallen.',[`${d+10} jaar`]:'Tien jaar te veel: kijk bij het aftrekken goed naar de tientallen.'}),
           open:String(d),alt:[`${d} jaar`],uitleg:`${b.j} − ${a.j} = ${d} jaar.`} },
       koppel:(v,r)=>{ const ds=new Set(), paren=[]; let k=0; while(paren.length<4&&k++<50){ const a=r.int(1,19)*100+r.int(0,9)*10, d=r.int(1,30)*5; if(ds.has(d)) continue; ds.add(d); paren.push([`${a} → ${a+d}`,`${d} jaar`]) }
         return {vraag:'Hoeveel jaar zit ertussen? Koppel elk tweetal jaartallen aan het goede aantal jaren.',paren} } });
@@ -1463,15 +1477,17 @@ for(let n=1;n<=12;n++){
       uitleg:'Hoe oud iemand werd, reken je uit met het sterfjaar min het geboortejaar. Was de persoon nog niet jarig geweest in dat jaar, dan is hij een jaar jonger; daarom tellen beide antwoorden goed.',
       maak:r=>{ const c=r.pick(vensterTot(n).filter(c=>c.geb&&c.sterf)); const d=c.sterf-c.geb;
         return {vraag:`${c.naam} werd geboren in ${c.geb} en stierf in ${c.sterf}. <b>Hoe oud</b> werd ${c.naam} ongeveer?`,goed:`${d} jaar`,fout:[`${d+10} jaar`,`${Math.max(5,d-10)} jaar`,`${d+20} jaar`,`${d+30} jaar`],
+          fbs:Object.fromEntries([d+10,Math.max(5,d-10),d+20,d+30].map(x=>[`${x} jaar`,`${x>d?'Te oud':'Te jong'}. Reken het sterfjaar min het geboortejaar: ${c.sterf} − ${c.geb}.`])),
           open:String(d),alt:[`${d} jaar`,String(d-1),`${d-1} jaar`,`ongeveer ${d} jaar`,`ongeveer ${d}`],uitleg:`${c.sterf} − ${c.geb} = ${d}. ${c.naam} werd ${d} jaar (of ${d-1}, als de verjaardag in dat jaar nog niet geweest was).`} } });
   }
   if(n>=4){
     MC({id:`T${n}.vchr`,niv:n,dom:'T',sub:'eeuwen',naam:'Jaren voor Christus',
       uitleg:'Voor Christus tel je terug: 500 v.Chr. is langer geleden dan 300 v.Chr. Het jaar 450 v.Chr. ligt in de 5e eeuw v.Chr.',
       maak:r=>{ if(r.ja()){ let j; do{ j=-r.int(101,3000) }while(j%100===0); const e=eeuwVan(j);
-          return {vraag:`In welke eeuw ligt het jaar <b>${jTekst(j)}</b>?`,goed:`${e}e eeuw v.Chr.`,fout:[`${e}e eeuw na Chr.`,`${e+1}e eeuw v.Chr.`,`${Math.max(1,e-1)===e?e+2:e-1}e eeuw v.Chr.`],uitleg:`Ook voor Christus tel je één bij de honderdtallen op: ${jTekst(j)} ligt in de ${e}e eeuw v.Chr.`} }
+          return {vraag:`In welke eeuw ligt het jaar <b>${jTekst(j)}</b>?`,goed:`${e}e eeuw v.Chr.`,fout:[`${e}e eeuw na Chr.`,`${e+1}e eeuw v.Chr.`,`${Math.max(1,e-1)===e?e+2:e-1}e eeuw v.Chr.`],
+            fbs:{[`${e}e eeuw na Chr.`]:'Let op v.Chr.: dit jaar ligt vóór het begin van onze jaartelling, dus in een eeuw voor Christus.',[`${e+1}e eeuw v.Chr.`]:'Eén te veel. Ook voor Christus tel je maar één bij de honderdtallen op.',[`${e-1}e eeuw v.Chr.`]:'Eén te weinig. Ook voor Christus tel je één bij de honderdtallen op.',[`${e+2}e eeuw v.Chr.`]:'Te ver. Ook voor Christus tel je maar één bij de honderdtallen op.'},uitleg:`Ook voor Christus tel je één bij de honderdtallen op: ${jTekst(j)} ligt in de ${e}e eeuw v.Chr.`} }
         const a=r.int(2,30)*100, b=a+r.int(1,9)*100; const z=[`${b} v.Chr.`,`${a} v.Chr.`,`${r.int(1,9)*100} n.Chr.`,`${a+50} n.Chr.`];
-        return {vraag:'Welk jaartal is <b>het langst geleden</b>?',goed:z[0],fout:z.slice(1),uitleg:`${b} v.Chr. is het langst geleden: bij jaren voor Christus is een groter getal langer geleden.`} },
+        return {vraag:'Welk jaartal is <b>het langst geleden</b>?',goed:z[0],fout:z.slice(1),fbs:{[z[1]]:`${a} v.Chr. is minder lang geleden dan ${b} v.Chr. Bij jaren voor Christus is een groter getal langer geleden.`,[z[2]]:'Jaren na Christus zijn altijd later dan jaren voor Christus.',[z[3]]:'Jaren na Christus zijn altijd later dan jaren voor Christus.'},uitleg:`${b} v.Chr. is het langst geleden: bij jaren voor Christus is een groter getal langer geleden.`} },
       volgMaak:r=>{ const a=r.int(3,30)*100, b=a-r.int(1,2)*100, c=r.int(1,9)*100, d=c+r.int(3,9)*100+50;
         const s=[`${a} v.Chr.`,`${b} v.Chr.`,`${c} n.Chr.`,`${d} n.Chr.`];
         return {vraag:'Zet deze jaartallen op de tijdlijn: het langst geleden bovenaan.',delen:s,uitleg:`${s.join(' → ')}. Voor Christus: hoe groter het getal, hoe langer geleden.`} } });
@@ -1479,20 +1495,20 @@ for(let n=1;n<=12;n++){
 }
 // woorden over tijd: n = vanaf welk niveau
 const TIJDWOORDEN = [
- {n:1,r:'Hoeveel jaar is een eeuw?|100 jaar|10 jaar|1000 jaar|50 jaar|uitleg:Een eeuw is honderd jaar.'},
- {n:1,r:'Hoeveel jaar is een decennium?|10 jaar|100 jaar|1000 jaar|12 jaar|uitleg:Een decennium is tien jaar, bijvoorbeeld de jaren zestig.'},
- {n:1,r:'Hoeveel jaar is een millennium?|1000 jaar|100 jaar|10 jaar|10.000 jaar|uitleg:Een millennium is duizend jaar.'},
- {n:1,r:'Wat betekent v.Chr.?|Voor Christus: voor het jaar 1|Van Christus: in het jaar 1|Vandaag: dit jaar|Voorgaande eeuw|uitleg:v.Chr. betekent voor Christus: de jaren vóór het begin van onze jaartelling.'},
- {n:1,r:'Wat is een tijdlijn?|Een lijn met gebeurtenissen op volgorde van tijd|Een klok die precies laat zien hoe laat het is|Een lijst met de namen van alle koningen|Een kaart met de grenzen van een land|uitleg:Op een tijdlijn zet je gebeurtenissen van lang geleden naar nu.'},
- {n:1,r:'Wat is de prehistorie?|De tijd waarin mensen nog niet konden schrijven|De tijd waarin de Romeinen hier woonden|De tijd van de ridders en de kastelen|De tijd van de eerste computers|uitleg:Prehistorie is de tijd vóór het schrift. We weten er alleen iets van door wat er in de grond is gevonden.'},
- {n:2,r:'Hoeveel tijdvakken zijn er?|10|5|12|20|uitleg:Er zijn tien tijdvakken, van jagers en boeren tot televisie en computer.'},
- {n:2,r:'Wat is een generatie?|Ongeveer 25 tot 30 jaar: van ouder tot kind|Precies 100 jaar: zo lang als een eeuw|Eén jaar: van verjaardag tot verjaardag|Ongeveer 10 jaar: zo lang als een decennium|uitleg:Een generatie is de tijd tussen ouders en hun kinderen, ongeveer 25 tot 30 jaar.'},
- {n:2,r:'Wat is een archeoloog?|Iemand die resten van vroeger opgraaft en onderzoekt|Iemand die boeken schrijft over de toekomst|Iemand die oude kastelen opnieuw opbouwt|Iemand die oude munten verzamelt en verkoopt|uitleg:Archeologen graven voorwerpen en resten van vroeger op en onderzoeken die.'},
- {n:3,r:'Met welk jaar begint onze jaartelling?|Met het jaar 1: de geboorte van Christus, zoals men vroeger rekende|Met het jaar 0: het jaar waarin Christus werd geboren|Met het jaar waarin de eerste koning van Nederland begon|Met het jaar waarin de eerste hunebedden werden gebouwd|uitleg:Onze jaartelling begint met het jaar 1. Een jaar 0 bestaat niet.'},
- {n:3,r:'Wat zijn de jaren zestig?|De jaren 1960 tot en met 1969|De 60e eeuw|De jaren 1600 tot en met 1699|60 jaar geleden|uitleg:De jaren zestig zijn de jaren 1960–1969.'},
- {n:4,r:'Is 300 v.Chr. eerder of later dan 200 v.Chr.?|Eerder|Later|Hetzelfde jaar|Dat kun je niet zeggen|uitleg:Voor Christus tel je terug naar het jaar 1. 300 v.Chr. ligt verder weg dan 200 v.Chr., dus eerder.'},
- {n:4,r:'Wat is een tijdgenoot?|Iemand die in dezelfde tijd leefde|Iemand die precies even oud is als jij|Een klok die de tijd van vroeger laat zien|Een historicus die nu over vroeger schrijft|uitleg:Tijdgenoten leefden in dezelfde tijd. Rembrandt en Michiel de Ruyter waren tijdgenoten.'},
- {n:5,r:'Wat is een anachronisme?|Iets wat niet in die tijd past, zoals een ridder met een horloge|Een heel oude kaart waarop een land anders getekend is|Een tijdvak waarin veel verschillende dingen gebeurden|Een jaartal van vóór het begin van onze jaartelling|uitleg:Een anachronisme is iets wat in de verkeerde tijd is geplaatst.'}
+ {n:1,r:'Hoeveel jaar is een eeuw?|100 jaar|10 jaar§Tien jaar is een decennium.|1000 jaar§Duizend jaar is een millennium.|50 jaar§Dat is een halve eeuw.|uitleg:Een eeuw is honderd jaar.'},
+ {n:1,r:'Hoeveel jaar is een decennium?|10 jaar|100 jaar§Honderd jaar is een eeuw.|1000 jaar§Duizend jaar is een millennium.|12 jaar§Een decennium is tien jaar, net als de jaren zestig (1960 tot en met 1969).|uitleg:Een decennium is tien jaar, bijvoorbeeld de jaren zestig.'},
+ {n:1,r:'Hoeveel jaar is een millennium?|1000 jaar|100 jaar§Honderd jaar is een eeuw.|10 jaar§Tien jaar is een decennium.|10.000 jaar§Te veel: een millennium is tien eeuwen.|uitleg:Een millennium is duizend jaar.'},
+ {n:1,r:'Wat betekent v.Chr.?|Voor Christus: voor het jaar 1|Van Christus: in het jaar 1§v.Chr. betekent voor Christus, niet van Christus.|Vandaag: dit jaar§Jaren v.Chr. zijn juist heel lang geleden.|Voorgaande eeuw§v.Chr. gaat over alle jaren vóór het jaar 1, niet over één eeuw.|uitleg:v.Chr. betekent voor Christus: de jaren vóór het begin van onze jaartelling.'},
+ {n:1,r:'Wat is een tijdlijn?|Een lijn met gebeurtenissen op volgorde van tijd|Een klok die precies laat zien hoe laat het is§Een klok meet uren en minuten. Een tijdlijn laat jaren en gebeurtenissen zien.|Een lijst met de namen van alle koningen§Op een tijdlijn staan allerlei gebeurtenissen, niet alleen koningen.|Een kaart met de grenzen van een land§Een kaart gaat over plaatsen. Een tijdlijn gaat over tijd.|uitleg:Op een tijdlijn zet je gebeurtenissen van lang geleden naar nu.'},
+ {n:1,r:'Wat is de prehistorie?|De tijd waarin mensen nog niet konden schrijven|De tijd waarin de Romeinen hier woonden§De Romeinen konden al schrijven. Dat is de oudheid, na de prehistorie.|De tijd van de ridders en de kastelen§Ridders en kastelen horen bij de middeleeuwen.|De tijd van de eerste computers§Computers horen bij tijdvak 10, het laatste tijdvak.|uitleg:Prehistorie is de tijd vóór het schrift. We weten er alleen iets van door wat er in de grond is gevonden.'},
+ {n:2,r:'Hoeveel tijdvakken zijn er?|10|5§Vijf is het aantal grote perioden, zoals oudheid en middeleeuwen. Tijdvakken zijn er tien.|12§Er zijn tien tijdvakken. Twaalf is het aantal niveaus in deze app.|20§Zoveel zijn het er niet: er zijn tien tijdvakken.|uitleg:Er zijn tien tijdvakken, van jagers en boeren tot televisie en computer.'},
+ {n:2,r:'Wat is een generatie?|Ongeveer 25 tot 30 jaar: van ouder tot kind|Precies 100 jaar: zo lang als een eeuw§In honderd jaar passen ongeveer vier generaties.|Eén jaar: van verjaardag tot verjaardag§Een generatie is veel langer: de tijd van ouder tot kind.|Ongeveer 10 jaar: zo lang als een decennium§Op je tiende heb je nog geen kinderen: een generatie is ongeveer 25 tot 30 jaar.|uitleg:Een generatie is de tijd tussen ouders en hun kinderen, ongeveer 25 tot 30 jaar.'},
+ {n:2,r:'Wat is een archeoloog?|Iemand die resten van vroeger opgraaft en onderzoekt|Iemand die boeken schrijft over de toekomst§Een archeoloog onderzoekt juist het verleden.|Iemand die oude kastelen opnieuw opbouwt§Een archeoloog graaft resten op en onderzoekt ze, maar bouwt ze niet opnieuw op.|Iemand die oude munten verzamelt en verkoopt§Een archeoloog verkoopt vondsten niet, maar onderzoekt ze.|uitleg:Archeologen graven voorwerpen en resten van vroeger op en onderzoeken die.'},
+ {n:3,r:'Met welk jaar begint onze jaartelling?|Met het jaar 1: de geboorte van Christus, zoals men vroeger rekende|Met het jaar 0: het jaar waarin Christus werd geboren§Een jaar 0 bestaat niet: na 1 v.Chr. komt meteen het jaar 1.|Met het jaar waarin de eerste koning van Nederland begon§Nederland kreeg pas na 1800 een koning, heel lang na het jaar 1.|Met het jaar waarin de eerste hunebedden werden gebouwd§De hunebedden zijn ruim 3000 jaar vóór het jaar 1 gebouwd.|uitleg:Onze jaartelling begint met het jaar 1. Een jaar 0 bestaat niet.'},
+ {n:3,r:'Wat zijn de jaren zestig?|De jaren 1960 tot en met 1969|De 60e eeuw§Die bestaat nog lang niet: wij leven in de 21e eeuw.|De jaren 1600 tot en met 1699§Dat zijn de jaren zestienhonderd, de 17e eeuw.|60 jaar geleden§De jaren zestig zijn een vast decennium: 1960 tot en met 1969.|uitleg:De jaren zestig zijn de jaren 1960–1969.'},
+ {n:4,r:'Is 300 v.Chr. eerder of later dan 200 v.Chr.?|Eerder|Later§Voor Christus tel je terug: een groter getal is langer geleden.|Hetzelfde jaar§300 en 200 zijn verschillende jaren.|Dat kun je niet zeggen§Dat kun je wel: voor Christus is een groter getal langer geleden.|uitleg:Voor Christus tel je terug naar het jaar 1. 300 v.Chr. ligt verder weg dan 200 v.Chr., dus eerder.'},
+ {n:4,r:'Wat is een tijdgenoot?|Iemand die in dezelfde tijd leefde|Iemand die precies even oud is als jij§Tijdgenoten leefden in dezelfde tijd, maar hoeven niet even oud te zijn.|Een klok die de tijd van vroeger laat zien§Een tijdgenoot is een mens, geen klok.|Een historicus die nu over vroeger schrijft§Een historicus van nu leefde niet in dezelfde tijd als de mensen over wie hij schrijft.|uitleg:Tijdgenoten leefden in dezelfde tijd. Rembrandt en Michiel de Ruyter waren tijdgenoten.'},
+ {n:5,r:'Wat is een anachronisme?|Iets wat niet in die tijd past, zoals een ridder met een horloge|Een heel oude kaart waarop een land anders getekend is§Een oude kaart past juist wel bij zijn eigen tijd.|Een tijdvak waarin veel verschillende dingen gebeurden§Een anachronisme is één ding op de verkeerde plek in de tijd, geen tijdvak.|Een jaartal van vóór het begin van onze jaartelling§Dat is een jaartal voor Christus, geen anachronisme.|uitleg:Een anachronisme is iets wat in de verkeerde tijd is geplaatst.'}
 ];
 
 // ===== Domeinen Tijdvakken (P), Canon van Nederland (C) en Begrippen (B) =====
@@ -1501,6 +1517,10 @@ const TIJDWOORDEN = [
 // kenmerkende aspecten centraal en worden de vensters daaraan gekoppeld.
 const buren = (nr,max=10) => TIJDVAKKEN.filter(x=>x.nr!==nr&&x.nr<=Math.max(max,4)).sort((a,b)=>Math.abs(a.nr-nr)-Math.abs(b.nr-nr));
 
+// waarom-uitleg bij een fout tijdvak, een foute periode van jaren en een fout canonvenster
+const fbTv = x => `Tijdvak ${x.nr} is de tijd van ${tvKlein(x)} (${x.jaren}).`;
+const fbVenster = x => `${x.naam} (${x.jaar}) gaat over iets anders: ${x.kern}.`;
+const fbKa = x => `Dat kenmerkend aspect hoort bij tijdvak ${x.tv}, de tijd van ${tvKlein(TV(x.tv))}.`;
 // ---------- hulp voor de extra vraagvormen ----------
 // goede antwoorden bij een getypt tijdvak: naam, nummer, 'tijdvak 3', 'de tijd van monniken en ridders'
 const tvAlt = k => { const t=TV(k); return [tvNaam(k),String(k),'tijdvak '+k,'tijdvak '+k+': '+t.naam,'de tijd van '+tvKlein(t),'tijd van '+tvKlein(t)] };
@@ -1523,14 +1543,14 @@ function tijdvakLD(n,k){
       let soort=r.pick(vormen); const vs=CANON.filter(c=>c.tv===k); if(soort==='venster'&&!vs.length) soort='kenmerk';
       const ka=KA.filter(x=>x.tv===k); if(soort.startsWith('ka')&&!ka.length) soort='kenmerk';
       const ander=buren(k,tvTot(n));
-      if(soort==='kenmerk'){ const m=r.pick(t.kenmerken); return {vraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>`,openVraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),fout:ander.map(x=>tvNaam(x.nr)),uitleg:`Dit hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}).`} }
-      if(soort==='jaren') return {vraag:`Welke jaren horen bij tijdvak ${k}, de tijd van ${tvKlein(t)}?`,goed:t.jaren,fout:ander.map(x=>x.jaren),uitleg:`De tijd van ${tvKlein(t)} loopt ${/^tot /.test(t.jaren)?'':'van '}${t.jaren}.`};
-      if(soort==='naam') return {vraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?`,openVraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:`De tijd van ${tvKlein(t)}`,fout:ander.map(x=>`De tijd van ${tvKlein(x)}`),uitleg:`${t.jaren} is tijdvak ${k}, de tijd van ${tvKlein(t)}.`};
-      if(soort==='venster'){ const c=r.pick(vs); return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),fout:ander.map(x=>tvNaam(x.nr)),uitleg:`${c.naam}: ${c.kern}. Dat hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)}.`} }
+      if(soort==='kenmerk'){ const m=r.pick(t.kenmerken); return {vraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>`,openVraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`Dit hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}).`} }
+      if(soort==='jaren') return {vraag:`Welke jaren horen bij tijdvak ${k}, de tijd van ${tvKlein(t)}?`,goed:t.jaren,...FB(ander,x=>x.jaren,x=>`${x.jaren} zijn de jaren van tijdvak ${x.nr}, de tijd van ${tvKlein(x)}.`),uitleg:`De tijd van ${tvKlein(t)} loopt ${/^tot /.test(t.jaren)?'':'van '}${t.jaren}.`};
+      if(soort==='naam') return {vraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?`,openVraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:`De tijd van ${tvKlein(t)}`,...FB(ander,x=>`De tijd van ${tvKlein(x)}`,fbTv),uitleg:`${t.jaren} is tijdvak ${k}, de tijd van ${tvKlein(t)}.`};
+      if(soort==='venster'){ const c=r.pick(vs); return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam}: ${c.kern}. Dat hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)}.`} }
       const a=r.pick(ka), anderKa=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3);
-      if(soort==='ka') return {vraag:`Bij welk tijdvak hoort dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:tvNaam(k),fout:ander.map(x=>tvNaam(x.nr)),uitleg:`"${a.ka}" is kenmerkend aspect ${a.nr} van tijdvak ${k}. ${a.uitleg}`};
-      if(soort==='kavb') return {vraag:`Bij welk kenmerkend aspect past dit voorbeeld?<br><i>${a.vb}</i>`,goed:a.ka,fout:anderKa.map(x=>x.ka),uitleg:`${a.vb} Dat is een voorbeeld van: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
-      return {vraag:`Wat betekent dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:a.uitleg,fout:anderKa.map(x=>x.uitleg),uitleg:`${a.ka}: ${a.uitleg.charAt(0).toLowerCase()+a.uitleg.slice(1)} Voorbeeld: ${a.vb}`};
+      if(soort==='ka') return {vraag:`Bij welk tijdvak hoort dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`"${a.ka}" is kenmerkend aspect ${a.nr} van tijdvak ${k}. ${a.uitleg}`};
+      if(soort==='kavb') return {vraag:`Bij welk kenmerkend aspect past dit voorbeeld?<br><i>${a.vb}</i>`,goed:a.ka,...FB(anderKa,x=>x.ka,fbKa),uitleg:`${a.vb} Dat is een voorbeeld van: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
+      return {vraag:`Wat betekent dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:a.uitleg,...FB(anderKa,x=>x.uitleg,x=>`Dat is de uitleg van een ander kenmerkend aspect: ${x.ka.charAt(0).toLowerCase()+x.ka.slice(1)} (tijdvak ${x.tv}).`),uitleg:`${a.ka}: ${a.uitleg.charAt(0).toLowerCase()+a.uitleg.slice(1)} Voorbeeld: ${a.vb}`};
     },
     volgMaak:r=>{ const pool=TIJDVAKKEN.filter(x=>x.nr!==k&&x.nr<=Math.max(4,tvTot(n)));
       if(r.ja()){ const s=r.shuffle(pool).slice(0,n<=2?2:3).concat([t]).sort((a,b)=>a.nr-b.nr);
@@ -1558,8 +1578,8 @@ for(let n=1;n<=12;n++){
   // Niveau 1: nog maar één tijdvak; daarom ook het grote overzicht (tien tijdvakken met hun pictogram)
   if(n<=2) MC({id:`P${n}.overzicht`,niv:n,dom:'P',sub:'tv'+FOCUS[n][0],tv:FOCUS[n][0],naam:'De tien tijdvakken op een rij',
     uitleg:'De geschiedenis is verdeeld in tien tijdvakken. Elk tijdvak heeft een naam die vertelt wie er toen belangrijk waren, zoals jagers en boeren of monniken en ridders.',
-    maak:r=>{ const t=r.pick(TIJDVAKKEN); return r.ja() ? {vraag:`Welk nummer heeft het tijdvak <b>${t.naam}</b>?`,goed:`Tijdvak ${t.nr}`,fout:buren(t.nr).map(x=>`Tijdvak ${x.nr}`),uitleg:`${t.naam} is tijdvak ${t.nr} (${t.jaren}).`}
-      : {vraag:`Wat is de naam van tijdvak ${t.nr}?`,goed:t.naam,fout:buren(t.nr).map(x=>x.naam),uitleg:`Tijdvak ${t.nr} is de tijd van ${tvKlein(t)} (${t.jaren}).`} },
+    maak:r=>{ const t=r.pick(TIJDVAKKEN); return r.ja() ? {vraag:`Welk nummer heeft het tijdvak <b>${t.naam}</b>?`,goed:`Tijdvak ${t.nr}`,...FB(buren(t.nr),x=>`Tijdvak ${x.nr}`,x=>`Tijdvak ${x.nr} is ${x.naam} (${x.jaren}).`),uitleg:`${t.naam} is tijdvak ${t.nr} (${t.jaren}).`}
+      : {vraag:`Wat is de naam van tijdvak ${t.nr}?`,goed:t.naam,...FB(buren(t.nr),x=>x.naam,x=>`${x.naam} is tijdvak ${x.nr}.`),uitleg:`Tijdvak ${t.nr} is de tijd van ${tvKlein(t)} (${t.jaren}).`} },
     volgMaak:r=>{ const s=r.shuffle(TIJDVAKKEN).slice(0,4).sort((a,b)=>a.nr-b.nr);
       return {vraag:'Zet deze tijdvakken op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>`${x.ic||''} ${x.naam}`),uitleg:s.map(x=>`${x.nr}. ${x.naam}`).join(' · ')} }});
 }
@@ -1574,12 +1594,12 @@ function vensterLD(c){
     maak:r=>{
       const soorten=['hints','kern','wat','tijdvak','jaar'].concat(extra.length?['extra','extra','extra']:[]);
       const s=r.pick(soorten), a=anderen();
-      if(s==='hints'){ const zelfde=a.filter(x=>x.soort===c.soort); return {vraag:`<b>Wie of wat ben ik?</b>${hintBlok(c.hints)}`,openVraag:`<b>Wie of wat ben ik?</b> Typ de naam.${hintBlok(c.hints)}`,open:c.naam,alt:naamAlt(c),goed:c.naam,fout:(zelfde.length>=3?zelfde:a).map(x=>x.naam),uitleg:`Het gaat over ${c.naam} (${c.jaar}): ${c.kern}.`} }
-      if(s==='kern') return {vraag:`Welk canonvenster is dit?<br><i>${Cap(c.kern)}.</i>`,openVraag:`Welk canonvenster is dit? Typ de naam.<br><i>${Cap(c.kern)}.</i>`,open:c.naam,alt:naamAlt(c),goed:c.naam,fout:a.map(x=>x.naam),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
-      if(s==='wat') return {vraag:`Wie of wat was <b>${mid(c.naam)}</b>?`,goed:Cap(c.kern),fout:a.map(x=>Cap(x.kern)),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
-      if(s==='tijdvak') return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(c.tv),goed:tvNaam(c.tv),fout:buren(c.tv).map(x=>tvNaam(x.nr)),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(t)}.`};
-      if(s==='jaar') return {vraag:`Welke jaartallen horen bij <b>${mid(c.naam)}</b>?`,goed:c.jaar,fout:a.filter(x=>x.jaar!==c.jaar).map(x=>x.jaar),uitleg:`${c.naam}: ${c.jaar}. ${c.g} in ${jTekst(c.j)}.`};
-      const q=r.pick(extra); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg});
+      if(s==='hints'){ const zelfde=a.filter(x=>x.soort===c.soort); return {vraag:`<b>Wie of wat ben ik?</b>${hintBlok(c.hints)}`,openVraag:`<b>Wie of wat ben ik?</b> Typ de naam.${hintBlok(c.hints)}`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(zelfde.length>=3?zelfde:a,x=>x.naam,fbVenster),uitleg:`Het gaat over ${c.naam} (${c.jaar}): ${c.kern}.`} }
+      if(s==='kern') return {vraag:`Welk canonvenster is dit?<br><i>${Cap(c.kern)}.</i>`,openVraag:`Welk canonvenster is dit? Typ de naam.<br><i>${Cap(c.kern)}.</i>`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(a,x=>x.naam,fbVenster),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
+      if(s==='wat') return {vraag:`Wie of wat was <b>${mid(c.naam)}</b>?`,goed:Cap(c.kern),...FB(a,x=>Cap(x.kern),x=>`Dat is ${mid(x.naam)} (${x.jaar}).`),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
+      if(s==='tijdvak') return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(c.tv),goed:tvNaam(c.tv),...FB(buren(c.tv),x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(t)}.`};
+      if(s==='jaar') return {vraag:`Welke jaartallen horen bij <b>${mid(c.naam)}</b>?`,goed:c.jaar,...FB(a.filter(x=>x.jaar!==c.jaar),x=>x.jaar,x=>`Bij ${mid(x.naam)} horen de jaartallen ${x.jaar}.`),uitleg:`${c.naam}: ${c.jaar}. ${c.g} in ${jTekst(c.j)}.`};
+      const q=r.pick(extra); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)}: ${c.kern} (${c.jaar}).`});
     },
     volgMaak:r=>{ const s=tijdlijnReeks(r,c,CANON.filter(x=>x.niv<=Math.max(c.niv,2)),c.niv<=4?2:3); if(!s) return null;
       return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} },
@@ -1602,11 +1622,11 @@ function vensterLD(c){
 CANON.forEach(vensterLD);
 // Niveau 1 heeft maar twee vensters: daar ook een leerdoel over wat de canon is
 MC({id:'C1.canon',niv:1,dom:'C',sub:'tv1',tv:1,naam:'Wat is de Canon van Nederland?',uitleg:'De Canon van Nederland is een lijst van vijftig vensters: personen, gebeurtenissen en voorwerpen die samen het verhaal van Nederland vertellen. Elk venster hoort bij een tijdvak.',
-  maak:r=>lijstMC(r.pick(['Wat is de Canon van Nederland?|Een lijst van vijftig onderwerpen uit onze geschiedenis|Een groot kanon dat schoot in de Gouden Eeuw|Een boek met alle koningen van Nederland|Een museum in Amsterdam vol oude spullen|uitleg:De canon heeft vijftig vensters, van Trijntje tot het Oranjegevoel.',
-    'Hoeveel vensters heeft de Canon van Nederland?|50|10|12|100|uitleg:De canon heeft vijftig vensters.',
-    'Wat is het oudste venster van de canon?|Trijntje|De hunebedden|Karel de Grote|De Romeinse limes|uitleg:Trijntje leefde rond 5500 v.Chr. en is het oudste venster.',
-    'Waarom heet een onderwerp in de canon een venster?|Je kijkt erdoor naar een stukje van het verleden|Het hangt in een museum veilig achter glas|Elk onderwerp is gemaakt van gekleurd glas|Je mag het alleen van buitenaf bekijken|uitleg:Een venster is als een raam: je kijkt erdoorheen naar een stukje geschiedenis.',
-    'Welk venster gaat over de eerste boeren in Nederland?|De hunebedden|Trijntje|De Romeinse limes|Karel de Grote|uitleg:De hunebedden werden gebouwd door de eerste boeren. Trijntje was nog een jager-verzamelaar.'])),
+  maak:r=>lijstMC(r.pick(['Wat is de Canon van Nederland?|Een lijst van vijftig onderwerpen uit onze geschiedenis|Een groot kanon dat schoot in de Gouden Eeuw§Een kanon is een wapen. De canon is een lijst met vijftig onderwerpen.|Een boek met alle koningen van Nederland§In de canon staan niet alleen koningen, maar ook gewone mensen, gebeurtenissen en voorwerpen.|Een museum in Amsterdam vol oude spullen§De canon is geen gebouw, maar een lijst met vijftig vensters.|uitleg:De canon heeft vijftig vensters, van Trijntje tot het Oranjegevoel.',
+    'Hoeveel vensters heeft de Canon van Nederland?|50|10§Tien is het aantal tijdvakken, niet het aantal vensters.|12§De canon heeft veel meer vensters: vijftig.|100§Zoveel zijn het er niet: de canon heeft vijftig vensters.|uitleg:De canon heeft vijftig vensters.',
+    'Wat is het oudste venster van de canon?|Trijntje|De hunebedden§De hunebedden zijn jonger. De eerste boeren bouwden ze, na de tijd van Trijntje.|Karel de Grote§Karel de Grote leefde rond 800, veel later.|De Romeinse limes§De limes is uit de tijd van de Romeinen, rond het begin van onze jaartelling.|uitleg:Trijntje leefde rond 5500 v.Chr. en is het oudste venster.',
+    'Waarom heet een onderwerp in de canon een venster?|Je kijkt erdoor naar een stukje van het verleden|Het hangt in een museum veilig achter glas§Een venster in de canon is geen echt raam. Het is een manier van kijken naar een stukje van het verleden.|Elk onderwerp is gemaakt van gekleurd glas§De vensters zijn onderwerpen, geen ramen van glas.|Je mag het alleen van buitenaf bekijken§Juist niet: je kijkt door het venster naar binnen, naar een stukje van het verleden.|uitleg:Een venster is als een raam: je kijkt erdoorheen naar een stukje geschiedenis.',
+    'Welk venster gaat over de eerste boeren in Nederland?|De hunebedden|Trijntje§Trijntje was nog een jager-verzamelaar, geen boer.|De Romeinse limes§De limes is de grens van het Romeinse Rijk, veel later dan de eerste boeren.|Karel de Grote§Karel de Grote was een keizer rond 800, geen boer uit de prehistorie.|uitleg:De hunebedden werden gebouwd door de eerste boeren. Trijntje was nog een jager-verzamelaar.'])),
   volgMaak:r=>{ const s=r.shuffle(CANON.filter(x=>x.niv<=2)).slice(0,3).sort((a,b)=>a.j-b.j);
     return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} }});
 
@@ -1616,11 +1636,11 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
   MC({id:`C${n}.tv${k}`,niv:n,dom:'C',sub:'tv'+k,tv:k,naam:`Canon verdiept: tijdvak ${k}`,
     uitleg:`De vensters uit tijdvak ${k} zijn voorbeelden van de kenmerkende aspecten van de tijd van ${tvKlein(TV(k))}. Met een venster kun je een kenmerkend aspect uitleggen.`,
     maak:r=>{ const c=r.pick(vs), a=KAN[c.ka], s=r.pick(['ka','ka','venster','extra','hints']);
-      const kaFout=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.ka), vFout=CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.naam);
-      if(s==='ka'&&a) return {vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,fout:kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
-      if(s==='venster'&&a) return {vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,fout:vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
-      if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,fout:CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2).map(x=>x.naam),uitleg:`Het gaat over ${c.naam}: ${c.kern}.`};
-      const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg}); },
+      const kaFout=FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa), vFout=FB(CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.naam,x=>`${x.naam} hoort bij tijdvak ${x.tv}: ${x.kern}.`);
+      if(s==='ka'&&a) return {vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,...kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
+      if(s==='venster'&&a) return {vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
+      if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster),uitleg:`Het gaat over ${c.naam}: ${c.kern}.`};
+      const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)}: ${c.kern} (${c.jaar}).`}); },
     volgMaak:r=>{ const s=tijdlijnReeks(r,r.pick(vs),CANON,3); if(!s) return null;
       return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} },
     tweeMaak:r=>{ const c=r.pick(vs), a=KAN[c.ka]; if(!a) return null;
@@ -1664,8 +1684,8 @@ function begripLD(n,k,lv){
     uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen als ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je de betekenis, dan begrijp je de verhalen en de toetsvragen beter.`,
     maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
       // om en om: van uitleg naar begrip, of van begrip naar uitleg (typen vraagt altijd het begrip)
-      if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),fout:anderen().filter(y=>y.b!==x.b).map(y=>Cap(y.u))},basis);
-      return Object.assign({vraag:vraagB,goed:x.b,fout:anderen().filter(y=>y.b!==x.b).map(y=>y.b)},basis) },
+      if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),...FB(anderen().filter(y=>y.b!==x.b),y=>Cap(y.u),y=>`Dat is de betekenis van ${y.b}.`)},basis);
+      return Object.assign({vraag:vraagB,goed:x.b,...FB(anderen().filter(y=>y.b!==x.b),y=>y.b,y=>`${Cap(y.b)} betekent iets anders: ${y.u}.`)},basis) },
     koppel:(v,r)=>{ const ks=r.shuffle(eigen).slice(0,4); return {vraag:'Koppel elk begrip aan de goede betekenis.',paren:ks.map(x=>[x.b,Cap(x.u)])} }
   });
 }
@@ -1758,27 +1778,27 @@ function tikVier(r,lijst,soortGoed){ const sp=lijst.map(x=>x.split('|')); const 
 const binnenBand = (lijst,n) => { const b=band(n); const l=lijst.filter(x=>x.b===b); return l.length?l.concat(lijst.filter(x=>x.b===b-1)):lijst.filter(x=>x.b<b) };
 
 for(let n=1;n<=12;n++){
-  MC({id:`R${n}.inhoud`,niv:n,dom:'R',sub:'inhoud',naam:'Wat vertelt deze bron?',
+  MC({id:`R${n}.inhoud`,niv:n,dom:'R',sub:'inhoud',naam:'Wat vertelt deze bron?',waarom:'Dat staat niet in de bron en is er ook niet aan te zien. Kijk alleen naar wat er echt staat of te zien is.',
     uitleg:'Een bron is alles wat uit het verleden overgebleven is: voorwerpen, teksten, afbeeldingen. Lees of bekijk de bron goed en kijk alleen naar wat er echt staat of te zien is.',
     maak:r=>{ const q=r.pick(binnenBand(PI,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:q.uitleg,_q:q} },
     tweeMaak:(r,v)=>bronTwee(v,n) });
   MC({id:`R${n}.soort`,niv:n,dom:'R',sub:'maker',naam:n<=4?'Uit die tijd of later gemaakt?':'Primaire en secundaire bronnen',flits:true,
     uitleg:'Een bron uit de tijd zelf heet een primaire bron (een munt, een brief, een foto van toen). Iets wat later over het verleden is gemaakt, zoals je geschiedenisboek of een film van nu, is een secundaire bron.',
     maak:r=>{ const [b,s]=r.pick(BRON_SOORT).split('|'); const p=s==='p';
-      return n<=4 ? {vraag:`<b>${b}</b>. Is deze bron gemaakt in de tijd zelf, of later?`,goed:p?'In de tijd zelf':'Later, over het verleden',fout:p?['Later, over het verleden','Dat kun je nooit weten']:['In de tijd zelf','Dat kun je nooit weten'],uitleg:p?'Deze bron is gemaakt in de tijd zelf.':'Deze bron is later gemaakt, over het verleden.'}
-        : {vraag:`<b>${b}</b>. Wat voor bron is dit?`,goed:p?'Een primaire bron':'Een secundaire bron',fout:p?['Een secundaire bron','Geen bron']:['Een primaire bron','Geen bron'],uitleg:p?'Gemaakt in de tijd zelf: een primaire bron.':'Later gemaakt over het verleden: een secundaire bron.'} },
+      return n<=4 ? {vraag:`<b>${b}</b>. Is deze bron gemaakt in de tijd zelf, of later?`,goed:p?'In de tijd zelf':'Later, over het verleden',fout:p?['Later, over het verleden','Dat kun je nooit weten']:['In de tijd zelf','Dat kun je nooit weten'],fbs:{'Later, over het verleden':'Deze bron komt uit de tijd zelf: hij is gemaakt toen het gebeurde.','In de tijd zelf':'Deze bron is pas later gemaakt, door iemand die er zelf niet bij was.','Dat kun je nooit weten':'Dat kun je wel weten: kijk wanneer de bron gemaakt is. Toen het gebeurde, of pas later?'},uitleg:p?'Deze bron is gemaakt in de tijd zelf.':'Deze bron is later gemaakt, over het verleden.'}
+        : {vraag:`<b>${b}</b>. Wat voor bron is dit?`,goed:p?'Een primaire bron':'Een secundaire bron',fout:p?['Een secundaire bron','Geen bron']:['Een primaire bron','Geen bron'],fbs:{'Een secundaire bron':'Deze bron komt uit de tijd zelf. Dan is het een primaire bron.','Een primaire bron':'Deze bron is later gemaakt, over het verleden. Dan is het een secundaire bron.','Geen bron':'Alles wat iets vertelt over het verleden is een bron: voorwerpen, teksten, beelden, ook boeken en films van nu.'},uitleg:p?'Gemaakt in de tijd zelf: een primaire bron.':'Later gemaakt over het verleden: een secundaire bron.'} },
     tikMaak:r=>Object.assign(tikVier(r,BRON_SOORT,'p'),{vraag:n<=4?'Tik alle bronnen aan die gemaakt zijn <b>in de tijd zelf</b>.':'Tik alle <b>primaire</b> bronnen aan.',zinnen:true,
       uitleg:'Primair (uit de tijd zelf): voorwerpen, brieven, foto\'s en kranten van toen. Secundair: alles wat later over het verleden is gemaakt, zoals boeken, films en websites van nu.'}) });
-  if(n>=2) MC({id:`R${n}.maker`,niv:n,dom:'R',sub:'maker',naam:'Wie maakte de bron, en waarom?',
+  if(n>=2) MC({id:`R${n}.maker`,niv:n,dom:'R',sub:'maker',naam:'Wie maakte de bron, en waarom?',waarom:'Dat past niet bij deze maker. Vraag je af: wie maakte dit, wanneer, en wat wilde hij of zij bereiken?',
     uitleg:'Elke bron is door iemand gemaakt, met een bedoeling. Vraag je af: wie maakte dit, wanneer, en wat wilde de maker bereiken?',
     maak:r=>{ const q=r.pick(binnenBand(PM,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:q.uitleg,_q:q} },
     tweeMaak:(r,v)=>bronTwee(v,n) });
   MC({id:`R${n}.feit`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Feit of mening?',flits:true,
     uitleg:'Een feit kun je controleren: het is waar of niet waar. Een mening is wat iemand ervan vindt; daar kun je het mee oneens zijn. Woorden als mooiste, beste en saai wijzen vaak op een mening.',
-    maak:r=>{ const [z,s]=r.pick(FEIT_MENING).split('|'); const f=s==='f'; return {vraag:`<i>${z}</i><br>Is dit een feit of een mening?`,goed:f?'Een feit':'Een mening',fout:f?['Een mening','Allebei niet']:['Een feit','Allebei niet'],uitleg:f?'Dit kun je controleren in bronnen: een feit.':'Dit is wat iemand ervan vindt: een mening.'} },
+    maak:r=>{ const [z,s]=r.pick(FEIT_MENING).split('|'); const f=s==='f'; return {vraag:`<i>${z}</i><br>Is dit een feit of een mening?`,goed:f?'Een feit':'Een mening',fout:f?['Een mening','Allebei niet']:['Een feit','Allebei niet'],fbs:{'Een mening':'Dit kun je controleren in bronnen. Dan is het een feit, geen mening.','Een feit':'Dit kun je niet controleren: het is wat iemand ervan vindt. Woorden als mooiste, beste of saai wijzen op een mening.','Allebei niet':'Elke zin is een feit (te controleren) of een mening (wat iemand ervan vindt).'},uitleg:f?'Dit kun je controleren in bronnen: een feit.':'Dit is wat iemand ervan vindt: een mening.'} },
     tikMaak:r=>Object.assign(tikVier(r,FEIT_MENING,'m'),{vraag:'Tik alle <b>meningen</b> aan.',zinnen:true,
       uitleg:'Een mening herken je aan woorden als mooiste, beste, saai of gezellig: daar kun je het mee oneens zijn. Een feit kun je controleren.'}) });
-  if(n>=5) MC({id:`R${n}.betrouwbaar`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Betrouwbaar en bruikbaar',
+  if(n>=5) MC({id:`R${n}.betrouwbaar`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Betrouwbaar en bruikbaar',waarom:'Kijk naar de maker: was die erbij, had die er verstand van, en had die een reden om te overdrijven? En helpt de bron echt bij deze vraag?',
     uitleg:'Betrouwbaar: kun je erop aan dat het klopt? Kijk naar de maker, of die erbij was en of die een reden had om te overdrijven. Bruikbaar: helpt de bron jou bij je vraag?',
     maak:r=>{ const q=r.pick(binnenBand(PB,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
     tikMaak:r=>Object.assign(tikVier(r,BETROUW_TIK,'j'),{vraag:'Tik alles aan wat een bron <b>betrouwbaarder</b> maakt.',zinnen:true,
@@ -1841,15 +1861,15 @@ for(let n=1;n<=12;n++){
   const po=binnenBand(PO,n);
   MC({id:`V${n}.oorzaak`,niv:n,dom:'V',sub:'oorzaak',naam:'Oorzaak en gevolg',
     uitleg:'Een oorzaak is de reden waarom iets gebeurt. Een gevolg is wat er daardoor gebeurt. Test het met het woord "daardoor": oorzaak, daardoor gevolg.',
-    maak:r=>{ const q=r.pick(po), ander=PO.filter(x=>x!==q); return r.ja() ? {vraag:`<i>${q.o}.</i><br>Wat was daarvan een <b>gevolg</b>?`,goed:Cap(q.g),fout:ander.map(x=>Cap(x.g)),uitleg:`${q.o}. Daardoor ${q.g}.`}
-      : {vraag:`<i>${Cap(q.g)}.</i><br>Wat was daarvan de <b>oorzaak</b>?`,goed:q.o,fout:ander.map(x=>x.o),uitleg:`${q.o}. Daardoor ${q.g}.`} },
+    maak:r=>{ const q=r.pick(po), ander=PO.filter(x=>x!==q); return r.ja() ? {vraag:`<i>${q.o}.</i><br>Wat was daarvan een <b>gevolg</b>?`,goed:Cap(q.g),...FB(ander,x=>Cap(x.g),x=>`Dat is een gevolg van iets anders, namelijk: ${x.o}.`),uitleg:`${q.o}. Daardoor ${q.g}.`}
+      : {vraag:`<i>${Cap(q.g)}.</i><br>Wat was daarvan de <b>oorzaak</b>?`,goed:q.o,...FB(ander,x=>x.o,x=>`Dat is de oorzaak van iets anders: daardoor ${x.g}.`),uitleg:`${q.o}. Daardoor ${q.g}.`} },
     koppel:(v,r)=>{ const ks=r.shuffle(po).slice(0,4); return {vraag:'Koppel elke oorzaak aan het gevolg.',paren:ks.map(x=>[x.o,Cap(x.g)])} } });
-  MC({id:`V${n}.verandering`,niv:n,dom:'V',sub:'verandering',naam:'Wat veranderde er en wat bleef hetzelfde?',
+  MC({id:`V${n}.verandering`,niv:n,dom:'V',sub:'verandering',naam:'Wat veranderde er en wat bleef hetzelfde?',waarom:'Vergelijk het voor en het na: wat was er daarna anders dan ervoor, en wat bleef hetzelfde?',
     uitleg:'Geschiedenis gaat over verandering: wat was anders dan ervoor? Maar ook over continuïteit: wat bleef hetzelfde? Vergelijk steeds het "voor" en het "na".',
     maak:r=>{ const q=r.pick(binnenBand(PV,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
     tikMaak:r=>Object.assign(tikVier(r,VERANDER_TIK,'v'),{vraag:'Tik alle zinnen aan die over een <b>verandering</b> gaan. De andere zinnen gaan over iets wat hetzelfde bleef.',zinnen:true,
       uitleg:'Een verandering: na een bepaald moment was het anders dan ervoor. Continuïteit: iets bleef lange tijd hetzelfde.'}) });
-  MC({id:`V${n}.heden`,niv:n,dom:'V',sub:'nu',naam:'Het verleden in het heden',
+  MC({id:`V${n}.heden`,niv:n,dom:'V',sub:'nu',naam:'Het verleden in het heden',waarom:'Dat komt niet uit deze geschiedenis. Zoek het spoor: uit welke tijd komt het, en wat herinnert eraan?',
     uitleg:'Het verleden zie je overal terug: in plaatsnamen, gebouwen, feestdagen, onze taal en onze wetten. En mensen kijken soms verschillend naar hetzelfde verleden.',
     maak:r=>{ const q=r.pick(binnenBand(PH,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,uitleg:q.uitleg} },
     koppel:(v,r)=>({vraag:'Koppel wat je nu ziet aan waar het vandaan komt.',paren:r.shuffle(HEDEN_KOPPEL).slice(0,4)}) });
@@ -1924,10 +1944,11 @@ for(let n=1;n<=12;n++){
       // jonge leerlingen (niveau 1-2) alleen 'wie of wat'; daarna ook 'uit welk tijdvak'
       const tijdvakVraag = n>=2 && r.f()<.35;
       if(tijdvakVraag){ const ander=buren(b.tv,beeldTot(n)).slice(0,5);
-        return {fig:beeldFig(b),vraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?`,goed:tvNaam(b.tv),fout:ander.map(x=>tvNaam(x.nr)),
+        return {fig:beeldFig(b),vraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?`,goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv),
           openVraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?${TYP_TV}`,open:TV(b.tv).naam,alt:tvAlt(b.tv),uitleg} }
       const fout=(b.soort==='persoon'?soortgenoten:soortgenoten.concat(anders)).map(x=>x.wat);
-      return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),
+      const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`${Cap(x.wat)} leefde in tijdvak ${x.tv}, de tijd van ${tvKlein(TV(x.tv))}${x.tv!==b.tv?`, en deze persoon in tijdvak ${b.tv}`:''}. Let op kleding, houding en wat er om de persoon heen staat.`:`${Cap(x.wat)} ziet er anders uit${x.tv!==b.tv?` en hoort bij tijdvak ${x.tv}`:''}. Kijk nog eens goed naar wat je op de afbeelding ziet.`]));
+      return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),fbs,
         openVraag:b.soort==='persoon'?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
         open:b.soort==='persoon'?b.naam:null,alt:b.alt||[],uitleg,b} },
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
@@ -54484,7 +54505,7 @@ function quizHtml(){
      : `<button class="knop zekerknop" onclick="indienen(true)" title="Ik weet het zeker"><b>!</b> Zeker</button><button class="knop gokknop" onclick="indienen(false)" title="Ik gok"><b>?</b> Gok</button>`;
   return `<div class="wrap" id="qz"><div class="top"><button class="terug" onclick="stopSessie()">← Stoppen</button><h1>${esc(SES.titel)}</h1>${SES.soort==='instap'?`<span class="chip">Niveau ${it.niv}</span>`:''}${SES.soort==='toets'?`<span class="chip">Vraag ${SES.i+1} van ${SES.n}</span>`:''}</div>${dots}
    <div class="kaart" style="--k:${d.k}"><div class="qkop"><span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(subVan(it.dom,it.sub).naam)}</span><span class="zacht klein">${esc(label)}${fase?' · '+fase:''}</span><button class="rmknop" onclick="voorlezen()" title="Lees de opgave voor">🔊 Lees voor</button>${tk}</div>
-   <div id="qbody">${modelSteun(it)}${itemHtml(it)}</div>
+   <div id="qbody">${leeropdrachtHtml(it)}${modelSteun(it)}${itemHtml(it)}</div>
    <div id="modelpaneel" class="modelpaneel" hidden></div>
    <div id="qfb"></div>
    <div class="voet" id="qknoppen">${knoppen}</div></div></div><div id="rekenmachine" hidden></div>`;
