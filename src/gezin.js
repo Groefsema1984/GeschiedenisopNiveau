@@ -58,7 +58,7 @@ function gezinStand(t){ if(!S||!S.gezin||!t) return; const was=gezinToegang(); S
   if(was&&!gezinToegang()&&scherm!=='quiz') go('gezinGesloten'); else if(!was&&gezinToegang()&&scherm==='gezinGesloten') go(S.niv?'home':'instapIntro') }
 // iPad/iPhone in de browser: de app op het beginscherm heeft een eigen geheugen, los van Safari.
 // Daarom eerst op het beginscherm zetten en dan in die app koppelen, anders moet het twee keer.
-function gezinEerstBeginscherm(){ if(typeof OPN_TERUG!=='undefined'&&OPN_TERUG) return false; try{ const a=apparaat(); return (a==='ios'||a==='ios-ander')&&!alsApp() }catch(e){ return false } }
+function gezinEerstBeginscherm(){ if((typeof OPN_TERUG!=='undefined'&&OPN_TERUG)||(typeof OPN_SCHIL!=='undefined'&&OPN_SCHIL)) return false; try{ const a=apparaat(); return (a==='ios'||a==='ios-ander')&&!alsApp() }catch(e){ return false } }
 function gezinBeginschermUitleg(){
   return `<div class="kaart" id="gzIos" style="border:2px solid var(--knop)"><h3 style="margin-top:0">📲 Zet ${esc(INST_APP)} op je beginscherm</h3>
    <ol class="inststappen"><li>Tik op de deelknop ${INST_DEEL} en kies <b>Zet op beginscherm</b> ${INST_PLUS}, daarna <b>Voeg toe</b>.</li>
