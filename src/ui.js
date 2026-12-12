@@ -54,7 +54,7 @@ const balk=(b,k)=>`<div class="balk"><i style="width:${Math.max(0,Math.min(100,b
 const TE_JONG = ['groep 3','groep 4'];
 const TE_JONG_TEKST = 'Geschiedenis op Niveau begint in groep 5. Zit je in groep 3 of 4? Oefen dan eerst met Rekenen, Taal en Begrijpend Lezen. Vanaf groep 5 ben je hier welkom!';
 function teJong(k){ if(!TE_JONG.includes(k)) return false; const m=$('#teJong'); if(m){ m.hidden=false; m.textContent=TE_JONG_TEKST } else melding(TE_JONG_TEKST); return true }
-function klasSelect(id,gekozen=''){ const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
+function klasSelect(id,gekozen=''){ if(!gekozen&&globalThis.OPN_GROEP&&KLASSEN.includes('groep '+OPN_GROEP)) gekozen='groep '+OPN_GROEP; const opt=k=>`<option ${k===gekozen?'selected':''}>${esc(k)}</option>`;
   return `<select id="${id}" onchange="teJong(this.value)"><option value="" disabled ${gekozen?'':'selected'}>Kies…</option><optgroup label="Basisschool">${TE_JONG.concat(GROEPEN).map(opt).join('')}</optgroup>${SCHOOLTYPEN.map(t=>`<optgroup label="${t.id}">${KLASSEN.filter(k=>k.endsWith(' '+t.id)).map(opt).join('')}</optgroup>`).join('')}</select>` }
 async function nieuwAccount(){
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
