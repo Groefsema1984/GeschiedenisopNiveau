@@ -50,6 +50,8 @@ function gezinKoekjeWeg(){ try{ document.cookie='opn-koppel=;max-age=0;path=/;Sa
 // opstart met een koppelcode (uit de link of het cookie): al gekoppeld → negeren; anders koppelen (op de iPad in Safari eerst naar het beginscherm)
 function gezinOpstart(){
   if(!(GEZIN_KOPPEL||GEZIN_SLEUTEL)||!GEZIN.url) return false;
+  // schooldemo: ?opnieuw=1 bij een proefleerling van een democode begint het vak weer leeg (echte leerlingen blijven ongemoeid)
+  if(S&&S.gezin&&S.id&&S.demoAcc&&new URLSearchParams(location.search).get('opnieuw')==='1'){ try{ localStorage.removeItem(KEY); localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){} S=nieuweStaat() }
   if(S&&S.gezin&&S.id&&!gezinIsOntkoppeld()){ gezinKoekjeWeg(); if(opnNaKoppelen()) return true; try{ if(location.search) history.replaceState(null,'',location.pathname) }catch(e){} return false }
   go('gezinKoppel');
   if(!gezinEerstBeginscherm()) setTimeout(()=>{ if(scherm==='gezinKoppel'&&$('#gzCode')) gezinStart() },60);
@@ -80,7 +82,7 @@ async function gezinStart(){
   const btn=$('#gzStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const url=gezinUrl(), j=await api('koppel',sl?{id:sl.i,token:sl.t}:{code},url);
     S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
-    Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
+    Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,demoAcc:!!j.demo||/^demo\b/i.test(j.naam||''),toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
     try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
     if(j.steun) steunVanServer(j.steun);
     bewaar(false); hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}
