@@ -128,7 +128,7 @@ R.uitgewerkt.push(
   plek:{naam:'Eise Eisinga Planetarium',waar:'Franeker, aan de Eise Eisingastraat',let:'Kijk vooraf wanneer het museum open is.'},
   doe:[['ab','Teken de zon met de planeten eromheen.'],['abc','Maak met ballen of fruit een model van de zon en de planeten.'],
        ['cd','Waarom waren mensen bang toen de planeten dicht bij elkaar stonden?'],['de','Hoe kon een gewone wolkammer zoveel weten van de sterren?'],['e','Wat kun je doen als mensen bang worden door een verkeerde voorspelling? Geef een voorbeeld van nu.']],
-  klas:{voor:'Hoeveel planeten ken jij?',na:'Hang een zonnestelsel aan het plafond van de klas.'}},
+  klas:{voor:'Hoeveel planeten ken jij?',na:'Maak een zonnestelsel aan het plafond van de klas.'}},
  {nr:21,titel:'Van republiek naar eenheidsstaat',periode:'1780–1813',j:1798,g:'Friesland wordt een deel van één Nederlandse staat',tv:7,
   kern:'de tijd van de patriotten en de Fransen, toen Friesland in 1798 zijn eigen bestuur verloor en een deel van één Nederlandse staat werd',
   hints:['Patriotten probeerden in 1787 in Franeker de macht te grijpen.','In 1795 vluchtte de stadhouder naar Engeland.','In 1798 kreeg Nederland zijn eerste grondwet.'],

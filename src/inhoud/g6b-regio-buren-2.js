@@ -61,7 +61,7 @@ R.uitgewerkt.push(
  {nr:15,titel:'Stadhuis',periode:'1554',j:1554,g:'Een huis voor het bestuur',tv:5,
   kern:'hoe de burgemeesters van Buren in 1554 een huis kochten dat stadhuis werd en dat nu een museum is',
   hints:['Het stadhuis staat tegenover de kerk.','Het werd later verbouwd.','Nu zit er een museum in.'],
-  les:{jong:'In 1554 kochten de burgemeesters een huis tegenover de kerk. Dat werd het stadhuis. Daar vergaderden ze over de stad. Nu is het een museum. Er hangt ook een carillon: een toren vol klokjes.',
+  les:{jong:'In 1554 kochten de burgemeesters een huis tegenover de kerk. Dat werd het stadhuis. Daar vergaderden ze over de stad. Nu is het een museum. Er is ook een carillon: een toren vol klokjes.',
        oud:'In 1554 kochten de burgemeesters van Buren een woonhuis tegenover de kerk. Dat werd het stadhuis. In 1613 werd het grondig verbouwd en in de achttiende eeuw nog eens aangepast. Eeuwenlang bestuurde het stadsbestuur Buren vanuit dit gebouw. In 1978 vertrok het bestuur, omdat Buren bij een grotere gemeente kwam. Nu zit in het gebouw het museum Buren en Oranje, over de band tussen Buren en het huis van Oranje. In 1984 kreeg het een carillon.'},
   vragen:['Wanneer kochten de burgemeesters het huis?|In 1554|In 1395|In 1804|In 2013',
           'Wat zit er nu in het oude stadhuis?|Een museum|Een supermarkt|Een school|Een zwembad',

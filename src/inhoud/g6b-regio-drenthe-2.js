@@ -124,7 +124,7 @@ R.uitgewerkt.push(
           'Welke stad bezocht Willem V in 1785?|Meppel|Assen|Emmen|Coevorden',
           'Wie was de leider van de patriotten in Drenthe?|Carel de Vos van Steenwijk|Simon Stevin|Johan Picardt|Willehad',
           'Wat moest iedereen in de Franse tijd kiezen?|Een vaste achternaam|Een geloof|Een beroep|Een woonplaats'],
-  open:['Hoe heetten de aanhangers van de prins?','prinsgezinden','de prinsgezinden','orangisten'],
+  open:['Hoe heetten de voorstanders van de prins?','prinsgezinden','de prinsgezinden','orangisten'],
   plek:{naam:'De Havixhorst',waar:'De Schiphorst, bij Meppel',let:'Bekijk het landhuis en de tuin van buitenaf.'},
   doe:[['ab','Teken een patriot en een prinsgezinde met hun eigen vlag.'],['abc','Zoek uit waar jouw achternaam vandaan komt.'],
        ['cd','Waarom liep het bezoek van de prins uit op een rel?'],['de','Waarom koos een rijke edelman voor de patriotten?'],['e','Hoe lossen we nu meningsverschillen over het bestuur op?']],

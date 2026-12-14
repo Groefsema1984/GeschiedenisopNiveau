@@ -34,7 +34,7 @@ R.uitgewerkt.push(
   kern:'wie Geert Teis was: een onderwijzer uit Stadskanaal die gedichten en liedjes in het Gronings schreef, zoals het Grunnens laid',
   hints:['Zijn echte naam was Gerhard Willem Spitzen.','Hij schreef in het Gronings.','Hij schreef het Groningse volkslied.'],
   les:{jong:'Geert Teis werd in 1864 geboren in Stadskanaal. Hij was meester op school. Hij schreef gedichten en liedjes in het Gronings. Zijn bekendste lied is het Grunnens laid. Dat is het volkslied van Groningen. Het wordt nog steeds gezongen.',
-       oud:'Geert Teis was de schrijversnaam van Gerhard Willem Spitzen, geboren in 1864 in Stadskanaal. Hij was onderwijzer en schreef gedichten, verhalen en toneel in het Gronings. In 1919 schreef hij het Grunnens laid. Het is het enige provinciale volkslied van Nederland dat in een streektaal is geschreven. Op zijn geboortehuis in Stadskanaal hangt een gedenkplaat, en een theater is naar hem genoemd.'},
+       oud:'Geert Teis was de schrijversnaam van Gerhard Willem Spitzen, geboren in 1864 in Stadskanaal. Hij was onderwijzer en schreef gedichten, verhalen en toneel in het Gronings. In 1919 schreef hij het Grunnens laid. Het is het enige provinciale volkslied van Nederland dat in een streektaal is geschreven. Op zijn geboortehuis in Stadskanaal zit een gedenkplaat, en een theater is naar hem genoemd.'},
   vragen:['Wat was het beroep van Geert Teis?|Onderwijzer|Boer|Soldaat|Dokter',
           'In welke taal schreef hij?|In het Gronings|In het Frans|In het Engels|In het Latijn',
           'Welk lied schreef hij?|Het Grunnens laid|Het Wilhelmus|Lang zal ze leven|Sinterklaas kapoentje',

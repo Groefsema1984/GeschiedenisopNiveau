@@ -100,7 +100,7 @@ R.uitgewerkt.push(
   plek:{naam:'Museum Belvédère',waar:'Oranjewoud, bij Heerenveen',let:'Kijk vooraf of er werk van Gerrit Benner te zien is.'},
   doe:[['ab','Schilder een weiland met een lucht in felle kleuren.'],['abc','Kijk buiten naar de lucht. Welke kleuren zie je?'],
        ['cd','Waarom koos Benner voor eenvoudige vormen?'],['de','Kun je een goede kunstenaar worden zonder kunstopleiding? Leg uit.'],['e','Vergelijk een schilderij van Benner met een foto van hetzelfde landschap. Wat laat de schilder zien wat de foto niet laat zien?']],
-  klas:{voor:'Wat is mooi aan het landschap bij jou in de buurt?',na:'Hang een klassententoonstelling op met landschappen in felle kleuren.'}},
+  klas:{voor:'Wat is mooi aan het landschap bij jou in de buurt?',na:'Maak een klassententoonstelling met landschappen in felle kleuren.'}},
  {nr:41,titel:'Het Fries',periode:'ca. 600 – nu',j:1956,g:'Het Fries is de tweede officiële taal van Nederland',tv:10,
   kern:'het Fries, de eigen taal van Friesland, die al vanaf de vroege middeleeuwen bestaat en die nu ongeveer 450.000 mensen spreken',
   hints:['Ik ben een taal die al meer dan duizend jaar bestaat.','Ongeveer 450.000 mensen spreken mij.','Ik heb streektalen zoals Wâldfrysk en Klaaifrysk.'],

@@ -6,7 +6,7 @@ const THUISTIP = {
   eeuwen:['Oefen samen eeuwen met jaartallen die uw kind kent: in welke eeuw ben jij geboren? En opa?','Speel om de beurt: de een noemt een jaartal, de ander zegt de eeuw.'],
   ordenen:['Maak samen een tijdlijn van jullie eigen familie: geboortes, verhuizingen, vakanties.','Leg kaartjes met gebeurtenissen in de juiste volgorde op tafel.'],
   rekenen:['Reken samen: hoe lang geleden is jouw geboortejaar? En het jaar dat opa geboren werd?','Kijk op een gevelsteen of monument naar het jaartal en reken uit hoe oud het is.'],
-  perioden:['Hang de tien tijdvakken op een strook papier op de koelkast en plak er plaatjes bij.','Vraag bij een film of boek: in welk tijdvak speelt dit?'],
+  perioden:['Zet de tien tijdvakken op een strook papier op de koelkast en plak er plaatjes bij.','Vraag bij een film of boek: in welk tijdvak speelt dit?'],
   inhoud:['Bekijk samen een oude foto of brief: wat zie je precies, voordat je gaat uitleggen?','Vraag bij een bron: wat staat er letterlijk, en wat denk je erbij?'],
   maker:['Vraag bij een reclame of filmpje: wie heeft dit gemaakt en wat wil die maker dat jij denkt?','Vergelijk een foto van vroeger met een schilderij: wie maakte het en waarom?'],
   betrouwbaar:['Vergelijk samen twee berichten over hetzelfde nieuws. Waar zijn ze het over eens?','Vraag: was de maker erbij, en had die een reden om te overdrijven?'],

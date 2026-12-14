@@ -94,7 +94,7 @@ R.uitgewerkt = [
   open:['Op welke plek stond het oudste gasthuis van Amsterdam?','Paleis op de Dam','de Dam','Dam'],
   plek:{naam:'De Nes',waar:'Amsterdam',let:'In deze straat stond het Sint-Pietersgasthuis. Bedenk hoe anders het er toen uitzag.'},
   doe:[['ab','Teken een bed in een gasthuis.'],['abc','Vergelijk een gasthuis met een ziekenhuis van nu.'],
-       ['cd','Waarom gaven rijke mensen geld aan gasthuizen?'],['de','Wie zorgt er nu voor zieken en armen?'],['e','Is het eerlijk als zorg afhangt van giften?']],
+       ['cd','Waarom gaven rijke mensen geld aan gasthuizen?'],['de','Wie zorgt er nu voor zieken en armen?'],['e','Is het eerlijk als zorg afhankelijk is van giften?']],
   klas:{voor:'Wie zorgt er voor jou als je ziek bent?',na:'Maak samen een lijst van wat een zieke nodig heeft.'}},
  {nr:6,titel:'Wederdopersoproer',periode:'1535',j:1535,g:'Opstand op de Dam',tv:5,
   kern:'het oproer van de wederdopers in 1535, die het stadhuis op de Dam bezetten, en de strenge straffen voor andersdenkenden daarna',

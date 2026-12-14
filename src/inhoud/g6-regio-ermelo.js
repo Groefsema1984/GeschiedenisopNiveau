@@ -167,7 +167,7 @@ R.uitgewerkt = [
   les:{jong:'Drie is een klein plaatsje midden in het bos. Het is heel oud. Vroeger stond er een toren om bosbranden te zien. In de oorlog verstopten mensen zich in een hol onder de grond. Een jonge man werd daar doodgeschoten.',
        oud:'Drie ligt in het Speulderbos en is een van de oudste bekende plekken van Ermelo: in 855 wordt het al genoemd als Thri. Waar de naam vandaan komt, weet niemand zeker. Rond 1500 vestigden zich er boeren. Vanaf 1923 hielden brandwachten vanuit een toren de bossen in de gaten. In de oorlog werden er holen gegraven voor onderduikers. Op 13 december 1944 werd de 19-jarige Jannes Born bij zo\'n hol doodgeschoten. Er staat een monumentje voor hem.'},
   vragen:['Hoe heette Drie in 855?|Thri|Drieburg|Driestad|Dries',
-          'Waarvoor diende de toren?|Om bosbranden te zien|Om de kerkklok op te hangen|Om vliegtuigen te laten landen|Om graan te malen',
+          'Waarvoor diende de toren?|Om bosbranden te zien|Om er de kerkklok in te zetten|Om vliegtuigen te laten landen|Om graan te malen',
           'Wat werd er in de oorlog gegraven?|Holen voor onderduikers|Een kanaal|Een tunnel naar Duitsland|Een zwembad',
           'Wie wordt bij Drie herdacht?|Jannes Born|Folckerus|Ds. Witteveen|Napoleon'],
   open:['Waarom zochten onderduikers het bos op?','verstoppen','veilig','ver weg','geheim'],

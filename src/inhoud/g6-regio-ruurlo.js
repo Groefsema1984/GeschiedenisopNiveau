@@ -157,7 +157,7 @@ R.uitgewerkt = [
   plek:{naam:'Hessenweg',waar:'Ruurlo',let:'Deze weg heeft een oude naam. Hoe breed zou een Hessenkar zijn geweest?'},
   doe:[['ab','Teken een kar vol turf.'],['abc','Maak een kaart van de route van Ruurlo naar Zutphen.'],
        ['cd','Wat was de Hanze?'],['de','Zoek uit hoe turf wordt gemaakt.'],['e','Waarom werd een kleine plaats als Ruurlo belangrijk voor een stad? Leg uit.']],
-  klas:{voor:'Waarmee verwarmen we nu ons huis?',na:'Bespreek samen: hoe hingen stad en platteland van elkaar af?'}},
+  klas:{voor:'Waarmee verwarmen we nu ons huis?',na:'Bespreek samen: hoe waren stad en platteland van elkaar afhankelijk?'}},
 {nr:10,titel:'Richterambt en De Vente',periode:'1400-1500',j:1450,g:'De richter en een oude boerderij',tv:4,
   kern:'hoe een richter in Ruurlo kleine rechtszaken behandelde en hoe de oude boerderij De Vente eeuwenlang op dezelfde plek stond',
   hints:['De richter werd benoemd door de hertog.','Hij behandelde kleine zaken, zoals diefstal.','Op de plek van De Vente vond men veel paalgaten.'],

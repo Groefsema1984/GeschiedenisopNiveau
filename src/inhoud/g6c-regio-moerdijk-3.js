@@ -141,7 +141,7 @@ R.uitgewerkt.push(
   open:['Wat doet het met een familie als de vader of moeder geen werk heeft?','crisis','werkloos','geld','zorgen'],
   plek:{naam:'De Hoevense Beemden',waar:'bij Oudenbosch',let:'Werklozen legden hier in de crisistijd paden en sloten aan. Kun je zien welk werk met de hand is gedaan?'},
   doe:[['ab','Praat samen over wat je kunt doen als je weinig geld hebt.'],['abc','Wandel door de Hoevense Beemden.'],
-       ['cd','Zoek uit wat werkverschaffing was.'],['de','Zoek uit waarom de crisis van 1929 over de hele wereld ging.'],['e','Waarom kreeg de NSB in de crisistijd aanhangers?']],
+       ['cd','Zoek uit wat werkverschaffing was.'],['de','Zoek uit waarom de crisis van 1929 over de hele wereld ging.'],['e','Waarom kreeg de NSB in de crisistijd veel steun?']],
   klas:{voor:'Wat is een crisis?',na:'Bespreek samen: hoe was het leven tussen de twee wereldoorlogen?'}},
 {nr:35,titel:'Tweede Wereldoorlog: inval',periode:'mei 1940',j:1940,g:'De bruggen in mei 1940',tv:9,
   kern:'hoe Duitse parachutisten op 10 mei 1940 de Moerdijkbruggen veroverden, hoe Zevenbergen werd gebombardeerd en hoe Willemstad op 14 mei viel',

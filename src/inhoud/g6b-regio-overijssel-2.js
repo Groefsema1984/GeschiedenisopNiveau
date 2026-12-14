@@ -105,7 +105,7 @@ R.uitgewerkt.push(
   kern:'de schoonzussen Maria en Ursula van Beckum, die in 1544 bij Delden om hun geloof werden terechtgesteld',
   hints:['Wij waren twee adellijke vrouwen uit Diepenheim.','Wij hadden een ander geloof dan de keizer wilde.','In 1544 werden wij bij Delden ter dood gebracht.'],
   les:{jong:'Vroeger mocht je niet zomaar je eigen geloof kiezen. Maria en Ursula van Beckum geloofden anders dan de keizer wilde. Daarom werden ze in 1544 ter dood gebracht. Later mochten mensen meer zelf kiezen.',
-       oud:'In de zestiende eeuw kozen steeds meer mensen voor een nieuw geloof. Dat mocht niet van keizer Karel V. Maria en Ursula van Beckum, schoonzussen uit Diepenheim, hingen het geloof van de dopers aan. Op 13 november 1544 werden ze bij Delden ter dood gebracht, op bevel van de Twentse drost. Later werd in Overijssel alleen het protestantse geloof toegestaan. In Twente bleven veel mensen katholiek. Pas veel later kwam er echte vrijheid van godsdienst.'},
+       oud:'In de zestiende eeuw kozen steeds meer mensen voor een nieuw geloof. Dat mocht niet van keizer Karel V. Maria en Ursula van Beckum, schoonzussen uit Diepenheim, volgden het geloof van de dopers. Op 13 november 1544 werden ze bij Delden ter dood gebracht, op bevel van de Twentse drost. Later werd in Overijssel alleen het protestantse geloof toegestaan. In Twente bleven veel mensen katholiek. Pas veel later kwam er echte vrijheid van godsdienst.'},
   vragen:['Waarom werden Maria en Ursula ter dood gebracht?|Om hun geloof|Om diefstal|Om een oorlog|Om belasting',
           'Waar gebeurde dat?|Bij Delden|In Amsterdam|In Rome|In Kampen',
           'Welk geloof hadden zij?|Het geloof van de dopers|Het geloof van de Germanen|Geen geloof|Het katholieke geloof',

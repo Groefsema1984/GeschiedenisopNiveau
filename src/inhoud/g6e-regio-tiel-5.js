@@ -5,7 +5,7 @@ R.uitgewerkt.push(
 {nr:41,titel:'De 50.000ste woning in de Gasthuisstraat',periode:'1949',j:1949,g:'Tiel wordt herbouwd',tv:9,
   kern:'hoe Tiel na de oorlog werd herbouwd en hoe in 1949 de 50.000ste woning van de wederopbouw van Nederland in de Gasthuisstraat werd gevierd',
   hints:['Tiel was in 1945 grotendeels verwoest.','In 1949 kwam er een herbouwplan.','Een minister onthulde een plaquette.'],
-  les:{jong:'Na de oorlog was Tiel voor een groot deel kapot. Er moesten heel veel nieuwe huizen komen. In heel Nederland werd gebouwd. In 1949 stond het 50.000ste nieuwe huis van Nederland in Tiel. Dat werd groot gevierd. Er hangt nog een bord aan het huis.',
+  les:{jong:'Na de oorlog was Tiel voor een groot deel kapot. Er moesten heel veel nieuwe huizen komen. In heel Nederland werd gebouwd. In 1949 stond het 50.000ste nieuwe huis van Nederland in Tiel. Dat werd groot gevierd. Er zit nog een bord aan het huis.',
        oud:'In mei 1945 was Tiel door de oorlog grotendeels verwoest. In 1949 werd het plan voor de herbouw van de binnenstad vastgesteld. In heel Nederland werden huizen herbouwd: de wederopbouw. Op 24 februari 1949 vierde Tiel dat de 50.000ste woning van de landelijke wederopbouw in de Gasthuisstraat stond. Er kwamen honderd gasten uit het hele land. De minister van Wederopbouw onthulde een gedenkplaquette op het huis.'},
   vragen:['Hoe zag Tiel eruit in mei 1945?|Grotendeels verwoest|Helemaal nieuw|Onder water|Vol toeristen',
           'Wat is de wederopbouw?|Het herbouwen na de oorlog|Het bouwen van kastelen|Een soort sport|Het afbreken van huizen',

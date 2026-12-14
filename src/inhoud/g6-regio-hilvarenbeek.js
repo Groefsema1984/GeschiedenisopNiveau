@@ -189,7 +189,7 @@ R.uitgewerkt = [
           'Waar ligt het oudste stuk?|In de abdij van Tongerlo|In het Rijksmuseum|In Rome|In Thorn',
           'Wat gebeurde er met de klok van Hildewaris in de oorlog?|Hij werd meegenomen en kwam terug|Hij werd omgesmolten|Hij werd begraven|Hij werd een kanon'],
   open:['Waarom zijn oude oorkonden zo belangrijk voor de geschiedenis van een dorp?','bewijs','naam','jaartal','bron'],
-  plek:{naam:'De klokken van de Sint-Petrus\' Bandenkerk',waar:'Hilvarenbeek',let:'In de toren hangen oude klokken. Luister of je ze hoort luiden.'},
+  plek:{naam:'De klokken van de Sint-Petrus\' Bandenkerk',waar:'Hilvarenbeek',let:'In de toren zitten oude klokken. Luister of je ze hoort luiden.'},
   doe:[['ab','Luister samen naar kerkklokken. Hoeveel slagen tel je?'],['abc','Bekijk samen de toren van de kerk in Hilvarenbeek.'],
        ['cd','Zoek uit wat een oorkonde is.'],['de','Zoek uit waarom de Duitsers in de oorlog kerkklokken meenamen.'],['e','Hoe kan een plaatsnaam in de loop van de tijd veranderen?']],
   klas:{voor:'Hoe weten we hoe oud een dorp is?',na:'Bespreek samen: hoe kreeg Hilvarenbeek zijn naam?'}},

@@ -155,7 +155,7 @@ R.uitgewerkt.push(
   open:['Welke sector werd na de olie de koning op Curaçao?','toerisme','het toerisme'],
   plek:{naam:'Cruiseterminal',waar:'Otrobanda, Willemstad',let:'Kijk hoe groot de cruiseschepen zijn als ze aanmeren.'},
   doe:[['ab','Maak een reisfolder voor Curaçao.'],['abc','Zoek uit hoeveel toeristen er per jaar naar Curaçao komen.'],
-       ['cd','Waarom is het riskant als een eiland afhangt van één soort werk?'],['de','Wat zijn de voor- en nadelen van veel toeristen?'],['e','Hoe kan toerisme goed zijn voor de natuur en de inwoners?']],
+       ['cd','Waarom is het riskant als een eiland afhankelijk is van één soort werk?'],['de','Wat zijn de voor- en nadelen van veel toeristen?'],['e','Hoe kan toerisme goed zijn voor de natuur en de inwoners?']],
   klas:{voor:'Waarom gaan mensen op vakantie naar een eiland?',na:'Ontwerp een toeristische route langs de geschiedenis van Curaçao.'}},
  {nr:36,titel:'Sport',periode:'20e eeuw',j:1996,g:'Klein eiland, grote sporters',tv:10,
   kern:'de grote sporters van Curaçao, zoals honkballer Andruw Jones, keeper Ergilio Hato en zwemster Enith Brigitha',

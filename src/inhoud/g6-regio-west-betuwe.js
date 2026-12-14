@@ -67,7 +67,7 @@ R.uitgewerkt = [
   kern:'hoe in Meteren het graf werd gevonden van een vrouw uit de ijzertijd met bronzen en barnstenen sieraden',
   hints:['Ze werd gevonden in een nieuwe woonwijk.','Ze kreeg de naam Meta.','Ze droeg sieraden van brons en barnsteen.'],
   les:{jong:'In Meteren werd een nieuwe wijk gebouwd. Archeologen vonden daar oude graven. In één graf lag een vrouw. Ze kreeg de naam Meta. Ze had mooie sieraden. Er is een hoofd gemaakt om te laten zien hoe ze haar sieraden droeg.',
-       oud:'Eind 2010 vonden archeologen in de wijk De Plantage in Meteren graven uit de ijzertijd. Tussen de crematiegraven lag het skelet van een vrouw van 30 tot 40 jaar. Ze kreeg de naam Meta, naar Meteren. Ze droeg een armband en hangers van brons en barnsteen. Een restaurateur maakte kopieën van de sieraden en verwerkte ze in het haar van een nagemaakt hoofd. Het gezicht is geen echte reconstructie. De boeren woonden toen met hun vee in één huis.'},
+       oud:'Eind 2010 vonden archeologen in de wijk De Plantage in Meteren graven uit de ijzertijd. Tussen de crematiegraven lag het skelet van een vrouw van 30 tot 40 jaar. Ze kreeg de naam Meta, naar Meteren. Ze droeg een armband en sieraden van brons en barnsteen. Een restaurateur maakte kopieën van de sieraden en verwerkte ze in het haar van een nagemaakt hoofd. Het gezicht is geen echte reconstructie. De boeren woonden toen met hun vee in één huis.'},
   vragen:['Hoe kwam Meta aan haar naam?|Naar het dorp Meteren|Naar een koningin|Naar een ster|Naar een rivier',
           'Waarvan waren haar sieraden?|Brons en barnsteen|Plastic|Zilverpapier|Hout en stro',
           'Uit welke tijd komt Meta?|De ijzertijd|De Tweede Wereldoorlog|De Gouden Eeuw|Onze tijd',

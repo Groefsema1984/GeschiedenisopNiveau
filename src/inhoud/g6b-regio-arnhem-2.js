@@ -42,7 +42,7 @@ R.uitgewerkt.push(
   open:['Waarom is het belangrijk om te weten waar het geld van een buitenplaats vandaan kwam?','zodat we het hele verhaal kennen','het slavernijverleden hoort erbij','mensen leden ervoor','eerlijke geschiedenis'],
   plek:{naam:'Landgoed Zypendaal',waar:'Arnhem, naast park Sonsbeek',let:'Zoek het koetshuis. Wie zou hier vroeger hebben gewerkt?'},
   doe:[['ab','Teken een groot huis met een tuin.'],['abc','Zoek uit wat een oranjerie is.'],
-       ['cd','Hoe hangt de rijkdom van Zypendaal samen met Suriname?'],['de','Waarom is er nu meer aandacht voor het slavernijverleden?'],['e','Hoe kun je een mooi landgoed waarderen en ook het verleden ervan eerlijk vertellen?']],
+       ['cd','Wat heeft de rijkdom van Zypendaal te maken met Suriname?'],['de','Waarom is er nu meer aandacht voor het slavernijverleden?'],['e','Hoe kun je een mooi landgoed waarderen en ook het verleden ervan eerlijk vertellen?']],
   klas:{voor:'Wat weet je over het slavernijverleden?',na:'Maak samen een informatiebord voor Zypendaal dat het hele verhaal vertelt.'}},
  {nr:14,titel:'Regenten in het nauw',periode:'18e eeuw',j:1785,g:'Patriotten tegen regenten',tv:7,
   kern:'hoe de patriotten in Arnhem in opstand kwamen tegen de regenten en de prins, en hoe hun krant werd verbrand',
