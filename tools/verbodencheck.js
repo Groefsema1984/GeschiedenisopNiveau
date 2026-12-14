@@ -4,8 +4,8 @@
 const fs=require('fs'), path=require('path');
 const ROOT=path.join(__dirname,'..');
 const MAPPEN=['src','kerndoelen','uitleg','index.html'];
-// Ook toegestaan: namen van dingen en mensen waar het woord in zit (hangmat, hangar, behang, de familie Van Hangest).
-const TOEGESTAAN=/^(on)?samenhang(end|ende)?$|change|whanganui|^shanghai$|^hangmat(ten)?$|^hangars?$|^behang$|^hangest$/;
+// Ook toegestaan: eigennamen van personen en plaatsen (de familie Van Hangest). Gewone woorden als hangmat, hangar en behang niet.
+const TOEGESTAAN=/^(on)?samenhang(end|ende)?$|change|whanganui|^shanghai$|^hangest$/;
 const VERBODEN=/hang|^hing(en)?$|^gehongen$/;
 let n=0;
 function loop(d){ for(const f of fs.readdirSync(d,{withFileTypes:true})){ const p=path.join(d,f.name);

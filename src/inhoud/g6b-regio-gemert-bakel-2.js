@@ -93,7 +93,7 @@ R.uitgewerkt.push(
        oud:'De Duitsers legden bij De Sijp een klein vliegveld aan. Na de bevrijding in september 1944 maakten Britse soldaten bij Groeskuilen in een paar uur een landingsstrook voor kleine vliegtuigjes van een Britse generaal, die in het kasteel woonde. Het Duitse veld bij De Rips werd met gaas versterkt. In oktober 1944 kwamen er ongeveer tachtig Canadese Spitfires. Door de regen werd het een modderpoel en na twee weken vertrokken ze. Na de oorlog bouwde de NAVO vanaf 1954 vliegbasis De Peel. In 1994 stopte het vliegen. Nu is er een kazerne.'},
   vragen:['Hoe snel legden Britse soldaten de landingsstrook aan?|In een paar uur|In tien jaar|In een maand|In een week',
           'Welke vliegtuigen landden bij De Rips?|Spitfires|Jumbojets|Helikopters|Zeppelins',
-          'Waarom vertrokken de Spitfires snel?|Het veld werd een modderpoel|Ze hadden geen benzine|De oorlog was voorbij|Er was geen hangar',
+          'Waarom vertrokken de Spitfires snel?|Het veld werd een modderpoel|Ze hadden geen benzine|De oorlog was voorbij|Er was geen vliegtuigloods',
           'Wanneer stopte het vliegen op De Peel?|In 1994|In 1944|In 1954|In 2024'],
   open:['Waarom had het leger in de oorlog snel vliegvelden dicht bij het front nodig?','front','snel','steun','vliegtuigen'],
   plek:{naam:'Het gehucht Groeskuilen',waar:'Gemert',let:'Hier lag in 1944 een landingsstrook. Kijk naar de velden. Zou hier een vliegtuigje kunnen landen?'},
