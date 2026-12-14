@@ -54,6 +54,7 @@ jobs:
           node tools/apptest.js
           node tools/itemtest.js
           node tools/noodremtest.js
+          node tools/tweelingtest.js 8765
           node tools/installtest.js
           node tools/xsstest.js
           node tools/contacttest.js
