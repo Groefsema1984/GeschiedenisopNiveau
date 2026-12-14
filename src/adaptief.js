@@ -161,7 +161,8 @@ function volgende(ctx){
   // 2b. plaatjesregel (geschiedenis): bij slim oefenen is minstens één op de drie vragen een vraag met een afbeelding
   if(ctx.modus==='slim'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen'){ const f=SES.figs||[];
     const film=LD['R'+niv+'.film'], vs=SES.films||[];   // en ongeveer één op de zes een kijkvraag bij een eigen filmpje
-    if(film&&vs.length>=5&&!vs.slice(-5).some(Boolean)) return itemVoor(film.id);
+    const mc2=(SES.vormen||[]).length>=2&&SES.vormen.slice(-2).every(v=>v==='mc');   // een filmvraag is meerkeuze: nooit als derde meerkeuze op rij
+    if(film&&!mc2&&vs.length>=5&&!vs.slice(-5).some(Boolean)) return itemVoor(film.id);
     if(f.length>=2&&!f.slice(-2).some(Boolean)){ const b=LD['R'+niv+'.beeld']; if(b) return itemVoor(b.id) } }
   // 3. domein kiezen (slim: zwakste domein krijgt voorrang) en daarbinnen het zwakste leerdoel
   let doms=ctx.dom?[ctx.dom]:DOMEINEN.map(d=>d.id);
@@ -187,6 +188,8 @@ function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?3:x.tr,bron:x.tr===0
     if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>TIKVORMEN.includes(v));
     for(const vorm of shuffle(vs)){ const n=maakItem(id,Object.assign({},opt,{vorm})); if(n.vorm!=='mc'){ it=n; break } } }
   if(h){ h.push(it.vorm); if(h.length>10) h.shift(); const f=SES.figs=SES.figs||[]; f.push(!!it.fig); if(f.length>10) f.shift(); const g=SES.films=SES.films||[]; g.push(/<video/.test(it.fig||'')); if(g.length>10) g.shift() }
+  // nieuw leerdoel: eerst een korte uitleg, één keer per leerdoel (Rosenshine; zoals Rekenen, Taal en Engels)
+  if(x.tr===0&&opt.bron==='nieuw'&&LD[id].uitleg&&!(S.lo&&S.lo[id])){ it.leeropdracht=true; S.lo=Object.assign({},S.lo,{[id]:1}) }
   return it }
 
 // ---------- niveau omlaag ----------
@@ -225,3 +228,31 @@ const BADGES = [
   {id:'alle',e:'🏆',naam:'Alle tijdvakken',uit:'Niveautoets van Niveau 12 gehaald',test:()=>!!S.diplomas[12]}
 ];
 function badgesBijwerken(){ BADGES.forEach(b=>{ if(!S.badges.includes(b.id)&&b.test()){ S.badges=S.badges.concat([b.id]); setTimeout(()=>melding(`${b.e} Badge: ${b.naam}`),600) } }) }
+
+// ===== Tweelingvragen (regel 12-12): dezelfde vraag in een andere vorm (open, meerkeuze) of met andere keuzes is hetzelfde item =====
+// Twee sleutels: (1) leerdoel + de gegenereerde opgave (it.v), los van vorm en extra tips; (2) leestekst + vraagtekst + goed antwoord,
+// voor dezelfde vraag in een ander leerdoel. Een spiegelvraag heeft een andere opgave en blijft een ander item.
+function tweelingSleutels(it){ if(!it) return [];
+  const schoon=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').toLowerCase().replace(/\s+/g,' ').trim(), uit=[];
+  if(it.ld&&it.v!==undefined){ let v; try{ v=JSON.stringify(it.v) }catch(e){} if(v&&v!=='{}'&&v!=='null') uit.push(it.ld+'#'+v) }
+  const vr=schoon(it.vorm==='sab'?it.sab&&it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?it.tik&&it.tik.vraag:it.vorm==='volgorde'?it.vvraag:it.vraag);
+  const goed=(it.opties||[]).filter(o=>o.goed).map(o=>o.t)[0], antw=schoon(it.antw!=null&&it.antw!==''&&typeof it.antw!=='object'?it.antw:goed);
+  if(vr&&antw&&!['koppel','volgorde','tik','sab'].includes(it.vorm)) uit.push(schoon(it.tekst).slice(0,80)+'|'+vr+'|'+antw);   // bij koppel, volgorde, tik en sab zegt de opdrachtzin alleen niet genoeg
+  // zelfde vraagtekst en zelfde goede antwoord in hetzelfde leerdoel = zelfde vraag, welke vorm of keuzes er ook bij staan
+  const nrm=t=>(t!=null&&typeof t==='object'?JSON.stringify(t):String(t==null?'':t)).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
+  const q=it.sab?nrm('sab '+(it.sab.intro||'')+' '+(it.sab.fw||'')):nrm(it.vraag||it.v), gd=nrm(it.antw!=null?it.antw:(it.opties||[]).filter(o=>o.goed).map(o=>o.t).join(' '));
+  if(it.ld&&q.length>=6&&gd) uit.push('q:'+it.ld+'|'+q+'|'+gd);
+  if(it.v&&it.v.kern) uit.push('kern|'+it.v.kern);   // vak kan zelf zeggen waar de vraag over gaat (bijv. begrip in twee richtingen)
+  return uit }
+// Is het item een tweeling van een vraag die net geweest is (gehad = lijst sleutels)? Dan opnieuw maken: zelfde leerdoel en vorm, andere opgave.
+function geenTweeling(it,gehad,n){ if(!it||it.bron==='spiegel'||!gehad||!gehad.length) return it;
+  const tw=x=>tweelingSleutels(x).some(k=>gehad.includes(k));
+  for(let i=0;i<(n||20)&&tw(it);i++){
+    try{ const x=maakItem(it.ld,{trede:it.trede,vorm:it.vorm,bron:it.bron}); if(it.leeropdracht) x.leeropdracht=it.leeropdracht; it=x }catch(e){ break } }
+  return it }
+// Een lijst (toets, oefentoets, meting) zonder tweelingen: een tweeling wordt een nieuw item van hetzelfde leerdoel en dezelfde vorm
+function zonderTweelingen(items,gehad){ const g=(gehad||[]).slice();
+  return items.map(it=>{ if(!it) return it; let x=it;
+    for(let i=0;i<40&&tweelingSleutels(x).some(k=>g.includes(k));i++){ try{ const n=maakItem(it.ld,{trede:it.trede||3,vorm:it.vorm,bron:it.bron}); if(n.vorm===it.vorm) x=n }catch(e){ break } }
+    for(let i=0;i<40&&tweelingSleutels(x).some(k=>g.includes(k));i++){ try{ x=maakItem(it.ld,{trede:it.trede||3,bron:it.bron}) }catch(e){ break } }
+    g.push(...tweelingSleutels(x)); return x }) }

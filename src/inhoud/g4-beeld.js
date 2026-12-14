@@ -21,10 +21,11 @@ for(let n=1;n<=12;n++){
       // jonge leerlingen (niveau 1-2) alleen 'wie of wat'; daarna ook 'uit welk tijdvak'
       const tijdvakVraag = n>=2 && r.f()<.35;
       if(tijdvakVraag){ const ander=buren(b.tv,beeldTot(n)).slice(0,5);
-        return {fig:beeldFig(b),vraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?`,goed:tvNaam(b.tv),fout:ander.map(x=>tvNaam(x.nr)),
+        return {fig:beeldFig(b),vraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?`,goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv),
           openVraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?${TYP_TV}`,open:TV(b.tv).naam,alt:tvAlt(b.tv),uitleg} }
       const fout=(b.soort==='persoon'?soortgenoten:soortgenoten.concat(anders)).map(x=>x.wat);
-      return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),
+      const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`${Cap(x.wat)} leefde in tijdvak ${x.tv}, de tijd van ${tvKlein(TV(x.tv))}${x.tv!==b.tv?`, en deze persoon in tijdvak ${b.tv}`:''}. Let op kleding, houding en wat er om de persoon heen staat.`:`${Cap(x.wat)} ziet er anders uit${x.tv!==b.tv?` en hoort bij tijdvak ${x.tv}`:''}. Kijk nog eens goed naar wat je op de afbeelding ziet.`]));
+      return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),fbs,
         openVraag:b.soort==='persoon'?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
         open:b.soort==='persoon'?b.naam:null,alt:b.alt||[],uitleg,b} },
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
@@ -44,6 +45,10 @@ for(let n=1;n<=12;n++){
     uitleg:'Kijk eerst het hele filmpje. Lees dan de vraag en kijk zo nodig het stukje nog een keer.',
     maak:r=>{ const f=FILMS.filter(x=>x.tv<=tvTot(n)), foc=f.filter(x=>FOCUS[n].includes(x.tv)); const kies=r.pick(foc.length&&r.f()<.6?foc:f);
       const q=r.pick(FILMV.filter(x=>x.f===kies));
-      return {fig:filmFig(kies),vraag:`Bekijk het filmpje. ${q.vraag}`,goed:q.goed,fout:q.fout,uitleg:`${q.uitleg} <span class="zacht klein">Je ziet het rond seconde ${q.sec} in het filmpje.</span>`} },
+      return {fig:filmFig(kies),vraag:`Bekijk het filmpje. ${q.vraag}`,goed:q.goed,fout:q.fout,fb:`Kijk het stukje rond seconde ${q.sec} nog een keer en luister goed.`,uitleg:q.uitleg,_f:kies} },
+    // combinatievraag: twee kijkvragen bij hetzelfde filmpje
+    tweeMaak:(r,v)=>{ const qs=FILMV.filter(x=>x.f===v._f); if(qs.length<2) return null;
+      return {intro:`<div class="figuur">${filmFig(v._f)}</div>Bekijk het filmpje en beantwoord twee vragen.`,uitleg:qs.slice(0,2).map(q=>q.uitleg).join(' '),
+        delen:qs.slice(0,2).map(q=>({vraag:q.vraag,goed:q.goed,fout:q.fout}))} },
     fig:v=>v.fig });
 }
