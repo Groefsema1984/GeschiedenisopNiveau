@@ -77,3 +77,8 @@ jobs:
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           node tools/lanceercheck.js 8799 /
+      - name: Meldknop zonder koppeling (anoniem, geen tekstveld)
+        run: |
+          python3 -m http.server 8798 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node tools/meldknoptest.js 8798
