@@ -75,6 +75,7 @@ D_R | d'r | Een actiegroep heette D'r op of d'r onder.
 EE | ee | Korte klank: a e i o u (kat, pen, vis, bos, bus). Lange klank: aa ee oo uu (maan, been, boom, muur).
 EEN_PAAR_DOET | Een paar doeken zijn | In 1722 kreeg schilder Willem van Kessel van het stadsbestuur de opdracht enkele zalen in het stadhuis aan de Vleesstraat te beschilderen. Hij koos taferelen ui
 EEN_VAN_DE_MAN | oudste | De streek heeft veel eigen aardigheden. In het oude raadhuis van Willemstad hangt een klok uit de 12e eeuw. Het is een van de oudste van Nederland. Het West-Bra
+EEN_VAN_DE_MAN | oudste | De streek heeft veel eigen aardigheden. In het oude raadhuis van Willemstad is een klok uit de 12e eeuw. Het is een van de oudste van Nederland. Het West-Braban
 EIGENNAMEN_PLAATSEN | de Nes | In de middeleeuwen groeide Amsterdam snel, en daarmee ook het aantal armen, zieken en ouderen. Zorg van de overheid bestond nog niet. Gasthuizen werden opgerich
 EIGENNAMEN_PLAATSEN | de Pol | Om droog te blijven, woonden mensen eerst op kunstmatige heuvels. In het noorden heetten die terpen of wierden, bij Putten een pol. Daarom heten veel Puttenaren
 EIGENNAMEN_PLAATSEN | het Koegras | Al vanaf 1610 waren er plannen om het Koegras in te dijken. Pas in 1817 besloot koning Willem I ertoe. Er moest ook een kanaal naar Amsterdam komen. In 1818 was
