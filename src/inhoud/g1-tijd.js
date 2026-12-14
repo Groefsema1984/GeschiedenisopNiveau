@@ -36,7 +36,7 @@ const FB = (lijst,tekst,waarom) => { const fout=[], fbs={}; lijst.forEach(x=>{ c
 function lijstMC(regel){ const d=regel.split('|').map(x=>x.trim()); let uitleg=''; if(/^uitleg:/.test(d[d.length-1])) uitleg=d.pop().slice(7).trim(); const [vraag,goed,...ruw]=d;
   const fbs={}, fout=ruw.map(f=>{ const [t,w]=f.split('§').map(x=>x.trim()); if(w) fbs[t]=w; return t }); return {vraag,goed,fout,uitleg,fbs} }
 const Cap = s => s.charAt(0).toUpperCase()+s.slice(1);
-const mid = s => s.replace(/^(De|Het) (?=[A-Z])/, m=>m.toLowerCase()); // canontitel midden in een zin: "de Hanze"
+const mid = s => s.replace(/^(De|Het) /, m=>m.toLowerCase()); // canontitel midden in een zin: "de Hanze"
 const eeuwVan = j => j>0 ? Math.floor((j-1)/100)+1 : Math.floor((-j-1)/100)+1;
 const jTekst = j => j<0 ? `${-j} v.Chr.` : String(j);
 const eeuwTekst = j => j<0 ? `${eeuwVan(j)}e eeuw v.Chr.` : `${eeuwVan(j)}e eeuw`;
@@ -66,7 +66,7 @@ for(let n=1;n<=12;n++){
     maak:r=>{ const e=r.int(n<=2?11:2,21); const a=(e-1)*100;
       return {vraag:`Welke jaren horen bij de <b>${e}e eeuw</b>?`,openVraag:`Met welk jaar <b>begint</b> de ${e}e eeuw? Typ het jaartal.`,open:String(a+1),goed:`De jaren ${a+1} tot en met ${a+100}`,fout:[`De jaren ${a+101} tot en met ${a+200}`,`De jaren ${a-99} tot en met ${a}`,`De jaren ${e*10} tot en met ${e*10+9}`,`De jaren ${e}01 tot en met ${e+1}00`],
         fbs:{[`De jaren ${a-99} tot en met ${a}`]:`Dat is de ${e-1}e eeuw. De ${e}e eeuw begint pas bij ${a+1}.`,[`De jaren ${e*10} tot en met ${e*10+9}`]:`Dat zijn maar tien jaar: een decennium. Een eeuw duurt honderd jaar.`,[`De jaren ${e}01 tot en met ${e+1}00`]:`Dat is de ${e+1}e eeuw. De eeuw is altijd één hoger dan de honderdtallen, dus de ${e}e eeuw zijn de jaren ${a+1} tot en met ${a+100}.`,[`De jaren ${a+101} tot en met ${a+200}`]:`Dat is de ${e+1}e eeuw: één eeuw te laat. De eeuw is altijd één hoger dan de honderdtallen.`},
-        uitleg:`De ${e}e eeuw loopt van ${a+1} tot en met ${a+100}. Kort gezegd: de jaren ${a}–${a+99}.`} },
+        uitleg:`De ${e}e eeuw loopt van ${a+1} tot en met ${a+100}. Veel mensen rekenen ook met ${a} tot en met ${a+99}.`} },
     koppel:(v,r)=>{ const es=r.shuffle(Array.from({length:21-(n<=2?11:2)+1},(x,i)=>i+(n<=2?11:2))).slice(0,4);
       return {vraag:'Koppel elke eeuw aan de goede jaren.',paren:es.map(e=>[`${e}e eeuw`,`${(e-1)*100+1} – ${e*100}`])} } });
   // ---- ordenen ----

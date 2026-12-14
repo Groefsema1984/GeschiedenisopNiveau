@@ -33,7 +33,7 @@ function tijdvakLD(n,k){
       const ka=KA.filter(x=>x.tv===k); if(soort.startsWith('ka')&&!ka.length) soort='kenmerk';
       const ander=buren(k,tvTot(n));
       if(soort==='kenmerk'){ const m=r.pick(t.kenmerken); return {vraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>`,openVraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`Dit hoort bij tijdvak ${k} (${t.jaren}).`} }
-      if(soort==='jaren') return {vraag:`Welke jaren horen bij tijdvak ${k}, de tijd van ${tvKlein(t)}?`,goed:t.jaren,...FB(ander,x=>x.jaren,x=>`${x.jaren} zijn de jaren van tijdvak ${x.nr}.`),uitleg:`De tijd van ${tvKlein(t)} loopt ${/^tot /.test(t.jaren)?'':'van '}${t.jaren}.`};
+      if(soort==='jaren') return {vraag:`Welke jaren horen bij tijdvak ${k}, de tijd van ${tvKlein(t)}?`,goed:t.jaren,...FB(ander,x=>x.jaren,x=>`${x.jaren} zijn de jaren van tijdvak ${x.nr}.`),uitleg:`De tijd van ${tvKlein(t)} loopt ${/^tot /.test(t.jaren)?t.jaren:'van '+t.jaren.replace(' – ',' tot ')}`.replace(/\.?$/,'.')};
       if(soort==='naam') return {vraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?`,openVraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:`De tijd van ${tvKlein(t)}`,...FB(ander,x=>`De tijd van ${tvKlein(x)}`,fbTv),uitleg:`${t.jaren} is tijdvak ${k}, de tijd van ${tvKlein(t)}.`};
       if(soort==='venster'){ const c=r.pick(vs); return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam}: ${c.kern}. Dat hoort bij tijdvak ${k} (${tvKlein(t)}).`} }
       const a=r.pick(ka), anderKa=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3);
@@ -83,9 +83,9 @@ function vensterLD(c){
     maak:r=>{
       const soorten=['hints','kern','wat','tijdvak','jaar'].concat(extra.length?['extra','extra','extra']:[]);
       const s=r.pick(soorten), a=anderen();
-      if(s==='hints'){ const zelfde=a.filter(x=>x.soort===c.soort); return {vraag:`<b>Wie of wat ben ik?</b>${hintBlok(c.hints)}`,openVraag:`<b>Wie of wat ben ik?</b> Typ de naam.${hintBlok(c.hints)}`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(zelfde.length>=3?zelfde:a,x=>x.naam,fbVenster),uitleg:`Het gaat over ${c.naam} (${c.jaar}). ${kernZin(c)}`} }
-      if(s==='kern') return {vraag:`Welk canonvenster is dit?<br><i>${Cap(c.kern)}.</i>`,openVraag:`Welk canonvenster is dit? Typ de naam.<br><i>${Cap(c.kern)}.</i>`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(a,x=>x.naam,fbVenster),uitleg:`Het gaat over ${c.naam} (${c.jaar}). ${kernZin(c)}`};
-      if(s==='wat') return {vraag:`Wie of wat was <b>${mid(c.naam)}</b>?`,goed:Cap(c.kern),...FB(a,x=>Cap(x.kern),x=>`Dat is ${mid(x.naam)} (${x.jaar}).`),uitleg:`Het gaat over ${c.naam} (${c.jaar}). ${kernZin(c)}`};
+      if(s==='hints'){ const zelfde=a.filter(x=>x.soort===c.soort); return {vraag:`<b>Wie of wat ben ik?</b>${hintBlok(c.hints)}`,openVraag:`<b>Wie of wat ben ik?</b> Typ de naam.${hintBlok(c.hints)}`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(zelfde.length>=3?zelfde:a,x=>x.naam,fbVenster),uitleg:`Het gaat over ${mid(c.naam)} (${c.jaar}). ${kernZin(c)}`} }
+      if(s==='kern') return {vraag:`Welk canonvenster is dit?<br><i>${Cap(c.kern)}.</i>`,openVraag:`Welk canonvenster is dit? Typ de naam.<br><i>${Cap(c.kern)}.</i>`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(a,x=>x.naam,fbVenster),uitleg:`Het gaat over ${mid(c.naam)} (${c.jaar}). ${kernZin(c)}`};
+      if(s==='wat') return {vraag:`Wie of wat was <b>${mid(c.naam)}</b>?`,goed:Cap(c.kern),...FB(a,x=>Cap(x.kern),x=>`Dat is ${mid(x.naam)} (${x.jaar}).`),uitleg:`Het gaat over ${mid(c.naam)} (${c.jaar}). ${kernZin(c)}`};
       if(s==='tijdvak') return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(c.tv),goed:tvNaam(c.tv),...FB(buren(c.tv),x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}. Dat is de tijd van ${tvKlein(t)}.`};
       if(s==='jaar') return {vraag:`Welke jaartallen horen bij <b>${mid(c.naam)}</b>?`,goed:c.jaar,...FB((l=>l.length>=3?l:a.filter(x=>x.jaar!==c.jaar))(a.filter(x=>x.jaar!==c.jaar&&/–/.test(x.jaar)===/–/.test(c.jaar))),x=>x.jaar,x=>`Bij ${mid(x.naam)} horen de jaartallen ${x.jaar}.`),uitleg:`${c.naam}: ${c.jaar}. ${c.g} in ${jTekst(c.j)}.`};
       const q=r.pick(extra); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)} (${c.jaar}). ${kernZin(c)}`});
@@ -104,7 +104,7 @@ function vensterLD(c){
       return {intro:`<div class="leestekst bron">${c.hints.slice(0,2).join(' ')}</div>`,delen:[
         {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(a,x=>x.naam,fbVenster)},
         {vraag:'In welk tijdvak hoort het?',goed:tvNaam(c.tv),...FB(buren(c.tv),x=>tvNaam(x.nr),fbTv)}],
-        uitleg:`Het gaat over ${c.naam} (${c.jaar}). Dat hoort bij tijdvak ${c.tv} (${tvKlein(t)}).`} },
+        uitleg:`Het gaat over ${mid(c.naam)} (${c.jaar}). Dat hoort bij tijdvak ${c.tv} (${tvKlein(t)}).`} },
     koppel:(v,r)=>{ const ks=r.shuffle(anderen()).slice(0,3).concat([c]); return {vraag:'Koppel elk canonvenster aan de goede beschrijving.',paren:r.shuffle(ks).map(x=>[x.naam,Cap(x.kern)])} }
   });
 }
@@ -129,7 +129,7 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
       const kaFout=FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa), vFout=FB(CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.naam,x=>`${x.naam} hoort bij tijdvak ${x.tv}. ${kernZin(x)}`);
       if(s==='ka'&&a) return {kern:'ka '+a.nr,vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,...kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij dit kenmerkend aspect van tijdvak ${k}: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)}.`};
       if(s==='venster'&&a) return {kern:'ka '+a.nr,vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld. ${kernZin(c)}`};
-      if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster),uitleg:`Het gaat over ${c.naam}: ${c.kern}.`};
+      if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster),uitleg:`Het gaat over ${mid(c.naam)}: ${c.kern}.`};
       const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)} (${c.jaar}). ${kernZin(c)}`}); },
     volgMaak:r=>{ const s=tijdlijnReeks(r,r.pick(vs),CANON,3); if(!s) return null;
       return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} },
@@ -166,6 +166,9 @@ const BEGRIPPEN = {
  10:{po:['Deltawerken|dammen en stormvloedkeringen die Zeeland en Zuid-Holland beschermen tegen de zee','welvaart|de mate waarin mensen genoeg geld en spullen hebben','gastarbeider|iemand die uit een ander land kwam om hier tijdelijk te werken','Europese Unie|een samenwerking van Europese landen','onafhankelijk|een land bestuurt zichzelf en is geen kolonie meer','internet|een wereldwijd netwerk van computers','watersnoodramp|de overstroming van februari 1953 in Zeeland en Zuid-Holland','euro|de munt die Nederland sinds 2002 deelt met andere landen van de Europese Unie'],
     vo:['Koude Oorlog|de spanning tussen de Verenigde Staten en de Sovjet-Unie na 1945, zonder rechtstreekse oorlog','verzorgingsstaat|een staat die zorgt voor inkomen en zorg als je ziek, oud of werkloos bent','pluriforme samenleving|een samenleving met veel verschillende groepen, geloven en meningen','Europese integratie|het steeds nauwer samenwerken van Europese landen','IJzeren Gordijn|de grens die Europa na 1945 verdeelde in een oostelijk en een westelijk deel','ontzuiling|het verdwijnen van de scheiding van de samenleving in zuilen']}
 };
+// Begrippen die te dicht bij elkaar liggen om elkaars foute keuze te zijn (één goed antwoord).
+const NIET_SAMEN = {humanisme:['renaissance'],renaissance:['humanisme']};
+const magSamen = (x,y) => !(NIET_SAMEN[x.b]||[]).includes(y.b);
 const begr = (k,lv) => (BEGRIPPEN[k][lv]||[]).map(x=>{ const [b,u]=x.split('|'); return {b,u} });
 function begripLD(n,k,lv){
   const eigen=begr(k,lv).concat(lv==='vo'?begr(k,'po'):[]);
@@ -174,8 +177,8 @@ function begripLD(n,k,lv){
     uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen als ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je de betekenis, dan begrijp je de verhalen en de toetsvragen beter.`,
     maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={kern:'begrip '+x.b,open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
       // om en om: van uitleg naar begrip, of van begrip naar uitleg (typen vraagt altijd het begrip)
-      if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),...FB(anderen().filter(y=>y.b!==x.b),y=>Cap(y.u),y=>`Dat is de betekenis van ${y.b}.`)},basis);
-      return Object.assign({vraag:vraagB,goed:x.b,...FB(anderen().filter(y=>y.b!==x.b),y=>y.b,y=>`Dat klopt niet. ${Cap(y.b)}: ${y.u}.`)},basis) },
+      if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),...FB(anderen().filter(y=>y.b!==x.b&&magSamen(x,y)),y=>Cap(y.u),y=>`Dat is de betekenis van ${y.b}.`)},basis);
+      return Object.assign({vraag:vraagB,goed:x.b,...FB(anderen().filter(y=>y.b!==x.b&&magSamen(x,y)),y=>y.b,y=>`Dat klopt niet. ${Cap(y.b)}: ${y.u}.`)},basis) },
     koppel:(v,r)=>{ const ks=r.shuffle(eigen).slice(0,4); return {vraag:'Koppel elk begrip aan de goede betekenis.',paren:ks.map(x=>[x.b,Cap(x.u)])} }
   });
 }

@@ -3,7 +3,10 @@
 // BEELDEN (g4-beeld-data.js): alleen publiek domein of CC0, op onze eigen site (map beeld/), met bron en licentie.
 // Op elk niveau komen de plaatjes uit de tijdvakken die de leerling al gehad heeft; die van de eigen focus vaker.
 // De alt-tekst verklapt het antwoord niet: een schermlezer leest "Afbeelding bij de vraag".
-const BEELD_SOORT = {persoon:'Wie zie je op dit schilderij?', plek:'Wat zie je op deze afbeelding?', voorwerp:'Wat zie je op deze afbeelding?', gebeurtenis:'Wat zie je op deze afbeelding?'};
+// Plaatjes die te veel op elkaar lijken om elkaars foute keuze te zijn (één goed antwoord).
+const BEELD_NIET_SAMEN = {'monnik-schrijft':['book-of-kells'],'book-of-kells':['monnik-schrijft']};
+const beeldMagSamen = (b,x) => !(BEELD_NIET_SAMEN[b.id]||[]).includes(x.id);
+const BEELD_SOORT = {persoon:'Wie zie je op deze afbeelding?', plek:'Wat zie je op deze afbeelding?', voorwerp:'Wat zie je op deze afbeelding?', gebeurtenis:'Wat zie je op deze afbeelding?'};
 const beeldFig = b => `<img class="beeldvraag" src="beeld/${b.id}.jpg" width="${b.w}" height="${b.h}" alt="Afbeelding bij de vraag" loading="lazy" decoding="async">`;
 const beeldBron = b => `<span class="zacht klein">Afbeelding: ${b.maker?b.maker+', ':''}${b.bron} (${b.licentie}).</span>`;
 const beeldTot = n => Math.max(tvTot(n),3);   // groep 5 kent vanaf het begin ook Romeinen, monniken en ridders
@@ -15,8 +18,8 @@ for(let n=1;n<=12;n++){
   MC({id:`R${n}.beeld`,niv:n,dom:'R',sub:'beeld',naam:'Kijken naar plaatjes uit het verleden',open:true,beeld:true,
     uitleg:'Een schilderij, foto of voorwerp is ook een bron. Kijk goed: wie of wat zie je, welke kleding, gebouwen of spullen? Daaraan herken je uit welk tijdvak het komt.',
     maak:r=>{ const pool=beeldenVoor(n), b=r.pick(pool);
-      const soortgenoten=BEELDEN.filter(x=>x.id!==b.id&&x.soort===b.soort&&x.tv<=Math.max(beeldTot(n),b.tv+2));
-      const anders=BEELDEN.filter(x=>x.id!==b.id&&x.soort!=='persoon'&&b.soort!=='persoon'&&x.tv<=Math.max(beeldTot(n),b.tv+2));
+      const soortgenoten=BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&x.soort===b.soort&&x.tv<=Math.max(beeldTot(n),b.tv+2));
+      const anders=BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&x.soort!=='persoon'&&b.soort!=='persoon'&&x.tv<=Math.max(beeldTot(n),b.tv+2));
       const uitleg=`${b.uitleg} ${beeldBron(b)}`;
       // jonge leerlingen (niveau 1-2) alleen 'wie of wat'; daarna ook 'uit welk tijdvak'
       const tijdvakVraag = n>=2 && r.f()<.35;
@@ -30,7 +33,7 @@ for(let n=1;n<=12;n++){
         open:b.soort==='persoon'?b.naam:null,alt:b.alt||[],uitleg,b} },
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
     tweeMaak:(r,v)=>{ const b=v.b; if(!b) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
-      const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`Die hoort bij tijdvak ${x.tv}: de tijd van ${tvKlein(TV(x.tv))}. Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit. Kijk nog eens goed naar de afbeelding.`);
+      const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`Die hoort bij tijdvak ${x.tv}: de tijd van ${tvKlein(TV(x.tv))}. Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit. Kijk nog eens goed naar de afbeelding.`);
       return {intro:`<div class="figuur">${beeldFig(b)}</div>Bekijk de afbeelding en beantwoord twee vragen.`,uitleg:v.uitleg,
         delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),...zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv)}]} },
     fig:v=>v.fig });
