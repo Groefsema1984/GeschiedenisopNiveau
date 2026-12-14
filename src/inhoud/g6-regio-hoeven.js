@@ -168,7 +168,7 @@ R.uitgewerkt = [
   open:['Waarom zaten jongens en meisjes vroeger vaak op aparte scholen?','jongens','meisjes','gemengd','vroeger'],
   plek:{naam:'Basisschool Uniek',waar:'aan Achter \'t Hof in Hoeven',let:'Kijk naar het gebouw en vergelijk het met een school van vroeger.'},
   doe:[['ab','Speel samen schooltje zoals in 1510.'],['abc','Loop langs de school en tel de ramen van de lokalen.'],
-       ['cd','Zoek een oude schoolfoto van je opa of oma.'],['de','Maak een tijdlijn van school in Hoeven.'],['e','Waarom hing het onderwijs vroeger zo samen met de kerk?']],
+       ['cd','Zoek een oude schoolfoto van je opa of oma.'],['de','Maak een tijdlijn van school in Hoeven.'],['e','Waarom had het onderwijs vroeger zoveel met de kerk te maken?']],
   klas:{voor:'Hoe lang bestaat jouw school al?',na:'Bespreek samen: hoe veranderde school in Hoeven?'}},
 {nr:9,titel:'\'Geregt\' van De Hoeven',periode:'1523',j:1523,g:'Een eigen rechtbank',tv:5,
   kern:'hoe Hoeven eeuwenlang een eigen rechtbank had die zware straffen kon geven, tot de Franse tijd',

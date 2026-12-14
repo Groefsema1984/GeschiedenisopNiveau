@@ -165,7 +165,7 @@ R.uitgewerkt.push(
           'Waarvan is Eindhoven de bakermat?|De Nederlandse televisie|De Nederlandse kaas|De Nederlandse molens|De Nederlandse klompen',
           'Bij welke club sportten veel Philipsmensen?|PSV|Ajax|Feyenoord|NAC',
           'Waarom heet de regio Brainport?|Er wordt veel uitgevonden en ontwikkeld|Er is een grote haven voor schepen|Er wonen veel geleerden uit Rome|Er staat een vliegveld van hout'],
-  open:['Wat zijn voor- en nadelen als een stad afhangt van één bedrijf?','werk','afhankelijk','vertrek','groei'],
+  open:['Wat zijn voor- en nadelen als een stad afhankelijk is van één bedrijf?','werk','afhankelijk','vertrek','groei'],
   plek:{naam:'Strijp-S',waar:'Eindhoven',let:'Hier stonden fabrieken van Philips. Nu zijn er woningen, winkels en creatieve bedrijven. Zie je nog oude fabrieksgebouwen?'},
   doe:[['ab','Teken een gloeilamp en een televisie.'],['abc','Zoek samen thuis apparaten van Philips.'],
        ['cd','Zoek uit wat PSV betekent.'],['de','Bezoek het Philips Museum in Eindhoven.'],['e','Wat betekent het woord Brainport, en klopt die naam?']],

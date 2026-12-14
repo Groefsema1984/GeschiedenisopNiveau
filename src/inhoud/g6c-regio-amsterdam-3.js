@@ -42,7 +42,7 @@ R.uitgewerkt.push(
           'Waar is elk jaar op 4 mei de Nationale Herdenking?|Op de Dam|In het Vondelpark|Op het Museumplein|In Artis'],
   open:['Op welke datum gaven de Duitse troepen zich over?','5 mei 1945','5 mei','vijf mei'],
   plek:{naam:'Nationaal Monument op de Dam',waar:'Amsterdam',let:'Hier is elk jaar op 4 mei de herdenking. Kijk naar de beelden op het monument.'},
-  doe:[['ab','Teken een vlag die je op 5 mei zou ophangen.'],['abc','Waarom deden mensen het verzet in het geheim?'],
+  doe:[['ab','Teken een vlag die je op 5 mei zou uitsteken.'],['abc','Waarom deden mensen het verzet in het geheim?'],
        ['cd','Waarom was er in de Hongerwinter zo weinig eten?'],['de','Waarom herdenken we op 4 mei en vieren we op 5 mei?'],['e','Wat betekent vrijheid voor jou?']],
   klas:{voor:'Wat doe jij op 4 en 5 mei?',na:'Houd samen twee minuten stilte en praat daarna over wat je voelde.'}},
  {nr:41,titel:'Dolle Mina',periode:'1970',j:1970,g:'Vrouwen in actie',tv:10,

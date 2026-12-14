@@ -202,7 +202,7 @@ R.uitgewerkt = [
           'Welke plaats verzette zich het langst?|Appingedam|Delfzijl|Winschoten|Ter Apel',
           'Wanneer werd het stapelrecht afgeschaft?|Begin negentiende eeuw|In 1482|In 2005|In 800'],
   open:['Hoe heet het recht dat boeren verplichtte hun graan in de stad aan te bieden?','stapelrecht','het stapelrecht'],
-  plek:{naam:'Hangende keukens',waar:'Appingedam, aan het Damsterdiep',let:'Je kunt de keukens boven het water altijd vanaf de brug bekijken.'},
+  plek:{naam:'Keukens boven het water',waar:'Appingedam, aan het Damsterdiep',let:'Je kunt de keukens boven het water altijd vanaf de brug bekijken.'},
   doe:[['ab','Teken een boer met een kar vol graan op weg naar de stad.'],['abc','Zoek uit waar het dichtstbijzijnde marktplein is.'],
        ['cd','Waarom vonden de boeren het stapelrecht oneerlijk?'],['de','Waarom wilde de stad Groningen dit recht zo graag?'],['e','Bestaan er nu nog regels die één stad of bedrijf voordeel geven? Geef een voorbeeld.']],
   klas:{voor:'Is het eerlijk als één groep alle regels mag maken?',na:'Speel een markt na waarbij alleen de ‘stad’ mag verkopen. Hoe voelt dat?'}}

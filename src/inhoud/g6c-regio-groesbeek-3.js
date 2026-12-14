@@ -90,7 +90,7 @@ R.uitgewerkt.push(
   kern:'hoe in de crisisjaren honger en werkloosheid in Groesbeek leidden tot een protest van vrouwen en kinderen bij het gemeentehuis',
   hints:['Veel mensen hadden geen werk.','Vrouwen en kinderen protesteerden.','De burgemeester liet het protest stoppen.'],
   les:{jong:'In de jaren dertig was er een crisis. Veel mensen hadden geen werk. Er was weinig geld voor eten. In 1935 gingen vrouwen en kinderen naar het gemeentehuis. Ze hadden honger en wilden hulp. De burgemeester liet de politie het protest stoppen.',
-       oud:'In de jaren dertig was er een economische crisis. In Groesbeek hadden veel mensen geen werk, en er was honger. In 1935 kwamen veel vrouwen en kinderen bij het gemeentehuis bijeen om te protesteren. Burgemeester Van de Poll liet het protest beëindigen met hulp van de veldwachter, de marechaussee en een brandspuit. In die onrustige tijd kregen ook partijen met ondemocratische ideeën aanhang in Groesbeek.'},
+       oud:'In de jaren dertig was er een economische crisis. In Groesbeek hadden veel mensen geen werk, en er was honger. In 1935 kwamen veel vrouwen en kinderen bij het gemeentehuis bijeen om te protesteren. Burgemeester Van de Poll liet het protest beëindigen met hulp van de veldwachter, de marechaussee en een brandspuit. In die onrustige tijd kregen ook partijen met ondemocratische ideeën steun in Groesbeek.'},
   vragen:['Waarom protesteerden de mensen?|Ze hadden honger en geen werk|Ze wilden een kermis|Ze wilden een trein|Ze wilden een nieuwe kerk',
           'Wie protesteerden bij het gemeentehuis?|Vrouwen en kinderen|Soldaten|Toeristen|Zusters',
           'Wat werd gebruikt om het protest te stoppen?|Een brandspuit|Een draaimolen|Een tram|Een fanfare',

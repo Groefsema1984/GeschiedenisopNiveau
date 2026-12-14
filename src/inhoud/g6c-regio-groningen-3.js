@@ -40,7 +40,7 @@ R.uitgewerkt.push(
           'Wie steunden de prinsgezinden?|De stadhouder|De patriotten|De bisschop|De Noormannen',
           'Wie stuurde in 1787 een leger?|De koning van Pruisen|De koning van Spanje|De paus|De Franse keizer',
           'Wanneer kwamen de patriotten terug?|In 1795|In 1672|In 1945|Nooit'],
-  open:['Hoe heetten de aanhangers van de stadhouder?','prinsgezinden','de prinsgezinden','orangisten'],
+  open:['Hoe heetten de voorstanders van de stadhouder?','prinsgezinden','de prinsgezinden','orangisten'],
   plek:{naam:'Stadhuis Groningen',waar:'Groningen, aan de Grote Markt',let:'Het stadhuis werd gebouwd in de jaren rond 1800. Bekijk het van buitenaf.'},
   doe:[['ab','Teken twee vlaggen: één voor de patriotten en één voor de prinsgezinden.'],['abc','Zoek uit wat de kleur oranje met de prinsgezinden te maken heeft.'],
        ['cd','Waarom wilden de patriotten meer inspraak?'],['de','Waarom stuurde de koning van Pruisen een leger?'],['e','Hoe lossen we nu ruzies over het bestuur op zonder leger?']],

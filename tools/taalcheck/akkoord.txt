@@ -571,6 +571,7 @@ MORFOLOGIK_RULE_NL_NL | Bloys | De watergeuzen vochten met kaperbrieven van Will
 MORFOLOGIK_RULE_NL_NL | Bloys | Drie zinnen over het venster Het zwaard van Bloys van Treslong. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Bloys | Het zwaard van Bloys van Treslong
 MORFOLOGIK_RULE_NL_NL | Bloys | In welke kerk hangt het zwaard van Bloys van Treslong?
+MORFOLOGIK_RULE_NL_NL | Bloys | In welke kerk is het zwaard van Bloys van Treslong te zien?
 MORFOLOGIK_RULE_NL_NL | Bloys | Onderwijscanon van de Noordkop: Het zwaard van Bloys van Treslong
 MORFOLOGIK_RULE_NL_NL | Bloys | Wat liet Bloys van Treslong als teken achter?
 MORFOLOGIK_RULE_NL_NL | Bochhursti | In 1925 ontdekte de Puttense kunstenaar en amateur-archeoloog Jo Bezaan een grafveld in Krachtighuizen. Professor Holwerda onderzocht het en vond ongeveer 120 g
@@ -1424,6 +1425,7 @@ MORFOLOGIK_RULE_NL_NL | Haeze | Canon van Hattem: Bernardus die Haeze en de nieu
 MORFOLOGIK_RULE_NL_NL | Haeze | De Grote of Andreaskerk in Hattem is heel oud en was eerst katholiek. In 1533 werd Bernardus die Haeze pastoor. Hij voelde wat voor de nieuwe leer van de Reform
 MORFOLOGIK_RULE_NL_NL | Haeze | Drie zinnen over het venster Bernardus die Haeze en de nieuwe leer in Hattem. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Haeze | In de zestiende eeuw kregen de ideeën van Luther en Calvijn ook in Hattem steeds meer aanhang, vooral onder geestelijken. Pastoor Die Haeze werd in 1539 door de
+MORFOLOGIK_RULE_NL_NL | Haeze | In de zestiende eeuw kregen de ideeën van Luther en Calvijn ook in Hattem steeds meer steun, vooral onder geestelijken. Pastoor Die Haeze werd in 1539 door de h
 MORFOLOGIK_RULE_NL_NL | Haeze | Over welk venster uit de Canon van Hattem gaat dit? Die Haeze werd een tijd verbannen.
 MORFOLOGIK_RULE_NL_NL | Haghe | Canon van Eindhoven: Het klooster, Ten Haghe
 MORFOLOGIK_RULE_NL_NL | Haghe | Drie zinnen over het venster Het klooster, Ten Haghe. Eén zin klopt niet.
@@ -2017,6 +2019,7 @@ MORFOLOGIK_RULE_NL_NL | Limp | Canon van Doetinchem: De schoen van Limp
 MORFOLOGIK_RULE_NL_NL | Limp | De schoen van Limp
 MORFOLOGIK_RULE_NL_NL | Limp | Drie zinnen over het venster De schoen van Limp. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Limp | Hoe oud was Limp?
+MORFOLOGIK_RULE_NL_NL | Limp | Op 22 mei 1683 werd het dak van de Catharinatoren gerepareerd. Dakdekker Hendrik Limp, al 72 jaar oud, viel toen een haak van zijn ladder losschoot. Een lagere 
 MORFOLOGIK_RULE_NL_NL | Limp | Op 22 mei 1683 werd het dak van de Catharinatoren gerepareerd. Dakdekker Hendrik Limp, al 72 jaar oud, viel toen een haak van zijn ladder losschoot. Hij bleef h
 MORFOLOGIK_RULE_NL_NL | Linda-boek | Drie zinnen over het venster Het Oera Linda-boek. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Linda-boek | Fryske Kanon: Het Oera Linda-boek
@@ -2259,6 +2262,7 @@ MORFOLOGIK_RULE_NL_NL | Mensinge | Sinds 1985 is Mensinge van de gemeente.
 MORFOLOGIK_RULE_NL_NL | Mensinge | Wat kun je in het museum van Mensinge zien?
 MORFOLOGIK_RULE_NL_NL | Mensingebos | Mensinge in Roden wordt in 1381 voor het eerst genoemd. De leenman Steven Zighers liet er een versterkte boerderij bouwen, met een opslagschuur die de Spijker h
 MORFOLOGIK_RULE_NL_NL | Meppelers | De toren van de Grote Kerk is het oudste gebouw van Meppel. Hij is meer dan 500 jaar oud en ongeveer 45 meter hoog. Bovenin hangt een carillon: 47 klokken waaro
+MORFOLOGIK_RULE_NL_NL | Meppelers | De toren van de Grote Kerk is het oudste gebouw van Meppel. Hij is meer dan 500 jaar oud en ongeveer 45 meter hoog. Bovenin zit een carillon: 47 klokken waarop 
 MORFOLOGIK_RULE_NL_NL | Meppelers | Volgens een oud volksverhaal zweefde op een zomeravond een grote wolk muggen rond de spits van de Meppeler toren. Iemand zag het aan voor rook, en de mensen kwa
 MORFOLOGIK_RULE_NL_NL | Meppelers | Waarom werden de Meppelers later trots op hun bijnaam?
 MORFOLOGIK_RULE_NL_NL | Meppelers | Waarom zingen de Meppelers een lied over hun toren?
@@ -2834,6 +2838,7 @@ MORFOLOGIK_RULE_NL_NL | Pietermaai | De WIC begon in 1635 met Fort Amsterdam bij
 MORFOLOGIK_RULE_NL_NL | Pieterskerkhof | Hoe heet de kerk aan het Pieterskerkhof die bij het kerkenkruis hoort?
 MORFOLOGIK_RULE_NL_NL | Pinkenberg | Al rond 1830 schilderden kunstenaars kasteel Middachten en de IJssel. Van 1956 tot 1987 kocht de overheid werk van kunstenaars om hen te steunen. Zo verzamelde 
 MORFOLOGIK_RULE_NL_NL | Pinkenberg | In 1845 hingen er twaalf olielantaarns in de Hoofdstraat van Velp. Vanaf 1865 kwam er gas in Velp en vanaf 1870 in Dieren. In 1899 kwam het eerste waterpompstat
+MORFOLOGIK_RULE_NL_NL | Pinkenberg | In 1845 stonden er twaalf olielantaarns in de Hoofdstraat van Velp. Vanaf 1865 kwam er gas in Velp en vanaf 1870 in Dieren. In 1899 kwam het eerste waterpompsta
 MORFOLOGIK_RULE_NL_NL | Pinkenberg | Na de beurskrach in Amerika in 1929 kwam er een wereldwijde crisis. In 1932 had de gemeente 1400 werklozen, in de winter zelfs 2000. Het Rijk betaalde een groot
 MORFOLOGIK_RULE_NL_NL | Pinkenberg | Zo ontstond het openluchttheater De Pinkenberg.
 MORFOLOGIK_RULE_NL_NL | Pinksterpoppen | Canon van Buren: Pinksterpoppen
@@ -3644,6 +3649,7 @@ MORFOLOGIK_RULE_NL_NL | Vincentre | Canon van Nuenen, Gerwen en Nederwetten: Mus
 MORFOLOGIK_RULE_NL_NL | Vincentre | Drie zinnen over het venster Museum Vincentre. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Vincentre | Hangt er werk van Van Gogh zelf in Vincentre?
 MORFOLOGIK_RULE_NL_NL | Vincentre | In 1884 schreef Vincent van Gogh zich in als inwoner van Nuenen in het gemeentehuis aan de Berg. Na zijn dood duurde het lang voordat Nuenen hem ging waarderen.
+MORFOLOGIK_RULE_NL_NL | Vincentre | Is er werk van Van Gogh zelf te zien in Vincentre?
 MORFOLOGIK_RULE_NL_NL | Vincentre | Museum Vincentre
 MORFOLOGIK_RULE_NL_NL | Vincentre | Over welk venster uit de Canon van Nuenen, Gerwen en Nederwetten gaat dit? Het oude raadhuis aan de Berg is nu Vincentre.
 MORFOLOGIK_RULE_NL_NL | Vinex-plan | Veel mensen uit Utrecht verhuisden naar plaatsen in de buurt. De overheid maakte daarom het Vinex-plan voor nieuwe woonwijken. In 1991 werd Vleuten-De Meern aan
@@ -4582,6 +4588,7 @@ MORFOLOGIK_RULE_NL_NL | say | Drie zinnen over het venster Say cheese, say Alkma
 MORFOLOGIK_RULE_NL_NL | say | Say cheese, say Alkmaar
 MORFOLOGIK_RULE_NL_NL | scheepvaartfeest | In Den Bosch speelt water ook een rol in kunst en feest. In het Zuiderpark staat sinds 1993 een fontein in de vorm van een schroef van Archimedes, een oud werkt
 MORFOLOGIK_RULE_NL_NL | schelpkalkfabriek | Al in het begin van de achttiende eeuw waren er visrokerijen in Huizen. Ze groeiden uit tot bokkinghangen langs de Havenstraat. De eigenaren heetten hangebazen,
+MORFOLOGIK_RULE_NL_NL | schelpkalkfabriek | Al in het begin van de achttiende eeuw waren er visrokerijen in Huizen. Ze groeiden uit tot een rij rokerijen langs de Havenstraat. Na de komst van de haven in 
 MORFOLOGIK_RULE_NL_NL | schrijversroute | Er is een schrijversroute.
 MORFOLOGIK_RULE_NL_NL | schulte | Hoogeveen was eeuwenlang verdeeld: er was Echtens-Hoogeveen, Zuidwoldiger-Hoogeveen en een deel dat bij Pesse hoorde, elk met een eigen bestuurder, een schulte.
 MORFOLOGIK_RULE_NL_NL | schulte | Rodger van Eelde was schulte: hij bestuurde een deel van Drenthe namens de bisschop van Utrecht. Zijn zonen lieten een burcht bouwen, met grachten eromheen. Vol
@@ -4731,6 +4738,7 @@ NL_CHECKCASE_DE_COCK | de Cock | Na de opstand tegen Spanje werd het protestants
 NL_CHECKCASE_DE_COCK | de Cock | Over welk venster uit de Onderwijscanon van het Westerkwartier gaat dit? Dominee Hendrik de Cock uit Ulrum leidde de Afscheiding.
 NL_CHECKCASE_DE_COCK | de Cock | Rond 1350 bouwde ridder Gijsbert de Cock een verdedigbare woontoren, Klingelenburg. Samen met Kasteel Waardenburg vormt het één landgoed langs de Waal. In 1769 
 NL_CHECKCASE_DE_GROOTE | de Groote | Bij de Groote Hekel hangt een grappig peil voor carnaval.
+NL_CHECKCASE_DE_GROOTE | de Groote | Bij de Groote Hekel zit een grappig peil voor carnaval.
 NL_CHECKCASE_DE_GROOTE | de Groote | Burgemeester Hulst van Zijpe ijverde jarenlang voor een stoomtram van Schagen via de Zijpe naar Alkmaar. Er was lang ruzie over de route. Uiteindelijk kwam de l
 NL_CHECKCASE_DE_GROOTE | de Groote | Canon van Tiel: Oprichting van de Groote Sociëteit
 NL_CHECKCASE_DE_GROOTE | de Groote | De kapel staat bij de Groote Beerze.

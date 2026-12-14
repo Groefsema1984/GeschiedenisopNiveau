@@ -147,7 +147,7 @@ R.uitgewerkt = [
 {nr:9,titel:'Langs de Veneweg',periode:'1284',j:1284,g:'Wanneperveen',tv:4,
   kern:'hoe Wanneperveen ontstond als lintdorp in het veen en hoe een dominee uit het dorp naar Amerika trok',
   hints:['Wanneperveen wordt in 1284 voor het eerst genoemd.','De kerk heeft geen toren maar een losse klokkenstoel.','Albertus van Raalte stichtte in Amerika de stad Holland.'],
-  les:{jong:'Wanneperveen is een lang dorp. De huizen staan langs één weg. Vroeger werd hier veen afgegraven. De kerk heeft geen toren. De klok hangt in een houten stelling ernaast. Een jongen uit het dorp werd later dominee en ging naar Amerika.',
+  les:{jong:'Wanneperveen is een lang dorp. De huizen staan langs één weg. Vroeger werd hier veen afgegraven. De kerk heeft geen toren. De klok zit in een houten stelling ernaast. Een jongen uit het dorp werd later dominee en ging naar Amerika.',
        oud:'De naam Wanneperveen duikt in 1284 voor het eerst op. Het dorp ontstond doordat boeren het veen ontgonnen. Rond 1350 kwam er een kerk. Door het oprukkende water verhuisde de kerk een paar keer, in 1502 naar de plek waar ze nu staat. Ze heeft geen toren, maar een open klokkenstoel. Wanneperveen is een lintdorp van vier kilometer lang. Albertus Christiaan van Raalte, de zoon van de dominee, werd geboren in Wanneperveen. Hij werd een leider van een groep gelovigen die zich had afgescheiden van de kerk. Rond 1846 trok hij met volgelingen naar Amerika en stichtte de stad Holland in Michigan.'},
   vragen:['Wat is een lintdorp?|Een dorp waarvan de huizen langs één lange weg staan|Een dorp met een lint om de kerk|Een rond dorp|Een dorp op een berg',
           'Wat heeft de kerk van Wanneperveen in plaats van een toren?|Een open klokkenstoel|Een koepel|Een molen|Niets',

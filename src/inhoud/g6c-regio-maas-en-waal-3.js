@@ -61,7 +61,7 @@ R.uitgewerkt.push(
 {nr:29,titel:'Tabak tussen Maas en Waal',periode:'1850-1950',j:1850,g:'Tabak drogen in het achterhuis',tv:8,
   kern:'hoe boeren in Maas en Waal eeuwenlang tabak teelden en droogden',
   hints:['Boeren teelden tabak op hun land.','Ze droogden de bladeren in huis.','Puiflijk was het centrum.'],
-  les:{jong:'Lang geleden groeide er veel tabak in Maas en Waal. Boeren plukten de grote bladeren. Die hingen ze te drogen in het achterhuis. Van tabak maakte men sigaren. Na 1959 groeide er geen tabak meer.',
+  les:{jong:'Lang geleden groeide er veel tabak in Maas en Waal. Boeren plukten de grote bladeren. Die droogden ze in het achterhuis. Van tabak maakte men sigaren. Na 1959 groeide er geen tabak meer.',
        oud:'Van ongeveer 1650 tot het midden van de twintigste eeuw teelden boeren hier tabak. Rond 1900 kwam soms een kwart van de Nederlandse tabak uit dit gebied, met Puiflijk als middelpunt. Boeren droogden de bladeren meestal in hun eigen achterhuis. De familie Kersten uit Puiflijk begon later een sigarenfabriek in Brabant. Na 1920 nam de teelt af, en na 1959 groeide er geen tabak meer. In Druten staat nog een tabakspakhuis.'},
   vragen:['Waar droogden boeren de tabak meestal?|In hun achterhuis|In de kerk|Op school|Op een schip',
           'Welk dorp was het centrum van de tabak?|Puiflijk|Amsterdam|Batenburg|Zwolle',

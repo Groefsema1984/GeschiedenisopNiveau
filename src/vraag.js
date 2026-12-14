@@ -43,7 +43,7 @@ function vormen(ld){
 }
 // vormen waarvoor je niet hoeft te typen (jonge leerlingen beginnen hiermee)
 const TIKVORMEN = ['mc','koppel','volgorde','tik','twee'];
-// heeft deze opgave (v) wat de vorm nodig heeft? Bij geschiedenis hangt dat af van het soort vraag dat gen koos.
+// heeft deze opgave (v) wat de vorm nodig heeft? Bij geschiedenis is dat afhankelijk van het soort vraag dat gen koos.
 function vormKan(ld,v,vorm){
   try{
     if(vorm==='open') { const a=ld.antw?ld.antw(v):null; return a!=null&&String(a)!=='' }

@@ -29,6 +29,8 @@ jobs:
         run: node tools/vormmeting.js
       - name: Goed antwoord niet steeds het langste (lengtecheck)
         run: node tools/lengtecheck.js
+      - name: Verboden woorden (nooit "hangen")
+        run: node tools/verbodencheck.js
       - name: Server (Code.gs) met een nagebootste Sheet
         run: node tools/servertest.js
       - name: Beveiliging (server)

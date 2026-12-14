@@ -146,7 +146,7 @@ R.uitgewerkt.push(
   kern:'hoe twee groepen bestuurders na de dood van stadhouder Willem III vochten om de macht in Nijmegen',
   hints:['Er waren twee groepen: de Oude en de Nieuwe Plooi.','Ze vochten om het stadhuis.','Het liep heel slecht af.'],
   les:{jong:'In Nijmegen waren twee groepen die de stad wilden besturen. Ze heetten de Oude Plooi en de Nieuwe Plooi. Ze maakten heftig ruzie. Eerst won de ene groep, dan de andere. Er vielen zelfs doden. De burgemeester werd gevangen en gedood.',
-       oud:'Stadhouder Willem III had sinds 1675 het bestuur van Nijmegen aangewezen: de Oude Plooi. Toen hij in 1702 stierf, kwam de Nieuwe Plooi in opstand. Eerst bracht het leger de Oude Plooi terug, maar in 1703 nam de Nieuwe Plooi het stadhuis weer in. Burgemeester Roukens en zijn medestanders werden verbannen. Bij hun poging om het stadhuis te heroveren vielen doden. Overvallers werden gehangen, en Roukens werd onthoofd.'},
+       oud:'Stadhouder Willem III had sinds 1675 het bestuur van Nijmegen aangewezen: de Oude Plooi. Toen hij in 1702 stierf, kwam de Nieuwe Plooi in opstand. Eerst bracht het leger de Oude Plooi terug, maar in 1703 nam de Nieuwe Plooi het stadhuis weer in. Burgemeester Roukens en zijn medestanders werden verbannen. Bij hun poging om het stadhuis te heroveren vielen doden. Overvallers werden terechtgesteld, en Roukens werd onthoofd.'},
   vragen:['Hoe heetten de twee groepen?|De Oude en de Nieuwe Plooi|De Rode en de Blauwe Ploeg|De Ridders en de Boeren|De Noord- en de Zuidpartij',
           'Na wiens dood begon de ruzie?|Stadhouder Willem III|Karel de Stoute|Petrus Canisius|Lodewijk Napoleon',
           'Waar ging het gevecht om?|Om het stadhuis en de macht|Om een voetbalwedstrijd|Om de pest|Om de universiteit',

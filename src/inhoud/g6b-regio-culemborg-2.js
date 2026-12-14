@@ -90,7 +90,7 @@ R.uitgewerkt.push(
   kern:'hoe in 1991 in de Kasteeltuin een spotbeker in de vorm van een kardinaal werd gevonden, die past bij de Beeldenstorm van 1566 in Culemborg',
   hints:['De beker werd in 1991 gevonden.','De beker heeft de vorm van een kardinaal.','In 1566 werden in de Barbarakerk altaren vernield.'],
   les:{jong:'In 1991 vonden mensen in de grond een oude beker. De beker zag eruit als een kardinaal, een hoge man van de kerk. Het was een grapbeker. Vroeger maakten sommige mensen grappen over de kerk.',
-       oud:'In 1991 vonden amateur-archeologen in de Kasteeltuin een bijna gave beker van steengoed. De beker heeft de vorm van een kardinaal, maar is bedoeld als spot: een schertsbeker. Waarschijnlijk was hij van graaf Floris I, die protestant was. In 1566, tijdens de Beeldenstorm, vernielden Floris en zijn aanhangers altaren en orgels in de Barbarakerk. Ze dreven daarbij ook de spot met de katholieke mis.'},
+       oud:'In 1991 vonden amateur-archeologen in de Kasteeltuin een bijna gave beker van steengoed. De beker heeft de vorm van een kardinaal, maar is bedoeld als spot: een schertsbeker. Waarschijnlijk was hij van graaf Floris I, die protestant was. In 1566, tijdens de Beeldenstorm, vernielden Floris en zijn volgelingen altaren en orgels in de Barbarakerk. Ze dreven daarbij ook de spot met de katholieke mis.'},
   vragen:['Wat werd er in 1991 gevonden?|Een beker in de vorm van een kardinaal|Een gouden kroon|Een Romeinse helm|Een oude fiets',
           'Wat is een schertsbeker?|Een beker om de spot mee te drijven|Een beker voor kinderen|Een beker voor in de kerk|Een prijs bij een wedstrijd',
           'Van wie was de beker waarschijnlijk?|Van graaf Floris I|Van vrouwe Elisabeth|Van Jan van Riebeeck|Van de paus',

@@ -5,7 +5,7 @@ const R = REGIO['noord-brabant/bossche-water'];
 R.uitgewerkt.push(
 {nr:23,titel:'Herdenkingstekens',periode:'1658-1995',j:1757,g:'Tot hier kwam het water',tv:7,
   kern:'hoe stenen en tekens in Den Bosch laten zien hoe hoog het water bij overstromingen stond',
-  hints:['Het hoogste teken is van 1757.','Er hangt een teken naast een voordeur in de Peperstraat.','In 1995 stond het Bossche Broek ruim twee meter onder water.'],
+  hints:['Het hoogste teken is van 1757.','Er zit een teken naast een voordeur in de Peperstraat.','In 1995 stond het Bossche Broek ruim twee meter onder water.'],
   les:{jong:'In Den Bosch zie je stenen met streepjes op muren. Die laten zien hoe hoog het water ooit kwam. Soms is dat hoger dan je hoofd!',
        oud:'In heel Europa zetten mensen tekens op muren om te laten zien hoe hoog het water bij een overstroming kwam. In Den Bosch liet het stadsbestuur zulke tekens maken op de muur achter het stadhuis. Alleen het teken van 1658 is daar nog, maar het is slecht te zien. Na de watersnood van 1757 kwam er een steen in de Sint-Jan. Aan de achtergevel van een huis in de Kruisstraat staan negen waterstanden tussen 1658 en 1880. De hoogste is die van 1757. Ook bij latere hoogwaters kwamen er tekens, zoals in 1993 en 1995. In 1995 brak een kade door en stond het Bossche Broek ruim twee meter onder water. Een paal laat dat zien.'},
   vragen:['Wat laat een herdenkingsteken zien?|Hoe hoog het water kwam|Hoe oud een huis is|Wie er woonde|Hoe laat het is',
@@ -86,7 +86,7 @@ R.uitgewerkt.push(
   plek:{naam:'De Ertveldplas',waar:'Den Bosch',let:'Kijk over de plas naar de wijk. Bedenk dat de huizen op zand uit deze plas staan.'},
   doe:[['ab','Graaf samen een kuil in het zand en maak met dat zand een heuveltje.'],['abc','Ga samen zwemmen of wandelen bij een Bossche plas.'],
        ['cd','Zoek op de kaart welke plas bij welke wijk hoort.'],['de','Zoek uit hoe oud jouw wijk is.'],['e','Wat zijn de gevolgen van zandwinning voor het landschap?']],
-  klas:{voor:'Waar komt het zand onder een nieuwe wijk vandaan?',na:'Bespreek samen: hoe hangen de plassen en de wijken van Den Bosch samen?'}},
+  klas:{voor:'Waar komt het zand onder een nieuwe wijk vandaan?',na:'Bespreek samen: wat hebben de plassen en de wijken van Den Bosch met elkaar te maken?'}},
 {nr:29,titel:'Het Drongelens kanaal',periode:'1906-2100',j:1907,g:'Een afvoer voor hoog water',tv:9,
   kern:'hoe tussen 1906 en 1910 een kanaal werd gegraven om bij hoog water het water van de Dieze af te voeren',
   hints:['Het kanaal loopt van Den Bosch naar de Bergse Maas.','Er werden voor het eerst stoomgraafmachines gebruikt.','Honderden grondwerkers werkten eraan.'],

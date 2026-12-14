@@ -75,7 +75,7 @@ R.uitgewerkt = [
 {nr:4,titel:'Middeleeuwse kerken in de gemeente Rheden',periode:'Sinds ca. 1000',j:1100,g:'Kerken van tufsteen',tv:4,
   kern:'hoe in de dorpen rond Rheden houten kerkjes werden vervangen door stenen kerken, waarvan er nog vier staan',
   hints:['Eerst waren de kerken van hout.','De stenen kwamen per vlot uit Duitsland.','De Oude Jan in Velp is heel oud.'],
-  les:{jong:'Eerst hadden de dorpen houten kerkjes. Later bouwde men kerken van steen. De stenen kwamen uit Duitsland. Ze dreven op vlotten over de rivier. In Velp staat de Oude Jan. In Rheden, Ellecom en Spankeren staan ook oude kerken. In de torens hangen oude klokken.',
+  les:{jong:'Eerst hadden de dorpen houten kerkjes. Later bouwde men kerken van steen. De stenen kwamen uit Duitsland. Ze dreven op vlotten over de rivier. In Velp staat de Oude Jan. In Rheden, Ellecom en Spankeren staan ook oude kerken. In de torens zitten oude klokken.',
        oud:'Missionarissen als Willibrord en Liudger brachten het christendom naar deze streek. In de tiende en elfde eeuw vervingen stenen kerken de houten kerkjes. Ze werden gebouwd van tufsteen uit de Eifel, dat per vlot over Rijn en IJssel kwam. De Mattheuskerk in Velp, de Oude Jan, werd rond 1100 gesticht; de toren is van rond 1200. De toren van de Mauritiuskerk in Rheden is uit de twaalfde eeuw. De Petruskerk in Spankeren heeft de oudste toren van de gemeente.'},
   vragen:['Waar waren de eerste kerkjes van gemaakt?|Van hout|Van glas|Van ijzer|Van beton',
           'Hoe kwam het tufsteen hierheen?|Per vlot over de rivier|Met de trein|Met vrachtwagens|Per vliegtuig',

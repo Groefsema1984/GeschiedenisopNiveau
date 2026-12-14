@@ -106,7 +106,7 @@ R.uitgewerkt.push(
   les:{jong:'Op 10 mei 1940 werden de mensen in Tiel wakker van vliegtuigen. Het was oorlog. Drie dagen later moesten alle mensen de stad uit. Na een paar dagen mochten ze terug. Daarna was Nederland vijf jaar bezet door Duitsland.',
        oud:'Op 10 mei 1940 werden de Tielenaren vroeg wakker van vliegtuigen die naar het westen vlogen. Op 13 mei moest de bevolking naar Zuid-Holland vertrekken. Na de overgave van Nederland op 15 mei mochten ze terug. Daarna volgden vijf jaar Duitse bezetting. Verzetsmensen betaalden vaak met hun leven, en burgers werden als vergelding doodgeschoten. Ook Joodse inwoners van Tiel werden weggevoerd en vermoord.'},
   vragen:['Waar werden de Tielenaren op 10 mei 1940 wakker van?|Van vliegtuigen|Van een fanfare|Van een aardbeving|Van de kerkklokken',
-          'Wat moesten de inwoners op 13 mei doen?|De stad verlaten|Een feest vieren|Naar school gaan|Vlaggen ophangen',
+          'Wat moesten de inwoners op 13 mei doen?|De stad verlaten|Een feest vieren|Naar school gaan|Vlaggen uitsteken',
           'Hoe lang duurde de bezetting?|Vijf jaar|Vijf dagen|Vijftig jaar|Eén maand',
           'Wat is een vergelding?|Een straf als wraak voor iets anders|Een cadeau|Een spel|Een liedje'],
   open:['Wat betekent het om in een bezet land te leven?','bang','regels','vrijheid','oorlog'],

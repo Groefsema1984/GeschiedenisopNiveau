@@ -156,7 +156,7 @@ R.uitgewerkt.push(
   plek:{naam:'De vestingstad Elburg',waar:'Elburg, aan het Veluwemeer',let:'Loop over de wallen en door de rechte straatjes.'},
   doe:[['ab','Loop door Elburg. Waarom zijn de straten zo recht?'],['abc','Maak een pamflet: waar zou jij voor opkomen?'],
        ['cd','Waarom schreef Van der Capellen zijn pamflet zonder zijn naam erop?'],['de','Wat is het verschil tussen een verzoekschrift en een opstand?'],['e','De patriotten wilden meer democratie. Hoe kun je nu invloed hebben op het bestuur?']],
-  klas:{voor:'Bespreek: wat is democratie?',na:'Houd een debat tussen patriotten en aanhangers van de stadhouder.'}},
+  klas:{voor:'Bespreek: wat is democratie?',na:'Houd een debat tussen patriotten en voorstanders van de stadhouder.'}},
  {nr:25,titel:'De Bataafs-Franse tijd',periode:'1794–1813',j:1795,g:'Franse en Bataafse troepen trekken over de bevroren rivieren',tv:7,
   kern:'de komst van de Franse en Bataafse troepen in de strenge winter van 1794 en 1795 en het vertrek van de stadhouder',
   hints:['Ik begon in een strenge winter.','Franse soldaten trokken over de bevroren rivieren.','De stadhouder vluchtte naar Engeland.'],

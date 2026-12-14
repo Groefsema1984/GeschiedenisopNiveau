@@ -174,7 +174,7 @@ R.uitgewerkt = [
   open:['Welke keizer kreeg Gelre in 1543 in handen?','Karel V','Karel de Vijfde','keizer Karel V'],
   plek:{naam:'Het Stadskasteel in Zaltbommel',waar:'Het voormalige huis van Maarten van Rossum, in de binnenstad van Zaltbommel',let:'Kijk vooraf naar de openingstijden van het museum.'},
   doe:[['ab','Zoek de torentjes en beelden op de gevel. Wat zie je?'],['abc','Teken een vlag voor het leger van hertog Karel.'],
-       ['cd','Waarom wilde hertog Karel niet onder de Habsburgers vallen?'],['de','Waarom was het voor gewone mensen erg als soldaten zich met buit betaalden?'],['e','Was Maarten van Rossum een held of een schurk? Het hangt ervan af wie je het vraagt. Leg uit.']],
+       ['cd','Waarom wilde hertog Karel niet onder de Habsburgers vallen?'],['de','Waarom was het voor gewone mensen erg als soldaten zich met buit betaalden?'],['e','Was Maarten van Rossum een held of een schurk? Daar denkt niet iedereen hetzelfde over. Leg uit.']],
   klas:{voor:'Laat een kaart van de Nederlanden rond 1500 zien.',na:'Houd een rechtszaak over Maarten van Rossum: schuldig of niet?'}},
  {nr:11,titel:'Een nieuwe bouwstijl',periode:'ca. 1515–1550',j:1546,g:'Maarten van Rossum laat in Arnhem een huis in renaissancestijl bouwen',tv:5,
   kern:'de renaissance, de nieuwe bouwstijl met zuilen en versieringen naar Romeins voorbeeld',

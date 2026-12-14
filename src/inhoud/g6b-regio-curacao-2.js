@@ -127,7 +127,7 @@ R.uitgewerkt.push(
   open:['Hoe heet een fabriek die ruwe olie verwerkt?','raffinaderij','een raffinaderij'],
   plek:{naam:'Raffinaderij aan het Schottegat',waar:'Willemstad',let:'Het terrein is niet open. Bekijk het vanaf een afstand.'},
   doe:[['ab','Teken een raffinaderij met grote tanks.'],['abc','Zoek uit wat er allemaal van olie wordt gemaakt.'],
-       ['cd','Waarom bouwde Shell de raffinaderij op Curaçao en niet in Venezuela?'],['de','Wat veranderde er op Curaçao door de olie?'],['e','Wat zijn de nadelen van een eiland dat afhangt van één fabriek?']],
+       ['cd','Waarom bouwde Shell de raffinaderij op Curaçao en niet in Venezuela?'],['de','Wat veranderde er op Curaçao door de olie?'],['e','Wat zijn de nadelen van een eiland dat afhankelijk is van één fabriek?']],
   klas:{voor:'Waarvoor gebruiken we olie?',na:'Maak een kaart met de route van de olie van Venezuela naar Curaçao.'}},
  {nr:22,titel:'De nieuwe immigranten op Curaçao',periode:'20e eeuw',j:1930,g:'Mensen uit veel landen komen werken',tv:9,
   kern:'de immigranten die vanaf het begin van de twintigste eeuw naar Curaçao kwamen, vooral voor werk bij de olie-industrie',
