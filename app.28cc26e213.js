@@ -226,7 +226,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '24ba7e0e99';
+const BOUW = '28cc26e213';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -55801,15 +55801,15 @@ function voorleesTekst(){
   kloon.querySelectorAll('p,div,h2,h3,span').forEach(e=>e.append(' '));
   return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').replace(/…+|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').replace(/(\s*\.\s*){2,}/g,'. ').trim();
 }
-function stopVoorlezen(){ try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
-const bezigMetVoorlezen=()=>STEM.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
+function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
+const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
 // dictee: één woord of zin uitspreken (rustig tempo)
-function spreek(t){ stopVoorlezen(); STEM.bezig=true; stemRoos(t).then(ok=>{ if(!ok){ STEM.bezig=false; apparaatStem(t,Math.min(t.length>120?.9:.8,leesTempo())) } }) }
+function spreek(t){ stopVoorlezen(); aoedeLees([{taal:'nl',t}],{aoedeTempo:roosTempo()}) }   // alleen Aoede, nooit de computerstem
 function voorlezen(){
   if(bezigMetVoorlezen()){ stopVoorlezen(); return }
   const t=voorleesTekst(); if(!t) return;
-  STEM.bezig=true;
-  stemRoos(t).then(ok=>{ if(!ok){ STEM.bezig=false; apparaatStem(t) } });
+  // stem Aoede (aoede.js), met een meeloopbalk; nooit de computerstem (vaste regel Sander 12-12)
+  aoedeLees([{taal:'nl',t}],{tempo:leesTempo(),aoedeTempo:roosTempo()});
 }
 const STEM_SLEUTEL='gon-stem';
 // ----- stem van het apparaat: altijd een Nederlandse (nl-NL) stem, rustig tempo -----
@@ -56826,8 +56826,9 @@ function opstapVink(sleutel,i,aan){
   const af=Object.assign({},o.af||{}); af[sleutel]=l.size; opstapBewaar({vink:v,af});
 }
 function opstapVoorlezen(b){
-  const t=$('.regioles',b.closest('.kaart')); if(!t||!('speechSynthesis' in window)) return melding('Voorlezen werkt niet in deze browser.');
-  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.textContent); u.lang='nl-NL'; u.rate=.9; speechSynthesis.speak(u) }catch(e){}
+  const t=$('.regioles',b.closest('.kaart')); if(!t) return;
+  if(AOEDE.bezig){ aoedeStop(); return }
+  aoedeLees([{taal:'nl',t:t.textContent}],{aoedeTempo:.95});   // alleen Aoede, nooit de computerstem
 }
 
 // ---------- de regio in het scherm van een tijdvak ----------
