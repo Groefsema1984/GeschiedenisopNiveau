@@ -7,7 +7,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <!-- Beveiligingsregel: scripts alleen van de eigen site (inline nodig voor de knoppen), verbinding alleen met de eigen servers -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://pgdnappzbdlukhtjpkhk.supabase.co https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https://images.unsplash.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://op-niveau.nl https://raw.githack.com https://pgdnappzbdlukhtjpkhk.supabase.co https://script.google.com https://script.googleusercontent.com; img-src 'self' data: blob: https://op-niveau.nl https://raw.githack.com https://images.unsplash.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data: https://op-niveau.nl https://raw.githack.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -870,6 +870,21 @@ details.voorbeeld .leestekst{margin-top:8px}
 .flitswoord.weg{color:var(--zacht);font-size:22px;font-weight:400}
 .opties.flitswacht{visibility:hidden}
 .flitsopnieuw{margin:-6px 0 12px}
+/* uitlegfilmpjes (films.js) */
+.filmkaart{margin-top:12px;padding:12px 16px;border-radius:8px;background:color-mix(in srgb,var(--acc) 8%,var(--kaart))}
+.filmkaart p{margin:6px 0}
+.filmlaag{position:fixed;inset:0;z-index:1000;background:rgba(10,20,40,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.filmvak{background:var(--kaart);border-radius:12px;padding:16px;width:min(760px,100%);max-height:100%;overflow:auto}
+.filmvak h2{margin:0 0 10px;font-size:20px}
+.filmvak video{width:100%;border-radius:8px;background:#000;display:block}
+.filmvak .knoppen{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+body.filmopen{overflow:hidden}
+.filmrij{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:10px}
+.filmtegel{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--lijn,#ddd);border-radius:8px;background:var(--kaart);cursor:pointer;overflow:hidden;font:inherit;color:inherit}
+.filmtegel img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#eee}
+.filmtegel span{padding:8px 10px}
+.filmtegel small{display:block;color:var(--goed,#2a7);margin-top:2px}
+.filmtegel:focus-visible,.filmtegel:hover{outline:2px solid var(--knop)}
 
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Geschiedenis op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
@@ -992,7 +1007,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app"></div>
-<script src="app.e71c99f57f.js"></script>
+<script src="app.50fda28f30.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
