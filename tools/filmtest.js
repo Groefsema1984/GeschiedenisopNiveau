@@ -5,6 +5,7 @@
 const {chromium}=require('playwright');
 const URL='http://127.0.0.1:8765/index.html';
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
+const wacht=async(p,fn)=>{ for(let i=0;i<200;i++){ if(await p.evaluate(fn).catch(()=>false)) return; await p.waitForTimeout(100) } throw new Error('wachten mislukt: '+fn) };
 (async()=>{
   const b=await chromium.launch(); const c=await b.newContext({viewport:{width:900,height:900}});
   await c.addInitScript(()=>{ window.TON_ENDPOINT=''; if(!localStorage.getItem('gesniveau-v1')) localStorage.setItem('gesniveau-v1',JSON.stringify({id:'T1',code:'X',naam:'Test',klas:'groep 6',niv:4,max:4,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{},tijd:0,upd:Date.now()})) });
@@ -18,9 +19,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await c.route(/supabase|functions\/v1/,r=>{ serververzoeken.push(r.request().postData()||''); r.fulfill({status:200,contentType:'application/json',body:'{"ok":true}'}) });
   const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   // leerdoel van niveau 4 (groep 6) met uitleg kiezen vóór de app de lijst laadt
-  await p.goto(URL); await p.waitForFunction(()=>typeof LDS!=='undefined',null,{timeout:20000});
+  await p.goto(URL); await wacht(p,()=>typeof LDS!=='undefined');
   leerdoel=await p.evaluate(()=>LDS.find(l=>l.niv===4&&l.uitleg&&!l.regio&&l.dom==='C').id);
-  await p.reload(); await p.waitForFunction(()=>typeof UFILMS!=='undefined'&&UFILMS!==null,null,{timeout:20000}); await p.waitForTimeout(300);
+  await p.reload(); await wacht(p,()=>typeof UFILMS!=='undefined'&&UFILMS!==null); await p.waitForTimeout(300);
   const home=await p.evaluate(()=>({kaart:(document.getElementById('filmKaart')||{}).textContent||'',films:UFILMS&&UFILMS.lijst.length,perLd:UFILMS&&(UFILMS.perLd[Object.keys(UFILMS.perLd)[0]]||[]).length}));
   ok(/Uitlegfilmpjes/.test(home.kaart)&&/1 filmpjes bij jouw niveau|filmpjes bij jouw niveau/.test(home.kaart),'beginscherm: kaart uitlegfilmpjes zodra de lijst er is');
   ok(home.films===2,'alleen filmpjes van Geschiedenis, niet van Taal');
@@ -64,7 +65,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // niet beschikbaar: geen kaart en geen fouten
   const c2=await b.newContext(); await c2.addInitScript(()=>{ window.TON_ENDPOINT=''; localStorage.setItem('gesniveau-v1',JSON.stringify({id:'T1',code:'X',naam:'Test',klas:'groep 6',niv:4,max:4,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{},tijd:0,upd:Date.now()})) });
   await c2.route(/unsplash|script\.google|supabase|functions\/v1/,r=>r.abort()); await c2.route(/op-niveau\.nl/,r=>r.fulfill({status:404,body:''}));
-  const p2=await c2.newPage(); const errs2=[]; p2.on('pageerror',e=>errs2.push(e.message)); await p2.goto(URL); await p2.waitForFunction(()=>typeof UFILMS!=='undefined'&&UFILMS!==null,null,{timeout:20000});
+  const p2=await c2.newPage(); const errs2=[]; p2.on('pageerror',e=>errs2.push(e.message)); await p2.goto(URL); await wacht(p2,()=>typeof UFILMS!=='undefined'&&UFILMS!==null);
   const leeg=await p2.evaluate(ld=>{ startOefen({modus:'slim'}); const it=maakItem(ld,{trede:3,bron:'oefen'}); toonItem(it); const fout={goed:false,zeker:true,gegeven:'1',juist:'2'}; toonFeedback(it,fout); toonFeedback(it,fout);
     return {films:UFILMS,kaart:!!document.querySelector('.filmkaart')} },leerdoel);
   ok(leeg.films===false&&!leeg.kaart&&!errs2.length,'filmpjes niet te laden: geen kaartje, geen fouten');
