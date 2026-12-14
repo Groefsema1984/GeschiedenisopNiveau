@@ -1,5 +1,5 @@
 // ===== Tijdflits: ronde van 2 minuten (eeuwen, jaartallen, tijdvakken, feit of mening: snel en foutloos) =====
-// Wie eeuwen en tijdvakken vlot herkent, heeft een stevig kader om nieuwe kennis aan op te hangen.
+// Wie eeuwen en tijdvakken vlot herkent, heeft een stevig kader waarmee je nieuwe kennis beter onthoudt.
 // De flits gebruikt korte leerdoelen (vlag flits:true) van het eigen niveau en de twee niveaus eronder.
 const FIT_TIJD = 120;
 let FIT=null;

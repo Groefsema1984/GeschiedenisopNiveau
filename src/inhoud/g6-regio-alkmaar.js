@@ -19,7 +19,7 @@ R.vensters = [[1,'900–1200','Van villa tot forum'],[2,'1100–1400','Kasteel T
  [21,'1750–1800','Physica en het Nut'],[22,'1780–1800','Revolutie in Alkmaar'],[23,'1813–1838','Alkmaar onder Fontein Verschuir'],[24,'1800–1850','Een kanaal door de stad'],
  [25,'1800–1850','De trein komt!'],[26,'1850–1900','Cornelis Bosman'],[27,'1850–1900','Het rijke roomse leven'],[28,'1850–1900','De dame van het borstbeeld'],
  [29,'1850–1900','Alkmaar is mij de liefste plek op aarde'],[30,'1900–1910','Alkmaar winkelstad'],[31,'1890–1910','Harde koppen zijn dat hier!'],[33,'1900–nu','Van Gasthuis tot MCA'],
- [34,'1940–1945','Vijf donkere jaren'],[32,'1950–nu','Say cheese, say Alkmaar'],[35,'1958–nu','Stadshart hing aan zijden draad'],[36,'1960–nu','Welkom in Alkmaar'],
+ [34,'1940–1945','Vijf donkere jaren'],[32,'1950–nu','Say cheese, say Alkmaar'],[35,'1958–nu','Stadshart stond op het spel'],[36,'1960–nu','Welkom in Alkmaar'],
  [37,'1960–1969','De roerige jaren zestig'],[38,'1972–nu','Groeikern Alkmaar'],[39,'1563–1992','Het Gulden Vlies'],[40,'1954–nu','We make history, AZ']].map(([nr,periode,titel])=>({nr,periode,titel}));
 R.kort = 'Alkmaar';
 R.intro = 'Alkmaar is een van de oudste steden van Noord-Holland. De stad groeide op een strook zand tussen veen en water, werd beroemd door het beleg van 1573 en door de kaasmarkt, en ligt midden in een land van molens en droogmakerijen.';

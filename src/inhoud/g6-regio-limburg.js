@@ -65,7 +65,7 @@ R.uitgewerkt = [
   plek:{naam:'Limburgs Museum',waar:'Venlo, vlak bij het station',let:'Vraag vooraf of er vondsten uit de steentijd te zien zijn.'},
   doe:[['ab','Teken een rendier met een groot gewei.'],['abc','Maak zelf een patroon van krassen op een steen of stuk karton.'],
        ['cd','Waarom was een heuvel een goede plek voor een jager?'],['de','Waarom moesten de jagers met de dieren meetrekken?'],['e','Het klimaat veranderde en de mensen pasten zich aan. Vergelijk dat met nu.']],
-  klas:{voor:'Wie weet waar rendieren nu leven?',na:'Hang alle krassenstenen van de klas op als tentoonstelling.'}},
+  klas:{voor:'Wie weet waar rendieren nu leven?',na:'Maak van alle krassenstenen van de klas een tentoonstelling.'}},
  {nr:3,titel:'Een bandkeramisch grafveld in Elsloo',periode:'5250 v.Chr.',j:-5250,g:'De eerste boeren wonen in Zuid-Limburg',tv:1,
   kern:'de eerste boeren van Nederland, die rond 5250 voor Christus in Zuid-Limburg woonden',
   hints:['Wij waren de eerste boeren van Nederland.','Onze potten hadden versieringen van banden en spiralen.','Bij Elsloo ligt ons grafveld, het oudste bekende grafveld van Nederland.'],

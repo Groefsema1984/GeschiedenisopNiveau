@@ -69,7 +69,7 @@ R.uitgewerkt.push(
           'Wanneer sloot de laatste oude brouwerij?|In 1850|In 1631|In 2015|In 1795'],
   open:['In welk jaar mocht Roelof van Echten bier gaan verkopen?','1631','in 1631'],
   plek:{naam:'Begin van de Raadhuisstraat',waar:'Hoogeveen',let:'Hier stond de herberg Den Claerenberg. Wat staat er nu?'},
-  doe:[['ab','Teken een herberg met een uithangbord.'],['abc','Zoek uit waarom water vroeger vaak vies was.'],
+  doe:[['ab','Teken een herberg met een gevelbord.'],['abc','Zoek uit waarom water vroeger vaak vies was.'],
        ['cd','Waarom kwam er al een herberg voordat er een dorp was?'],['de','Waarom verdwenen de kleine brouwerijen?'],['e','Waarom is schoon drinkwater zo belangrijk?']],
   klas:{voor:'Wat drink jij het liefst?',na:'Maak samen een poster over schoon drinkwater.'}},
  {nr:17,titel:'De Hoogeveense vloot op een hoogtepunt',periode:'1800',j:1865,g:'Honderden turfschepen',tv:8,

@@ -111,7 +111,7 @@ R.uitgewerkt.push(
           'Waarom stopte de tabaksteelt?|Tabak uit de tropen was beter en goedkoper|Roken werd verboden in 1850|De schuren waren afgebrand|Niemand wilde meer werken'],
   open:['Waarom groeide Nijkerk zo hard door de tabak?','werk','geld','handel','water'],
   plek:{naam:'Venestraat in Nijkerk',waar:'Venestraat, Nijkerk',let:'Rond 1800 stonden hier tabaksschuren. Hoe ziet de straat er nu uit?'},
-  doe:[['ab','Teken een tabaksschuur met hangende bladeren.'],['abc','Maak een tijdlijn van 1650 tot 1850 met de tabak.'],
+  doe:[['ab','Teken een tabaksschuur met drogende bladeren.'],['abc','Maak een tijdlijn van 1650 tot 1850 met de tabak.'],
        ['cd','Waarom moest tabak drogen?'],['de','Zoek uit waarom roken ongezond is.'],['e','Waarom verdwijnt werk soms naar andere landen? Leg uit.']],
   klas:{voor:'Waar komen onze producten vandaan?',na:'Bespreek samen: wat gebeurt er met een stad als het belangrijkste werk verdwijnt?'}},
 {nr:21,titel:'De Joodse Gemeenschap van Nijkerk',periode:'1650 - 1945',j:1650,g:'Joodse Nijkerkers',tv:6,

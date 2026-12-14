@@ -87,6 +87,8 @@ body.th-nacht{--ring:#2b323d;--ring-leeg:#232a33}
 .rmknop.dicht{color:var(--zacht);background:var(--bg);cursor:default}
 .vraag{font:600 20px/1.5 var(--kop)}
 .figuur{margin:4px 0 18px;overflow-x:auto}
+.figuur img.beeldvraag{display:block;max-width:100%;height:auto;max-height:340px;width:auto;margin:0 auto;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.figuur video.filmvraag{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border-radius:10px;background:#000}
 .fig{width:100%;max-width:560px;height:auto;display:block;font-family:var(--tekst);font-size:16px}
 .fig text{fill:var(--ink)}.fig text.zacht{fill:var(--zacht)}.fig text.op{fill:#fff;font-weight:700}
 .fig .vlak.a{fill:var(--acc)}.fig .vlak.b{fill:#1b8fb0}.fig .vlak.c{fill:#3f8f3a}.fig .vlak.leeg{fill:var(--ring);stroke:var(--zacht);stroke-width:1}
@@ -170,7 +172,6 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 .brontab th{font-size:.85em;color:#666;font-weight:600;background:#faf9f7}
 .bronvoet{font-size:.88em;color:#555}
 .bronvoet .actie{background:#F08A09;color:#fff;border-radius:6px;padding:2px 8px;font-weight:700}
-@media (prefers-color-scheme:dark){.bron{background:transparent}}
 /* Taalflits */
 .fitbalk{height:8px;background:#e9e6e0;border-radius:6px;overflow:hidden;margin:6px 0 18px}
 .fitbalk i{display:block;height:100%;background:#F08A09;width:100%;transition:width .25s linear}
@@ -368,7 +369,7 @@ body[data-scherm=welkom] .topnav .rechts{display:flex}
 .opmenu a:hover{background:rgba(255,255,255,.08);color:#fff}
 .topnav .rij1:has(.opmenu:not(:empty)) .logo .vak{display:none}
 .topnav .vpnavlink{color:#fff;font:700 16px var(--kop)}
-.topnav .knop.vpinlogknop{background:var(--oranje);color:#1B1206}
+.topnav .knop.vpinlogknop{background:var(--knop);color:#fff}
 .topnav .rechts{gap:22px}
 /* voettekst zoals op-niveau.nl: logo, © 2026 Op Niveau, rechts Prijzen, Contact, Privacy, Voorwaarden */
 .voettekst .in{align-items:center}
@@ -435,6 +436,7 @@ body.th-nacht .vpgrijs{background:var(--kaart)}
 .vpzussen{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .vpzuskaart{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;border-top:4px solid var(--lijn)}
 .vpzuskaart[data-vak="rekenen"]{border-top-color:#C8651A}.vpzuskaart[data-vak="taal"]{border-top-color:#127F76}.vpzuskaart[data-vak="topo"]{border-top-color:#9A6B00}.vpzuskaart[data-vak="typen"]{border-top-color:#B23A6E}
+.vpzuskaart[data-vak="engels"]{border-top-color:#6544B8}.vpzuskaart[data-vak="lezen"]{border-top-color:#1F6FB2}.vpzuskaart[data-vak="natuur"]{border-top-color:#2E7D32}.vpzuskaart[data-vak="burgerschap"]{border-top-color:#B5452B}.vpzuskaart[data-vak="verkeer"]{border-top-color:#C62828}
 .vpzuskaart h3{margin:2px 0}.vpzuskaart p{margin:0 0 6px;color:var(--zacht)}.vpzuskaart b{color:var(--knop)}
 .vpzuskaart:hover{border-color:var(--knop)}
 /* zin verbeteren: hele zin overtypen → breed invulvak */
@@ -562,3 +564,18 @@ details.voorbeeld .leestekst{margin-top:8px}
 .flitswoord.weg{color:var(--zacht);font-size:22px;font-weight:400}
 .opties.flitswacht{visibility:hidden}
 .flitsopnieuw{margin:-6px 0 12px}
+/* uitlegfilmpjes (films.js) */
+.filmkaart{margin-top:12px;padding:12px 16px;border-radius:8px;background:color-mix(in srgb,var(--acc) 8%,var(--kaart))}
+.filmkaart p{margin:6px 0}
+.filmlaag{position:fixed;inset:0;z-index:1000;background:rgba(10,20,40,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.filmvak{background:var(--kaart);border-radius:12px;padding:16px;width:min(760px,100%);max-height:100%;overflow:auto}
+.filmvak h2{margin:0 0 10px;font-size:20px}
+.filmvak video{width:100%;border-radius:8px;background:#000;display:block}
+.filmvak .knoppen{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+body.filmopen{overflow:hidden}
+.filmrij{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:10px}
+.filmtegel{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--lijn,#ddd);border-radius:8px;background:var(--kaart);cursor:pointer;overflow:hidden;font:inherit;color:inherit}
+.filmtegel img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#eee}
+.filmtegel span{padding:8px 10px}
+.filmtegel small{display:block;color:var(--goed,#2a7);margin-top:2px}
+.filmtegel:focus-visible,.filmtegel:hover{outline:2px solid var(--knop)}

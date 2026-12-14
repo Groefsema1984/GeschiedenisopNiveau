@@ -138,7 +138,7 @@ R.uitgewerkt.push(
           'Waar komt de naam vandaan?|Van een onderdeel van een weefgetouw|Van een rivier|Van een koning|Van een vogel',
           'Wat is De Effenaar nu?|Een poppodium|Een fabriek|Een bank|Een station'],
   open:['Waarom hebben jongeren een eigen plek nodig?','samen','praten','muziek','vrijheid'],
-  plek:{naam:'De Effenaar',waar:'Dommelstraat, Eindhoven',let:'Kijk naar het gebouw. Welke posters hangen er? Welke muziek wordt er gespeeld?'},
+  plek:{naam:'De Effenaar',waar:'Dommelstraat, Eindhoven',let:'Kijk naar het gebouw. Welke posters zie je? Welke muziek wordt er gespeeld?'},
   doe:[['ab','Zing of dans samen op muziek.'],['abc','Luister samen naar muziek uit 1971.'],
        ['cd','Zoek uit hoe een weefgetouw werkt.'],['de','Zoek uit waarom jongeren rond 1970 protesteerden.'],['e','Waarvoor zouden jongeren nu protesteren?']],
   klas:{voor:'Welke muziek vind jij leuk?',na:'Bespreek samen: hoe krijgt een oud gebouw een nieuw leven?'}},

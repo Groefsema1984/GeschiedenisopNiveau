@@ -99,7 +99,7 @@ R.uitgewerkt.push(
   open:['Waarom werd een stad aan het water vaak een handelsstad?','schepen','vervoer','markt','rijk'],
   plek:{naam:'De Sint-Janskathedraal',waar:'Den Bosch',let:'Kijk naar de stenen. Welke zijn baksteen, welke natuursteen?'},
   doe:[['ab','Speel samen markt: ruil spullen met elkaar.'],['abc','Bezoek samen de Sint-Jan en het Noordbrabants Museum.'],
-       ['cd','Zoek uit hoe je van wol laken maakt.'],['de','Zoek uit welke planten werden gebruikt om stof te verven.'],['e','Hoe hing de rijkdom van de stad af van het water?']],
+       ['cd','Zoek uit hoe je van wol laken maakt.'],['de','Zoek uit welke planten werden gebruikt om stof te verven.'],['e','Hoe was de rijkdom van de stad afhankelijk van het water?']],
   klas:{voor:'Wat werd er vroeger op een markt verhandeld?',na:'Bespreek samen: waarom werd Den Bosch een rijke handelsstad?'}},
 {nr:19,titel:'Vaartuigen op en rond de Bossche wateren in de periode tot en met ±1500. (Einde middeleeuwen)',periode:'1185-ca 1500',j:1220,g:'Boten in de middeleeuwen',tv:4,
   kern:'welke soorten boten er tot ongeveer 1500 op en rond de Bossche wateren voeren',

@@ -129,7 +129,7 @@ R.uitgewerkt = [
           'Waarmee dichtten inwoners de gaten in de muur?|Mest, natte hennep en visnetten|Beton|Glas|Sneeuw',
           'Hoe werd Oudewater daarna herbouwd?|In steen|In hout|In glas|Het werd niet herbouwd'],
   open:['Wat gebeurde er in Oudewater in augustus 1575?','Spanjaarden','muur','brand','herbouw'],
-  plek:{naam:'Grote Kerk in Oudewater',waar:'Oudewater',let:'In een kerk in Oudewater hangt volgens de canon nog een Spaanse kanonskogel. Zoek hem.'},
+  plek:{naam:'Grote Kerk in Oudewater',waar:'Oudewater',let:'In een kerk in Oudewater zit volgens de canon nog een Spaanse kanonskogel. Zoek hem.'},
   doe:[['ab','Teken de stad Oudewater zoals hij na de herbouw was.'],['abc','Wandel samen door Oudewater en zoek huizen met een jaartal.'],
        ['cd','Zoek uit wat de Tachtigjarige Oorlog is.'],['de','Zoek uit welke beroemde geleerde uit Oudewater zijn familie verloor in 1575.'],['e','Waarom straften legers soms een hele stad?']],
   klas:{voor:'Wat weet je over de Tachtigjarige Oorlog?',na:'Bespreek samen: hoe bouw je een stad weer op na een ramp?'}},

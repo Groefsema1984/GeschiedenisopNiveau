@@ -42,7 +42,7 @@ const TV_SUBS = [['tv1','1 Jagers en boeren'],['tv2','2 Grieken en Romeinen'],['
 const SUBDOMEINEN = {
   T:[{id:'eeuwen',naam:'Eeuwen en jaartallen'},{id:'ordenen',naam:'Ordenen op de tijdlijn'},{id:'rekenen',naam:'Rekenen met tijd'},{id:'perioden',naam:'Perioden en indelingen'}],
   P:TV_SUBS, C:TV_SUBS, B:TV_SUBS,
-  R:[{id:'inhoud',naam:'Wat vertelt de bron?'},{id:'maker',naam:'Maker en bedoeling'},{id:'betrouwbaar',naam:'Betrouwbaar en bruikbaar'}],
+  R:[{id:'inhoud',naam:'Wat vertelt de bron?'},{id:'maker',naam:'Maker en bedoeling'},{id:'betrouwbaar',naam:'Betrouwbaar en bruikbaar'},{id:'beeld',naam:'Kijken naar plaatjes'},{id:'film',naam:'Kijken naar een filmpje'}],
   V:[{id:'oorzaak',naam:'Oorzaak en gevolg'},{id:'verandering',naam:'Verandering en continuïteit'},{id:'nu',naam:'Het verleden in het heden'}]
 };
 // Startniveau van de instaptoets: groep 5 = Niveau 1, groep 6 = 3, groep 7 = 5, groep 8 = 7; klas 1 = 9, klas 2 = 10, klas 3 = 11.

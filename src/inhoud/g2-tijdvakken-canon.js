@@ -4,6 +4,10 @@
 // kenmerkende aspecten centraal en worden de vensters daaraan gekoppeld.
 const buren = (nr,max=10) => TIJDVAKKEN.filter(x=>x.nr!==nr&&x.nr<=Math.max(max,4)).sort((a,b)=>Math.abs(a.nr-nr)-Math.abs(b.nr-nr));
 
+// waarom-uitleg bij een fout tijdvak, een foute periode van jaren en een fout canonvenster
+const fbTv = x => `Tijdvak ${x.nr} is de tijd van ${tvKlein(x)} (${x.jaren}).`;
+const fbVenster = x => `${x.naam} (${x.jaar}) gaat over iets anders: ${x.kern}.`;
+const fbKa = x => `Dat kenmerkend aspect hoort bij tijdvak ${x.tv}, de tijd van ${tvKlein(TV(x.tv))}.`;
 // ---------- hulp voor de extra vraagvormen ----------
 // goede antwoorden bij een getypt tijdvak: naam, nummer, 'tijdvak 3', 'de tijd van monniken en ridders'
 const tvAlt = k => { const t=TV(k); return [tvNaam(k),String(k),'tijdvak '+k,'tijdvak '+k+': '+t.naam,'de tijd van '+tvKlein(t),'tijd van '+tvKlein(t)] };
@@ -26,14 +30,14 @@ function tijdvakLD(n,k){
       let soort=r.pick(vormen); const vs=CANON.filter(c=>c.tv===k); if(soort==='venster'&&!vs.length) soort='kenmerk';
       const ka=KA.filter(x=>x.tv===k); if(soort.startsWith('ka')&&!ka.length) soort='kenmerk';
       const ander=buren(k,tvTot(n));
-      if(soort==='kenmerk'){ const m=r.pick(t.kenmerken); return {vraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>`,openVraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),fout:ander.map(x=>tvNaam(x.nr)),uitleg:`Dit hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}).`} }
-      if(soort==='jaren') return {vraag:`Welke jaren horen bij tijdvak ${k}, de tijd van ${tvKlein(t)}?`,goed:t.jaren,fout:ander.map(x=>x.jaren),uitleg:`De tijd van ${tvKlein(t)} loopt ${/^tot /.test(t.jaren)?'':'van '}${t.jaren}.`};
-      if(soort==='naam') return {vraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?`,openVraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:`De tijd van ${tvKlein(t)}`,fout:ander.map(x=>`De tijd van ${tvKlein(x)}`),uitleg:`${t.jaren} is tijdvak ${k}, de tijd van ${tvKlein(t)}.`};
-      if(soort==='venster'){ const c=r.pick(vs); return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),fout:ander.map(x=>tvNaam(x.nr)),uitleg:`${c.naam}: ${c.kern}. Dat hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)}.`} }
+      if(soort==='kenmerk'){ const m=r.pick(t.kenmerken); return {vraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>`,openVraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`Dit hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}).`} }
+      if(soort==='jaren') return {vraag:`Welke jaren horen bij tijdvak ${k}, de tijd van ${tvKlein(t)}?`,goed:t.jaren,...FB(ander,x=>x.jaren,x=>`${x.jaren} zijn de jaren van tijdvak ${x.nr}, de tijd van ${tvKlein(x)}.`),uitleg:`De tijd van ${tvKlein(t)} loopt ${/^tot /.test(t.jaren)?'':'van '}${t.jaren}.`};
+      if(soort==='naam') return {vraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?`,openVraag:`Welk tijdvak loopt ${/^tot /.test(t.jaren)?'':'van '}<b>${t.jaren}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:`De tijd van ${tvKlein(t)}`,...FB(ander,x=>`De tijd van ${tvKlein(x)}`,fbTv),uitleg:`${t.jaren} is tijdvak ${k}, de tijd van ${tvKlein(t)}.`};
+      if(soort==='venster'){ const c=r.pick(vs); return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b> (${c.jaar})?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam}: ${c.kern}. Dat hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)}.`} }
       const a=r.pick(ka), anderKa=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3);
-      if(soort==='ka') return {vraag:`Bij welk tijdvak hoort dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:tvNaam(k),fout:ander.map(x=>tvNaam(x.nr)),uitleg:`"${a.ka}" is kenmerkend aspect ${a.nr} van tijdvak ${k}. ${a.uitleg}`};
-      if(soort==='kavb') return {vraag:`Bij welk kenmerkend aspect past dit voorbeeld?<br><i>${a.vb}</i>`,goed:a.ka,fout:anderKa.map(x=>x.ka),uitleg:`${a.vb} Dat is een voorbeeld van: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
-      return {vraag:`Wat betekent dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:a.uitleg,fout:anderKa.map(x=>x.uitleg),uitleg:`${a.ka}: ${a.uitleg.charAt(0).toLowerCase()+a.uitleg.slice(1)} Voorbeeld: ${a.vb}`};
+      if(soort==='ka') return {vraag:`Bij welk tijdvak hoort dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`"${a.ka}" is kenmerkend aspect ${a.nr} van tijdvak ${k}. ${a.uitleg}`};
+      if(soort==='kavb') return {vraag:`Bij welk kenmerkend aspect past dit voorbeeld?<br><i>${a.vb}</i>`,goed:a.ka,...FB(anderKa,x=>x.ka,fbKa),uitleg:`${a.vb} Dat is een voorbeeld van: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
+      return {vraag:`Wat betekent dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:a.uitleg,...FB(anderKa,x=>x.uitleg,x=>`Dat is de uitleg van een ander kenmerkend aspect: ${x.ka.charAt(0).toLowerCase()+x.ka.slice(1)} (tijdvak ${x.tv}).`),uitleg:`${a.ka}: ${a.uitleg.charAt(0).toLowerCase()+a.uitleg.slice(1)} Voorbeeld: ${a.vb}`};
     },
     volgMaak:r=>{ const pool=TIJDVAKKEN.filter(x=>x.nr!==k&&x.nr<=Math.max(4,tvTot(n)));
       if(r.ja()){ const s=r.shuffle(pool).slice(0,n<=2?2:3).concat([t]).sort((a,b)=>a.nr-b.nr);
@@ -46,10 +50,10 @@ function tijdvakLD(n,k){
       return {intro:`Vier zinnen over tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}). Eén zin hoort bij een heel ander tijdvak.`,stappen:z,fout:pos,
         vraag:'Bij welk tijdvak hoort die zin wel? Typ de naam of het nummer.',juist:w.naam,alt:tvAlt(w.nr),uitleg:`"${zin}" hoort bij tijdvak ${w.nr}, de tijd van ${tvKlein(w)} (${w.jaren}).`} },
     tweeMaak:r=>{ const alle=CANON.filter(c=>c.tv===k), eerder=alle.filter(c=>c.niv<=n), vs=eerder.length?eerder:alle; if(n<5||!vs.length) return null; const c=r.pick(vs);
-      const d1={vraag:'In welk tijdvak hoort dit canonvenster?',goed:tvNaam(k),fout:buren(k,tvTot(n)).map(x=>tvNaam(x.nr))};
+      const d1={vraag:'In welk tijdvak hoort dit canonvenster?',goed:tvNaam(k),...FB(buren(k,tvTot(n)),x=>tvNaam(x.nr),fbTv)};
       let d2;
-      if(n>=9&&c.ka&&KAN[c.ka]) d2={vraag:'Bij welk kenmerkend aspect past het?',goed:KAN[c.ka].ka,fout:KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.ka)};
-      else d2={vraag:'Welke zin past ook bij dit tijdvak?',goed:r.pick(t.kenmerken)+'.',fout:TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=2).map(x=>r.pick(x.kenmerken)+'.')};
+      if(n>=9&&c.ka&&KAN[c.ka]) d2={vraag:'Bij welk kenmerkend aspect past het?',goed:KAN[c.ka].ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa)};
+      else d2={vraag:'Welke zin past ook bij dit tijdvak?',goed:r.pick(t.kenmerken)+'.',...FB(TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=2),x=>r.pick(x.kenmerken)+'.',x=>`Dat past bij tijdvak ${x.nr}, de tijd van ${tvKlein(x)} (${x.jaren}).`)};
       return {intro:`<div class="leestekst bron"><b>${mid(c.naam)}</b>: ${c.kern}.</div>`,delen:[d1,d2],uitleg:`${c.naam} hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}).${d2.goed&&n>=9&&KAN[c.ka]?' Het past bij: '+KAN[c.ka].ka.charAt(0).toLowerCase()+KAN[c.ka].ka.slice(1)+'.':''}`} },
     koppel:(v,r)=>{ const ks=r.shuffle(TIJDVAKKEN.filter(x=>x.nr!==k&&x.nr<=Math.max(4,tvTot(n)))).slice(0,3).concat([t]); return {vraag:'Koppel elk tijdvak aan de goede jaren.',paren:r.shuffle(ks).map(x=>[`${x.nr}. ${x.naam}`,x.jaren])} }
   });
@@ -61,8 +65,8 @@ for(let n=1;n<=12;n++){
   // Niveau 1: nog maar één tijdvak; daarom ook het grote overzicht (tien tijdvakken met hun pictogram)
   if(n<=2) MC({id:`P${n}.overzicht`,niv:n,dom:'P',sub:'tv'+FOCUS[n][0],tv:FOCUS[n][0],naam:'De tien tijdvakken op een rij',
     uitleg:'De geschiedenis is verdeeld in tien tijdvakken. Elk tijdvak heeft een naam die vertelt wie er toen belangrijk waren, zoals jagers en boeren of monniken en ridders.',
-    maak:r=>{ const t=r.pick(TIJDVAKKEN); return r.ja() ? {vraag:`Welk nummer heeft het tijdvak <b>${t.naam}</b>?`,goed:`Tijdvak ${t.nr}`,fout:buren(t.nr).map(x=>`Tijdvak ${x.nr}`),uitleg:`${t.naam} is tijdvak ${t.nr} (${t.jaren}).`}
-      : {vraag:`Wat is de naam van tijdvak ${t.nr}?`,goed:t.naam,fout:buren(t.nr).map(x=>x.naam),uitleg:`Tijdvak ${t.nr} is de tijd van ${tvKlein(t)} (${t.jaren}).`} },
+    maak:r=>{ const t=r.pick(TIJDVAKKEN); return r.ja() ? {vraag:`Welk nummer heeft het tijdvak <b>${t.naam}</b>?`,goed:`Tijdvak ${t.nr}`,...FB(buren(t.nr),x=>`Tijdvak ${x.nr}`,x=>`Tijdvak ${x.nr} is ${x.naam} (${x.jaren}).`),uitleg:`${t.naam} is tijdvak ${t.nr} (${t.jaren}).`}
+      : {vraag:`Wat is de naam van tijdvak ${t.nr}?`,goed:t.naam,...FB(buren(t.nr),x=>x.naam,x=>`${x.naam} is tijdvak ${x.nr}.`),uitleg:`Tijdvak ${t.nr} is de tijd van ${tvKlein(t)} (${t.jaren}).`} },
     volgMaak:r=>{ const s=r.shuffle(TIJDVAKKEN).slice(0,4).sort((a,b)=>a.nr-b.nr);
       return {vraag:'Zet deze tijdvakken op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>`${x.ic||''} ${x.naam}`),uitleg:s.map(x=>`${x.nr}. ${x.naam}`).join(' · ')} }});
 }
@@ -77,12 +81,12 @@ function vensterLD(c){
     maak:r=>{
       const soorten=['hints','kern','wat','tijdvak','jaar'].concat(extra.length?['extra','extra','extra']:[]);
       const s=r.pick(soorten), a=anderen();
-      if(s==='hints'){ const zelfde=a.filter(x=>x.soort===c.soort); return {vraag:`<b>Wie of wat ben ik?</b>${hintBlok(c.hints)}`,openVraag:`<b>Wie of wat ben ik?</b> Typ de naam.${hintBlok(c.hints)}`,open:c.naam,alt:naamAlt(c),goed:c.naam,fout:(zelfde.length>=3?zelfde:a).map(x=>x.naam),uitleg:`Het gaat over ${c.naam} (${c.jaar}): ${c.kern}.`} }
-      if(s==='kern') return {vraag:`Welk canonvenster is dit?<br><i>${Cap(c.kern)}.</i>`,openVraag:`Welk canonvenster is dit? Typ de naam.<br><i>${Cap(c.kern)}.</i>`,open:c.naam,alt:naamAlt(c),goed:c.naam,fout:a.map(x=>x.naam),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
-      if(s==='wat') return {vraag:`Wie of wat was <b>${mid(c.naam)}</b>?`,goed:Cap(c.kern),fout:a.map(x=>Cap(x.kern)),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
-      if(s==='tijdvak') return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(c.tv),goed:tvNaam(c.tv),fout:buren(c.tv).map(x=>tvNaam(x.nr)),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(t)}.`};
-      if(s==='jaar') return {vraag:`Welke jaartallen horen bij <b>${mid(c.naam)}</b>?`,goed:c.jaar,fout:a.filter(x=>x.jaar!==c.jaar).map(x=>x.jaar),uitleg:`${c.naam}: ${c.jaar}. ${c.g} in ${jTekst(c.j)}.`};
-      const q=r.pick(extra); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg});
+      if(s==='hints'){ const zelfde=a.filter(x=>x.soort===c.soort); return {vraag:`<b>Wie of wat ben ik?</b>${hintBlok(c.hints)}`,openVraag:`<b>Wie of wat ben ik?</b> Typ de naam.${hintBlok(c.hints)}`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(zelfde.length>=3?zelfde:a,x=>x.naam,fbVenster),uitleg:`Het gaat over ${c.naam} (${c.jaar}): ${c.kern}.`} }
+      if(s==='kern') return {vraag:`Welk canonvenster is dit?<br><i>${Cap(c.kern)}.</i>`,openVraag:`Welk canonvenster is dit? Typ de naam.<br><i>${Cap(c.kern)}.</i>`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(a,x=>x.naam,fbVenster),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
+      if(s==='wat') return {vraag:`Wie of wat was <b>${mid(c.naam)}</b>?`,goed:Cap(c.kern),...FB(a,x=>Cap(x.kern),x=>`Dat is ${mid(x.naam)} (${x.jaar}).`),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
+      if(s==='tijdvak') return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(c.tv),goed:tvNaam(c.tv),...FB(buren(c.tv),x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(t)}.`};
+      if(s==='jaar') return {vraag:`Welke jaartallen horen bij <b>${mid(c.naam)}</b>?`,goed:c.jaar,...FB((l=>l.length>=3?l:a.filter(x=>x.jaar!==c.jaar))(a.filter(x=>x.jaar!==c.jaar&&/–/.test(x.jaar)===/–/.test(c.jaar))),x=>x.jaar,x=>`Bij ${mid(x.naam)} horen de jaartallen ${x.jaar}.`),uitleg:`${c.naam}: ${c.jaar}. ${c.g} in ${jTekst(c.j)}.`};
+      const q=r.pick(extra); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)}: ${c.kern} (${c.jaar}).`});
     },
     volgMaak:r=>{ const s=tijdlijnReeks(r,c,CANON.filter(x=>x.niv<=Math.max(c.niv,2)),c.niv<=4?2:3); if(!s) return null;
       return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} },
@@ -96,8 +100,8 @@ function vensterLD(c){
       return {intro:`Drie zinnen over <b>${mid(c.naam)}</b>. Eén zin klopt niet.`,stappen:z,fout:2,vraag:'Over welk canonvenster gaat die beschrijving wel? Typ de naam.',juist:o.naam,alt:naamAlt(o),uitleg:`"${Cap(o.kern)}" is ${o.naam}. ${c.naam} is: ${c.kern}.`} },
     tweeMaak:r=>{ if(c.niv<5) return null; const a=anderen();
       return {intro:`<div class="leestekst bron">${c.hints.slice(0,2).join(' ')}</div>`,delen:[
-        {vraag:'Welk canonvenster is dit?',goed:c.naam,fout:a.map(x=>x.naam)},
-        {vraag:'In welk tijdvak hoort het?',goed:tvNaam(c.tv),fout:buren(c.tv).map(x=>tvNaam(x.nr))}],
+        {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(a,x=>x.naam,fbVenster)},
+        {vraag:'In welk tijdvak hoort het?',goed:tvNaam(c.tv),...FB(buren(c.tv),x=>tvNaam(x.nr),fbTv)}],
         uitleg:`Het gaat over ${c.naam} (${c.jaar}), tijdvak ${c.tv}: de tijd van ${tvKlein(t)}.`} },
     koppel:(v,r)=>{ const ks=r.shuffle(anderen()).slice(0,3).concat([c]); return {vraag:'Koppel elk canonvenster aan de goede beschrijving.',paren:r.shuffle(ks).map(x=>[x.naam,Cap(x.kern)])} }
   });
@@ -105,11 +109,11 @@ function vensterLD(c){
 CANON.forEach(vensterLD);
 // Niveau 1 heeft maar twee vensters: daar ook een leerdoel over wat de canon is
 MC({id:'C1.canon',niv:1,dom:'C',sub:'tv1',tv:1,naam:'Wat is de Canon van Nederland?',uitleg:'De Canon van Nederland is een lijst van vijftig vensters: personen, gebeurtenissen en voorwerpen die samen het verhaal van Nederland vertellen. Elk venster hoort bij een tijdvak.',
-  maak:r=>lijstMC(r.pick(['Wat is de Canon van Nederland?|Een lijst van vijftig onderwerpen uit onze geschiedenis|Een groot kanon dat schoot in de Gouden Eeuw|Een boek met alle koningen van Nederland|Een museum in Amsterdam vol oude spullen|uitleg:De canon heeft vijftig vensters, van Trijntje tot het Oranjegevoel.',
-    'Hoeveel vensters heeft de Canon van Nederland?|50|10|12|100|uitleg:De canon heeft vijftig vensters.',
-    'Wat is het oudste venster van de canon?|Trijntje|De hunebedden|Karel de Grote|De Romeinse limes|uitleg:Trijntje leefde rond 5500 v.Chr. en is het oudste venster.',
-    'Waarom heet een onderwerp in de canon een venster?|Je kijkt erdoor naar een stukje van het verleden|Het hangt in een museum veilig achter glas|Elk onderwerp is gemaakt van gekleurd glas|Je mag het alleen van buitenaf bekijken|uitleg:Een venster is als een raam: je kijkt erdoorheen naar een stukje geschiedenis.',
-    'Welk venster gaat over de eerste boeren in Nederland?|De hunebedden|Trijntje|De Romeinse limes|Karel de Grote|uitleg:De hunebedden werden gebouwd door de eerste boeren. Trijntje was nog een jager-verzamelaar.'])),
+  maak:r=>lijstMC(r.pick(['Wat is de Canon van Nederland?|Een lijst van vijftig onderwerpen uit onze geschiedenis|Een groot kanon dat schoot in de Gouden Eeuw§Een kanon is een wapen. De canon is een lijst met vijftig onderwerpen.|Een boek met alle koningen van Nederland§In de canon staan niet alleen koningen, maar ook gewone mensen, gebeurtenissen en voorwerpen.|Een museum in Amsterdam vol oude spullen§De canon is geen gebouw, maar een lijst met vijftig vensters.|uitleg:De canon heeft vijftig vensters, van Trijntje tot het Oranjegevoel.',
+    'Hoeveel vensters heeft de Canon van Nederland?|50|10§Tien is het aantal tijdvakken, niet het aantal vensters.|12§De canon heeft veel meer vensters: vijftig.|100§Zoveel zijn het er niet: de canon heeft vijftig vensters.|uitleg:De canon heeft vijftig vensters.',
+    'Wat is het oudste venster van de canon?|Trijntje|De hunebedden§De hunebedden zijn jonger. De eerste boeren bouwden ze, na de tijd van Trijntje.|Karel de Grote§Karel de Grote leefde rond 800, veel later.|De Romeinse limes§De limes is uit de tijd van de Romeinen, rond het begin van onze jaartelling.|uitleg:Trijntje leefde rond 5500 v.Chr. en is het oudste venster.',
+    'Waarom heet een onderwerp in de canon een venster?|Je kijkt erdoor naar een stukje van het verleden|Het staat in een museum veilig achter glas§Een venster in de canon is geen echt raam. Het is een manier van kijken naar een stukje van het verleden.|Elk onderwerp is gemaakt van gekleurd glas§De vensters zijn onderwerpen, geen ramen van glas.|Je mag het alleen van buitenaf bekijken§Juist niet: je kijkt door het venster naar binnen, naar een stukje van het verleden.|uitleg:Een venster is als een raam: je kijkt erdoorheen naar een stukje geschiedenis.',
+    'Welk venster gaat over de eerste boeren in Nederland?|De hunebedden|Trijntje§Trijntje was nog een jager-verzamelaar, geen boer.|De Romeinse limes§De limes is de grens van het Romeinse Rijk, veel later dan de eerste boeren.|Karel de Grote§Karel de Grote was een keizer rond 800, geen boer uit de prehistorie.|uitleg:De hunebedden werden gebouwd door de eerste boeren. Trijntje was nog een jager-verzamelaar.'])),
   volgMaak:r=>{ const s=r.shuffle(CANON.filter(x=>x.niv<=2)).slice(0,3).sort((a,b)=>a.j-b.j);
     return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} }});
 
@@ -118,18 +122,19 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
   const vs=CANON.filter(c=>c.tv===k); if(!vs.length) return;
   MC({id:`C${n}.tv${k}`,niv:n,dom:'C',sub:'tv'+k,tv:k,naam:`Canon verdiept: tijdvak ${k}`,
     uitleg:`De vensters uit tijdvak ${k} zijn voorbeelden van de kenmerkende aspecten van de tijd van ${tvKlein(TV(k))}. Met een venster kun je een kenmerkend aspect uitleggen.`,
+    // kern: een kenmerkend aspect komt maar één keer per ronde terug (ook niet andersom gevraagd)
     maak:r=>{ const c=r.pick(vs), a=KAN[c.ka], s=r.pick(['ka','ka','venster','extra','hints']);
-      const kaFout=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.ka), vFout=CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.naam);
-      if(s==='ka'&&a) return {vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,fout:kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
-      if(s==='venster'&&a) return {vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,fout:vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
-      if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,fout:CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2).map(x=>x.naam),uitleg:`Het gaat over ${c.naam}: ${c.kern}.`};
-      const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg}); },
+      const kaFout=FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa), vFout=FB(CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.naam,x=>`${x.naam} hoort bij tijdvak ${x.tv}: ${x.kern}.`);
+      if(s==='ka'&&a) return {kern:'ka '+a.nr,vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,...kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
+      if(s==='venster'&&a) return {kern:'ka '+a.nr,vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
+      if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster),uitleg:`Het gaat over ${c.naam}: ${c.kern}.`};
+      const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)}: ${c.kern} (${c.jaar}).`}); },
     volgMaak:r=>{ const s=tijdlijnReeks(r,r.pick(vs),CANON,3); if(!s) return null;
       return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} },
     tweeMaak:r=>{ const c=r.pick(vs), a=KAN[c.ka]; if(!a) return null;
       return {intro:`<div class="leestekst bron">${Cap(c.kern)}.</div>`,delen:[
-        {vraag:'Welk canonvenster is dit?',goed:c.naam,fout:CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2).map(x=>x.naam)},
-        {vraag:'Bij welk kenmerkend aspect past het?',goed:a.ka,fout:KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.ka)}],
+        {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster)},
+        {vraag:'Bij welk kenmerkend aspect past het?',goed:a.ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa)}],
         uitleg:`${c.naam} (${c.jaar}) past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`} },
     anders:()=>vs.map(c=>`<b>${mid(c.naam)}</b>: ${c.kern}.`).join(' ')
   });
@@ -165,10 +170,10 @@ function begripLD(n,k,lv){
   const anderen=()=>eigen.concat(begr(k===1?2:k-1,lv),begr(k===10?9:k+1,lv));
   return MC({id:`B${n}.tv${k}`,niv:n,dom:'B',sub:'tv'+k,tv:k,naam:`Begrippen bij tijdvak ${k}: ${TV(k).naam}`,open:true,
     uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen als ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je de betekenis, dan begrijp je de verhalen en de toetsvragen beter.`,
-    maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
+    maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={kern:'begrip '+x.b,open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
       // om en om: van uitleg naar begrip, of van begrip naar uitleg (typen vraagt altijd het begrip)
-      if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),fout:anderen().filter(y=>y.b!==x.b).map(y=>Cap(y.u))},basis);
-      return Object.assign({vraag:vraagB,goed:x.b,fout:anderen().filter(y=>y.b!==x.b).map(y=>y.b)},basis) },
+      if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),...FB(anderen().filter(y=>y.b!==x.b),y=>Cap(y.u),y=>`Dat is de betekenis van ${y.b}.`)},basis);
+      return Object.assign({vraag:vraagB,goed:x.b,...FB(anderen().filter(y=>y.b!==x.b),y=>y.b,y=>`${Cap(y.b)} betekent iets anders: ${y.u}.`)},basis) },
     koppel:(v,r)=>{ const ks=r.shuffle(eigen).slice(0,4); return {vraag:'Koppel elk begrip aan de goede betekenis.',paren:ks.map(x=>[x.b,Cap(x.u)])} }
   });
 }

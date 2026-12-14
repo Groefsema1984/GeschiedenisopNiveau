@@ -29,6 +29,10 @@ jobs:
         run: node tools/vormmeting.js
       - name: Goed antwoord niet steeds het langste (lengtecheck)
         run: node tools/lengtecheck.js
+      - name: Verboden woorden (nooit "hangen")
+        run: node tools/verbodencheck.js
+      - name: Kerndoelen (elk leerdoel gekoppeld, po/vo juist)
+        run: node tools/kerndoeltest.js
       - name: Server (Code.gs) met een nagebootste Sheet
         run: node tools/servertest.js
       - name: Beveiliging (server)
@@ -54,6 +58,7 @@ jobs:
           node tools/apptest.js
           node tools/itemtest.js
           node tools/noodremtest.js
+          node tools/tweelingtest.js 8765
           node tools/installtest.js
           node tools/xsstest.js
           node tools/contacttest.js
@@ -65,3 +70,5 @@ jobs:
           node tools/terugtest.js
           node tools/winkelapptest.js
           node tools/steuntest.js
+          node tools/waaromtest.js
+          node tools/filmtest.js

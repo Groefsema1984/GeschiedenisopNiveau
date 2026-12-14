@@ -97,7 +97,7 @@ R.uitgewerkt.push(
           'Wie logeerden er in Hotel Spaander?|Schilders|Soldaten|Vissers|Koningen',
           'Wat kocht Edam in 1895?|Een oud pand voor een museum|Een stoomboot|Een fort|Een trein'],
   open:['Hoe heet het hotel in Volendam waar schilders logeerden?','Hotel Spaander','Spaander'],
-  plek:{naam:'Hotel Spaander',waar:'Volendam',let:'Hier logeerden schilders van over de hele wereld. Kijk welke schilderijen aan de muren hangen.'},
+  plek:{naam:'Hotel Spaander',waar:'Volendam',let:'Hier logeerden schilders van over de hele wereld. Kijk welke schilderijen er te zien zijn.'},
   doe:[['ab','Teken iemand in klederdracht.'],['abc','Zoek een schilderij van Volendam of Marken.'],
        ['cd','Waarom vonden toeristen Waterland zo bijzonder?'],['de','Is toerisme goed of slecht voor een dorp?'],['e','Hoe zou Volendam eruitzien zonder toeristen? Leg uit.']],
   klas:{voor:'Waarom ga jij op vakantie naar een andere plek?',na:'Maak samen een reisfolder over Waterland rond 1900.'}},

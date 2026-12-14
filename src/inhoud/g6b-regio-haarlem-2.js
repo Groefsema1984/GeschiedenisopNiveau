@@ -28,7 +28,7 @@ R.uitgewerkt.push(
           'Waarom werd Haarlem armer in de Franse tijd?|Door het handelsverbod met Engeland|Door een overstroming|Door de Vikingen|Door de spoorlijn',
           'Wat is Paviljoen Welgelegen nu?|Het provinciehuis|Een zwembad|Een school|Een bioscoop'],
   open:['Hoe heet het paleis waar Lodewijk Napoleon in Haarlem woonde?','Paviljoen Welgelegen','Welgelegen','het Paviljoen Welgelegen'],
-  plek:{naam:'Paviljoen Welgelegen',waar:'Haarlemmerhout, Haarlem',let:'Bekijk het paleis van buiten. Welke vlag hangt er?'},
+  plek:{naam:'Paviljoen Welgelegen',waar:'Haarlemmerhout, Haarlem',let:'Bekijk het paleis van buiten. Welke vlag wappert er?'},
   doe:[['ab','Teken een koning met een kroon.'],['abc','Zoek uit wat een provinciehuis doet.'],
        ['cd','Waarom maakte Napoleon zijn broer koning van Holland?'],['de','Waarom was Lodewijk Napoleon niet geliefd?'],['e','Wat veranderde er blijvend door de Franse tijd? Noem twee dingen.']],
   klas:{voor:'Wie is de baas in jouw provincie?',na:'Maak samen een tijdlijn van de Franse tijd.'}},

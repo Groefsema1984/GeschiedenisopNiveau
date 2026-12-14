@@ -141,7 +141,7 @@ R.uitgewerkt = [
           'Wat verbood de heer van Heemstede in 1642?|Spellen op zondag|Brood eten|Naar school gaan|Fietsen'],
   open:['Hoe heet de oudste uitspanning van Heemstede die nog bestaat?','De Konijnenberg','Konijnenberg'],
   plek:{naam:'De Konijnenberg',waar:'Heemstede',let:'Dit is de oudste uitspanning die er nog is. Kijk naar het gebouw van rond 1880.'},
-  doe:[['ab','Teken een kermis van vroeger.'],['abc','Bedenk een naam en een uithangbord voor een eigen herberg.'],
+  doe:[['ab','Teken een kermis van vroeger.'],['abc','Bedenk een naam en een gevelbord voor een eigen herberg.'],
        ['cd','Waarom waren er vroeger zoveel herbergen?'],['de','Waarom maakte de heer regels voor feesten en spellen?'],['e','Waarom vinden we sommige spellen van vroeger nu niet meer goed?']],
   klas:{voor:'Wat doe jij graag op de kermis?',na:'Speel samen een spel van vroeger, zoals touwtrekken of zaklopen.'}},
  {nr:9,titel:'Bleken en wassen - Een vroege nijverheid',periode:'1620',j:1620,g:'Blekerijen en wasserijen',tv:6,

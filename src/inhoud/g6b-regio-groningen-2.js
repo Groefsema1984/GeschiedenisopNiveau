@@ -5,9 +5,9 @@ const R = REGIO['groningen/groningen'];
 R.uitgewerkt.push(
  {nr:12,titel:'De ‘nije leere’: de opkomst van het protestantisme',periode:'1528',j:1528,g:'Nieuwe ideeën over het geloof komen naar Groningen',tv:5,
   kern:'de nieuwe geloofsideeën, de ‘nije leere’, die vanaf 1528 in Groningen opkwamen',
-  hints:['Ik ben een nieuwe leer over het geloof.','In 1528 kwam een groep dopers in ’t Zandt in actie.','Later kregen de volgelingen van Calvijn veel aanhang.'],
+  hints:['Ik ben een nieuwe leer over het geloof.','In 1528 kwam een groep dopers in ’t Zandt in actie.','Later kregen de volgelingen van Calvijn veel steun.'],
   les:{jong:'Vroeger was bijna iedereen katholiek. Toen kwamen er nieuwe ideeën over het geloof. Sommige mensen wilden de kerk anders. De keizer vond dat verboden. Toch kregen de nieuwe ideeën steeds meer volgers.',
-       oud:'In de zestiende eeuw kwamen er nieuwe ideeën over het geloof: de ‘nije leere’. In 1528 kwam een groep wederdopers in ’t Zandt in actie, maar ze werden verslagen. Later volgden veel dopers de vredelievende Menno Simons, die geen wapens wilde gebruiken. Keizer Karel V liet strenge wetten maken tegen ketters, maar in Groningen werden die bijna niet uitgevoerd. Vanaf ongeveer 1550 kregen de volgelingen van Calvijn steeds meer aanhang. Zij hielden diensten in de open lucht: hagenpreken.'},
+       oud:'In de zestiende eeuw kwamen er nieuwe ideeën over het geloof: de ‘nije leere’. In 1528 kwam een groep wederdopers in ’t Zandt in actie, maar ze werden verslagen. Later volgden veel dopers de vredelievende Menno Simons, die geen wapens wilde gebruiken. Keizer Karel V liet strenge wetten maken tegen ketters, maar in Groningen werden die bijna niet uitgevoerd. Vanaf ongeveer 1550 kregen de volgelingen van Calvijn steeds meer steun. Zij hielden diensten in de open lucht: hagenpreken.'},
   vragen:['Waar kwam in 1528 een groep wederdopers in actie?|In ’t Zandt|In Ter Apel|In Delfzijl|In Winschoten',
           'Wat wilde Menno Simons niet?|Wapens gebruiken|Bidden|Lezen|Zingen',
           'Wie liet strenge wetten maken tegen ketters?|Keizer Karel V|Liudger|Willem van Oranje|Napoleon',

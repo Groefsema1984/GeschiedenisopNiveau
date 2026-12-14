@@ -188,7 +188,7 @@ R.uitgewerkt = [
   hints:['De trein bracht kolen uit België.','In 1939 stopte de trein voor reizigers.','Nu ligt er een snelfietspad.'],
   les:{jong:'In 1866 kwam er een trein door Aalst en Waalre. Hij reed naar België. De trein bracht steenkool voor de fabrieken. Later reden er bussen en stopte de trein. Nu fietsen mensen over de plek van het oude spoor.',
        oud:'Op 20 juli 1866 ging de spoorlijn tussen Luik en Eindhoven open, met een station Aalst-Waalre. Over het spoor kwam steenkool uit België voor de stoommachines van de fabrieken, en ook tabak, hout en textiel. Zo bracht de lijn werk en welvaart. Door de concurrentie van de bus stopte het reizigersvervoer in 1939. In de Tweede Wereldoorlog was de lijn juist druk. In 1964 werden de rails weggehaald. Het tracé werd een wandelpad en sinds 2016 ligt er een snelfietspad.'},
-  vragen:['Waarom heette de lijn het Bels Lijntje?|Hij liep naar België|Er hingen bellen aan de trein|De machinist heette Bels|Hij was heel kort',
+  vragen:['Waarom heette de lijn het Bels Lijntje?|Hij liep naar België|Er zaten bellen aan de trein|De machinist heette Bels|Hij was heel kort',
           'Wat vervoerde de trein vooral?|Steenkool voor de fabrieken|Auto\'s|Vliegtuigen|IJsjes',
           'Waarom stopte de trein voor reizigers?|De bus werd een concurrent|Er waren geen reizigers meer die naar België wilden|De rails waren gestolen|Het was oorlog',
           'Wat ligt er nu op het oude spoor?|Een snelfietspad|Een snelweg|Een kanaal|Een nieuwe trein'],

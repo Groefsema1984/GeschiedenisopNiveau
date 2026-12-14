@@ -3,7 +3,7 @@
 const R = REGIO['utrecht/regio-eemland'];
 R.uitgewerkt.push(
 {nr:17,titel:'Patriotten en orangisten',periode:'1780-1795',j:1787,g:'Ruzie over de macht',tv:7,
-  kern:'hoe patriotten en aanhangers van de stadhouder in Eemland tegenover elkaar stonden en Amersfoort een bolwerk van Oranje werd',
+  kern:'hoe patriotten en voorstanders van de stadhouder in Eemland tegenover elkaar stonden en Amersfoort een bolwerk van Oranje werd',
   hints:['Patriotten wilden meer democratie.','De Staten van Utrecht vergaderden een tijd in Amersfoort.','In 1787 verdreven Pruisische troepen de patriotten.'],
   les:{jong:'Rond 1780 waren er twee groepen. De ene groep wilde dat de stadhouder de baas bleef. De andere groep, de patriotten, wilde dat het volk meer te zeggen kreeg. Ze kregen ruzie. In Amersfoort won de groep van de stadhouder.',
        oud:'In de tweede helft van de achttiende eeuw ging het slecht met de Republiek. Na een verloren oorlog met Engeland kreeg stadhouder Willem V de schuld. Patriotten eisten meer democratie en oefenden met wapens. In Amersfoort dreigden zij de macht te grijpen, maar het leger van de stadhouder bezette de stad. Amersfoort werd een bolwerk van Oranje en de Staten van Utrecht vergaderden er een tijd. In 1787 riep prinses Wilhelmina de hulp in van haar broer, de koning van Pruisen. Pruisische troepen verdreven de patriotten. In 1795 kwamen zij met Franse hulp terug.'},

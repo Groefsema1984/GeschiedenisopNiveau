@@ -1,23 +1,23 @@
 # Dekking: tijdvakken, Canon van Nederland en kenmerkende aspecten
 
-Automatisch gemaakt met `node tools/dekking.js`. **345 leerdoelen**.
+Automatisch gemaakt met `node tools/dekking.js`. **377 leerdoelen**.
 
 ## Leerdoelen per niveau en domein
 
 | Niveau | Doelgroep | Tijd | Tijdvakken | Canon van Nederland | Begrippen | Bronnen | Verbanden | Totaal |
 |---|---|---|---|---|---|---|---|---|
-| 1 | Groep 5 | 4 | 2 | 3 | 1 | 3 | 3 | 16 |
-| 2 | Groep 5 | 5 | 4 | 3 | 3 | 4 | 3 | 22 |
-| 3 | Groep 6 | 6 | 3 | 4 | 3 | 4 | 3 | 23 |
-| 4 | Groep 6 | 7 | 2 | 3 | 2 | 4 | 3 | 21 |
-| 5 | Groep 7 | 9 | 2 | 11 | 2 | 5 | 3 | 32 |
-| 6 | Groep 7 | 8 | 3 | 11 | 3 | 5 | 3 | 33 |
-| 7 | Groep 8 | 8 | 3 | 5 | 3 | 5 | 3 | 27 |
-| 8 | Groep 8 | 8 | 10 | 11 | 10 | 5 | 3 | 47 |
-| 9 | Klas 1 | 8 | 4 | 4 | 4 | 5 | 3 | 28 |
-| 10 | Klas 2 | 8 | 3 | 3 | 3 | 5 | 3 | 25 |
-| 11 | Klas 3 | 8 | 3 | 3 | 3 | 5 | 3 | 25 |
-| 12 | Klas 3 havo/vwo | 8 | 10 | 10 | 10 | 5 | 3 | 46 |
+| 1 | Groep 5 | 4 | 2 | 3 | 1 | 5 | 3 | 18 |
+| 2 | Groep 5 | 5 | 4 | 3 | 3 | 6 | 3 | 24 |
+| 3 | Groep 6 | 6 | 3 | 4 | 3 | 6 | 3 | 25 |
+| 4 | Groep 6 | 7 | 2 | 3 | 2 | 6 | 3 | 23 |
+| 5 | Groep 7 | 9 | 2 | 11 | 2 | 8 | 3 | 35 |
+| 6 | Groep 7 | 8 | 3 | 11 | 3 | 8 | 3 | 36 |
+| 7 | Groep 8 | 8 | 3 | 5 | 3 | 8 | 3 | 30 |
+| 8 | Groep 8 | 8 | 10 | 11 | 10 | 8 | 3 | 50 |
+| 9 | Klas 1 | 8 | 4 | 4 | 4 | 8 | 3 | 31 |
+| 10 | Klas 2 | 8 | 3 | 3 | 3 | 8 | 3 | 28 |
+| 11 | Klas 3 | 8 | 3 | 3 | 3 | 8 | 3 | 28 |
+| 12 | Klas 3 havo/vwo | 8 | 10 | 10 | 10 | 8 | 3 | 49 |
 
 ## Tijdvakken
 
@@ -109,7 +109,7 @@ Aantal leerdoelen per tijdvak en niveau (alle domeinen met een tijdvak).
 | 15 | 4 |  | De strijd tussen kerk en staat | P9.tv4, P12.tv4 |
 | 17 | 4 | ja | Het begin van staatsvorming en centralisatie | P9.tv4, P12.tv4 |
 | 18 | 5 | ja | Het begin van de Europese overzeese expansie | P10.tv5, P12.tv5 |
-| 19 | 5 |  | Veranderend mens- en wereldbeeld in de Renaissance | P10.tv5, P12.tv5 |
+| 19 | 5 |  | Veranderend mens- en wereldbeeld in de renaissance | P10.tv5, P12.tv5 |
 | 21 | 5 | ja | De Reformatie en de splitsing in de christelijke kerk | P10.tv5, P12.tv5 |
 | 22 | 5 | ja | De Opstand en het ontstaan van een onafhankelijke Nederlandse staat | P10.tv5, P12.tv5 |
 | 23 | 6 | ja | Het streven van vorsten naar absolute macht | P10.tv6, P12.tv6 |
@@ -163,6 +163,8 @@ Gaten: 0.
 - Wat vertelt deze bron? _(Wat vertelt de bron?)_
 - Uit die tijd of later gemaakt? _(Maker en bedoeling)_
 - Feit of mening? _(Betrouwbaar en bruikbaar)_
+- Kijken naar plaatjes uit het verleden _(Kijken naar plaatjes)_
+- Kijken en luisteren: een filmpje over het verleden _(Kijken naar een filmpje)_
 
 **Verbanden**
 
@@ -205,6 +207,8 @@ Gaten: 0.
 - Uit die tijd of later gemaakt? _(Maker en bedoeling)_
 - Wie maakte de bron, en waarom? _(Maker en bedoeling)_
 - Feit of mening? _(Betrouwbaar en bruikbaar)_
+- Kijken naar plaatjes uit het verleden _(Kijken naar plaatjes)_
+- Kijken en luisteren: een filmpje over het verleden _(Kijken naar een filmpje)_
 
 **Verbanden**
 
@@ -248,6 +252,8 @@ Gaten: 0.
 - Uit die tijd of later gemaakt? _(Maker en bedoeling)_
 - Wie maakte de bron, en waarom? _(Maker en bedoeling)_
 - Feit of mening? _(Betrouwbaar en bruikbaar)_
+- Kijken naar plaatjes uit het verleden _(Kijken naar plaatjes)_
+- Kijken en luisteren: een filmpje over het verleden _(Kijken naar een filmpje)_
 
 **Verbanden**
 
@@ -289,6 +295,8 @@ Gaten: 0.
 - Uit die tijd of later gemaakt? _(Maker en bedoeling)_
 - Wie maakte de bron, en waarom? _(Maker en bedoeling)_
 - Feit of mening? _(Betrouwbaar en bruikbaar)_
+- Kijken naar plaatjes uit het verleden _(Kijken naar plaatjes)_
+- Kijken en luisteren: een filmpje over het verleden _(Kijken naar een filmpje)_
 
 **Verbanden**
 
@@ -341,6 +349,9 @@ Gaten: 0.
 - Wie maakte de bron, en waarom? _(Maker en bedoeling)_
 - Feit of mening? _(Betrouwbaar en bruikbaar)_
 - Betrouwbaar en bruikbaar _(Betrouwbaar en bruikbaar)_
+- Kijken naar plaatjes uit het verleden _(Kijken naar plaatjes)_
+- Een plaatje als bron: wie maakte het, wanneer en waarom? _(Kijken naar plaatjes)_
+- Kijken en luisteren: een filmpje over het verleden _(Kijken naar een filmpje)_
 
 **Verbanden**
 
@@ -394,6 +405,9 @@ Gaten: 0.
 - Wie maakte de bron, en waarom? _(Maker en bedoeling)_
 - Feit of mening? _(Betrouwbaar en bruikbaar)_
 - Betrouwbaar en bruikbaar _(Betrouwbaar en bruikbaar)_
+- Kijken naar plaatjes uit het verleden _(Kijken naar plaatjes)_
+- Een plaatje als bron: wie maakte het, wanneer en waarom? _(Kijken naar plaatjes)_
+- Kijken en luisteren: een filmpje over het verleden _(Kijken naar een filmpje)_
 
 **Verbanden**
 
@@ -441,6 +455,9 @@ Gaten: 0.
 - Wie maakte de bron, en waarom? _(Maker en bedoeling)_
 - Feit of mening? _(Betrouwbaar en bruikbaar)_
 - Betrouwbaar en bruikbaar _(Betrouwbaar en bruikbaar)_
+- Kijken naar plaatjes uit het verleden _(Kijken naar plaatjes)_
+- Een plaatje als bron: wie maakte het, wanneer en waarom? _(Kijken naar plaatjes)_
+- Kijken en luisteren: een filmpje over het verleden _(Kijken naar een filmpje)_
 
 **Verbanden**
 
@@ -508,6 +525,9 @@ Gaten: 0.
 - Wie maakte de bron, en waarom? _(Maker en bedoeling)_
 - Feit of mening? _(Betrouwbaar en bruikbaar)_
 - Betrouwbaar en bruikbaar _(Betrouwbaar en bruikbaar)_
+- Kijken naar plaatjes uit het verleden _(Kijken naar plaatjes)_
+- Een plaatje als bron: wie maakte het, wanneer en waarom? _(Kijken naar plaatjes)_
+- Kijken en luisteren: een filmpje over het verleden _(Kijken naar een filmpje)_
 
 **Verbanden**
 
@@ -556,6 +576,9 @@ Gaten: 0.
 - Wie maakte de bron, en waarom? _(Maker en bedoeling)_
 - Feit of mening? _(Betrouwbaar en bruikbaar)_
 - Betrouwbaar en bruikbaar _(Betrouwbaar en bruikbaar)_
+- Kijken naar plaatjes uit het verleden _(Kijken naar plaatjes)_
+- Een plaatje als bron: wie maakte het, wanneer en waarom? _(Kijken naar plaatjes)_
+- Kijken en luisteren: een filmpje over het verleden _(Kijken naar een filmpje)_
 
 **Verbanden**
 
@@ -601,6 +624,9 @@ Gaten: 0.
 - Wie maakte de bron, en waarom? _(Maker en bedoeling)_
 - Feit of mening? _(Betrouwbaar en bruikbaar)_
 - Betrouwbaar en bruikbaar _(Betrouwbaar en bruikbaar)_
+- Kijken naar plaatjes uit het verleden _(Kijken naar plaatjes)_
+- Een plaatje als bron: wie maakte het, wanneer en waarom? _(Kijken naar plaatjes)_
+- Kijken en luisteren: een filmpje over het verleden _(Kijken naar een filmpje)_
 
 **Verbanden**
 
@@ -646,6 +672,9 @@ Gaten: 0.
 - Wie maakte de bron, en waarom? _(Maker en bedoeling)_
 - Feit of mening? _(Betrouwbaar en bruikbaar)_
 - Betrouwbaar en bruikbaar _(Betrouwbaar en bruikbaar)_
+- Kijken naar plaatjes uit het verleden _(Kijken naar plaatjes)_
+- Een plaatje als bron: wie maakte het, wanneer en waarom? _(Kijken naar plaatjes)_
+- Kijken en luisteren: een filmpje over het verleden _(Kijken naar een filmpje)_
 
 **Verbanden**
 
@@ -712,6 +741,9 @@ Gaten: 0.
 - Wie maakte de bron, en waarom? _(Maker en bedoeling)_
 - Feit of mening? _(Betrouwbaar en bruikbaar)_
 - Betrouwbaar en bruikbaar _(Betrouwbaar en bruikbaar)_
+- Kijken naar plaatjes uit het verleden _(Kijken naar plaatjes)_
+- Een plaatje als bron: wie maakte het, wanneer en waarom? _(Kijken naar plaatjes)_
+- Kijken en luisteren: een filmpje over het verleden _(Kijken naar een filmpje)_
 
 **Verbanden**
 
