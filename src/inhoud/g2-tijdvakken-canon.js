@@ -85,7 +85,7 @@ function vensterLD(c){
       if(s==='kern') return {vraag:`Welk canonvenster is dit?<br><i>${Cap(c.kern)}.</i>`,openVraag:`Welk canonvenster is dit? Typ de naam.<br><i>${Cap(c.kern)}.</i>`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(a,x=>x.naam,fbVenster),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
       if(s==='wat') return {vraag:`Wie of wat was <b>${mid(c.naam)}</b>?`,goed:Cap(c.kern),...FB(a,x=>Cap(x.kern),x=>`Dat is ${mid(x.naam)} (${x.jaar}).`),uitleg:`${c.naam} (${c.jaar}): ${c.kern}.`};
       if(s==='tijdvak') return {vraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?`,openVraag:`In welk tijdvak hoort <b>${mid(c.naam)}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(c.tv),goed:tvNaam(c.tv),...FB(buren(c.tv),x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(t)}.`};
-      if(s==='jaar') return {vraag:`Welke jaartallen horen bij <b>${mid(c.naam)}</b>?`,goed:c.jaar,...FB(a.filter(x=>x.jaar!==c.jaar),x=>x.jaar,x=>`Bij ${mid(x.naam)} horen de jaartallen ${x.jaar}.`),uitleg:`${c.naam}: ${c.jaar}. ${c.g} in ${jTekst(c.j)}.`};
+      if(s==='jaar') return {vraag:`Welke jaartallen horen bij <b>${mid(c.naam)}</b>?`,goed:c.jaar,...FB((l=>l.length>=3?l:a.filter(x=>x.jaar!==c.jaar))(a.filter(x=>x.jaar!==c.jaar&&/–/.test(x.jaar)===/–/.test(c.jaar))),x=>x.jaar,x=>`Bij ${mid(x.naam)} horen de jaartallen ${x.jaar}.`),uitleg:`${c.naam}: ${c.jaar}. ${c.g} in ${jTekst(c.j)}.`};
       const q=r.pick(extra); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)}: ${c.kern} (${c.jaar}).`});
     },
     volgMaak:r=>{ const s=tijdlijnReeks(r,c,CANON.filter(x=>x.niv<=Math.max(c.niv,2)),c.niv<=4?2:3); if(!s) return null;

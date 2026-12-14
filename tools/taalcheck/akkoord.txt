@@ -4777,6 +4777,7 @@ NL_CHECKCASE_GEMEENTE | Gemeente | Drie zinnen over het venster Gemeente Moerdij
 NL_CHECKCASE_GEMEENTE | Gemeente | Drie zinnen over het venster Gemeente in de groei. Eén zin klopt niet.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Canon van Rotterdam: Vluchten voor de grote oorlog
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Dat past niet bij de Eerste Wereldoorlog: een grote oorlog in Europa waarin Nederland neutraal bleef (1914 – 1918).
+NL_CHECKCASE_GROTE_OORLOG | grote oorlog | De Eerste Wereldoorlog hoort bij tijdvak 9: een grote oorlog in Europa waarin Nederland neutraal bleef.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Drie zinnen over het venster Vluchten voor de grote oorlog. Eén zin klopt niet.
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef
 NL_CHECKCASE_GROTE_OORLOG | grote oorlog | Een grote oorlog in Europa waarin Nederland neutraal bleef.
