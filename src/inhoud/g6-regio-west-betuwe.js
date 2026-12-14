@@ -167,7 +167,7 @@ R.uitgewerkt = [
   les:{jong:'In de kerk van Buurmalsen werden oude schilderingen gevonden. Ze zaten verstopt onder witte kalk. Ze zijn ongeveer 500 jaar oud. Op één schildering staat Jacobus. Hij was de heilige van de pelgrims, mensen die een lange tocht maakten.',
        oud:'Tijdens de restauratie van de hervormde kerk van Buurmalsen, van 1982 tot 1988, kwamen muurschilderingen tevoorschijn. Ze zijn ongeveer 500 jaar oud. Het zijn secco\'s: schilderingen op een droge kalklaag. Na de Reformatie werden ze niet weggehaald, maar onder witkalk bedekt. Op één ervan staat Sint-Jacobus, de beschermer van pelgrims naar Santiago de Compostela. In de toren zijn vijf secco\'s te zien. Pelgrims kunnen sinds 2007 een stempel halen.'},
   vragen:['Wat is een secco?|Een schildering op een droge kalklaag|Een soort brood|Een kerkklok|Een raam',
-          'Waaronder zaten de schilderingen verstopt?|Onder witkalk|Onder tegels|Onder water|Onder behang met bloemen',
+          'Waaronder zaten de schilderingen verstopt?|Onder witkalk|Onder tegels|Onder water|Onder muurpapier met bloemen',
           'Wie is Sint-Jacobus?|De beschermer van pelgrims|Een koning van Spanje|Een schilder|Een ridder uit Tiel',
           'Wanneer werden ze ontdekt?|Bij de restauratie van 1982 tot 1988|In 1500|In 2020|Ze zijn nooit ontdekt'],
   open:['Waarom werden de schilderingen na de Reformatie bedekt?','beelden','geloof','eenvoudig','protestant'],

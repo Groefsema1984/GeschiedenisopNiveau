@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '77f0865909';
+const BOUW = '16afdb3ff8';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -17496,7 +17496,7 @@ R.uitgewerkt = [
   hints:['Een monsterrol is een lijst van mannen die moesten vechten.','De lijst is uit 1401.','Mensen betaalden belasting in geld of in natura.'],
   les:{jong:'In 1401 maakte iemand een lijst van mannen uit Ruurlo. Op die lijst stond wie moest meevechten als er oorlog kwam. Zo\'n lijst heet een monsterrol. De mannen moesten een lans en een harnas meenemen. Ze betaalden belasting met geld, graan, kippen of bijenwas.',
        oud:'In het Gelders Archief ligt een monsterrol uit 1401 van het kerspel Ruurlo. Dat is een lijst van ruiters en knechten die moesten meedoen als er gevochten moest worden. Bij elke naam staat bij welke heer iemand hoorde, meestal de graaf van Gelre. De mannen moesten zelf een lans en bescherming meenemen. Ze betaalden ook een belasting, de tijns. Dat kon met geld, maar ook met graan, vee, kippen of bijenwas. De lijst noemt ongeveer twintig namen.'},
-  vragen:['Wat is een monsterrol?|Een lijst van mannen die moesten vechten|Een monster in een sprookje|Een rol behang|Een soort brood',
+  vragen:['Wat is een monsterrol?|Een lijst van mannen die moesten vechten|Een monster in een sprookje|Een rol muurpapier|Een soort brood',
           'Uit welk jaar is de monsterrol?|1401|1941|401|1801',
           'Waarmee kon je de tijns betalen?|Met geld, graan, vee of bijenwas|Alleen met goud|Met postzegels|Met spelletjes',
           'Waar ligt de monsterrol nu?|In het Gelders Archief|Op de maan|In de kerktoren|Bij de bakker'],
@@ -19839,7 +19839,7 @@ R.uitgewerkt = [
   les:{jong:'In de kerk van Buurmalsen werden oude schilderingen gevonden. Ze zaten verstopt onder witte kalk. Ze zijn ongeveer 500 jaar oud. Op één schildering staat Jacobus. Hij was de heilige van de pelgrims, mensen die een lange tocht maakten.',
        oud:'Tijdens de restauratie van de hervormde kerk van Buurmalsen, van 1982 tot 1988, kwamen muurschilderingen tevoorschijn. Ze zijn ongeveer 500 jaar oud. Het zijn secco\'s: schilderingen op een droge kalklaag. Na de Reformatie werden ze niet weggehaald, maar onder witkalk bedekt. Op één ervan staat Sint-Jacobus, de beschermer van pelgrims naar Santiago de Compostela. In de toren zijn vijf secco\'s te zien. Pelgrims kunnen sinds 2007 een stempel halen.'},
   vragen:['Wat is een secco?|Een schildering op een droge kalklaag|Een soort brood|Een kerkklok|Een raam',
-          'Waaronder zaten de schilderingen verstopt?|Onder witkalk|Onder tegels|Onder water|Onder behang met bloemen',
+          'Waaronder zaten de schilderingen verstopt?|Onder witkalk|Onder tegels|Onder water|Onder muurpapier met bloemen',
           'Wie is Sint-Jacobus?|De beschermer van pelgrims|Een koning van Spanje|Een schilder|Een ridder uit Tiel',
           'Wanneer werden ze ontdekt?|Bij de restauratie van 1982 tot 1988|In 1500|In 2020|Ze zijn nooit ontdekt'],
   open:['Waarom werden de schilderingen na de Reformatie bedekt?','beelden','geloof','eenvoudig','protestant'],
@@ -25864,7 +25864,7 @@ R.uitgewerkt.push(
   les:{jong:'Vroeger woonden boeren in Drenthe samen met hun koeien in één huis. Aan de ene kant de mensen, aan de andere kant de dieren. Mensen sliepen in een kast in de muur: een bedstee. Het was er warm door de dieren.',
        oud:'Tot in de achttiende eeuw woonden Drentse boeren in een los hoes: een boerderij waarin mens en vee onder één dak leefden, zonder muur ertussen. Dat hield het huis warm. Mensen sliepen in een bedstee, een bed in een kast in de muur. Vaak zaten ze half rechtop, uit bijgeloof. In dorpen als Orvelte zie je nog keienstraatjes, een brink en oude boerderijen. De Bruntingerhof is een bijzondere oude boerderij.'},
   vragen:['Wat is een los hoes?|Een boerderij waar mens en vee samen woonden|Een losgeslagen huis|Een kerk|Een molen',
-          'Waar sliepen de mensen?|In een bedstee|In een hangmat|Op zolder in een tent|In de stal bij de koeien',
+          'Waar sliepen de mensen?|In een bedstee|In een slaapnet|Op zolder in een tent|In de stal bij de koeien',
           'Waarom was het warm in een los hoes?|Door de dieren|Door de verwarming|Door de zon|Door de elektriciteit',
           'Welke bijzondere oude boerderij noemt de canon?|De Bruntingerhof|De Menkemaborg|Het Paleis op de Dam|De Martinitoren'],
   open:['Hoe heet een bed in een kast in de muur?','bedstee','een bedstee'],
@@ -27136,7 +27136,7 @@ R.uitgewerkt.push(
        oud:'De Duitsers legden bij De Sijp een klein vliegveld aan. Na de bevrijding in september 1944 maakten Britse soldaten bij Groeskuilen in een paar uur een landingsstrook voor kleine vliegtuigjes van een Britse generaal, die in het kasteel woonde. Het Duitse veld bij De Rips werd met gaas versterkt. In oktober 1944 kwamen er ongeveer tachtig Canadese Spitfires. Door de regen werd het een modderpoel en na twee weken vertrokken ze. Na de oorlog bouwde de NAVO vanaf 1954 vliegbasis De Peel. In 1994 stopte het vliegen. Nu is er een kazerne.'},
   vragen:['Hoe snel legden Britse soldaten de landingsstrook aan?|In een paar uur|In tien jaar|In een maand|In een week',
           'Welke vliegtuigen landden bij De Rips?|Spitfires|Jumbojets|Helikopters|Zeppelins',
-          'Waarom vertrokken de Spitfires snel?|Het veld werd een modderpoel|Ze hadden geen benzine|De oorlog was voorbij|Er was geen hangar',
+          'Waarom vertrokken de Spitfires snel?|Het veld werd een modderpoel|Ze hadden geen benzine|De oorlog was voorbij|Er was geen vliegtuigloods',
           'Wanneer stopte het vliegen op De Peel?|In 1994|In 1944|In 1954|In 2024'],
   open:['Waarom had het leger in de oorlog snel vliegvelden dicht bij het front nodig?','front','snel','steun','vliegtuigen'],
   plek:{naam:'Het gehucht Groeskuilen',waar:'Gemert',let:'Hier lag in 1944 een landingsstrook. Kijk naar de velden. Zou hier een vliegtuigje kunnen landen?'},
@@ -40549,14 +40549,14 @@ R.uitgewerkt.push(
   kern:'Veenhuizen, waar vanaf 1823 weeskinderen, bedelaars en zwervers moesten wonen en werken',
   hints:['Ik ben een dorp met grote gebouwen: gestichten.','Vanaf 1823 werden er weeskinderen en bedelaars naartoe gestuurd.','Later werd ik een gevangenisdorp.'],
   les:{jong:'In Veenhuizen kwamen grote gebouwen. Daar moesten weeskinderen wonen. Ook mensen zonder huis werden er naartoe gestuurd. Ze sliepen met heel veel mensen in één zaal. Kinderen gingen twee uur naar school en moesten daarna werken.',
-       oud:'Vanaf 1823 werden weeskinderen en vondelingen naar Veenhuizen gebracht. Ook bedelaars en zwervers werden er verplicht naartoe gestuurd, vaak voor ongeveer drie jaar. Ze woonden in grote gebouwen, de gestichten, en sliepen met wel tachtig mensen in hangmatten in één zaal. Het eten was karig. Kinderen kregen twee uur per dag les en moesten daarna werken. Rond 1850 nam de regering het over en later werd Veenhuizen een gevangenisdorp. Pas in 1984 mochten bezoekers vrij het dorp in.'},
+       oud:'Vanaf 1823 werden weeskinderen en vondelingen naar Veenhuizen gebracht. Ook bedelaars en zwervers werden er verplicht naartoe gestuurd, vaak voor ongeveer drie jaar. Ze woonden in grote gebouwen, de gestichten, en sliepen met wel tachtig mensen in één zaal, in netten die tussen palen waren gespannen. Het eten was karig. Kinderen kregen twee uur per dag les en moesten daarna werken. Rond 1850 nam de regering het over en later werd Veenhuizen een gevangenisdorp. Pas in 1984 mochten bezoekers vrij het dorp in.'},
   vragen:['Wie werden vanaf 1823 naar Veenhuizen gebracht?|Weeskinderen en bedelaars|Rijke families|Soldaten|Toeristen',
-          'Waarin sliepen de bewoners?|In hangmatten in grote zalen|In eigen kamers|In tenten|Op het strand',
+          'Waarin sliepen de bewoners?|In netten in grote zalen|In eigen kamers|In tenten|Op het strand',
           'Hoeveel uur school kregen kinderen per dag?|Twee|Acht|Geen|Twaalf',
           'Wat werd Veenhuizen later?|Een gevangenisdorp|Een pretpark|Een stad met een haven|Een universiteit'],
   open:['Hoe heten de grote gebouwen in Veenhuizen?','gestichten','gesticht','de gestichten'],
   plek:{naam:'Gevangenismuseum',waar:'Veenhuizen',let:'Kijk vooraf wanneer het museum open is.'},
-  doe:[['ab','Teken een grote zaal met hangmatten.'],['abc','Zoek Veenhuizen op de kaart.'],
+  doe:[['ab','Teken een grote zaal met netten om in te slapen.'],['abc','Zoek Veenhuizen op de kaart.'],
        ['cd','Waarom stuurde men bedelaars naar Veenhuizen?'],['de','Was het leven in Veenhuizen een hulp of een straf? Leg uit.'],['e','Hoe zorgen we nu voor kinderen zonder ouders?']],
   klas:{voor:'Wie zorgt er voor kinderen die geen ouders meer hebben?',na:'Vergelijk een dag van een kind in Veenhuizen met jouw dag.'}},
  {nr:31,titel:'Dokters in Drenthe',periode:'1800',j:1895,g:'Drenthe krijgt zijn eerste ziekenhuis',tv:8,

@@ -107,7 +107,7 @@ R.uitgewerkt.push(
   les:{jong:'Vroeger woonden boeren in Drenthe samen met hun koeien in één huis. Aan de ene kant de mensen, aan de andere kant de dieren. Mensen sliepen in een kast in de muur: een bedstee. Het was er warm door de dieren.',
        oud:'Tot in de achttiende eeuw woonden Drentse boeren in een los hoes: een boerderij waarin mens en vee onder één dak leefden, zonder muur ertussen. Dat hield het huis warm. Mensen sliepen in een bedstee, een bed in een kast in de muur. Vaak zaten ze half rechtop, uit bijgeloof. In dorpen als Orvelte zie je nog keienstraatjes, een brink en oude boerderijen. De Bruntingerhof is een bijzondere oude boerderij.'},
   vragen:['Wat is een los hoes?|Een boerderij waar mens en vee samen woonden|Een losgeslagen huis|Een kerk|Een molen',
-          'Waar sliepen de mensen?|In een bedstee|In een hangmat|Op zolder in een tent|In de stal bij de koeien',
+          'Waar sliepen de mensen?|In een bedstee|In een slaapnet|Op zolder in een tent|In de stal bij de koeien',
           'Waarom was het warm in een los hoes?|Door de dieren|Door de verwarming|Door de zon|Door de elektriciteit',
           'Welke bijzondere oude boerderij noemt de canon?|De Bruntingerhof|De Menkemaborg|Het Paleis op de Dam|De Martinitoren'],
   open:['Hoe heet een bed in een kast in de muur?','bedstee','een bedstee'],

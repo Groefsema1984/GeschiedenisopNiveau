@@ -135,7 +135,7 @@ R.uitgewerkt = [
   hints:['Een monsterrol is een lijst van mannen die moesten vechten.','De lijst is uit 1401.','Mensen betaalden belasting in geld of in natura.'],
   les:{jong:'In 1401 maakte iemand een lijst van mannen uit Ruurlo. Op die lijst stond wie moest meevechten als er oorlog kwam. Zo\'n lijst heet een monsterrol. De mannen moesten een lans en een harnas meenemen. Ze betaalden belasting met geld, graan, kippen of bijenwas.',
        oud:'In het Gelders Archief ligt een monsterrol uit 1401 van het kerspel Ruurlo. Dat is een lijst van ruiters en knechten die moesten meedoen als er gevochten moest worden. Bij elke naam staat bij welke heer iemand hoorde, meestal de graaf van Gelre. De mannen moesten zelf een lans en bescherming meenemen. Ze betaalden ook een belasting, de tijns. Dat kon met geld, maar ook met graan, vee, kippen of bijenwas. De lijst noemt ongeveer twintig namen.'},
-  vragen:['Wat is een monsterrol?|Een lijst van mannen die moesten vechten|Een monster in een sprookje|Een rol behang|Een soort brood',
+  vragen:['Wat is een monsterrol?|Een lijst van mannen die moesten vechten|Een monster in een sprookje|Een rol muurpapier|Een soort brood',
           'Uit welk jaar is de monsterrol?|1401|1941|401|1801',
           'Waarmee kon je de tijns betalen?|Met geld, graan, vee of bijenwas|Alleen met goud|Met postzegels|Met spelletjes',
           'Waar ligt de monsterrol nu?|In het Gelders Archief|Op de maan|In de kerktoren|Bij de bakker'],
