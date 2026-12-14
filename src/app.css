@@ -564,3 +564,18 @@ details.voorbeeld .leestekst{margin-top:8px}
 .flitswoord.weg{color:var(--zacht);font-size:22px;font-weight:400}
 .opties.flitswacht{visibility:hidden}
 .flitsopnieuw{margin:-6px 0 12px}
+/* uitlegfilmpjes (films.js) */
+.filmkaart{margin-top:12px;padding:12px 16px;border-radius:8px;background:color-mix(in srgb,var(--acc) 8%,var(--kaart))}
+.filmkaart p{margin:6px 0}
+.filmlaag{position:fixed;inset:0;z-index:1000;background:rgba(10,20,40,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.filmvak{background:var(--kaart);border-radius:12px;padding:16px;width:min(760px,100%);max-height:100%;overflow:auto}
+.filmvak h2{margin:0 0 10px;font-size:20px}
+.filmvak video{width:100%;border-radius:8px;background:#000;display:block}
+.filmvak .knoppen{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+body.filmopen{overflow:hidden}
+.filmrij{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:10px}
+.filmtegel{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--lijn,#ddd);border-radius:8px;background:var(--kaart);cursor:pointer;overflow:hidden;font:inherit;color:inherit}
+.filmtegel img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#eee}
+.filmtegel span{padding:8px 10px}
+.filmtegel small{display:block;color:var(--goed,#2a7);margin-top:2px}
+.filmtegel:focus-visible,.filmtegel:hover{outline:2px solid var(--knop)}

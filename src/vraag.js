@@ -114,7 +114,7 @@ function maakItem(ldId,opt={}){
   if(vorm==='tik') it.tik=ld.tik(v);
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
-  if(vorm==='twee'){ const t=ld.twee(v); it.twee={intro:t.intro,delen:t.delen.map(d=>({vraag:d.vraag,opties:it.r.shuffle([{t:d.goed,goed:true}].concat(d.fout.map(f=>({t:f,goed:false}))))}))} }
+  if(vorm==='twee'){ const t=ld.twee(v); it.twee={intro:t.intro,delen:t.delen.map(d=>({vraag:d.vraag,opties:it.r.shuffle([{t:d.goed,goed:true}].concat(d.fout.map(f=>({t:f,goed:false,fb:(d.fbs&&d.fbs[f])||d.fb||''}))))}))} }
   return it;
 }
 function heeftInvulstap(ld,v){ try{ return !!ld.stappen&&ld.stappen(v).some(s=>typeof s[1]==='string'&&s[1]!=='') }catch(e){ return false } }
@@ -135,7 +135,7 @@ const dicteeKnop = it => it.dictee?`<button type="button" class="knop zacht dict
 // Korte uitleg vooraf bij een nieuw leerdoel (één keer per leerdoel), daarna zelf proberen.
 function leeropdrachtHtml(it){
   if(!it.leeropdracht) return ''; const ld=LD[it.ld]; if(!ld||!ld.uitleg) return '';
-  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Dit ga je leren</span><p>${ld.uitleg}</p></div><p class="eyebrow">Nu jij!</p>`;
+  return `<div class="uitlegblok leeropdracht"><span class="eyebrow">Nieuw! Dit ga je leren</span><p>${ld.uitleg}</p>${typeof filmBijNieuw==='function'?filmBijNieuw(it.ld):''}</div><p class="eyebrow">Nu jij!</p>`;
 }
 function itemHtml(it){
   const ld=LD[it.ld]; let h='';
@@ -271,7 +271,8 @@ function nakijk(){
       const ok=it.twee.delen.map((d,k)=>d.opties[Q.twee[k]].goed); goed=ok.every(Boolean);
       gegeven=it.twee.delen.map((d,k)=>zonderHtml(d.opties[Q.twee[k]].t)).join(' / '); juist=it.twee.delen.map(d=>zonderHtml(d.opties.find(o=>o.goed).t)).join(' / ');
       $$('.o2').forEach(b=>{ const d=+b.dataset.d,i=+b.dataset.i; if(it.twee.delen[d].opties[i].goed) b.classList.add('goed'); else if(Q.twee[d]===i) b.classList.add('fout') });
-      if(!goed) fb=ok[0]&&!ok[1]?'Vraag 1 had je goed, vraag 2 nog niet.':!ok[0]&&ok[1]?'Vraag 2 had je goed, vraag 1 nog niet.':'Allebei nog niet goed.';
+      if(!goed){ fb=ok[0]&&!ok[1]?'Vraag 1 had je goed, vraag 2 nog niet.':!ok[0]&&ok[1]?'Vraag 2 had je goed, vraag 1 nog niet.':'Allebei nog niet goed.';
+        const w=it.twee.delen.map((d,k)=>!ok[k]&&d.opties[Q.twee[k]].fb?`<br><b>Vraag ${k+1}:</b> ${d.opties[Q.twee[k]].fb}`:'').join(''); fb+=w }   // waarom bij elke foute keuze
       break; }
     case 'koppel': {
       goed=it.paren.every((p,i)=>Q.paar[i]===i); gegeven=Object.entries(Q.paar).map(([l,r])=>zonderHtml(it.paren[l][0])+' = '+zonderHtml(it.paren[r][1])).join('; ');

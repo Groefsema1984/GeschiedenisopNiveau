@@ -179,7 +179,7 @@ const PI = BRON_INHOUD.map(parseB), PM = BRON_MAKER.map(parseB), PB = BRON_BETRO
 // combinatievraag (vanaf Niveau 5): wat zegt de bron, en uit welk tijdvak komt hij?
 // Op de basisschool alleen bij bronnen uit tijdvakken die de leerling al heeft gehad.
 const bronTwee = (v,n) => { const q=v._q, max=n>=5?10:Math.max(4,tvTot(n)); if(!q||!q.tv||q.tv>max) return null;
-  return {intro:BRON(q.bron),delen:[{vraag:q.vraag,goed:q.goed,fout:q.fout},{vraag:'Uit welk tijdvak komt deze bron?',goed:tvNaam(q.tv),fout:buren(q.tv,max).map(x=>tvNaam(x.nr))}],
+  return {intro:BRON(q.bron),delen:[{vraag:q.vraag,goed:q.goed,fout:q.fout,fbs:q.fbs},{vraag:'Uit welk tijdvak komt deze bron?',goed:tvNaam(q.tv),...FB(buren(q.tv,max),x=>tvNaam(x.nr),fbTv)}],
     uitleg:`${q.uitleg} De bron komt uit tijdvak ${q.tv}, de tijd van ${tvKlein(TV(q.tv))}.`} };
 // aantikken: vier zinnen, minstens één van elke soort
 function tikVier(r,lijst,soortGoed){ const sp=lijst.map(x=>x.split('|')); const g=r.shuffle(sp.filter(x=>x[1]===soortGoed)), f=r.shuffle(sp.filter(x=>x[1]!==soortGoed));
