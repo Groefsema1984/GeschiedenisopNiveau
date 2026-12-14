@@ -20,7 +20,7 @@ R.uitgewerkt.push(
   kern:'hoe inwoners van Bakel een vreemde grenspaal uitgroeven',
   hints:['Twintig oude mannen legden een verklaring af.','Ze vonden een paal met een beschermingsbrief.','Ze verbrandden de paal en gooiden de greppel dicht.'],
   les:{jong:'In 1672 vluchtten de mensen van Bakel voor soldaten. Toen ze terugkwamen, stond er een vreemde paal op hun grond. Ze waren boos. Ze groeven de paal uit en verbrandden hem.',
-       oud:'In 1716 vertelden twintig oude mannen onder ede wat ze in 1672 hadden meegemaakt. Toen het Franse leger dichtbij was, vluchtten de inwoners drie weken. Daarna stond er een paal op hun grond. Er hing een beschermbrief aan van de koning van Spanje. Er was ook een greppel gegraven. Dat leek op een poging om de grens te verschuiven. De inwoners groeven de paal uit, verbrandden hem en gooiden de greppel dicht. Zo bleef de grond van Bakel.'},
+       oud:'In 1716 vertelden twintig oude mannen onder ede wat ze in 1672 hadden meegemaakt. Toen het Franse leger dichtbij was, vluchtten de inwoners drie weken. Daarna stond er een paal op hun grond. Daaraan zat een beschermbrief van de koning van Spanje. Er was ook een greppel gegraven. Dat leek op een poging om de grens te verschuiven. De inwoners groeven de paal uit, verbrandden hem en gooiden de greppel dicht. Zo bleef de grond van Bakel.'},
   vragen:['Wat vonden de inwoners in de Peel?|Een paal met een beschermingsbrief|Een schat met goud|Een verdwaald paard|Een kapotte molen',
           'Wat deden ze met de paal?|Ze verbrandden hem|Ze verkochten hem|Ze zetten hem in de kerk|Ze lieten hem staan',
           'Waarom legden de oude mannen een verklaring af?|Om te bewijzen van wie de grond was|Om een prijs te winnen|Om een liedje te zingen|Om belasting te betalen',

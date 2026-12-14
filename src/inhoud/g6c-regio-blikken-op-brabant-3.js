@@ -90,7 +90,7 @@ R.uitgewerkt.push(
   kern:'hoe Brabant via Europa weer verbonden raakte met Brussel en de buren',
   hints:['Brussel was vroeger de hoofdstad van Brabant.','Nu zitten in Brussel veel Europese instellingen.','Brabant leeft van handel over de grens.'],
   les:{jong:'Vroeger was Brussel de hoofdstad van Brabant. Nu werken in Brussel de mensen van Europa. Brabant werkt veel samen met andere landen.',
-       oud:'Brussel was vroeger de hoofdstad van het hertogdom Brabant. Nu zitten in Brussel veel instellingen van de Europese Unie, zoals de Europese Commissie. De band tussen Brussel en Noord-Brabant loopt nu vooral via Europa. Nederland werkte vanaf de jaren vijftig mee aan de Europese samenwerking. Daardoor werd handel over de grens makkelijker. De welvaart van Brabant hangt sterk af van België en Duitsland.'},
+       oud:'Brussel was vroeger de hoofdstad van het hertogdom Brabant. Nu zitten in Brussel veel instellingen van de Europese Unie, zoals de Europese Commissie. De band tussen Brussel en Noord-Brabant loopt nu vooral via Europa. Nederland werkte vanaf de jaren vijftig mee aan de Europese samenwerking. Daardoor werd handel over de grens makkelijker. Voor de welvaart van Brabant zijn België en Duitsland heel belangrijk.'},
   vragen:['Welke stad was vroeger de hoofdstad van Brabant?|Brussel|Amsterdam|Eindhoven|Parijs',
           'Wat zit er nu in Brussel?|Veel instellingen van de Europese Unie|De Nederlandse koning|Het Van Gogh Museum|De Philipsfabriek',
           'Waarom is Europa belangrijk voor Brabant?|Handel over de grens wordt makkelijker|Het regent minder|Er komen meer bergen|De zee komt dichterbij',

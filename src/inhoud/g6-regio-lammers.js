@@ -125,7 +125,7 @@ R.uitgewerkt = [
   kern:'hoe Jeroen Bosch in \'s-Hertogenbosch een wereld vol engelen en duivels schilderde',
   hints:['Jeroen Bosch woonde in \'s-Hertogenbosch.','Hij schilderde engelen, duivels en vreemde wezens.','In het Jheronimus Bosch Art Center zijn nagemaakte schilderijen te zien.'],
   les:{jong:'Jeroen Bosch was een schilder uit \'s-Hertogenbosch. Hij schilderde engelen, maar ook duivels en rare monsters. Zijn schilderijen zijn wereldberoemd.',
-       oud:'Jeroen Bosch leefde van ongeveer 1450 tot 1516 in \'s-Hertogenbosch. Zijn echte naam was Jheronimus van Aken. Hij noemde zich naar zijn stad. Bosch schilderde een wereld vol engelen, maar ook vol duivels en demonen. Met zijn fantasierijke taferelen wilde hij mensen laten nadenken over goed en kwaad. Zijn bekendste werk is De tuin der lusten. Zijn schilderijen hangen bijna allemaal in het buitenland. In Den Bosch zie je nagemaakte versies.'},
+       oud:'Jeroen Bosch leefde van ongeveer 1450 tot 1516 in \'s-Hertogenbosch. Zijn echte naam was Jheronimus van Aken. Hij noemde zich naar zijn stad. Bosch schilderde een wereld vol engelen, maar ook vol duivels en demonen. Met zijn fantasierijke taferelen wilde hij mensen laten nadenken over goed en kwaad. Zijn bekendste werk is De tuin der lusten. Zijn schilderijen zijn bijna allemaal in het buitenland. In Den Bosch zie je nagemaakte versies.'},
   vragen:['Hoe heette Jeroen Bosch echt?|Jheronimus van Aken|Vincent van Gogh|Jan van Heelu|Peter Paul Rubens',
           'Wat schilderde Bosch vaak?|Engelen, duivels en vreemde wezens|Alleen landschappen|Alleen koeien|Fabrieken',
           'Waarnaar noemde hij zich?|Naar zijn stad|Naar zijn hond|Naar een bos|Naar zijn vader',

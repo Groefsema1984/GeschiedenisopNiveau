@@ -226,7 +226,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'ae97644158';
+const BOUW = 'b174306746';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -5618,7 +5618,7 @@ R.uitgewerkt = [
   kern:'de schilder Jeroen Bosch, beroemd om zijn duivels en monsters',
   hints:['Ik was een schilder.','Ik schilderde de hel, met duivels en vreemde monsters.','Mijn atelier stond aan de Markt van Den Bosch.'],
   les:{jong:'Jeroen Bosch was een beroemde schilder. Hij woonde zijn hele leven in Den Bosch. Hij schilderde gekke monsters en duivels. Daarmee wilde hij mensen waarschuwen om goed te leven. Zijn schilderijen zijn nu over de hele wereld te zien.',
-       oud:'Jeroen Bosch woonde zijn hele leven in Den Bosch. Zijn atelier was aan de Markt. Op zijn schilderijen zie je vreemde wezens, duivels en monsters. Hij waarschuwde mensen voor de hel en wilde dat ze een goed leven leidden. Zijn bekendste werk is De tuin der lusten. Hij was lid van de Zwanenbroeders, een broederschap met duizenden leden in Europa. Er zijn ongeveer 25 schilderijen van hem bewaard. De meeste hangen in Madrid. In Nederland hangen er een paar in Rotterdam.'},
+       oud:'Jeroen Bosch woonde zijn hele leven in Den Bosch. Zijn atelier was aan de Markt. Op zijn schilderijen zie je vreemde wezens, duivels en monsters. Hij waarschuwde mensen voor de hel en wilde dat ze een goed leven leidden. Zijn bekendste werk is De tuin der lusten. Hij was lid van de Zwanenbroeders, een broederschap met duizenden leden in Europa. Er zijn ongeveer 25 schilderijen van hem bewaard. De meeste zijn in Madrid te zien. In Nederland zie je er een paar in Rotterdam.'},
   vragen:['Wat schilderde Jeroen Bosch vaak?|Duivels en monsters|Landschappen met molens|Portretten van koningen|Bloemen in een vaas',
           'Waar zijn de meeste schilderijen van Jeroen Bosch te zien?|In Madrid|In Den Bosch|In New York|In Parijs',
           'Wat wilde Bosch met zijn schilderijen?|Mensen waarschuwen om goed te leven|Mensen laten lachen|Reclame maken|Geld verdienen met strips',
@@ -11571,7 +11571,7 @@ R.uitgewerkt = [
   kern:'hoe Jeroen Bosch in \'s-Hertogenbosch een wereld vol engelen en duivels schilderde',
   hints:['Jeroen Bosch woonde in \'s-Hertogenbosch.','Hij schilderde engelen, duivels en vreemde wezens.','In het Jheronimus Bosch Art Center zijn nagemaakte schilderijen te zien.'],
   les:{jong:'Jeroen Bosch was een schilder uit \'s-Hertogenbosch. Hij schilderde engelen, maar ook duivels en rare monsters. Zijn schilderijen zijn wereldberoemd.',
-       oud:'Jeroen Bosch leefde van ongeveer 1450 tot 1516 in \'s-Hertogenbosch. Zijn echte naam was Jheronimus van Aken. Hij noemde zich naar zijn stad. Bosch schilderde een wereld vol engelen, maar ook vol duivels en demonen. Met zijn fantasierijke taferelen wilde hij mensen laten nadenken over goed en kwaad. Zijn bekendste werk is De tuin der lusten. Zijn schilderijen hangen bijna allemaal in het buitenland. In Den Bosch zie je nagemaakte versies.'},
+       oud:'Jeroen Bosch leefde van ongeveer 1450 tot 1516 in \'s-Hertogenbosch. Zijn echte naam was Jheronimus van Aken. Hij noemde zich naar zijn stad. Bosch schilderde een wereld vol engelen, maar ook vol duivels en demonen. Met zijn fantasierijke taferelen wilde hij mensen laten nadenken over goed en kwaad. Zijn bekendste werk is De tuin der lusten. Zijn schilderijen zijn bijna allemaal in het buitenland. In Den Bosch zie je nagemaakte versies.'},
   vragen:['Hoe heette Jeroen Bosch echt?|Jheronimus van Aken|Vincent van Gogh|Jan van Heelu|Peter Paul Rubens',
           'Wat schilderde Bosch vaak?|Engelen, duivels en vreemde wezens|Alleen landschappen|Alleen koeien|Fabrieken',
           'Waarnaar noemde hij zich?|Naar zijn stad|Naar zijn hond|Naar een bos|Naar zijn vader',
@@ -14828,7 +14828,7 @@ R.uitgewerkt = [
   kern:'de strijd tegen besmettelijke ziekten in Nuenen vanaf 1856',
   hints:['Cholera en tyfus kwamen steeds terug.','De regels stonden op een bord bij de Lindeboom.','In 1897 kwam de eerste dokter.'],
   les:{jong:'Vroeger werden veel mensen ziek van vies water. Veel baby\'s overleden. De gemeente maakte regels om ziektes tegen te gaan. Later kwamen er zusters die zieken verzorgden. In 1897 kwam er een dokter in het dorp.',
-       oud:'Lange tijd was volksgezondheid een taak van de gemeente. Cholera en tyfus kwamen steeds terug. In de 19e eeuw stierf een op de vijf baby’s. In 1856 maakte Nuenen een verordening met regels tegen besmettelijke ziekten. Later onderzocht de gemeente de drinkwaterputten. De regels tegen tyfus hingen bij de Lindeboom. In 1887 kwamen zusters naar Nuenen voor onderwijs en de zorg voor zieken en ouderen. In 1897 kwam de eerste dokter. Zijn vrouw zette de ziekenzorg en het Rode Kruis op. Ruim zeventig jaar lang hielp een baker de moeders bij de geboorte van hun kinderen.'},
+       oud:'Lange tijd was volksgezondheid een taak van de gemeente. Cholera en tyfus kwamen steeds terug. In de 19e eeuw stierf een op de vijf baby’s. In 1856 maakte Nuenen een verordening met regels tegen besmettelijke ziekten. Later onderzocht de gemeente de drinkwaterputten. De regels tegen tyfus waren bij de Lindeboom te lezen. In 1887 kwamen zusters naar Nuenen voor onderwijs en de zorg voor zieken en ouderen. In 1897 kwam de eerste dokter. Zijn vrouw zette de ziekenzorg en het Rode Kruis op. Ruim zeventig jaar lang hielp een baker de moeders bij de geboorte van hun kinderen.'},
   vragen:['Waar stonden de regels tegen tyfus?|Bij de Lindeboom|In de supermarkt|Op internet|In het station',
           'Wanneer kwam de eerste dokter naar Nuenen?|In 1897|In 1300|In 1990|In 1821',
           'Wat deed een baker?|Ze hielp moeders bij de geboorte|Ze bakte brood|Ze maakte kaarten|Ze leidde de school',
@@ -27131,7 +27131,7 @@ R.uitgewerkt.push(
   kern:'hoe inwoners van Bakel een vreemde grenspaal uitgroeven',
   hints:['Twintig oude mannen legden een verklaring af.','Ze vonden een paal met een beschermingsbrief.','Ze verbrandden de paal en gooiden de greppel dicht.'],
   les:{jong:'In 1672 vluchtten de mensen van Bakel voor soldaten. Toen ze terugkwamen, stond er een vreemde paal op hun grond. Ze waren boos. Ze groeven de paal uit en verbrandden hem.',
-       oud:'In 1716 vertelden twintig oude mannen onder ede wat ze in 1672 hadden meegemaakt. Toen het Franse leger dichtbij was, vluchtten de inwoners drie weken. Daarna stond er een paal op hun grond. Er hing een beschermbrief aan van de koning van Spanje. Er was ook een greppel gegraven. Dat leek op een poging om de grens te verschuiven. De inwoners groeven de paal uit, verbrandden hem en gooiden de greppel dicht. Zo bleef de grond van Bakel.'},
+       oud:'In 1716 vertelden twintig oude mannen onder ede wat ze in 1672 hadden meegemaakt. Toen het Franse leger dichtbij was, vluchtten de inwoners drie weken. Daarna stond er een paal op hun grond. Daaraan zat een beschermbrief van de koning van Spanje. Er was ook een greppel gegraven. Dat leek op een poging om de grens te verschuiven. De inwoners groeven de paal uit, verbrandden hem en gooiden de greppel dicht. Zo bleef de grond van Bakel.'},
   vragen:['Wat vonden de inwoners in de Peel?|Een paal met een beschermingsbrief|Een schat met goud|Een verdwaald paard|Een kapotte molen',
           'Wat deden ze met de paal?|Ze verbrandden hem|Ze verkochten hem|Ze zetten hem in de kerk|Ze lieten hem staan',
           'Waarom legden de oude mannen een verklaring af?|Om te bewijzen van wie de grond was|Om een prijs te winnen|Om een liedje te zingen|Om belasting te betalen',
@@ -39462,7 +39462,7 @@ R.uitgewerkt.push(
   kern:'hoe Brabant via Europa weer verbonden raakte met Brussel en de buren',
   hints:['Brussel was vroeger de hoofdstad van Brabant.','Nu zitten in Brussel veel Europese instellingen.','Brabant leeft van handel over de grens.'],
   les:{jong:'Vroeger was Brussel de hoofdstad van Brabant. Nu werken in Brussel de mensen van Europa. Brabant werkt veel samen met andere landen.',
-       oud:'Brussel was vroeger de hoofdstad van het hertogdom Brabant. Nu zitten in Brussel veel instellingen van de Europese Unie, zoals de Europese Commissie. De band tussen Brussel en Noord-Brabant loopt nu vooral via Europa. Nederland werkte vanaf de jaren vijftig mee aan de Europese samenwerking. Daardoor werd handel over de grens makkelijker. De welvaart van Brabant hangt sterk af van België en Duitsland.'},
+       oud:'Brussel was vroeger de hoofdstad van het hertogdom Brabant. Nu zitten in Brussel veel instellingen van de Europese Unie, zoals de Europese Commissie. De band tussen Brussel en Noord-Brabant loopt nu vooral via Europa. Nederland werkte vanaf de jaren vijftig mee aan de Europese samenwerking. Daardoor werd handel over de grens makkelijker. Voor de welvaart van Brabant zijn België en Duitsland heel belangrijk.'},
   vragen:['Welke stad was vroeger de hoofdstad van Brabant?|Brussel|Amsterdam|Eindhoven|Parijs',
           'Wat zit er nu in Brussel?|Veel instellingen van de Europese Unie|De Nederlandse koning|Het Van Gogh Museum|De Philipsfabriek',
           'Waarom is Europa belangrijk voor Brabant?|Handel over de grens wordt makkelijker|Het regent minder|Er komen meer bergen|De zee komt dichterbij',
@@ -51563,7 +51563,7 @@ R.uitgewerkt.push(
   kern:'de bijzondere dingen van de streek, van een oude klok tot een dialect',
   hints:['In Willemstad zit een heel oude luidklok.','Het West-Brabantse dialect heeft eigen woorden.','Meer dan honderd mannen uit Zevenbergen gingen in 1812 met Napoleon naar Rusland.'],
   les:{jong:'Elke streek heeft iets bijzonders. In Willemstad zit een klok die meer dan achthonderd jaar oud is. Mensen praten een eigen dialect. Er zijn verhalen over bekende mensen, zoals een wielrenner.',
-       oud:'De streek heeft veel eigen aardigheden. In het oude raadhuis van Willemstad hangt een klok uit de 12e eeuw. Het is een van de oudste van Nederland. Het West-Brabantse dialect heeft eigen woorden. In 1812 moesten meer dan honderd mannen met Napoleon naar Rusland. Weinigen kwamen terug. Bekende inwoners zijn onder anderen wielrenner Wim van Est en zanger Frans Bauer. En op veel plekken staan nog molens, zoals D\'Orangemolen in Willemstad.'},
+       oud:'De streek heeft veel eigen aardigheden. In het oude raadhuis van Willemstad is een klok uit de 12e eeuw. Het is een van de oudste van Nederland. Het West-Brabantse dialect heeft eigen woorden. In 1812 moesten meer dan honderd mannen met Napoleon naar Rusland. Weinigen kwamen terug. Bekende inwoners zijn onder anderen wielrenner Wim van Est en zanger Frans Bauer. En op veel plekken staan nog molens, zoals D\'Orangemolen in Willemstad.'},
   vragen:['Hoe oud is de luidklok in Willemstad ongeveer?|Meer dan achthonderd jaar|Tien jaar|Vijftig jaar|Twee jaar',
           'Met wie moesten mannen uit Zevenbergen in 1812 naar Rusland?|Met het leger van Napoleon|Met Willem van Oranje|Met de Romeinen|Met de Polen in 1944',
           'Wat is een dialect?|Een eigen manier van praten in een streek|Een soort klok|Een gerecht|Een kerk',
