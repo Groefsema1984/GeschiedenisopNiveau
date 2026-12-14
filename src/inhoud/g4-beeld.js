@@ -36,6 +36,29 @@ for(let n=1;n<=12;n++){
     fig:v=>v.fig });
 }
 
+// ===== Een plaatje als bron: wanneer is het gemaakt, door wie en waarom? (vanaf niveau 5) =====
+// Alleen plaatjes met 'gemaakt' (tijd = in de tijd zelf, later = later gemaakt) en 'wanneer'; sommige hebben ook een
+// eigen redeneervraag over maker en bedoeling ('redeneer', zelfde vorm als lijstMC). Foto's van gebouwen van nu doen niet mee.
+const BRONBEELD = BEELDEN.filter(b=>b.gemaakt&&b.wanneer);
+const BB_TIJD='In de tijd zelf: een primaire bron', BB_LATER='Later: een secundaire bron', BB_NOOIT='Dat kun je aan een plaatje nooit weten';
+for(let n=5;n<=12;n++){
+  const pool=BRONBEELD.filter(b=>b.tv<=beeldTot(n)); if(pool.length<6) continue;
+  MC({id:`R${n}.beeldbron`,niv:n,dom:'R',sub:'beeld',naam:'Een plaatje als bron: wie maakte het, wanneer en waarom?',beeld:true,
+    uitleg:'Ook een schilderij of foto is door iemand gemaakt, op een bepaald moment en met een bedoeling. Is het gemaakt in de tijd zelf, dan is het een primaire bron. Is het later gemaakt, dan heeft de maker het zich voorgesteld: een secundaire bron.',
+    maak:r=>{ const b=r.pick(pool.concat(pool.filter(x=>x.redeneer)));
+      if(b.redeneer&&r.f()<.6){ const q=lijstMC(b.redeneer); return {fig:beeldFig(b),vraag:`<b>${Cap(b.wat)}</b>. ${q.vraag}`,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:`${b.uitleg} Gemaakt: ${b.wanneer}. ${beeldBron(b)}`,kern:'beeldbron '+b.id} }
+      const tijd=b.gemaakt==='tijd';
+      return {fig:beeldFig(b),vraag:`<b>${Cap(b.wat)}</b>, gemaakt ${b.wanneer}. Is dit plaatje gemaakt in de tijd zelf, of later?`,goed:tijd?BB_TIJD:BB_LATER,fout:[tijd?BB_LATER:BB_TIJD,BB_NOOIT],
+        fbs:{[BB_LATER]:'Het plaatje is gemaakt toen het gebeurde of toen de persoon leefde. Dan is het een primaire bron.',[BB_TIJD]:'De maker leefde later en was er zelf niet bij. Dan is het een secundaire bron.',[BB_NOOIT]:'Dat kun je vaak wel weten: kijk wanneer het plaatje gemaakt is en wanneer het gebeurde.'},
+        uitleg:`${b.uitleg} Gemaakt: ${b.wanneer}. ${beeldBron(b)}`,kern:'beeldbron '+b.id} },
+    // aantikken: welke plaatjes zijn later gemaakt? (minstens één van elke soort)
+    tikMaak:r=>{ const l=r.shuffle(pool), g=l.filter(b=>b.gemaakt==='later'), t=l.filter(b=>b.gemaakt==='tijd'); if(!g.length||t.length<3) return null;
+      const ng=Math.min(g.length,r.int(1,2)), z=r.shuffle(g.slice(0,ng).concat(t.slice(0,4-ng)));
+      return {vraag:'Tik alle plaatjes aan die <b>later</b> gemaakt zijn, door iemand die er zelf niet bij was.',woorden:z.map(b=>`${Cap(b.wat)}, gemaakt ${b.wanneer}`),goed:z.map((b,i)=>b.gemaakt==='later'?i:-1).filter(i=>i>=0),zinnen:true,
+        uitleg:'Later gemaakt: '+z.filter(b=>b.gemaakt==='later').map(b=>b.wat).join(', ')+'. De makers waren er zelf niet bij: het zijn secundaire bronnen.'} },
+    fig:v=>v.fig });
+}
+
 // ===== Kijkvragen bij een filmpje (sub 'film'): ongeveer één op de zes vragen bij slim oefenen =====
 const filmFig = f => `<video class="filmvraag" src="film/${f.bestand}" controls playsinline preload="metadata" width="640" height="360"></video>`;
 const FILMV = FILMS.flatMap(f=>f.vragen.map(x=>{ const d=x.split('|'); return {f,vraag:d[0],goed:d[1],fout:d.slice(2,5),sec:+d[5]||0,uitleg:d[6]||''} }));
