@@ -49,11 +49,6 @@ jobs:
             echo "::error::index.html is niet bijgewerkt. Draai: python3 src/build.py"
             exit 1
           fi
-      - name: Meldknop zonder koppeling (anoniem, geen tekstveld)
-        run: |
-          python3 -m http.server 8798 --bind 127.0.0.1 >/dev/null 2>&1 &
-          sleep 1
-          node tools/meldknoptest.js 8798
       - name: App in de browser
         run: |
           npm install --no-save playwright@1.49.1
@@ -77,3 +72,8 @@ jobs:
           node tools/steuntest.js
           node tools/waaromtest.js
           node tools/filmtest.js
+      - name: Meldknop zonder koppeling (anoniem, geen tekstveld)
+        run: |
+          python3 -m http.server 8798 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          node tools/meldknoptest.js 8798
