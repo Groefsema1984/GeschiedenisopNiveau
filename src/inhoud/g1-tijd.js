@@ -9,11 +9,18 @@ const ODD = (a,n,r,uit=[]) => { const s=new Set(uit.map(x=>String(x).toLowerCase
 //   tikMaak(r,v)  → {vraag, woorden, goed:[i], uitleg}             alle goede zinnen aantikken
 //   tweeMaak(r,v) → {intro, delen:[{vraag,goed,fout}], uitleg}    combinatievraag: twee vragen bij één bron of venster
 // Geeft een hook null terug, dan kiest de vraagmotor voor deze opgave een andere vorm.
+// foute keuzes kiezen zonder lengte-cue: is het goede antwoord duidelijk het langst (≥ 25% langer dan de langste foute keuze),
+// dan wisselen we een foute keuze om voor een even lange uit dezelfde lijst (als die er is). Zo kun je niet raden op lengte.
+const tLen = s => String(s).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().length;
+function kiesFout(goed,fout,r,n=3){ const alle=ODD(fout,99,r,[goed]), o=alle.slice(0,n), gl=tLen(goed);
+  if(gl>=12&&o.length&&gl>=1.25*Math.max(...o.map(tLen))){ const lang=alle.slice(n).filter(f=>1.25*tLen(f)>gl);
+    if(lang.length){ let k=0; o.forEach((f,i)=>{ if(tLen(f)<tLen(o[k])) k=i }); o[k]=lang[0] } }
+  return o }
 function MC(def){
   const d=Object.assign({
-    gen:r=>{ const v=def.maak(r); v.fout=ODD(v.fout,3,r,[v.goed]);
+    gen:r=>{ const v=def.maak(r); v.fout=kiesFout(v.goed,v.fout,r);
       if(def.volgMaak) v.volg=def.volgMaak(r,v); if(def.sabMaak) v.sab=def.sabMaak(r,v); if(def.tikMaak) v.tik=def.tikMaak(r,v);
-      if(def.tweeMaak){ const t=def.tweeMaak(r,v); if(t) t.delen.forEach(x=>{ x.fout=ODD(x.fout,3,r,[x.goed]) }); v.twee=t }
+      if(def.tweeMaak){ const t=def.tweeMaak(r,v); if(t) t.delen.forEach(x=>{ x.fout=kiesFout(x.goed,x.fout,r) }); v.twee=t }
       return v },
     vraag:(v,vorm)=>vorm==='open'&&v.openVraag?v.openVraag:v.vraag,
     opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,(v.fbs&&v.fbs[f])||v.fb||(typeof def.waarom==='function'?def.waarom(v,f):def.waarom)||'',def.tag||''])),
@@ -98,7 +105,8 @@ for(let n=1;n<=12;n++){
       uitleg:'Historici delen de tijd ook in grote perioden in: prehistorie (tijdvak 1), oudheid (tijdvak 2), middeleeuwen (tijdvak 3 en 4), vroegmoderne tijd (tijdvak 5 tot en met 7) en moderne tijd (tijdvak 8 tot en met 10).',
       maak:r=>{ const t=r.pick(TIJDVAKKEN.filter(x=>x.nr<=tvTot(n))); const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd'], fbs=Object.fromEntries(P.map(p=>[Cap(p),`De ${p} is ${PER_TV[p]}.`]));
         return r.ja() ? {vraag:`Bij welke grote periode hoort tijdvak ${t.nr}, de tijd van ${tvKlein(t)}?`,goed:Cap(t.periode),fout:P.filter(p=>p!==t.periode).map(Cap),fbs,uitleg:`Tijdvak ${t.nr} hoort bij de ${t.periode}.`}
-          : (()=>{ const c=r.pick(vensterTot(n).filter(c=>c.tv<=tvTot(n))); const p=TV(c.tv).periode; return {vraag:`In welke grote periode hoort <b>${mid(c.naam)}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),fbs,uitleg:`${c.naam} hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(TV(c.tv))}: dat is de ${p}.`} })() },
+          : (()=>{ const vs=vensterTot(n).filter(c=>c.tv<=tvTot(n)), ps=[...new Set(vs.map(c=>TV(c.tv).periode))], kies=r.pick(ps); // eerst een periode, dan een venster: elke periode even vaak het goede antwoord
+            const c=r.pick(vs.filter(x=>TV(x.tv).periode===kies)); const p=TV(c.tv).periode; return {vraag:`In welke grote periode hoort <b>${mid(c.naam)}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),fbs,uitleg:`${c.naam} hoort bij tijdvak ${c.tv}, de tijd van ${tvKlein(TV(c.tv))}: dat is de ${p}.`} })() },
       volgMaak:r=>{ const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd']; const k=r.int(3,4), weg=r.shuffle(P).slice(0,5-k); const s=P.filter(p=>!weg.includes(p));
         return {vraag:'Zet deze grote perioden op de tijdlijn: de oudste bovenaan.',delen:s.map(Cap),uitleg:'Prehistorie → oudheid → middeleeuwen → vroegmoderne tijd → moderne tijd.'} } });
   }
