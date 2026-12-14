@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '50fda28f30';
+const BOUW = '77f0865909';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -602,7 +602,7 @@ function maakItem(ldId,opt={}){
   if(vorm==='tik') it.tik=ld.tik(v);
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
-  if(vorm==='twee'){ const t=ld.twee(v); it.twee={intro:t.intro,delen:t.delen.map(d=>({vraag:d.vraag,opties:it.r.shuffle([{t:d.goed,goed:true}].concat(d.fout.map(f=>({t:f,goed:false}))))}))} }
+  if(vorm==='twee'){ const t=ld.twee(v); it.twee={intro:t.intro,delen:t.delen.map(d=>({vraag:d.vraag,opties:it.r.shuffle([{t:d.goed,goed:true}].concat(d.fout.map(f=>({t:f,goed:false,fb:(d.fbs&&d.fbs[f])||d.fb||''}))))}))} }
   return it;
 }
 function heeftInvulstap(ld,v){ try{ return !!ld.stappen&&ld.stappen(v).some(s=>typeof s[1]==='string'&&s[1]!=='') }catch(e){ return false } }
@@ -759,7 +759,8 @@ function nakijk(){
       const ok=it.twee.delen.map((d,k)=>d.opties[Q.twee[k]].goed); goed=ok.every(Boolean);
       gegeven=it.twee.delen.map((d,k)=>zonderHtml(d.opties[Q.twee[k]].t)).join(' / '); juist=it.twee.delen.map(d=>zonderHtml(d.opties.find(o=>o.goed).t)).join(' / ');
       $$('.o2').forEach(b=>{ const d=+b.dataset.d,i=+b.dataset.i; if(it.twee.delen[d].opties[i].goed) b.classList.add('goed'); else if(Q.twee[d]===i) b.classList.add('fout') });
-      if(!goed) fb=ok[0]&&!ok[1]?'Vraag 1 had je goed, vraag 2 nog niet.':!ok[0]&&ok[1]?'Vraag 2 had je goed, vraag 1 nog niet.':'Allebei nog niet goed.';
+      if(!goed){ fb=ok[0]&&!ok[1]?'Vraag 1 had je goed, vraag 2 nog niet.':!ok[0]&&ok[1]?'Vraag 2 had je goed, vraag 1 nog niet.':'Allebei nog niet goed.';
+        const w=it.twee.delen.map((d,k)=>!ok[k]&&d.opties[Q.twee[k]].fb?`<br><b>Vraag ${k+1}:</b> ${d.opties[Q.twee[k]].fb}`:'').join(''); fb+=w }   // waarom bij elke foute keuze
       break; }
     case 'koppel': {
       goed=it.paren.every((p,i)=>Q.paar[i]===i); gegeven=Object.entries(Q.paar).map(([l,r])=>zonderHtml(it.paren[l][0])+' = '+zonderHtml(it.paren[r][1])).join('; ');
@@ -1611,10 +1612,10 @@ function tijdvakLD(n,k){
       return {intro:`Vier zinnen over tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}). Eén zin hoort bij een heel ander tijdvak.`,stappen:z,fout:pos,
         vraag:'Bij welk tijdvak hoort die zin wel? Typ de naam of het nummer.',juist:w.naam,alt:tvAlt(w.nr),uitleg:`"${zin}" hoort bij tijdvak ${w.nr}, de tijd van ${tvKlein(w)} (${w.jaren}).`} },
     tweeMaak:r=>{ const alle=CANON.filter(c=>c.tv===k), eerder=alle.filter(c=>c.niv<=n), vs=eerder.length?eerder:alle; if(n<5||!vs.length) return null; const c=r.pick(vs);
-      const d1={vraag:'In welk tijdvak hoort dit canonvenster?',goed:tvNaam(k),fout:buren(k,tvTot(n)).map(x=>tvNaam(x.nr))};
+      const d1={vraag:'In welk tijdvak hoort dit canonvenster?',goed:tvNaam(k),...FB(buren(k,tvTot(n)),x=>tvNaam(x.nr),fbTv)};
       let d2;
-      if(n>=9&&c.ka&&KAN[c.ka]) d2={vraag:'Bij welk kenmerkend aspect past het?',goed:KAN[c.ka].ka,fout:KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.ka)};
-      else d2={vraag:'Welke zin past ook bij dit tijdvak?',goed:r.pick(t.kenmerken)+'.',fout:TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=2).map(x=>r.pick(x.kenmerken)+'.')};
+      if(n>=9&&c.ka&&KAN[c.ka]) d2={vraag:'Bij welk kenmerkend aspect past het?',goed:KAN[c.ka].ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa)};
+      else d2={vraag:'Welke zin past ook bij dit tijdvak?',goed:r.pick(t.kenmerken)+'.',...FB(TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=2),x=>r.pick(x.kenmerken)+'.',x=>`Dat past bij tijdvak ${x.nr}, de tijd van ${tvKlein(x)} (${x.jaren}).`)};
       return {intro:`<div class="leestekst bron"><b>${mid(c.naam)}</b>: ${c.kern}.</div>`,delen:[d1,d2],uitleg:`${c.naam} hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}).${d2.goed&&n>=9&&KAN[c.ka]?' Het past bij: '+KAN[c.ka].ka.charAt(0).toLowerCase()+KAN[c.ka].ka.slice(1)+'.':''}`} },
     koppel:(v,r)=>{ const ks=r.shuffle(TIJDVAKKEN.filter(x=>x.nr!==k&&x.nr<=Math.max(4,tvTot(n)))).slice(0,3).concat([t]); return {vraag:'Koppel elk tijdvak aan de goede jaren.',paren:r.shuffle(ks).map(x=>[`${x.nr}. ${x.naam}`,x.jaren])} }
   });
@@ -1661,8 +1662,8 @@ function vensterLD(c){
       return {intro:`Drie zinnen over <b>${mid(c.naam)}</b>. Eén zin klopt niet.`,stappen:z,fout:2,vraag:'Over welk canonvenster gaat die beschrijving wel? Typ de naam.',juist:o.naam,alt:naamAlt(o),uitleg:`"${Cap(o.kern)}" is ${o.naam}. ${c.naam} is: ${c.kern}.`} },
     tweeMaak:r=>{ if(c.niv<5) return null; const a=anderen();
       return {intro:`<div class="leestekst bron">${c.hints.slice(0,2).join(' ')}</div>`,delen:[
-        {vraag:'Welk canonvenster is dit?',goed:c.naam,fout:a.map(x=>x.naam)},
-        {vraag:'In welk tijdvak hoort het?',goed:tvNaam(c.tv),fout:buren(c.tv).map(x=>tvNaam(x.nr))}],
+        {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(a,x=>x.naam,fbVenster)},
+        {vraag:'In welk tijdvak hoort het?',goed:tvNaam(c.tv),...FB(buren(c.tv),x=>tvNaam(x.nr),fbTv)}],
         uitleg:`Het gaat over ${c.naam} (${c.jaar}), tijdvak ${c.tv}: de tijd van ${tvKlein(t)}.`} },
     koppel:(v,r)=>{ const ks=r.shuffle(anderen()).slice(0,3).concat([c]); return {vraag:'Koppel elk canonvenster aan de goede beschrijving.',paren:r.shuffle(ks).map(x=>[x.naam,Cap(x.kern)])} }
   });
@@ -1694,8 +1695,8 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
       return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} },
     tweeMaak:r=>{ const c=r.pick(vs), a=KAN[c.ka]; if(!a) return null;
       return {intro:`<div class="leestekst bron">${Cap(c.kern)}.</div>`,delen:[
-        {vraag:'Welk canonvenster is dit?',goed:c.naam,fout:CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2).map(x=>x.naam)},
-        {vraag:'Bij welk kenmerkend aspect past het?',goed:a.ka,fout:KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.ka)}],
+        {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster)},
+        {vraag:'Bij welk kenmerkend aspect past het?',goed:a.ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa)}],
         uitleg:`${c.naam} (${c.jaar}) past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`} },
     anders:()=>vs.map(c=>`<b>${mid(c.naam)}</b>: ${c.kern}.`).join(' ')
   });
@@ -1924,7 +1925,7 @@ const PI = BRON_INHOUD.map(parseB), PM = BRON_MAKER.map(parseB), PB = BRON_BETRO
 // combinatievraag (vanaf Niveau 5): wat zegt de bron, en uit welk tijdvak komt hij?
 // Op de basisschool alleen bij bronnen uit tijdvakken die de leerling al heeft gehad.
 const bronTwee = (v,n) => { const q=v._q, max=n>=5?10:Math.max(4,tvTot(n)); if(!q||!q.tv||q.tv>max) return null;
-  return {intro:BRON(q.bron),delen:[{vraag:q.vraag,goed:q.goed,fout:q.fout},{vraag:'Uit welk tijdvak komt deze bron?',goed:tvNaam(q.tv),fout:buren(q.tv,max).map(x=>tvNaam(x.nr))}],
+  return {intro:BRON(q.bron),delen:[{vraag:q.vraag,goed:q.goed,fout:q.fout,fbs:q.fbs},{vraag:'Uit welk tijdvak komt deze bron?',goed:tvNaam(q.tv),...FB(buren(q.tv,max),x=>tvNaam(x.nr),fbTv)}],
     uitleg:`${q.uitleg} De bron komt uit tijdvak ${q.tv}, de tijd van ${tvKlein(TV(q.tv))}.`} };
 // aantikken: vier zinnen, minstens één van elke soort
 function tikVier(r,lijst,soortGoed){ const sp=lijst.map(x=>x.split('|')); const g=r.shuffle(sp.filter(x=>x[1]===soortGoed)), f=r.shuffle(sp.filter(x=>x[1]!==soortGoed));
@@ -2175,9 +2176,9 @@ for(let n=1;n<=12;n++){
         open:b.soort==='persoon'?b.naam:null,alt:b.alt||[],uitleg,b} },
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
     tweeMaak:(r,v)=>{ const b=v.b; if(!b) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
-      const zelfde=BEELDEN.filter(x=>x.id!==b.id&&(b.soort==='persoon')===(x.soort==='persoon')).map(x=>Cap(x.wat));
+      const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`${Cap(x.wat)} leefde in tijdvak ${x.tv}, de tijd van ${tvKlein(TV(x.tv))}. Let op kleding, houding en wat er om de persoon heen staat.`:`${Cap(x.wat)} ziet er anders uit. Kijk nog eens goed naar wat je op de afbeelding ziet.`);
       return {intro:`<div class="figuur">${beeldFig(b)}</div>Bekijk de afbeelding en beantwoord twee vragen.`,uitleg:v.uitleg,
-        delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),fout:zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),fout:ander.map(x=>tvNaam(x.nr))}]} },
+        delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),...zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv)}]} },
     fig:v=>v.fig });
 }
 
@@ -2194,7 +2195,7 @@ for(let n=1;n<=12;n++){
     // combinatievraag: twee kijkvragen bij hetzelfde filmpje
     tweeMaak:(r,v)=>{ const qs=FILMV.filter(x=>x.f===v._f); if(qs.length<2) return null;
       return {intro:`<div class="figuur">${filmFig(v._f)}</div>Bekijk het filmpje en beantwoord twee vragen.`,uitleg:qs.slice(0,2).map(q=>q.uitleg).join(' '),
-        delen:qs.slice(0,2).map(q=>({vraag:q.vraag,goed:q.goed,fout:q.fout}))} },
+        delen:qs.slice(0,2).map(q=>({vraag:q.vraag,goed:q.goed,fout:q.fout,fb:`Kijk het stukje rond seconde ${q.sec} nog een keer. ${q.uitleg}`}))} },
     fig:v=>v.fig });
 }
 
@@ -54844,7 +54845,7 @@ function toonFeedback(it,res){
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
   } else {
     const zf=res.zeker===true&&it.bron!=='spiegel'?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
-    fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(res.juist)}</b>.</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
+    fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(String(res.juist).replace(/[.!?]$/,''))}</b>.</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
       <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>${typeof filmNaFout==='function'?filmNaFout(it):''}`;
     const spiegel = it.bron!=='spiegel' && it.vorm!=='faded1';
     kn.innerHTML = spiegel?`<button class="knop" onclick="naarSpiegel()">Probeer een spiegelvraag →</button>`:`<button class="knop" onclick="naVraag()">Volgende →</button>`;

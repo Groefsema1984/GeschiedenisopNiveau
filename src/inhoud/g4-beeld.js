@@ -30,9 +30,9 @@ for(let n=1;n<=12;n++){
         open:b.soort==='persoon'?b.naam:null,alt:b.alt||[],uitleg,b} },
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
     tweeMaak:(r,v)=>{ const b=v.b; if(!b) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
-      const zelfde=BEELDEN.filter(x=>x.id!==b.id&&(b.soort==='persoon')===(x.soort==='persoon')).map(x=>Cap(x.wat));
+      const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`${Cap(x.wat)} leefde in tijdvak ${x.tv}, de tijd van ${tvKlein(TV(x.tv))}. Let op kleding, houding en wat er om de persoon heen staat.`:`${Cap(x.wat)} ziet er anders uit. Kijk nog eens goed naar wat je op de afbeelding ziet.`);
       return {intro:`<div class="figuur">${beeldFig(b)}</div>Bekijk de afbeelding en beantwoord twee vragen.`,uitleg:v.uitleg,
-        delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),fout:zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),fout:ander.map(x=>tvNaam(x.nr))}]} },
+        delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),...zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv)}]} },
     fig:v=>v.fig });
 }
 
@@ -49,6 +49,6 @@ for(let n=1;n<=12;n++){
     // combinatievraag: twee kijkvragen bij hetzelfde filmpje
     tweeMaak:(r,v)=>{ const qs=FILMV.filter(x=>x.f===v._f); if(qs.length<2) return null;
       return {intro:`<div class="figuur">${filmFig(v._f)}</div>Bekijk het filmpje en beantwoord twee vragen.`,uitleg:qs.slice(0,2).map(q=>q.uitleg).join(' '),
-        delen:qs.slice(0,2).map(q=>({vraag:q.vraag,goed:q.goed,fout:q.fout}))} },
+        delen:qs.slice(0,2).map(q=>({vraag:q.vraag,goed:q.goed,fout:q.fout,fb:`Kijk het stukje rond seconde ${q.sec} nog een keer. ${q.uitleg}`}))} },
     fig:v=>v.fig });
 }

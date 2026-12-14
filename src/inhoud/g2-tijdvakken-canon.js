@@ -50,10 +50,10 @@ function tijdvakLD(n,k){
       return {intro:`Vier zinnen over tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}). Eén zin hoort bij een heel ander tijdvak.`,stappen:z,fout:pos,
         vraag:'Bij welk tijdvak hoort die zin wel? Typ de naam of het nummer.',juist:w.naam,alt:tvAlt(w.nr),uitleg:`"${zin}" hoort bij tijdvak ${w.nr}, de tijd van ${tvKlein(w)} (${w.jaren}).`} },
     tweeMaak:r=>{ const alle=CANON.filter(c=>c.tv===k), eerder=alle.filter(c=>c.niv<=n), vs=eerder.length?eerder:alle; if(n<5||!vs.length) return null; const c=r.pick(vs);
-      const d1={vraag:'In welk tijdvak hoort dit canonvenster?',goed:tvNaam(k),fout:buren(k,tvTot(n)).map(x=>tvNaam(x.nr))};
+      const d1={vraag:'In welk tijdvak hoort dit canonvenster?',goed:tvNaam(k),...FB(buren(k,tvTot(n)),x=>tvNaam(x.nr),fbTv)};
       let d2;
-      if(n>=9&&c.ka&&KAN[c.ka]) d2={vraag:'Bij welk kenmerkend aspect past het?',goed:KAN[c.ka].ka,fout:KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.ka)};
-      else d2={vraag:'Welke zin past ook bij dit tijdvak?',goed:r.pick(t.kenmerken)+'.',fout:TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=2).map(x=>r.pick(x.kenmerken)+'.')};
+      if(n>=9&&c.ka&&KAN[c.ka]) d2={vraag:'Bij welk kenmerkend aspect past het?',goed:KAN[c.ka].ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa)};
+      else d2={vraag:'Welke zin past ook bij dit tijdvak?',goed:r.pick(t.kenmerken)+'.',...FB(TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=2),x=>r.pick(x.kenmerken)+'.',x=>`Dat past bij tijdvak ${x.nr}, de tijd van ${tvKlein(x)} (${x.jaren}).`)};
       return {intro:`<div class="leestekst bron"><b>${mid(c.naam)}</b>: ${c.kern}.</div>`,delen:[d1,d2],uitleg:`${c.naam} hoort bij tijdvak ${k}, de tijd van ${tvKlein(t)} (${t.jaren}).${d2.goed&&n>=9&&KAN[c.ka]?' Het past bij: '+KAN[c.ka].ka.charAt(0).toLowerCase()+KAN[c.ka].ka.slice(1)+'.':''}`} },
     koppel:(v,r)=>{ const ks=r.shuffle(TIJDVAKKEN.filter(x=>x.nr!==k&&x.nr<=Math.max(4,tvTot(n)))).slice(0,3).concat([t]); return {vraag:'Koppel elk tijdvak aan de goede jaren.',paren:r.shuffle(ks).map(x=>[`${x.nr}. ${x.naam}`,x.jaren])} }
   });
@@ -100,8 +100,8 @@ function vensterLD(c){
       return {intro:`Drie zinnen over <b>${mid(c.naam)}</b>. Eén zin klopt niet.`,stappen:z,fout:2,vraag:'Over welk canonvenster gaat die beschrijving wel? Typ de naam.',juist:o.naam,alt:naamAlt(o),uitleg:`"${Cap(o.kern)}" is ${o.naam}. ${c.naam} is: ${c.kern}.`} },
     tweeMaak:r=>{ if(c.niv<5) return null; const a=anderen();
       return {intro:`<div class="leestekst bron">${c.hints.slice(0,2).join(' ')}</div>`,delen:[
-        {vraag:'Welk canonvenster is dit?',goed:c.naam,fout:a.map(x=>x.naam)},
-        {vraag:'In welk tijdvak hoort het?',goed:tvNaam(c.tv),fout:buren(c.tv).map(x=>tvNaam(x.nr))}],
+        {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(a,x=>x.naam,fbVenster)},
+        {vraag:'In welk tijdvak hoort het?',goed:tvNaam(c.tv),...FB(buren(c.tv),x=>tvNaam(x.nr),fbTv)}],
         uitleg:`Het gaat over ${c.naam} (${c.jaar}), tijdvak ${c.tv}: de tijd van ${tvKlein(t)}.`} },
     koppel:(v,r)=>{ const ks=r.shuffle(anderen()).slice(0,3).concat([c]); return {vraag:'Koppel elk canonvenster aan de goede beschrijving.',paren:r.shuffle(ks).map(x=>[x.naam,Cap(x.kern)])} }
   });
@@ -133,8 +133,8 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
       return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} },
     tweeMaak:r=>{ const c=r.pick(vs), a=KAN[c.ka]; if(!a) return null;
       return {intro:`<div class="leestekst bron">${Cap(c.kern)}.</div>`,delen:[
-        {vraag:'Welk canonvenster is dit?',goed:c.naam,fout:CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2).map(x=>x.naam)},
-        {vraag:'Bij welk kenmerkend aspect past het?',goed:a.ka,fout:KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3).map(x=>x.ka)}],
+        {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster)},
+        {vraag:'Bij welk kenmerkend aspect past het?',goed:a.ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa)}],
         uitleg:`${c.naam} (${c.jaar}) past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`} },
     anders:()=>vs.map(c=>`<b>${mid(c.naam)}</b>: ${c.kern}.`).join(' ')
   });
