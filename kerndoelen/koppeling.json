@@ -1,11 +1,13 @@
 {
- "versie": "2026-12-12",
+ "versie": "2026-12-14",
  "vak": "geschiedenis",
  "status": "concept",
  "bron": [
-  "https://www.eerstekamer.nl/nonav/overig/20251121/kerndoelen_en_toelichting_mens_en_2/document"
+  "https://www.slo.nl/publish/pages/23186/kerndoelen-primair-onderwijs-slo-juli-2026.pdf",
+  "https://www.eerstekamer.nl/nonav/overig/20251121/kerndoelen_en_toelichting_mens_en_2/document",
+  "https://zoek.officielebekendmakingen.nl/stb-2026-138.pdf"
  ],
- "toelichting": "Conceptkerndoelen mens en maatschappij (SLO, 2025): po-kerndoel 27, onderbouw-vo-kerndoel 26. Niveau 1-6 = po, 7-12 = onderbouw vo (voor 10-12 dichtstbijzijnde). Nog niet wettelijk vastgesteld; nummers kunnen wijzigen. Geschiedenis heeft geen referentieniveaus.",
+ "toelichting": "Kerndoelen mens en maatschappij volgens de SLO-uitgave kerndoelen primair onderwijs (juli 2026): po-kerndoel 27A-C (domein Mens en tijd), onderbouw-vo-kerndoel 26. Wettelijke grondslag: Wet herziening wettelijke grondslagen kerndoelen (Stb. 2026, 138); de kerndoelen zelf volgen bij AMvB. Niveau 1-8 (groep 5-8) = po, 9-12 (klas 1-3) = onderbouw vo. Geschiedenis heeft geen referentieniveaus.",
  "codes": {
   "MM-PO-27A": "Mens en maatschappij po 27A: historische ontwikkelingen beschrijven (gebeurtenissen, personen, voorwerpen)",
   "MM-PO-27B": "Mens en maatschappij po 27B: redeneren met tijdsaanduidingen en bronnen (tijdlijn, tijdsduur, maker, perspectief)",
@@ -251,97 +253,97 @@
   },
   "T7.eeuw": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T7.jaren": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T7.orden": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T7.tijdvakjaar": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T7.periode": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T7.reken": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T7.leeftijd": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T7.vchr": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T8.eeuw": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T8.jaren": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T8.orden": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T8.tijdvakjaar": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T8.periode": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T8.reken": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T8.leeftijd": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "T8.vchr": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
@@ -635,79 +637,79 @@
   },
   "P7.tv9": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "P7.tv7": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "P7.tv8": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "P8.tv1": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "P8.tv2": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "P8.tv3": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "P8.tv4": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "P8.tv5": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "P8.tv6": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "P8.tv7": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "P8.tv8": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "P8.tv9": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "P8.tv10": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
@@ -1071,113 +1073,113 @@
   },
   "C.35": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.36": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.37": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.38": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.39": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.40": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.41": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.42": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.43": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.44": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.45": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.46": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.47": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.48": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.49": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "C.50": {
    "kd": [
-    "MM-VO-26A",
-    "MM-VO-26C"
+    "MM-PO-27A",
+    "MM-PO-27C"
    ],
    "ref": ""
   },
@@ -1414,79 +1416,79 @@
   },
   "B7.tv9": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "B7.tv7": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "B7.tv8": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "B8.tv10": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "B8.tv1": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "B8.tv2": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "B8.tv3": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "B8.tv4": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "B8.tv5": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "B8.tv6": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "B8.tv7": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "B8.tv8": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "B8.tv9": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
@@ -1762,61 +1764,61 @@
   },
   "R7.inhoud": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "R7.soort": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "R7.maker": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "R7.feit": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "R7.betrouwbaar": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "R8.inhoud": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "R8.soort": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "R8.maker": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "R8.feit": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "R8.betrouwbaar": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
@@ -2050,37 +2052,37 @@
   },
   "V7.oorzaak": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "V7.verandering": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "V7.heden": {
    "kd": [
-    "MM-VO-26C"
+    "MM-PO-27C"
    ],
    "ref": ""
   },
   "V8.oorzaak": {
    "kd": [
-    "MM-VO-26B"
+    "MM-PO-27B"
    ],
    "ref": ""
   },
   "V8.verandering": {
    "kd": [
-    "MM-VO-26A"
+    "MM-PO-27A"
    ],
    "ref": ""
   },
   "V8.heden": {
    "kd": [
-    "MM-VO-26C"
+    "MM-PO-27C"
    ],
    "ref": ""
   },
@@ -2153,6 +2155,198 @@
   "V12.heden": {
    "kd": [
     "MM-VO-26C"
+   ],
+   "ref": ""
+  },
+  "R1.beeld": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R2.beeld": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R3.beeld": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R4.beeld": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R5.beeld": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R6.beeld": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R7.beeld": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R8.beeld": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R9.beeld": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R10.beeld": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R11.beeld": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R12.beeld": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R5.beeldbron": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R6.beeldbron": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R7.beeldbron": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R8.beeldbron": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R9.beeldbron": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R10.beeldbron": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R11.beeldbron": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R12.beeldbron": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R1.film": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R2.film": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R3.film": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R4.film": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R5.film": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R6.film": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R7.film": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R8.film": {
+   "kd": [
+    "MM-PO-27B"
+   ],
+   "ref": ""
+  },
+  "R9.film": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R10.film": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R11.film": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "R12.film": {
+   "kd": [
+    "MM-VO-26B"
    ],
    "ref": ""
   }
