@@ -13,7 +13,7 @@ const GEDEELD={
   'adaptief.js':['GEWICHT','tweelingSleutels','geenTweeling','zonderTweelingen','MC_FACTOR','AUTO_SEC','heeftOpen','ldS','domKey','telMee','domB','subB','medaille','domStatus','aandachtspunten','werkDomBij','foutenbank','NOODREM_DAGEN','succesItem','fbOpen','fbDue','checkVastgelopen','checkNiveauOmlaag','badgesBijwerken'],
   'herhalen.js':['HERHAAL_DAGEN','DAG','onderhoudBij','onderhoudDue','herhaalNu','herhaalPlanning','dagStart','dagenTot','wanneerTekst','intervalLadder','herhaalInfo','planningKaart'],
   'motivatie.js':['OEFENDAG_SEC','dagSleutel','oefendag','oefendagen','opWeg','klaarVoorToets','groeiWeek','groeiTekst','weekKaart','onthoudBegin','ditKunJeNuHtml'],
-  'kwaliteit.js':['SJ','sjKey','sjGeblokkeerd','sjabloonFilter','haalSjablonen','leerlingSterk','itemEvent','itemExtra','UITGEZET','VRIJGEGEVEN','vraagCode','GEMELD_KEY','GEMELD','vraagUit','MELD','MELD_REDENEN','meldKnop','meldOpen','meldDicht','meldTekst','meldStuur']
+  'kwaliteit.js':['SJ','sjKey','sjGeblokkeerd','sjabloonFilter','haalSjablonen','leerlingSterk','itemEvent','itemExtra','UITGEZET','VRIJGEGEVEN','vraagCode','GEMELD_KEY','GEMELD','vraagUit','MELD','meldAnoniem','MELD_REDENEN','meldKnop','meldOpen','meldDicht','meldTekst','meldStuur']
 };
 // knipt een bestand in top-level stukken: van "function naam" of "const/let naam =" tot het volgende stuk
 function stukken(src){ const r={}; let naam=null, buf=[];
