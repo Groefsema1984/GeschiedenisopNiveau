@@ -33,7 +33,7 @@ R.uitgewerkt.push(
 {nr:23,titel:'Schilder Wim van Kessel krijgt een opdracht',periode:'1722',j:1722,g:'Schilderingen in het stadhuis',tv:7,
   kern:'hoe schilder Willem van Kessel in 1722 zalen in het stadhuis beschilderde',
   hints:['Hij schilderde verhalen uit de Aeneis.','Hij was in 1727 klaar.','Het oude stadhuis ging in de oorlog verloren.'],
-  les:{jong:'In 1722 vroeg het stadsbestuur een schilder om het stadhuis te versieren. Hij heette Wim van Kessel. Hij schilderde grote verhalen over oude helden op de muren. Hij werkte er vijf jaar aan. Het stadhuis is later in de oorlog verwoest.',
+  les:{jong:'In 1722 vroeg het stadsbestuur een schilder om het stadhuis te versieren. Hij heette Willem van Kessel. Hij schilderde grote verhalen over oude helden op de muren. Hij werkte er vijf jaar aan. Het stadhuis is later in de oorlog verwoest.',
        oud:'In 1722 kreeg schilder Willem van Kessel een opdracht. Hij moest zalen in het stadhuis aan de Vleesstraat beschilderen. Hij koos taferelen uit de Aeneis, een beroemd verhaal van de Romeinse dichter Vergilius. Verhalen uit de klassieke oudheid waren toen erg in de mode. Kunst was vooral iets voor de rijke burgers en de kerk. In 1727 was hij klaar en kreeg hij 360 gulden. Het oude stadhuis ging in de Tweede Wereldoorlog verloren. Een paar doeken zijn gered.'},
   vragen:['Wat schilderde Van Kessel?|Verhalen uit de Aeneis|Landschappen van de Betuwe|Portretten van koeien|Flipje',
           'Wie schreef de Aeneis?|Vergilius|Shakespeare|Annie M.G. Schmidt|Geert Teis',
