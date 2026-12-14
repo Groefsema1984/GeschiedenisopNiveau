@@ -50,7 +50,7 @@ R.uitgewerkt = [
   kern:'hoe opgravingen laten zien hoe mensen hier vroeger woonden en ijzer maakten',
   hints:['Bij Wehl maakten mensen ijzer.','Op het veemarktterrein vond men oude huizen.','Ze handelden met de Romeinen.'],
   les:{jong:'Lang geleden woonden er boeren bij Doetinchem. Ze maakten ijzer uit stenen uit de grond. Ze ruilden spullen met de Romeinen. Archeologen vonden ook sporen van oude huizen. Het langste huis was 26 meter.',
-       oud:'In de derde en vierde eeuw lag bij Wehl een nederzetting. Mensen haalden daar ijzer uit ijzerhoudende stenen. Ze handelden ook met de Romeinen. In 2008 en 2009 werd gegraven op het veemarktterrein in Doetinchem. Archeologen vonden sporen uit veel tijden. Zo was er een steentijdkamp, een schaapskooi uit de bronstijd en ijzertijdhuizen. Het langste huis was 26 meter lang. Bij Wijnbergen vond men een uitgeholde boomstam die waarschijnlijk als kookpot werd gebruikt.'},
+       oud:'In de derde en vierde eeuw lag bij Wehl een nederzetting. Mensen haalden daar ijzer uit ijzerhoudende stenen. Ze handelden ook met de Romeinen. In 2008 en 2009 werd gegraven op het veemarktterrein in Doetinchem. Archeologen vonden sporen uit veel tijden. Ze vonden een kamp uit de steentijd en een schaapskooi uit de bronstijd. Ook vonden ze huizen uit de ijzertijd. Het langste huis was 26 meter lang. Bij Wijnbergen vond men een uitgeholde boomstam die waarschijnlijk als kookpot werd gebruikt.'},
   vragen:['Wat maakten mensen bij Wehl?|IJzer|Glas|Chocolade|Papier',
           'Met wie handelden ze?|Met de Romeinen|Met de Vikingen uit Amerika|Met de Chinezen|Met niemand',
           'Hoe lang was het langste huis op het veemarktterrein?|26 meter|2 meter|260 meter|6 centimeter',

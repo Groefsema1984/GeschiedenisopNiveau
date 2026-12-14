@@ -226,7 +226,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1b3c56af5b';
+const BOUW = '90f24962fd';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -5937,7 +5937,7 @@ R.uitgewerkt = [
   kern:'hoe opgravingen laten zien hoe mensen hier vroeger woonden en ijzer maakten',
   hints:['Bij Wehl maakten mensen ijzer.','Op het veemarktterrein vond men oude huizen.','Ze handelden met de Romeinen.'],
   les:{jong:'Lang geleden woonden er boeren bij Doetinchem. Ze maakten ijzer uit stenen uit de grond. Ze ruilden spullen met de Romeinen. Archeologen vonden ook sporen van oude huizen. Het langste huis was 26 meter.',
-       oud:'In de derde en vierde eeuw lag bij Wehl een nederzetting. Mensen haalden daar ijzer uit ijzerhoudende stenen. Ze handelden ook met de Romeinen. In 2008 en 2009 werd gegraven op het veemarktterrein in Doetinchem. Archeologen vonden sporen uit veel tijden. Zo was er een steentijdkamp, een schaapskooi uit de bronstijd en ijzertijdhuizen. Het langste huis was 26 meter lang. Bij Wijnbergen vond men een uitgeholde boomstam die waarschijnlijk als kookpot werd gebruikt.'},
+       oud:'In de derde en vierde eeuw lag bij Wehl een nederzetting. Mensen haalden daar ijzer uit ijzerhoudende stenen. Ze handelden ook met de Romeinen. In 2008 en 2009 werd gegraven op het veemarktterrein in Doetinchem. Archeologen vonden sporen uit veel tijden. Ze vonden een kamp uit de steentijd en een schaapskooi uit de bronstijd. Ook vonden ze huizen uit de ijzertijd. Het langste huis was 26 meter lang. Bij Wijnbergen vond men een uitgeholde boomstam die waarschijnlijk als kookpot werd gebruikt.'},
   vragen:['Wat maakten mensen bij Wehl?|IJzer|Glas|Chocolade|Papier',
           'Met wie handelden ze?|Met de Romeinen|Met de Vikingen uit Amerika|Met de Chinezen|Met niemand',
           'Hoe lang was het langste huis op het veemarktterrein?|26 meter|2 meter|260 meter|6 centimeter',
@@ -25018,7 +25018,7 @@ R.uitgewerkt.push(
   kern:'hoe een plan uit 1608 voor een vaarweg met haven werd tegengehouden',
   hints:['Een trekschuit is een boot die door een paard wordt getrokken.','Er zou een grote haven bij Culemborg komen.','Holland was tegen het plan.'],
   les:{jong:'Vroeger trok een paard vaak de boot waarmee je reisde. Er was een plan voor zo\'n vaarweg langs Culemborg. Maar andere steden wilden dat niet. Het plan ging niet door.',
-       oud:'Rond 1608 was er een plan voor een vaarroute van Amsterdam naar ’s-Hertogenbosch. Die ging via rivieren en kanalen. De route zou langs Culemborg lopen, met een verbrede Bisschopsgraaf en een grote haven. Daar zou de stad veel aan verdienen. Maar Holland was tegen, omdat de schepen dan niet meer langs Dordrecht zouden varen. De graaf van Culemborg werd overgehaald om het plan tegen te houden. Zo kwam de trekschuit er nooit.'},
+       oud:'Rond 1608 was er een plan voor een vaarroute van Amsterdam naar Den Bosch. Die ging via rivieren en kanalen. De route zou langs Culemborg lopen, met een verbrede Bisschopsgraaf en een grote haven. Daar zou de stad veel aan verdienen. Maar Holland was tegen, omdat de schepen dan niet meer langs Dordrecht zouden varen. De graaf van Culemborg werd overgehaald om het plan tegen te houden. Zo kwam de trekschuit er nooit.'},
   vragen:['Wat is een trekschuit?|Een boot die door een paard wordt getrokken|Een snelle zeilboot|Een trein|Een vrachtwagen',
           'Wat zou er bij Culemborg komen?|Een grote haven|Een vliegveld|Een kasteel|Een berg',
           'Wie was tegen het plan?|Holland|Spanje|De Romeinen|Utrecht en Gelderland samen',

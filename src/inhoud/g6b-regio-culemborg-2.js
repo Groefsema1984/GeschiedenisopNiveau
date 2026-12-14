@@ -104,7 +104,7 @@ R.uitgewerkt.push(
   kern:'hoe een plan uit 1608 voor een vaarweg met haven werd tegengehouden',
   hints:['Een trekschuit is een boot die door een paard wordt getrokken.','Er zou een grote haven bij Culemborg komen.','Holland was tegen het plan.'],
   les:{jong:'Vroeger trok een paard vaak de boot waarmee je reisde. Er was een plan voor zo\'n vaarweg langs Culemborg. Maar andere steden wilden dat niet. Het plan ging niet door.',
-       oud:'Rond 1608 was er een plan voor een vaarroute van Amsterdam naar ’s-Hertogenbosch. Die ging via rivieren en kanalen. De route zou langs Culemborg lopen, met een verbrede Bisschopsgraaf en een grote haven. Daar zou de stad veel aan verdienen. Maar Holland was tegen, omdat de schepen dan niet meer langs Dordrecht zouden varen. De graaf van Culemborg werd overgehaald om het plan tegen te houden. Zo kwam de trekschuit er nooit.'},
+       oud:'Rond 1608 was er een plan voor een vaarroute van Amsterdam naar Den Bosch. Die ging via rivieren en kanalen. De route zou langs Culemborg lopen, met een verbrede Bisschopsgraaf en een grote haven. Daar zou de stad veel aan verdienen. Maar Holland was tegen, omdat de schepen dan niet meer langs Dordrecht zouden varen. De graaf van Culemborg werd overgehaald om het plan tegen te houden. Zo kwam de trekschuit er nooit.'},
   vragen:['Wat is een trekschuit?|Een boot die door een paard wordt getrokken|Een snelle zeilboot|Een trein|Een vrachtwagen',
           'Wat zou er bij Culemborg komen?|Een grote haven|Een vliegveld|Een kasteel|Een berg',
           'Wie was tegen het plan?|Holland|Spanje|De Romeinen|Utrecht en Gelderland samen',
