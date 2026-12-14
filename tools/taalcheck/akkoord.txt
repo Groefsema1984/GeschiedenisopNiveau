@@ -18,6 +18,7 @@ DEN | den | Van den vos Reynaerde is een verhaal uit de dertiende eeuw. De schri
 DER | der | Assen begon als een dorp rond het klooster Maria in Campis. Na 1602 kwamen de kloostergebouwen in handen van het bestuur van Drenthe. Na 1750 werd Assen het bes
 DER | der | Bij de tijd van pruiken en revoluties horen begrippen als abolitionisme, grondrechten, scheiding der machten. Ken je de betekenis, dan begrijp je de verhalen en
 DER | der | Dat is de betekenis van scheiding der machten.
+DER | der | Dat klopt niet. Scheiding der machten: het verdelen van de macht over wetgevende, uitvoerende en rechtsprekende organen.
 DER | der | De tuin der lusten
 DER | der | De tuin der lusten is van Jeroen Bosch.
 DER | der | Jeroen Bosch leefde van ongeveer 1450 tot 1516 in 's-Hertogenbosch. Zijn echte naam was Jheronimus van Aken. Hij noemde zich naar zijn stad. Bosch schilderde ee
@@ -4268,6 +4269,7 @@ MORFOLOGIK_RULE_NL_NL | koodief | Drie zinnen over het venster ‘Beernke de koo
 MORFOLOGIK_RULE_NL_NL | koodief | Waarom heette hij Beernke de koodief?
 MORFOLOGIK_RULE_NL_NL | koodief | ‘Beernke de koodief’
 MORFOLOGIK_RULE_NL_NL | koopman-koning | Ik liet zoveel kanalen graven dat ik de koopman-koning werd genoemd.
+MORFOLOGIK_RULE_NL_NL | koopman-koning | In 1815 werd Willem I koning van het Verenigd Koninkrijk der Nederlanden. België hoorde erbij. Hij liet kanalen, wegen en fabrieken aanleggen en heette daarom d
 MORFOLOGIK_RULE_NL_NL | koopman-koning | Willem I werd in 1815 de eerste koning van het Verenigd Koninkrijk der Nederlanden, met België erbij. Hij liet kanalen, wegen en fabrieken aanleggen en heette d
 MORFOLOGIK_RULE_NL_NL | krachtighuizen | Canon van Putten: Grafveld krachtighuizen
 MORFOLOGIK_RULE_NL_NL | krachtighuizen | Drie zinnen over het venster Grafveld krachtighuizen. Eén zin klopt niet.
@@ -4427,8 +4429,11 @@ MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" i
 MORFOLOGIK_RULE_NL_NL | olla | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Willem van Oranje wordt vermoord in Delft in 1584. Hoeveel jaar zit daartussen?
 MORFOLOGIK_RULE_NL_NL | olla | Een van de oudste zinnen in het Nederlands is Hebban olla vogala: alle vogels zijn al aan hun nest begonnen. Een monnik schreef hem rond 1100 op, waarschijnlijk
 MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala
+MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala (ca. 1100) gaat over iets anders. Dat is een van de oudste geschreven zinnen in het Nederlands.
 MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala (ca. 1100) gaat over iets anders: een van de oudste geschreven zinnen in het Nederlands.
+MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala hoort bij tijdvak 4. Dat is een van de oudste geschreven zinnen in het Nederlands.
 MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala hoort bij tijdvak 4: een van de oudste geschreven zinnen in het Nederlands.
+MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala is een oude zin, geen lied over Willem.
 MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala is een van de oudste Nederlandse zinnen, geen lied over Willem van Oranje.
 MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala? Typ de naam of het nummer van het tijdvak.
@@ -4674,8 +4679,11 @@ MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala"
 MORFOLOGIK_RULE_NL_NL | vogala | Een monnik schrijft de zin "Hebban olla vogala" in 1100. Willem van Oranje wordt vermoord in Delft in 1584. Hoeveel jaar zit daartussen?
 MORFOLOGIK_RULE_NL_NL | vogala | Een van de oudste zinnen in het Nederlands is Hebban olla vogala: alle vogels zijn al aan hun nest begonnen. Een monnik schreef hem rond 1100 op, waarschijnlijk
 MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala
+MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala (ca. 1100) gaat over iets anders. Dat is een van de oudste geschreven zinnen in het Nederlands.
 MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala (ca. 1100) gaat over iets anders: een van de oudste geschreven zinnen in het Nederlands.
+MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala hoort bij tijdvak 4. Dat is een van de oudste geschreven zinnen in het Nederlands.
 MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala hoort bij tijdvak 4: een van de oudste geschreven zinnen in het Nederlands.
+MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala is een oude zin, geen lied over Willem.
 MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala is een van de oudste Nederlandse zinnen, geen lied over Willem van Oranje.
 MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala? Typ de naam of het nummer van het tijdvak.
