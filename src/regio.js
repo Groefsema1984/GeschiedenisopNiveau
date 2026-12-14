@@ -170,8 +170,9 @@ function opstapVink(sleutel,i,aan){
   const af=Object.assign({},o.af||{}); af[sleutel]=l.size; opstapBewaar({vink:v,af});
 }
 function opstapVoorlezen(b){
-  const t=$('.regioles',b.closest('.kaart')); if(!t||!('speechSynthesis' in window)) return melding('Voorlezen werkt niet in deze browser.');
-  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t.textContent); u.lang='nl-NL'; u.rate=.9; speechSynthesis.speak(u) }catch(e){}
+  const t=$('.regioles',b.closest('.kaart')); if(!t) return;
+  if(AOEDE.bezig){ aoedeStop(); return }
+  aoedeLees([{taal:'nl',t:t.textContent}],{aoedeTempo:.95});   // alleen Aoede, nooit de computerstem
 }
 
 // ---------- de regio in het scherm van een tijdvak ----------
