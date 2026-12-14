@@ -147,7 +147,7 @@ R.uitgewerkt.push(
   kern:'de economie van Curaçao: eerst draaide alles om olie, later om toerisme',
   hints:['Eerst was olie de koning op Curaçao.','Later werd toerisme steeds belangrijker.','Willemstad staat op de werelderfgoedlijst.'],
   les:{jong:'Eerst werkten heel veel mensen op Curaçao bij de olie. Later waren er minder banen bij de olie. Toen kwamen er steeds meer toeristen. Ze komen voor de zon, het strand en de mooie stad Willemstad.',
-       oud:'In 1930 werkten 12.000 mensen bij Shell, terwijl Curaçao toen ongeveer 50.000 inwoners had. Door de olie groeide de bevolking snel. Tot eind jaren zestig was olie het belangrijkste. Daarna verdwenen veel banen. Vanaf de jaren zestig groeide het toerisme. Toeristen komen voor zon, stranden en duiken. Ook bezoeken ze de binnenstad van Willemstad, die werelderfgoed is. Nu meren er ook grote cruiseschepen aan.'},
+       oud:'In 1930 werkten 12.000 mensen bij Shell, terwijl Curaçao toen ongeveer 50.000 inwoners had. Door de olie groeide de bevolking snel. Tot eind jaren zestig was olie het belangrijkste. Daarna verdwenen veel banen. Vanaf de jaren zestig groeide het toerisme. Toeristen komen voor de zon, de stranden en het duiken. Ook bezoeken ze de binnenstad van Willemstad, die werelderfgoed is. Nu meren er ook grote cruiseschepen aan.'},
   vragen:['Hoeveel mensen werkten in 1930 bij Shell?|12.000|12|1 miljoen|120',
           'Wat werd na de olie steeds belangrijker?|Toerisme|Mijnbouw|Visserij|Kaas maken',
           'Waarvoor komen toeristen naar Curaçao?|Zon, strand en de historische stad|Sneeuw|Bergbeklimmen|Tulpenvelden',

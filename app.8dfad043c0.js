@@ -253,7 +253,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5e33f49483';
+const BOUW = '8dfad043c0';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -34649,7 +34649,7 @@ R.uitgewerkt.push(
   kern:'een eeuwenoude herberg die steen voor steen werd verplaatst om hem te redden',
   hints:['Ik ben een herberg uit de zestiende eeuw.','Bij de watersnood van 1953 stond het water binnen hoger dan een volwassene.','In 1960 werd ik steen voor steen op een nieuwe plek opgebouwd.'],
   les:{jong:'In den Rustwat is een heel oud huisje met een rieten dak. Vroeger was het een herberg waar reizigers konden uitrusten. Het stond vaak in het water. In 1953 kwam het water tot hoger dan een volwassene. Toen hebben mensen het huis steen voor steen verhuisd!',
-       oud:'In den Rustwat werd rond 1597 gebouwd als herberg aan de Honingerdijk. Het lag buiten de stad, aan de weg naar Dordrecht. Het gebouw had vaak last van water. In 1896 kocht de gemeente het. Na het ophogen van de dijken lag de herberg in een kuil. Bij de watersnood van 1953 stond er binnen ongeveer 1,65 meter water. Twee historische verenigingen voorkwamen dat de herberg werd gesloopt. In 1959 werd het afgebroken. In 1960 bouwde men het steen voor steen weer op bij arboretum Trompenburg. Nu zit er een restaurant in.'},
+       oud:'In den Rustwat werd rond 1597 gebouwd als herberg aan de Honingerdijk. Het lag buiten de stad, aan de weg naar Dordrecht. Het gebouw had vaak last van water. In 1896 kocht de gemeente het. Na het ophogen van de dijken lag de herberg in een kuil. Bij de watersnood van 1953 stond er binnen ongeveer 1,65 meter water. Twee historische verenigingen voorkwamen dat de herberg werd gesloopt. In 1959 werd het afgebroken. In 1960 bouwde men het gebouw steen voor steen weer op bij arboretum Trompenburg. Nu zit er een restaurant in.'},
   vragen:['Wat was In den Rustwat vroeger?|Een herberg|Een kasteel|Een fabriek|Een school',
           'Hoe hoog stond het water binnen in 1953?|Ongeveer 1,65 meter|Een paar centimeter|Tien meter|Er kwam geen water binnen',
           'Hoe werd de herberg gered?|Hij werd steen voor steen verplaatst|Hij werd op palen gezet|Hij kreeg een dak van glas|Hij werd naar Amsterdam gevaren',
@@ -40170,7 +40170,7 @@ R.uitgewerkt.push(
   kern:'de economie van Curaçao: eerst draaide alles om olie, later om toerisme',
   hints:['Eerst was olie de koning op Curaçao.','Later werd toerisme steeds belangrijker.','Willemstad staat op de werelderfgoedlijst.'],
   les:{jong:'Eerst werkten heel veel mensen op Curaçao bij de olie. Later waren er minder banen bij de olie. Toen kwamen er steeds meer toeristen. Ze komen voor de zon, het strand en de mooie stad Willemstad.',
-       oud:'In 1930 werkten 12.000 mensen bij Shell, terwijl Curaçao toen ongeveer 50.000 inwoners had. Door de olie groeide de bevolking snel. Tot eind jaren zestig was olie het belangrijkste. Daarna verdwenen veel banen. Vanaf de jaren zestig groeide het toerisme. Toeristen komen voor zon, stranden en duiken. Ook bezoeken ze de binnenstad van Willemstad, die werelderfgoed is. Nu meren er ook grote cruiseschepen aan.'},
+       oud:'In 1930 werkten 12.000 mensen bij Shell, terwijl Curaçao toen ongeveer 50.000 inwoners had. Door de olie groeide de bevolking snel. Tot eind jaren zestig was olie het belangrijkste. Daarna verdwenen veel banen. Vanaf de jaren zestig groeide het toerisme. Toeristen komen voor de zon, de stranden en het duiken. Ook bezoeken ze de binnenstad van Willemstad, die werelderfgoed is. Nu meren er ook grote cruiseschepen aan.'},
   vragen:['Hoeveel mensen werkten in 1930 bij Shell?|12.000|12|1 miljoen|120',
           'Wat werd na de olie steeds belangrijker?|Toerisme|Mijnbouw|Visserij|Kaas maken',
           'Waarvoor komen toeristen naar Curaçao?|Zon, strand en de historische stad|Sneeuw|Bergbeklimmen|Tulpenvelden',
@@ -52874,7 +52874,7 @@ R.uitgewerkt.push(
   kern:'hoe de scheepswerf van de familie Huisman uitgroeide tot een wereldberoemde bouwer van zeiljachten',
   hints:['De familie Huisman bouwt al sinds 1884 schepen.','Wolter Huisman nam in 1959 de werf over.','Nu bouwt de werf grote jachten in Vollenhove.'],
   les:{jong:'In de Kop van Overijssel bouwen mensen al heel lang boten. Eerst kleine platte bootjes. De familie Huisman begon een scheepswerf. Wolter Huisman werd op zijn dertiende al timmerman op de werf. Later werd hij de baas. Nu worden er grote zeiljachten gebouwd voor mensen over de hele wereld.',
-       oud:'In de Kop van Overijssel bouwde men al eeuwen platte boten, zoals de punter. De familie Huisman bouwt sinds 1884 schepen bij Wanneperveen. In 1930 gingen ze over op plezierjachten, eerst van hout, later van staal en aluminium. Wolter Huisman werd in 1931 geboren en begon op zijn dertiende op de werf. In 1959 nam hij het bedrijf van zijn vader over. In 1971 verhuisde de werf naar Vollenhove, voor meer ruimte en dieper water. Conny van Rietschoten won twee keer een zeilrace rond de wereld met een Huisman-jacht. Bij het honderdjarig bestaan kreeg de werf het predicaat koninklijk.'},
+       oud:'In de Kop van Overijssel bouwde men al eeuwen platte boten, zoals de punter. De familie Huisman bouwt sinds 1884 schepen bij Wanneperveen. In 1930 gingen ze over op plezierjachten, eerst van hout, later van staal en aluminium. Wolter Huisman werd in 1931 geboren en begon op zijn dertiende op de werf. In 1959 nam hij het bedrijf van zijn vader over. In 1971 verhuisde de werf naar Vollenhove, voor meer ruimte en dieper water. Conny van Rietschoten won twee keer een zeilrace rond de wereld. Zijn jacht kwam van Huisman. Bij het honderdjarig bestaan kreeg de werf het predicaat koninklijk.'},
   vragen:['Sinds wanneer bouwt de familie Huisman schepen?|Sinds 1884|Sinds 1959|Sinds 2004|Sinds 1600',
           'Hoe oud was Wolter Huisman toen hij op de werf begon?|Dertien|Dertig|Vijf|Zestig',
           'Waarom verhuisde de werf naar Vollenhove?|Er was meer ruimte en dieper water nodig|Er was een brand|De familie wilde naar zee kijken|Het was goedkoper eten',
