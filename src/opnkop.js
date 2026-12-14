@@ -3,7 +3,7 @@
 // Roep opnMenuVul() aan bij elke render (bijvoorbeeld in ui.js naast het vullen van #menu).
 const OPN_SITE = 'https://op-niveau.nl/';
 function opnMenuHtml() {
-  return '<a href="' + OPN_SITE + '#apps">De apps</a>'
+  return '<a href="' + OPN_SITE + '#vakken">De vakken</a>'
     + '<a href="' + OPN_SITE + '#zo-werkt-het" onclick="return opnZoWerktHet()">Zo werkt het</a>'
     + '<a href="' + OPN_SITE + 'prijzen.html">Prijzen</a>'
     + '<a href="' + OPN_SITE + 'scholen.html">Voor scholen</a>';
