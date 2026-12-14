@@ -7,6 +7,8 @@
 const BEELD_NIET_SAMEN = {'monnik-schrijft':['book-of-kells'],'book-of-kells':['monnik-schrijft']};
 const beeldMagSamen = (b,x) => !(BEELD_NIET_SAMEN[b.id]||[]).includes(x.id);
 const BEELD_SOORT = {persoon:'Wie zie je op deze afbeelding?', plek:'Wat zie je op deze afbeelding?', voorwerp:'Wat zie je op deze afbeelding?', gebeurtenis:'Wat zie je op deze afbeelding?'};
+// een naam typen bij een portret alleen bij personen uit de canon (die heeft de leerling geleerd), anders alleen meerkeuze
+const typNaam = b => b.soort==='persoon'&&!!b.naam&&CANON.some(c=>c.naam.toLowerCase().includes(b.naam.toLowerCase())||(c.alt||[]).includes(b.naam.toLowerCase()));
 const beeldFig = b => `<img class="beeldvraag" src="beeld/${b.id}.jpg" width="${b.w}" height="${b.h}" alt="Afbeelding bij de vraag" loading="lazy" decoding="async">`;
 const beeldBron = b => `<span class="zacht klein">Afbeelding: ${b.maker?b.maker+', ':''}${b.bron} (${b.licentie}).</span>`;
 const beeldTot = n => Math.max(tvTot(n),3);   // groep 5 kent vanaf het begin ook Romeinen, monniken en ridders
@@ -29,8 +31,8 @@ for(let n=1;n<=12;n++){
       const fout=(b.soort==='persoon'?soortgenoten:soortgenoten.concat(anders)).map(x=>x.wat);
       const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`Die hoort bij tijdvak ${x.tv}.${x.tv!==b.tv?` Wat je ziet, hoort bij tijdvak ${b.tv}.`:''} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit.${x.tv!==b.tv?` Het hoort bij tijdvak ${x.tv}.`:''} Kijk nog eens goed naar de afbeelding.`]));
       return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),fbs,
-        openVraag:b.soort==='persoon'?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
-        open:b.soort==='persoon'?b.naam:null,alt:b.alt||[],uitleg,b} },
+        openVraag:typNaam(b)?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
+        open:typNaam(b)?b.naam:null,alt:b.alt||[],uitleg,b} },
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
     tweeMaak:(r,v)=>{ const b=v.b; if(!b) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
       const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`Die hoort bij tijdvak ${x.tv}: de tijd van ${tvKlein(TV(x.tv))}. Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit. Kijk nog eens goed naar de afbeelding.`);
