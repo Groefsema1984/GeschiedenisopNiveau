@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '752a107b0c';
+const BOUW = '7b46cf3983';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -1391,7 +1391,11 @@ const KA = [
 ];
 const KAN = Object.fromEntries(KA.map(k=>[k.nr,k]));
 // de canon-ka's die niet in de SLO-onderbouwlijst staan, worden aan het dichtstbijzijnde aspect gekoppeld
-CANON.forEach(c=>{ if(!KAN[c.ka]){ const k=KA.filter(x=>x.tv===c.tv); c.ka=k.length?k[0].nr:null } if(c.ka&&KAN[c.ka].tv!==c.tv){ const k=KA.filter(x=>x.tv===c.tv); if(k.length) c.ka=k.find(x=>x.nr>=c.ka)?k.find(x=>x.nr>=c.ka).nr:k[k.length-1].nr } });
+// Vensters waarvan het kenmerkend aspect niet in de onderbouwlijst staat of in een ander tijdvak valt: vast gekozen, of geen
+// (dan geen KA-vragen bij dat venster). Zo komt er nooit een verkeerde koppeling zoals "Indonesië = Duitse bezetting".
+const KA_VAST = {23:29, 27:null, 32:31, 35:null, 36:null, 39:null, 48:null};
+CANON.forEach(c=>{ if(c.nr in KA_VAST){ c.ka=KA_VAST[c.nr]; c.kaVast=true } });
+CANON.forEach(c=>{ if(c.kaVast) return; if(!KAN[c.ka]){ const k=KA.filter(x=>x.tv===c.tv); c.ka=k.length?k[0].nr:null } if(c.ka&&KAN[c.ka].tv!==c.tv){ const k=KA.filter(x=>x.tv===c.tv); if(k.length) c.ka=k.find(x=>x.nr>=c.ka)?k.find(x=>x.nr>=c.ka).nr:k[k.length-1].nr } });
 
 // ===== Hulpfuncties voor de vragenbank en het domein Tijd (eeuwen, ordenen, rekenen met tijd, perioden) =====
 // Eeuwen: het jaar 1450 ligt in de 15e eeuw. Jaren die op 00 eindigen laten we weg: methodes rekenen 1600 de ene
@@ -54687,7 +54691,7 @@ account(){
    <p class="zacht" style="margin-bottom:2px">Leerling-ID</p><div class="code">${esc(S.id||'–')}</div>
    <p class="zacht" style="margin-bottom:2px">Herstelcode</p><div class="code">${esc(S.code||'–')}</div>`}
    <p>${syncLabel()}</p>${syncStatus==='fout'&&syncFout?`<p class="klein zacht">Reden: ${esc(syncFout)}</p>`:''}
-   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetRegelkaart(!S.regelkaart)">${S.regelkaart?'Regelkaart uitzetten':'Regelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop zacht" onclick="document.body.classList.toggle('th-nacht');S.th=document.body.classList.contains('th-nacht')?'nacht':'';bewaar(false)">Donker thema</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${steunKaart()}${installLink()}</div>`;
+   <div class="voet" style="justify-content:flex-start"><button class="knop zacht" onclick="sync().then(()=>{ go('account'); if(syncStatus==='fout') melding('Opslaan lukte niet: '+esc(syncFout),9000) })">Nu opslaan</button><button class="knop zacht" onclick="zetRustig(!S.rustig)">${S.rustig?'Rustige modus uitzetten':'Rustige modus aanzetten'}</button><button class="knop zacht" onclick="zetRegelkaart(!S.regelkaart)">${S.regelkaart?'Regelkaart uitzetten':'Regelkaart als hulpmiddel'}</button><button class="knop zacht" onclick="go('instapIntro')">Instaptoets opnieuw</button><button class="knop rand" onclick="uitloggen()">Uitloggen</button></div></div>${steunKaart()}${installLink()}</div>`;
 },
 quiz(){ return quizHtml() },
 uitslag(p){ return p.html },
@@ -54896,7 +54900,6 @@ function start(){
     if(S&&S.opnTest&&!metTest){ OPN_TEST=false; try{ sessionStorage.removeItem('opn-test') }catch(e){} S=null; return go(location.hash==='#inloggen'?'inloggen':'welkom') }   // Uitleg: de voorpagina
     if(S&&S.opnTest&&metTest&&!S.niv){ S=null; try{ localStorage.removeItem(KEY); localStorage.removeItem(KEY+'-reserve') }catch(e){} }   // opnieuw: weer groep of klas kiezen
   }catch(e){}
-  if(S&&S.th==='nacht') document.body.classList.add('th-nacht');
   hulpstandToepassen();
   if(location.hash==='#docent') return go('docentLogin');
   if(gezinOpstart()) return;
@@ -54964,6 +54967,8 @@ function gezinKoekjeWeg(){ try{ document.cookie='opn-koppel=;max-age=0;path=/;Sa
 // opstart met een koppelcode (uit de link of het cookie): al gekoppeld → negeren; anders koppelen (op de iPad in Safari eerst naar het beginscherm)
 function gezinOpstart(){
   if(!(GEZIN_KOPPEL||GEZIN_SLEUTEL)||!GEZIN.url) return false;
+  // schooldemo: ?opnieuw=1 bij een proefleerling van een democode begint het vak weer leeg (echte leerlingen blijven ongemoeid)
+  if(S&&S.gezin&&S.id&&S.demoAcc&&new URLSearchParams(location.search).get('opnieuw')==='1'){ try{ localStorage.removeItem(KEY); localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){} S=nieuweStaat() }
   if(S&&S.gezin&&S.id&&!gezinIsOntkoppeld()){ gezinKoekjeWeg(); if(opnNaKoppelen()) return true; try{ if(location.search) history.replaceState(null,'',location.pathname) }catch(e){} return false }
   go('gezinKoppel');
   if(!gezinEerstBeginscherm()) setTimeout(()=>{ if(scherm==='gezinKoppel'&&$('#gzCode')) gezinStart() },60);
@@ -54994,7 +54999,7 @@ async function gezinStart(){
   const btn=$('#gzStart'); btn.disabled=true; btn.textContent='Bezig…';
   try{ const url=gezinUrl(), j=await api('koppel',sl?{id:sl.i,token:sl.t}:{code},url);
     S=j.staat?Object.assign(nieuweStaat(),migreer(j.staat)):nieuweStaat();
-    Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
+    Object.assign(S,{id:j.id,code:j.code,naam:j.naam,klas:j.klas,srv:url,gezin:true,demoAcc:!!j.demo||/^demo\b/i.test(j.naam||''),toegang:j.toegang?{ok:!!j.toegang.ok,tot:j.toegang.tot||0}:null});
     try{ localStorage.removeItem(SYNC_KEY); localStorage.removeItem(OUTBOX) }catch(e){}
     if(j.steun) steunVanServer(j.steun);
     bewaar(false); hulpstandToepassen(); gezinKoekjeWeg(); try{ history.replaceState(null,'',location.pathname) }catch(e){}
