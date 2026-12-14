@@ -204,7 +204,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'c5ee6cea55';
+const BOUW = '20f32fe173';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -1683,10 +1683,11 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
   const vs=CANON.filter(c=>c.tv===k); if(!vs.length) return;
   MC({id:`C${n}.tv${k}`,niv:n,dom:'C',sub:'tv'+k,tv:k,naam:`Canon verdiept: tijdvak ${k}`,
     uitleg:`De vensters uit tijdvak ${k} zijn voorbeelden van de kenmerkende aspecten van de tijd van ${tvKlein(TV(k))}. Met een venster kun je een kenmerkend aspect uitleggen.`,
+    // kern: een kenmerkend aspect komt maar één keer per ronde terug (ook niet andersom gevraagd)
     maak:r=>{ const c=r.pick(vs), a=KAN[c.ka], s=r.pick(['ka','ka','venster','extra','hints']);
       const kaFout=FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa), vFout=FB(CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.naam,x=>`${x.naam} hoort bij tijdvak ${x.tv}: ${x.kern}.`);
-      if(s==='ka'&&a) return {vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,...kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
-      if(s==='venster'&&a) return {vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
+      if(s==='ka'&&a) return {kern:'ka '+a.nr,vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,...kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)} (tijdvak ${k}).`};
+      if(s==='venster'&&a) return {kern:'ka '+a.nr,vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld: ${c.kern}.`};
       if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster),uitleg:`Het gaat over ${c.naam}: ${c.kern}.`};
       const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)}: ${c.kern} (${c.jaar}).`}); },
     volgMaak:r=>{ const s=tijdlijnReeks(r,r.pick(vs),CANON,3); if(!s) return null;
@@ -1730,7 +1731,7 @@ function begripLD(n,k,lv){
   const anderen=()=>eigen.concat(begr(k===1?2:k-1,lv),begr(k===10?9:k+1,lv));
   return MC({id:`B${n}.tv${k}`,niv:n,dom:'B',sub:'tv'+k,tv:k,naam:`Begrippen bij tijdvak ${k}: ${TV(k).naam}`,open:true,
     uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen als ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je de betekenis, dan begrijp je de verhalen en de toetsvragen beter.`,
-    maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
+    maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={kern:'begrip '+x.b,open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
       // om en om: van uitleg naar begrip, of van begrip naar uitleg (typen vraagt altijd het begrip)
       if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),...FB(anderen().filter(y=>y.b!==x.b),y=>Cap(y.u),y=>`Dat is de betekenis van ${y.b}.`)},basis);
       return Object.assign({vraag:vraagB,goed:x.b,...FB(anderen().filter(y=>y.b!==x.b),y=>y.b,y=>`${Cap(y.b)} betekent iets anders: ${y.u}.`)},basis) },
@@ -2139,6 +2140,7 @@ const FILMS = [
  {tv:7,bestand:"gs7-pruiken-revoluties.mp4",duur:68,vragen:["Wat vonden de denkers van de verlichting?|Dat je je eigen verstand moest gebruiken|Dat de koning altijd gelijk had|Dat iedereen een pruik moest dragen|Dat boeken verboden moesten worden|8|Verlichting: zelf nadenken, niet zomaar alles aannemen.", "In welk jaar begon de Franse Revolutie?|1789|1602|1874|1940|23|1602 is de VOC, 1874 het Kinderwetje, 1940 de Tweede Wereldoorlog."]},
  {tv:8,bestand:"gs7-fabrieken.mp4",duur:63,vragen:["Wat regelde het Kinderwetje van Van Houten in 1874?|Kinderen onder de 12 mochten niet in fabrieken werken|Alle kinderen moesten naar school|Kinderen mochten alleen 's ochtends werken|Kinderen kregen meer loon|18|De leerplicht kwam later, in 1901; het Kinderwetje ging over fabriekswerk.", "Wat kwam er naast grote fabrieken door de stoommachine?|Treinen|Auto's|Vliegtuigen|Computers|11|Stoom dreef ook de eerste treinen aan; auto's en vliegtuigen kwamen later."]},
  {tv:9,bestand:"gs8-tweede-wereldoorlog.mp4",duur:68,vragen:["In welk jaar viel Duitsland Nederland binnen?|1940|1945|1914|1939|6|1945 is de bevrijding; 1914 de Eerste Wereldoorlog; 1939 begon de oorlog elders in Europa.", "Wat schreef Anne Frank in haar schuilplaats?|Een dagboek|Een krant|Een wet|Een liedboek|18|Haar dagboek wordt nu over de hele wereld gelezen."]},
+ {tv:10,bestand:"gs8-televisie-computer.mp4",duur:67,vragen:["Wat kwam er na 1950 in veel huizen?|Televisie, wasmachine en auto|Stoommachine, kanon en zeilschip|Harnas, zwaard en schild|Hunebed, bijl en pot|9|Na 1950 werden mensen rijker: televisie, wasmachine en auto kwamen in veel gezinnen.", "Wat bouwde Nederland na de watersnood van 1953?|De Deltawerken|De Afsluitdijk|De limes|De Beemster|18|Na de watersnood van 1953 kwamen de Deltawerken: dijken en dammen tegen het water uit zee.", "Wat veranderde het leven aan het eind van de twintigste eeuw?|De computer en het internet|De stoommachine en de trein|De boekdrukkunst|Het schrift|30|Computer en internet horen bij de tijd van televisie en computer, het laatste tijdvak."]},
 ];
 
 // ===== Kijken naar plaatjes (domein Bronnen, sub 'beeld') =====
