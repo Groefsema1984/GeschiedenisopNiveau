@@ -104,9 +104,9 @@ function opnKnop(scherm, reclame) {
     if (al && opnNaKoppelen()) return;   // al gekoppeld: meteen terug
     if (!al && typeof go === 'function') { setTimeout(() => go('gezinKoppel'), 0); return; }
   }
-  if (OPN_APP) {
+  if (OPN_SCHIL) {
     // de voorpagina en het koopscherm van een vak (met prijzen en aanmelden) horen niet in de winkel-app: terug naar alle vakken
-    if (reclame === undefined ? (scherm === 'voorpagina' || scherm === 'kopen') : reclame) { location.replace(OPN_START); return; }
+    if (reclame === undefined ? (scherm === 'voorpagina' || scherm === 'kopen') : reclame) { location.replace(opnStartUrl()); return; }
     // winkelregels: geen links naar prijzen, het ouderportaal of aanmelden, ook niet in het menu of de voettekst
     document.querySelectorAll('a[href]').forEach(l => { if (/prijzen|account\.html|aanmelden|kopen/.test(l.getAttribute('href') || '')) l.style.display = 'none'; });
   }
@@ -158,6 +158,33 @@ globalThis.OPN_GROEP = (() => { try {
   const q = new URLSearchParams(location.search).get('groep'), n = +(q || sessionStorage.getItem('opn-groep') || 0);
   if (n >= 3 && n <= 14) { if (q) sessionStorage.setItem('opn-groep', String(n)); return n; }
 } catch (e) { } return 0; })();
+
+// In de app (winkel-app of het startscherm van op-niveau.nl/app) leidt niets naar buiten: geen andere sites, geen prijzen,
+// aanmelden, sociale media of winkels. Alleen links binnen dit scherm, bestanden die de app zelf maakt (blob:/data:)
+// en de knop terug naar alle vakken mogen. Ook wat later op het scherm komt, wordt meteen nagekeken.
+(function opnLinkWacht() {
+  if (typeof OPN_SCHIL === 'undefined' || !OPN_SCHIL || typeof document === 'undefined') return;
+  const magLink = h => {
+    if (!h || /^(#|javascript:|blob:|data:)/i.test(h)) return true;
+    let u; try { u = new URL(h, location.href); } catch (e) { return false; }
+    if (u.origin === location.origin && u.pathname === location.pathname) return true;
+    try { const s = new URL(opnStartUrl(), location.href); return u.origin === s.origin && u.pathname === s.pathname; } catch (e) { return false; }
+  };
+  const ruim = () => document.querySelectorAll('a[href]').forEach(a => {
+    if (a.id !== 'opnAlle' && a.style.display !== 'none' && !magLink(a.getAttribute('href'))) a.style.display = 'none';
+  });
+  const begin = () => {
+    const st = document.createElement('style'); st.textContent = '.voettekst{display:none!important}';
+    (document.head || document.documentElement).appendChild(st);
+    ruim(); if (document.body) new MutationObserver(ruim).observe(document.body, { childList: true, subtree: true });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', begin); else begin();
+  document.addEventListener('click', e => {
+    const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (a && a.id !== 'opnAlle' && !magLink(a.getAttribute('href'))) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+  const open = window.open; window.open = function (u) { return magLink(String(u || '')) ? open.apply(window, arguments) : null; };
+})();
 
 // ===== Kop voor bezoekers van een vaksite: hetzelfde menu als op op-niveau.nl (gedeeld bestand, in elk vak gelijk) =====
 // Nodig in shell.html: <nav class="opmenu" id="opmenu" aria-label="Hoofdmenu"></nav> in .topnav .rij1, na de logoknop.
@@ -226,7 +253,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5c0205df85';
+const BOUW = '4033d4257f';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
