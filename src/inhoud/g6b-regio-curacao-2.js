@@ -18,7 +18,7 @@ R.uitgewerkt.push(
        ['cd','Waarom wilden mensen een plantage hebben als die weinig opbracht?'],['de','Wie had het voordeel van de plantages en wie het nadeel?'],['e','Hoe zie je het plantagesysteem nu nog terug op Curaçao?']],
   klas:{voor:'Wat groeit er goed in een droog land?',na:'Maak een plattegrond van een plantage.'}},
  {nr:14,titel:'De afschaffing van de slavernij',periode:'1 juli 1863',j:1863,g:'De slavernij wordt afgeschaft',tv:8,
-  kern:'het einde van de slavernij op 1 juli 1863: een derde van de bevolking kwam vrij',
+  kern:'het einde van de slavernij op 1 juli 1863, voor een derde van de bevolking',
   hints:['Ik ben een belangrijke datum: 1 juli 1863.','Op mij werden duizenden mensen vrij.','De eigenaren kregen geld, de vrijgemaakten niet.'],
   les:{jong:'Op 1 juli 1863 werd de slavernij afgeschaft. Ongeveer een op de drie mensen op Curaçao werd vrij. Maar ze kregen geen geld en geen land. De eigenaren kregen wel geld. Daarom bleef het leven voor veel mensen zwaar.',
        oud:'Op 1 juli 1863 schafte koning Willem III de slavernij af. Op Curaçao werd ongeveer een derde van de bevolking vrij. De eigenaren kregen 200 gulden per persoon, de vrijgemaakten kregen niets. De goede grond was van de plantage-eigenaren. Daarom moesten veel vrijgemaakten voor hen blijven werken. Anderen vonden werk in de haven of later bij de fosfaatwinning. Op 1 juli wordt de afschaffing herdacht en gevierd.'},
