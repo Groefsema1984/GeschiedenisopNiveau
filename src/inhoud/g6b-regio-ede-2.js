@@ -48,7 +48,7 @@ R.uitgewerkt.push(
   kern:'hoe Helene Kröller-Müller veel werk van Van Gogh verzamelde en in 1938 haar museum opende',
   hints:['Ze kocht vanaf 1907 werk van Van Gogh.','Ze had een adviseur die Bremmer heette.','Het museum opende in 1938.'],
   les:{jong:'Helene Kröller-Müller hield heel veel van kunst. Ze kocht schilderijen van Vincent van Gogh. Ze had er heel veel. In 1938 opende ze een museum in de bossen van de Veluwe. Daar kun je de schilderijen nog steeds zien.',
-       oud:'Helene Kröller-Müller (1869-1939) volgde lessen over kunst bij H.P. Bremmer, die haar ook hielp bij het kopen. Vanaf 1907 kocht ze werk van Vincent van Gogh: 91 schilderijen en 173 tekeningen. Ze wilde haar verzameling met iedereen delen. In 1935 schonk ze haar collectie aan de Staat. Op 13 juli 1938 opende het Kröller-Müller Museum in Park De Hoge Veluwe. Het is nu een van de bekendste musea van Nederland.'},
+       oud:'Helene Kröller-Müller (1869-1939) volgde kunstlessen bij H.P. Bremmer. Hij hielp haar ook bij het kopen. Vanaf 1907 kocht ze werk van Vincent van Gogh: 91 schilderijen en 173 tekeningen. Ze wilde haar verzameling met iedereen delen. In 1935 schonk ze haar collectie aan de Staat. Op 13 juli 1938 opende het Kröller-Müller Museum in Park De Hoge Veluwe. Het is nu een van de bekendste musea van Nederland.'},
   vragen:['Van welke schilder kocht Helene veel werk?|Vincent van Gogh|Rembrandt|Piet Mondriaan|Johannes Vermeer',
           'Hoeveel schilderijen van Van Gogh kocht ze?|91|9|910|1',
           'Wanneer opende het museum?|In 1938|In 1907|In 1845|In 2000',

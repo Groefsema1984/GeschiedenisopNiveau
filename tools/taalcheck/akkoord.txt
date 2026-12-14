@@ -2917,6 +2917,7 @@ MORFOLOGIK_RULE_NL_NL | Nijkerkers | Aan het einde van de oorlog lag Nijkerk dag
 MORFOLOGIK_RULE_NL_NL | Nijkerkers | Aan het einde van de oorlog lag Nijkerk dagenlang onder vuur. Het Canadese leger wilde de Duitsers verdrijven. De inwoners bleven in hun huizen. Op 20 april 194
 MORFOLOGIK_RULE_NL_NL | Nijkerkers | Hoe vluchtten rijke Nijkerkers?
 MORFOLOGIK_RULE_NL_NL | Nijkerkers | In 1867 verscheen het eerste nummer van de Nijkerksche Courant, eerst gedrukt door I.J. Malga en later door drukkerij Callenbach. De krant kwam eerst elke week 
+MORFOLOGIK_RULE_NL_NL | Nijkerkers | In 1867 verscheen het eerste nummer van de Nijkerksche Courant. Eerst drukte I.J. Malga de krant, later drukkerij Callenbach. De krant kwam eerst elke week uit,
 MORFOLOGIK_RULE_NL_NL | Nijkerkers | In het Rampjaar 1672 werd de Republiek aangevallen door Frankrijk, Engeland, Münster en Keulen. Nijkerk had last van Franse troepen. De Waterlinie hield ze tege
 MORFOLOGIK_RULE_NL_NL | Nijkerkers | In het Rampjaar 1672 werd de Republiek aangevallen door Frankrijk, Engeland, Münster en Keulen. Nijkerk had vooral last van de Franse troepen, die naar Amsterda
 MORFOLOGIK_RULE_NL_NL | Nijkerkers | Joodse Nijkerkers (1650).
@@ -2929,6 +2930,7 @@ MORFOLOGIK_RULE_NL_NL | Nijkerksche | Canon van Nijkerk: De Nijkerksche Courant
 MORFOLOGIK_RULE_NL_NL | Nijkerksche | De Nijkerksche Courant
 MORFOLOGIK_RULE_NL_NL | Nijkerksche | Drie zinnen over het venster De Nijkerksche Courant. Eén zin klopt niet.
 MORFOLOGIK_RULE_NL_NL | Nijkerksche | In 1867 verscheen het eerste nummer van de Nijkerksche Courant, eerst gedrukt door I.J. Malga en later door drukkerij Callenbach. De krant kwam eerst elke week 
+MORFOLOGIK_RULE_NL_NL | Nijkerksche | In 1867 verscheen het eerste nummer van de Nijkerksche Courant. Eerst drukte I.J. Malga de krant, later drukkerij Callenbach. De krant kwam eerst elke week uit,
 MORFOLOGIK_RULE_NL_NL | Nolderveld | Lange tijd liepen er schapen op de heide. Hun mest werd met heideplaggen gemengd om de akkers vruchtbaar te houden. Aan het eind van de negentiende eeuw kwam ku
 MORFOLOGIK_RULE_NL_NL | Nolderveld | Lange tijd liepen er schapen op de heide. Hun mest werd met heideplaggen gemengd om de akkers vruchtbaar te houden. Rond 1890 kwam kunstmest. Toen waren de scha
 MORFOLOGIK_RULE_NL_NL | Nole | Rond 1345 bouwde Kampen een raadhuis in gotische stijl. Na een brand in 1543 kreeg het een nieuwe versiering. In de Schepenzaal staat een stenen schouw van beel
