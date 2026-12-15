@@ -146,7 +146,7 @@ R.uitgewerkt.push(
   kern:'hoe Nijkerk ruim honderd jaar een eigen krant had',
   hints:['In 1867 kwam de eerste krant.','Hij verscheen eerst één keer per week.','In 1985 stopte de krant.'],
   les:{jong:'In 1867 kreeg Nijkerk een eigen krant: de Nijkerksche Courant. Daarin stond het nieuws uit de stad. Eerst kwam de krant één keer per week, later twee keer. Meer dan honderd jaar lazen mensen de krant. In 1985 stopte hij. Je kunt oude kranten nog lezen in het archief.',
-       oud:'In 1867 verscheen het eerste nummer van de Nijkerksche Courant, eerst gedrukt door I.J. Malga en later door drukkerij Callenbach. De krant kwam eerst elke week uit, later twee keer per week. Ruim een eeuw lang lazen Nijkerkers er het plaatselijke nieuws in. Door concurrentie van andere kranten stopte de Nijkerksche Courant in 1985. Veel nummers zijn nog in te zien in het gemeentearchief.'},
+       oud:'In 1867 verscheen het eerste nummer van de Nijkerksche Courant. Eerst drukte I.J. Malga de krant, later drukkerij Callenbach. De krant kwam eerst elke week uit, later twee keer per week. Ruim een eeuw lang lazen Nijkerkers er het plaatselijke nieuws in. Door concurrentie van andere kranten stopte de Nijkerksche Courant in 1985. Veel nummers zijn nog in te zien in het gemeentearchief.'},
   vragen:['Wanneer verscheen de eerste Nijkerksche Courant?|In 1867|In 1313|In 1985|In 2000',
           'Wat stond er vooral in de krant?|Nieuws uit Nijkerk|Alleen recepten|Alleen sport uit Amerika|Alleen weerberichten',
           'Waarom stopte de krant?|Door concurrentie|Door een stadsbrand|Door de watersnood|Omdat er geen nieuws meer was',

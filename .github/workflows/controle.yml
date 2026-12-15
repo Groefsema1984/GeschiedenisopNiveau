@@ -29,6 +29,8 @@ jobs:
         run: node tools/vormmeting.js
       - name: Goed antwoord niet steeds het langste (lengtecheck)
         run: node tools/lengtecheck.js
+      - name: Leesnorm (geen te lange zinnen, basis en regio)
+        run: node tools/leesnorm.js
       - name: Verboden woorden (nooit "hangen")
         run: node tools/verbodencheck.js
       - name: Kerndoelen (elk leerdoel gekoppeld, po/vo juist)
