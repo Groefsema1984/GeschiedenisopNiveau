@@ -2,6 +2,14 @@
 
 Kwaliteit staat op één. Elke vraag, elk antwoord, elke uitleg en elke knop moet kloppen: inhoudelijk, didactisch en in correct Nederlands (bij Engels: correct Brits Engels). Dit document geldt voor elke Op Niveau-app, nu en in de toekomst. Een nieuwe app krijgt deze map en dit bestand vanaf de eerste versie.
 
+## 0. Kwaliteitspoort voor nieuw materiaal (vaste regel Sander, 15-12-2026)
+
+De normen voor nieuw werk staan op één plek voor alle Op Niveau-apps: [`onderwijskwaliteit/KWALITEITSNORMEN-NIEUW.md`](/mnt/project-files/onderwijskwaliteit/KWALITEITSNORMEN-NIEUW.md). Je vindt het bestand in de gedeelde projectmap.
+
+- Nieuw werk gaat pas live na een groene keuring door de kwaliteitsthread (thread 16). Daarna volgt pas de kaart voor Sander.
+- De kwaliteitsmonitor meet elke maandag om 05:05.
+- In Geschiedenis bewaakt `node tools/leesnorm.js` de leesnorm in de automatische controle. Groep 5-6 krijgt max 12 woorden per zin, groep 7-8 max 15 en klas 1-3 max 20. De check kijkt naar vragen, uitleg vooraf, waarom-uitleg en regioteksten.
+
 ## 1. Automatische taalcheck (bij elke wijziging)
 
 `node tools/taalcheck/taalcheck.mjs` haalt alle zichtbare teksten uit de app: vragen, antwoordopties, feedback, uitleg, knoppen en pagina's. Het controleert die teksten met **LanguageTool** op spelling en grammatica. Voor de spelling gebruikt LanguageTool de OpenTaal-woordenlijst, dezelfde basis als het Groene Boekje.
