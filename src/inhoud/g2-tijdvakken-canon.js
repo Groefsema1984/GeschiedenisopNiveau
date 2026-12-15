@@ -32,13 +32,13 @@ function tijdlijnReeks(r,eigen,pool,aantal){ const s=[eigen];
   for(const x of r.shuffle(pool)){ if(s.length>aantal) break; if(s.every(y=>y.nr!==x.nr&&Math.abs(y.j-x.j)>=25)) s.push(x) }
   return s.length>aantal ? s.sort((a,b)=>a.j-b.j) : null }
 // "Wie of wat ben ik?": aanwijzingen één voor één (minder hints = meer sterren)
-const hintBlok = h => `<div class="hintblok"><ol class="hintlijst">${h.map((x,i)=>`<li${i?' hidden':''}>${x}</li>`).join('')}</ol>${h.length>1?`<button type="button" class="knop zacht klein" onclick="volgendeHint(this)">Nog een hint (1 van ${h.length})</button>`:''}</div>`;
+const hintBlok = h => `<div class="hintblok"><ol class="hintlijst">${h.map((x,i)=>`<li${i?' hidden':''}>${x}</li>`).join('')}</ol>${h.length>1?`<button type="button" class="knop zacht klein nietlezen" onclick="volgendeHint(this)">Nog een hint (1 van ${h.length})</button>`:''}</div>`;
 
 // ---------- Tijdvakken ----------
 function tijdvakLD(n,k){
   const t=TV(k), vo=n>=9;
   return MC({id:`P${n}.tv${k}`,niv:n,dom:'P',sub:'tv'+k,tv:k,naam:`Tijdvak ${k}: ${t.naam}${vo?' · kenmerkende aspecten':''}`,open:true,
-    uitleg:`Tijdvak ${k} is de tijd van ${tvKlein(t)} (${t.jaren}). Kenmerkend: ${t.kenmerken.slice(0,3).map(x=>/^(Grieken|Romeinen|Karel|Nederland|Duitsland|Europa|Amerika|Willem|Luther)\b/.test(x)?x:x.charAt(0).toLowerCase()+x.slice(1)).join('; ')}.`,
+    uitleg:`Tijdvak ${k} is de tijd van ${tvKlein(t)} (${t.jaren}). Wat past bij deze tijd? ${t.kenmerken.slice(0,3).join('. ')}.`,
     maak:r=>{
       const vormen=['kenmerk','jaren','naam','venster'].concat(vo?['ka','ka','kavb','kauitleg']:[]);
       let soort=r.pick(vormen); const vs=CANON.filter(c=>c.tv===k); if(soort==='venster'&&!vs.length) soort='kenmerk';
@@ -80,7 +80,7 @@ for(let n=1;n<=12;n++){
   ks.forEach(k=>tijdvakLD(n,k));
   // Niveau 1: nog maar één tijdvak; daarom ook het grote overzicht (tien tijdvakken met hun pictogram)
   if(n<=2) MC({id:`P${n}.overzicht`,niv:n,dom:'P',sub:'tv'+FOCUS[n][0],tv:FOCUS[n][0],naam:'De tien tijdvakken op een rij',
-    uitleg:'De geschiedenis is verdeeld in tien tijdvakken. Elk tijdvak heeft een naam die vertelt wie er toen belangrijk waren, zoals jagers en boeren of monniken en ridders.',
+    uitleg:'De geschiedenis is verdeeld in tien tijdvakken. Elk tijdvak heeft een naam. Die vertelt wie er toen belangrijk waren. Denk aan jagers en boeren, of monniken en ridders.',
     maak:r=>{ const t=r.pick(TIJDVAKKEN); return r.ja() ? {vraag:`Welk nummer heeft het tijdvak <b>${t.naam}</b>?`,goed:`Tijdvak ${t.nr}`,...FB(buren(t.nr),x=>`Tijdvak ${x.nr}`,x=>`Tijdvak ${x.nr} is ${x.naam} (${x.jaren}).`),uitleg:`${t.naam} is tijdvak ${t.nr} (${t.jaren}).`}
       : {vraag:`Wat is de naam van tijdvak ${t.nr}?`,goed:t.naam,...FB(buren(t.nr),x=>x.naam,x=>`${x.naam} is tijdvak ${x.nr}.`),uitleg:`Tijdvak ${t.nr} is de tijd van ${tvKlein(t)} (${t.jaren}).`} },
     volgMaak:r=>{ const s=r.shuffle(TIJDVAKKEN).slice(0,4).sort((a,b)=>a.nr-b.nr);
@@ -110,10 +110,10 @@ function vensterLD(c){
       const z=[`${c.naam} hoort bij tijdvak ${c.tv} (${tvKlein(t)}).`,`${Cap(c.g)} (${jTekst(c.j)}).`,`${c.naam}: ${c.kern}.`];
       if(r.ja()){ const ver=zonderOverlap(TIJDVAKKEN.filter(x=>Math.abs(x.nr-c.tv)>=2),c); const w=r.pick(ver);
         z[0]=`${c.naam} hoort bij tijdvak ${w.nr} (${tvKlein(w)}).`;
-        return {intro:`Drie zinnen over <b>${inZin(c)}</b>. Eén zin klopt niet.`,stappen:z,fout:0,vraag:'Bij welk tijdvak hoort het wel? Typ de naam of het nummer.',juist:t.naam,alt:tvAltC(c),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}. Dat is de tijd van ${tvKlein(t)}.`} }
+        return {intro:`Drie zinnen over <b>${inZin(c)}</b>.`,stappen:z,fout:0,vraag:'Bij welk tijdvak hoort het wel? Typ de naam of het nummer.',juist:t.naam,alt:tvAltC(c),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}. Dat is de tijd van ${tvKlein(t)}.`} }
       const o=r.pick(anderen().filter(x=>x.soort===c.soort).concat(anderen()).slice(0,8)); if(!o) return null;
       z[2]=`${c.naam}: ${o.kern}.`;
-      return {intro:`Drie zinnen over <b>${inZin(c)}</b>. Eén zin klopt niet.`,stappen:z,fout:2,vraag:'Over welk canonvenster gaat die beschrijving wel? Typ de naam.',juist:o.naam,alt:naamAlt(o),uitleg:`"${Cap(o.kern)}" is ${o.naam}. ${c.naam}: ${c.kern}.`} },
+      return {intro:`Drie zinnen over <b>${inZin(c)}</b>.`,stappen:z,fout:2,vraag:'Over welk canonvenster gaat die beschrijving wel? Typ de naam.',juist:o.naam,alt:naamAlt(o),uitleg:`"${Cap(o.kern)}" is ${o.naam}. ${c.naam}: ${c.kern}.`} },
     tweeMaak:r=>{ if(c.niv<5) return null; const a=anderen();
       return {intro:`<div class="leestekst bron">${c.hints.slice(0,2).join(' ')}</div>`,delen:[
         {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(a,x=>x.naam,fbVenster)},
@@ -124,7 +124,7 @@ function vensterLD(c){
 }
 CANON.forEach(vensterLD);
 // Niveau 1 heeft maar twee vensters: daar ook een leerdoel over wat de canon is
-MC({id:'C1.canon',niv:1,dom:'C',sub:'tv1',tv:1,naam:'Wat is de Canon van Nederland?',uitleg:'De Canon van Nederland is een lijst van vijftig vensters: personen, gebeurtenissen en voorwerpen die samen het verhaal van Nederland vertellen. Elk venster hoort bij een tijdvak.',
+MC({id:'C1.canon',niv:1,dom:'C',sub:'tv1',tv:1,naam:'Wat is de Canon van Nederland?',uitleg:'De Canon van Nederland is een lijst van vijftig vensters. Het zijn personen, gebeurtenissen en voorwerpen. Samen vertellen ze het verhaal van Nederland. Elk venster hoort bij een tijdvak.',
   maak:r=>lijstMC(r.pick(['Wat is de Canon van Nederland?|Een lijst van vijftig onderwerpen uit onze geschiedenis|Een groot kanon dat schoot in de Gouden Eeuw§Een kanon is een wapen. De canon is een lijst met vijftig onderwerpen.|Een boek met alle koningen van Nederland§In de canon staan ook gewone mensen, gebeurtenissen en voorwerpen.|Een museum in Amsterdam vol oude spullen§De canon is geen gebouw, maar een lijst met vijftig vensters.|uitleg:De canon heeft vijftig vensters, van Trijntje tot het Oranjegevoel.',
     'Hoeveel vensters heeft de Canon van Nederland?|50|10§Tien is het aantal tijdvakken, niet het aantal vensters.|12§De canon heeft veel meer vensters: vijftig.|100§Zoveel zijn het er niet: de canon heeft vijftig vensters.|uitleg:De canon heeft vijftig vensters.',
     'Wat is het oudste venster van de canon?|Trijntje|De hunebedden§De hunebedden zijn jonger. De eerste boeren bouwden ze, na de tijd van Trijntje.|Karel de Grote§Karel de Grote leefde rond 800, veel later.|De Romeinse limes§De limes is van de Romeinen, rond het begin van onze jaartelling.|uitleg:Trijntje leefde rond 5500 v.Chr. en is het oudste venster.',
@@ -175,7 +175,7 @@ const BEGRIPPEN = {
     vo:['abolitionisme|de beweging die de slavernij wilde afschaffen','grondrechten|rechten die voor iedereen gelden, zoals vrijheid van meningsuiting','scheiding der machten|het verdelen van de macht over wetgevende, uitvoerende en rechtsprekende organen','ancien régime|de oude orde voor de Franse Revolutie, met een vorst, adel en geestelijkheid','verlicht absolutisme|een vorst met alle macht die wel regeerde volgens de ideeën van de verlichting']},
  8:{po:['Keti Koti|het feest en de herdenking van het einde van de slavernij','industrialisatie|het ontstaan van fabrieken waar machines producten maken','stoommachine|een machine die werkt op stoom van verwarmd water','fabriek|een gebouw waar met machines veel producten tegelijk worden gemaakt','grondwet|de belangrijkste wet van een land, waar andere wetten zich aan moeten houden','kinderarbeid|werk dat kinderen moeten doen in plaats van naar school te gaan','kiesrecht|het recht om te stemmen bij verkiezingen','arbeider|iemand die voor loon werkt, bijvoorbeeld in een fabriek','vakbond|een vereniging van werknemers die opkomt voor betere lonen en werktijden','leerplicht|de regel dat kinderen naar school moeten; in Nederland sinds 1901'],
     vo:['sociale kwestie|de vraag hoe de slechte leef- en werkomstandigheden van arbeiders konden verbeteren','imperialisme|het streven van landen om gebieden in andere werelddelen te veroveren','emancipatie|het streven van een groep naar gelijke rechten','liberalisme|een stroming die vindt dat de overheid de vrijheid van mensen zo min mogelijk moet beperken','socialisme|een stroming die opkomt voor de arbeiders en gelijkheid wil','ministeriële verantwoordelijkheid|ministers zijn verantwoordelijk voor wat de regering doet, niet de koning']},
- 9:{po:['wereldoorlog|een oorlog waarin landen uit de hele wereld meevechten','neutraal|niet meedoen aan een oorlog en geen partij kiezen','bezetting|een land is door een vijandelijk leger ingenomen','verzet|mensen die in het geheim tegen de bezetter vechten','onderduiken|je verstoppen zodat de vijand je niet kan vinden','Holocaust|de moord op ongeveer zes miljoen Joden door de nazi\'s','Jodenster|een gele ster die Joden in de oorlog verplicht op hun kleding moesten dragen','Hongerwinter|de winter van 1944-1945 waarin in het westen van Nederland veel mensen honger leden','bevrijding|het einde van de bezetting; heel Nederland was op 5 mei 1945 vrij'],
+ 9:{po:['wereldoorlog|een oorlog waarin landen uit de hele wereld meevechten','neutraal|niet meedoen aan een oorlog en geen partij kiezen','bezetting|een land is door een vijandelijk leger ingenomen','verzet|mensen die in het geheim tegen de bezetter vechten','onderduiken|je verstoppen zodat de vijand je niet kan vinden','Holocaust|de moord op ongeveer zes miljoen Joden door de nazi\'s','Jodenster|een gele ster die Joden in de oorlog verplicht op hun kleding moesten dragen','Hongerwinter|de winter van 1944-1945 waarin in het westen van Nederland veel mensen honger leden','bevrijding|het einde van de bezetting; op 5 mei vieren we dat Nederland vrij is'],
     vo:['totalitarisme|een staat waarin één partij alle macht heeft en het hele leven van mensen controleert','nationaalsocialisme|de racistische ideologie van Hitler en de nazi\'s','propaganda|eenzijdige informatie om mensen te beïnvloeden','genocide|het opzettelijk vermoorden van een heel volk of een hele groep','crisis|een tijd waarin het economisch slecht gaat en veel mensen werkloos zijn','collaboratie|samenwerken met de vijand of de bezetter','dekolonisatie|het onafhankelijk worden van koloniën']},
  10:{po:['Deltawerken|dammen en stormvloedkeringen die Zeeland en Zuid-Holland beschermen tegen de zee','welvaart|de mate waarin mensen genoeg geld en spullen hebben','gastarbeider|iemand die uit een ander land kwam om hier tijdelijk te werken','Europese Unie|een samenwerking van Europese landen','onafhankelijk|een land bestuurt zichzelf en is geen kolonie meer','internet|een wereldwijd netwerk van computers','watersnoodramp|de overstroming van februari 1953 in Zeeland en Zuid-Holland','euro|de munt die Nederland sinds 2002 deelt met andere landen van de Europese Unie'],
     vo:['Koude Oorlog|de spanning tussen de Verenigde Staten en de Sovjet-Unie na 1945, zonder rechtstreekse oorlog','verzorgingsstaat|een staat die zorgt voor inkomen en zorg als je ziek, oud of werkloos bent','pluriforme samenleving|een samenleving met veel verschillende groepen, geloven en meningen','Europese integratie|het steeds nauwer samenwerken van Europese landen','IJzeren Gordijn|de grens die Europa na 1945 verdeelde in een oostelijk en een westelijk deel','ontzuiling|het verdwijnen van de scheiding van de samenleving in zuilen']}
@@ -188,7 +188,7 @@ function begripLD(n,k,lv){
   const eigen=begr(k,lv).concat(lv==='vo'?begr(k,'po'):[]);
   const anderen=()=>eigen.concat(begr(k===1?2:k-1,lv),begr(k===10?9:k+1,lv));
   return MC({id:`B${n}.tv${k}`,niv:n,dom:'B',sub:'tv'+k,tv:k,naam:`Begrippen bij tijdvak ${k}: ${TV(k).naam}`,open:true,
-    uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen als ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je de betekenis, dan begrijp je de verhalen en de toetsvragen beter.`,
+    uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen. Bijvoorbeeld: ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je ze, dan begrijp je de verhalen beter.`,
     maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={kern:'begrip '+x.b,open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
       // om en om: van uitleg naar begrip, of van begrip naar uitleg (typen vraagt altijd het begrip)
       if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),...FB(anderen().filter(y=>y.b!==x.b&&magSamen(x,y)),y=>Cap(y.u),y=>`Dat is de betekenis van ${y.b}.`)},basis);

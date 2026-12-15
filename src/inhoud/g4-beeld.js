@@ -45,21 +45,23 @@ for(let n=1;n<=12;n++){
 // Alleen plaatjes met 'gemaakt' (tijd = in de tijd zelf, later = later gemaakt) en 'wanneer'; sommige hebben ook een
 // eigen redeneervraag over maker en bedoeling ('redeneer', zelfde vorm als lijstMC). Foto's van gebouwen van nu doen niet mee.
 const BRONBEELD = BEELDEN.filter(b=>b.gemaakt&&b.wanneer);
+// in de vraag alleen het moment ('rond 1474'), niet de redenering erachter ('lang na de kruistochten'): die moet het kind zelf maken
+const wnr = b => String(b.wanneer).split(',')[0];
 const BB_TIJD='In de tijd zelf: een primaire bron', BB_LATER='Later: een secundaire bron', BB_NOOIT='Dat kun je aan een plaatje nooit weten';
 for(let n=5;n<=12;n++){
   const pool=BRONBEELD.filter(b=>b.tv<=beeldTot(n)); if(pool.length<6) continue;
   MC({id:`R${n}.beeldbron`,niv:n,dom:'R',sub:'beeld',naam:'Een plaatje als bron: wie maakte het, wanneer en waarom?',beeld:true,
-    uitleg:'Ook een schilderij of foto is door iemand gemaakt, op een bepaald moment en met een bedoeling. Is het gemaakt in de tijd zelf, dan is het een primaire bron. Is het later gemaakt, dan heeft de maker het zich voorgesteld: een secundaire bron.',
+    uitleg:'Ook een schilderij of foto is door iemand gemaakt. Dat gebeurde op een bepaald moment, met een bedoeling. Is het gemaakt in de tijd zelf, dan is het een primaire bron. Is het later gemaakt, dan heeft de maker het zich voorgesteld: een secundaire bron.',
     maak:r=>{ const b=r.pick(pool.concat(pool.filter(x=>x.redeneer)));
       if(b.redeneer&&r.f()<.6){ const q=lijstMC(b.redeneer); return {fig:beeldFig(b),vraag:`<b>${Cap(b.wat)}</b>. ${q.vraag}`,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:`${b.uitleg} Gemaakt: ${b.wanneer}. ${beeldBron(b)}`,kern:'beeldbron '+b.id} }
       const tijd=b.gemaakt==='tijd';
-      return {fig:beeldFig(b),vraag:`<b>${Cap(b.wat)}</b>, gemaakt ${b.wanneer}. Is dit plaatje gemaakt in de tijd zelf, of later?`,goed:tijd?BB_TIJD:BB_LATER,fout:[tijd?BB_LATER:BB_TIJD,BB_NOOIT],
+      return {fig:beeldFig(b),vraag:`<b>${Cap(b.wat)}</b>, gemaakt ${wnr(b)}. Is dit plaatje gemaakt in de tijd zelf, of later?`,goed:tijd?BB_TIJD:BB_LATER,fout:[tijd?BB_LATER:BB_TIJD,BB_NOOIT],
         fbs:{[BB_LATER]:'Het plaatje is gemaakt toen het gebeurde of toen de persoon leefde. Dan is het een primaire bron.',[BB_TIJD]:'De maker leefde later en was er zelf niet bij. Dan is het een secundaire bron.',[BB_NOOIT]:'Dat kun je vaak wel weten. Kijk wanneer het plaatje gemaakt is en wanneer het gebeurde.'},
         uitleg:`${b.uitleg} Gemaakt: ${b.wanneer}. ${beeldBron(b)}`,kern:'beeldbron '+b.id} },
     // aantikken: welke plaatjes zijn later gemaakt? (minstens één van elke soort)
     tikMaak:r=>{ const l=r.shuffle(pool), g=l.filter(b=>b.gemaakt==='later'), t=l.filter(b=>b.gemaakt==='tijd'); if(!g.length||t.length<3) return null;
       const ng=Math.min(g.length,r.int(1,2)), z=r.shuffle(g.slice(0,ng).concat(t.slice(0,4-ng)));
-      return {vraag:'Tik de plaatjes aan die <b>later</b> gemaakt zijn, door iemand die er niet bij was.',woorden:z.map(b=>`${Cap(b.wat)}, gemaakt ${b.wanneer}`),goed:z.map((b,i)=>b.gemaakt==='later'?i:-1).filter(i=>i>=0),zinnen:true,
+      return {vraag:'Tik de plaatjes aan die <b>later</b> gemaakt zijn, door iemand die er niet bij was.',woorden:z.map(b=>`${Cap(b.wat)}, gemaakt ${wnr(b)}`),goed:z.map((b,i)=>b.gemaakt==='later'?i:-1).filter(i=>i>=0),zinnen:true,
         uitleg:'Later gemaakt: '+z.filter(b=>b.gemaakt==='later').map(b=>b.wat).join(', ')+'. De makers waren er zelf niet bij: het zijn secundaire bronnen.'} },
     fig:v=>v.fig });
 }
@@ -70,7 +72,7 @@ const FILMV = FILMS.flatMap(f=>f.vragen.map(x=>{ const d=x.split('|'); return {f
 for(let n=1;n<=12;n++){
   const pool=FILMV.filter(x=>x.f.tv<=tvTot(n)); if(!pool.length) continue;
   MC({id:`R${n}.film`,niv:n,dom:'R',sub:'film',naam:'Kijken en luisteren: een filmpje over het verleden',oefen:true,film:true,
-    uitleg:'Kijk eerst het hele filmpje. Lees dan de vraag en kijk zo nodig het stukje nog een keer.',
+    uitleg:'Kijk eerst het hele filmpje. Lees dan de vraag. Kijk zo nodig het stukje nog een keer.',
     maak:r=>{ const f=FILMS.filter(x=>x.tv<=tvTot(n)), foc=f.filter(x=>FOCUS[n].includes(x.tv)); const kies=r.pick(foc.length&&r.f()<.6?foc:f);
       const q=r.pick(FILMV.filter(x=>x.f===kies));
       return {fig:filmFig(kies),vraag:`Bekijk het filmpje. ${q.vraag}`,goed:q.goed,fout:q.fout,fb:`Kijk het stukje rond seconde ${q.sec} nog een keer en luister goed.`,uitleg:q.uitleg,_f:kies} },

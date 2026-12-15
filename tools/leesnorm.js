@@ -1,5 +1,5 @@
 // Geschiedenis op Niveau © 2026 Op Niveau. Leesnorm: geen te lange zinnen in vragen, uitleg, hints en regioteksten.
-// Basis: niveau 1-4 max 12 woorden per zin, 5-8 max 15, 9-12 max 20 (vraag, uitleg, waarom-uitleg, tekst).
+// Basis: niveau 1-4 max 12 woorden per zin, 5-8 max 15, 9-12 max 20 (uitleg vooraf, vraag, uitleg, waarom-uitleg, tekst).
 // Regio: kern max 15, les jong max 12, les oud max 15, hints max 15.
 // Een citaat tussen aanhalingstekens (bron, titel) telt als één woord.
 // Zinnen in tools/leesnorm-basis.txt mogen blijven (vaste namen, zoals officiële kenmerkende aspecten).
@@ -22,6 +22,7 @@ const te=new Map(); // zin -> waar
 const chk=(waar,t,n,los)=>{ for(const z of (los?[String(t||'').replace(/<[^>]+>/g,' ').trim()]:zinnen(t))){ if(wc(z)>n&&!te.has(z)) te.set(z,waar+' ('+wc(z)+'/'+n+')') } };
 let items=0;
 for(const ld of LDS){ if(ld.regio) continue; const n=ld.niv<=4?12:ld.niv<=8?15:20;
+  if(typeof ld.uitleg==='string') chk(ld.id+' uitleg vooraf',ld.uitleg,n);
   for(let i=0;i<40;i++){ let it; try{ it=maakItem(ld.id,{seed:11+i*7919,trede:3}) }catch(e){ continue } if(!it) continue; items++;
     const v=it.v||{}; chk(ld.id+' vraag',v.vraag||it.vraag,n); chk(ld.id+' uitleg',v.uitleg,n); chk(ld.id+' tekst',it.tekst,n);
     Object.values(v.fbs||{}).forEach(x=>chk(ld.id+' waarom',x,n)) } }
