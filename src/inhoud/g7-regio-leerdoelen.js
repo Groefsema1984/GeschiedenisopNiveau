@@ -29,7 +29,7 @@ function regioVensterLD(r,c){
       return {vraag:'Zet deze gebeurtenissen op de tijdlijn: de oudste bovenaan.',delen:s.map(x=>x.g+'.'),uitleg:s.map(x=>`${jaarTekst(x.j)}: ${x.g}`).join(' · ')} },
     sabMaak:rr=>{ if(c.j<=0) return null; const o=rr.pick(anderen().filter(x=>x.j>0&&Math.abs(x.j-c.j)>=50)); if(!o) return null;
       const goedZ=[`${c.titel}: ${c.kern}.`,`Je kunt het zien bij: ${c.plek.naam}.`], pos=rr.int(0,2), z=goedZ.slice(); z.splice(pos,0,`${c.g} in ${o.j}.`);
-      return {intro:`Drie zinnen over het venster <b>${esc(c.titel)}</b>. Eén zin klopt niet.`,stappen:z,fout:pos,vraag:'Welk jaartal moet het zijn? Typ het jaartal.',juist:String(c.j),alt:[],uitleg:`${c.g} in ${c.j}, niet in ${o.j}.`} },
+      return {intro:`Drie zinnen over het venster <b>${esc(c.titel)}</b>.`,stappen:z,fout:pos,vraag:'Welk jaartal moet het zijn? Typ het jaartal.',juist:String(c.j),alt:[],uitleg:`${c.g} in ${c.j}, niet in ${o.j}.`} },
     koppel:(v,rr)=>{ const ks=rr.shuffle(anderen()).slice(0,3).concat([c]); return {vraag:'Koppel elk venster aan de plek waar je het in het echt kunt zien.',paren:rr.shuffle(ks).map(x=>[x.titel,x.plek.naam])} }
   });
   const i=LDS.indexOf(ld); if(i>=0) LDS.splice(i,1);   // niet in LDS: telt niet mee voor domeinen en toetsen
