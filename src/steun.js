@@ -42,7 +42,7 @@ function voorleesTekst(){
   kloon.querySelectorAll('p,div,h2,h3,span').forEach(e=>e.append(' '));
   return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ')
 
-    .replace(/\s*→\s*/g,', ').replace(/…+|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').replace(/(\s*\.\s*){2,}/g,'. ').trim();
+    .replace(/\s*→\s*/g,', ').replace(/…+|\.{3,}|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').replace(/(\s*\.\s*){2,}/g,'. ').trim();
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
 const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&speechSynthesis.speaking);
