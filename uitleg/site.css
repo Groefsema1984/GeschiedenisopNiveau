@@ -328,3 +328,7 @@ tr.combi-blauw .status.ok{padding:.1rem .45rem;border-radius:6px}
 .on-sociaal:not(.on-sociaal-kop) a[title="TikTok"]{background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 .on-sociaal:not(.on-sociaal-kop) a[title="LinkedIn"]{background:#0A66C2}
 .on-sociaal:not(.on-sociaal-kop) a[title="YouTube"]{background:#FF0000}
+
+/* Film op de uitlegpagina net zo groot als de afbeeldingen, tekst eronder (Sander 15-12) */
+.verhaal figure.film{display:block}
+.verhaal figure.film video{width:100%;box-shadow:var(--on-schaduw)}
