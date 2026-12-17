@@ -64,7 +64,7 @@ function normTekst(s,ld={}){
 // checkronde 17-12: een open antwoord telt ook goed met of zonder lidwoord ervoor ("de Noordzee" = "Noordzee"),
 // zonder trema of accent ("hindoeisme") en met spatie in plaats van koppelteken ("wij zij denken"). Kennisvak: de inhoud telt, niet de spelling.
 // ld.streng: precies zo nakijken (bijvoorbeeld als het lidwoord zelf het antwoord is).
-const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/(?<=\p{L})-(?=\p{L})/gu,' ').replace(/\s+/g,' ').trim();
+const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/(?<=[\p{L}\p{N}])-(?=\p{L})/gu,' ').replace(/\s+/g,' ').trim();
 const zonderLidwoord = t => t.replace(/^(?:de|het|een|'t)\s+(?=\S)/,'');   // alleen van de invoer: "de Ruyter" mag niet als "Ruyter" goed tellen
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng), alle=[].concat(goed);
   // bij een gewoon zelfstandig naamwoord ("het huishouden", "het Franse leger") mag het lidwoord ook in het antwoord wegvallen,
@@ -314,9 +314,12 @@ function nakijk(){
 // woord van 1-3 letters (Willem II/III, vitamine A/D) en niet in de eerste letter. Lidwoorden en voorzetsels mogen wel een tikfout hebben.
 const FUNCTIEWOORD=/^(de|het|een|van|der|da|di|du|le|la|von|ten|ter|in|op|en|te|om|bij|met|voor|naar|aan|uit)$/;
 function tikfoutMag(a,b){ const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,'');   // trema's en accenten tellen niet als verschil
-  const wa=zacht(normTekst(a)).split(' '), wb=zacht(normTekst(b)).split(' '); if(wa.length!==wb.length) return false;
+  const wa=zacht(normTekst(a)).split(' '), wb=zacht(normTekst(b)).split(' ');
+  if(wa.join('')===wb.join('')) return true;   // alleen een spatie vergeten of te veel (schoonwater, vaste stof)
+  if(wa.length!==wb.length) return false;
   const d=wa.map((x,i)=>x!==wb[i]?i:-1).filter(i=>i>=0); if(d.length!==1) return false;
   const x=wa[d[0]], y=wb[d[0]];
+  if(wb.length>=2&&(x+'e'===y||y+'e'===x)) return true;   // buigings-e vergeten of erbij (vast stof, elektrisch energie); de hele invoer is geen ander antwoord, anders was hij al goed
   // lidwoord of voorzetsel mag een tikfout hebben, maar alleen naast andere woorden: "één" of "uit" als heel antwoord niet (even, ruit)
   if(FUNCTIEWOORD.test(y)&&wb.length>=2) return x.length<=4&&!/^(geen|niet|nooit)$/.test(x);   // "een" mag nooit "geen" worden
   if(y.length<4||x[0]!==y[0]) return false;
