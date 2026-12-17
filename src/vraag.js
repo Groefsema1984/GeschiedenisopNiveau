@@ -316,7 +316,7 @@ function nakijk(){
 const FUNCTIEWOORD=/^(de|het|een|van|der|da|di|du|le|la|von|ten|ter|in|op|en|te|om|bij|met|voor|naar|aan|uit)$/;
 // tikfout na een lidwoord (lidwoord plus een letter fout bij een antwoord zonder lidwoord): ook vergelijken zonder het lidwoord
 // van de invoer, als het goede antwoord zelf geen lidwoord heeft. Niet als een van de goede antwoorden een naam is (zoals tekstGelijk).
-const isNaam = g => /\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim());
+const isNaam = g => /(?:^|\s)\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim());
 function tikfoutGoed(g,a,alle){ const lijst=[].concat(alle||a), naam=lijst.some(isNaam);
   const ander=new Set(lijst.filter(x=>x!==a).flatMap(x=>soepelTekst(normTekst(x)).split(' ')));   // woorden uit de andere goede antwoorden
   if(bijnaGoed(g,a)&&tikfoutMag(g,a,naam,ander)) return true;
@@ -328,7 +328,7 @@ function tikfoutMag(a,b,naam,ander){ const zacht=t=>t.normalize('NFD').replace(/
   if(wa.length!==wb.length) return false;
   const d=wa.map((x,i)=>x!==wb[i]?i:-1).filter(i=>i>=0); if(d.length!==1) return false;
   const x=wa[d[0]], y=wb[d[0]];
-  if(!naam&&d[0]<wb.length-1&&!FUNCTIEWOORD.test(wb[d[0]+1])&&(x+'e'===y||y+'e'===x)) return true;   // buigings-e vergeten of erbij bij een bijvoeglijk naamwoord vóór een ander woord (vast stof, elektrisch energie); nooit bij het laatste woord (de zon/de zone)
+  if(d[0]<wb.length-1&&!FUNCTIEWOORD.test(wb[d[0]+1])&&(x+'e'===y||y+'e'===x)) return true;   // buigings-e vergeten of erbij bij een bijvoeglijk naamwoord vóór een ander woord (vast stof, elektrisch energie); nooit bij het laatste woord (de zon/de zone)
   // lidwoord of voorzetsel mag een tikfout hebben, maar alleen naast andere woorden: "één" of "uit" als heel antwoord niet (even, ruit)
   if(FUNCTIEWOORD.test(y)&&wb.length>=2) return x.length<=4&&!/^(geen|niet|nooit)$/.test(x);   // "een" mag nooit "geen" worden
   if(y.length<4||x[0]!==y[0]) return false;
@@ -339,7 +339,12 @@ function tikfoutMag(a,b,naam,ander){ const zacht=t=>t.normalize('NFD').replace(/
   // anders: geen ander woord uit de app (orkaan/orgaan) en, behalve bij namen, geen bestaand woord daarbuiten bij een
   // letter anders of twee omgedraaid (kurk/kruk, vlucht/vrucht, keizer/kiezer). Bij een letter erbij of eraf niet: dat zijn
   // vaak verbuigingen of zeldzame woorden (tiend, zede), en dan zou een gewone tikfout fout tellen.
-  return !VAKWOORDEN.has(x)&&(naam||x.length!==y.length||!ECHTWOORDEN.has(x)) }
+  // Bij een naam geen woordcontrole: "Karel de Grot" of "Willem de Eerst" is een tikfout in de naam, geen ander woord.
+  // Een meervoud op -en met één letter anders vlak voor de uitgang (staten/staren) is meestal een tikfout.
+  if(naam) return true;
+  let k=0; while(k<x.length&&x[k]===y[k]) k++;
+  const enUitgang=/en$/.test(x)&&/en$/.test(y)&&k===y.length-3;
+  return !VAKWOORDEN.has(x)&&(x.length!==y.length||enUitgang||!ECHTWOORDEN.has(x)) }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=soepelTekst(normTekst(a)); b=soepelTekst(normTekst(b));   // trema's tellen niet als tikfout
   if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
