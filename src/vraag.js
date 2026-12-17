@@ -76,21 +76,16 @@ function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng
     return sa===sb||sz===sb||(!naam&&(sa===soepelTekst(zonderLidwoord(b))||sz===soepelTekst(zonderLidwoord(b)))) }) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
-// checkronde 17-12: een vrije verbetering (~) telt alleen goed als hij echt iets verbetert: hij deelt een inhoudswoord
-// met de voorbeeldverbetering, of zet de bewering om (niet, geen, wel, nooit, soms, ander, verander...). "abc" telt dus niet.
-const VERBETER_RE=/^(niet|geen|wel|nooit|soms|vaak|meestal|altijd|ander|andere|anders|verander\p{L}*|verschil\p{L}*|meer|minder|ook|alleen)$/u;
-// keuring 16 (17-12): er moet een inhoudswoord (4+ letters of een getal) in staan uit de voorbeeldverbetering dat níet in de foute zin
-// staat; zijn er zulke woorden niet, dan moet de voorbeeldverbetering zelf erin staan. De foute zin met alleen "niet" erbij telt nooit.
-const STOP_VERBETER=new Set(['vanwege','omdat','doordat','zodat','wanneer','want','maar','door','voor','over','naar','met','zijn','haar','hun','iets','iemand','dat','die','dit','deze','wordt','worden','heeft','hebben']);   // dragen de verbetering niet
+// Vrije verbetering (~), keuring 16 ronde 5: alleen nakijken op de goede voorbeelden (juist + alt). Goed als een voorbeeld als
+// woordgroep in de invoer staat, de invoer niet méér ontkenningen (niet/geen/nooit) heeft dan dat voorbeeld ("niet vanwege de
+// veiligheid" is fout) en minder dan de helft van de woorden onbekend is (geen woordsalade als "abc verandert").
+const KORT_WOORD=/^(de|het|een|je|ik|we|wij|ze|zij|hij|is|in|op|en|of|te|om|bij|als|dat|die|dan|nu|er|al|zo|met|van|voor|naar|kan|kun|mag|wel|ook|wordt|worden|heeft|hebben|zijn|omdat|want|maar)$/u;
 function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const tw=w(getypt), fw=new Set(w(sb.fw)); if(!tw.length) return false;
-  // keuring 16 ronde 4: een ontkenning die niet in de voorbeeldverbetering staat, draait hem om ("verandert niet")
-  const vb=new Set([sb.juist].concat(sb.alt||[]).flatMap(w)); if(tw.some(x=>/^(niet|geen|nooit)$/.test(x)&&!vb.has(x))) return false;
-  const t=' '+tw.join(' ')+' '; if([sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v).join(' '); return k&&t.includes(' '+k+' ') })) return true;   // de voorbeeldverbetering staat erin
-  if(tw.filter(x=>!VERBETER_RE.test(x)).every(x=>fw.has(x))) return false;
-  const inhoud=x=>(x.length>=4||/^\d+$/.test(x))&&!VERBETER_RE.test(x)&&!STOP_VERBETER.has(x)&&!fw.has(x);
-  const sleutel=new Set([sb.juist].concat(sb.alt||[]).flatMap(w).filter(inhoud));
-  return tw.filter(x=>sleutel.has(x)).length>=(sleutel.size>=3?2:1) }   // bij 3+ sleutelwoorden er twee eisen
+  const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w(sb.fw)), t=' '+tw.join(' ')+' ';
+  const neg=a=>a.filter(x=>/^(niet|geen|nooit)$/.test(x)).length;
+  return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v); if(!k.length||!t.includes(' '+k.join(' ')+' ')||neg(tw)>neg(k)) return false;
+    const bekend=new Set(k), vreemd=tw.filter(x=>!bekend.has(x)&&!fw.has(x)&&!KORT_WOORD.test(x)&&!/^\d+$/.test(x)).length;
+    return vreemd*2<tw.length }) }
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
@@ -258,7 +253,7 @@ function nakijk(){
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       // namen en begrippen (geschiedenis): één tikfout mag, zolang het geen getal is; we laten wel de goede spelling zien
-      if(!goed&&(ld.tikfout||leesSteun())&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=5&&alle.some(a=>bijnaGoed(gegeven,a))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
+      if(!goed&&!fb&&(ld.tikfout||leesSteun())&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=6&&alle.some(a=>bijnaGoed(gegeven,a)&&tikfoutMag(gegeven,a))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': {
@@ -310,6 +305,12 @@ function nakijk(){
   }
   return {goed,gegeven,juist:zonderHtml(juist),fb,mis,spelling:!!Q.spelling,hints:Q.hints||0};
 }
+// keuring 16 (17-12): een tikfout telt niet goed als hij een ander bekend woord maakt. Daarom niet bij een verschil in de eerste
+// letter (holle/bolle, genotype/fenotype, tempel/stempel, abiotisch/biotisch) en niet in een kort woord van 1-3 letters
+// (Willem II/III, Karel IV/V, vitamine A/D). Een antwoord dat in de foutenlijst staat, telt sowieso niet (fb is dan al gezet).
+function tikfoutMag(a,b){ a=normTekst(a); b=normTekst(b); let i=0; while(i<a.length&&i<b.length&&a[i]===b[i]) i++;
+  if(i===0) return false; const woordBij=(t,k)=>{ const l=t.slice(0,k).split(' ').pop(), r=t.slice(k).split(' ')[0]; return (l+r).length };
+  return woordBij(a,i)>3&&woordBij(b,i)>3 }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
   let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)
