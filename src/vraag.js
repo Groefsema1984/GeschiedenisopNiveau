@@ -312,15 +312,17 @@ function nakijk(){
 // keuring 16 (17-12, ronde 6): een tikfout telt alleen goed in het woord waar het verschil zit, en niet als dat woord daardoor
 // een ander woord uit dit vak wordt (holle/bolle, orkaan/orgaan, licht/lucht, stoom/stroom: VAKWOORDEN). Niet in een kort
 // woord van 1-3 letters (Willem II/III, vitamine A/D) en niet in de eerste letter. Lidwoorden en voorzetsels mogen wel een tikfout hebben.
-const FUNCTIEWOORD=/^(de|het|een|van|der|den|da|di|du|le|la|von|ten|ter|in|op|en|te|om|bij|met|voor|naar|aan|uit)$/;
+const FUNCTIEWOORD=/^(de|het|een|van|der|da|di|du|le|la|von|ten|ter|in|op|en|te|om|bij|met|voor|naar|aan|uit)$/;
 function tikfoutMag(a,b){ const wa=normTekst(a).split(' '), wb=normTekst(b).split(' '); if(wa.length!==wb.length) return false;
   const d=wa.map((x,i)=>x!==wb[i]?i:-1).filter(i=>i>=0); if(d.length!==1) return false;
   const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,''), x=zacht(wa[d[0]]), y=zacht(wb[d[0]]);
-  if(FUNCTIEWOORD.test(y)) return x.length<=4;
+  if(x===y) return true;   // alleen een trema of accent anders (polytheisme)
+  if(FUNCTIEWOORD.test(y)) return x.length<=4&&!/^(geen|niet|nooit)$/.test(x);   // "een" mag nooit "geen" worden
   if(y.length<4||x[0]!==y[0]) return false;
   return !VAKWOORDEN.has(x) }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
-function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
+function bijnaGoed(a,b){ a=soepelTekst(normTekst(a)); b=soepelTekst(normTekst(b));   // trema's tellen niet als tikfout
+  if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
   let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)
     ||(a.length===b.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2)) }   // twee letters omgedraaid
 
