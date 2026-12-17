@@ -139,7 +139,7 @@ R.uitgewerkt.push(
           'Wat is een vooroordeel?|Een mening over een groep zonder dat je die echt kent|Een feit|Een gebouw|Een feest',
           'Welke molen aan het Spaarne werd in 2002 weer opgebouwd?|De Adriaan|De Hoop|De Onderneming|De Leeuw',
           'Wat kun je nog zien van de geschiedenis van Haarlem?|Gebouwen als de Grote Kerk en de Vleeshal|Niets meer|Alleen nieuwe huizen|Alleen een snelweg'],
-  open:['Hoe heet de molen aan het Spaarne die in 2002 weer werd opgebouwd?','De Adriaan','Adriaan','molen De Adriaan'],
+  open:['Hoe heet de molen aan het Spaarne die in 2002 weer werd opgebouwd?','De Adriaan','molen De Adriaan'],
   plek:{naam:'Molen De Adriaan',waar:'Spaarne, Haarlem',let:'Klim naar boven en kijk uit over de stad. Welke gebouwen uit de canon zie je?'},
   doe:[['ab','Teken jouw mooiste plek in Haarlem.'],['abc','Maak een wandelroute langs vijf plekken uit de canon.'],
        ['cd','Waarom hebben mensen vooroordelen over andere steden?'],['de','Wat maakt een stad mooi volgens jou?'],['e','Welk venster zou jij aan de Canon van Haarlem toevoegen? Leg uit waarom.']],
