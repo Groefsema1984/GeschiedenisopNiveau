@@ -253,7 +253,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '8bdf34aa9a';
+const BOUW = '72c309363a';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -604,16 +604,25 @@ function normTekst(s,ld={}){
 const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
 const zonderLidwoord = t => t.replace(/^(?:de|het|een|'t)\s+(?=\S)/,'');   // alleen van de invoer: "de Ruyter" mag niet als "Ruyter" goed tellen
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng);
-  return [].concat(goed).some(g=>{ const b=normTekst(g,ld); return a===b||(soepel&&!!a&&(soepelTekst(a)===soepelTekst(b)||soepelTekst(zonderLidwoord(a))===soepelTekst(b))) }) }
+  return [].concat(goed).some(g=>{ const b=normTekst(g,ld); if(a===b) return true; if(!soepel||!a) return false; const sa=soepelTekst(a), sz=soepelTekst(zonderLidwoord(a)), sb=soepelTekst(b);
+    // bij een gewoon zelfstandig naamwoord (er staat een woord met kleine letter na het lidwoord: "het huishouden", "het Franse leger";
+    // niet bij een naam als "de Ruyter" of "De Gelderlander") mag het lidwoord ook in het antwoord wegvallen
+    const gw=/^(?:de|het|een|'t)\s+(?:\S+\s+)*\p{Ll}/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim().replace(/^(\S+)/,m=>m.toLowerCase()));
+    return sa===sb||sz===sb||(gw&&(sa===soepelTekst(zonderLidwoord(b))||sz===soepelTekst(zonderLidwoord(b)))) }) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
 // checkronde 17-12: een vrije verbetering (~) telt alleen goed als hij echt iets verbetert: hij deelt een inhoudswoord
 // met de voorbeeldverbetering, of zet de bewering om (niet, geen, wel, nooit, soms, ander, verander...). "abc" telt dus niet.
 const VERBETER_RE=/^(niet|geen|wel|nooit|soms|vaak|meestal|altijd|ander|andere|anders|verander\p{L}*|verschil\p{L}*|meer|minder|ook|alleen)$/u;
-function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>=3||/^\d+$/.test(x));
-  const tw=w(getypt); if(!tw.length) return false; const voorbeeld=new Set([sb.juist].concat(sb.alt||[]).flatMap(w));
-  // keuring 16: een los omzetwoord ("meer", "niet") is te weinig; dan moet er nog een woord bij staan
-  return tw.some(x=>voorbeeld.has(x)&&!VERBETER_RE.test(x))||(tw.length>=2&&tw.some(x=>VERBETER_RE.test(x)||voorbeeld.has(x))) }
+// keuring 16 (17-12): er moet een inhoudswoord (4+ letters of een getal) in staan uit de voorbeeldverbetering dat níet in de foute zin
+// staat; zijn er zulke woorden niet, dan moet de voorbeeldverbetering zelf erin staan. De foute zin met alleen "niet" erbij telt nooit.
+function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const tw=w(getypt), fw=new Set(w(sb.fw)); if(!tw.length) return false;
+  const t=' '+tw.join(' ')+' '; if([sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v).join(' '); return k&&t.includes(' '+k+' ') })) return true;   // de voorbeeldverbetering staat erin
+  if(tw.filter(x=>!VERBETER_RE.test(x)).every(x=>fw.has(x))) return false;
+  const inhoud=x=>(x.length>=4||/^\d+$/.test(x))&&!VERBETER_RE.test(x)&&!fw.has(x);
+  const sleutel=new Set([sb.juist].concat(sb.alt||[]).flatMap(w).filter(inhoud));
+  return tw.some(x=>sleutel.has(x)) }
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
@@ -2210,7 +2219,7 @@ const BEELDEN = [
  {"id": "hugo-de-groot", "tv": 6, "soort": "persoon", "wat": "Hugo de Groot", "naam": "Hugo de Groot", "alt": ["De Groot", "Grotius"], "uitleg": "Dit is Hugo de Groot, een geleerde uit Delft. Hij werd gevangengezet in slot Loevestein en ontsnapte in 1621 in een boekenkist.", "maker": "Michiel Jansz. van Mierevelt", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 407, "h": 512, "pagina": "https://commons.wikimedia.org/wiki/File:Mierevelt_-_Portrait_de_Hugo_Grotius_pe-121-rmn07-531679.jpg", "gemaakt": "tijd", "wanneer": "in de zeventiende eeuw"},
  {"id": "lodewijk-xiv", "tv": 6, "soort": "persoon", "wat": "koning Lodewijk XIV", "naam": "Lodewijk XIV", "alt": ["Lodewijk de Veertiende", "Lodewijk 14", "de Zonnekoning", "Zonnekoning"], "uitleg": "Dit is Lodewijk XIV, de koning van Frankrijk, in zijn mantel met lelies. Hij wilde alle macht zelf hebben: hij was een absolute vorst.", "maker": "Hyacinthe Rigaud", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 450, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Louis_XIV_of_France.jpg", "gemaakt": "tijd", "wanneer": "in 1701", "redeneer": "Hyacinthe Rigaud schilderde Lodewijk XIV in een mantel met lelies en een lange pruik. Wat wilde de koning met dit schilderij?|Laten zien dat hij de machtigste man van Frankrijk was|Laten zien dat hij arm was§De dure mantel en de pruik laten juist rijkdom zien.|Het schilderij verkopen om geld te verdienen§De koning liet het maken voor zichzelf, om zijn macht te tonen.|Laten zien dat hij het eens was met de patriotten§De patriotten waren in Nederland en kwamen later."},
  {"id": "melkmeisje", "tv": 6, "soort": "voorwerp", "wat": "Het melkmeisje van Vermeer", "naam": null, "alt": [], "uitleg": "Dit is Het melkmeisje van Johannes Vermeer, rond 1660. Vermeer schilderde in de Gouden Eeuw gewone mensen in hun huis.", "maker": "Johannes Vermeer", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 571, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Het_melkmeisje_-_Google_Art_Project.jpg", "gemaakt": "tijd", "wanneer": "rond 1660"},
- {"id": "michiel-de-ruyter", "tv": 6, "soort": "persoon", "wat": "Michiel de Ruyter", "naam": "Michiel de Ruyter", "alt": ["De Ruyter", "Ruyter"], "uitleg": "Dit is Michiel de Ruyter, de beroemdste admiraal van de Republiek. Hij won zeeslagen tegen de Engelsen. Dit portret is nagemaakt van een schilderij dat Ferdinand Bol in 1667 maakte.", "maker": "After Ferdinand Bol", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 496, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Portrait_of_Michiel_de_Ruyter_with_a_Servant_after_Ferdinand_Bol_Ministry_of_Defence.jpg", "gemaakt": "tijd", "wanneer": "rond 1670, in de tijd van De Ruyter zelf"},
+ {"id": "michiel-de-ruyter", "tv": 6, "soort": "persoon", "wat": "Michiel de Ruyter", "naam": "Michiel de Ruyter", "alt": ["De Ruyter"], "uitleg": "Dit is Michiel de Ruyter, de beroemdste admiraal van de Republiek. Hij won zeeslagen tegen de Engelsen. Dit portret is nagemaakt van een schilderij dat Ferdinand Bol in 1667 maakte.", "maker": "After Ferdinand Bol", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 496, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Portrait_of_Michiel_de_Ruyter_with_a_Servant_after_Ferdinand_Bol_Ministry_of_Defence.jpg", "gemaakt": "tijd", "wanneer": "rond 1670, in de tijd van De Ruyter zelf"},
  {"id": "nachtwacht", "tv": 6, "soort": "voorwerp", "wat": "De Nachtwacht van Rembrandt", "naam": null, "alt": [], "uitleg": "Dit is De Nachtwacht, een groot schilderij van Rembrandt uit 1642. Je ziet Amsterdamse schutters, burgers die hun stad moesten verdedigen.", "maker": "Rembrandt", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 521, "pagina": "https://commons.wikimedia.org/wiki/File:La_ronda_de_noche,_por_Rembrandt_van_Rijn.jpg", "gemaakt": "tijd", "wanneer": "in 1642"},
  {"id": "rembrandt", "tv": 6, "soort": "persoon", "wat": "Rembrandt", "naam": "Rembrandt", "alt": ["Rembrandt van Rijn"], "uitleg": "Dit is een zelfportret van Rembrandt van Rijn uit 1659. Hij schilderde zichzelf vaak, ook toen hij ouder werd en geldzorgen had.", "maker": "Rembrandt", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 494, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg", "gemaakt": "tijd", "wanneer": "in 1659, door Rembrandt zelf"},
  {"id": "versailles", "tv": 6, "soort": "plek", "wat": "het paleis van Versailles", "naam": null, "alt": [], "uitleg": "Koning Lodewijk XIV liet bij Parijs het enorme paleis van Versailles bouwen. Het moest laten zien hoe machtig hij was.", "maker": "Pierre Patel", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 465, "pagina": "https://commons.wikimedia.org/wiki/File:Chateau_de_Versailles_1668_Pierre_Patel.jpg", "gemaakt": "tijd", "wanneer": "in 1668", "redeneer": "Waarom liet Lodewijk XIV zo'n groot paleis bouwen?|Om te laten zien dat hij een machtige koning was|Omdat zijn familie te groot was voor een gewoon huis§Het ging niet om ruimte. Het paleis moest zijn macht laten zien.|Omdat het volk erom vroeg§Het volk betaalde er juist via belasting voor.|Om er een school voor arme kinderen te maken§Het paleis was voor de koning en zijn hof."},
@@ -28479,7 +28488,7 @@ R.uitgewerkt.push(
           'Wat is een vooroordeel?|Een mening over een groep zonder dat je die echt kent|Een feit|Een gebouw|Een feest',
           'Welke molen aan het Spaarne werd in 2002 weer opgebouwd?|De Adriaan|De Hoop|De Onderneming|De Leeuw',
           'Wat kun je nog zien van de geschiedenis van Haarlem?|Gebouwen als de Grote Kerk en de Vleeshal|Niets meer|Alleen nieuwe huizen|Alleen een snelweg'],
-  open:['Hoe heet de molen aan het Spaarne die in 2002 weer werd opgebouwd?','De Adriaan','Adriaan','molen De Adriaan'],
+  open:['Hoe heet de molen aan het Spaarne die in 2002 weer werd opgebouwd?','De Adriaan','molen De Adriaan'],
   plek:{naam:'Molen De Adriaan',waar:'Spaarne, Haarlem',let:'Klim naar boven en kijk uit over de stad. Welke gebouwen uit de canon zie je?'},
   doe:[['ab','Teken jouw mooiste plek in Haarlem.'],['abc','Maak een wandelroute langs vijf plekken uit de canon.'],
        ['cd','Waarom hebben mensen vooroordelen over andere steden?'],['de','Wat maakt een stad mooi volgens jou?'],['e','Welk venster zou jij aan de Canon van Haarlem toevoegen? Leg uit waarom.']],
@@ -41367,7 +41376,7 @@ R.uitgewerkt.push(
           'Welke krant verscheen in 1848?|De Gelderlander|De Telegraaf|Het Parool|De Volkskrant',
           'Waartegen wilden katholieke organisaties vechten?|Tegen armoede en ongeletterdheid|Tegen de Romeinen|Tegen de zee|Tegen de trein',
           'In welke stad begon het eerste katholieke blad van Gelderland?|Nijmegen|Apeldoorn|Harderwijk|Zutphen'],
-  open:['Welke Gelderse krant verscheen voor het eerst in 1848?','De Gelderlander','Gelderlander','de gelderlander'],
+  open:['Welke Gelderse krant verscheen voor het eerst in 1848?','De Gelderlander','de gelderlander'],
   plek:{naam:'Een negentiende-eeuwse katholieke kerk',waar:'Een katholieke kerk uit de negentiende eeuw bij jou in de buurt',let:'Kijk vooraf of de kerk open is.'},
   doe:[['ab','Zoek in de kerk naar beelden en gekleurde ramen. Wat zie je?'],['abc','Zoek uit in welk jaar de kerk gebouwd is.'],
        ['cd','Waarom bouwden katholieken na 1850 zo veel nieuwe kerken?'],['de','Waarom waren eigen kranten belangrijk om voor je rechten op te komen?'],['e','Vergelijk de strijd van de katholieken met een groep die nu opkomt voor gelijke rechten.']],
@@ -49825,7 +49834,7 @@ R.uitgewerkt.push(
           'Waar verwijst de naam De Ploeg naar?|Het omploegen van de grond|Een schip|Een kerk|Een voetbalclub',
           'Wat schilderden de Ploegschilders vaak?|Het Groninger landschap|Koningen|Steden in Italië|Zeeslagen',
           'Hoe schilderden ze?|In felle kleuren en eenvoudige vormen|Alleen in zwart-wit|Heel klein en precies|Alleen met potlood'],
-  open:['Hoe heet de Groninger kunstkring die in 1918 werd opgericht?','De Ploeg','de Ploeg','ploeg'],
+  open:['Hoe heet de Groninger kunstkring die in 1918 werd opgericht?','De Ploeg','de Ploeg'],
   plek:{naam:'Het Hogeland',waar:'Het noorden van de provincie Groningen',let:'Kijk naar het landschap dat de Ploegschilders schilderden: wijde luchten en kleurige akkers.'},
   doe:[['ab','Schilder een Groninger landschap met felle kleuren.'],['abc','Maak buiten een schets van de lucht en de akkers.'],
        ['cd','Waarom kozen de schilders voor felle kleuren?'],['de','Waarom wilden ze de kunst vernieuwen?'],['e','Vergelijk een schilderij van De Ploeg met een foto van hetzelfde landschap.']],
@@ -55975,6 +55984,8 @@ function voorleesTekst(){
   // aantikbare begrippen (knopjes in de zin) gewoon als woord lezen, zonder punt erachter; knoplabels (oud, nieuw, Opnieuw) niet voorlezen
   kloon.querySelectorAll('button.term').forEach(b=>b.replaceWith(b.textContent));
   kloon.querySelectorAll('.tlvan,.tltot,.nietlezen').forEach(x=>x.remove());
+  // keuring 16: zinsnummer van een saboteur los van de zin, ook als die met een cijfer of aanhalingsteken begint ("2. 125 mensen")
+  kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });
   // checkronde 17-12: een vraag zonder leesteken aan het eind (ook na een open plek) krijgt een pauze, anders plakt de stem hem aan de eerste keuze
   kloon.querySelectorAll('.vraag').forEach(v=>{ const t=v.textContent.trim(); if(t&&!/[.?!:]$/.test(t)||/(…|\.{3}|_{2,})[\s"'”’)]*$/.test(t)) v.append('. ') });
   kloon.querySelectorAll('.optie,.sabstap,.kp,li,td,th,button').forEach(o=>{ const t=o.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').trim(); o.textContent=t?' '+t.replace(/^(\d+)(?=['"‘’“”„]|\p{Lu})/u,'$1. ').replace(/[.?!:]?$/,m=>m==='?'||m==='!'?m+' ':'. '):' ' });

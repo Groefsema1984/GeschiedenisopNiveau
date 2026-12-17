@@ -38,6 +38,8 @@ function voorleesTekst(){
   // aantikbare begrippen (knopjes in de zin) gewoon als woord lezen, zonder punt erachter; knoplabels (oud, nieuw, Opnieuw) niet voorlezen
   kloon.querySelectorAll('button.term').forEach(b=>b.replaceWith(b.textContent));
   kloon.querySelectorAll('.tlvan,.tltot,.nietlezen').forEach(x=>x.remove());
+  // keuring 16: zinsnummer van een saboteur los van de zin, ook als die met een cijfer of aanhalingsteken begint ("2. 125 mensen")
+  kloon.querySelectorAll('.nr').forEach(n=>{ n.textContent=n.textContent.trim().replace(/[.:]?$/,'. ') });
   // checkronde 17-12: een vraag zonder leesteken aan het eind (ook na een open plek) krijgt een pauze, anders plakt de stem hem aan de eerste keuze
   kloon.querySelectorAll('.vraag').forEach(v=>{ const t=v.textContent.trim(); if(t&&!/[.?!:]$/.test(t)||/(…|\.{3}|_{2,})[\s"'”’)]*$/.test(t)) v.append('. ') });
   kloon.querySelectorAll('.optie,.sabstap,.kp,li,td,th,button').forEach(o=>{ const t=o.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').trim(); o.textContent=t?' '+t.replace(/^(\d+)(?=['"‘’“”„]|\p{Lu})/u,'$1. ').replace(/[.?!:]?$/,m=>m==='?'||m==='!'?m+' ':'. '):' ' });

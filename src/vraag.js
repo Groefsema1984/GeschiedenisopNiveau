@@ -67,16 +67,25 @@ function normTekst(s,ld={}){
 const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
 const zonderLidwoord = t => t.replace(/^(?:de|het|een|'t)\s+(?=\S)/,'');   // alleen van de invoer: "de Ruyter" mag niet als "Ruyter" goed tellen
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng);
-  return [].concat(goed).some(g=>{ const b=normTekst(g,ld); return a===b||(soepel&&!!a&&(soepelTekst(a)===soepelTekst(b)||soepelTekst(zonderLidwoord(a))===soepelTekst(b))) }) }
+  return [].concat(goed).some(g=>{ const b=normTekst(g,ld); if(a===b) return true; if(!soepel||!a) return false; const sa=soepelTekst(a), sz=soepelTekst(zonderLidwoord(a)), sb=soepelTekst(b);
+    // bij een gewoon zelfstandig naamwoord (er staat een woord met kleine letter na het lidwoord: "het huishouden", "het Franse leger";
+    // niet bij een naam als "de Ruyter" of "De Gelderlander") mag het lidwoord ook in het antwoord wegvallen
+    const gw=/^(?:de|het|een|'t)\s+(?:\S+\s+)*\p{Ll}/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim().replace(/^(\S+)/,m=>m.toLowerCase()));
+    return sa===sb||sz===sb||(gw&&(sa===soepelTekst(zonderLidwoord(b))||sz===soepelTekst(zonderLidwoord(b)))) }) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
 // checkronde 17-12: een vrije verbetering (~) telt alleen goed als hij echt iets verbetert: hij deelt een inhoudswoord
 // met de voorbeeldverbetering, of zet de bewering om (niet, geen, wel, nooit, soms, ander, verander...). "abc" telt dus niet.
 const VERBETER_RE=/^(niet|geen|wel|nooit|soms|vaak|meestal|altijd|ander|andere|anders|verander\p{L}*|verschil\p{L}*|meer|minder|ook|alleen)$/u;
-function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>=3||/^\d+$/.test(x));
-  const tw=w(getypt); if(!tw.length) return false; const voorbeeld=new Set([sb.juist].concat(sb.alt||[]).flatMap(w));
-  // keuring 16: een los omzetwoord ("meer", "niet") is te weinig; dan moet er nog een woord bij staan
-  return tw.some(x=>voorbeeld.has(x)&&!VERBETER_RE.test(x))||(tw.length>=2&&tw.some(x=>VERBETER_RE.test(x)||voorbeeld.has(x))) }
+// keuring 16 (17-12): er moet een inhoudswoord (4+ letters of een getal) in staan uit de voorbeeldverbetering dat níet in de foute zin
+// staat; zijn er zulke woorden niet, dan moet de voorbeeldverbetering zelf erin staan. De foute zin met alleen "niet" erbij telt nooit.
+function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const tw=w(getypt), fw=new Set(w(sb.fw)); if(!tw.length) return false;
+  const t=' '+tw.join(' ')+' '; if([sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v).join(' '); return k&&t.includes(' '+k+' ') })) return true;   // de voorbeeldverbetering staat erin
+  if(tw.filter(x=>!VERBETER_RE.test(x)).every(x=>fw.has(x))) return false;
+  const inhoud=x=>(x.length>=4||/^\d+$/.test(x))&&!VERBETER_RE.test(x)&&!fw.has(x);
+  const sleutel=new Set([sb.juist].concat(sb.alt||[]).flatMap(w).filter(inhoud));
+  return tw.some(x=>sleutel.has(x)) }
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){

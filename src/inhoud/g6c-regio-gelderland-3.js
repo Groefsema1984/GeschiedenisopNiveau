@@ -112,7 +112,7 @@ R.uitgewerkt.push(
           'Welke krant verscheen in 1848?|De Gelderlander|De Telegraaf|Het Parool|De Volkskrant',
           'Waartegen wilden katholieke organisaties vechten?|Tegen armoede en ongeletterdheid|Tegen de Romeinen|Tegen de zee|Tegen de trein',
           'In welke stad begon het eerste katholieke blad van Gelderland?|Nijmegen|Apeldoorn|Harderwijk|Zutphen'],
-  open:['Welke Gelderse krant verscheen voor het eerst in 1848?','De Gelderlander','Gelderlander','de gelderlander'],
+  open:['Welke Gelderse krant verscheen voor het eerst in 1848?','De Gelderlander','de gelderlander'],
   plek:{naam:'Een negentiende-eeuwse katholieke kerk',waar:'Een katholieke kerk uit de negentiende eeuw bij jou in de buurt',let:'Kijk vooraf of de kerk open is.'},
   doe:[['ab','Zoek in de kerk naar beelden en gekleurde ramen. Wat zie je?'],['abc','Zoek uit in welk jaar de kerk gebouwd is.'],
        ['cd','Waarom bouwden katholieken na 1850 zo veel nieuwe kerken?'],['de','Waarom waren eigen kranten belangrijk om voor je rechten op te komen?'],['e','Vergelijk de strijd van de katholieken met een groep die nu opkomt voor gelijke rechten.']],
