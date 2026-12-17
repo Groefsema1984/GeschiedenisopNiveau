@@ -320,10 +320,10 @@ const FUNCTIEWOORD=/^(de|het|een|van|der|da|di|du|le|la|von|ten|ter|in|op|en|te|
 const isNaam = g => /(?:^|\s)\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim());
 function tikfoutGoed(g,a,alle){ const lijst=[].concat(alle||a), naam=lijst.some(isNaam);
   const ander=new Set(lijst.filter(x=>x!==a).flatMap(x=>soepelTekst(normTekst(x)).split(' ')));   // woorden uit de andere goede antwoorden
-  // naamvraag: een woord geldt als naamdeel, behalve als het in een goed antwoord met een hoofdletter juist klein staat
-  // (boeren in "De boeren van ..."). Zo houdt ook een alt in kleine letters ("willem de eerste") de naamsoepelheid.
-  const klein=new Set(lijst.filter(isNaam).flatMap(x=>NORM_QUOTES(x).replace(/<[^>]+>/g,'').split(/\s+/)).filter(w=>/^\p{Ll}/u.test(w)).map(w=>soepelTekst(normTekst(w))));
-  const naamdeel = w => naam&&!klein.has(w);
+  // naamdeel: een woord dat in een van de goede antwoorden met een hoofdletter staat (Willem, Eerste, Gogh). Zo houdt ook een alt
+  // in kleine letters ("willem de eerste") de naamsoepelheid, en krijgt "boeren" in "jagers en boeren" de gewone controle.
+  const groot=new Set(lijst.filter(isNaam).flatMap(x=>NORM_QUOTES(x).replace(/<[^>]+>/g,'').split(/\s+/)).filter(w=>/^\p{Lu}/u.test(w)).map(w=>soepelTekst(normTekst(w))));
+  const naamdeel = w => groot.has(w);
   if(bijnaGoed(g,a)&&tikfoutMag(g,a,naamdeel,ander)) return true;
   const n=normTekst(g), kaal=zonderLidwoord(n), an=normTekst(a);
   return !naam&&kaal!==n&&!/^(?:de|het|een|'t) /.test(an)&&bijnaGoed(kaal,a)&&tikfoutMag(kaal,a,naamdeel,ander) }
