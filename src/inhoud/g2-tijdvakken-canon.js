@@ -32,8 +32,11 @@ const tvAlt = k => { const t=TV(k); return [tvNaam(k),String(k),'tijdvak '+k,'ti
 const naamAlt = c => (c.alt||[]).concat([c.naam.replace(/^(De|Het) /,'')]);
 const TYP_TV = ' <span class="zacht klein">Typ de naam of het nummer van het tijdvak.</span>';
 // tijdlijn: een eigen item plus anderen uit pool, minstens 25 jaar uit elkaar, gesorteerd van oud naar nieuw
-function tijdlijnReeks(r,eigen,pool,aantal){ const s=[eigen];
-  for(const x of r.shuffle(pool)){ if(s.length>aantal) break; if(s.every(y=>y.nr!==x.nr&&Math.abs(y.j-x.j)>=25)) s.push(x) }
+// wat klopt er niet: de foute zin op een willekeurige plek, zodat de plek niets verraadt
+const schud3 = (r,z,fout) => { const v=r.shuffle(z.map((_,i)=>i)); return {stappen:v.map(i=>z[i]),fout:v.indexOf(fout)} };
+// Het Caribisch gebied (47) is een lange periode zonder één moment: niet in volgordevragen
+function tijdlijnReeks(r,eigen,pool,aantal){ if(eigen.nr===47) return null; const s=[eigen];
+  for(const x of r.shuffle(pool)){ if(s.length>aantal) break; if(x.nr!==47&&s.every(y=>y.nr!==x.nr&&Math.abs(y.j-x.j)>=25)) s.push(x) }
   return s.length>aantal ? s.sort((a,b)=>a.j-b.j) : null }
 // "Wie of wat ben ik?": aanwijzingen één voor één (minder hints = meer sterren)
 const hintBlok = h => `<div class="hintblok"><ol class="hintlijst">${h.map((x,i)=>`<li${i?' hidden':''}>${x}</li>`).join('')}</ol>${h.length>1?`<button type="button" class="knop zacht klein nietlezen" onclick="volgendeHint(this)">Nog een hint (1 van ${h.length})</button>`:''}</div>`;
@@ -66,7 +69,7 @@ function tijdvakLD(n,k){
     sabMaak:r=>{ if(n<3||t.kenmerken.length<3) return null;
       const ver=TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=3); if(!ver.length) return null; const w=r.pick(ver);
       const zin=r.pick(w.kenmerken)+'.', z=r.shuffle(t.kenmerken).slice(0,3).map(x=>x+'.'), pos=r.int(0,3); z.splice(pos,0,zin);
-      return {intro:`Vier zinnen over tijdvak ${k} (${t.jaren}). Eén zin hoort bij een heel ander tijdvak.`,stappen:z,fout:pos,
+      return {intro:`Vier zinnen over tijdvak ${k} (${t.jaren}).`,stappen:z,fout:pos,
         vraag:'Bij welk tijdvak hoort die zin wel? Typ de naam of het nummer.',juist:w.naam,alt:tvAlt(w.nr),uitleg:`"${zin}" hoort bij tijdvak ${w.nr} (${w.jaren}).`} },
     tweeMaak:r=>{ const alle=CANON.filter(c=>c.tv===k), eerder=alle.filter(c=>c.niv<=n), vs=eerder.length?eerder:alle; if(n<5||!vs.length) return null; const c=r.pick(vs);
       const d1={vraag:'In welk tijdvak hoort dit canonvenster?',goed:tvNaam(k),...FB(zonderOverlap(buren(k,tvTot(n)),c),x=>tvNaam(x.nr),fbTv)};
@@ -114,10 +117,10 @@ function vensterLD(c){
       const z=[`${c.naam} ${hoort(c)} bij tijdvak ${c.tv} (${tvKlein(t)}).`,`${Cap(c.g)} (${jTekst(c.j)}).`,`${c.naam}: ${c.kern}.`];
       if(r.ja()){ const ver=zonderOverlap(TIJDVAKKEN.filter(x=>Math.abs(x.nr-c.tv)>=2),c); const w=r.pick(ver);
         z[0]=`${c.naam} ${hoort(c)} bij tijdvak ${w.nr} (${tvKlein(w)}).`;
-        return {intro:`Drie zinnen over <b>${inZin(c)}</b>.`,stappen:z,fout:0,vraag:'Bij welk tijdvak hoort het wel? Typ de naam of het nummer.',juist:t.naam,alt:tvAltC(c),uitleg:`${c.naam} (${c.jaar}) ${hoort(c)} bij tijdvak ${c.tv}. Dat is de tijd van ${tvKlein(t)}.`} }
+        return {intro:`Drie zinnen over <b>${inZin(c)}</b>.`,...schud3(r,z,0),vraag:'Bij welk tijdvak hoort het wel? Typ de naam of het nummer.',juist:t.naam,alt:tvAltC(c),uitleg:`${c.naam} (${c.jaar}) ${hoort(c)} bij tijdvak ${c.tv}. Dat is de tijd van ${tvKlein(t)}.`} }
       const o=r.pick(anderen().filter(x=>x.soort===c.soort).concat(anderen()).slice(0,8)); if(!o) return null;
       z[2]=`${c.naam}: ${o.kern}.`;
-      return {intro:`Drie zinnen over <b>${inZin(c)}</b>.`,stappen:z,fout:2,vraag:'Over welk canonvenster gaat die beschrijving wel? Typ de naam.',juist:o.naam,alt:naamAlt(o),uitleg:`"${Cap(o.kern)}" is ${o.naam}. ${c.naam}: ${c.kern}.`} },
+      return {intro:`Drie zinnen over <b>${inZin(c)}</b>.`,...schud3(r,z,2),vraag:'Over welk canonvenster gaat die beschrijving wel? Typ de naam.',juist:o.naam,alt:naamAlt(o),uitleg:`"${Cap(o.kern)}" is ${o.naam}. ${c.naam}: ${c.kern}.`} },
     tweeMaak:r=>{ if(c.niv<5) return null; const a=anderen();
       return {intro:`<div class="leestekst bron">${c.hints.slice(0,2).join(' ')}</div>`,delen:[
         {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(a,x=>x.naam,fbVenster)},
@@ -146,7 +149,7 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
     maak:r=>{ const c=r.pick(vs), a=KAN[c.ka], s=r.pick(['ka','ka','venster','extra','hints']);
       const kaFout=FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3&&kaMag(a,x)),x=>x.ka,fbKa), vFout=FB(CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.naam,x=>`${x.naam} ${hoort(x)} bij tijdvak ${x.tv}. ${kernZin(x)}`);
       if(s==='ka'&&a) return {kern:'ka '+a.nr,vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,...kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij dit kenmerkend aspect van tijdvak ${k}: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)}.`};
-      if(s==='venster'&&a) return {kern:'ka '+a.nr,vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld. ${kernZin(c)}`};
+      if(s==='venster'&&a) return {kern:'ka '+a.nr,vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) ${c.mv?'zijn':'is'} een voorbeeld. ${kernZin(c)}`};
       if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster),uitleg:`Het gaat over ${mid(c.naam)}: ${c.kern}.`};
       const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)} (${c.jaar}). ${kernZin(c)}`}); },
     volgMaak:r=>{ const s=tijdlijnReeks(r,r.pick(vs),CANON,3); if(!s) return null;
