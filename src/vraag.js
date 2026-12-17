@@ -76,16 +76,20 @@ function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng
     return sa===sb||sz===sb||(!naam&&(sa===soepelTekst(zonderLidwoord(b))||sz===soepelTekst(zonderLidwoord(b)))) }) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
-// Vrije verbetering (~), keuring 16 ronde 5: alleen nakijken op de goede voorbeelden (juist + alt). Goed als een voorbeeld als
-// woordgroep in de invoer staat, de invoer niet méér ontkenningen (niet/geen/nooit) heeft dan dat voorbeeld ("niet vanwege de
-// veiligheid" is fout) en minder dan de helft van de woorden onbekend is (geen woordsalade als "abc verandert").
+// Vrije verbetering (~), keuring 16 ronde 6: nakijken op de goede voorbeelden (juist + alt). Goed als bij één voorbeeld:
+// alle inhoudswoorden erin staan (volgorde vrij, tikfout mag bij woorden van 5+ letters), de ontkenningen van het voorbeeld erin
+// staan en er geen extra ontkenning bij komt ("niet vanwege de veiligheid" is fout), en er hooguit 2 onbekende woorden bij staan.
 const KORT_WOORD=/^(de|het|een|je|ik|we|wij|ze|zij|hij|is|in|op|en|of|te|om|bij|als|dat|die|dan|nu|er|al|zo|met|van|voor|naar|kan|kun|mag|wel|ook|wordt|worden|heeft|hebben|zijn|omdat|want|maar)$/u;
 function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w(sb.fw)), t=' '+tw.join(' ')+' ';
-  const neg=a=>a.filter(x=>/^(niet|geen|nooit)$/.test(x)).length;
-  return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v); if(!k.length||!t.includes(' '+k.join(' ')+' ')||neg(tw)>neg(k)) return false;
-    const bekend=new Set(k), vreemd=tw.filter(x=>!bekend.has(x)&&!fw.has(x)&&!KORT_WOORD.test(x)&&!/^\d+$/.test(x)).length;
-    return vreemd*2<tw.length }) }
+  const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w(sb.fw)), ontk=x=>/^(niet|geen|nooit)$/.test(x), neg=a=>a.filter(ontk).length;
+  const inhoud=x=>!KORT_WOORD.test(x)&&!ontk(x), lijkt=(x,y)=>x===y||(y.length>=5&&bijnaGoed(x,y));
+  return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v), ki=k.filter(inhoud); if(!ki.length||neg(tw)>neg(k)||!k.filter(ontk).every(n=>tw.includes(n))) return false;
+    if(!ki.every(y=>tw.some(x=>lijkt(x,y)))) return false;
+    // extra woorden: uit de foute zin mag (het kind schrijft de hele zin goed); anders hooguit 2, en alleen echte woorden uit dit vak (geen "abc")
+    const extra=tw.filter(x=>inhoud(x)&&!/^\d+$/.test(x)&&!fw.has(x)&&!ki.some(y=>lijkt(x,y)));
+    return extra.length<=2&&extra.every(x=>VAKWOORDEN.has(x)) }) }
+// alle woorden (4+ letters) uit de vakteksten; build.py vult de lijst bij het bouwen
+const VAKWOORDEN=new Set('/*VAKWOORDEN*/'.split(' '));
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
@@ -253,7 +257,7 @@ function nakijk(){
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       // namen en begrippen (geschiedenis): één tikfout mag, zolang het geen getal is; we laten wel de goede spelling zien
-      if(!goed&&!fb&&(ld.tikfout||leesSteun())&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=6&&alle.some(a=>bijnaGoed(gegeven,a)&&tikfoutMag(gegeven,a))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
+      if(!goed&&!fb&&(ld.tikfout||leesSteun())&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>bijnaGoed(gegeven,a)&&tikfoutMag(gegeven,a))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': {
@@ -305,12 +309,16 @@ function nakijk(){
   }
   return {goed,gegeven,juist:zonderHtml(juist),fb,mis,spelling:!!Q.spelling,hints:Q.hints||0};
 }
-// keuring 16 (17-12): een tikfout telt niet goed als hij een ander bekend woord maakt. Daarom niet bij een verschil in de eerste
-// letter (holle/bolle, genotype/fenotype, tempel/stempel, abiotisch/biotisch) en niet in een kort woord van 1-3 letters
-// (Willem II/III, Karel IV/V, vitamine A/D). Een antwoord dat in de foutenlijst staat, telt sowieso niet (fb is dan al gezet).
-function tikfoutMag(a,b){ a=normTekst(a); b=normTekst(b); let i=0; while(i<a.length&&i<b.length&&a[i]===b[i]) i++;
-  if(i===0) return false; const woordBij=(t,k)=>{ const l=t.slice(0,k).split(' ').pop(), r=t.slice(k).split(' ')[0]; return (l+r).length };
-  return woordBij(a,i)>3&&woordBij(b,i)>3 }
+// keuring 16 (17-12, ronde 6): een tikfout telt alleen goed in het woord waar het verschil zit, en niet als dat woord daardoor
+// een ander woord uit dit vak wordt (holle/bolle, orkaan/orgaan, licht/lucht, stoom/stroom: VAKWOORDEN). Niet in een kort
+// woord van 1-3 letters (Willem II/III, vitamine A/D) en niet in de eerste letter. Lidwoorden en voorzetsels mogen wel een tikfout hebben.
+const FUNCTIEWOORD=/^(de|het|een|van|der|den|da|di|du|le|la|von|ten|ter|in|op|en|te|om|bij|met|voor|naar|aan|uit)$/;
+function tikfoutMag(a,b){ const wa=normTekst(a).split(' '), wb=normTekst(b).split(' '); if(wa.length!==wb.length) return false;
+  const d=wa.map((x,i)=>x!==wb[i]?i:-1).filter(i=>i>=0); if(d.length!==1) return false;
+  const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,''), x=zacht(wa[d[0]]), y=zacht(wb[d[0]]);
+  if(FUNCTIEWOORD.test(y)) return x.length<=4;
+  if(y.length<4||x[0]!==y[0]) return false;
+  return !VAKWOORDEN.has(x) }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=normTekst(a); b=normTekst(b); if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
   let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)
