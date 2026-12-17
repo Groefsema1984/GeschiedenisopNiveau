@@ -91,6 +91,7 @@ function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).sp
 // alle woorden (4+ letters) uit de vakteksten; build.py vult de lijst bij het bouwen
 const VAKWOORDEN=new Set('/*VAKWOORDEN*/'.split(' '));
 const ECHTWOORDEN=new Set('/*ECHTWOORDEN*/'.split(' '));   // bestaande woorden buiten de app, één letter van een vakwoord (build.py)
+const NAAMWOORDEN=new Set('/*NAAMWOORDEN*/'.split(' '));   // woorden die in de app midden in een zin met een hoofdletter staan (namen; build.py)
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
@@ -319,9 +320,9 @@ const FUNCTIEWOORD=/^(de|het|een|van|der|da|di|du|le|la|von|ten|ter|in|op|en|te|
 const isNaam = g => /(?:^|\s)\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim());
 function tikfoutGoed(g,a,alle){ const lijst=[].concat(alle||a), naam=lijst.some(isNaam);
   const ander=new Set(lijst.filter(x=>x!==a).flatMap(x=>soepelTekst(normTekst(x)).split(' ')));   // woorden uit de andere goede antwoorden
-  if(bijnaGoed(g,a)&&tikfoutMag(g,a,naam,ander)) return true;
+  if(bijnaGoed(g,a)&&tikfoutMag(g,a,isNaam(a),ander)) return true;
   const n=normTekst(g), kaal=zonderLidwoord(n), an=normTekst(a);
-  return !naam&&kaal!==n&&!/^(?:de|het|een|'t) /.test(an)&&bijnaGoed(kaal,a)&&tikfoutMag(kaal,a,naam,ander) }
+  return !naam&&kaal!==n&&!/^(?:de|het|een|'t) /.test(an)&&bijnaGoed(kaal,a)&&tikfoutMag(kaal,a,isNaam(a),ander) }
 function tikfoutMag(a,b,naam,ander){ const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,'');   // trema's en accenten tellen niet als verschil
   const wa=zacht(normTekst(a)).split(' '), wb=zacht(normTekst(b)).split(' ');
   if(wa.join('')===wb.join('')) return true;   // alleen een spatie vergeten of te veel (schoon water aan elkaar getypt)
@@ -339,9 +340,10 @@ function tikfoutMag(a,b,naam,ander){ const zacht=t=>t.normalize('NFD').replace(/
   // anders: geen ander woord uit de app (orkaan/orgaan) en, behalve bij namen, geen bestaand woord daarbuiten bij een
   // letter anders of twee omgedraaid (kurk/kruk, vlucht/vrucht, keizer/kiezer). Bij een letter erbij of eraf niet: dat zijn
   // vaak verbuigingen of zeldzame woorden (tiend, zede), en dan zou een gewone tikfout fout tellen.
-  // Bij een naam geen woordcontrole: "Karel de Grot" of "Willem de Eerst" is een tikfout in de naam, geen ander woord.
+  // Bij een naam alleen controle tegen andere namen uit de app (Maria/Marga, Hanze/Hunze: NAAMWOORDEN, build.py);
+  // gewone woorden tellen niet ("Karel de Grot" of "Willem de Eerst" is een tikfout in de naam).
   // Een meervoud op -en met één letter anders vlak voor de uitgang (staten/staren) is meestal een tikfout.
-  if(naam) return true;
+  if(naam) return !NAAMWOORDEN.has(x);
   let k=0; while(k<x.length&&x[k]===y[k]) k++;
   const enUitgang=/en$/.test(x)&&/en$/.test(y)&&k===y.length-3;
   return !VAKWOORDEN.has(x)&&(x.length!==y.length||enUitgang||!ECHTWOORDEN.has(x)) }

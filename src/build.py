@@ -35,6 +35,12 @@ def _buren(w):
     if i<len(w)-1: yield w[:i]+w[i+1]+w[i]+w[i+2:]
 _echt=sorted({x for v in _vws for x in _buren(v) if len(x)==len(v) and x in _nl and x not in _vws and x[:1]==v[:1]})   # alleen letter anders of omgedraaid
 js=js.replace("'/*ECHTWOORDEN*/'",json.dumps(' '.join(_echt),ensure_ascii=False),1)
+# namen: woorden met een hoofdletter midden in een zin (na een kleine letter of komma en een spatie), zonder commentaar
+assert "'/*NAAMWOORDEN*/'" in js, 'vraag.js: /*NAAMWOORDEN*/ niet gevonden'
+_z=lambda t:''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c))
+_klein={_z(t) for t in re.findall(r'(?<= )[a-zà-ÿ]{3,}(?=[ ,.;:?!])',_zc)}   # ook als gewoon woord in de app (klomp, grot): geen naamdeel
+_nw=sorted({_z(t) for t in re.findall(r'(?<=[a-zà-ÿ,] )[A-ZÀ-ÖØ-Þ][a-zà-ÿ]{2,}',_zc)}-_klein)
+js=js.replace("'/*NAAMWOORDEN*/'",json.dumps(' '.join(_nw),ensure_ascii=False),1)
 bouw=hashlib.sha1((shell+js).encode('utf-8')).hexdigest()[:10]
 js=js.replace("const BOUW = '/*BOUW*/';","const BOUW = '%s';"%bouw)
 # De app-code staat in een los bestand met de bouwcode in de naam (app.<bouw>.js). Voordeel op trage Chromebooks:
