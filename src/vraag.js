@@ -320,10 +320,19 @@ const FUNCTIEWOORD=/^(de|het|een|van|der|da|di|du|le|la|von|ten|ter|in|op|en|te|
 const isNaam = g => /(?:^|\s)\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim());
 function tikfoutGoed(g,a,alle){ const lijst=[].concat(alle||a), naam=lijst.some(isNaam);
   const ander=new Set(lijst.filter(x=>x!==a).flatMap(x=>soepelTekst(normTekst(x)).split(' ')));   // woorden uit de andere goede antwoorden
-  if(bijnaGoed(g,a)&&tikfoutMag(g,a,isNaam(a),ander)) return true;
+  // naamvraag: een woord geldt als naamdeel, behalve als het in een goed antwoord met een hoofdletter juist klein staat
+  // (boeren in "De boeren van ..."). Zo houdt ook een alt in kleine letters ("willem de eerste") de naamsoepelheid.
+  const klein=new Set(lijst.filter(isNaam).flatMap(x=>NORM_QUOTES(x).replace(/<[^>]+>/g,'').split(/\s+/)).filter(w=>/^\p{Ll}/u.test(w)).map(w=>soepelTekst(normTekst(w))));
+  const naamdeel = w => naam&&!klein.has(w);
+  if(bijnaGoed(g,a)&&tikfoutMag(g,a,naamdeel,ander)) return true;
   const n=normTekst(g), kaal=zonderLidwoord(n), an=normTekst(a);
-  return !naam&&kaal!==n&&!/^(?:de|het|een|'t) /.test(an)&&bijnaGoed(kaal,a)&&tikfoutMag(kaal,a,isNaam(a),ander) }
-function tikfoutMag(a,b,naam,ander){ const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,'');   // trema's en accenten tellen niet als verschil
+  return !naam&&kaal!==n&&!/^(?:de|het|een|'t) /.test(an)&&bijnaGoed(kaal,a)&&tikfoutMag(kaal,a,naamdeel,ander) }
+// dezelfde naam in een andere vorm: -e, -s of -a erbij of eraf (Groote, Jacob/Jacoba) of een letter dubbel of enkel (Ane, Godden)
+function naamStam(x,y){ const [k,l]=x.length<y.length?[x,y]:[y,x];
+  if(l.startsWith(k)&&/^[esa]$/.test(l.slice(k.length))) return true;
+  for(let i=1;i<l.length;i++) if(l[i]===l[i-1]&&l.slice(0,i)+l.slice(i+1)===k) return true;
+  return false }
+function tikfoutMag(a,b,naam,ander){ naam=typeof naam==='function'?naam:(()=>!!naam); const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,'');   // trema's en accenten tellen niet als verschil
   const wa=zacht(normTekst(a)).split(' '), wb=zacht(normTekst(b)).split(' ');
   if(wa.join('')===wb.join('')) return true;   // alleen een spatie vergeten of te veel (schoon water aan elkaar getypt)
   if(wa.length!==wb.length) return false;
@@ -343,7 +352,7 @@ function tikfoutMag(a,b,naam,ander){ const zacht=t=>t.normalize('NFD').replace(/
   // Bij een naam alleen controle tegen andere namen uit de app (Maria/Marga, Hanze/Hunze: NAAMWOORDEN, build.py);
   // gewone woorden tellen niet ("Karel de Grot" of "Willem de Eerst" is een tikfout in de naam).
   // Een meervoud op -en met één letter anders vlak voor de uitgang (staten/staren) is meestal een tikfout.
-  if(naam) return !NAAMWOORDEN.has(x);
+  if(naam(y)) return !NAAMWOORDEN.has(x)||naamStam(x,y);
   let k=0; while(k<x.length&&x[k]===y[k]) k++;
   const enUitgang=/en$/.test(x)&&/en$/.test(y)&&k===y.length-3;
   return !VAKWOORDEN.has(x)&&(x.length!==y.length||enUitgang||!ECHTWOORDEN.has(x)) }

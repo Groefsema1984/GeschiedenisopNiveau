@@ -39,7 +39,7 @@ js=js.replace("'/*ECHTWOORDEN*/'",json.dumps(' '.join(_echt),ensure_ascii=False)
 assert "'/*NAAMWOORDEN*/'" in js, 'vraag.js: /*NAAMWOORDEN*/ niet gevonden'
 _z=lambda t:''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c))
 _klein={_z(t) for t in re.findall(r'(?<= )[a-zà-ÿ]{3,}(?=[ ,.;:?!])',_zc)}   # ook als gewoon woord in de app (klomp, grot): geen naamdeel
-_nw=sorted({_z(t) for t in re.findall(r'(?<=[a-zà-ÿ,] )[A-ZÀ-ÖØ-Þ][a-zà-ÿ]{2,}',_zc)}-_klein)
+_nw=sorted({w for w in {_z(t) for t in re.findall(r'(?<=[a-zà-ÿ,] )[A-ZÀ-ÖØ-Þ][a-zà-ÿ]{2,}',_zc)}-_klein if not re.search(r'(s|se|sche)$',w)})   # geen bijvoeglijke naamwoorden (europees, franse)
 js=js.replace("'/*NAAMWOORDEN*/'",json.dumps(' '.join(_nw),ensure_ascii=False),1)
 bouw=hashlib.sha1((shell+js).encode('utf-8')).hexdigest()[:10]
 js=js.replace("const BOUW = '/*BOUW*/';","const BOUW = '%s';"%bouw)
