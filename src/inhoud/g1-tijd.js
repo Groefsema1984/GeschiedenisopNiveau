@@ -81,10 +81,10 @@ for(let n=1;n<=12;n++){
     LD['T1.orden'].vraag=v=>'Welk van deze tijdvakken was <b>het eerst</b>?';
   } else {
     L({id:`T${n}.orden`,niv:n,dom:'T',sub:'ordenen',naam:'Gebeurtenissen ordenen op de tijdlijn',uitleg:'Bij ordenen zet je gebeurtenissen van lang geleden naar nu. Weet je de jaartallen niet precies? Kijk dan eerst in welk tijdvak iets hoort.',
-      gen:r=>{ const k=n<=4?3:n<=8?4:5; const pool=n>=9?CANON:vensterTot(n); let s; do{ s=r.shuffle(pool).slice(0,k) }while(new Set(s.map(c=>c.j)).size<k); s.sort((a,b)=>a.j-b.j); return {s} },
+      gen:r=>{ const k=n<=4?3:n<=8?4:5; const pool=n>=9?CANON:vensterTot(n); let s, p=0; do{ s=r.shuffle(pool).slice(0,k); p++ }while(new Set(s.map(c=>c.j)).size<k||(p<300&&new Set(s.map(c=>c.tv)).size<k)); s.sort((a,b)=>a.j-b.j); return {s} },
       vraag:v=>'Welke gebeurtenis was <b>het eerst</b>?',
       volg:v=>({vraag:'Zet de gebeurtenissen in de goede volgorde: van lang geleden naar nu.',delen:v.s.map(c=>c.g)}),
-      opties:v=>[[v.s[0].g,true]].concat(v.s.slice(1).map(c=>[c.g,false,'Kijk eerst in welk tijdvak elke gebeurtenis hoort.','volgorde'])),
+      opties:v=>[[v.s[0].g,true]].concat(v.s.slice(1).map(c=>[c.g,false,`Dat was in ${jTekst(c.j)}, in tijdvak ${c.tv}. Kijk eerst in welk tijdvak elke gebeurtenis hoort.`,'volgorde'])),
       goedUitleg:v=>v.s.map(c=>`${c.g} (${jTekst(c.j)})`).join(' → ')+'.'});
   }
   // ---- jaartal → tijdvak ----
@@ -106,7 +106,7 @@ for(let n=1;n<=12;n++){
       maak:r=>{ const t=r.pick(TIJDVAKKEN.filter(x=>x.nr<=tvTot(n))); const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd'], fbs=Object.fromEntries(P.map(p=>[Cap(p),`De ${p} ${p==='middeleeuwen'?'zijn':'is'} ${PER_TV[p]}.`]));
         return r.ja() ? {vraag:`Bij welke grote periode hoort tijdvak ${t.nr}, de tijd van ${tvKlein(t)}?`,goed:Cap(t.periode),fout:P.filter(p=>p!==t.periode).map(Cap),fbs,uitleg:`Tijdvak ${t.nr} hoort bij de ${t.periode}.`}
           : (()=>{ const vs=vensterTot(n).filter(c=>c.tv<=tvTot(n)), ps=[...new Set(vs.map(c=>TV(c.tv).periode))], kies=r.pick(ps); // eerst een periode, dan een venster: elke periode even vaak het goede antwoord
-            const c=r.pick(vs.filter(x=>TV(x.tv).periode===kies)); const p=TV(c.tv).periode; return {vraag:`In welke grote periode ${c.mv?'horen':'hoort'} <b>${c.zin||mid(c.naam)}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),fbs,uitleg:`${c.naam} hoort bij tijdvak ${c.tv}. Dat valt in de ${p}.`} })() },
+            const c=r.pick(vs.filter(x=>TV(x.tv).periode===kies)); const p=TV(c.tv).periode; return {vraag:`In welke grote periode ${c.mv?'horen':'hoort'} <b>${c.zin||mid(c.naam)}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),fbs,uitleg:`${c.naam} ${c.mv?'horen':'hoort'} bij tijdvak ${c.tv}. Dat valt in de ${p}.`} })() },
       volgMaak:r=>{ const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd']; const k=r.int(3,4), weg=r.shuffle(P).slice(0,5-k); const s=P.filter(p=>!weg.includes(p));
         return {vraag:'Zet deze grote perioden op de tijdlijn: de oudste bovenaan.',delen:s.map(Cap),uitleg:'Prehistorie → oudheid → middeleeuwen → vroegmoderne tijd → moderne tijd.'} } });
   }

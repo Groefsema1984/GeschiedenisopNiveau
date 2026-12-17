@@ -253,7 +253,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '72c309363a';
+const BOUW = '5972376f82';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -603,12 +603,14 @@ function normTekst(s,ld={}){
 // ld.streng: precies zo nakijken (bijvoorbeeld als het lidwoord zelf het antwoord is).
 const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
 const zonderLidwoord = t => t.replace(/^(?:de|het|een|'t)\s+(?=\S)/,'');   // alleen van de invoer: "de Ruyter" mag niet als "Ruyter" goed tellen
-function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng);
-  return [].concat(goed).some(g=>{ const b=normTekst(g,ld); if(a===b) return true; if(!soepel||!a) return false; const sa=soepelTekst(a), sz=soepelTekst(zonderLidwoord(a)), sb=soepelTekst(b);
-    // bij een gewoon zelfstandig naamwoord (er staat een woord met kleine letter na het lidwoord: "het huishouden", "het Franse leger";
-    // niet bij een naam als "de Ruyter" of "De Gelderlander") mag het lidwoord ook in het antwoord wegvallen
-    const gw=/^(?:de|het|een|'t)\s+(?:\S+\s+)*\p{Ll}/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim().replace(/^(\S+)/,m=>m.toLowerCase()));
-    return sa===sb||sz===sb||(gw&&(sa===soepelTekst(zonderLidwoord(b))||sz===soepelTekst(zonderLidwoord(b)))) }) }
+function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng), alle=[].concat(goed);
+  // bij een gewoon zelfstandig naamwoord ("het huishouden", "het Franse leger") mag het lidwoord ook in het antwoord wegvallen,
+  // bij een naam niet ("de Ruyter", "De Gelderlander", "De Nachtwacht van Rembrandt"). Naam = een van de goede antwoorden
+  // eindigt op een woord met hoofdletter (keuring 16: over álle goede antwoorden samen, zodat een alt 'de ruyter' niet telt als gewoon woord)
+  const kaal=g=>NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim();
+  const naam=alle.some(g=>/\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(kaal(g)));
+  return alle.some(g=>{ const b=normTekst(g,ld); if(a===b) return true; if(!soepel||!a) return false; const sa=soepelTekst(a), sz=soepelTekst(zonderLidwoord(a)), sb=soepelTekst(b);
+    return sa===sb||sz===sb||(!naam&&(sa===soepelTekst(zonderLidwoord(b))||sz===soepelTekst(zonderLidwoord(b)))) }) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
 // checkronde 17-12: een vrije verbetering (~) telt alleen goed als hij echt iets verbetert: hij deelt een inhoudswoord
@@ -616,13 +618,16 @@ const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 const VERBETER_RE=/^(niet|geen|wel|nooit|soms|vaak|meestal|altijd|ander|andere|anders|verander\p{L}*|verschil\p{L}*|meer|minder|ook|alleen)$/u;
 // keuring 16 (17-12): er moet een inhoudswoord (4+ letters of een getal) in staan uit de voorbeeldverbetering dat níet in de foute zin
 // staat; zijn er zulke woorden niet, dan moet de voorbeeldverbetering zelf erin staan. De foute zin met alleen "niet" erbij telt nooit.
+const STOP_VERBETER=new Set(['vanwege','omdat','doordat','zodat','wanneer','want','maar','door','voor','over','naar','met','zijn','haar','hun','iets','iemand','dat','die','dit','deze','wordt','worden','heeft','hebben']);   // dragen de verbetering niet
 function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   const tw=w(getypt), fw=new Set(w(sb.fw)); if(!tw.length) return false;
+  // keuring 16 ronde 4: een ontkenning die niet in de voorbeeldverbetering staat, draait hem om ("verandert niet")
+  const vb=new Set([sb.juist].concat(sb.alt||[]).flatMap(w)); if(tw.some(x=>/^(niet|geen|nooit)$/.test(x)&&!vb.has(x))) return false;
   const t=' '+tw.join(' ')+' '; if([sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v).join(' '); return k&&t.includes(' '+k+' ') })) return true;   // de voorbeeldverbetering staat erin
   if(tw.filter(x=>!VERBETER_RE.test(x)).every(x=>fw.has(x))) return false;
-  const inhoud=x=>(x.length>=4||/^\d+$/.test(x))&&!VERBETER_RE.test(x)&&!fw.has(x);
+  const inhoud=x=>(x.length>=4||/^\d+$/.test(x))&&!VERBETER_RE.test(x)&&!STOP_VERBETER.has(x)&&!fw.has(x);
   const sleutel=new Set([sb.juist].concat(sb.alt||[]).flatMap(w).filter(inhoud));
-  return tw.some(x=>sleutel.has(x)) }
+  return tw.filter(x=>sleutel.has(x)).length>=(sleutel.size>=3?2:1) }   // bij 3+ sleutelwoorden er twee eisen
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
@@ -713,7 +718,7 @@ function itemHtml(it){
       h=vraag+`<ol class="stappen">${it.stappen.map((s,i)=>i===it.leeg?`<li class="leegstap">${s[0].replace(/\{\?\}/,'<b>…</b>')}<div style="margin-top:8px">${invoerVak('antw')}</div></li>`:`<li>${vulIn(s)}</li>`).join('')}</ol><p class="zacht klein">Vul de lege stap in.</p>`;
       break;
     case 'sab':
-      h=`${tekstBlok(it)}<div class="vraag">${it.sab.intro||it.vraag}</div><p class="zacht">Eén zin klopt niet. Tik op die zin en typ daarna hoe het wel moet.</p>`+
+      h=`${tekstBlok(it)}<div class="vraag">${it.sab.intro||it.vraag}</div><p class="zacht">Eén zin klopt niet. Tik op die zin. Beantwoord daarna de vraag.</p>`+
         `<div class="sabstappen">${it.sab.stappen.map((s,i)=>`<button class="sabstap" data-i="${i}" onclick="kiesSab(${i})"><span class="nr">${i+1}</span><span>${s}</span></button>`).join('')}</div>`+
         `<div id="sabverb" hidden><label class="label">${esc(it.sab.vraag||'Hoe moet het wel?')}</label>${invoerVak('antw')}</div>`;
       break;
@@ -1247,7 +1252,7 @@ const CANON = [
   g:'Jeroen Bosch schildert De tuin der lusten',j:1500,geb:1450,sterf:1516,hints:['Ik woonde en werkte in \'s-Hertogenbosch.','Op mijn schilderijen zie je monsters, duivels en mensen die straf krijgen.','Mijn bekendste schilderij heet De tuin der lusten.'],ka:14,
   uitleg:'Jeroen Bosch was een schilder uit \'s-Hertogenbosch. Hij schilderde monsters en duivels. Zo waarschuwde hij mensen voor zonde en de hel. Zijn werk was al in zijn eigen tijd beroemd in heel Europa.',
   vragen:['Waar waarschuwden de schilderijen van Jeroen Bosch voor?|Voor zonde en de straf in de hel|Voor de Spaanse koning§Bosch schilderde rond 1500, nog voor de Opstand tegen Spanje.|Voor de pest en het water§Zijn schilderijen gaan over goed en kwaad, zonde en de hel.|Voor de Romeinen§Bosch leefde rond 1500, lang na de Romeinen.']},
- {nr:9,naam:'Maria van Bourgondië',alt:['maria van bourgondie'],jaar:'1457 – 1482',tv:4,niv:3,soort:'persoon',kern:'de hertogin die in 1477 het Groot Privilege tekende',
+ {nr:9,naam:'Maria van Bourgondië',alt:['maria van bourgondie'],jaar:'1457 – 1482',tv:4,niv:3,soort:'persoon',kern:'de hertogin van de Nederlanden die met Maximiliaan trouwde',
   g:'Maria van Bourgondië tekent het Groot Privilege',j:1477,geb:1457,sterf:1482,hints:['Mijn vader Karel de Stoute sneuvelde in een veldslag.','Ik moest de gewesten en steden meer rechten geven: het Groot Privilege.','Door mijn huwelijk met Maximiliaan kwamen de Nederlanden bij de Habsburgers.'],ka:17,
   uitleg:'Maria van Bourgondië was hertogin over de Nederlanden. In 1477 moest ze steden en gewesten meer rechten geven. Dat heet het Groot Privilege. Ze trouwde met Maximiliaan van Oostenrijk. Zo kwamen de Nederlanden bij de Habsburgers.',
   vragen:['Wat was het Groot Privilege?|Een lijst met rechten voor de gewesten en steden|Een verbod op handel met Spanje§Het ging om rechten, en de strijd met Spanje kwam pas later.|Een bijbel in het Nederlands§Het was een wettekst met rechten, geen bijbel.|Een vredesverdrag tussen de Friezen en de Romeinen§Het Groot Privilege is van 1477, eeuwen na de Romeinen.','Met wie trouwde Maria van Bourgondië?|Maximiliaan van Oostenrijk|Willem van Oranje§Willem van Oranje werd pas in 1533 geboren, lang na Maria.|Karel de Grote, de keizer van de Franken§Karel de Grote leefde rond 800, bijna zevenhonderd jaar eerder.|Filips II§Filips II was haar achterkleinzoon. Hij leefde later.']},
@@ -1267,7 +1272,7 @@ const CANON = [
   g:'Johan van Oldenbarnevelt wordt onthoofd in Den Haag',j:1619,geb:1547,sterf:1619,hints:['Ik was de belangrijkste bestuurder van Holland: landsadvocaat.','Ik sloot een bestand van twaalf jaar met Spanje.','Na ruzie met prins Maurits werd ik onthoofd.'],ka:24,
   uitleg:'Johan van Oldenbarnevelt was landsadvocaat van Holland, de machtigste bestuurder van de jonge Republiek. Hij sloot het Twaalfjarig Bestand met Spanje. Na een conflict over geloof en macht met stadhouder Maurits werd hij in 1619 onthoofd.',
   vragen:['Met wie kreeg Van Oldenbarnevelt ruzie?|Met stadhouder Maurits|Met Napoleon§Napoleon leefde bijna twee eeuwen later.|Met Karel de Grote§Karel de Grote leefde rond 800, eeuwen eerder.|Met Michiel de Ruyter§De Ruyter was toen nog een kind. De ruzie was met stadhouder Maurits.','Wat was het Twaalfjarig Bestand?|Een wapenstilstand met Spanje van twaalf jaar|Een handelsreis van twaalf jaar§Een bestand is een wapenstilstand: twaalf jaar geen oorlog.|Een school voor twaalfjarigen§Het woord bestand betekent hier: stoppen met vechten.|Een belasting van twaalf procent§Het ging om twaalf jaar zonder oorlog (1609-1621), niet om geld.']},
- {nr:14,naam:'De VOC en de WIC',alt:['voc','wic','voc en wic','de voc','de wic'],jaar:'1602 – 1799',tv:6,niv:5,soort:'gebeurtenis',kern:'handelscompagnieën die met geweld handelden in Azië, Afrika en Amerika',
+ {nr:14,naam:'De VOC en de WIC',mv:true,alt:['voc','wic','voc en wic','de voc','de wic'],jaar:'1602 – 1799',tv:6,niv:5,soort:'gebeurtenis',kern:'handelscompagnieën die met geweld handelden in Azië, Afrika en Amerika',
   g:'De VOC wordt opgericht',j:1602,hints:['Wij waren bedrijven van kooplieden met aandeelhouders.','Wij mochten forten bouwen, verdragen sluiten en oorlog voeren.','De ene handelde in Azië, de andere in Afrika en Amerika.'],ka:25,
   uitleg:'De VOC (1602) handelde in Azië in specerijen. De WIC (1621) handelde in Afrika en Amerika, ook in tot slaaf gemaakte mensen. Ze maakten de Republiek rijk, maar gebruikten daarbij veel geweld.',
   vragen:['Waar handelde de VOC vooral?|In Azië|In Noord-Amerika§In Amerika handelde vooral de WIC, de West-Indische Compagnie.|Rond de Oostzee§De handel op de Oostzee was ouder en hoorde niet bij de VOC.|In Zuid-Europa§VOC betekent Verenigde Oost-Indische Compagnie. Ze voer naar Azië.','Waarin handelde de WIC onder andere?|In tot slaaf gemaakte Afrikanen|In auto\'s§Auto\'s bestaan pas sinds ongeveer 1900. De WIC is veel ouder.|In aardgas§Aardgas werd pas in de twintigste eeuw gewonnen.|In televisies§Televisie bestaat pas sinds de twintigste eeuw.','Waarom is de VOC een omstreden onderwerp?|Ze maakte veel winst maar gebruikte veel geweld|Ze verloor altijd geld§De VOC maakte juist heel veel winst.|Ze handelde alleen in tulpen§De VOC handelde vooral in specerijen uit Azië, niet in tulpen.|Ze was een kerk§De VOC was een handelsbedrijf, geen kerk.']},
@@ -1315,7 +1320,7 @@ const CANON = [
   g:'Betje Wolff en Aagje Deken schrijven de roman Sara Burgerhart',j:1782,hints:['Ik ben een boek dat bestaat uit brieven.','Ik werd geschreven door twee vrouwen.','Ik vertel over een jonge vrouw die zelf wil nadenken en beslissen.'],ka:27,
   uitleg:'Sara Burgerhart (1782) is een roman van Betje Wolff en Aagje Deken. Het boek bestaat uit brieven en gaat over een jonge vrouw die zelfstandig wil zijn. Het wordt gezien als de eerste moderne Nederlandse roman en past bij de verlichting.',
   vragen:['Wie schreven Sara Burgerhart?|Betje Wolff en Aagje Deken|Annie M.G. Schmidt§Annie M.G. Schmidt schreef in de twintigste eeuw, bijvoorbeeld Pluk van de Petteflet.|Multatuli§Multatuli schreef Max Havelaar.|Erasmus en Baruch Spinoza§Erasmus en Spinoza waren geleerden en leefden veel eerder.']},
- {nr:26,naam:'De patriotten',alt:['patriotten'],jaar:'1780 – 1787',tv:7,niv:6,soort:'gebeurtenis',kern:'burgers die zich verzetten tegen stadhouder Willem V',
+ {nr:26,naam:'De patriotten',mv:true,alt:['patriotten'],jaar:'1780 – 1787',tv:7,niv:6,soort:'gebeurtenis',kern:'burgers die zich verzetten tegen stadhouder Willem V',
   g:'Pruisische soldaten maken een einde aan de macht van de patriotten',j:1787,hints:['Wij waren burgers die vonden dat het volk meer te zeggen moest krijgen.','Wij oefenden in schuttersgroepen met wapens.','Wij waren tegen stadhouder Willem V.'],ka:30,
   uitleg:'De patriotten waren burgers die vonden dat het volk meer invloed moest krijgen. Ze verzetten zich tegen stadhouder Willem V en vormden gewapende burgerwachten. In 1787 maakte een Pruisisch leger een einde aan hun macht. In 1795 kwamen ze met Franse hulp terug: de Bataafse Republiek.',
   vragen:['Tegen wie verzetten de patriotten zich?|Stadhouder Willem V|Filips II§Filips II leefde twee eeuwen eerder, in de tijd van de Opstand.|Napoleon§De patriotten zochten juist steun bij Frankrijk.|Karel de Grote§Karel de Grote leefde rond 800.','Wat wilden de patriotten?|Meer invloed voor burgers in het bestuur|Een keizer uit Duitsland§Ze wilden juist meer inspraak voor burgers, geen keizer.|Terug naar de tijd van de Romeinen§Ze wilden iets nieuws: burgers die meebeslissen.|Meer macht voor de stadhouder§Ze wilden de stadhouder juist minder macht geven.']},
@@ -1395,7 +1400,7 @@ const CANON = [
   g:'De eerste verhaaltjes van Jip en Janneke verschijnen',j:1952,geb:1911,sterf:1995,hints:['Ik schreef versjes, liedjes en toneelstukken.','In mijn verhalen hebben kinderen vaak meer verstand dan de grote mensen.','Ik bedacht Jip en Janneke, Pluk en Otje.'],ka:48,
   uitleg:'Annie M.G. Schmidt schreef vanaf de jaren vijftig kinderboeken, liedjes en musicals. Bekend zijn Jip en Janneke en Pluk van de Petteflet. Ze nam het op voor kinderen en eigenwijze mensen, en lachte om stijve regels.',
   vragen:['Welk boek is van Annie M.G. Schmidt?|Pluk van de Petteflet|Het Achterhuis§Het Achterhuis is het dagboek van Anne Frank.|De ontdekking van de hemel§De ontdekking van de hemel is van Harry Mulisch.|Sara Burgerhart§Sara Burgerhart is van Betje Wolff en Aagje Deken.']},
- {nr:46,naam:'Kolen en gas',zin:'kolen en gas',alt:['kolen en aardgas','aardgas','de gasbel'],jaar:'1900 – nu',tv:10,niv:8,soort:'gebeurtenis',mv:true,kern:'de kolenmijnen in Limburg en het aardgas uit Groningen',
+ {nr:46,naam:'Kolen en gas',zin:'kolen en gas',mv:true,alt:['kolen en aardgas','aardgas','de gasbel'],jaar:'1959 – nu',tv:10,niv:8,soort:'gebeurtenis',kern:'de kolenmijnen in Limburg en het aardgas uit Groningen',
   g:'In Slochteren wordt een enorme gasbel ontdekt',j:1959,hints:['In Limburg haalden mijnwerkers mij diep uit de grond.','In 1959 werd onder Groningen een grote voorraad van mij gevonden.','Door mijn winning kwamen er aardbevingen in Groningen.'],ka:47,
   uitleg:'Eerst haalde Nederland steenkool uit mijnen in Limburg. In 1959 werd bij Slochteren een enorme gasbel ontdekt. De mijnen sloten en bijna alle huizen gingen op aardgas. Het gas maakte Nederland rijk, maar de winning veroorzaakte aardbevingen in Groningen.',
   vragen:['Waar werd in 1959 een enorme gasbel ontdekt?|Bij Slochteren in Groningen|In Zuid-Limburg§In Zuid-Limburg zaten de steenkoolmijnen.|In de Beemster§De Beemster is een droogmakerij in Noord-Holland.|In Rotterdam§Rotterdam is een havenstad. Het gas zat in Groningen.','Wat was een nadeel van de gaswinning in Groningen?|Aardbevingen die huizen beschadigden|Er kwam te weinig gas§Het was juist een enorme gasbel.|Er werd geen geld mee verdiend§De staat verdiende er juist heel veel geld mee.|De mijnen gingen open§De kolenmijnen in Limburg gingen juist dicht, ook door het gas.']},
@@ -1465,7 +1470,10 @@ const KAN = Object.fromEntries(KA.map(k=>[k.nr,k]));
 // de canon-ka's die niet in de SLO-onderbouwlijst staan, worden aan het dichtstbijzijnde aspect gekoppeld
 // Vensters waarvan het kenmerkend aspect niet in de onderbouwlijst staat of in een ander tijdvak valt: vast gekozen, of geen
 // (dan geen KA-vragen bij dat venster). Zo komt er nooit een verkeerde koppeling zoals "Indonesië = Duitse bezetting".
-const KA_VAST = {23:29, 27:null, 32:31, 35:null, 36:null, 39:null, 48:null};
+const KA_VAST = {6:null, 8:null, 23:25, 27:null, 28:31, 31:34, 32:31, 33:null, 34:31, 35:null, 36:null, 39:null, 40:null, 42:null, 46:null, 48:null};
+// Let op: de ka-waarden in CANON volgen de officiële nummering; KA hierboven is de eigen samengevoegde onderbouwlijst.
+// 23 slavernij (tv6): handelskapitalisme; 34 Aletta Jacobs: emancipatie (eigen nr 31); 28 Willem I: industrie.
+// Geen kenmerkend aspect dat echt past: 6 Hebban olla vogala, 8 Jeroen Bosch, 33 Van Gogh, 40 watersnood, 42 haven, 46 kolen en gas.
 CANON.forEach(c=>{ if(c.nr in KA_VAST){ c.ka=KA_VAST[c.nr]; c.kaVast=true } });
 CANON.forEach(c=>{ if(c.kaVast) return; if(!KAN[c.ka]){ const k=KA.filter(x=>x.tv===c.tv); c.ka=k.length?k[0].nr:null } if(c.ka&&KAN[c.ka].tv!==c.tv){ const k=KA.filter(x=>x.tv===c.tv); if(k.length) c.ka=k.find(x=>x.nr>=c.ka)?k.find(x=>x.nr>=c.ka).nr:k[k.length-1].nr } });
 
@@ -1552,10 +1560,10 @@ for(let n=1;n<=12;n++){
     LD['T1.orden'].vraag=v=>'Welk van deze tijdvakken was <b>het eerst</b>?';
   } else {
     L({id:`T${n}.orden`,niv:n,dom:'T',sub:'ordenen',naam:'Gebeurtenissen ordenen op de tijdlijn',uitleg:'Bij ordenen zet je gebeurtenissen van lang geleden naar nu. Weet je de jaartallen niet precies? Kijk dan eerst in welk tijdvak iets hoort.',
-      gen:r=>{ const k=n<=4?3:n<=8?4:5; const pool=n>=9?CANON:vensterTot(n); let s; do{ s=r.shuffle(pool).slice(0,k) }while(new Set(s.map(c=>c.j)).size<k); s.sort((a,b)=>a.j-b.j); return {s} },
+      gen:r=>{ const k=n<=4?3:n<=8?4:5; const pool=n>=9?CANON:vensterTot(n); let s, p=0; do{ s=r.shuffle(pool).slice(0,k); p++ }while(new Set(s.map(c=>c.j)).size<k||(p<300&&new Set(s.map(c=>c.tv)).size<k)); s.sort((a,b)=>a.j-b.j); return {s} },
       vraag:v=>'Welke gebeurtenis was <b>het eerst</b>?',
       volg:v=>({vraag:'Zet de gebeurtenissen in de goede volgorde: van lang geleden naar nu.',delen:v.s.map(c=>c.g)}),
-      opties:v=>[[v.s[0].g,true]].concat(v.s.slice(1).map(c=>[c.g,false,'Kijk eerst in welk tijdvak elke gebeurtenis hoort.','volgorde'])),
+      opties:v=>[[v.s[0].g,true]].concat(v.s.slice(1).map(c=>[c.g,false,`Dat was in ${jTekst(c.j)}, in tijdvak ${c.tv}. Kijk eerst in welk tijdvak elke gebeurtenis hoort.`,'volgorde'])),
       goedUitleg:v=>v.s.map(c=>`${c.g} (${jTekst(c.j)})`).join(' → ')+'.'});
   }
   // ---- jaartal → tijdvak ----
@@ -1577,7 +1585,7 @@ for(let n=1;n<=12;n++){
       maak:r=>{ const t=r.pick(TIJDVAKKEN.filter(x=>x.nr<=tvTot(n))); const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd'], fbs=Object.fromEntries(P.map(p=>[Cap(p),`De ${p} ${p==='middeleeuwen'?'zijn':'is'} ${PER_TV[p]}.`]));
         return r.ja() ? {vraag:`Bij welke grote periode hoort tijdvak ${t.nr}, de tijd van ${tvKlein(t)}?`,goed:Cap(t.periode),fout:P.filter(p=>p!==t.periode).map(Cap),fbs,uitleg:`Tijdvak ${t.nr} hoort bij de ${t.periode}.`}
           : (()=>{ const vs=vensterTot(n).filter(c=>c.tv<=tvTot(n)), ps=[...new Set(vs.map(c=>TV(c.tv).periode))], kies=r.pick(ps); // eerst een periode, dan een venster: elke periode even vaak het goede antwoord
-            const c=r.pick(vs.filter(x=>TV(x.tv).periode===kies)); const p=TV(c.tv).periode; return {vraag:`In welke grote periode ${c.mv?'horen':'hoort'} <b>${c.zin||mid(c.naam)}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),fbs,uitleg:`${c.naam} hoort bij tijdvak ${c.tv}. Dat valt in de ${p}.`} })() },
+            const c=r.pick(vs.filter(x=>TV(x.tv).periode===kies)); const p=TV(c.tv).periode; return {vraag:`In welke grote periode ${c.mv?'horen':'hoort'} <b>${c.zin||mid(c.naam)}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),fbs,uitleg:`${c.naam} ${c.mv?'horen':'hoort'} bij tijdvak ${c.tv}. Dat valt in de ${p}.`} })() },
       volgMaak:r=>{ const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd']; const k=r.int(3,4), weg=r.shuffle(P).slice(0,5-k); const s=P.filter(p=>!weg.includes(p));
         return {vraag:'Zet deze grote perioden op de tijdlijn: de oudste bovenaan.',delen:s.map(Cap),uitleg:'Prehistorie → oudheid → middeleeuwen → vroegmoderne tijd → moderne tijd.'} } });
   }
@@ -1635,6 +1643,10 @@ const TIJDWOORDEN = [
 // Per niveau komen de tijdvakken uit FOCUS aan bod. Op de basisschool (Niveau 1–8) heeft elk canonvenster een eigen
 // leerdoel: is dat beheerst, dan licht het venster op de tijdlijn op. In de onderbouw (Niveau 9–12) staan de
 // kenmerkende aspecten centraal en worden de vensters daaraan gekoppeld.
+// kenmerkende aspecten die te veel op elkaar lijken om elkaars foute keuze te zijn (één goed antwoord):
+// Verlichting en wetenschappelijke revolutie (Eise Eisinga), Franse/Bataafse revolutie en parlementair stelsel (patriotten)
+const KA_NIET_SAMEN = {27:[26],26:[27],30:[35],35:[30]};
+const kaMag = (a,x) => !(a&&(KA_NIET_SAMEN[a.nr]||[]).includes(x.nr));
 const buren = (nr,max=10) => TIJDVAKKEN.filter(x=>x.nr!==nr&&x.nr<=Math.max(max,4)).sort((a,b)=>Math.abs(a.nr-nr)-Math.abs(b.nr-nr));
 // Een venster dat over de grens van een tijdvak loopt (de Opstand 1568-1648, slavernij 1637-1863, hunebedden ca. 3000 v.Chr.):
 // tijdvakken die de jaren van het venster raken, zijn geen foute keuze, en bij typen ook goed.
@@ -1661,8 +1673,11 @@ const tvAlt = k => { const t=TV(k); return [tvNaam(k),String(k),'tijdvak '+k,'ti
 const naamAlt = c => (c.alt||[]).concat([c.naam.replace(/^(De|Het) /,'')]);
 const TYP_TV = ' <span class="zacht klein">Typ de naam of het nummer van het tijdvak.</span>';
 // tijdlijn: een eigen item plus anderen uit pool, minstens 25 jaar uit elkaar, gesorteerd van oud naar nieuw
-function tijdlijnReeks(r,eigen,pool,aantal){ const s=[eigen];
-  for(const x of r.shuffle(pool)){ if(s.length>aantal) break; if(s.every(y=>y.nr!==x.nr&&Math.abs(y.j-x.j)>=25)) s.push(x) }
+// wat klopt er niet: de foute zin op een willekeurige plek, zodat de plek niets verraadt
+const schud3 = (r,z,fout) => { const v=r.shuffle(z.map((_,i)=>i)); return {stappen:v.map(i=>z[i]),fout:v.indexOf(fout)} };
+// Het Caribisch gebied (47) is een lange periode zonder één moment: niet in volgordevragen
+function tijdlijnReeks(r,eigen,pool,aantal){ if(eigen.nr===47) return null; const s=[eigen];
+  for(const x of r.shuffle(pool)){ if(s.length>aantal) break; if(x.nr!==47&&s.every(y=>y.nr!==x.nr&&Math.abs(y.j-x.j)>=25)) s.push(x) }
   return s.length>aantal ? s.sort((a,b)=>a.j-b.j) : null }
 // "Wie of wat ben ik?": aanwijzingen één voor één (minder hints = meer sterren)
 const hintBlok = h => `<div class="hintblok"><ol class="hintlijst">${h.map((x,i)=>`<li${i?' hidden':''}>${x}</li>`).join('')}</ol>${h.length>1?`<button type="button" class="knop zacht klein nietlezen" onclick="volgendeHint(this)">Nog een hint (1 van ${h.length})</button>`:''}</div>`;
@@ -1682,7 +1697,7 @@ function tijdvakLD(n,k){
       const jl=/^tot /.test(t.jaren)?t.jaren:'van '+t.jaren.replace(' – ',' tot ');
       if(soort==='naam') return {vraag:`Welk tijdvak loopt <b>${jl}</b>?`,openVraag:`Welk tijdvak loopt <b>${jl}</b>?${TYP_TV}`,open:t.naam,alt:tvAlt(k),goed:`De tijd van ${tvKlein(t)}`,...FB(ander,x=>`De tijd van ${tvKlein(x)}`,fbTv),uitleg:`${t.jaren} is tijdvak ${k}, de tijd van ${tvKlein(t)}.`};
       if(soort==='venster'){ const c=r.pick(vs); return {vraag:`In welk tijdvak ${hoort(c)} <b>${inZin(c)}</b> (${c.jaar})?`,openVraag:`In welk tijdvak ${hoort(c)} <b>${inZin(c)}</b> (${c.jaar})?${TYP_TV}`,open:t.naam,alt:tvAltC(c),goed:tvNaam(k),...FB(zonderOverlap(ander,c),x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam}: ${c.kern}. Dat hoort bij tijdvak ${k} (${tvKlein(t)}).`} }
-      const a=r.pick(ka), anderKa=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3);
+      const a=r.pick(ka), anderKa=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3&&kaMag(a,x));
       if(soort==='ka') return {vraag:`Bij welk tijdvak hoort dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`"${a.ka}" is kenmerkend aspect ${a.nr} van tijdvak ${k}. ${a.uitleg}`};
       if(soort==='kavb') return {vraag:`Bij welk kenmerkend aspect past dit voorbeeld?<br><i>${a.vb}</i>`,goed:a.ka,...FB(anderKa,x=>x.ka,fbKa),uitleg:`${a.vb} Het hoort bij tijdvak ${k}. Het is een voorbeeld van dit kenmerkend aspect: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)}.`};
       return {vraag:`Wat betekent dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:a.uitleg,...FB(anderKa,x=>x.uitleg,x=>`Dat is de uitleg van een ander kenmerkend aspect, uit tijdvak ${x.tv}. Dat aspect heet: ${x.ka.charAt(0).toLowerCase()+x.ka.slice(1)}.`),uitleg:`${a.ka}. ${a.uitleg} Voorbeeld: ${a.vb}`};
@@ -1695,15 +1710,15 @@ function tijdvakLD(n,k){
     sabMaak:r=>{ if(n<3||t.kenmerken.length<3) return null;
       const ver=TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=3); if(!ver.length) return null; const w=r.pick(ver);
       const zin=r.pick(w.kenmerken)+'.', z=r.shuffle(t.kenmerken).slice(0,3).map(x=>x+'.'), pos=r.int(0,3); z.splice(pos,0,zin);
-      return {intro:`Vier zinnen over tijdvak ${k} (${t.jaren}). Eén zin hoort bij een heel ander tijdvak.`,stappen:z,fout:pos,
+      return {intro:`Vier zinnen over tijdvak ${k} (${t.jaren}).`,stappen:z,fout:pos,
         vraag:'Bij welk tijdvak hoort die zin wel? Typ de naam of het nummer.',juist:w.naam,alt:tvAlt(w.nr),uitleg:`"${zin}" hoort bij tijdvak ${w.nr} (${w.jaren}).`} },
     tweeMaak:r=>{ const alle=CANON.filter(c=>c.tv===k), eerder=alle.filter(c=>c.niv<=n), vs=eerder.length?eerder:alle; if(n<5||!vs.length) return null; const c=r.pick(vs);
       const d1={vraag:'In welk tijdvak hoort dit canonvenster?',goed:tvNaam(k),...FB(zonderOverlap(buren(k,tvTot(n)),c),x=>tvNaam(x.nr),fbTv)};
       let d2;
-      if(n>=9&&c.ka&&KAN[c.ka]) d2={vraag:'Bij welk kenmerkend aspect past het?',goed:KAN[c.ka].ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa)};
+      if(n>=9&&c.ka&&KAN[c.ka]) d2={vraag:'Bij welk kenmerkend aspect past het?',goed:KAN[c.ka].ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3&&kaMag(KAN[c.ka],x)),x=>x.ka,fbKa)};
       else{ const sl=c.naam.toLowerCase().split(/\W+/).filter(w=>w.length>=5), km=t.kenmerken.filter(x=>!sl.some(w=>x.toLowerCase().includes(w)));   // geen zin die het venster zelf herhaalt
         d2={vraag:'Welke zin past ook bij dit tijdvak?',goed:r.pick(km.length?km:t.kenmerken)+'.',...FB(TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=2),x=>r.pick(x.kenmerken)+'.',x=>`Dat past bij tijdvak ${x.nr}, de tijd van ${tvKlein(x)} (${x.jaren}).`)} }
-      return {intro:`<div class="leestekst bron"><b>${c.naam}</b>: ${c.kern}.</div>`,delen:[d1,d2],uitleg:`${c.naam} hoort bij tijdvak ${k} (${t.jaren}).${d2.goed&&n>=9&&KAN[c.ka]?' Het past bij: '+KAN[c.ka].ka.charAt(0).toLowerCase()+KAN[c.ka].ka.slice(1)+'.':''}`} },
+      return {intro:`<div class="leestekst bron"><b>${c.naam}</b>: ${c.kern}.</div>`,delen:[d1,d2],uitleg:`${c.naam} ${hoort(c)} bij tijdvak ${k} (${t.jaren}).${d2.goed&&n>=9&&KAN[c.ka]?' Het past bij: '+KAN[c.ka].ka.charAt(0).toLowerCase()+KAN[c.ka].ka.slice(1)+'.':''}`} },
     koppel:(v,r)=>{ const ks=r.shuffle(TIJDVAKKEN.filter(x=>x.nr!==k&&x.nr<=Math.max(4,tvTot(n)))).slice(0,3).concat([t]); return {vraag:'Koppel elk tijdvak aan de goede jaren.',paren:r.shuffle(ks).map(x=>[`${x.nr}. ${x.naam}`,x.jaren])} }
   });
 }
@@ -1733,20 +1748,20 @@ function vensterLD(c){
       if(s==='hints'){ const zelfde=a.filter(x=>x.soort===c.soort); return {vraag:`<b>Wie of wat ben ik?</b>${hintBlok(c.hints)}`,openVraag:`<b>Wie of wat ben ik?</b> Typ de naam.${hintBlok(c.hints)}`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(zelfde.length>=3?zelfde:a,x=>x.naam,fbVenster),uitleg:`Het gaat over ${inZin(c)} (${c.jaar}). ${kernZin(c)}`} }
       if(s==='kern') return {vraag:`Welk canonvenster is dit?<br><i>${Cap(c.kern)}.</i>`,openVraag:`Welk canonvenster is dit? Typ de naam.<br><i>${Cap(c.kern)}.</i>`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(a,x=>x.naam,fbVenster),uitleg:`Het gaat over ${inZin(c)} (${c.jaar}). ${kernZin(c)}`};
       if(s==='wat') return {vraag:`Wie of wat ${c.mv?'waren':'was'} <b>${inZin(c)}</b>?`,goed:Cap(c.kern),...FB(a,x=>Cap(x.kern),x=>`Dat is ${mid(x.naam)} (${x.jaar}).`),uitleg:`Het gaat over ${inZin(c)} (${c.jaar}). ${kernZin(c)}`};
-      if(s==='tijdvak') return {vraag:`In welk tijdvak ${hoort(c)} <b>${inZin(c)}</b>?`,openVraag:`In welk tijdvak ${hoort(c)} <b>${inZin(c)}</b>?${TYP_TV}`,open:t.naam,alt:tvAltC(c),goed:tvNaam(c.tv),...FB(zonderOverlap(buren(c.tv),c),x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}. Dat is de tijd van ${tvKlein(t)}.`};
+      if(s==='tijdvak') return {vraag:`In welk tijdvak ${hoort(c)} <b>${inZin(c)}</b>?`,openVraag:`In welk tijdvak ${hoort(c)} <b>${inZin(c)}</b>?${TYP_TV}`,open:t.naam,alt:tvAltC(c),goed:tvNaam(c.tv),...FB(zonderOverlap(buren(c.tv),c),x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam} (${c.jaar}) ${hoort(c)} bij tijdvak ${c.tv}. Dat is de tijd van ${tvKlein(t)}.`};
       if(s==='jaar') return {vraag:`Welke jaartallen horen bij <b>${inZin(c)}</b>?`,goed:c.jaar,...FB((l=>l.length>=3?l:a.filter(x=>x.jaar!==c.jaar))(a.filter(x=>x.jaar!==c.jaar&&/–/.test(x.jaar)===/–/.test(c.jaar))),x=>x.jaar,x=>`Bij ${mid(x.naam)} horen de jaartallen ${x.jaar}.`),uitleg:`${c.naam}: ${c.jaar}. ${c.g} in ${jTekst(c.j)}.`};
       const q=r.pick(extra); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${inZin(c)} (${c.jaar}). ${kernZin(c)}`});
     },
     volgMaak:r=>{ const s=tijdlijnReeks(r,c,CANON.filter(x=>x.niv<=Math.max(c.niv,2)),c.niv<=4?2:3); if(!s) return null;
       return {vraag:'Zet deze canonvensters op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>x.naam),uitleg:s.map(x=>`${x.naam}: ${jTekst(x.j)}`).join(' · ')} },
     sabMaak:r=>{ if(c.niv<3) return null;
-      const z=[`${c.naam} hoort bij tijdvak ${c.tv} (${tvKlein(t)}).`,`${Cap(c.g)} (${jTekst(c.j)}).`,`${c.naam}: ${c.kern}.`];
+      const z=[`${c.naam} ${hoort(c)} bij tijdvak ${c.tv} (${tvKlein(t)}).`,`${Cap(c.g)} (${jTekst(c.j)}).`,`${c.naam}: ${c.kern}.`];
       if(r.ja()){ const ver=zonderOverlap(TIJDVAKKEN.filter(x=>Math.abs(x.nr-c.tv)>=2),c); const w=r.pick(ver);
-        z[0]=`${c.naam} hoort bij tijdvak ${w.nr} (${tvKlein(w)}).`;
-        return {intro:`Drie zinnen over <b>${inZin(c)}</b>.`,stappen:z,fout:0,vraag:'Bij welk tijdvak hoort het wel? Typ de naam of het nummer.',juist:t.naam,alt:tvAltC(c),uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${c.tv}. Dat is de tijd van ${tvKlein(t)}.`} }
+        z[0]=`${c.naam} ${hoort(c)} bij tijdvak ${w.nr} (${tvKlein(w)}).`;
+        return {intro:`Drie zinnen over <b>${inZin(c)}</b>.`,...schud3(r,z,0),vraag:'Bij welk tijdvak hoort het wel? Typ de naam of het nummer.',juist:t.naam,alt:tvAltC(c),uitleg:`${c.naam} (${c.jaar}) ${hoort(c)} bij tijdvak ${c.tv}. Dat is de tijd van ${tvKlein(t)}.`} }
       const o=r.pick(anderen().filter(x=>x.soort===c.soort).concat(anderen()).slice(0,8)); if(!o) return null;
       z[2]=`${c.naam}: ${o.kern}.`;
-      return {intro:`Drie zinnen over <b>${inZin(c)}</b>.`,stappen:z,fout:2,vraag:'Over welk canonvenster gaat die beschrijving wel? Typ de naam.',juist:o.naam,alt:naamAlt(o),uitleg:`"${Cap(o.kern)}" is ${o.naam}. ${c.naam}: ${c.kern}.`} },
+      return {intro:`Drie zinnen over <b>${inZin(c)}</b>.`,...schud3(r,z,2),vraag:'Over welk canonvenster gaat die beschrijving wel? Typ de naam.',juist:o.naam,alt:naamAlt(o),uitleg:`"${Cap(o.kern)}" is ${o.naam}. ${c.naam}: ${c.kern}.`} },
     tweeMaak:r=>{ if(c.niv<5) return null; const a=anderen();
       return {intro:`<div class="leestekst bron">${c.hints.slice(0,2).join(' ')}</div>`,delen:[
         {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(a,x=>x.naam,fbVenster)},
@@ -1773,9 +1788,9 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
     uitleg:`De vensters uit tijdvak ${k} zijn voorbeelden van de kenmerkende aspecten van de tijd van ${tvKlein(TV(k))}. Met een venster kun je een kenmerkend aspect uitleggen.`,
     // kern: een kenmerkend aspect komt maar één keer per ronde terug (ook niet andersom gevraagd)
     maak:r=>{ const c=r.pick(vs), a=KAN[c.ka], s=r.pick(['ka','ka','venster','extra','hints']);
-      const kaFout=FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa), vFout=FB(CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.naam,x=>`${x.naam} hoort bij tijdvak ${x.tv}. ${kernZin(x)}`);
+      const kaFout=FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3&&kaMag(a,x)),x=>x.ka,fbKa), vFout=FB(CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.naam,x=>`${x.naam} ${hoort(x)} bij tijdvak ${x.tv}. ${kernZin(x)}`);
       if(s==='ka'&&a) return {kern:'ka '+a.nr,vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,...kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij dit kenmerkend aspect van tijdvak ${k}: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)}.`};
-      if(s==='venster'&&a) return {kern:'ka '+a.nr,vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) is een voorbeeld. ${kernZin(c)}`};
+      if(s==='venster'&&a) return {kern:'ka '+a.nr,vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) ${c.mv?'zijn':'is'} een voorbeeld. ${kernZin(c)}`};
       if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster),uitleg:`Het gaat over ${mid(c.naam)}: ${c.kern}.`};
       const q=lijstMC(r.pick(c.vragen)); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||c.uitleg,fb:`Dat past niet bij ${mid(c.naam)} (${c.jaar}). ${kernZin(c)}`}); },
     volgMaak:r=>{ const s=tijdlijnReeks(r,r.pick(vs),CANON,3); if(!s) return null;
@@ -1783,19 +1798,21 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
     tweeMaak:r=>{ const c=r.pick(vs), a=KAN[c.ka]; if(!a) return null;
       return {intro:`<div class="leestekst bron">${Cap(c.kern)}.</div>`,delen:[
         {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster)},
-        {vraag:'Bij welk kenmerkend aspect past het?',goed:a.ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.ka,fbKa)}],
-        uitleg:`${c.naam} (${c.jaar}) hoort bij tijdvak ${k}. Het past bij dit kenmerkend aspect: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)}.`} },
+        {vraag:'Bij welk kenmerkend aspect past het?',goed:a.ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3&&kaMag(a,x)),x=>x.ka,fbKa)}],
+        uitleg:`${c.naam} (${c.jaar}) ${hoort(c)} bij tijdvak ${k}. Het past bij dit kenmerkend aspect: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)}.`} },
     anders:()=>vs.map(c=>`<b>${mid(c.naam)}</b>: ${c.kern}.`).join(' ')
   });
 });
 
 // ---------- Begrippen ----------
 // 'begrip|betekenis' (po = basisschool, vo = onderbouw)
+// andere woorden die ook goed zijn bij een getypt begrip
+const BEGRIP_ALT = {edelman:['edele','edelen','edelvrouw','heer','leenheer','adel']};
 const BEGRIPPEN = {
  1:{po:['jager-verzamelaar|iemand die leeft van jagen, vissen en planten zoeken','nomade|iemand die geen vaste woonplaats heeft en rondtrekt','landbouw|het verbouwen van gewassen zoals graan','veeteelt|het houden van dieren zoals koeien, schapen en geiten','hunebed|een grafkamer van grote zwerfkeien','prehistorie|de tijd waarin mensen nog niet konden schrijven','archeoloog|iemand die resten uit het verleden opgraaft en onderzoekt','steentijd|de lange periode waarin mensen hun werktuigen vooral van steen maakten','grafgift|een voorwerp dat bij een dode in het graf werd gelegd','zwerfkei|een grote steen, in de ijstijd meegevoerd door het ijs'],
-    vo:['landbouwsamenleving|een samenleving waarin de meeste mensen leven van het verbouwen van gewassen en het houden van vee','vuursteen|harde steen waarvan werktuigen zoals bijlen en messen werden gemaakt','landbouwrevolutie|de overgang van jagen en verzamelen naar landbouw en een vaste woonplaats','bronstijd|de periode waarin mensen werktuigen gingen maken van brons']},
+    vo:['landbouwsamenleving|een samenleving waarin de meeste mensen leven van het verbouwen van gewassen en het houden van vee','vuursteen|harde steen waarvan werktuigen zoals bijlen en messen werden gemaakt','landbouwrevolutie|de overgang van jagen en verzamelen naar landbouw en een vaste woonplaats']},
  2:{po:['Romeinen|het volk uit Rome dat een groot rijk veroverde','limes|de grens van het Romeinse Rijk, in Nederland langs de Rijn','castellum|een Romeins fort langs de grens','Germanen|volken die ten noorden van de Rijn woonden','democratie|een bestuur waarbij het volk meebeslist','tempel|een gebouw waarin goden werden vereerd','keizer|de hoogste heerser van het Romeinse Rijk','gladiator|een man die in een arena vocht voor het publiek','aquaduct|een waterleiding waarmee de Romeinen water naar hun steden brachten'],
-    vo:['stadstaat|een stad die met het land eromheen een eigen staat vormt, zoals Athene','burgerschap|de rechten en plichten die je hebt als lid van een staat','romanisering|het overnemen van de Romeinse manier van leven door andere volken','monotheïsme|het geloof in één god','polytheïsme|het geloof in meerdere goden','filosoof|iemand die nadenkt over de wereld en zoekt naar verklaringen']},
+    vo:['bronstijd|de periode waarin mensen werktuigen gingen maken van brons','stadstaat|een stad die met het land eromheen een eigen staat vormt, zoals Athene','burgerschap|de rechten en plichten die je hebt als lid van een staat','romanisering|het overnemen van de Romeinse manier van leven door andere volken','monotheïsme|het geloof in één god','polytheïsme|het geloof in meerdere goden','filosoof|iemand die nadenkt over de wereld en zoekt naar verklaringen']},
  3:{po:['monnik|een man die in een klooster leeft voor zijn geloof','klooster|een gebouw waar monniken of nonnen samenwonen en bidden','ridder|een soldaat te paard die zijn heer diende','bekeren|iemand overhalen een ander geloof aan te nemen','hofstelsel|een systeem waarbij boeren op het land van een heer werken','horige|een boer die voor een heer werkte en niet weg mocht','leenstelsel|een heer geeft land aan een leenman voor trouw en hulp','abt|het hoofd van een klooster','non|een vrouw die in een klooster leeft voor haar geloof','Vikingen|zeevaarders uit Scandinavië die kusten plunderden en handel dreven'],
     vo:['vazal|iemand die land in leen kreeg van een heer en hem trouw beloofde','feodaal|georganiseerd volgens het leenstelsel, met heren en vazallen','zelfvoorzienend|alles wat je nodig hebt zelf maken en verbouwen, zonder handel','islam|het geloof dat in de zevende eeuw door de profeet Mohammed werd verkondigd','domein|het landgoed van een heer met een hof en akkers','missionaris|iemand die andere volken bekeert tot zijn geloof']},
  4:{po:['stadsrechten|rechten die een stad kreeg, zoals een eigen bestuur en markt','gilde|een vereniging van ambachtslieden met hetzelfde beroep','ambacht|een beroep waarbij je met je handen iets maakt','kruistocht|een tocht van christelijke ridders om Jeruzalem te veroveren','Hanze|een samenwerking van handelssteden rond de Noordzee en Oostzee','kasteel|een versterkt huis van een edelman','stadsmuur|een muur rond een stad om die te beschermen tegen aanvallen','pelgrim|iemand die een reis maakt naar een heilige plaats','edelman|iemand van adel die land en macht had'],
@@ -1822,7 +1839,7 @@ function begripLD(n,k,lv){
   const anderen=()=>eigen.concat(begr(k===1?2:k-1,lv),begr(k===10?9:k+1,lv));
   return MC({id:`B${n}.tv${k}`,niv:n,dom:'B',sub:'tv'+k,tv:k,naam:`Begrippen bij tijdvak ${k}: ${TV(k).naam}`,open:true,
     uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen. Bijvoorbeeld: ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je ze, dan begrijp je de verhalen beter.`,
-    maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={kern:'begrip '+x.b,open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b],uitleg:`${Cap(x.b)}: ${x.u}.`};
+    maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={kern:'begrip '+x.b,open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b].concat(BEGRIP_ALT[x.b]||[]),uitleg:`${Cap(x.b)}: ${x.u}.`};
       // om en om: van uitleg naar begrip, of van begrip naar uitleg (typen vraagt altijd het begrip)
       if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),...FB(anderen().filter(y=>y.b!==x.b&&magSamen(x,y)),y=>Cap(y.u),y=>`Dat is de betekenis van ${y.b}.`)},basis);
       return Object.assign({vraag:vraagB,goed:x.b,...FB(anderen().filter(y=>y.b!==x.b&&magSamen(x,y)),y=>y.b,y=>`Dat klopt niet. ${Cap(y.b)}: ${y.u}.`)},basis) },
@@ -2056,12 +2073,12 @@ for(let n=1;n<=12;n++){
 // ---------- Verbanden ----------
 // oorzaak en gevolg: 'b|oorzaak|gevolg'
 const OORZAAK = [ // 'band|tijdvak|oorzaak|gevolg'
- '1|1|Mensen gingen landbouw bedrijven|ze gingen op één vaste plek wonen',
- '1|1|Jagers trokken achter de kuddes dieren aan|ze hadden geen vaste woonplaats',
- '1|1|Mensen wilden hun doden eren|ze bouwden hunebedden als graven',
- '1|1|Mensen leerden vuursteen te bewerken|ze maakten scherpe bijlen, messen en pijlpunten',
+ '1|1|Mensen gingen landbouw bedrijven|mensen gingen op één vaste plek wonen',
+ '1|1|Jagers trokken achter de kuddes dieren aan|jagers hadden geen vaste woonplaats',
+ '1|1|Mensen wilden hun doden eren|mensen bouwden hunebedden als graven',
+ '1|1|Mensen leerden vuursteen te bewerken|mensen maakten scherpe bijlen, messen en pijlpunten',
  '1|1|Het werd na de laatste ijstijd warmer|er groeiden meer bossen en er kwamen andere dieren',
- '1|2|De Romeinen wilden hun rijk beschermen|ze bouwden forten langs de Rijn',
+ '1|2|De Romeinen wilden hun rijk beschermen|de Romeinen bouwden forten langs de Rijn',
  '1|2|De Romeinen veroverden het zuiden van Nederland|er kwamen wegen, steden en badhuizen',
  '1|2|Romeinse soldaten hadden veel eten nodig|boeren verkochten graan en vee aan het leger',
  '1|3|Monniken schreven boeken met de hand over|boeken waren zeldzaam en duur',
@@ -2069,20 +2086,20 @@ const OORZAAK = [ // 'band|tijdvak|oorzaak|gevolg'
  '1|3|Vikingen vielen plaatsen aan de kust en langs rivieren aan|mensen bouwden burgen met wallen om zich te beschermen',
  '1|4|Er kwam meer handel|steden groeiden',
  '1|4|De boekdrukkunst werd uitgevonden|boeken werden goedkoper en meer mensen konden lezen',
- '1|4|Steden kregen stadsrechten|ze mochten zelf rechtspreken en een markt houden',
+ '1|4|Steden kregen stadsrechten|steden mochten zelf rechtspreken en een markt houden',
  '1|4|In de steden woonden mensen dicht op elkaar, zonder riool|de pest kon zich snel verspreiden',
- '2|4|Ambachtslieden wilden hun vak en hun prijzen beschermen|ze richtten gilden op',
+ '2|4|Ambachtslieden wilden hun vak en hun prijzen beschermen|ambachtslieden richtten gilden op',
  '1|5|De Spaanse koning vervolgde protestanten en hief hoge belastingen|de Nederlanden kwamen in opstand',
- '1|5|Willem van Oranje leidde de Opstand tegen Spanje|Filips II zette een prijs op zijn hoofd',
+ '1|5|Willem van Oranje leidde de Opstand tegen Spanje|Filips II wilde Willem van Oranje laten doden',
  '1|5|Veel mensen waren boos op de rijke katholieke kerk|in 1566 werden in de Beeldenstorm beelden in kerken vernield',
  '2|5|De watergeuzen veroverden in 1572 Den Briel|veel steden in Holland kozen de kant van de Opstand',
  '2|5|Antwerpen viel in 1585 in Spaanse handen|veel kooplieden vluchtten naar Amsterdam',
  '2|6|De VOC handelde in specerijen uit Azië|de Republiek werd rijk',
- '1|6|Kooplieden wilden geld verdienen met nieuw land|ze lieten de Beemster droogmalen',
- '1|6|Rijke burgers wilden laten zien hoe rijk ze waren|ze lieten portretten van zichzelf schilderen',
+ '1|6|Kooplieden wilden geld verdienen met nieuw land|kooplieden lieten de Beemster droogmalen',
+ '1|6|Rijke burgers wilden laten zien hoe rijk ze waren|rijke burgers lieten portretten van zichzelf schilderen',
  '2|6|Engeland wilde de zeehandel niet aan de Republiek laten|er kwamen zeeoorlogen tussen Engeland en de Republiek',
  '2|6|Frankrijk, Engeland, Munster en Keulen vielen tegelijk de Republiek aan|het jaar 1672 heet het Rampjaar',
- '2|7|De patriotten wilden meer inspraak voor burgers|ze kregen ruzie met stadhouder Willem V',
+ '2|7|De patriotten wilden meer inspraak voor burgers|de patriotten kregen ruzie met stadhouder Willem V',
  '2|7|Geleerden vertrouwden op hun verstand en deden proeven|er kwamen veel nieuwe ontdekkingen',
  '2|7|Handelaren wilden veel suiker en koffie verkopen|tot slaaf gemaakte Afrikanen moesten op plantages in Suriname werken',
  '2|8|Er werden fabrieken met stoommachines gebouwd|veel mensen trokken van het platteland naar de stad',
@@ -2102,18 +2119,18 @@ const OORZAAK = [ // 'band|tijdvak|oorzaak|gevolg'
  '3|1|Boeren maakten meer voedsel dan ze zelf nodig hadden|er ontstond ruilhandel en mensen kregen een ambacht',
  '3|2|Rome bouwde in veroverde gebieden wegen, steden en tempels|de Romeinse cultuur verspreidde zich over het rijk (romanisering)',
  '3|3|Het West-Romeinse Rijk viel uiteen|handel en steden namen af; bijna iedereen leefde van landbouw',
- '3|3|Koningen konden hun grote rijk niet alleen besturen|ze gaven edelen land in leen, voor trouw (leenstelsel)',
+ '3|3|Koningen konden hun grote rijk niet alleen besturen|koningen gaven edelen land in leen, voor trouw (leenstelsel)',
  '3|4|Steden werden rijk door handel en ambacht|vorsten zochten steun en belastinggeld bij de steden',
  '3|4|De kruistochten brachten Europeanen in contact met het Midden-Oosten|de handel tussen Europa en het oosten groeide',
  '3|5|Luther verspreidde zijn kritiek op de kerk met gedrukte pamfletten|zijn ideeën verspreidden zich snel door Europa',
  '3|5|Europeanen zochten een zeeroute naar de specerijen in Azië|de Europese overzeese expansie begon',
  '3|6|De Republiek gaf meer vrijheid van geloof dan andere landen|protestanten uit Antwerpen en Joden uit Portugal vluchtten naar Amsterdam',
- '3|7|Vorsten wilden alle macht hebben|ze bouwden een eigen leger en bestuur op met ambtenaren',
+ '3|7|Vorsten wilden alle macht hebben|vorsten bouwden een eigen leger en bestuur op met ambtenaren',
  '3|7|Verlichtingsdenkers vonden dat de macht bij het volk hoort|er kwamen revoluties in Amerika en Frankrijk',
  '3|8|De industrialisatie zorgde voor slechte omstandigheden voor arbeiders|er ontstonden vakbonden en socialistische partijen',
  '3|9|De beurskrach van 1929|miljoenen mensen werden werkloos in de economische wereldcrisis',
  '3|9|Japan bezette Nederlands-Indië in de Tweede Wereldoorlog|de onafhankelijkheidsbeweging werd sterker',
- '3|10|Na de Tweede Wereldoorlog wilden Europese landen nooit meer oorlog|ze gingen economisch samenwerken'
+ '3|10|Na de Tweede Wereldoorlog wilden Europese landen nooit meer oorlog|Europese landen gingen economisch samenwerken'
 ];
 const VERANDER = [
  '1|Wat veranderde er toen jagers boeren werden?|Ze gingen op één plek wonen|Ze gingen in grote steden wonen§Grote steden kwamen pas duizenden jaren later.|Ze trokken vaker rond§Boeren trokken juist minder rond: ze bleven bij hun akkers.|Er veranderde eigenlijk niets§Er veranderde veel: mensen gingen op één plek wonen.|Boeren moesten bij hun akkers en dieren blijven.',
@@ -2168,7 +2185,7 @@ for(let n=1;n<=12;n++){
       : {vraag:`<i>${Cap(q.g)}.</i><br>Wat was daarvan de <b>oorzaak</b>?`,goed:q.o,...FB(ander,x=>x.o,x=>`Dat is de oorzaak van iets anders. Het gevolg: ${Cap(x.g)}.`),uitleg:`Oorzaak: ${q.o}. Gevolg: ${Cap(q.g)}.`} },
     koppel:(v,r)=>{ const ks=r.shuffle(po).slice(0,4); return {vraag:'Koppel elke oorzaak aan het gevolg.',paren:ks.map(x=>[x.o,Cap(x.g)])} } });
   MC({id:`V${n}.verandering`,niv:n,dom:'V',sub:'verandering',naam:'Wat veranderde er en wat bleef hetzelfde?',waarom:'Vergelijk het voor en het na: wat was er daarna anders dan ervoor, en wat bleef hetzelfde?',
-    uitleg:'Geschiedenis gaat over verandering: wat was anders dan ervoor? Maar ook over continuïteit: wat bleef hetzelfde? Vergelijk steeds het "voor" en het "na".',
+    uitleg:'Geschiedenis gaat over verandering: wat was anders dan ervoor? Maar ook over wat hetzelfde bleef. Dat heet continuïteit. Vergelijk steeds het "voor" en het "na".',
     maak:r=>{ const q=r.pick(binnenBand(PV,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:q.uitleg} },
     tikMaak:r=>Object.assign(tikVier(r,VERANDER_TIK,'v'),{vraag:'Tik alle zinnen aan die over een <b>verandering</b> gaan. De andere zinnen gaan over iets wat hetzelfde bleef.',zinnen:true,
       uitleg:'Een verandering: na een bepaald moment was het anders dan ervoor. Continuïteit: iets bleef lange tijd hetzelfde.'}) });
@@ -2194,27 +2211,27 @@ const BEELDEN = [
  {"id": "parthenon", "tv": 2, "soort": "plek", "wat": "het Parthenon in Athene", "naam": null, "alt": [], "uitleg": "Het Parthenon is een Griekse tempel op de Akropolis in Athene. De Grieken bouwden hem in de 5e eeuw v.Chr. voor Athena.", "maker": "Jebulon", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 640, "h": 413, "pagina": "https://commons.wikimedia.org/wiki/File:Restoration_work_Parthenon_facade_Acropolis_Athens_Greece.jpg"},
  {"id": "piramides", "tv": 2, "soort": "plek", "wat": "de piramides van Gizeh", "naam": null, "alt": [], "uitleg": "De piramides van Gizeh in Egypte zijn ruim 4500 jaar oud. Het zijn graven van de farao's, de koningen van Egypte.", "maker": "Eduard Spelterini", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 469, "pagina": "https://commons.wikimedia.org/wiki/File:Spelterini_Pyramids.jpg"},
  {"id": "book-of-kells", "tv": 3, "soort": "voorwerp", "wat": "een boek dat monniken met de hand maakten", "naam": null, "alt": [], "uitleg": "Het Book of Kells is een boek met de vier evangeliën. Monniken in Ierland schreven en versierden het rond 800, letter voor letter.", "maker": "", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 483, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Book_of_Kells_ChiRho_Folio_34R.png", "gemaakt": "tijd", "wanneer": "rond 800, door monniken", "redeneer": "Waarom versierden monniken hun boeken zo mooi?|Om God te eren: de bijbel was het belangrijkste boek|Om de boeken op de markt te verkopen§Monniken maakten deze boeken voor kerk en klooster, niet om te verkopen.|Omdat er nog geen letters bestonden§Er staan juist veel letters in. De versieringen kwamen erbij.|Omdat kinderen ermee leerden lezen§Gewone kinderen leerden toen bijna nooit lezen. Het boek was voor de kerk."},
- {"id": "karel-de-grote", "tv": 3, "soort": "persoon", "wat": "Karel de Grote", "naam": "Karel de Grote", "alt": ["Karel", "Charlemagne"], "uitleg": "Dit is Karel de Grote met kroon, zwaard en rijksappel. Hij regeerde rond 800 over een groot rijk. De schilder Albrecht Dürer maakte dit schilderij ruim 700 jaar later.", "maker": "Albrecht Dürer", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 289, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Emperor_Charlemagne_-_WGA06998.jpg", "gemaakt": "later", "wanneer": "rond 1512, ruim 700 jaar na Karel de Grote", "redeneer": "Albrecht Dürer schilderde Karel de Grote rond 1512. Hoe wist Dürer hoe Karel eruitzag?|Dat wist hij niet precies: hij bedacht het zelf|Hij had Karel zelf ontmoet§Karel leefde rond 800, ruim 700 jaar eerder. Dürer kon hem niet ontmoeten.|Hij keek naar een foto van Karel§Foto's bestonden nog niet. Die kwamen pas na 1800.|Karel had hem een brief met een tekening gestuurd§Karel was al eeuwen dood toen Dürer leefde."},
+ {"id": "karel-de-grote", "tv": 3, "soort": "persoon", "wat": "Karel de Grote", "naam": "Karel de Grote", "alt": ["Karel", "Charlemagne"], "uitleg": "Dit is Karel de Grote met kroon, zwaard en rijksappel. Hij regeerde rond 800 over een groot rijk. De schilder Albrecht Dürer maakte dit schilderij ruim 700 jaar later.", "maker": "Albrecht Dürer", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 289, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Emperor_Charlemagne_-_WGA06998.jpg", "gemaakt": "later", "wanneer": "rond 1512, ruim 700 jaar na Karel de Grote", "stam": "rond 1512 (Karel de Grote leefde rond 800)", "redeneer": "Albrecht Dürer schilderde Karel de Grote rond 1512. Hoe wist Dürer hoe Karel eruitzag?|Dat wist hij niet precies: hij bedacht het zelf|Hij had Karel zelf ontmoet§Karel leefde rond 800, ruim 700 jaar eerder. Dürer kon hem niet ontmoeten.|Hij keek naar een foto van Karel§Foto's bestonden nog niet. Die kwamen pas na 1800.|Karel had hem een brief met een tekening gestuurd§Karel was al eeuwen dood toen Dürer leefde."},
  {"id": "karolingische-munt", "tv": 3, "soort": "voorwerp", "wat": "een zilveren munt uit de tijd van Karel de Grote", "naam": null, "alt": [], "uitleg": "Dit is een zilveren munt van een kleinzoon van Karel de Grote. Karel liet in zijn hele rijk dezelfde munten maken. Zijn familie ging daarmee door. Zo werd handel makkelijker.", "maker": "PHGCOM, photographed at Cabinet des Médailles", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 637, "pagina": "https://commons.wikimedia.org/wiki/File:Pepin_I_Aquitaine_denier_817_838.jpg", "gemaakt": "tijd", "wanneer": "rond 820"},
  {"id": "monnik-schrijft", "tv": 3, "soort": "gebeurtenis", "wat": "iemand die een boek met de hand overschrijft", "naam": null, "alt": [], "uitleg": "Een man schrijft een boek met de hand over. Vóór de boekdrukkunst schreven monniken en schrijvers alle boeken met de hand.", "maker": "Jean Le Tavernier", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 600, "h": 464, "pagina": "https://commons.wikimedia.org/wiki/File:Escribano.jpg", "gemaakt": "tijd", "wanneer": "in de vijftiende eeuw"},
  {"id": "oseberg-schip", "tv": 3, "soort": "voorwerp", "wat": "een Vikingschip", "naam": null, "alt": [], "uitleg": "Op deze foto uit 1904 graven mensen in Noorwegen een Vikingschip op. Het schip lag als graf onder de grond. De Vikingen voeren met zulke snelle schepen over zee en rivieren. Ze kwamen ook naar Dorestad bij Utrecht.", "maker": "", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 485, "pagina": "https://commons.wikimedia.org/wiki/File:Excavation_Oseberg_ship_1.jpg", "gemaakt": "later", "wanneer": null},
- {"id": "utrechts-psalter", "tv": 3, "soort": "voorwerp", "wat": "het Utrechts Psalter", "naam": null, "alt": [], "uitleg": "Het Utrechts Psalter is een boek met psalmen. Monniken schreven en tekenden het rond 830 met de hand. Het ligt nu in Utrecht.", "maker": "", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 477, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Utrecht_Psalter.jpg", "gemaakt": "tijd", "wanneer": "rond 830, door monniken"},
+ {"id": "utrechts-psalter", "tv": 3, "soort": "voorwerp", "wat": "het Utrechts Psalter", "naam": null, "alt": [], "uitleg": "Het Utrechts Psalter is een boek met psalmen. Monniken schreven en tekenden het rond 830 met de hand. Het ligt nu in Utrecht.", "maker": "", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 477, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Utrecht_Psalter.jpg", "gemaakt": "", "wanneer": "rond 830, door monniken"},
  {"id": "arnolfini", "tv": 4, "soort": "voorwerp", "wat": "een schilderij van een rijk echtpaar", "naam": null, "alt": [], "uitleg": "Dit schilderij van Jan van Eyck is uit 1434. Je ziet een rijke koopman en zijn vrouw in Brugge. In de steden van de Nederlanden werden kooplieden steeds rijker.", "maker": "Jan van Eyck", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 468, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Van_Eyck_-_Arnolfini_Portrait.jpg", "gemaakt": "tijd", "wanneer": "in 1434, door Jan van Eyck", "redeneer": "Waarom liet een rijke koopman zich zo laten schilderen?|Om te laten zien hoe rijk en belangrijk hij was|Omdat hij arm was en geld nodig had§Een schilderij was duur. Alleen rijke mensen konden dat betalen.|Omdat het van de kerk moest§De kerk verplichtte niemand om een portret te laten maken.|Om het als reclame voor een winkel te gebruiken§Het schilderij was voor in huis. Het liet rijkdom zien, geen reclame."},
  {"id": "bayeux-tapijt", "tv": 4, "soort": "gebeurtenis", "wat": "een geborduurde strijd uit 1066", "naam": null, "alt": [], "uitleg": "Het tapijt van Bayeux is een lange geborduurde strook stof. Het vertelt hoe Normandische ridders in 1066 Engeland veroverden.", "maker": "Myrabella", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 557, "pagina": "https://commons.wikimedia.org/wiki/File:Bayeux_Tapestry_scene57_Harold_death.jpg", "gemaakt": "tijd", "wanneer": "kort na 1066", "redeneer": "Het tapijt werd gemaakt in opdracht van de winnaars. Wat betekent dat voor jou als lezer?|Je ziet vooral hun kant van het verhaal|Alles op het tapijt is dus zeker waar§De makers kozen wat ze lieten zien. Hun kant van het verhaal is niet altijd de hele waarheid.|De verliezers kregen er de meeste aandacht§Het tapijt werd gemaakt voor de winnaars. Die stonden centraal.|Het tapijt is daardoor geen bron§Het is wel een bron. Je moet alleen weten wie het maakte en waarom."},
  {"id": "kogge", "tv": 4, "soort": "voorwerp", "wat": "een kogge, een handelsschip van de Hanze", "naam": null, "alt": [], "uitleg": "Een kogge is een handelsschip uit de middeleeuwen. Kooplieden van de Hanze vervoerden er graan, hout, vis en laken mee.", "maker": "Lüder Arenhold (1854-1915)", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 480, "h": 360, "pagina": "https://commons.wikimedia.org/wiki/File:Hansekogge_1480.jpg", "gemaakt": "later", "wanneer": "rond 1900, honderden jaren na de Hanze", "redeneer": "Deze schilder leefde rond 1900. Wat betekent dat voor zijn schilderij van een kogge?|Hij maakte een beeld van hoe een kogge er volgens hem uitzag|Hij heeft de kogge zelf zien varen§De Hanze was eeuwen eerder. Hij kon het schip niet zien varen.|Het schilderij is daardoor een primaire bron§Het is later gemaakt. Dan is het een secundaire bron.|Een kogge bestond dus nog rond 1900§Koggen waren er toen al lang niet meer."},
- {"id": "kruistocht", "tv": 4, "soort": "gebeurtenis", "wat": "ridders op kruistocht", "naam": null, "alt": [], "uitleg": "Op deze tekening uit de middeleeuwen belegeren ridders een stad. Op kruistocht trokken ridders naar het Midden-Oosten om Jeruzalem te veroveren.", "maker": "Jean Colombe", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 603, "pagina": "https://commons.wikimedia.org/wiki/File:SiegeofAntioch.jpeg", "gemaakt": "later", "wanneer": "rond 1474, lang na de kruistochten"},
- {"id": "maria-van-bourgondie", "tv": 4, "soort": "persoon", "wat": "Maria van Bourgondië", "naam": "Maria van Bourgondië", "alt": ["Maria"], "uitleg": "Dit is Maria van Bourgondië. Zij regeerde over de Nederlanden. In 1477 moest ze de steden meer rechten geven: het Groot Privilege.", "maker": "Bernhard Strigel", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 354, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Strigel_-_Portrait_of_Mary_of_Burgundy.jpg", "gemaakt": "tijd", "wanneer": "rond 1500"},
+ {"id": "kruistocht", "tv": 4, "soort": "gebeurtenis", "wat": "ridders op kruistocht", "naam": null, "alt": [], "uitleg": "Op deze tekening uit de middeleeuwen belegeren ridders een stad. Op kruistocht trokken ridders naar het Midden-Oosten om Jeruzalem te veroveren.", "maker": "Jean Colombe", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 603, "pagina": "https://commons.wikimedia.org/wiki/File:SiegeofAntioch.jpeg", "gemaakt": "later", "wanneer": "rond 1474, lang na de kruistochten", "stam": "rond 1474 (de kruistochten waren van 1096 tot 1291)"},
+ {"id": "maria-van-bourgondie", "tv": 4, "soort": "persoon", "wat": "Maria van Bourgondië", "naam": "Maria van Bourgondië", "alt": ["Maria"], "uitleg": "Dit is Maria van Bourgondië. Zij regeerde over de Nederlanden. In 1477 moest ze de steden meer rechten geven: het Groot Privilege.", "maker": "Bernhard Strigel", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 354, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Strigel_-_Portrait_of_Mary_of_Burgundy.jpg", "gemaakt": "later", "wanneer": "rond 1500, na haar dood in 1482", "stam": "rond 1500 (Maria stierf in 1482)"},
  {"id": "beeldenstorm", "tv": 5, "soort": "gebeurtenis", "wat": "de Beeldenstorm", "naam": null, "alt": [], "uitleg": "Op deze prent vernielen mensen beelden en schilderijen in een kerk. In 1566 gebeurde dat in veel kerken in de Nederlanden: de Beeldenstorm.", "maker": "Frans Hogenberg", "bron": "Wikimedia Commons", "licentie": "CC0", "w": 640, "h": 520, "pagina": "https://commons.wikimedia.org/wiki/File:Beeldenstorm,_20_augustus_1566.jpg", "gemaakt": "tijd", "wanneer": "rond 1570, door iemand uit die tijd", "redeneer": "De maker was een protestant. Hoe kun je dat merken aan een prent over de Beeldenstorm?|Hij laat de beeldenstormers zien als mensen die gelijk hebben|Dat merk je nooit aan een prent§Een maker kiest wat hij tekent en hoe. Daaraan kun je zijn mening vaak zien.|Hij tekent de katholieke kerk heel mooi en heilig§Een protestant was tegen de beelden in de kerk. Die tekende hij niet als heilig.|Hij laat zien dat de Spaanse koning won§De Beeldenstorm ging over de beelden in de kerk, niet over wie won."},
  {"id": "boerenbruiloft", "tv": 5, "soort": "gebeurtenis", "wat": "een bruiloft van boeren", "naam": null, "alt": [], "uitleg": "Pieter Bruegel schilderde rond 1567 boeren die een bruiloft vieren. Bruegel schilderde graag het leven van gewone mensen.", "maker": "Pieter Bruegel the Elder", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 442, "pagina": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Peasant_Wedding_-_Google_Art_Project_2.jpg", "gemaakt": "tijd", "wanneer": "rond 1567, door Pieter Bruegel"},
- {"id": "columbus", "tv": 5, "soort": "persoon", "wat": "Christoffel Columbus", "naam": "Columbus", "alt": ["Christoffel Columbus", "Christopher Columbus"], "uitleg": "Op dit schilderij staat volgens de overlevering Christoffel Columbus. Hij zeilde in 1492 naar Amerika, maar dacht dat het Azië was.", "maker": "Sebastiano del Piombo", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 529, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Man,_Said_to_be_Christopher_Columbus.jpg", "gemaakt": "tijd", "wanneer": "in 1519, kort na zijn reizen"},
- {"id": "erasmus", "tv": 5, "soort": "persoon", "wat": "Erasmus", "naam": "Erasmus", "alt": ["Desiderius Erasmus"], "uitleg": "Dit is Erasmus, een geleerde uit Rotterdam. Hij schreef in het Latijn en vond dat mensen zelf moesten nadenken. De schilder Hans Holbein maakte dit portret.", "maker": "Hans Holbein the Younger", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 452, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Holbein-erasmus.jpg", "gemaakt": "tijd", "wanneer": "in 1523, toen Erasmus nog leefde"},
+ {"id": "columbus", "tv": 5, "soort": "persoon", "wat": "Christoffel Columbus", "naam": "Columbus", "alt": ["Christoffel Columbus", "Christopher Columbus"], "uitleg": "Op dit schilderij staat volgens de overlevering Christoffel Columbus. Hij zeilde in 1492 naar Amerika, maar dacht dat het Azië was.", "maker": "Sebastiano del Piombo", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 529, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_Man,_Said_to_be_Christopher_Columbus.jpg", "gemaakt": "later", "wanneer": "in 1519, 13 jaar na zijn dood", "stam": "in 1519 (Columbus stierf in 1506)"},
+ {"id": "erasmus", "tv": 5, "soort": "persoon", "wat": "Erasmus", "naam": "Erasmus", "alt": ["Desiderius Erasmus"], "uitleg": "Dit is Erasmus, een geleerde uit Rotterdam. Hij schreef in het Latijn en vond dat mensen zelf moesten nadenken. De schilder Hans Holbein maakte dit portret.", "maker": "Hans Holbein the Younger", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 452, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Holbein-erasmus.jpg", "gemaakt": "tijd", "wanneer": "in 1523, toen Erasmus nog leefde", "stam": "in 1523 (Erasmus leefde van 1469 tot 1536)"},
  {"id": "gutenberg-bijbel", "tv": 5, "soort": "voorwerp", "wat": "een bladzijde uit de Gutenbergbijbel", "naam": null, "alt": [], "uitleg": "Dit is een bladzijde uit de Gutenbergbijbel van rond 1455. Het was een van de eerste boeken gedrukt met losse letters. Door de boekdrukkunst werden boeken veel goedkoper.", "maker": "Johannes Gutenberg", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 447, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Gutenberg_bible_Old_Testament_Epistle_of_St_Jerome.jpg", "gemaakt": "tijd", "wanneer": "rond 1455"},
  {"id": "karel-v", "tv": 5, "soort": "persoon", "wat": "keizer Karel V", "naam": "Karel V", "alt": ["Karel de Vijfde", "keizer Karel"], "uitleg": "Dit is keizer Karel V. Hij was de baas over een enorm rijk, ook over de Nederlanden. Na hem werd zijn zoon Filips II koning.", "maker": "Attributed to Titian", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 378, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Titian_-_Portrait_of_Charles_V_Seated_-_WGA22964.jpg", "gemaakt": "tijd", "wanneer": "rond 1548"},
- {"id": "luther", "tv": 5, "soort": "persoon", "wat": "Maarten Luther", "naam": "Luther", "alt": ["Maarten Luther", "Martin Luther"], "uitleg": "Dit is Maarten Luther. In 1517 kwam hij met kritiek op de katholieke kerk. Zo begon de Reformatie. De schilder Lucas Cranach maakte dit portret.", "maker": "Lucas Cranach the Elder", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 404, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Martin_Luther,_1528_(Veste_Coburg).jpg", "gemaakt": "tijd", "wanneer": "in 1529, toen Luther nog leefde"},
+ {"id": "luther", "tv": 5, "soort": "persoon", "wat": "Maarten Luther", "naam": "Luther", "alt": ["Maarten Luther", "Martin Luther"], "uitleg": "Dit is Maarten Luther. In 1517 kwam hij met kritiek op de katholieke kerk. Zo begon de Reformatie. De schilder Lucas Cranach maakte dit portret.", "maker": "Lucas Cranach the Elder", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 404, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Lucas_Cranach_d.%C3%84._-_Martin_Luther,_1528_(Veste_Coburg).jpg", "gemaakt": "tijd", "wanneer": "in 1529, toen Luther nog leefde", "stam": "in 1529 (Luther leefde van 1483 tot 1546)"},
  {"id": "mercator-kaart", "tv": 5, "soort": "voorwerp", "wat": "een wereldkaart uit de zestiende eeuw", "naam": null, "alt": [], "uitleg": "Gerardus Mercator maakte in 1569 een wereldkaart voor zeelieden. Door de ontdekkingsreizen wisten mensen steeds meer over de wereld.", "maker": "Gerardus Mercator", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 407, "pagina": "https://commons.wikimedia.org/wiki/File:Mercator_1569_world_map_composite.jpg", "gemaakt": "tijd", "wanneer": "in 1569", "redeneer": "Waarom was een goede wereldkaart in de zestiende eeuw zo belangrijk?|Ontdekkingsreizigers en handelaren wilden veilig over zee varen|Omdat mensen toen voor het eerst op vakantie gingen§Vakanties bestonden nog niet. Het ging om reizen voor handel en ontdekkingen.|Omdat de Romeinen erom vroegen§De Romeinen waren al meer dan 1000 jaar weg.|Om vliegtuigen de weg te wijzen§Vliegtuigen bestonden nog niet. Er werd over zee gevaren."},
  {"id": "mona-lisa", "tv": 5, "soort": "persoon", "wat": "de Mona Lisa", "naam": "Mona Lisa", "alt": ["de Mona Lisa"], "uitleg": "De Mona Lisa is een schilderij van Leonardo da Vinci, rond 1505. Leonardo was een kunstenaar en uitvinder uit de renaissance. Toen bewonderden mensen de oude Grieken en Romeinen weer.", "maker": "Leonardo da Vinci", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 429, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg", "gemaakt": "tijd", "wanneer": "rond 1505, door Leonardo da Vinci"},
  {"id": "willem-van-oranje", "tv": 5, "soort": "persoon", "wat": "Willem van Oranje", "naam": "Willem van Oranje", "alt": ["Willem de Zwijger", "Oranje"], "uitleg": "Dit is Willem van Oranje. Hij leidde de Opstand tegen de Spaanse koning Filips II. Hij heet de Vader des Vaderlands.", "maker": "Adriaen Thomasz. Key", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 471, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:William_I,_Prince_of_Orange_by_Adriaen_Thomasz._Key_Museo_Thyssen-Bornemisza_208_(1928.7)_-_WGA12161.jpg", "gemaakt": "tijd", "wanneer": "rond 1570"},
- {"id": "galilei", "tv": 6, "soort": "persoon", "wat": "Galileo Galilei", "naam": "Galileo Galilei", "alt": ["Galilei", "Galileo"], "uitleg": "Dit is Galileo Galilei. Met een telescoop zag hij manen rond Jupiter. Hij zei dat de aarde om de zon draait. De kerk was het daar niet mee eens.", "maker": "Justus Sustermans", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 541, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei_(Uffizi).jpg", "gemaakt": "tijd", "wanneer": "rond 1635, toen Galilei nog leefde"},
+ {"id": "galilei", "tv": 6, "soort": "persoon", "wat": "Galileo Galilei", "naam": "Galileo Galilei", "alt": ["Galilei", "Galileo"], "uitleg": "Dit is Galileo Galilei. Met een telescoop zag hij manen rond Jupiter. Hij zei dat de aarde om de zon draait. De kerk was het daar niet mee eens.", "maker": "Justus Sustermans", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 541, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Justus_Sustermans_-_Portrait_of_Galileo_Galilei_(Uffizi).jpg", "gemaakt": "tijd", "wanneer": "rond 1635, toen Galilei nog leefde", "stam": "rond 1635 (Galilei leefde van 1564 tot 1642)"},
  {"id": "grachtenpand", "tv": 6, "soort": "plek", "wat": "de grachten van Amsterdam in de Gouden Eeuw", "naam": null, "alt": [], "uitleg": "Op dit schilderij zie je de Herengracht in Amsterdam. Rijke kooplieden en regenten bouwden er in de Gouden Eeuw grote huizen.", "maker": "Gerrit Adriaenszoon Berckheyde", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 640, "h": 461, "pagina": "https://commons.wikimedia.org/wiki/File:Gerrit_Adriaensz._Berckheyde_-_Gezicht_op_de_Herengracht_in_Amsterdam,_vanaf_de_Vijzelstraat_-_Google_Art_Project.jpg", "gemaakt": "tijd", "wanneer": "in 1672"},
  {"id": "hugo-de-groot", "tv": 6, "soort": "persoon", "wat": "Hugo de Groot", "naam": "Hugo de Groot", "alt": ["De Groot", "Grotius"], "uitleg": "Dit is Hugo de Groot, een geleerde uit Delft. Hij werd gevangengezet in slot Loevestein en ontsnapte in 1621 in een boekenkist.", "maker": "Michiel Jansz. van Mierevelt", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 407, "h": 512, "pagina": "https://commons.wikimedia.org/wiki/File:Mierevelt_-_Portrait_de_Hugo_Grotius_pe-121-rmn07-531679.jpg", "gemaakt": "tijd", "wanneer": "in de zeventiende eeuw"},
  {"id": "lodewijk-xiv", "tv": 6, "soort": "persoon", "wat": "koning Lodewijk XIV", "naam": "Lodewijk XIV", "alt": ["Lodewijk de Veertiende", "Lodewijk 14", "de Zonnekoning", "Zonnekoning"], "uitleg": "Dit is Lodewijk XIV, de koning van Frankrijk, in zijn mantel met lelies. Hij wilde alle macht zelf hebben: hij was een absolute vorst.", "maker": "Hyacinthe Rigaud", "bron": "Wikimedia Commons", "licentie": "publiek domein", "w": 450, "h": 640, "pagina": "https://commons.wikimedia.org/wiki/File:Louis_XIV_of_France.jpg", "gemaakt": "tijd", "wanneer": "in 1701", "redeneer": "Hyacinthe Rigaud schilderde Lodewijk XIV in een mantel met lelies en een lange pruik. Wat wilde de koning met dit schilderij?|Laten zien dat hij de machtigste man van Frankrijk was|Laten zien dat hij arm was§De dure mantel en de pruik laten juist rijkdom zien.|Het schilderij verkopen om geld te verdienen§De koning liet het maken voor zichzelf, om zijn macht te tonen.|Laten zien dat hij het eens was met de patriotten§De patriotten waren in Nederland en kwamen later."},
@@ -2287,13 +2304,13 @@ for(let n=1;n<=12;n++){
         return {fig:beeldFig(b),vraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?`,goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv),
           openVraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?${TYP_TV}`,open:TV(b.tv).naam,alt:tvAlt(b.tv),uitleg} }
       const fout=(b.soort==='persoon'?soortgenoten:soortgenoten.concat(anders)).map(x=>x.wat);
-      const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`Die hoort bij tijdvak ${x.tv}.${x.tv!==b.tv?` Wat je ziet, hoort bij tijdvak ${b.tv}.`:''} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit.${x.tv!==b.tv?` Het hoort bij tijdvak ${x.tv}.`:''} Kijk nog eens goed naar de afbeelding.`]));
+      const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}. Wat je ziet, hoort bij tijdvak ${b.tv}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit.${x.tv!==b.tv?` Het hoort bij tijdvak ${x.tv}.`:''} Kijk nog eens goed naar de afbeelding.`]));
       return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),fbs,
         openVraag:typNaam(b)?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
         open:typNaam(b)?b.naam:null,alt:b.alt||[],uitleg,b} },
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
     tweeMaak:(r,v)=>{ const b=v.b; if(!b) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
-      const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`Die hoort bij tijdvak ${x.tv}: de tijd van ${tvKlein(TV(x.tv))}. Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit. Kijk nog eens goed naar de afbeelding.`);
+      const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}: de tijd van ${tvKlein(TV(x.tv))}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit. Kijk nog eens goed naar de afbeelding.`);
       return {intro:`<div class="figuur">${beeldFig(b)}</div>Bekijk de afbeelding en beantwoord twee vragen.`,uitleg:v.uitleg,
         delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),...zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv)}]} },
     fig:v=>v.fig });
@@ -2304,7 +2321,7 @@ for(let n=1;n<=12;n++){
 // eigen redeneervraag over maker en bedoeling ('redeneer', zelfde vorm als lijstMC). Foto's van gebouwen van nu doen niet mee.
 const BRONBEELD = BEELDEN.filter(b=>b.gemaakt&&b.wanneer);
 // in de vraag alleen het moment ('rond 1474'), niet de redenering erachter ('lang na de kruistochten'): die moet het kind zelf maken
-const wnr = b => String(b.wanneer).split(',')[0];
+const wnr = b => b.stam||String(b.wanneer).split(',')[0];
 const BB_TIJD='In de tijd zelf: een primaire bron', BB_LATER='Later: een secundaire bron', BB_NOOIT='Dat kun je aan een plaatje nooit weten';
 for(let n=5;n<=12;n++){
   const pool=BRONBEELD.filter(b=>b.tv<=beeldTot(n)); if(pool.length<6) continue;
@@ -2314,7 +2331,7 @@ for(let n=5;n<=12;n++){
       if(b.redeneer&&r.f()<.6){ const q=lijstMC(b.redeneer); return {fig:beeldFig(b),vraag:`<b>${Cap(b.wat)}</b>. ${q.vraag}`,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:`${b.uitleg} Gemaakt: ${b.wanneer}. ${beeldBron(b)}`,kern:'beeldbron '+b.id} }
       const tijd=b.gemaakt==='tijd';
       return {fig:beeldFig(b),vraag:`<b>${Cap(b.wat)}</b>, gemaakt ${wnr(b)}. Is dit plaatje gemaakt in de tijd zelf, of later?`,goed:tijd?BB_TIJD:BB_LATER,fout:[tijd?BB_LATER:BB_TIJD,BB_NOOIT],
-        fbs:{[BB_LATER]:'Het plaatje is gemaakt toen het gebeurde of toen de persoon leefde. Dan is het een primaire bron.',[BB_TIJD]:'De maker leefde later en was er zelf niet bij. Dan is het een secundaire bron.',[BB_NOOIT]:'Dat kun je vaak wel weten. Kijk wanneer het plaatje gemaakt is en wanneer het gebeurde.'},
+        fbs:{[BB_LATER]:'Het plaatje is gemaakt toen het gebeurde of toen de persoon leefde. Dan is het een primaire bron.',[BB_TIJD]:'De maker was er zelf niet bij: het plaatje is pas later gemaakt. Dan is het een secundaire bron.',[BB_NOOIT]:'Dat kun je vaak wel weten. Kijk wanneer het plaatje gemaakt is en wanneer het gebeurde.'},
         uitleg:`${b.uitleg} Gemaakt: ${b.wanneer}. ${beeldBron(b)}`,kern:'beeldbron '+b.id} },
     // aantikken: welke plaatjes zijn later gemaakt? (minstens één van elke soort)
     tikMaak:r=>{ const l=r.shuffle(pool), g=l.filter(b=>b.gemaakt==='later'), t=l.filter(b=>b.gemaakt==='tijd'); if(!g.length||t.length<3) return null;
@@ -55992,6 +56009,7 @@ function voorleesTekst(){
   kloon.querySelectorAll('p,div,h2,h3,span').forEach(e=>e.append(' '));
   return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ')
 
+    .replace(/(\d|Chr\.)\s*–\s*(?=ca\. |\d|nu\b)/g,'$1 tot ')   // jaartallen: '1568 – 1648' klinkt als '1568 tot 1648'
     .replace(/\s*→\s*/g,', ').replace(/…+|\.{3,}|_{2,}/g,' puntje puntje puntje ').replace(/\s+/g,' ').replace(/(\s*\.\s*){2,}/g,'. ').trim();
 }
 function stopVoorlezen(){ try{ aoedeStop() }catch(e){} try{ if(STEM.audio){ STEM.audio.pause(); STEM.audio=null } }catch(e){} try{ speechSynthesis.cancel() }catch(e){} STEM.bezig=false }
