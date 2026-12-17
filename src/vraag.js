@@ -61,9 +61,36 @@ function normTekst(s,ld={}){
   if(!ld.leesteken) t=t.replace(/[.!?;:,]+$/,'').trim();
   return t;
 }
-function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld); return [].concat(goed).some(g=>a===normTekst(g,ld)) }
+// checkronde 17-12: een open antwoord telt ook goed met of zonder lidwoord ervoor ("de Noordzee" = "Noordzee"),
+// zonder trema of accent ("hindoeisme") en met spatie in plaats van koppelteken ("wij zij denken"). Kennisvak: de inhoud telt, niet de spelling.
+// ld.streng: precies zo nakijken (bijvoorbeeld als het lidwoord zelf het antwoord is).
+const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+const zonderLidwoord = t => t.replace(/^(?:de|het|een|'t)\s+(?=\S)/,'');   // alleen van de invoer: "de Ruyter" mag niet als "Ruyter" goed tellen
+function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng), alle=[].concat(goed);
+  // bij een gewoon zelfstandig naamwoord ("het huishouden", "het Franse leger") mag het lidwoord ook in het antwoord wegvallen,
+  // bij een naam niet ("de Ruyter", "De Gelderlander", "De Nachtwacht van Rembrandt"). Naam = een van de goede antwoorden
+  // eindigt op een woord met hoofdletter (keuring 16: over álle goede antwoorden samen, zodat een alt 'de ruyter' niet telt als gewoon woord)
+  const kaal=g=>NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim();
+  const naam=alle.some(g=>/\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(kaal(g)));
+  return alle.some(g=>{ const b=normTekst(g,ld); if(a===b) return true; if(!soepel||!a) return false; const sa=soepelTekst(a), sz=soepelTekst(zonderLidwoord(a)), sb=soepelTekst(b);
+    return sa===sb||sz===sb||(!naam&&(sa===soepelTekst(zonderLidwoord(b))||sz===soepelTekst(zonderLidwoord(b)))) }) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
+// checkronde 17-12: een vrije verbetering (~) telt alleen goed als hij echt iets verbetert: hij deelt een inhoudswoord
+// met de voorbeeldverbetering, of zet de bewering om (niet, geen, wel, nooit, soms, ander, verander...). "abc" telt dus niet.
+const VERBETER_RE=/^(niet|geen|wel|nooit|soms|vaak|meestal|altijd|ander|andere|anders|verander\p{L}*|verschil\p{L}*|meer|minder|ook|alleen)$/u;
+// keuring 16 (17-12): er moet een inhoudswoord (4+ letters of een getal) in staan uit de voorbeeldverbetering dat níet in de foute zin
+// staat; zijn er zulke woorden niet, dan moet de voorbeeldverbetering zelf erin staan. De foute zin met alleen "niet" erbij telt nooit.
+const STOP_VERBETER=new Set(['vanwege','omdat','doordat','zodat','wanneer','want','maar','door','voor','over','naar','met','zijn','haar','hun','iets','iemand','dat','die','dit','deze','wordt','worden','heeft','hebben']);   // dragen de verbetering niet
+function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const tw=w(getypt), fw=new Set(w(sb.fw)); if(!tw.length) return false;
+  // keuring 16 ronde 4: een ontkenning die niet in de voorbeeldverbetering staat, draait hem om ("verandert niet")
+  const vb=new Set([sb.juist].concat(sb.alt||[]).flatMap(w)); if(tw.some(x=>/^(niet|geen|nooit)$/.test(x)&&!vb.has(x))) return false;
+  const t=' '+tw.join(' ')+' '; if([sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v).join(' '); return k&&t.includes(' '+k+' ') })) return true;   // de voorbeeldverbetering staat erin
+  if(tw.filter(x=>!VERBETER_RE.test(x)).every(x=>fw.has(x))) return false;
+  const inhoud=x=>(x.length>=4||/^\d+$/.test(x))&&!VERBETER_RE.test(x)&&!STOP_VERBETER.has(x)&&!fw.has(x);
+  const sleutel=new Set([sb.juist].concat(sb.alt||[]).flatMap(w).filter(inhoud));
+  return tw.filter(x=>sleutel.has(x)).length>=(sleutel.size>=3?2:1) }   // bij 3+ sleutelwoorden er twee eisen
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
@@ -246,7 +273,7 @@ function nakijk(){
       break; }
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout;
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{})));
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb));
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg}`;

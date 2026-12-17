@@ -40,7 +40,7 @@ R.uitgewerkt.push(
           'Waar verwijst de naam De Ploeg naar?|Het omploegen van de grond|Een schip|Een kerk|Een voetbalclub',
           'Wat schilderden de Ploegschilders vaak?|Het Groninger landschap|Koningen|Steden in Italië|Zeeslagen',
           'Hoe schilderden ze?|In felle kleuren en eenvoudige vormen|Alleen in zwart-wit|Heel klein en precies|Alleen met potlood'],
-  open:['Hoe heet de Groninger kunstkring die in 1918 werd opgericht?','De Ploeg','de Ploeg','ploeg'],
+  open:['Hoe heet de Groninger kunstkring die in 1918 werd opgericht?','De Ploeg','de Ploeg'],
   plek:{naam:'Het Hogeland',waar:'Het noorden van de provincie Groningen',let:'Kijk naar het landschap dat de Ploegschilders schilderden: wijde luchten en kleurige akkers.'},
   doe:[['ab','Schilder een Groninger landschap met felle kleuren.'],['abc','Maak buiten een schets van de lucht en de akkers.'],
        ['cd','Waarom kozen de schilders voor felle kleuren?'],['de','Waarom wilden ze de kunst vernieuwen?'],['e','Vergelijk een schilderij van De Ploeg met een foto van hetzelfde landschap.']],
