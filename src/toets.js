@@ -7,7 +7,12 @@ const VAST = it => { const l=LD[it.ld]; if(!l.antw) return 'mc'; return !l.optie
 const itemSleutel = it => [it.vraag,it.tekst,it.sab&&it.sab.intro,it.vo&&it.vo.vraag,it.antw,(it.opties||[]).map(o=>o.t).sort().join('|')].map(x=>String(x||'').replace(/<[^>]+>/g,' ')).join(' ').toLowerCase().replace(/[^a-zà-ÿ0-9]+/g,' ').trim();
 // tweelingvragen (12-12): ook dezelfde vraag in een andere vorm of met andere keuzes telt als dubbel (tweelingSleutel in adaptief.js)
 const sleutelsVan = it => [itemSleutel(it)].concat(tweelingSleutels(it)).filter(Boolean);
-function uniekItem(maak,gezien){ let it; for(let i=0;i<15;i++){ it=maak(); if(!sleutelsVan(it).some(k=>gezien.has(k))) break } sleutelsVan(it).forEach(k=>gezien.add(k)); return it }
+// reserve: makers voor andere leerdoelen (zelfde domein en niveau). Een leerdoel met weinig eigen vragen (zoals beeldvragen
+// op niveau 1) gaf na 15 pogingen soms toch een dubbele vraag; dan probeert de toets eerst een ander leerdoel.
+function uniekItem(maak,gezien,reserve){ const nieuw=x=>!sleutelsVan(x).some(k=>gezien.has(k)); let it;
+  for(let i=0;i<15;i++){ it=maak(); if(nieuw(it)) break }
+  if(!nieuw(it)&&reserve) zoek: for(const m of reserve) for(let i=0;i<5;i++){ const x=m(); if(nieuw(x)){ it=x; break zoek } }
+  sleutelsVan(it).forEach(k=>gezien.add(k)); return it }
 
 const nivMax=()=>Math.max(...LDS.map(l=>l.niv));
 const nivMin=()=>Math.min(...LDS.map(l=>l.niv));
@@ -98,7 +103,8 @@ SCHERMEN.toetsIntro=function(p){
 };
 function startToets(n){
   const herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6; const items=[]; const gezien=new Set();
-  doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; items.push(uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3') it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien)) } });
+  const toetsMaker = ld => ()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3') it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it };
+  doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; items.push(uniekItem(toetsMaker(ld),gezien,shuffle(lds.filter(x=>x!==ld)).map(toetsMaker))) } });
   // minstens 3 toetsopgaven in de stijl van de doorstroomtoets (als het niveau ze heeft)
   const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&doms.includes(l.dom)));
   for(const ld of ctxLds){ if(items.filter(x=>LD[x.ld].ctx).length>=3) break; if(items.some(x=>x.ld===ld.id)) continue; const j=items.findIndex(x=>x.dom===ld.dom&&!LD[x.ld].ctx); if(j>=0){ items[j]=uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien) } }

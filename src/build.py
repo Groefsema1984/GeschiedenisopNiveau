@@ -1,5 +1,5 @@
 # Geschiedenis op Niveau © 2026 Op Niveau · bouwt index.html uit src/ (zelfde opzet als src/build.py van Rekenen op Niveau)
-import os,sys,glob,hashlib,re
+import os,sys,json,glob,hashlib,re
 d=os.path.dirname(os.path.abspath(__file__))
 r=lambda f:open(os.path.join(d,f),encoding='utf-8').read()
 # volgorde: kern, vraagmodel, engine, dan de vragenbanken (b*) en leerdoelen (l*), dan de schermen
@@ -11,6 +11,12 @@ css=r('app-basis.css')+'\n'+r('app.css')+'\n'+r('huisstijl-app.css')
 shell=r('shell.html').replace('/*CSS*/',css)
 url=os.environ.get('ENDPOINT','')
 if url: js=re.sub(r'const TON_SERVER = "[^"]*";','const TON_SERVER = "%s";'%url,js,count=1)   # andere server: ENDPOINT=https://script.google.com/... python3 src/build.py
+# vakwoordenlijst (keuring 16, 17-12): alle woorden van 4+ letters uit de app; de nakijkmotor gebruikt hem om te zien of een tikfout
+# een ander bestaand vakwoord maakt (orkaan/orgaan) en of extra woorden bij een vrije verbetering echte woorden zijn
+assert "'/*VAKWOORDEN*/'" in js, 'vraag.js: /*VAKWOORDEN*/ niet gevonden'
+import unicodedata
+_vw=sorted({''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c)) for t in re.findall(r'[A-Za-zÀ-ÖØ-öø-ÿ]{4,}',js)})
+js=js.replace("'/*VAKWOORDEN*/'",json.dumps(' '.join(_vw),ensure_ascii=False),1)
 bouw=hashlib.sha1((shell+js).encode('utf-8')).hexdigest()[:10]
 js=js.replace("const BOUW = '/*BOUW*/';","const BOUW = '%s';"%bouw)
 # De app-code staat in een los bestand met de bouwcode in de naam (app.<bouw>.js). Voordeel op trage Chromebooks:
