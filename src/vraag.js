@@ -317,24 +317,29 @@ const FUNCTIEWOORD=/^(de|het|een|van|der|da|di|du|le|la|von|ten|ter|in|op|en|te|
 // tikfout na een lidwoord (lidwoord plus een letter fout bij een antwoord zonder lidwoord): ook vergelijken zonder het lidwoord
 // van de invoer, als het goede antwoord zelf geen lidwoord heeft. Niet als een van de goede antwoorden een naam is (zoals tekstGelijk).
 const isNaam = g => /\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim());
-function tikfoutGoed(g,a,alle){ const naam=[].concat(alle||a).some(isNaam);
-  if(bijnaGoed(g,a)&&tikfoutMag(g,a,naam)) return true;
+function tikfoutGoed(g,a,alle){ const lijst=[].concat(alle||a), naam=lijst.some(isNaam);
+  const ander=new Set(lijst.filter(x=>x!==a).flatMap(x=>soepelTekst(normTekst(x)).split(' ')));   // woorden uit de andere goede antwoorden
+  if(bijnaGoed(g,a)&&tikfoutMag(g,a,naam,ander)) return true;
   const n=normTekst(g), kaal=zonderLidwoord(n), an=normTekst(a);
-  return !naam&&kaal!==n&&!/^(?:de|het|een|'t) /.test(an)&&bijnaGoed(kaal,a)&&tikfoutMag(kaal,a,naam) }
-function tikfoutMag(a,b,naam){ const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,'');   // trema's en accenten tellen niet als verschil
+  return !naam&&kaal!==n&&!/^(?:de|het|een|'t) /.test(an)&&bijnaGoed(kaal,a)&&tikfoutMag(kaal,a,naam,ander) }
+function tikfoutMag(a,b,naam,ander){ const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,'');   // trema's en accenten tellen niet als verschil
   const wa=zacht(normTekst(a)).split(' '), wb=zacht(normTekst(b)).split(' ');
   if(wa.join('')===wb.join('')) return true;   // alleen een spatie vergeten of te veel (schoon water aan elkaar getypt)
   if(wa.length!==wb.length) return false;
   const d=wa.map((x,i)=>x!==wb[i]?i:-1).filter(i=>i>=0); if(d.length!==1) return false;
   const x=wa[d[0]], y=wb[d[0]];
-  if(d[0]<wb.length-1&&!FUNCTIEWOORD.test(wb[d[0]+1])&&(x+'e'===y||y+'e'===x)) return true;   // buigings-e vergeten of erbij bij een bijvoeglijk naamwoord vóór een ander woord (vast stof, elektrisch energie); nooit bij het laatste woord (de zon/de zone)
+  if(!naam&&d[0]<wb.length-1&&!FUNCTIEWOORD.test(wb[d[0]+1])&&(x+'e'===y||y+'e'===x)) return true;   // buigings-e vergeten of erbij bij een bijvoeglijk naamwoord vóór een ander woord (vast stof, elektrisch energie); nooit bij het laatste woord (de zon/de zone)
   // lidwoord of voorzetsel mag een tikfout hebben, maar alleen naast andere woorden: "één" of "uit" als heel antwoord niet (even, ruit)
   if(FUNCTIEWOORD.test(y)&&wb.length>=2) return x.length<=4&&!/^(geen|niet|nooit)$/.test(x);   // "een" mag nooit "geen" worden
   if(y.length<4||x[0]!==y[0]) return false;
-  // alleen de d/t aan het eind anders (broed/broedt, word/wordt): dezelfde stam, dus een spelfout, geen ander woord
-  let k=0; while(k<x.length&&x[k]===y[k]) k++; if(k>=3&&/^[dt]{0,2}$/.test(x.slice(k))&&/^[dt]{0,2}$/.test(y.slice(k))) return true;
-  // anders: geen ander woord uit de app (orkaan/orgaan) en, behalve bij namen, geen bestaand woord daarbuiten (kurk/kruk)
-  return !VAKWOORDEN.has(x)&&(naam||!ECHTWOORDEN.has(x)) }
+  // d/t-fout aan het eind van dezelfde stam (verbrand/verbrandt, word/wordt): een spelfout, geen ander woord,
+  // tenzij het woord in een ander goed antwoord van deze vraag staat. Niet: een losse d of t erbij of eraf (maan/maand, plan/plant).
+  const dt=(p,q)=>p.length>=4&&/[dt]$/.test(p)&&(q===p.slice(0,-1)+'d'||q===p.slice(0,-1)+'t'||(/d$/.test(q)&&p===q+'t'));
+  if((dt(x,y)||dt(y,x))&&!(ander&&ander.has(x))) return true;
+  // anders: geen ander woord uit de app (orkaan/orgaan) en, behalve bij namen, geen bestaand woord daarbuiten bij een
+  // letter anders of twee omgedraaid (kurk/kruk, vlucht/vrucht, keizer/kiezer). Bij een letter erbij of eraf niet: dat zijn
+  // vaak verbuigingen of zeldzame woorden (tiend, zede), en dan zou een gewone tikfout fout tellen.
+  return !VAKWOORDEN.has(x)&&(naam||x.length!==y.length||!ECHTWOORDEN.has(x)) }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=soepelTekst(normTekst(a)); b=soepelTekst(normTekst(b));   // trema's tellen niet als tikfout
   if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;

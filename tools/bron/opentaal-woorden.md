@@ -5,10 +5,11 @@ Nederlandse woordenlijst (woorden van 4+ letters, kleine letters). Bron: het npm
 woordenlijst van OpenTaal (opentaal.org). Daaruit zijn de woorden weggelaten die de spellingcontrole van
 LanguageTool (de Nederlandse lijst uit tools/taalcheck) niet kent (17-12-2026: 158.892 -> 156.797 woorden).
 
-`src/build.py` haalt hieruit alleen de bestaande woorden die één bewerking (erbij, eraf, anders, omgedraaid)
-van een woord uit de app liggen, met dezelfde eerste letter (ECHTWOORDEN; 17-12-2026: N&T 6.005, Geschiedenis
-ongeveer 8.500). De nakijkmotor rekent een tikfout dan niet goed als de invoer zelf een bestaand Nederlands
-woord is (kurk/kruk, vlucht/vrucht, keizer/kiezer). Niet bij namen, en niet als alleen de d/t aan het eind anders is.
+`src/build.py` haalt hieruit alleen de bestaande woorden zonder accent of trema die één letter anders zijn dan een
+woord uit de app, of twee letters omgedraaid, met dezelfde eerste letter (ECHTWOORDEN; 17-12-2026 ronde 14:
+N&T 4.460, Geschiedenis 6.066). De nakijkmotor rekent zo'n tikfout dan niet goed, omdat de invoer zelf een
+bestaand Nederlands woord is (kurk/kruk, vlucht/vrucht, keizer/kiezer). Niet bij namen en niet bij een letter erbij
+of eraf (dat zijn vaak verbuigingen of zeldzame woorden).
 
 ## Licentie an-array-of-dutch-words
 

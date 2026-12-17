@@ -24,7 +24,7 @@ js=js.replace("'/*VAKWOORDEN*/'",json.dumps(' '.join(_vw),ensure_ascii=False),1)
 assert "'/*ECHTWOORDEN*/'" in js, 'vraag.js: /*ECHTWOORDEN*/ niet gevonden'
 import gzip
 _nl=set(gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','tools','bron','opentaal-woorden.txt.gz'),'rt',encoding='utf-8').read().split('\n'))
-_nl={''.join(c for c in unicodedata.normalize('NFD',w) if not unicodedata.combining(c)) for w in _nl}
+_nl={w for w in _nl if re.fullmatch(r'[a-z]+',w)}   # alleen woorden zonder accent of trema (taël en señor niet als tael/senor)
 _vws=set(_vw); _ab='abcdefghijklmnopqrstuvwxyz'
 def _buren(w):
   for i in range(len(w)+1):
@@ -33,7 +33,7 @@ def _buren(w):
       yield w[:i]+w[i+1:]
       for c in _ab: yield w[:i]+c+w[i+1:]
     if i<len(w)-1: yield w[:i]+w[i+1]+w[i]+w[i+2:]
-_echt=sorted({x for v in _vws for x in _buren(v) if x in _nl and x not in _vws and x[:1]==v[:1]})
+_echt=sorted({x for v in _vws for x in _buren(v) if len(x)==len(v) and x in _nl and x not in _vws and x[:1]==v[:1]})   # alleen letter anders of omgedraaid
 js=js.replace("'/*ECHTWOORDEN*/'",json.dumps(' '.join(_echt),ensure_ascii=False),1)
 bouw=hashlib.sha1((shell+js).encode('utf-8')).hexdigest()[:10]
 js=js.replace("const BOUW = '/*BOUW*/';","const BOUW = '%s';"%bouw)
