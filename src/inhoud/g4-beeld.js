@@ -29,13 +29,13 @@ for(let n=1;n<=12;n++){
         return {fig:beeldFig(b),vraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?`,goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv),
           openVraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?${TYP_TV}`,open:TV(b.tv).naam,alt:tvAlt(b.tv),uitleg} }
       const fout=(b.soort==='persoon'?soortgenoten:soortgenoten.concat(anders)).map(x=>x.wat);
-      const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`Die hoort bij tijdvak ${x.tv}.${x.tv!==b.tv?` Wat je ziet, hoort bij tijdvak ${b.tv}.`:''} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit.${x.tv!==b.tv?` Het hoort bij tijdvak ${x.tv}.`:''} Kijk nog eens goed naar de afbeelding.`]));
+      const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}. Wat je ziet, hoort bij tijdvak ${b.tv}.`:`Die leefde in dezelfde tijd, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit.${x.tv!==b.tv?` Het hoort bij tijdvak ${x.tv}.`:''} Kijk nog eens goed naar de afbeelding.`]));
       return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),fbs,
         openVraag:typNaam(b)?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
         open:typNaam(b)?b.naam:null,alt:b.alt||[],uitleg,b} },
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
     tweeMaak:(r,v)=>{ const b=v.b; if(!b) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
-      const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`Die hoort bij tijdvak ${x.tv}: de tijd van ${tvKlein(TV(x.tv))}. Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit. Kijk nog eens goed naar de afbeelding.`);
+      const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}: de tijd van ${tvKlein(TV(x.tv))}.`:`Die leefde in dezelfde tijd, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit. Kijk nog eens goed naar de afbeelding.`);
       return {intro:`<div class="figuur">${beeldFig(b)}</div>Bekijk de afbeelding en beantwoord twee vragen.`,uitleg:v.uitleg,
         delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),...zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv)}]} },
     fig:v=>v.fig });
