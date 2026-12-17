@@ -17,6 +17,22 @@ assert "'/*VAKWOORDEN*/'" in js, 'vraag.js: /*VAKWOORDEN*/ niet gevonden'
 import unicodedata
 _vw=sorted({''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c)) for t in re.findall(r'[A-Za-zÀ-ÖØ-öø-ÿ]{4,}',js)})
 js=js.replace("'/*VAKWOORDEN*/'",json.dumps(' '.join(_vw),ensure_ascii=False),1)
+# echte Nederlandse woorden (OpenTaal, tools/bron/opentaal-woorden.txt.gz) op één letter afstand van een woord uit de app
+# (erbij, eraf, anders of twee omgedraaid; zelfde eerste letter). Een tikfout die zo'n woord oplevert telt niet goed (kurk/kruk).
+assert "'/*ECHTWOORDEN*/'" in js, 'vraag.js: /*ECHTWOORDEN*/ niet gevonden'
+import gzip
+_nl=set(gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','tools','bron','opentaal-woorden.txt.gz'),'rt',encoding='utf-8').read().split('\n'))
+_nl={''.join(c for c in unicodedata.normalize('NFD',w) if not unicodedata.combining(c)) for w in _nl}
+_vws=set(_vw); _ab='abcdefghijklmnopqrstuvwxyz'
+def _buren(w):
+  for i in range(len(w)+1):
+    for c in _ab: yield w[:i]+c+w[i:]
+    if i<len(w):
+      yield w[:i]+w[i+1:]
+      for c in _ab: yield w[:i]+c+w[i+1:]
+    if i<len(w)-1: yield w[:i]+w[i+1]+w[i]+w[i+2:]
+_echt=sorted({x for v in _vws for x in _buren(v) if x in _nl and x not in _vws and x[:1]==v[:1]})
+js=js.replace("'/*ECHTWOORDEN*/'",json.dumps(' '.join(_echt),ensure_ascii=False),1)
 bouw=hashlib.sha1((shell+js).encode('utf-8')).hexdigest()[:10]
 js=js.replace("const BOUW = '/*BOUW*/';","const BOUW = '%s';"%bouw)
 # De app-code staat in een los bestand met de bouwcode in de naam (app.<bouw>.js). Voordeel op trage Chromebooks:
