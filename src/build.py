@@ -15,8 +15,32 @@ if url: js=re.sub(r'const TON_SERVER = "[^"]*";','const TON_SERVER = "%s";'%url,
 # een ander bestaand vakwoord maakt (orkaan/orgaan) en of extra woorden bij een vrije verbetering echte woorden zijn
 assert "'/*VAKWOORDEN*/'" in js, 'vraag.js: /*VAKWOORDEN*/ niet gevonden'
 import unicodedata
-_vw=sorted({''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c)) for t in re.findall(r'[A-Za-zÀ-ÖØ-öø-ÿ]{4,}',js)})
+# zonder commentaar: voorbeelden in commentaar (ook tikfouten) zijn geen vakwoorden
+_zc=re.sub(r'/\*[\s\S]*?\*/','',js); _zc=re.sub(r'(?<![:\'"\\\w/])//[^\n]*','',_zc)
+_vw=sorted({''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c)) for t in re.findall(r'[A-Za-zÀ-ÖØ-öø-ÿ]{4,}',_zc)})
 js=js.replace("'/*VAKWOORDEN*/'",json.dumps(' '.join(_vw),ensure_ascii=False),1)
+# echte Nederlandse woorden (OpenTaal, tools/bron/opentaal-woorden.txt.gz) op één letter afstand van een woord uit de app
+# (erbij, eraf, anders of twee omgedraaid; zelfde eerste letter). Een tikfout die zo'n woord oplevert telt niet goed (kurk/kruk).
+assert "'/*ECHTWOORDEN*/'" in js, 'vraag.js: /*ECHTWOORDEN*/ niet gevonden'
+import gzip
+_nl=set(gzip.open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','tools','bron','opentaal-woorden.txt.gz'),'rt',encoding='utf-8').read().split('\n'))
+_nl={w for w in _nl if re.fullmatch(r'[a-z]+',w)}   # alleen woorden zonder accent of trema (taël en señor niet als tael/senor)
+_vws=set(_vw); _ab='abcdefghijklmnopqrstuvwxyz'
+def _buren(w):
+  for i in range(len(w)+1):
+    for c in _ab: yield w[:i]+c+w[i:]
+    if i<len(w):
+      yield w[:i]+w[i+1:]
+      for c in _ab: yield w[:i]+c+w[i+1:]
+    if i<len(w)-1: yield w[:i]+w[i+1]+w[i]+w[i+2:]
+_echt=sorted({x for v in _vws for x in _buren(v) if len(x)==len(v) and x in _nl and x not in _vws and x[:1]==v[:1]})   # alleen letter anders of omgedraaid
+js=js.replace("'/*ECHTWOORDEN*/'",json.dumps(' '.join(_echt),ensure_ascii=False),1)
+# namen: woorden met een hoofdletter midden in een zin (na een kleine letter of komma en een spatie), zonder commentaar
+assert "'/*NAAMWOORDEN*/'" in js, 'vraag.js: /*NAAMWOORDEN*/ niet gevonden'
+_z=lambda t:''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c))
+_klein={_z(t) for t in re.findall(r'(?<= )[a-zà-ÿ]{3,}(?=[ ,.;:?!])',_zc)}   # ook als gewoon woord in de app (klomp, grot): geen naamdeel
+_nw=sorted({w for w in {_z(t) for t in re.findall(r'(?<=[a-zà-ÿ,] )[A-ZÀ-ÖØ-Þ][a-zà-ÿ]{2,}',_zc)}-_klein if not re.search(r'(s|se|sche)$',w)})   # geen bijvoeglijke naamwoorden (europees, franse)
+js=js.replace("'/*NAAMWOORDEN*/'",json.dumps(' '.join(_nw),ensure_ascii=False),1)
 bouw=hashlib.sha1((shell+js).encode('utf-8')).hexdigest()[:10]
 js=js.replace("const BOUW = '/*BOUW*/';","const BOUW = '%s';"%bouw)
 # De app-code staat in een los bestand met de bouwcode in de naam (app.<bouw>.js). Voordeel op trage Chromebooks:
