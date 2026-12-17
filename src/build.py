@@ -15,7 +15,9 @@ if url: js=re.sub(r'const TON_SERVER = "[^"]*";','const TON_SERVER = "%s";'%url,
 # een ander bestaand vakwoord maakt (orkaan/orgaan) en of extra woorden bij een vrije verbetering echte woorden zijn
 assert "'/*VAKWOORDEN*/'" in js, 'vraag.js: /*VAKWOORDEN*/ niet gevonden'
 import unicodedata
-_vw=sorted({''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c)) for t in re.findall(r'[A-Za-zÀ-ÖØ-öø-ÿ]{4,}',js)})
+# zonder commentaar: voorbeelden in commentaar (ook tikfouten) zijn geen vakwoorden
+_zc=re.sub(r'/\*[\s\S]*?\*/','',js); _zc=re.sub(r'(?<![:\'"\\\w/])//[^\n]*','',_zc)
+_vw=sorted({''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c)) for t in re.findall(r'[A-Za-zÀ-ÖØ-öø-ÿ]{4,}',_zc)})
 js=js.replace("'/*VAKWOORDEN*/'",json.dumps(' '.join(_vw),ensure_ascii=False),1)
 # echte Nederlandse woorden (OpenTaal, tools/bron/opentaal-woorden.txt.gz) op één letter afstand van een woord uit de app
 # (erbij, eraf, anders of twee omgedraaid; zelfde eerste letter). Een tikfout die zo'n woord oplevert telt niet goed (kurk/kruk).

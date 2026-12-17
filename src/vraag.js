@@ -258,7 +258,7 @@ function nakijk(){
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       // namen en begrippen (geschiedenis): één tikfout mag, zolang het geen getal is; we laten wel de goede spelling zien
-      if(!goed&&!fb&&(ld.tikfout||leesSteun())&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
+      if(!goed&&!fb&&(ld.tikfout||leesSteun())&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a,alle))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': {
@@ -314,12 +314,14 @@ function nakijk(){
 // een ander woord uit dit vak wordt (holle/bolle, orkaan/orgaan, licht/lucht, stoom/stroom: VAKWOORDEN). Niet in een kort
 // woord van 1-3 letters (Willem II/III, vitamine A/D) en niet in de eerste letter. Lidwoorden en voorzetsels mogen wel een tikfout hebben.
 const FUNCTIEWOORD=/^(de|het|een|van|der|da|di|du|le|la|von|ten|ter|in|op|en|te|om|bij|met|voor|naar|aan|uit)$/;
-// tikfout na een lidwoord (lidwoord plus een letter fout bij een antwoord zonder lidwoord): ook vergelijken zonder het lidwoord van de invoer,
-// als het goede antwoord zelf geen lidwoord heeft en geen naam is (bij een naam telt dat niet)
-function tikfoutGoed(g,a){ if(bijnaGoed(g,a)&&tikfoutMag(g,a)) return true;
+// tikfout na een lidwoord (lidwoord plus een letter fout bij een antwoord zonder lidwoord): ook vergelijken zonder het lidwoord
+// van de invoer, als het goede antwoord zelf geen lidwoord heeft. Niet als een van de goede antwoorden een naam is (zoals tekstGelijk).
+const isNaam = g => /\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim());
+function tikfoutGoed(g,a,alle){ const naam=[].concat(alle||a).some(isNaam);
+  if(bijnaGoed(g,a)&&tikfoutMag(g,a,naam)) return true;
   const n=normTekst(g), kaal=zonderLidwoord(n), an=normTekst(a);
-  return kaal!==n&&!/^(?:de|het|een|'t) /.test(an)&&!/\p{Lu}[\p{L}'’.-]*$/u.test(NORM_QUOTES(a).replace(/<[^>]+>/g,'').trim())&&bijnaGoed(kaal,a)&&tikfoutMag(kaal,a) }
-function tikfoutMag(a,b){ const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,'');   // trema's en accenten tellen niet als verschil
+  return !naam&&kaal!==n&&!/^(?:de|het|een|'t) /.test(an)&&bijnaGoed(kaal,a)&&tikfoutMag(kaal,a,naam) }
+function tikfoutMag(a,b,naam){ const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,'');   // trema's en accenten tellen niet als verschil
   const wa=zacht(normTekst(a)).split(' '), wb=zacht(normTekst(b)).split(' ');
   if(wa.join('')===wb.join('')) return true;   // alleen een spatie vergeten of te veel (schoon water aan elkaar getypt)
   if(wa.length!==wb.length) return false;
@@ -329,7 +331,10 @@ function tikfoutMag(a,b){ const zacht=t=>t.normalize('NFD').replace(/\p{M}/gu,''
   // lidwoord of voorzetsel mag een tikfout hebben, maar alleen naast andere woorden: "één" of "uit" als heel antwoord niet (even, ruit)
   if(FUNCTIEWOORD.test(y)&&wb.length>=2) return x.length<=4&&!/^(geen|niet|nooit)$/.test(x);   // "een" mag nooit "geen" worden
   if(y.length<4||x[0]!==y[0]) return false;
-  return !VAKWOORDEN.has(x)&&!ECHTWOORDEN.has(x) }
+  // alleen de d/t aan het eind anders (broed/broedt, word/wordt): dezelfde stam, dus een spelfout, geen ander woord
+  let k=0; while(k<x.length&&x[k]===y[k]) k++; if(k>=3&&/^[dt]{0,2}$/.test(x.slice(k))&&/^[dt]{0,2}$/.test(y.slice(k))) return true;
+  // anders: geen ander woord uit de app (orkaan/orgaan) en, behalve bij namen, geen bestaand woord daarbuiten (kurk/kruk)
+  return !VAKWOORDEN.has(x)&&(naam||!ECHTWOORDEN.has(x)) }
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=soepelTekst(normTekst(a)); b=soepelTekst(normTekst(b));   // trema's tellen niet als tikfout
   if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
