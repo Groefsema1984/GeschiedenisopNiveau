@@ -253,7 +253,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'e6e1c6772d';
+const BOUW = '8bdf34aa9a';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -601,9 +601,10 @@ function normTekst(s,ld={}){
 // checkronde 17-12: een open antwoord telt ook goed met of zonder lidwoord ervoor ("de Noordzee" = "Noordzee"),
 // zonder trema of accent ("hindoeisme") en met spatie in plaats van koppelteken ("wij zij denken"). Kennisvak: de inhoud telt, niet de spelling.
 // ld.streng: precies zo nakijken (bijvoorbeeld als het lidwoord zelf het antwoord is).
-const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/-/g,' ').replace(/^(?:de|het|een|'t)\s+(?=\S)/,'').replace(/\s+/g,' ').trim();
+const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
+const zonderLidwoord = t => t.replace(/^(?:de|het|een|'t)\s+(?=\S)/,'');   // alleen van de invoer: "de Ruyter" mag niet als "Ruyter" goed tellen
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng);
-  return [].concat(goed).some(g=>{ const b=normTekst(g,ld); return a===b||(soepel&&!!a&&soepelTekst(a)===soepelTekst(b)) }) }
+  return [].concat(goed).some(g=>{ const b=normTekst(g,ld); return a===b||(soepel&&!!a&&(soepelTekst(a)===soepelTekst(b)||soepelTekst(zonderLidwoord(a))===soepelTekst(b))) }) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
 // checkronde 17-12: een vrije verbetering (~) telt alleen goed als hij echt iets verbetert: hij deelt een inhoudswoord
@@ -611,7 +612,8 @@ const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 const VERBETER_RE=/^(niet|geen|wel|nooit|soms|vaak|meestal|altijd|ander|andere|anders|verander\p{L}*|verschil\p{L}*|meer|minder|ook|alleen)$/u;
 function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>=3||/^\d+$/.test(x));
   const tw=w(getypt); if(!tw.length) return false; const voorbeeld=new Set([sb.juist].concat(sb.alt||[]).flatMap(w));
-  return tw.some(x=>voorbeeld.has(x)||VERBETER_RE.test(x)) }
+  // keuring 16: een los omzetwoord ("meer", "niet") is te weinig; dan moet er nog een woord bij staan
+  return tw.some(x=>voorbeeld.has(x)&&!VERBETER_RE.test(x))||(tw.length>=2&&tw.some(x=>VERBETER_RE.test(x)||voorbeeld.has(x))) }
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
 function maakItem(ldId,opt={}){
@@ -55975,7 +55977,7 @@ function voorleesTekst(){
   kloon.querySelectorAll('.tlvan,.tltot,.nietlezen').forEach(x=>x.remove());
   // checkronde 17-12: een vraag zonder leesteken aan het eind (ook na een open plek) krijgt een pauze, anders plakt de stem hem aan de eerste keuze
   kloon.querySelectorAll('.vraag').forEach(v=>{ const t=v.textContent.trim(); if(t&&!/[.?!:]$/.test(t)||/(…|\.{3}|_{2,})[\s"'”’)]*$/.test(t)) v.append('. ') });
-  kloon.querySelectorAll('.optie,.sabstap,.kp,li,td,th,button').forEach(o=>{ const t=o.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').trim(); o.textContent=t?' '+t.replace(/^(\d+)(?=\p{Lu})/u,'$1. ').replace(/[.?!:]?$/,m=>m==='?'||m==='!'?m+' ':'. '):' ' });
+  kloon.querySelectorAll('.optie,.sabstap,.kp,li,td,th,button').forEach(o=>{ const t=o.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ').trim(); o.textContent=t?' '+t.replace(/^(\d+)(?=['"‘’“”„]|\p{Lu})/u,'$1. ').replace(/[.?!:]?$/,m=>m==='?'||m==='!'?m+' ':'. '):' ' });
   kloon.querySelectorAll('p,div,h2,h3,span').forEach(e=>e.append(' '));
   return kloon.textContent.replace(/\p{Extended_Pictographic}|\uFE0F|\u200D/gu,' ')
 
