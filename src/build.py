@@ -33,13 +33,22 @@ def _buren(w):
       yield w[:i]+w[i+1:]
       for c in _ab: yield w[:i]+c+w[i+1:]
     if i<len(w)-1: yield w[:i]+w[i+1]+w[i]+w[i+2:]
-_echt=sorted({x for v in _vws for x in _buren(v) if len(x)==len(v) and x in _nl and x not in _vws and x[:1]==v[:1]})   # alleen letter anders of omgedraaid
+_echt={x for v in _vws for x in _buren(v) if len(x)==len(v) and x in _nl and x not in _vws and x[:1]==v[:1]}   # alleen letter anders of omgedraaid
+# ook een echt woord dat met een d/t-wissel aan het eind uit een woord van de app komt, als het zelf in de app staat (hard/hart, keuring 21-12)
+_echt=sorted(_echt|{v[:-1]+('t' if v[-1]=='d' else 'd') for v in _vws if len(v)>=4 and v[-1] in 'dt' and v[:-1]+('t' if v[-1]=='d' else 'd') in _nl})
 js=js.replace("'/*ECHTWOORDEN*/'",json.dumps(' '.join(_echt),ensure_ascii=False),1)
 # namen: woorden met een hoofdletter midden in een zin (na een kleine letter of komma en een spatie), zonder commentaar
 assert "'/*NAAMWOORDEN*/'" in js, 'vraag.js: /*NAAMWOORDEN*/ niet gevonden'
 _z=lambda t:''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c))
 _klein={_z(t) for t in re.findall(r'(?<= )[a-zà-ÿ]{3,}(?=[ ,.;:?!])',_zc)}   # ook als gewoon woord in de app (klomp, grot): geen naamdeel
-_nw=sorted({w for w in {_z(t) for t in re.findall(r'(?<=[a-zà-ÿ,] )[A-ZÀ-ÖØ-Þ][a-zà-ÿ]{2,}',_zc)}-_klein if not re.search(r'(s|se|sche)$',w)})   # geen bijvoeglijke naamwoorden (europees, franse)
+_namen=lambda t:{_z(x) for x in re.findall(r'(?<=[a-zà-ÿ,] )[A-ZÀ-ÖØ-Þ][a-zà-ÿ]{2,}',t)}
+# alleen namen die in minstens twee bestanden staan: een naam uit één regioverhaal (Goch, John Godden) is geen naam die een kind
+# met Van Gogh of de Gouden Eeuw verwart (keuring 21-12)
+_per={}
+for _t in [r(f) for f in basis]+[open(f,encoding='utf-8').read() for f in inhoud]+[r(f) for f in app]:
+  _t=re.sub(r'/\*[\s\S]*?\*/','',_t); _t=re.sub(r'(?<![:\'"\\\w/])//[^\n]*','',_t)
+  for _w in _namen(_t): _per[_w]=_per.get(_w,0)+1
+_nw=sorted({w for w in _namen(_zc)-_klein if _per.get(w,0)>=2 and not re.search(r'(s|se|sche)$',w)})   # geen bijvoeglijke naamwoorden (europees, franse)
 js=js.replace("'/*NAAMWOORDEN*/'",json.dumps(' '.join(_nw),ensure_ascii=False),1)
 bouw=hashlib.sha1((shell+js).encode('utf-8')).hexdigest()[:10]
 js=js.replace("const BOUW = '/*BOUW*/';","const BOUW = '%s';"%bouw)
