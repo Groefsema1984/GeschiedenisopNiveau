@@ -193,7 +193,7 @@ function itemHtml(it){
       h=`<div class="vraag">${it.twee.intro}</div>`+it.twee.delen.map((d,k)=>`<div class="tweedeel"><p class="tweevraag"><span class="tweenr">${k+1}</span>${d.vraag}</p><div class="opties">${d.opties.map((o,i)=>`<button class="optie o2" data-d="${k}" data-i="${i}" onclick="kiesTwee(${k},${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div></div>`).join('');
       break;
     case 'tik':
-      h=`${tekstBlok(it)}<div class="vraag">${it.tik.vraag}</div><div class="tikzin${it.tik.zinnen?' tikzinnen':''}">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.zinnen?'Tik alle zinnen aan die erbij horen. Het kunnen er meer zijn. Tik nog een keer om iets weg te halen.':it.tik.goed.length>1?'Tik alle woorden aan die erbij horen. Tik nog een keer om iets weg te halen.':'Tik het woord aan. Tik nog een keer om iets weg te halen.'}</p>`;
+      h=`${tekstBlok(it)}<div class="vraag">${tikVraagMetAantal(it.tik)}</div><div class="tikzin${it.tik.zinnen?' tikzinnen':''}">${it.tik.woorden.map((w,i)=>`<button type="button" class="tikwoord" data-i="${i}" onclick="tikWoord(${i})">${esc(w)}</button>`).join(' ')}</div><p class="zacht klein">${it.tik.zinnen?'Tik nog een keer om iets weg te halen.':it.tik.goed.length>1?'Tik nog een keer om iets weg te halen.':'Tik het woord aan. Tik nog een keer om iets weg te halen.'}</p>`;
       break;
     case 'koppel':
       h=`${tekstBlok(it)}<div class="vraag">${it.kvraag}</div><p class="zacht">Tik links, dan rechts om een paar te maken.</p><div class="koppelgrid"><div>${it.paren.map((p,i)=>`<button class="kp links" data-i="${i}" onclick="tikKop('l',${i})">${p[0]}</button>`).join('')}</div><div>${it.rechts.map(i=>`<button class="kp rechts" data-i="${i}" onclick="tikKop('r',${i})">${it.paren[i][1]}</button>`).join('')}</div></div>`;
@@ -217,8 +217,17 @@ function kiesTwee(d,i){ if(Q.klaar) return; Q.twee=Q.twee||[]; Q.twee[d]=i; $$(`
 function volgendeHint(b){ const l=b.closest('.hintblok'); const v=l.querySelector('li[hidden]'); if(v) v.hidden=false; const n=l.querySelectorAll('li:not([hidden])').length; if(Q) Q.hints=n;
   if(!l.querySelector('li[hidden]')) b.remove(); else b.textContent='Nog een hint ('+n+' van '+l.querySelectorAll('li').length+')' }
 function tikWoord(i){ if(Q.klaar) return; Q.tik=Q.tik||[]; const j=Q.tik.indexOf(i);
-  if(j>=0) Q.tik.splice(j,1); else { if(Q.it.tik.goed.length===1&&!Q.it.tik.zinnen) Q.tik=[]; Q.tik.push(i) }
+  if(j>=0) Q.tik.splice(j,1); else { if(Q.tik.length>=Q.it.tik.goed.length) Q.tik.shift(); Q.tik.push(i) }
   $$('.tikwoord').forEach(b=>b.classList.toggle('kies',Q.tik.includes(+b.dataset.i))) }
+// Vaste regel Sander (21-12): vraagt een vraag om 2 of 3 goede antwoorden, dan staat dat aantal in de vraag en kan het kind
+// precies zoveel aantikken, niet meer (een nieuwe tik haalt de eerste keuze weg). Nakijken kan pas als dat aantal is aangetikt.
+const AANTAL_WOORD=['nul','één','twee','drie','vier','vijf','zes','zeven','acht','negen','tien'];
+// het aantal staat in de opdracht zelf ("Tik de twee plaatjes aan", "Kies 3 zinnen"), niet alleen ergens anders ("Je hoort twee zinnen")
+function noemtAantal(v,n){ const t=String(v).replace(/<[^>]+>/g,' ').toLowerCase(); return new RegExp('(tik|kies|klik)[^.?!]*?(^|[^0-9a-zà-ÿ])('+n+'|'+AANTAL_WOORD[n]+')([^0-9a-zà-ÿ]|$)').test(t) }
+function tikVraagMetAantal(t){ const n=t.goed.length; if(n<2||noemtAantal(t.vraag,n)) return t.vraag;
+  const v=String(t.vraag), k=v.search(/(<br>\s*)?<button/), los=t.woorden.every(w=>!/\s/.test(String(w).trim())&&!/\p{Extended_Pictographic}/u.test(w)), z=` Tik er ${AANTAL_WOORD[n]}${los?' woorden':''} aan.`;   // vóór een luisterknop in de vraag
+  return k>=0?v.slice(0,k).replace(/\s+$/,'')+z+v.slice(k):v+z }
+function leegMelding(){ const it=Q&&Q.it; if(it&&it.vorm==='tik'){ const n=it.tik.goed.length, k=(Q.tik||[]).length; if(n>1) return `Tik er ${AANTAL_WOORD[n]} aan. Je hebt er nu ${k}.` } return 'Vul eerst je antwoord in.' }
 function tikKop(kant,i){
   if(Q.klaar) return; Q.paar=Q.paar||{};
   if(kant==='l'){ Q.links=i; $$('.kp.links').forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)); return }
@@ -240,7 +249,7 @@ function heeftAntwoord(){
     case 'open': case 'faded2': return $('#antw').value.trim()!=='';
     case 'sab': return Q.sabStap!=null && $('#antw').value.trim()!=='';
     case 'volgorde': return (Q.volg||[]).length===it.stappen.length;
-    case 'tik': return (Q.tik||[]).length>0;
+    case 'tik': return (Q.tik||[]).length===it.tik.goed.length;
     case 'koppel': return Object.keys(Q.paar||{}).length===it.paren.length;
     case 'twee': return (Q.twee||[]).filter(x=>x!=null).length===it.twee.delen.length;
     case 'v3': return true;
