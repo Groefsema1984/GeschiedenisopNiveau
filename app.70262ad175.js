@@ -253,7 +253,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '5ba64c907f';
+const BOUW = '70262ad175';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -762,7 +762,12 @@ const AANTAL_WOORD=['nul','één','twee','drie','vier','vijf','zes','zeven','ach
 // het aantal staat in de opdracht zelf ("Tik de twee plaatjes aan", "Kies 3 zinnen"), niet alleen ergens anders ("Je hoort twee zinnen")
 function noemtAantal(v,n){ const t=String(v).replace(/<[^>]+>/g,' ').toLowerCase(); return new RegExp('(tik|kies|klik)[^.?!]*?(^|[^0-9a-zà-ÿ])('+n+'|'+AANTAL_WOORD[n]+')([^0-9a-zà-ÿ]|$)').test(t) }
 function tikVraagMetAantal(t){ const n=t.goed.length; if(n<2||noemtAantal(t.vraag,n)) return t.vraag;
-  const v=String(t.vraag), k=v.search(/(<br>\s*)?<button/), los=t.woorden.every(w=>!/\s/.test(String(w).trim())&&!/\p{Extended_Pictographic}/u.test(w)), z=` Tik er ${AANTAL_WOORD[n]}${los?' woorden':''} aan.`;   // vóór een luisterknop in de vraag
+  const N=AANTAL_WOORD[n];
+  // "alle"/"allemaal"/"het woord of de woorden" botst met een vast aantal: zeg dan meteen hoeveel
+  let v=String(t.vraag).replace(/het woord of de woorden/,'de '+N+' woorden').replace(/Tik ze allemaal aan\./,'Tik er '+N+' aan.')
+    .replace(/Tik alle (\p{L}+) aan\b/u,'Tik de '+N+' $1 aan').replace(/Tik alle (\p{L}+) (die|met|waar|dat)\b/u,'Tik de '+N+' $1 aan $2');
+  if(noemtAantal(v,n)) return v;
+  const k=v.search(/(<br>\s*)?<button/), los=t.woorden.every(w=>{ const x=String(w).trim(); return x.length>1&&!/\s/.test(x)&&!/\p{Extended_Pictographic}/u.test(x) }), z=` Tik er ${N}${los?' woorden':''} aan.`;   // vóór een luisterknop in de vraag
   return k>=0?v.slice(0,k).replace(/\s+$/,'')+z+v.slice(k):v+z }
 function leegMelding(){ const it=Q&&Q.it; if(it&&it.vorm==='tik'){ const n=it.tik.goed.length, k=(Q.tik||[]).length; if(n>1) return `Tik er ${AANTAL_WOORD[n]} aan. Je hebt er nu ${k}.` } return 'Vul eerst je antwoord in.' }
 function tikKop(kant,i){
