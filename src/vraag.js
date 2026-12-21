@@ -345,14 +345,21 @@ function tikfoutMag(a,b,naam,ander){ naam=typeof naam==='function'?naam:(()=>!!n
   // d/t-fout aan het eind van dezelfde stam (verbrand/verbrandt, word/wordt): een spelfout, geen ander woord,
   // tenzij het woord in een ander goed antwoord van deze vraag staat. Niet: een losse d of t erbij of eraf (maan/maand, plan/plant).
   const dt=(p,q)=>p.length>=4&&/[dt]$/.test(p)&&(q===p.slice(0,-1)+'d'||q===p.slice(0,-1)+'t'||(/d$/.test(q)&&p===q+'t'));
-  if((dt(x,y)||dt(y,x))&&!(ander&&ander.has(x))) return true;
+  // een d die een t wordt (of andersom) en zo een bestaand woord maakt, is wel een ander woord (hard/hart, keuring 21-12): gewone controle hieronder
+  if((dt(x,y)||dt(y,x))&&!(ander&&ander.has(x))&&!(x.length===y.length&&ECHTWOORDEN.has(x))) return true;
   // anders: geen ander woord uit de app (orkaan/orgaan) en, behalve bij namen, geen bestaand woord daarbuiten bij een
   // letter anders of twee omgedraaid (kurk/kruk, vlucht/vrucht, keizer/kiezer). Bij een letter erbij of eraf niet: dat zijn
   // vaak verbuigingen of zeldzame woorden (tiend, zede), en dan zou een gewone tikfout fout tellen.
   // Bij een naam alleen controle tegen andere namen uit de app (Maria/Marga, Hanze/Hunze: NAAMWOORDEN, build.py);
   // gewone woorden tellen niet ("Karel de Grot" of "Willem de Eerst" is een tikfout in de naam).
   // Een meervoud op -en met één letter anders vlak voor de uitgang (staten/staren) is meestal een tikfout.
-  if(naam(y)) return !NAAMWOORDEN.has(x)||naamStam(x,y);
+  // Een naam die hetzelfde woord twee keer heeft (Keti Keti voor Keti Koti) is geen andere naam. Een naamdeel dat met een letter anders
+  // een bestaand woord wordt (Tijd/tijk, tijm; geen naam zelf) of met een letter erachter een woord uit de app (Unie/uniek) telt niet; een letter
+  // vergeten mag wel (Karel de Grot, Willem de Eerst). Keuring 21-12.
+  if(naam(y)){ if(wb.includes(x)) return true;
+    if(NAAMWOORDEN.has(x)&&!naamStam(x,y)) return false;
+    if(x.length===y.length&&ECHTWOORDEN.has(x)&&!NAAMWOORDEN.has(y)) return false;   // alleen bij een gewoon woord in de naam (Tijd), niet bij Karel/karet of Grieken/grieven
+    return !(x.length===y.length+1&&x.startsWith(y)&&!naamStam(x,y)&&VAKWOORDEN.has(x)) }
   let k=0; while(k<x.length&&x[k]===y[k]) k++;
   const enUitgang=/en$/.test(x)&&/en$/.test(y)&&k===y.length-3;
   return !VAKWOORDEN.has(x)&&(x.length!==y.length||enUitgang||!ECHTWOORDEN.has(x)) }
