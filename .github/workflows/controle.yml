@@ -17,6 +17,8 @@ jobs:
         with:
           path: tools/taalcheck/lt
           key: languagetool-${{ hashFiles('tools/taalcheck/lt-pom.xml') }}
+      - name: Werkt op oude iPads (geen lookbehind in regexen, Safari onder 16.4)
+        run: node tools/oudsafaricheck.js
       - name: Documentatie (.md) niet op de site (anoniem door ontwerp)
         run: node tools/mdcheck.js
       - name: Taalcheck uitvoeren

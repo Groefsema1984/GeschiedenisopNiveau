@@ -12,7 +12,7 @@ function go(naam,p={}){
   if(naam!=='quiz') oefenActief=false;
   try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
   scherm=naam; param=p; document.body.dataset.scherm=naam;
-  try{ if(S&&typeof regioNu==='function'&&regioNu()) regioLaad(regioNu()) }catch(e){}   // regiobestand alvast laden (herhalen, foutenbank)
+  try{ if(S&&typeof regioLaadEigen==='function') regioLaadEigen() }catch(e){}   // regiobestand alvast laden (herhalen, foutenbank)
   { const n=(naam==='quiz'&&typeof Q!=='undefined'&&Q&&Q.it)?Q.it.niv:(S&&S.niv)||0; document.body.dataset.fase=!n?'':n<=2?'jong':n<=4?'midden':n<=6?'po':'vo' }   // vormgeving past zich aan het niveau aan
   const f=SCHERMEN[naam]||SCHERMEN.home; $('#app').innerHTML=f(p); menu(); profiel(); window.scrollTo(0,0);
   if(naam==='quiz') naRender();
@@ -62,7 +62,7 @@ async function nieuwAccount(){
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
   if(teJong(klas)) return;
   if(!KLASSEN.includes(klas)){ melding('Kies je groep of klas.'); return }
-  if(naam.length<3||!naam.includes(' ')){ melding('Vul je voor- én achternaam in.'); return }
+  if(naam.length<2){ melding('Vul een bijnaam in.'); return }  // anoniem door ontwerp: nooit om een echte naam vragen
   const inschrijfcode=($('#wCode')&&$('#wCode').value||'').trim();
   if(serverModus()&&inschrijfcode.length<6){ melding('Vul de inschrijfcode in. Die krijg je van je leerkracht of via Contact onderaan de pagina.'); return }
   const btn=$('#wMaak'); btn.disabled=true; btn.textContent='Bezig…';

@@ -5,6 +5,8 @@
 const REGIO_LDS = [];
 DOM.G = {id:'G',naam:'Mijn regio',kort:'Regio',k:'#0f8a7e',ic:'📍'};
 // aantal uitgewerkte vensters, ook als het regiobestand nog niet geladen is (REGIO_LAAD komt uit src/build.py)
+// de korte naam staat al in de bundel, zodat knoppen kloppen voordat het regiobestand er is
+if(typeof REGIO_LAAD!=='undefined') Object.keys(REGIO_LAAD).forEach(id=>{ if(REGIO[id]&&!REGIO[id].kort&&REGIO_LAAD[id][2]) REGIO[id].kort=REGIO_LAAD[id][2] });
 const regioN = r => r.uitgewerkt.length||((typeof REGIO_LAAD!=='undefined'&&REGIO_LAAD[r.id])||[])[1]||0;
 SUBDOMEINEN.G = REGIOS.filter(r=>regioN(r)).map(r=>({id:r.id,naam:r.naam}));
 const regioLdId = (r,nr) => `G.${r.id.split('/')[1]}.${nr}`;

@@ -17,24 +17,48 @@ const doeVoor = (c,lt) => c.doe.filter(([l])=>l.includes(lt)).map(x=>x[1]);
 // De regiocanons staan niet in de app-bundel maar in regio/<naam>.<hash>.js (zie src/build.py). regioKlaar(rid) zegt of de
 // vensters van die regio er zijn; zo niet, dan start het laden en tekent het scherm zich opnieuw zodra ze er zijn.
 const REGIO_GELADEN = {}, REGIO_BEZIG = {};
+const REGIO_MISLUKT = {};
+// na het laden: regiobestanden ook in de cache van de service worker zetten (die is bij het eerste bezoek nog niet actief)
+function regioCacheNa(){
+  if(!('serviceWorker' in navigator)) return;
+  const f=()=>Object.keys(REGIO_GELADEN).forEach(b=>fetch(b).catch(()=>{}));
+  if(navigator.serviceWorker.controller) f(); else navigator.serviceWorker.addEventListener('controllerchange',f,{once:true});
+}
 function regioLaad(rid){
   if(!rid||!REGIO[rid]||typeof REGIO_LAAD==='undefined'||!REGIO_LAAD[rid]) return Promise.resolve(false);
   const best=REGIO_LAAD[rid][0]; if(REGIO_GELADEN[best]) return Promise.resolve(false);
   if(REGIO_BEZIG[best]) return REGIO_BEZIG[best];
   return REGIO_BEZIG[best]=new Promise(ok=>{ const s=document.createElement('script'); s.src=best; s.async=true;
-    s.onload=()=>{ REGIO_GELADEN[best]=true; delete REGIO_BEZIG[best];
+    s.onload=()=>{ REGIO_GELADEN[best]=true; delete REGIO_BEZIG[best]; delete REGIO_MISLUKT[best];
       Object.keys(REGIO_LAAD).filter(id=>REGIO_LAAD[id][0]===best&&REGIO[id]).forEach(id=>REGIO[id].uitgewerkt.forEach(c=>{ if(!LD[regioLdId(REGIO[id],c.nr)]) regioVensterLD(REGIO[id],c) }));
+      regioCacheNa();
+      if(typeof scherm!=='undefined'&&REGIO_NA_LADEN.includes(scherm)) go(scherm,param);   // tellingen (herhalen, foutenbank) bijwerken
       ok(true) };
-    s.onerror=()=>{ delete REGIO_BEZIG[best]; ok(false) };
+    s.onerror=()=>{ delete REGIO_BEZIG[best]; REGIO_MISLUKT[best]=true; s.remove();
+      if(typeof scherm!=='undefined'&&REGIO_SCHERMEN.includes(scherm)) go(scherm,param);   // toon de melding met "Probeer opnieuw"
+      ok(false) };
     document.head.appendChild(s) });
 }
+// regio's die het kind nodig heeft: de eigen regio, plus regio's uit de foutenbank en uit herhalen
+function regioLaadEigen(){
+  const ids=new Set(), nu=regioNu(); if(nu) ids.add(nu);
+  [S.fb||{},S.ld||{}].forEach(o=>Object.keys(o).forEach(k=>{ if(!k.startsWith('G.')) return; const d=k.split('.')[1], r=REGIOS.find(x=>x.id.split('/')[1]===d); if(r) ids.add(r.id) }));
+  ids.forEach(id=>regioLaad(id));
+}
 const REGIO_SCHERMEN = ['home','regio','regioVenster','werkblad','regioDocent','opstap','opstapVenster','tijdvak'];
+const REGIO_NA_LADEN = ['home','planning'];
+let REGIO_FOUT = false;
 function regioKlaar(rid){
   if(!rid||!REGIO[rid]||typeof REGIO_LAAD==='undefined'||!REGIO_LAAD[rid]||REGIO_GELADEN[REGIO_LAAD[rid][0]]) return true;
+  REGIO_FOUT=!!REGIO_MISLUKT[REGIO_LAAD[rid][0]];
+  if(REGIO_FOUT) return false;   // niet steeds opnieuw proberen: het kind kiest zelf "Probeer opnieuw"
   const was=scherm; regioLaad(rid).then(n=>{ if(n&&scherm===was&&REGIO_SCHERMEN.includes(scherm)) go(scherm,param) });
   return false;
 }
-const regioLaadHtml = () => `<div class="kaart"><p class="zacht">Even laden…</p></div>`;
+function regioOpnieuw(){ Object.keys(REGIO_MISLUKT).forEach(b=>delete REGIO_MISLUKT[b]); REGIO_FOUT=false; go(scherm,param) }
+const regioLaadHtml = () => REGIO_FOUT
+  ? `<div class="kaart"><p>Dit deel van de app kon niet laden. Misschien is er geen internet.</p><button class="knop" onclick="regioOpnieuw()">Probeer opnieuw</button></div>`
+  : `<div class="kaart"><p class="zacht">Even laden…</p></div>`;
 const vensterVan = (rid,nr) => (REGIO[rid]?REGIO[rid].uitgewerkt:[]).find(c=>c.nr===+nr);
 const regioLink = (r,nr,tekst) => `<a href="${esc(regioUrl(r,nr))}" target="_blank" rel="noopener">${esc(tekst||'Lees dit venster op '+regioSite(r,nr))}</a>`;
 const bronRegel = (r,c) => `<p class="klein zacht bronregel">Bron: ${esc(r.naam)}, venster ${c.nr} “${esc(c.titel)}”, ${regioLink(r,c.nr,regioSite(r,c.nr))}. Les, vragen en opdrachten zijn eigen teksten van Op Niveau.</p>`;

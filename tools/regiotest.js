@@ -77,6 +77,14 @@ const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld
     ok(await p.evaluate(()=>{ const g=REGIOS.filter(r=>r.uitgewerkt.length).map(r=>r.id); return g.length>=1&&g.length<10&&g.includes('noord-holland/alkmaar') }),'regio apart: alleen de gekozen regio is geladen');
     ok(await p.evaluate(()=>REGIOS.filter(r=>regioN(r)).length>=100),'regio apart: de lijst kent alle regio\'s met lessen (REGIO_LAAD)');
     ok(fs.statSync(require('path').join(__dirname,'..',fs.readdirSync(require('path').join(__dirname,'..')).find(f=>/^app\.[0-9a-f]{10}\.js$/.test(f)))).size<2500000,'regio apart: app-bundel kleiner dan 2,5 MB');
+    ok(await p.evaluate(()=>REGIO['drenthe/borger-odoorn-groep-5-6'].uitgewerkt.length===0&&REGIO['drenthe/borger-odoorn-groep-5-6'].kort==='Borger-Odoorn'),'regio apart: korte naam staat er al voordat het regiobestand geladen is');
+    // laden mislukt (offline): melding met "Probeer opnieuw" in plaats van eeuwig "Even laden…"
+    await p.evaluate(()=>{ REGIO_LAAD['drenthe/borger-odoorn-groep-5-6'][0]='regio/bestaat-niet.0000000000.js'; go('regio',{id:'drenthe/borger-odoorn-groep-5-6'}); go('regioVenster',{regio:'drenthe/borger-odoorn-groep-5-6',nr:1}) });
+    await p.waitForTimeout(600);
+    ok(await p.locator('button:has-text("Probeer opnieuw")').count()===1,'regio apart: mislukt laden geeft een knop Probeer opnieuw');
+    await p.evaluate(()=>{ const z=REGIO_LAAD['drenthe/borger-odoorn-groep-7-8'][0]; REGIO_LAAD['drenthe/borger-odoorn-groep-5-6'][0]=z });
+    await p.click('button:has-text("Probeer opnieuw")'); await p.waitForTimeout(600);
+    ok(await p.locator('button:has-text("Probeer opnieuw")').count()===0&&(n=>n>0)(await p.evaluate(()=>REGIO['drenthe/borger-odoorn-groep-5-6'].uitgewerkt.length)),'regio apart: na Probeer opnieuw is de regio er wel');
     await p.evaluate(async()=>{ for(const id of Object.keys(REGIO_LAAD)) await regioLaad(id) });
     ok(await p.evaluate(()=>Object.keys(REGIO_LAAD).every(id=>REGIO[id].uitgewerkt.length===REGIO_LAAD[id][1])),'regio apart: na laden klopt het aantal vensters per regio');
     ok(await p.evaluate(()=>LDS.every(l=>!l.regio)&&REGIO_LDS.length===REGIOS.reduce((n,r)=>n+r.uitgewerkt.length,0)),'leerling: regioleerdoelen tellen niet mee voor domeinen en toetsen');
