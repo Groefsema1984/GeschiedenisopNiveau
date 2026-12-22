@@ -97,17 +97,17 @@ function foutenbank(it,res){
   if(it.bron==='herhaal'&&f&&!f.opgelost){
     const g=Object.assign({},f,{u:nu});
     if(res.goed){ g.rij=(g.rij||0)+1; if(g.rij>=g.nodig){ g.opgelost=true; g.opgelostOp=nu; if(g.zf) g.na=nu+ZF_NA_DAGEN*864e5 } else { g.dueN=1e12; g.dueT=nu+[1,1,3][g.rij]*864e5 } }
-    else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker!==false){ g.zf=true; g.nodig=3 } g.gegeven=res.gegeven; g.juist=res.juist; g.keer=(g.keer||1)+1 }
+    else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker===true){ g.zf=true; g.nodig=3 } g.gegeven=res.gegeven; g.juist=res.juist; g.keer=(g.keer||1)+1 }
     g.geparkeerd=false; S.fb[k]=g; return;
   }
   // Frustratie-noodrem: is na hint en uitleg ook de spiegelvraag fout, dan komt dit leerdoel niet nog eens in deze
   // ronde terug. We parkeren het voor 2 dagen; de leerling krijgt eerst een opgave die hij al beheerst (succesItem).
   if(it.bron==='spiegel'&&!res.goed&&f&&!f.opgelost){ S.fb[k]=Object.assign({},f,{dueN:1e12,dueT:nu+NOODREM_DAGEN*864e5,geparkeerd:true,u:nu}); return }
   if(res.goed||it.bron==='spiegel') return;
-  const zf=res.zeker!==false;
-  const basis=f&&!f.opgelost?f:{keer:0,t0:nu};
+  const zf=res.zeker===true;   // alleen als het kind echt Zeker koos (niet bij zeker=null: uitgewerkt voorbeeld, opdracht)
+  const basis=f&&(!f.opgelost||f.na)?f:{keer:0,t0:nu};   // fout bij de week-terugkomst: verder op het oude item (keer, zf)
   S.fb[k]=Object.assign({},basis,{ld:it.ld,niv:it.niv,dom:it.dom,sub:it.sub,vorm:it.vorm,gegeven:res.gegeven,juist:res.juist,zeker:res.zeker,
-    zf:!!(basis.zf||zf), nodig:(basis.zf||zf)?3:2, rij:0, keer:(basis.keer||0)+1, dueN:S.aantal+6+Math.floor(Math.random()*5), dueT:0, opgelost:false, t:nu, u:nu});
+    zf:!!(basis.zf||zf), nodig:(basis.zf||zf)?3:2, rij:0, na:0, keer:(basis.keer||0)+1, dueN:S.aantal+6+Math.floor(Math.random()*5), dueT:0, opgelost:false, t:nu, u:nu});
 }
 const NOODREM_DAGEN = 2;
 // Na de noodrem: een opgave uit een leerdoel dat de leerling al beheerst (liefst hetzelfde domein), zodat de ronde
@@ -222,8 +222,11 @@ function checkNiveauOmlaag(){
 const BADGES = [
   {id:'start',e:'🚀',naam:'Gestart',uit:'Instaptoets gemaakt',test:()=>!!S.plaatsing},
   // badges voor leergedrag, niet voor het aantal vragen (rapport 22-12 punt 4.9, Li, Ma & Shi 2023)
-  {id:'h10',e:'🔁',naam:'Herhaler',uit:'10 herhalingsmomenten goed onthouden',test:()=>Object.values(S.ld||{}).reduce((t,x)=>t+(x.hg||0),0)>=10},
-  {id:'h50',e:'🧠',naam:'Sterk geheugen',uit:'50 herhalingsmomenten goed onthouden',test:()=>Object.values(S.ld||{}).reduce((t,x)=>t+(x.hg||0),0)>=50},
+  // al verdiend blijft verdiend: 100 en 500 opgaven worden niet meer uitgedeeld, maar wie ze heeft, ziet ze nog
+  {id:'o100',e:'💯',naam:'100 opgaven',uit:'100 opgaven gemaakt',oud:true,test:()=>false},
+  {id:'o500',e:'🏋️',naam:'500 opgaven',uit:'500 opgaven gemaakt',oud:true,test:()=>false},
+  {id:'h10',e:'🔁',naam:'Herhaler',uit:'10 keer goed onthouden bij het herhalen',test:()=>Object.values(S.ld||{}).reduce((t,x)=>t+(x.hg||0),0)>=10},
+  {id:'h50',e:'🧠',naam:'Sterk geheugen',uit:'50 keer goed onthouden bij het herhalen',test:()=>Object.values(S.ld||{}).reduce((t,x)=>t+(x.hg||0),0)>=50},
   {id:'zf5',e:'💡',naam:'Denkfout gevonden',uit:'5 fouten opgelost waarbij je eerst zeker was',test:()=>Object.values(S.fb||{}).filter(f=>f.opgelost&&f.zf).length>=5},
   {id:'sab',e:'🕵️',naam:'Saboteur-jager',uit:'10 Saboteurs ontmaskerd (fout in een tekst gevonden en verbeterd)',test:()=>(S.sabGoed||0)>=10},
   {id:'fb10',e:'🧹',naam:'Opruimer',uit:'10 fouten uit je foutenbank opgelost',test:()=>Object.values(S.fb).filter(f=>f.opgelost).length>=10},
