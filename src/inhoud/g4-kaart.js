@@ -33,6 +33,16 @@ function kaartSvg(plekken){
 }
 function kiesKaart(n){ if(typeof Q==='undefined'||!Q.it||!Q.it.opties) return; const i=Q.it.opties.findIndex(o=>o.t==='Plek '+n); if(i>=0) kiesOptie(i) }
 const kaartPool = n => { const f=KAARTVRAGEN.filter(q=>FOCUS[n].includes(q.tv)); return f.length>=4?f:f.concat(KAARTVRAGEN.filter(q=>!f.includes(q)&&q.tv<=Math.max(tvTot(n),3))) };
+// korte naam van de gebeurtenis, voor de koppelvraag (tweede vorm, ook bij jonge kinderen die nog niet typen)
+const KAART_KORT = {hunebed:'De meeste hunebedden',limes:'Een Romeins fort aan de limes',nijmegen:'De oudste stad van Nederland',dorestad:'Handelsplaats Dorestad',dokkum:'Bonifatius gedood (754)',
+ hanze:'Een Hanzestad aan de IJssel',binnenhof:'Het Binnenhof van de graven',brielle:'De watergeuzen (1572)',leiden:'Leidens ontzet (1574)',alkmaar:'Het begin van de victorie (1573)',
+ generaliteit:'Een Generaliteitsland',voc:'De grootste kamer van de VOC',trein:'Eindpunt van de eerste trein (1839)',mijnen:'De steenkolenmijnen',textiel:'Textielfabrieken in Twente',
+ bombardement:'Het bombardement van 14 mei 1940',arnhem:'De Slag om de brug (1944)',westerbork:'Kamp Westerbork',bevrijding:'De eerste bevrijde dorpen (1944)',
+ watersnood:'De watersnood van 1953',flevoland:'De jongste provincie (1986)',politiek:'De Tweede Kamer'};
+function kaartKoppel(r,pool){ const gehad=new Set(), ks=[];
+  for(const q of r.shuffle(pool.slice())){ if(gehad.has(q.goed[0])) continue; gehad.add(q.goed[0]); ks.push(q); if(ks.length===4) break }
+  if(ks.length<3) return null;
+  return {vraag:'Koppel elke gebeurtenis aan de goede plek.',paren:ks.map(q=>[KAART_KORT[q.id],q.goed[0]])} }
 for(let n=1;n<=12;n++){
   const pool=kaartPool(n);
   MC({id:`R${n}.kaart`,niv:n,dom:'R',sub:'kaart',tv:FOCUS[n][0],naam:'Tik op de kaart',optiesOpVolgorde:true,open:true,
@@ -43,5 +53,6 @@ for(let n=1;n<=12;n++){
         fout:q.fout.map(f=>'Plek '+nr[f[0]]),fbs:Object.fromEntries(q.fout.map(f=>['Plek '+nr[f[0]],`Plek ${nr[f[0]]} is ${f[0]}. ${f[1]}`])),
         open:q.goed[0],alt:q.alt||[],openVraag:`${q.vraag} Typ de naam.`,
         uitleg:`Plek ${nr[q.goed[0]]} is ${q.goed[0]}. ${q.goed[1]} ${q.uitleg}`,kern:'kaart '+q.id} },
+    koppel:(v,r)=>kaartKoppel(r,pool),
     fig:v=>v.fig });
 }
