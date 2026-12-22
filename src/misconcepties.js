@@ -31,7 +31,7 @@ const MIS_VAN_LD = ld => { if(!ld) return ''; const s=ld.sub||'', d=ld.dom;
   if(d==='T') return s==='eeuwen'||s==='rekenen'?'eeuw':s==='ordenen'?'volgorde':'tijdvak';
   if(d==='P') return 'tijdvak'; if(d==='C') return 'canon'; if(d==='B') return 'begrip';
   if(d==='R') return s==='maker'?'maker':s==='betrouwbaar'?'bronwaarheid':'maker';
-  if(d==='V') return s==='oorzaak'?'oorzaak':s==='verandering'?'continuiteit':'heden';
+  if(d==='V') return s==='perspectief'?'maker':s==='oorzaak'?'oorzaak':s==='verandering'?'continuiteit':'heden';
   return '' };
 function misTag(fb,tag,ldId){
   if(tag&&tag!=='misconceptie'){ const m=MISCONCEPTIES.find(x=>x.id===tag); if(m) return m.naam }
