@@ -25,6 +25,7 @@ const REGELKAART = {
   oorzaak:['Een oorzaak komt altijd vóór het gevolg. Vraag: wat gebeurde er eerst?','Signaalwoorden: omdat, doordat, daardoor, dus, het gevolg was.','In de geschiedenis is er bijna nooit maar één oorzaak. Zoek er nog een.'],
   verandering:['Verandering: na een gebeurtenis was het anders dan ervoor. Continuïteit: iets bleef hetzelfde.','Maak een tabel met voor en na: wat staat in beide kolommen, is hetzelfde gebleven.'],
   herdenken:['4 mei: herdenken (twee minuten stilte). 5 mei: bevrijding vieren. 1 juli: Keti Koti, einde van de slavernij.','Erfgoed is wat we van vroeger bewaren: gebouwen, spullen en gewoontes.'],
+  perspectief:['Mensen kijken vanuit hun eigen plek. Vraag: wie zegt dit, en wat heeft die persoon te winnen of te verliezen?','Twee mensen kunnen allebei eerlijk zijn en het toch anders zien.','De uitspraken in deze vragen zijn verzonnen voorbeelden, geen echte citaten.'],
   nu:['Sporen van het verleden zie je nu nog: in straatnamen, monumenten, feestdagen en gebouwen.','Vraag: uit welk tijdvak komt dit, en waarom bestaat het nog?'],
 };
 function regelkaartKnop(it){
