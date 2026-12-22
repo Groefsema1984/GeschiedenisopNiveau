@@ -55,8 +55,23 @@ async function pagina(b,q){ const c=await b.newContext({viewport:{width:1000,hei
     const {c,p,errs:e}=await pagina(b,`?schil=1&groep=${g}&test=1`); errs.push(...e);
     const st=await p.evaluate(nieuw=>{ S.niv=Math.max(2,nivMin()); S.max=S.niv; S.naam=S.naam||'Test'; delete S.opnTest; delete S.demo; bewaar(); const niv=S.niv; globalThis.OPN_GROEP=nieuw; start(); return {klas:S&&S.klas,niv:S&&S.niv,was:niv} },nieuw);
     ok(st.klas==='groep '+nieuw&&st.niv===st.was,`nieuwe groep in de app (${g} → ${nieuw}): vak neemt die over, niveau blijft (${st.klas}, ${st.niv})`);
+    // gekoppeld account (ouder, school, pilot of server): de groep van de server blijft
+    for(const soort of ['gezin','school','pilot','srv']){
+      const r=await p.evaluate(([soort,g,nieuw])=>{ laad(); S.klas='groep '+g; S.naam=S.naam||'Test'; S[soort]=soort==='srv'?'https://voorbeeld.test/':{id:'x'}; bewaar(false); globalThis.OPN_GROEP=nieuw;
+        try{ start() }catch(e){} laad(); const k=S&&S.klas; if(S){ delete S[soort]; bewaar(false) } return k },[soort,g,nieuw]);
+      ok(r==='groep '+g,`gekoppeld account (${soort}): de groep van de server blijft (${r})`) }
     await c.close() }
-  // 5. groep waarvoor het vak nog niets heeft (TE_JONG): meteen een korte uitleg, geen keuzelijst
+  // 5. nooit drie meerkeuzevragen achter elkaar in de instaptoets van groep 3-4 (norm A6)
+  for(const k of groepen.filter(k=>/groep [34]$/.test(k))){
+    const {c,p,errs:e}=await pagina(b,`?schil=1&groep=${k.slice(-1)}&test=1`); errs.push(...e);
+    const r=await p.evaluate(async()=>{ let slechtst='', max=0;
+      for(let run=0;run<10;run++){ startInstap(); const v=[];
+        for(let i=0;i<20&&scherm!=='uitslag';i++){ v.push(Q.it.vorm); instapAntwoord({goed:i%3!==2,zeker:true,gegeven:'x',juist:'x'}); await new Promise(r=>setTimeout(r,2)) }
+        let rij=0; for(const x of v){ rij=x==='mc'?rij+1:0; if(rij>max){ max=rij; slechtst=v.join(',') } } }
+      return {max,slechtst} });
+    ok(r.max<=2,`${k}: nooit meer dan 2 meerkeuzevragen achter elkaar in 10 instaptoetsen (max ${r.max}${r.max>2?': '+r.slechtst:''})`);
+    await c.close() }
+  // 6. groep waarvoor het vak nog niets heeft (TE_JONG): meteen een korte uitleg, geen keuzelijst
   if(await (async()=>{ const {c,p}=await pagina(b,''); const t=await p.evaluate(()=>typeof TE_JONG!=='undefined'&&TE_JONG.length>0); await c.close(); return t })()){
     for(const g of [3,4]){ const {c,p,errs:e}=await pagina(b,`?schil=1&groep=${g}&test=1`); errs.push(...e);
       const r=await p.evaluate(()=>({select:!!document.querySelector('#kKlas'),tekst:(document.querySelector('.instapjong')||{}).innerText||''}));
