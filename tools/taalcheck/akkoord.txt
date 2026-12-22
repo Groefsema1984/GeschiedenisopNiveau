@@ -1312,6 +1312,7 @@ MORFOLOGIK_RULE_NL_NL | Empele | Empel heette toen Empele.
 MORFOLOGIK_RULE_NL_NL | Empele | In de Romeinse tijd was de Rijn de noordgrens van het rijk. Die grens heette de Limes. Ook de Maas was in die tijd een belangrijke rivier. Over rivieren vervoer
 MORFOLOGIK_RULE_NL_NL | Encyclopédie | De Encyclopédie van de verlichting
 MORFOLOGIK_RULE_NL_NL | Encyclopédie | De Encyclopédie van de verlichting ziet er anders uit en hoort bij tijdvak 7. Kijk nog eens goed naar wat je op de afbeelding ziet.
+MORFOLOGIK_RULE_NL_NL | Encyclopédie | De Encyclopédie van de verlichting, gemaakt in 1751. Is dit plaatje gemaakt in de tijd zelf, of later?
 MORFOLOGIK_RULE_NL_NL | Encyclopédie | De Encyclopédie van de verlichting, gemaakt in 1772. Is dit plaatje gemaakt in de tijd zelf, of later?
 MORFOLOGIK_RULE_NL_NL | Eneasroman | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor gebruikte hij een oude Lati
 MORFOLOGIK_RULE_NL_NL | Eneasroman | Hendrik van Veldeke leefde in de twaalfde eeuw. Rond 1170 schreef hij voor mensen in Maastricht de Servaaslegende, het verhaal van Servatius op rijm. Daarvoor g
