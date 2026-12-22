@@ -59,7 +59,7 @@ const UITSPRAAK_REGELS = [
   [new RegExp('(^|[^\\p{L}])(' + UITSPRAAK_LOS.sort((a, b) => b.length - a.length).map(UITSPRAAK_ESC).join('|') + ')' + UITSPRAAK_NA, 'gu'), (m, voor, e) => voor + UITSPRAAK_EENHEID[e]],
   // rekentekens tussen getallen
   [/(\d) : (?=\d)/g, '$1 gedeeld door '],
-  [/ = *(?=[.?!]|$)/g, ' is puntje puntje puntje'],
+  [/ = *(?=[.?!]|$)/g, ' is ' + 'puntje '.repeat(3).trim()],   // open plek na het isteken
   [/ = /g, ' is '],
   // kommagetallen: 1,5 voor een woord = anderhalf ("anderhalf uur", "door anderhalf is"), in een som blijft het 1 komma 5; andere kommagetallen met het woord komma (de stem liet de komma soms weg). Geld blijft zoals het is.
   [/(^|[^\d.,€])(€ ?)?(\d+),(\d+)(?!\d|[.,]\d| ?(?:euro|cent))(?=( [\p{L}])?)/gu, (m, voor, eur, a, b, woord) => eur ? m : voor + (a === '1' && b === '5' && woord ? 'anderhalf' : a + ' komma ' + (b[0] === '0' ? b.split('').join(' ') : b))],
