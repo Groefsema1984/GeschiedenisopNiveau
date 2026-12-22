@@ -17,6 +17,8 @@ jobs:
         with:
           path: tools/taalcheck/lt
           key: languagetool-${{ hashFiles('tools/taalcheck/lt-pom.xml') }}
+      - name: Documentatie (.md) niet op de site (anoniem door ontwerp)
+        run: node tools/mdcheck.js
       - name: Taalcheck uitvoeren
         run: |
           npm install --no-save acorn@8.14.0 acorn-walk@8.3.4
