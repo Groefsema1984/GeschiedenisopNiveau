@@ -99,3 +99,7 @@ jobs:
         run: node tools/zekerfouttest.js
       - name: Groep 3-4 twee voorbeeldbeurten per nieuw leerdoel (4.2)
         run: node tools/voorbeeldjongtest.js
+      - name: Vraagkeuze op 75-85% kans goed (4.1)
+        run: node tools/kanstest.js
+      - name: Uitleg waarom bij een foute keuze, lat mag alleen omhoog (4.4)
+        run: node tools/foutuitlegmeting.js --min-keuze 98 --max-kaal 0
