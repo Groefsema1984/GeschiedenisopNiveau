@@ -1,0 +1,4 @@
+# GitHub Pages: documentatie (.md) niet online zetten. Alleen de app en de site zelf.
+exclude:
+  - "*.md"
+  - "**/*.md"
