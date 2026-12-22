@@ -40,7 +40,7 @@ const NIET_DOEN = {
   film:'Zet het filmpje niet stil om het antwoord voor te zeggen; laat uw kind het stukje zelf nog eens kijken.',
   oorzaak:'Verwar niet "eerder gebeurd" met "de oorzaak"; vraag of het echt iets veroorzaakte.',
   verandering:'Kijk niet alleen naar wat veranderde; wat hetzelfde bleef is ook belangrijk.',
-  perspectief:'Zeg niet welke kant gelijk had; vraag waarom iemand het zo zag.',
+  perspectief:'Vraag eerst waarom iemand het zo zag. Bij slavernij of oorlog mag u daarna zeggen dat het onrecht was.',
   nu:'Leg niet alles zelf uit; laat uw kind eerst bedenken waarom iets er nog is.',
   tv1:'Laat de prehistorie niet als één korte periode voelen; het was verreweg de langste tijd van allemaal.',
   tv2:'Gooi Grieken en Romeinen niet op één hoop; vraag samen wat het verschil was.',
