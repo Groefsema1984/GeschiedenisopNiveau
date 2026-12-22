@@ -1,4 +1,4 @@
-// Zeker-fout na een week nog één keer terug (hypercorrectie, rapport 22-12 punt 4.10). Alle motorvakken gelijk.
+// Zeker-fout na een week nog één keer terug (hypercorrectie, rapport 22-12 punt 4.10) en badges voor leergedrag (4.9). Alle motorvakken gelijk.
 // Draai: node tools/zekerfouttest.js [poort]
 const { chromium } = require('playwright'); const { spawn } = require('child_process'); const path = require('path');
 const poort = +process.argv[2] || 8799;
@@ -24,6 +24,11 @@ let fout = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if 
     S.fb[ld].na = Date.now() - 1000; foutenbank(it, { goed: false, zeker: true }); uit.weerOpen = !S.fb[ld].opgelost && S.fb[ld].zf;
     // een gewone fout (niet zeker) krijgt geen extra week
     S.fb = {}; foutenbank({ ...it, bron: 'oefen' }, { goed: false, zeker: false }); for (let i = 0; i < 2; i++) foutenbank(it, { goed: true }); uit.gewoon = S.fb[ld].opgelost && !S.fb[ld].na;
+    // 4.9: badges voor leergedrag
+    const bd = id => BADGES.find(x => x.id === id); uit.geenAantal = !BADGES.some(x => /opgaven gemaakt/.test(x.uit));
+    S.ld = {}; const x = {}; S.ld[ld] = x; for (let i = 0; i < 10; i++) onderhoudBij({ ...it, trede: 3, bron: 'onderhoud' }, { goed: i < 9 }, x);
+    uit.hg = x.hg; uit.h10nee = bd('h10') && !bd('h10').test(); x.hg = 10; uit.h10 = bd('h10').test();
+    S.fb = {}; for (let i = 0; i < 5; i++) S.fb['x' + i] = { opgelost: true, zf: true }; uit.zf5 = bd('zf5').test();
     return uit;
   });
   ok(r.zf, 'Zeker én fout komt in de foutenbank met 3 keer goed nodig');
@@ -33,7 +38,10 @@ let fout = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if 
   ok(r.klaar, 'goed na de week: echt klaar, komt niet meer terug');
   ok(r.weerOpen, 'fout na de week: weer open in de foutenbank');
   ok(r.gewoon, 'een gewone fout (niet zeker) krijgt geen extra week');
+  ok(r.geenAantal, 'geen badge meer voor alleen het aantal opgaven');
+  ok(r.hg === 9 && r.h10nee && r.h10, `herhalingsmomenten goed onthouden worden geteld (${r.hg} van 10) en geven de badge Herhaler bij 10`);
+  ok(r.zf5, 'badge voor 5 opgeloste Zeker-fouten');
   ok(!e.length, 'geen scriptfouten' + (e.length ? ' (' + e[0] + ')' : ''));
   await b.close(); if (srv) srv.kill();
-  console.log(fout ? fout + ' fout(en)' : 'Zeker-fout komt na een week nog één keer terug'); process.exit(fout ? 1 : 0);
+  console.log(fout ? fout + ' fout(en)' : 'Zeker-fout komt na een week nog één keer terug; badges voor leergedrag'); process.exit(fout ? 1 : 0);
 })();
