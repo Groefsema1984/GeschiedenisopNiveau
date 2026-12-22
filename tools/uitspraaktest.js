@@ -43,7 +43,12 @@ const T=[
 // mag niet veranderen
 ['Om 12:30 begint de les.','='],['De schaal is 1:100.','='],['Lauren zit in groep 8A.','='],['Pa en ma gaan op reis.','='],['tafel (v)','='],['boom (m)','='],
 ['Hij zei het 3 keer.','='],['Rond 3,0 af.','Rond 3 komma 0 af.'],['Reken uit: 12 : 3 = …','Reken uit: 12 gedeeld door 3 is …'],['3 x 4 = 12','3 keer 4 is 12'],['Mijn 2 minuten.','='],
-['Hoe schrijf je de afkorting van "kilometer"? km. km Km','='],['Eenheden en symbolen nooit een punt: km, kg, cm.','='],['Oefentijd (min)','Oefentijd, in minuten'],['Reken uit: 10 min 7.','='],['Je hebt nog 30 min.','Je hebt nog 30 minuten.'],['In the 1960s, under-18s pay less.','='],['<path d="M8 11H6v9h12v-9h-2"/>','='],['Verbanden (V)','='],['Nieuws en media (N)','='],['Wat is 1,05 m?','Wat is 1 komma 0 5 meter?'],['Zie je de m van meter?','='],['Bij 100 Pa','Bij 100 pascal'],['In 1830 werd België een land.','=']
+['Hoe schrijf je de afkorting van "kilometer"? km. km Km','='],['Eenheden en symbolen nooit een punt: km, kg, cm.','='],['Oefentijd (min)','Oefentijd, in minuten'],['Reken uit: 10 min 7.','='],['Je hebt nog 30 min.','Je hebt nog 30 minuten.'],['In the 1960s, under-18s pay less.','='],['<path d="M8 11H6v9h12v-9h-2"/>','='],['Verbanden (V)','='],['Nieuws en media (N)','='],['Wat is 1,05 m?','Wat is 1 komma 0 5 meter?'],['Zie je de m van meter?','='],['Bij 100 Pa','Bij 100 pascal'],['In 1830 werd België een land.','='],
+// keuring 16 (22-12): schaal en verhouding, anderhalf alleen bij tijd/maat of na "door"
+['Schaal 1 : 100','Schaal 1 op 100'],['Een schaalmodel van 1 : 100.','Een schaalmodel van 1 op 100.'],['Bij schaal 1 : 25 000 is 1 cm op de kaart 250 m.','Bij schaal 1 op 25 000 is 1 centimeter op de kaart 250 meter.'],
+['In de verhouding 2 : 3 : 5','In de verhouding 2 staat tot 3 staat tot 5'],['Is 1,5 groter dan 1,25?','Is 1 komma 5 groter dan 1 komma 25?'],['Lees het getal 1,5 hardop.','Lees het getal 1 komma 5 hardop.'],
+['Rond 1,5 af op een heel getal.','Rond 1 komma 5 af op een heel getal.'],['Het duurt 1,5 uur.','Het duurt anderhalf uur.'],['Loop 1,5 km.','Loop anderhalve kilometer.'],['Het is 1,5 graad warmer.','Het is 1 komma 5 graad warmer.'],
+['Niet keer 1,5','Niet keer 1 komma 5'],['1,5 + 1,5 = 3','1 komma 5 + 1 komma 5 is 3'],
 ];
 let f=0; for(const [i,o] of T){ const w=o==='='?i:o, g=u(i); if(g!==w){ f++; console.log('✗ '+i+'\n   kreeg: '+g+'\n   moet:  '+w) } }
 console.log(f?f+' fout(en)':'✓ uitspraak: alle '+T.length+' zinnen goed'); process.exit(f?1:0);
