@@ -124,12 +124,12 @@ function maakItem(ldId,opt={}){
   it.eenheid = '';
   if(vorm==='mc'){
     if(ld.opties) it.opties=it.r.shuffle(ld.opties(v).map(o=>({t:o[0],goed:!!o[1],fb:o[2]||'',tag:o[3]||''})));
-    if(ld.optiesOpVolgorde&&it.opties) it.opties.sort((a,b)=>a.t.localeCompare(b.t,'nl',{numeric:true}));   // kaartvragen: Plek 1, 2, 3, 4 in volgorde
     else { // meerkeuze uit het goede antwoord en de bekende fouten
       const f=(ld.fouten?ld.fouten(v):[]).filter(x=>!tekstGelijk(x[0],it.antw,ld));
       const uniek=[]; f.forEach(x=>{ if(!uniek.some(u=>normTekst(u[0],ld)===normTekst(x[0],ld))) uniek.push(x) });
       it.opties=it.r.shuffle([{t:esc(it.antw),goed:true}].concat(uniek.slice(0,3).map(x=>({t:esc(x[0]),goed:false,fb:x[1]||'',tag:x[2]||''}))));
     }
+    if(ld.optiesOpVolgorde&&it.opties) it.opties.sort((a,b)=>a.t.localeCompare(b.t,'nl',{numeric:true}));   // kaartvragen: Plek 1, 2, 3, 4 in volgorde
   }
   if(vorm==='faded1'||vorm==='faded2'){ it.stappen=ld.stappen(v) }
   if(vorm==='faded1'){ const w=ld.waarom?(typeof ld.waarom==='function'?ld.waarom(v):ld.waarom):foutAnalyseVraag(ld,v,it.r);
