@@ -17,6 +17,8 @@ jobs:
         with:
           path: tools/taalcheck/lt
           key: languagetool-${{ hashFiles('tools/taalcheck/lt-pom.xml') }}
+      - name: Werkt op oude iPads (geen lookbehind in regexen, Safari onder 16.4)
+        run: node tools/oudsafaricheck.js
       - name: Taalcheck uitvoeren
         run: |
           npm install --no-save acorn@8.14.0 acorn-walk@8.3.4
