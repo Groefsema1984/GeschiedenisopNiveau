@@ -64,7 +64,7 @@ function normTekst(s,ld={}){
 // checkronde 17-12: een open antwoord telt ook goed met of zonder lidwoord ervoor ("de Noordzee" = "Noordzee"),
 // zonder trema of accent (hindoeïsme zonder trema) en met spatie in plaats van koppelteken ("wij zij denken"). Kennisvak: de inhoud telt, niet de spelling.
 // ld.streng: precies zo nakijken (bijvoorbeeld als het lidwoord zelf het antwoord is).
-const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/(?<=[\p{L}\p{N}])\s*-+\s*(?=\p{L})/gu,' ').replace(/\s+/g,' ').trim();
+const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/([\p{L}\p{N}])\s*-+\s*(?=\p{L})/gu,'$1 ').replace(/\s+/g,' ').trim();
 const zonderLidwoord = t => t.replace(/^(?:de|het|een|'t)\s+(?=\S)/,'');   // alleen van de invoer: "de Ruyter" mag niet als "Ruyter" goed tellen
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng), alle=[].concat(goed);
   // bij een gewoon zelfstandig naamwoord ("het huishouden", "het Franse leger") mag het lidwoord ook in het antwoord wegvallen,
