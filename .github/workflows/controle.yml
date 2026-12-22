@@ -105,3 +105,7 @@ jobs:
         run: node tools/foutuitlegmeting.js --min-keuze 98 --max-kaal 0
       - name: Leereffect anoniem meten (onthouden en start/eindmeting)
         run: node tools/leereffecttest.js
+      - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)
+        run: node tools/emojicheck.js --max 0
+      - name: Naar de inhoud-link (toegankelijkheid)
+        run: node tools/naarinhoudtest.js
