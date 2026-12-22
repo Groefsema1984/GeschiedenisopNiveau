@@ -78,6 +78,12 @@ const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld
     ok(await p.evaluate(()=>REGIOS.filter(r=>regioN(r)).length>=100),'regio apart: de lijst kent alle regio\'s met lessen (REGIO_LAAD)');
     ok(fs.statSync(require('path').join(__dirname,'..',fs.readdirSync(require('path').join(__dirname,'..')).find(f=>/^app\.[0-9a-f]{10}\.js$/.test(f)))).size<2500000,'regio apart: app-bundel kleiner dan 2,5 MB');
     ok(await p.evaluate(()=>REGIO['drenthe/borger-odoorn-groep-5-6'].uitgewerkt.length===0&&REGIO['drenthe/borger-odoorn-groep-5-6'].kort==='Borger-Odoorn'),'regio apart: korte naam staat er al voordat het regiobestand geladen is');
+    // eigen regio laadt niet: geen eindeloze lus van scriptverzoeken
+    { let n=0; const tel=r=>{ if(/\/regio\/bestaat-ook-niet/.test(r.url())) n++ }; p.on('request',tel);
+      await p.evaluate(()=>{ REGIO_LAAD['drenthe/borger-odoorn-groep-7-8'][0]='regio/bestaat-ook-niet.0000000000.js'; S.regio='drenthe/borger-odoorn-groep-7-8'; go('home') });
+      await p.waitForTimeout(2000); p.off('request',tel);
+      ok(n>=1&&n<=2,'regio apart: eigen regio laadt niet, dan geen lus ('+n+' verzoeken)');
+      await p.evaluate(()=>{ REGIO_LAAD['drenthe/borger-odoorn-groep-7-8'][0]=REGIO_LAAD['drenthe/borger-odoorn-groep-5-6'][0]; Object.keys(REGIO_MISLUKT).forEach(b=>delete REGIO_MISLUKT[b]); S.regio='noord-holland/alkmaar' }) }
     // laden mislukt (offline): melding met "Probeer opnieuw" in plaats van eeuwig "Even laden…"
     await p.evaluate(()=>{ REGIO_LAAD['drenthe/borger-odoorn-groep-5-6'][0]='regio/bestaat-niet.0000000000.js'; go('regio',{id:'drenthe/borger-odoorn-groep-5-6'}); go('regioVenster',{regio:'drenthe/borger-odoorn-groep-5-6',nr:1}) });
     await p.waitForTimeout(600);

@@ -262,7 +262,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '7539d36652';
+const BOUW = '0a582c22c8';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -4948,7 +4948,7 @@ function regioCacheNa(){
 }
 function regioLaad(rid){
   if(!rid||!REGIO[rid]||typeof REGIO_LAAD==='undefined'||!REGIO_LAAD[rid]) return Promise.resolve(false);
-  const best=REGIO_LAAD[rid][0]; if(REGIO_GELADEN[best]) return Promise.resolve(false);
+  const best=REGIO_LAAD[rid][0]; if(REGIO_GELADEN[best]||REGIO_MISLUKT[best]) return Promise.resolve(false);   // mislukt: pas opnieuw na "Probeer opnieuw" (anders een eindeloze lus)
   if(REGIO_BEZIG[best]) return REGIO_BEZIG[best];
   return REGIO_BEZIG[best]=new Promise(ok=>{ const s=document.createElement('script'); s.src=best; s.async=true;
     s.onload=()=>{ REGIO_GELADEN[best]=true; delete REGIO_BEZIG[best]; delete REGIO_MISLUKT[best];

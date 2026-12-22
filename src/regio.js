@@ -26,7 +26,7 @@ function regioCacheNa(){
 }
 function regioLaad(rid){
   if(!rid||!REGIO[rid]||typeof REGIO_LAAD==='undefined'||!REGIO_LAAD[rid]) return Promise.resolve(false);
-  const best=REGIO_LAAD[rid][0]; if(REGIO_GELADEN[best]) return Promise.resolve(false);
+  const best=REGIO_LAAD[rid][0]; if(REGIO_GELADEN[best]||REGIO_MISLUKT[best]) return Promise.resolve(false);   // mislukt: pas opnieuw na "Probeer opnieuw" (anders een eindeloze lus)
   if(REGIO_BEZIG[best]) return REGIO_BEZIG[best];
   return REGIO_BEZIG[best]=new Promise(ok=>{ const s=document.createElement('script'); s.src=best; s.async=true;
     s.onload=()=>{ REGIO_GELADEN[best]=true; delete REGIO_BEZIG[best]; delete REGIO_MISLUKT[best];
