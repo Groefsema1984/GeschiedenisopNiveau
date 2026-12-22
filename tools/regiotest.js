@@ -4,7 +4,7 @@
 // Op stap niets naar een server gaat en dat de regioleerdoelen niet meetellen voor de domeinen.
 // Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/regiotest.js
 // Met FOTO=map maakt de test schermafbeeldingen.
-const {chromium}=require('playwright');
+const {chromium}=require('playwright'); const fs=require('fs');
 const URL='http://127.0.0.1:8765/index.html';
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
 const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{},tijd:0,upd:Date.now()};
@@ -73,6 +73,12 @@ const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld
     ok(await p.evaluate(()=>/^G\.alkmaar\./.test(Q.it.ld)),'leerling: Oefen mijn regio geeft regiovragen');
     ok(/Mijn regio/i.test(await p.locator('.qkop .eyebrow').innerText()),'leerling: vraag staat onder Mijn regio');
     await foto(p,'leerling-vraag');
+    // regio's apart laden (src/build.py): in de bundel zit alleen de gekozen regio; de rest komt pas als hij nodig is
+    ok(await p.evaluate(()=>{ const g=REGIOS.filter(r=>r.uitgewerkt.length).map(r=>r.id); return g.length>=1&&g.length<10&&g.includes('noord-holland/alkmaar') }),'regio apart: alleen de gekozen regio is geladen');
+    ok(await p.evaluate(()=>REGIOS.filter(r=>regioN(r)).length>=100),'regio apart: de lijst kent alle regio\'s met lessen (REGIO_LAAD)');
+    ok(fs.statSync(require('path').join(__dirname,'..',fs.readdirSync(require('path').join(__dirname,'..')).find(f=>/^app\.[0-9a-f]{10}\.js$/.test(f)))).size<2500000,'regio apart: app-bundel kleiner dan 2,5 MB');
+    await p.evaluate(async()=>{ for(const id of Object.keys(REGIO_LAAD)) await regioLaad(id) });
+    ok(await p.evaluate(()=>Object.keys(REGIO_LAAD).every(id=>REGIO[id].uitgewerkt.length===REGIO_LAAD[id][1])),'regio apart: na laden klopt het aantal vensters per regio');
     ok(await p.evaluate(()=>LDS.every(l=>!l.regio)&&REGIO_LDS.length===REGIOS.reduce((n,r)=>n+r.uitgewerkt.length,0)),'leerling: regioleerdoelen tellen niet mee voor domeinen en toetsen');
     // elke uitgewerkte canon: alle vensters uitgewerkt, unieke plekken, elk venster een bronlink
     for(const id of await p.evaluate(()=>REGIOS.filter(r=>r.uitgewerkt.length).map(r=>r.id))){

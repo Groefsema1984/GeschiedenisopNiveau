@@ -4,9 +4,31 @@ d=os.path.dirname(os.path.abspath(__file__))
 r=lambda f:open(os.path.join(d,f),encoding='utf-8').read()
 # volgorde: kern, vraagmodel, engine, dan de vragenbanken (b*) en leerdoelen (l*), dan de schermen
 basis=['opnapp.js','opnkop.js','master.js','core.js','sociaal.js','vraag.js','adaptief.js','grafiek.js']
-inhoud=sorted(glob.glob(os.path.join(d,'inhoud','*.js')))
+inhoud_alle=sorted(glob.glob(os.path.join(d,'inhoud','*.js')))
+# De regiocanons (g6*-bestanden, samen ongeveer 8 MB) gaan NIET in de app-bundel: elke regio krijgt een eigen bestand
+# regio/<naam>.<hash>.js dat de app pas laadt als een regio gekozen is (regioLaad in regio.js). In de bundel staat alleen
+# REGIO_LAAD: per regio het bestand en het aantal uitgewerkte vensters. Bestanden die dezelfde regio's aanraken (de ene neemt
+# lessen over van de andere) komen samen in één regiobestand, in de gewone volgorde.
+regiobron=[f for f in inhoud_alle if os.path.basename(f).startswith('g6')]
+inhoud=[f for f in inhoud_alle if f not in regiobron]
+_ids={f:set(re.findall(r"REGIO\['([^']+)'\]",open(f,encoding='utf-8').read())) for f in regiobron}
+_groep=[]
+for f in regiobron:
+  samen=[g for g in _groep if g['ids']&_ids[f]]
+  nieuw={'f':[f],'ids':set(_ids[f])}
+  for g in samen: nieuw['f']+=g['f']; nieuw['ids']|=g['ids']; _groep.remove(g)
+  _groep.append(nieuw)
+import subprocess
+_tel=json.loads(subprocess.run(['node',os.path.join(d,'..','tools','regiotel.js'),os.path.join(d,'inhoud','g5-regio.js')]+regiobron,capture_output=True,text=True,check=True).stdout)
+_regiojs={}; _laad={}
+for g in _groep:
+  g['f']=sorted(g['f']); t='\n'.join(open(f,encoding='utf-8').read() for f in g['f'])
+  nm='regio/%s.%s.js'%(os.path.basename(g['f'][0])[:-3],hashlib.sha1(t.encode('utf-8')).hexdigest()[:10])
+  _regiojs[nm]=t
+  for i in g['ids']: _laad[i]=[nm,_tel.get(i,0)]
 app=['didactiek.js','hulpstand.js','opdracht.js','ui.js','gezin.js','school.js','installeren.js','jong.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','flits.js','misconcepties.js','aoede.js','steun.js','docent.js','ouders.js','oudergrafiek.js','oefentoets.js','films.js','meting.js','dev.js','contact.js','tijdlijn.js','regio.js','voorpagina.js','terug.js','opnvak.js']
-js='\n'.join([r(f) for f in basis]+[open(f,encoding='utf-8').read() for f in inhoud]+[r(f) for f in app])
+_inh=[open(f,encoding='utf-8').read()+('\nconst REGIO_LAAD = %s;'%json.dumps(_laad,sort_keys=True,ensure_ascii=False) if os.path.basename(f)=='g5-regio.js' else '') for f in inhoud]
+js='\n'.join([r(f) for f in basis]+_inh+[r(f) for f in app])
 css=r('app-basis.css')+'\n'+r('app.css')+'\n'+r('huisstijl-app.css')
 shell=r('shell.html').replace('/*CSS*/',css)
 url=os.environ.get('ENDPOINT','')
@@ -16,7 +38,8 @@ if url: js=re.sub(r'const TON_SERVER = "[^"]*";','const TON_SERVER = "%s";'%url,
 assert "'/*VAKWOORDEN*/'" in js, 'vraag.js: /*VAKWOORDEN*/ niet gevonden'
 import unicodedata
 # zonder commentaar: voorbeelden in commentaar (ook tikfouten) zijn geen vakwoorden
-_zc=re.sub(r'/\*[\s\S]*?\*/','',js); _zc=re.sub(r'(?<![:\'"\\\w/])//[^\n]*','',_zc)
+_zc=re.sub(r'/\*[\s\S]*?\*/','',re.sub(r'\nconst REGIO_LAAD = [^\n]*','',js)+'\n'+'\n'.join(_regiojs.values()));   # ook de woorden uit de regiobestanden
+_zc=re.sub(r'(?<![:\'"\\\w/])//[^\n]*','',_zc)
 _vw=sorted({''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c)) for t in re.findall(r'[A-Za-zÀ-ÖØ-öø-ÿ]{4,}',_zc)})
 js=js.replace("'/*VAKWOORDEN*/'",json.dumps(' '.join(_vw),ensure_ascii=False),1)
 # echte Nederlandse woorden (OpenTaal, tools/bron/opentaal-woorden.txt.gz) op één letter afstand van een woord uit de app
@@ -45,7 +68,7 @@ _namen=lambda t:{_z(x) for x in re.findall(r'(?<=[a-zà-ÿ,] )[A-ZÀ-ÖØ-Þ][a-
 # alleen namen die in minstens twee bestanden staan: een naam uit één regioverhaal (Goch, John Godden) is geen naam die een kind
 # met Van Gogh of de Gouden Eeuw verwart (keuring 21-12)
 _per={}
-for _t in [r(f) for f in basis]+[open(f,encoding='utf-8').read() for f in inhoud]+[r(f) for f in app]:
+for _t in [r(f) for f in basis]+[open(f,encoding='utf-8').read() for f in inhoud_alle]+[r(f) for f in app]:
   _t=re.sub(r'/\*[\s\S]*?\*/','',_t); _t=re.sub(r'(?<![:\'"\\\w/])//[^\n]*','',_t)
   for _w in _namen(_t): _per[_w]=_per.get(_w,0)+1
 _nw=sorted({w for w in _namen(_zc)-_klein if _per.get(w,0)>=2 and not re.search(r'(s|se|sche)$',w)})   # geen bijvoeglijke naamwoorden (europees, franse)
@@ -64,4 +87,8 @@ map_=os.path.dirname(os.path.abspath(dest))
 for oud in glob.glob(os.path.join(map_,'app.*.js')):
     if re.fullmatch(r'app\.[0-9a-f]{10}\.js',os.path.basename(oud)) and os.path.basename(oud)!=naam: os.remove(oud)
 open(os.path.join(map_,naam),'w',encoding='utf-8').write(js)
+os.makedirs(os.path.join(map_,'regio'),exist_ok=True)
+for oud in glob.glob(os.path.join(map_,'regio','*.js')):
+    if 'regio/'+os.path.basename(oud) not in _regiojs: os.remove(oud)
+for nm,t in _regiojs.items(): open(os.path.join(map_,nm),'w',encoding='utf-8').write(t)
 open(dest,'w',encoding='utf-8').write(out); print(dest,len(out),naam,len(js))

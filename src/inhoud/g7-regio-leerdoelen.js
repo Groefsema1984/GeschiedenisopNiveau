@@ -4,7 +4,9 @@
 // elke school heeft dezelfde regio. Oefenen gaat via de modus 'regio' (adaptief.js).
 const REGIO_LDS = [];
 DOM.G = {id:'G',naam:'Mijn regio',kort:'Regio',k:'#0f8a7e',ic:'📍'};
-SUBDOMEINEN.G = REGIOS.filter(r=>r.uitgewerkt.length).map(r=>({id:r.id,naam:r.naam}));
+// aantal uitgewerkte vensters, ook als het regiobestand nog niet geladen is (REGIO_LAAD komt uit src/build.py)
+const regioN = r => r.uitgewerkt.length||((typeof REGIO_LAAD!=='undefined'&&REGIO_LAAD[r.id])||[])[1]||0;
+SUBDOMEINEN.G = REGIOS.filter(r=>regioN(r)).map(r=>({id:r.id,naam:r.naam}));
 const regioLdId = (r,nr) => `G.${r.id.split('/')[1]}.${nr}`;
 // jaartal als tekst: negatieve jaren zijn jaren voor Christus (prehistorie)
 const jaarTekst = j => j<0?`${-j} voor Christus`:String(j);

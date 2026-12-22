@@ -49,6 +49,10 @@ jobs:
             echo "::error::$JS ontbreekt of er staan oude app-bestanden in de map. Draai: python3 src/build.py en voeg $JS toe"
             exit 1
           fi
+          if ! diff -rq /tmp/bouw/regio regio; then
+            echo "::error::De map regio/ is niet bijgewerkt. Draai: python3 src/build.py en voeg regio/ toe (git add -A)"
+            exit 1
+          fi
           if ! cmp -s /tmp/bouw/index.html index.html; then
             echo "::error::index.html is niet bijgewerkt. Draai: python3 src/build.py"
             exit 1
