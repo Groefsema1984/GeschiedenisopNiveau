@@ -6,7 +6,7 @@
 const OPN_APP = /OpNiveauApp/.test((typeof navigator !== 'undefined' && navigator.userAgent) || '');
 const OPN_START = 'https://op-niveau.nl/app/?winkel=1';
 const OPN_SCHIL = OPN_APP || (() => { try {
-  if (/[?&]schil=0/.test(location.search)) { ['opn-schil', 'opn-test', 'opn-terug', 'opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); return false; }   // ?schil=0: gewone site (bv. 'Meer over' na de instaptoets)
+  if (/[?&]schil=0/.test(location.search)) { ['opn-schil', 'opn-test', 'opn-terug', 'opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => sessionStorage.removeItem(k)); return false; }   // ?schil=0: gewone site (bv. 'Meer over' na de instaptoets)
   if (/[?&]schil=1/.test(location.search)) sessionStorage.setItem('opn-schil', '1');
   return sessionStorage.getItem('opn-schil') === '1';
 } catch (e) { return false; } })();
@@ -17,13 +17,15 @@ const OPN_TERUG = (() => { try {
 } catch (e) { return ''; } })();
 // ?koppelen=1: de app opent dit vak om een koppelcode in te typen (knop op het startscherm van de app)
 let OPN_KOPPELEN = OPN_APP && (() => { try { return /[?&]koppelen=1/.test(location.search); } catch (e) { return false; } })();
+// vandaag als datum (lokale tijd): een Slimme Start hoort bij één dag
+function opnVandaag() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
 // Slimme Start (?slim=15): meteen oefenen, een kwartier lang. Daarna terug naar alle vakken.
 // Slimme Start voor alle vakken bestaat uit twee delen van 10 minuten: ?slim=10&deel=herhaal&volgend=Taal (eerst herhalen in dit vak),
 // daarna via het startscherm ?slim=10&deel=nieuw in een ander vak (nieuwe stof).
 (() => { try {
   const q = new URLSearchParams(location.search), m = /^\d+$/.exec(q.get('slim') || '');
   if (m) {
-    sessionStorage.setItem('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[0])) * 60000)); sessionStorage.setItem('opn-slim-start', '1');
+    sessionStorage.setItem('opn-slim-tot', String(Date.now() + Math.min(30, Math.max(5, +m[0])) * 60000)); sessionStorage.setItem('opn-slim-start', '1'); sessionStorage.setItem('opn-slim-dag', opnVandaag());
     const deel = q.get('deel'), volgend = q.get('volgend') || '';
     if (deel === 'herhaal' || deel === 'nieuw') sessionStorage.setItem('opn-slim-deel', deel); else sessionStorage.removeItem('opn-slim-deel');
     if (deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend)) sessionStorage.setItem('opn-slim-volgend', volgend); else sessionStorage.removeItem('opn-slim-volgend');
@@ -31,7 +33,14 @@ let OPN_KOPPELEN = OPN_APP && (() => { try { return /[?&]koppelen=1/.test(locati
 } catch (e) { } })();
 const opnSlimDeel = () => { try { return sessionStorage.getItem('opn-slim-deel') || ''; } catch (e) { return ''; } };
 const opnSlimVolgend = () => { try { return sessionStorage.getItem('opn-slim-volgend') || ''; } catch (e) { return ''; } };
-const opnSlimTot = () => { try { return +sessionStorage.getItem('opn-slim-tot') || 0; } catch (e) { return 0; } };
+// Een Slimme Start van gisteren (tabblad bleef 's nachts open) telt niet meer: dan verdwijnt het klokje en begint
+// de Slimme Start vanaf het startscherm weer met de volle tijd. Zo kan een oud tabblad ook niet meteen "deel 1 klaar" zeggen.
+const opnSlimTot = () => { try {
+  const dag = sessionStorage.getItem('opn-slim-dag');
+  if (dag && dag !== opnVandaag()) { ['opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => sessionStorage.removeItem(k)); return 0; }
+  return +sessionStorage.getItem('opn-slim-tot') || 0; } catch (e) { return 0; } };
+if (typeof document !== 'undefined') { const opnWeerInBeeld = () => { if (!document.hidden && typeof opnSlimBalk === 'function' && document.body) opnSlimBalk(); };
+  document.addEventListener('visibilitychange', opnWeerInBeeld); window.addEventListener('pageshow', opnWeerInBeeld); }
 // Gratis instaptoets (?test=1, vanaf het startscherm bij een vak dat nog niet open is): zonder account één keer per vak
 // per apparaat de instaptoets (Typen: de proefles). Daarna gaat het vak dicht: uitslag en "vraag je ouder om te koppelen".
 // Er gaat niets naar de server; de uitslag (alleen getallen) staat in localStorage 'opn-test-<vak>'. Zie OPN_VAK.test.

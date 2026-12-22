@@ -51,6 +51,8 @@ jobs:
             echo "::error::index.html is niet bijgewerkt. Draai: python3 src/build.py"
             exit 1
           fi
+      - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
+        run: node tools/slimdagtest.js
       - name: App in de browser
         run: |
           npm install --no-save playwright@1.49.1
