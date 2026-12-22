@@ -13,6 +13,52 @@ const regioNu = () => regioSchool()||(S&&S.regio&&REGIO[S.regio]?S.regio:'');
 const leeftijdNu = () => (S&&S.klas)?leeftijdVanKlas(S.klas):(opstapStaat().lt||'c');
 const lesVoor = (c,lt) => ['a','b'].includes(lt)?c.les.jong:c.les.oud;
 const doeVoor = (c,lt) => c.doe.filter(([l])=>l.includes(lt)).map(x=>x[1]);
+// ---------- regiobestanden pas laden als ze nodig zijn ----------
+// De regiocanons staan niet in de app-bundel maar in regio/<naam>.<hash>.js (zie src/build.py). regioKlaar(rid) zegt of de
+// vensters van die regio er zijn; zo niet, dan start het laden en tekent het scherm zich opnieuw zodra ze er zijn.
+const REGIO_GELADEN = {}, REGIO_BEZIG = {};
+const REGIO_MISLUKT = {};
+// na het laden: regiobestanden ook in de cache van de service worker zetten (die is bij het eerste bezoek nog niet actief)
+function regioCacheNa(){
+  if(!('serviceWorker' in navigator)) return;
+  const f=()=>Object.keys(REGIO_GELADEN).forEach(b=>fetch(b).catch(()=>{}));
+  if(navigator.serviceWorker.controller) f(); else navigator.serviceWorker.addEventListener('controllerchange',f,{once:true});
+}
+function regioLaad(rid){
+  if(!rid||!REGIO[rid]||typeof REGIO_LAAD==='undefined'||!REGIO_LAAD[rid]) return Promise.resolve(false);
+  const best=REGIO_LAAD[rid][0]; if(REGIO_GELADEN[best]||REGIO_MISLUKT[best]) return Promise.resolve(false);   // mislukt: pas opnieuw na "Probeer opnieuw" (anders een eindeloze lus)
+  if(REGIO_BEZIG[best]) return REGIO_BEZIG[best];
+  return REGIO_BEZIG[best]=new Promise(ok=>{ const s=document.createElement('script'); s.src=best; s.async=true;
+    s.onload=()=>{ REGIO_GELADEN[best]=true; delete REGIO_BEZIG[best]; delete REGIO_MISLUKT[best];
+      Object.keys(REGIO_LAAD).filter(id=>REGIO_LAAD[id][0]===best&&REGIO[id]).forEach(id=>REGIO[id].uitgewerkt.forEach(c=>{ if(!LD[regioLdId(REGIO[id],c.nr)]) regioVensterLD(REGIO[id],c) }));
+      regioCacheNa();
+      if(typeof scherm!=='undefined'&&REGIO_NA_LADEN.includes(scherm)) go(scherm,param);   // tellingen (herhalen, foutenbank) bijwerken
+      ok(true) };
+    s.onerror=()=>{ delete REGIO_BEZIG[best]; REGIO_MISLUKT[best]=true; s.remove();
+      if(typeof scherm!=='undefined'&&REGIO_SCHERMEN.includes(scherm)) go(scherm,param);   // toon de melding met "Probeer opnieuw"
+      ok(false) };
+    document.head.appendChild(s) });
+}
+// regio's die het kind nodig heeft: de eigen regio, plus regio's uit de foutenbank en uit herhalen
+function regioLaadEigen(){
+  const ids=new Set(), nu=regioNu(); if(nu) ids.add(nu);
+  [S.fb||{},S.ld||{}].forEach(o=>Object.keys(o).forEach(k=>{ if(!k.startsWith('G.')) return; const d=k.split('.')[1], r=REGIOS.find(x=>x.id.split('/')[1]===d); if(r) ids.add(r.id) }));
+  ids.forEach(id=>regioLaad(id));
+}
+const REGIO_SCHERMEN = ['home','regio','regioVenster','werkblad','regioDocent','opstap','opstapVenster','tijdvak'];
+const REGIO_NA_LADEN = ['home','planning'];
+let REGIO_FOUT = false;
+function regioKlaar(rid){
+  if(!rid||!REGIO[rid]||typeof REGIO_LAAD==='undefined'||!REGIO_LAAD[rid]||REGIO_GELADEN[REGIO_LAAD[rid][0]]) return true;
+  REGIO_FOUT=!!REGIO_MISLUKT[REGIO_LAAD[rid][0]];
+  if(REGIO_FOUT) return false;   // niet steeds opnieuw proberen: het kind kiest zelf "Probeer opnieuw"
+  const was=scherm; regioLaad(rid).then(n=>{ if(n&&scherm===was&&REGIO_SCHERMEN.includes(scherm)) go(scherm,param) });
+  return false;
+}
+function regioOpnieuw(){ Object.keys(REGIO_MISLUKT).forEach(b=>delete REGIO_MISLUKT[b]); REGIO_FOUT=false; go(scherm,param) }
+const regioLaadHtml = () => REGIO_FOUT
+  ? `<div class="kaart"><p>Dit deel van de app kon niet laden. Misschien is er geen internet.</p><button class="knop" onclick="regioOpnieuw()">Probeer opnieuw</button></div>`
+  : `<div class="kaart"><p class="zacht">Even laden…</p></div>`;
 const vensterVan = (rid,nr) => (REGIO[rid]?REGIO[rid].uitgewerkt:[]).find(c=>c.nr===+nr);
 const regioLink = (r,nr,tekst) => `<a href="${esc(regioUrl(r,nr))}" target="_blank" rel="noopener">${esc(tekst||'Lees dit venster op '+regioSite(r,nr))}</a>`;
 const bronRegel = (r,c) => `<p class="klein zacht bronregel">Bron: ${esc(r.naam)}, venster ${c.nr} “${esc(c.titel)}”, ${regioLink(r,c.nr,regioSite(r,c.nr))}. Les, vragen en opdrachten zijn eigen teksten van Op Niveau.</p>`;
@@ -25,8 +71,8 @@ function regioKiezerHtml(doel,gekozen){
     <div id="rgCanons">${gekozen?regioCanonsHtml(REGIO[gekozen].provincie,doel,gekozen):''}</div>`;
 }
 function regioCanonsHtml(p,doel,gekozen){
-  const rs=REGIOS.filter(r=>r.provincie===p).sort((a,b)=>(b.uitgewerkt.length-a.uitgewerkt.length)||a.naam.localeCompare(b.naam,'nl'));
-  return `<label class="klein" for="rgCanon">Regiocanon</label><select id="rgCanon">${rs.map(r=>`<option value="${esc(r.id)}" ${r.id===gekozen?'selected':''}>${esc(r.naam)}${r.uitgewerkt.length?' ✓ met lessen':''}</option>`).join('')}</select>
+  const rs=REGIOS.filter(r=>r.provincie===p).sort((a,b)=>(regioN(b)-regioN(a))||a.naam.localeCompare(b.naam,'nl'));
+  return `<label class="klein" for="rgCanon">Regiocanon</label><select id="rgCanon">${rs.map(r=>`<option value="${esc(r.id)}" ${r.id===gekozen?'selected':''}>${esc(r.naam)}${regioN(r)?' ✓ met lessen':''}</option>`).join('')}</select>
     <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="regioOpslaan('${doel}')">Kiezen</button></div>`;
 }
 function regioProvGekozen(doel){ const p=$('#rgProv').value; $('#rgCanons').innerHTML=p?regioCanonsHtml(p,doel,''):'' }
@@ -39,6 +85,7 @@ function regioOpslaan(doel){
 // ---------- leerling: Mijn regio ----------
 SCHERMEN.regio=function(p={}){
   const rid=regioNu(), r=REGIO[rid], school=!!regioSchool();
+  if(r&&!p.kies&&!regioKlaar(rid)) return `<div class="wrap smal">${regioLaadHtml()}</div>`;
   const kop=`<section class="foto paginakop regiokop" style="border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('home')">← Dashboard</button><span class="eyebrow" style="display:block;margin-top:10px">Mijn regio${r?' · '+esc(r.provincie):''}</span><h1>📍 ${r?esc(r.naam):'Kies je regio'}</h1></div></section>`;
   if(!r||p.kies) return `${kop}<div class="wrap smal"><div class="kaart"><p>Naast de Canon van Nederland heeft bijna elke streek een eigen canon: de geschiedenis van jouw eigen omgeving. Kies de regio waar je woont of naar school gaat.</p>${regioKiezerHtml('leerling',rid)}</div></div>${VOET()}`;
   const st=c=>{ const x=ldS(regioLdId(r,c.nr)); return x.b>=DREMPEL?'af':x.n?'bezig':'nog' };
@@ -55,6 +102,7 @@ SCHERMEN.regio=function(p={}){
   </div>${VOET()}`;
 };
 SCHERMEN.regioVenster=function(p){
+  if(!regioKlaar(p.regio)) return `<div class="wrap smal">${regioLaadHtml()}</div>`;
   const r=REGIO[p.regio], c=vensterVan(p.regio,p.nr); if(!c) return SCHERMEN.regio();
   const lt=p.lt||leeftijdNu(), doe=doeVoor(c,lt), t=TV(c.tv);
   return `<section class="foto paginakop regiokop" style="border-radius:0;min-height:200px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('regio')">← ${esc(r.naam)}</button>
@@ -81,6 +129,7 @@ const openVraagHtml = (c,i) => `<div class="osopen" data-i="${i}"><p><b>${i+1}.<
 // ---------- werkblad op papier (leerling, ouder of leerkracht) ----------
 // wie: 'leerling' (zonder antwoorden), 'ouder' (antwoorden onderaan), 'docent' (lesbrief: voorbereiden, uitje, verwerken en antwoorden)
 SCHERMEN.werkblad=function(p){
+  if(!regioKlaar(p.regio)) return `<div class="wrap smal">${regioLaadHtml()}</div>`;
   const r=REGIO[p.regio], c=vensterVan(p.regio,p.nr); if(!c) return SCHERMEN.regio();
   const lt=p.lt||'c', L=LEEFTIJDEN.find(x=>x.id===lt), wie=p.wie||'leerling', jong=['a','b'].includes(lt);
   const vragen=c.vragen.map(lijstMC).slice(0,2);
@@ -117,6 +166,7 @@ SCHERMEN.regioDocent=function(p={}){
   const lt=leeftijdVanKlas(klas);
   const kop=`<div class="wrap smal"><div class="top"><button class="terug" onclick="go('docent')">← Docentendashboard</button><h1>Mijn regio${klas?' · '+esc(klas):''}</h1></div>`;
   if(!klas) return kop+`<div class="kaart"><p>Kies eerst een klas in het dashboard voor docenten. De regio stel je per klas in.</p></div></div>`;
+  if(r&&!p.kies&&!regioKlaar(inst.regio)) return kop+regioLaadHtml()+'</div>';
   if(!r||p.kies) return kop+`<div class="kaart"><p>Kies de regiocanon die bij uw school past. Al uw leerlingen in ${esc(klas)} zien dan dezelfde regio. Er wordt niets over leerlingen opgeslagen.</p>${regioKiezerHtml('docent',inst.regio)}</div></div>`;
   return kop+`<div class="kaart"><p><b>${esc(r.naam)}</b> (${esc(r.provincie)}) · <a href="#" onclick="go('regioDocent',{kies:1});return false">andere regio</a></p>
     ${r.uitgewerkt.length?`<p class="klein zacht">Per venster: een werkblad voor de leerlingen (niveau van ${esc(klas)}) en een lesbrief met het uitje en de antwoorden. De leerlingen oefenen in de app onder Mijn regio.</p>`:`<p>Voor deze regio maken we de lessen nog. De vensters staan op ${regioLink(r,null,'canonvannederland.nl')}.</p>`}</div>
@@ -125,11 +175,11 @@ SCHERMEN.regioDocent=function(p={}){
 };
 
 // ---------- ouders: Op stap in de stad (zonder account) ----------
-const opstapRegios = () => REGIOS.filter(r=>r.uitgewerkt.length);
+const opstapRegios = () => REGIOS.filter(r=>regioN(r));
 function opstapLeeftijd(lt){ opstapBewaar({lt}); go(scherm,Object.assign({},param,{lt})) }
 function opstapStad(id){ opstapBewaar({regio:id}); go('opstap') }
 SCHERMEN.opstap=function(){
-  const o=opstapStaat(), rs=opstapRegios(), r=REGIO[o.regio]&&REGIO[o.regio].uitgewerkt.length?REGIO[o.regio]:null, lt=o.lt||'c';
+  const o=opstapStaat(); regioKlaar(o.regio); const rs=opstapRegios(), r=REGIO[o.regio]&&REGIO[o.regio].uitgewerkt.length?REGIO[o.regio]:null, lt=o.lt||'c';
   const terug=S&&S.naam?`<button class="terug" onclick="go('home')">← Dashboard</button>`:`<button class="terug" onclick="vpNaarVoorpagina()">← Geschiedenis op Niveau</button>`;
   return `<section class="foto paginakop regiokop" style="border-radius:0;min-height:220px"><div class="wrap" style="width:100%;padding-bottom:0">${terug}<span class="eyebrow" style="display:block;margin-top:10px">Op stap · voor ouders en kinderen</span><h1>📍 Beleef de geschiedenis van de stad</h1></div></section>
    <div class="wrap smal">
@@ -142,6 +192,7 @@ SCHERMEN.opstap=function(){
    </div>${VOET()}`;
 };
 SCHERMEN.opstapVenster=function(p){
+  if(!regioKlaar(p.regio)) return `<div class="wrap smal">${regioLaadHtml()}</div>`;
   const r=REGIO[p.regio], c=vensterVan(p.regio,p.nr); if(!c) return SCHERMEN.opstap();
   const o=opstapStaat(), lt=p.lt||o.lt||'c', doe=doeVoor(c,lt), sleutel=r.id+'.'+c.nr, gedaan=(o.vink||{})[sleutel]||[];
   const jong=['a','b'].includes(lt), mc=c.vragen.map(lijstMC), r2=RNG(c.nr*17+lt.charCodeAt(0));
@@ -177,13 +228,14 @@ function opstapVoorlezen(b){
 
 // ---------- de regio in het scherm van een tijdvak ----------
 function regioBijTijdvak(k){
-  const r=REGIO[regioNu()]; if(!r) return '';
+  const r=REGIO[regioNu()]; if(!r||!regioKlaar(regioNu())) return '';
   const vs=r.uitgewerkt.filter(c=>c.tv===k); if(!vs.length) return '';
   return `<h2 class="sectie">In ${esc(r.kort||r.naam)}</h2><div class="tlvensterlijst">${vs.map(c=>`<div class="tlvenster"><span class="vnr">📍</span><div><b>${esc(c.titel)}</b><small>${esc(c.periode)}</small><p>${esc(Cap(c.kern))}</p></div><button class="knop zacht klein" onclick="go('regioVenster',{regio:'${r.id}',nr:${c.nr}})">Bekijk</button></div>`).join('')}</div>`;
 }
 // ---------- kaart op het dashboard ----------
 function regioKaart(){
   const r=REGIO[regioNu()];
+  if(r&&!regioKlaar(regioNu())) return `<div class="kaart regiokaart"><h3 class="kaartkop">📍 ${esc(r.naam)}</h3><p class="klein zacht">Even laden…</p></div>`;
   if(!r) return `<div class="kaart regiokaart"><h3 class="kaartkop">📍 Mijn regio</h3><p class="klein">Leer ook de geschiedenis van je eigen omgeving: kies je regiocanon.</p><button class="knop zacht klein" onclick="go('regio')">Kies je regio</button></div>`;
   const af=r.uitgewerkt.filter(c=>ldS(regioLdId(r,c.nr)).b>=DREMPEL).length;
   return `<div class="kaart regiokaart"><h3 class="kaartkop">📍 ${esc(r.naam)}</h3><p class="klein zacht">${r.uitgewerkt.length?`${af} van ${r.uitgewerkt.length} vensters beheerst`:'Lessen volgen nog'}</p><div class="voet" style="justify-content:flex-start"><button class="knop zacht klein" onclick="go('regio')">Bekijk mijn regio</button>${r.uitgewerkt.length?`<button class="knop zacht klein" onclick="startOefen({modus:'regio',regio:'${r.id}'})">Oefen</button>`:''}</div></div>`;

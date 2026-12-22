@@ -8,6 +8,7 @@ const APP = 'gon-app-v3', EXTRA = 'gon-extra-v1';
 const KERN = ['./', './index.html', './manifest.webmanifest', './huisstijl/op-niveau.css', './huisstijl/fonts/montserrat-latin.woff2', './huisstijl/fonts/lexend-latin.woff2', './huisstijl/logo/icoon.svg', './huisstijl/logo/woordmerk-geschiedenis-licht.svg', './huisstijl/logo/png/icoon-192.png', './huisstijl/logo/png/icoon-512.png', './huisstijl/logo/png/icoon-maskable-192.png', './huisstijl/logo/png/icoon-maskable-512.png', './huisstijl/logo/png/icoon-vierkant-180.png'];
 const WACHT_MS = 2000;
 const APPJS = /\/app\.[0-9a-f]{10}\.js$/;
+const REGIOJS = /\/regio\/[a-z0-9-]+\.[0-9a-f]{10}\.js$/;   // regiobestanden: naam verandert bij elke nieuwe versie
 
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(async c => {
   await c.addAll(KERN);
@@ -27,6 +28,7 @@ self.addEventListener('fetch', e => {
     const sleutel = r.mode === 'navigate' ? './index.html' : r;
     // app-code met de bouwcode in de naam verandert nooit: uit de cache; een nieuwe versie ruimt de oude op
     if (APPJS.test(url.pathname)) { e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const k = res.clone(); caches.open(APP).then(async c => { await c.put(r, k); for (const oud of await c.keys()) if (APPJS.test(new URL(oud.url).pathname) && oud.url !== r.url) c.delete(oud); }); } return res; }))); return; }
+    if (REGIOJS.test(url.pathname)) { e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const k = res.clone(); caches.open(EXTRA).then(async c => { await c.put(r, k); const stam = url.pathname.replace(/\.[0-9a-f]{10}\.js$/, ''); for (const oud of await c.keys()) { const op = new URL(oud.url).pathname; if (REGIOJS.test(op) && op !== url.pathname && op.replace(/\.[0-9a-f]{10}\.js$/, '') === stam) c.delete(oud); } }); } return res; }))); return; }
     // lettertype en iconen veranderen niet: uit de cache
     if (/\.(woff2|png)$/.test(url.pathname)) { e.respondWith(caches.match(r).then(hit => hit || fetch(r).then(res => { if (res.ok) { const k = res.clone(); caches.open(APP).then(c => c.put(r, k)); } return res; }))); return; }
     const net = fetch(r, { cache: 'no-cache' }).then(res => {
