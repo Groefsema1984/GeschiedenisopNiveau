@@ -2,7 +2,7 @@
 // Oude Safari (iPad/iPhone onder iOS 16.4, zoals iPad Air 2, iPad mini 4 en school-iPads met iOS 15) kent geen
 // lookbehind in regexen. Eén zo'n regex in de bundel geeft al bij het laden een SyntaxError: dan start de hele app niet.
 // Deze controle weigert terugkijken ("?<=" en "?<!" na een haakje) in alles wat de site serveert. Named groups mogen wel.
-// Herschrijf met knipNa/vervangBij (src/vraag.js), een vangende groep of een controle op de tekst ervóór in een callback.
+// Herschrijf met een vangende groep of een controle op de tekst ervóór in een callback.
 const fs=require('fs'), path=require('path');
 const wortel=path.resolve(__dirname,'..'), SLA_OVER=new Set(['node_modules','.git','.github','tools','tests','test']);
 const verboden=new RegExp('\\(\\?<[=!]');
