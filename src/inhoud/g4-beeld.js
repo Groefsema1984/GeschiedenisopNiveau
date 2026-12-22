@@ -4,7 +4,9 @@
 // Op elk niveau komen de plaatjes uit de tijdvakken die de leerling al gehad heeft; die van de eigen focus vaker.
 // De alt-tekst verklapt het antwoord niet: een schermlezer leest "Afbeelding bij de vraag".
 // Plaatjes die te veel op elkaar lijken om elkaars foute keuze te zijn (één goed antwoord).
-const BEELD_NIET_SAMEN = {'monnik-schrijft':['book-of-kells'],'book-of-kells':['monnik-schrijft']};
+// plaatjes die op elkaar lijken of elkaars antwoord half goed maken: nooit elkaars foute keuze
+const BEELD_GROEPEN = [['monnik-schrijft','book-of-kells','utrechts-psalter','gutenberg-bijbel'],['denarius','karolingische-munt'],['nachtwacht','rembrandt']];
+const BEELD_NIET_SAMEN = {}; BEELD_GROEPEN.forEach(g=>g.forEach(a=>{ BEELD_NIET_SAMEN[a]=g.filter(x=>x!==a) }));
 const beeldMagSamen = (b,x) => !(BEELD_NIET_SAMEN[b.id]||[]).includes(x.id);
 const BEELD_SOORT = {persoon:'Wie zie je op deze afbeelding?', plek:'Wat zie je op deze afbeelding?', voorwerp:'Wat zie je op deze afbeelding?', gebeurtenis:'Wat zie je op deze afbeelding?'};
 // een naam typen bij een portret alleen bij personen uit de canon (die heeft de leerling geleerd), anders alleen meerkeuze
@@ -24,7 +26,7 @@ for(let n=1;n<=12;n++){
       const anders=BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&x.soort!=='persoon'&&b.soort!=='persoon'&&x.tv<=Math.max(beeldTot(n),b.tv+2));
       const uitleg=`${b.uitleg} ${beeldBron(b)}`;
       // jonge leerlingen (niveau 1-2) alleen 'wie of wat'; daarna ook 'uit welk tijdvak'
-      const tijdvakVraag = n>=2 && r.f()<.35;
+      const tijdvakVraag = n>=2 && !b.geenTv && r.f()<.35;   // geenTv: jaartal en tijdvak van het onderwerp lopen uiteen
       if(tijdvakVraag){ const ander=buren(b.tv,beeldTot(n)).slice(0,5);
         return {fig:beeldFig(b),vraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?`,goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv),
           openVraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?${TYP_TV}`,open:TV(b.tv).naam,alt:tvAlt(b.tv),uitleg} }
@@ -34,7 +36,7 @@ for(let n=1;n<=12;n++){
         openVraag:typNaam(b)?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
         open:typNaam(b)?b.naam:null,alt:b.alt||[],uitleg,b} },
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
-    tweeMaak:(r,v)=>{ const b=v.b; if(!b) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
+    tweeMaak:(r,v)=>{ const b=v.b; if(!b||b.geenTv) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
       const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}: de tijd van ${tvKlein(TV(x.tv))}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit. Kijk nog eens goed naar de afbeelding.`);
       return {intro:`<div class="figuur">${beeldFig(b)}</div>Bekijk de afbeelding en beantwoord twee vragen.`,uitleg:v.uitleg,
         delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),...zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv)}]} },
