@@ -186,6 +186,10 @@ fouten(){
 },
 klasKiezen(){
   if(!S.klas&&klasVanApp()){ const k=klasVanApp(); setTimeout(()=>kiesKlas(k),0); return '<div class="wrap"></div>' }   // groep al gekozen in de app
+  // groep 3-4 uit de app: meteen een korte uitleg, zonder keuzelijst (keuring 16, 22-12)
+  if(!S.klas&&TE_JONG.includes('groep '+(+globalThis.OPN_GROEP))) return `<div class="wrap smal"><div class="kaart instapjong"><div id="qbody"><span class="eyebrow" style="color:var(--knop)">Geschiedenis</span><h2 style="margin-top:6px">Dit vak begint in groep 5.</h2>
+   <ul class="lijst"><li>Jij zit nog in groep ${+globalThis.OPN_GROEP}.</li><li>Oefen nu met Rekenen of Taal.</li><li>Of met Begrijpend Lezen.</li><li>In groep 5 ben je hier welkom!</li></ul></div>
+   <div class="voet"><button class="knop zacht" onclick="voorlezen()">🔊 Lees voor</button>${typeof opnStartUrl==='function'?`<a class="knop groot" href="${opnStartUrl()}">Naar alle vakken</a>`:''}</div></div></div>`;
   return `<div class="wrap" style="max-width:560px"><div class="kaart"><span class="eyebrow" style="color:var(--knop)">${S.niv?'Nieuw in Geschiedenis op Niveau':'Jouw groep'}</span><h2 style="margin-top:6px">In welke groep of klas zit je?</h2>
    <p>Geschiedenis op Niveau loopt van groep 5 tot en met klas 3. Kies je groep of klas. ${S.niv?'Je voortgang blijft gewoon bewaard.':''}</p>${klasSelect('kKlas',S.klas)}
    <p id="teJong" class="uitlegblok" role="status" hidden></p>
@@ -415,6 +419,8 @@ function start(){
   if(location.hash==='#opstap') return go('opstap');   // Op stap: stadsopdrachten voor ouders, zonder account
   if(location.hash==='#school') window.VP_SCHOOLINLOG=true;
   if(!S||!S.naam) return go(location.hash==='#inloggen'||location.hash==='#school'?'inloggen':'welkom');
+  // één keer kiezen in de app: de groep uit de app wint van een oude groep in dit vak (alleen de groep, nooit het niveau)
+  if(S&&S.klas&&klasVanApp()&&S.klas!==klasVanApp()){ S.klas=klasVanApp(); bewaar() }
   if(!KLASSEN.includes(S.klas)) return go('klasKiezen');
   if(!S.niv) return go('instapIntro');
   go('home'); planSync(1500); setTimeout(()=>{ try{ haalSjablonen() }catch(e){} },2500); setTimeout(()=>{ try{ filmsLaden() }catch(e){} },1200);
