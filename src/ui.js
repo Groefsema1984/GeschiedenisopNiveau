@@ -61,7 +61,7 @@ async function nieuwAccount(){
   const naam=$('#wNaam').value.trim().replace(/\s+/g,' '), klas=$('#wKlas').value;
   if(teJong(klas)) return;
   if(!KLASSEN.includes(klas)){ melding('Kies je groep of klas.'); return }
-  if(naam.length<3||!naam.includes(' ')){ melding('Vul je voor- én achternaam in.'); return }
+  if(naam.length<2){ melding('Vul een bijnaam in.'); return }  // anoniem door ontwerp: nooit om een echte naam vragen
   const inschrijfcode=($('#wCode')&&$('#wCode').value||'').trim();
   if(serverModus()&&inschrijfcode.length<6){ melding('Vul de inschrijfcode in. Die krijg je van je leerkracht of via Contact onderaan de pagina.'); return }
   const btn=$('#wMaak'); btn.disabled=true; btn.textContent='Bezig…';
