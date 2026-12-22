@@ -66,6 +66,14 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const s=reeks.join(','); ok(!/(^|,)mc,mc,mc(,|$)/.test(s),'afwisseling: nooit drie keer meerkeuze achter elkaar');
   const tel={}; reeks.filter(x=>x!=='|').forEach(x=>tel[x]=(tel[x]||0)+1);
   ok(Object.keys(tel).length>=6,'afwisseling: '+Object.entries(tel).map(([k,v])=>k+' '+v).join(', '));
+  // kaartvraag: tik op een genummerde plek op de kaart; Plek 1-4 staan op volgorde
+  ok(await toon('R8.kaart','mc')==='mc','kaart: opgave gemaakt');
+  ok(await p.locator('.kaartvraag svg .kplek').count()===4,'kaart: vier plekken op de kaart');
+  ok(await p.evaluate(()=>Q.it.opties.map(o=>o.t).join()==='Plek 1,Plek 2,Plek 3,Plek 4'),'kaart: keuzes Plek 1 t/m 4 op volgorde');
+  { const g=await p.evaluate(()=>+Q.it.opties.find(o=>o.goed).t.slice(5)); await p.click(`.kplek[data-n="${g}"]`);
+    ok(await p.evaluate(g=>Q.it.opties[Q.keuze].t==='Plek '+g,g),'kaart: tik op de plek kiest die plek'); await foto('kaart'); r=await klaar(); ok(r.goed,'kaart: goede plek telt goed') }
+  ok(await toon('R8.kaart','open')==='open','kaart: ook als invulvraag');
+  await p.fill('#antw',await p.evaluate(()=>Q.it.antw)); r=await klaar(); ok(r.goed,'kaart: goede naam typen telt goed');
   ok(!errs.length,'geen JavaScript-fouten '+errs.join(' | '));
   await b.close();
   console.log(fouten?`\n${fouten} vormtest(s) mislukt`:'\nAlle vormtests geslaagd'); process.exit(fouten?1:0);
