@@ -97,3 +97,5 @@ jobs:
           node tools/meldknoptest.js 8798
       - name: Zeker-fout na een week terug (4.10) en badges voor leergedrag (4.9)
         run: node tools/zekerfouttest.js
+      - name: Groep 3-4 twee voorbeeldbeurten per nieuw leerdoel (4.2)
+        run: node tools/voorbeeldjongtest.js
