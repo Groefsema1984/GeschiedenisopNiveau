@@ -38,6 +38,9 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok((await p.evaluate(()=>Q.volg.join()))==='0'&&!(await p.locator('.vstap[data-i="1"]').isDisabled()),'tijdlijn slepen: van de lijn af slepen zet het kaartje terug');
   for(let i=1;i<m;i++) await sleep(`.vstap[data-i="${i}"]`,'.tijdlijnvak .tltot',2);
   ok((await p.evaluate(()=>Q.volg.length))===m&&!(await p.locator('.vspook').count()),'tijdlijn slepen: alles op de lijn, geen los kaartje');
+  ok(!(await p.locator('.vsleep').count()),'tijdlijn slepen: geen half doorzichtig kaartje na het slepen');
+  await p.click('button:has-text("Opnieuw")'); ok(!(await p.locator('.vsleep').count())&&(await p.locator('.vstap:not(:disabled)').count())===m,'tijdlijn slepen: na Opnieuw alle kaartjes weer gewoon');
+  for(let i=0;i<m;i++) await p.click(`.vstap[data-i="${i}"]`);
   r=await klaar(); ok(r.goed,'tijdlijn slepen: goede volgorde telt goed');
   // keuring 16: twee vingers of een afgebroken aanraking laten geen spookkaartje achter
   await toon('C.18','volgorde');

@@ -213,7 +213,7 @@ function kiesOptie(i){ if(Q.klaar) return; Q.keuze=i; $$('.optie').forEach(b=>b.
 function kiesSab(i){ if(Q.klaar) return; Q.sabStap=i; $$('.sabstap').forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)); const v=$('#sabverb'); v.hidden=false; setTimeout(()=>$('#antw').focus(),50) }
 function tekenVolg(){ const d=$('#volgDoel'); if(!d) return; Q.volg=Q.volg||[];
   d.innerHTML=Q.volg.map(i=>`<li class="vgeplaatst" data-i="${i}">${Q.it.stappen[i][0]}</li>`).join('');
-  $$('.vstap').forEach(b=>{ b.disabled=Q.volg.includes(+b.dataset.i) }) }
+  $$('.vstap').forEach(b=>{ b.disabled=Q.volg.includes(+b.dataset.i); b.classList.remove('vsleep') }) }
 function tikVolg(i){ if(Q.klaar||volgSleep.net) return; Q.volg=Q.volg||[]; if(Q.volg.includes(i)) return; Q.volg.push(i); tekenVolg(); volgMeld(i) }
 function wisVolg(){ if(Q.klaar) return; Q.volg=[]; tekenVolg() }
 // Slepen op de tijdlijn (adviesrapport 22-12): sleep een kaartje naar de tijdlijn, of schuif het daar naar een andere plek.
@@ -226,8 +226,9 @@ function volgOpLijn(y){ const v=$('#volgDoel'), r=v&&v.closest('.tijdlijnvak').g
 function volgMeld(i){ const m=$('#volgMelding'); if(!m||!Q||!Q.it) return; const t=k=>zonderHtml(Q.it.stappen[k][0]), p=(Q.volg||[]).indexOf(i);
   m.textContent=p<0?`${t(i)} staat niet meer op de tijdlijn.`:Q.volg.length===1?`${t(i)} staat op de tijdlijn.`:p===0?`${t(i)} staat nu bovenaan, voor ${t(Q.volg[1])}.`:
     p===Q.volg.length-1?`${t(i)} staat nu onderaan, na ${t(Q.volg[p-1])}.`:`${t(i)} staat nu tussen ${t(Q.volg[p-1])} en ${t(Q.volg[p+1])}.` }
-function volgRol(s){ clearInterval(s.rol); s.rol=null; const y=s.y, h=window.innerHeight, rand=70;
-  const v=y<rand?-12:y>h-rand?12:0; if(v) s.rol=setInterval(()=>{ window.scrollBy(0,v) },16) }
+// autoscroll pas als het kaartje echt naar de rand is gesleept (minstens 40 px van waar je het pakte), niet meteen bij het pakken
+function volgRol(s){ clearInterval(s.rol); s.rol=null; const y=s.y, h=window.innerHeight, rand=70, ver=Math.abs(y-s.y0)>=40;
+  const v=!ver?0:y<rand&&y<s.y0?-12:y>h-rand&&y>s.y0?12:0; if(v) s.rol=setInterval(()=>{ window.scrollBy(0,v) },16) }
 // slepen stoppen zonder iets te veranderen (tweede vinger, pointercancel, touchcancel, ander scherm)
 function volgAfbreek(){ const s=volgSleep; clearInterval(s.rol); s.rol=null;
   document.querySelectorAll('.vspook').forEach(g=>g.parentNode.removeChild(g));
