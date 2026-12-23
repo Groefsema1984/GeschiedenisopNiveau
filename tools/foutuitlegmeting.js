@@ -4,7 +4,7 @@
 //  - welke leerdoelen bij een fout ALLEEN het goede antwoord tonen: geen eigen uitleg bij foute keuzes, geen bekende denkfouten,
 //    geen andere uitleg en geen uitwerking (de algemene uitleg van het leerdoel telt apart als "alleen algemene uitleg").
 // Alle motorvakken gebruiken hetzelfde script. Draai: node tools/foutuitlegmeting.js [poort] [--max-kaal N] [--lijst]
-//  --min-keuze P faalt als minder dan P% van de foute meerkeuzekeuzes een eigen uitleg heeft (de lat mag alleen omhoog)
+//  --min-keuze P faalt als minder dan P% van de foute meerkeuzekeuzes een eigen uitleg heeft (de lat mag alleen omhoog; vaste seed, dus lat = precies de stand)
 //  --max-kaal N  faalt als meer dan N leerdoelen bij een fout alleen het goede antwoord tonen (de lat mag alleen omlaag)
 //  --max-weinig N / --max-algemeen N  idem voor leerdoelen waar de meeste foute keuzes geen eigen uitleg hebben / alleen de algemene uitleg
 const { chromium } = require('playwright'); const { spawn } = require('child_process'); const path = require('path');
@@ -17,6 +17,8 @@ const opt = n => { const i = arg.indexOf(n); return i >= 0 ? +arg[i + 1] : null 
   const srv = eigen ? spawn('python3', ['-m', 'http.server', String(poort)], { cwd: path.join(__dirname, '..'), stdio: 'ignore' }) : null;
   if (srv) await new Promise(r => setTimeout(r, 1200));
   const b = await chromium.launch(); const p = await b.newPage();
+  // vaste seed: elke run trekt dezelfde steekproef, zodat de latten precies op de stand kunnen staan
+  await p.addInitScript(() => { let a = 20231223; Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } });
   await p.route(/supabase|googleapis|texttospeech|unsplash/, r => r.abort());
   await p.goto(`http://127.0.0.1:${poort}/index.html`); await p.waitForTimeout(1500);
   const r = await p.evaluate(() => {
