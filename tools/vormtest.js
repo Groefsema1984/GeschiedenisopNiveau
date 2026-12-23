@@ -39,6 +39,19 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   for(let i=1;i<m;i++) await sleep(`.vstap[data-i="${i}"]`,'.tijdlijnvak .tltot',2);
   ok((await p.evaluate(()=>Q.volg.length))===m&&!(await p.locator('.vspook').count()),'tijdlijn slepen: alles op de lijn, geen los kaartje');
   r=await klaar(); ok(r.goed,'tijdlijn slepen: goede volgorde telt goed');
+  // keuring 16: twee vingers of een afgebroken aanraking laten geen spookkaartje achter
+  await toon('C.18','volgorde');
+  { const a=await p.locator('.vstap[data-i="0"]').boundingBox(); await p.mouse.move(a.x+20,a.y+20); await p.mouse.down(); await p.mouse.move(a.x+60,a.y+80,{steps:4});
+    ok((await p.locator('.vspook').count())===1,'tijdlijn slepen: spookkaartje tijdens het slepen');
+    ok((await p.locator('.vspook[aria-hidden="true"]').count())===1,'tijdlijn slepen: spookkaartje is verborgen voor schermlezers');
+    await p.evaluate(()=>document.dispatchEvent(new PointerEvent('pointerdown',{pointerId:99,isPrimary:false,bubbles:true})));
+    ok((await p.locator('.vspook').count())===0&&(await p.evaluate(()=>(Q.volg||[]).length))===0,'tijdlijn slepen: tweede vinger breekt het slepen af, niets verplaatst');
+    await p.mouse.up();
+    await p.mouse.move(a.x+20,a.y+20); await p.mouse.down(); await p.mouse.move(a.x+60,a.y+80,{steps:4});
+    await p.evaluate(()=>document.dispatchEvent(new PointerEvent('pointercancel',{pointerId:1,bubbles:true})));
+    ok((await p.locator('.vspook').count())===0&&!(await p.locator('.vsleep').count()),'tijdlijn slepen: pointercancel ruimt alles op'); await p.mouse.up() }
+  await p.click('.vstap[data-i="0"]');
+  ok(/staat op de tijdlijn/.test(await p.locator('#volgMelding').textContent()),'tijdlijn: melding voor schermlezers na neerzetten');
 
   // 2. invullen met tikfout
   ok(await toon('C.20','open')==='open','invullen: opgave gemaakt');
