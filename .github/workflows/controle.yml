@@ -70,6 +70,7 @@ jobs:
           node tools/noodremtest.js
           node tools/tweelingtest.js 8765
           node tools/eeninstaptest.js
+          node tools/vervolgjongtest.js
           node tools/aantalkiezentest.js 8765
           node tools/installtest.js
           node tools/xsstest.js
