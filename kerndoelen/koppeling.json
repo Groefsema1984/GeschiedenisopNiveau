@@ -2565,6 +2565,30 @@
     "MM-VO-26C"
    ],
    "ref": ""
+  },
+  "V7.wereld": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "V8.wereld": {
+   "kd": [
+    "MM-PO-27A"
+   ],
+   "ref": ""
+  },
+  "V11.wereld": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
+  },
+  "V12.wereld": {
+   "kd": [
+    "MM-VO-26A"
+   ],
+   "ref": ""
   }
  }
 }
