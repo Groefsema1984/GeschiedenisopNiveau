@@ -27,7 +27,7 @@ function itemEvent(it,res,skip=false){
   event({t:'item',sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,soort:SES?SES.soort:'',goed:skip?null:!!res.goed,zeker:skip?null:res.zeker,skip:!!skip,sec:Math.min(sec,1800),sterk:leerlingSterk(it),...itemExtra(it,res,skip)});
 }
 // Telsignaal voor het weekoverzicht van de ouder (23-12-2026): een beantwoorde vraag die NIET als t:'item' meegaat
-// (herhaling, spiegel, succes, tweede poging na een hint) telt zo toch mee. Precies één van de twee per vraag, dus nooit dubbel.
+// (herhaling, spiegel, succes) telt zo toch mee. Een tweede poging na een hint stuurt niets: de eerste ging al als item. Precies één van de twee per vraag, dus nooit dubbel.
 // Los van de kwaliteitsmeting: zonder leerdoel, sjabloon of vraagcode.
 function oefenTel(res){
   if(!S||!res) return;
