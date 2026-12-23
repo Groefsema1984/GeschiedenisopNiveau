@@ -309,7 +309,7 @@ function indienen(zeker){
   if(!res.goed&&!Q.hint&&hintMogelijk(it)) return toonHint(it,res);
   $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
   if(it.vorm==='sab'&&res.goed) S.sabGoed=(S.sabGoed||0)+1;
-  if(!Q.hint) try{ itemEvent(it,res) }catch(e){}
+  try{ if(!Q.hint) itemEvent(it,res) }catch(e){}   // na een hint geen tweede event: de eerste poging ging al als item mee (toonHint)
   if(SES.soort==='instap') return instapAntwoord(res);
   if(SES.soort==='toets'){ SES.res.push(res.goed); SES.antw.push({it,res}); SES.i++; return volgendeItem() }
   // oefenen: verwerken + feedback
