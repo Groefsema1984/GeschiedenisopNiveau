@@ -11,6 +11,7 @@ function go(naam,p={}){
   if(typeof gezinBlok==='function') naam=gezinBlok(naam);   // ouderabonnement verlopen: alleen het pauzescherm
   if(naam!=='quiz') oefenActief=false;
   try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
+  try{ if(typeof volgAfbreek==='function'&&volgSleep.el) volgAfbreek() }catch(e){}   // slepen op de tijdlijn stoppen
   scherm=naam; param=p; document.body.dataset.scherm=naam;
   try{ if(S&&typeof regioLaadEigen==='function') regioLaadEigen() }catch(e){}   // regiobestand alvast laden (herhalen, foutenbank)
   { const n=(naam==='quiz'&&typeof Q!=='undefined'&&Q&&Q.it)?Q.it.niv:(S&&S.niv)||0; document.body.dataset.fase=!n?'':n<=2?'jong':n<=4?'midden':n<=6?'po':'vo' }   // vormgeving past zich aan het niveau aan
