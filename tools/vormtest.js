@@ -23,6 +23,22 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.locator('.tijdlijnvak').isVisible(),'tijdlijn: lijn met oud en nieuw in beeld');
   const n=await p.evaluate(()=>Q.it.stappen.length); for(let i=0;i<n;i++) await p.click(`.vstap[data-i="${i}"]`);
   await foto('tijdlijn'); let r=await klaar(); ok(r.goed,'tijdlijn: goede volgorde telt goed');
+  // 1b. tijdlijn echt slepen: kaartje naar de lijn, op de lijn verschuiven en eraf slepen
+  await toon('C.18','volgorde');
+  const sleep=async(van,naarSel,dy)=>{ const a=await p.locator(van).boundingBox(), z=await p.locator(naarSel).boundingBox();
+    await p.mouse.move(a.x+a.width/2,a.y+a.height/2); await p.mouse.down(); await p.mouse.move(a.x+a.width/2+15,a.y+a.height/2+15,{steps:3});
+    await p.mouse.move(z.x+z.width/2,z.y+(dy==null?z.height/2:dy),{steps:6}); await p.mouse.up(); await p.waitForTimeout(100) };
+  const m=await p.evaluate(()=>Q.it.stappen.length);
+  await sleep('.vstap[data-i="0"]','#volgDoel');
+  await sleep('.vstap[data-i="1"]','#volgDoel li[data-i="0"]',2);
+  ok((await p.evaluate(()=>Q.volg.join()))==='1,0','tijdlijn slepen: kaartje boven een ander neerzetten');
+  await sleep('#volgDoel li[data-i="1"]','#volgDoel li[data-i="0"]',40);
+  ok((await p.evaluate(()=>Q.volg.join()))==='0,1','tijdlijn slepen: op de lijn verschuiven');
+  await sleep('#volgDoel li[data-i="1"]','.vraag');
+  ok((await p.evaluate(()=>Q.volg.join()))==='0'&&!(await p.locator('.vstap[data-i="1"]').isDisabled()),'tijdlijn slepen: van de lijn af slepen zet het kaartje terug');
+  for(let i=1;i<m;i++) await sleep(`.vstap[data-i="${i}"]`,'.tijdlijnvak .tltot',2);
+  ok((await p.evaluate(()=>Q.volg.length))===m&&!(await p.locator('.vspook').count()),'tijdlijn slepen: alles op de lijn, geen los kaartje');
+  r=await klaar(); ok(r.goed,'tijdlijn slepen: goede volgorde telt goed');
 
   // 2. invullen met tikfout
   ok(await toon('C.20','open')==='open','invullen: opgave gemaakt');

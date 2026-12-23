@@ -110,3 +110,10 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
 .wbteken{height:200px;border:1px dashed #9aa3b5;border-radius:8px}
 .wbantw{font-size:13px;color:var(--zacht);border-top:1px dashed var(--lijn);margin-top:16px;padding-top:6px}
 @media print{.noprint,.topnav,#menu,#profiel,.voettekst{display:none!important}.werkblad{max-width:none;padding:0}.wbblok{border-color:#bbb}body{background:#fff}}
+
+/* slepen op de tijdlijn */
+.vstap,.tlvolg li{touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.vspook{position:fixed;z-index:999;pointer-events:none;padding:10px 12px;border:2px solid var(--acc);border-radius:8px;background:var(--kaart);box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:.95;font-size:16px}
+.vsleep{opacity:.35}
+.tlvolg.vdoelactief{outline:2px dashed var(--lijn);outline-offset:4px;border-radius:8px}
+.tlvolg.vboven{outline-color:var(--acc)}
