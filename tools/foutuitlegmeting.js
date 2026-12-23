@@ -6,12 +6,14 @@
 // Alle motorvakken gebruiken hetzelfde script. Draai: node tools/foutuitlegmeting.js [poort] [--max-kaal N] [--lijst]
 //  --min-keuze P faalt als minder dan P% van de foute meerkeuzekeuzes een eigen uitleg heeft (de lat mag alleen omhoog)
 //  --max-kaal N  faalt als meer dan N leerdoelen bij een fout alleen het goede antwoord tonen (de lat mag alleen omlaag)
+//  --max-weinig N / --max-algemeen N  idem voor leerdoelen waar de meeste foute keuzes geen eigen uitleg hebben / alleen de algemene uitleg
 const { chromium } = require('playwright'); const { spawn } = require('child_process'); const path = require('path');
-const arg = process.argv.slice(2); const poort = +arg.find(a => /^\d+$/.test(a)) || 8797;
+const arg = process.argv.slice(2); const losGetal = arg.filter((a, i) => /^\d+$/.test(a) && !/^--/.test(arg[i - 1] || '')); const poort = +losGetal[0] || 8797;
 const maxI = arg.indexOf('--max-kaal'), MAX = maxI >= 0 ? +arg[maxI + 1] : null;
 const minI = arg.indexOf('--min-keuze'), MINK = minI >= 0 ? +arg[minI + 1] : null;
+const opt = n => { const i = arg.indexOf(n); return i >= 0 ? +arg[i + 1] : null }, MAXW = opt('--max-weinig'), MAXA = opt('--max-algemeen');
 (async () => {
-  const eigen = !arg.some(a => /^\d+$/.test(a));
+  const eigen = !losGetal.length;
   const srv = eigen ? spawn('python3', ['-m', 'http.server', String(poort)], { cwd: path.join(__dirname, '..'), stdio: 'ignore' }) : null;
   if (srv) await new Promise(r => setTimeout(r, 1200));
   const b = await chromium.launch(); const p = await b.newPage();
@@ -46,5 +48,7 @@ const minI = arg.indexOf('--min-keuze'), MINK = minI >= 0 ? +arg[minI + 1] : nul
   if (arg.includes('--lijst')) { console.log('alleen algemene uitleg: ' + r.alleenAlgemeen.join(', ')); console.log('alleen goed antwoord: ' + r.alleenGoed.join(', ')); console.log('meeste foute keuzes zonder uitleg: ' + r.weinigKeuze.join(', ')) }
   if (MAX !== null && r.alleenGoed.length > MAX) { console.log(`✗ ${r.alleenGoed.length} leerdoelen tonen bij een fout alleen het goede antwoord (lat: ${MAX})`); process.exit(1) }
   if (MINK !== null && 100 * r.ku / r.ko < MINK) { console.log(`✗ ${pc(r.ku, r.ko)} van de foute meerkeuzekeuzes heeft een eigen uitleg (lat: ${MINK}%)`); process.exit(1) }
+  if (MAXW !== null && r.weinigKeuze.length > MAXW) { console.log(`✗ ${r.weinigKeuze.length} leerdoelen waar de meeste foute keuzes geen eigen uitleg hebben (lat: ${MAXW})`); process.exit(1) }
+  if (MAXA !== null && r.alleenAlgemeen.length > MAXA) { console.log(`✗ ${r.alleenAlgemeen.length} leerdoelen met alleen de algemene uitleg (lat: ${MAXA})`); process.exit(1) }
   process.exit(0);
 })();
