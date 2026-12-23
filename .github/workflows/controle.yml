@@ -69,6 +69,8 @@ jobs:
           node tools/itemtest.js
           node tools/noodremtest.js
           node tools/tweelingtest.js 8765
+          node tools/eeninstaptest.js
+          node tools/vervolgjongtest.js
           node tools/aantalkiezentest.js 8765
           node tools/installtest.js
           node tools/xsstest.js
@@ -97,3 +99,17 @@ jobs:
           node tools/meldknoptest.js 8798
       - name: Zeker-fout na een week terug (4.10) en badges voor leergedrag (4.9)
         run: node tools/zekerfouttest.js
+      - name: Groep 3-4 twee voorbeeldbeurten per nieuw leerdoel (4.2)
+        run: node tools/voorbeeldjongtest.js
+      - name: Vraagkeuze op 75-85% kans goed (4.1)
+        run: node tools/kanstest.js
+      - name: Uitleg waarom bij een foute keuze, lat mag alleen omhoog (4.4)
+        run: node tools/foutuitlegmeting.js --min-keuze 99.9 --max-kaal 0 --max-weinig 0 --max-algemeen 0
+      - name: Leereffect gepseudonimiseerd meten (onthouden en start/eindmeting)
+        run: node tools/leereffecttest.js
+      - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)
+        run: node tools/emojicheck.js --max 0
+      - name: Naar de inhoud-link (toegankelijkheid)
+        run: node tools/naarinhoudtest.js
+      - name: Houdbaarheidsdatum per vraag (regels en actualiteit)
+        run: node tools/houdbaarcheck.js
