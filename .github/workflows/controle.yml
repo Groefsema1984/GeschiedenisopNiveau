@@ -102,8 +102,8 @@ jobs:
       - name: Vraagkeuze op 75-85% kans goed (4.1)
         run: node tools/kanstest.js
       - name: Uitleg waarom bij een foute keuze, lat mag alleen omhoog (4.4)
-        run: node tools/foutuitlegmeting.js --min-keuze 99 --max-kaal 0 --max-weinig 0 --max-algemeen 0
-      - name: Leereffect anoniem meten (onthouden en start/eindmeting)
+        run: node tools/foutuitlegmeting.js --min-keuze 100 --max-kaal 0 --max-weinig 0 --max-algemeen 0
+      - name: Leereffect gepseudonimiseerd meten (onthouden en start/eindmeting)
         run: node tools/leereffecttest.js
       - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)
         run: node tools/emojicheck.js --max 0
