@@ -11,6 +11,7 @@ const { chromium } = require('playwright'); const { spawn } = require('child_pro
 const arg = process.argv.slice(2); const losGetal = arg.filter((a, i) => /^\d+$/.test(a) && !/^--/.test(arg[i - 1] || '')); const poort = +losGetal[0] || 8797;
 const maxI = arg.indexOf('--max-kaal'), MAX = maxI >= 0 ? +arg[maxI + 1] : null;
 const minI = arg.indexOf('--min-keuze'), MINK = minI >= 0 ? +arg[minI + 1] : null;
+const TREK = 200;   // trekkingen per leerdoel (meer = meer vragen geraakt)
 const opt = n => { const i = arg.indexOf(n); return i >= 0 ? +arg[i + 1] : null }, MAXW = opt('--max-weinig'), MAXA = opt('--max-algemeen');
 (async () => {
   const eigen = !losGetal.length;
@@ -21,14 +22,16 @@ const opt = n => { const i = arg.indexOf(n); return i >= 0 ? +arg[i + 1] : null 
   await p.addInitScript(() => { let a = 20231223; Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } });
   await p.route(/supabase|googleapis|texttospeech|unsplash/, r => r.abort());
   await p.goto(`http://127.0.0.1:${poort}/index.html`); await p.waitForTimeout(1500);
-  const r = await p.evaluate(() => {
+  const r = await p.evaluate(TREK => {
     if (typeof S === 'undefined' || !S) { try { laad() } catch (e) { } } if (!S) S = nieuweStaat();
     const kaal = s => String(s || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
     const uit = { ko: 0, ku: 0, ld: 0, metUitleg: 0, alleenAlgemeen: [], alleenGoed: [], weinigKeuze: [], band: {} };
+    // eigen seed per leerdoel: een extra trekking bij het ene leerdoel schuift de steekproef van de andere niet op
+    const zaai = str => { let a = 2166136261; for (const c of str) a = Math.imul(a ^ c.charCodeAt(0), 16777619); Math.random = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } };
     for (const id of Object.keys(LD)) {
-      const ld = LD[id]; uit.ld++;
+      const ld = LD[id]; uit.ld++; zaai(id);
       let ko = 0, ku = 0, denk = false;
-      if (ld.opties) for (let i = 0; i < 6; i++) { try { const it = maakItem(id, { trede: 3, vorm: 'mc', bron: 'oefen' }); for (const o of it.opties || []) if (!o.goed) { ko++; if (kaal(o.fb).length >= 20 || o.tag) ku++ } } catch (e) { } }
+      if (ld.opties) for (let i = 0; i < TREK; i++) { try { const it = maakItem(id, { trede: 3, vorm: 'mc', bron: 'oefen' }); for (const o of it.opties || []) if (!o.goed) { ko++; if (kaal(o.fb).length >= 20 || o.tag) ku++ } } catch (e) { } }
       try { const v = maakItem(id, { trede: 3, bron: 'oefen' }).v; const f = ld.fouten ? ld.fouten(v) : []; denk = (f || []).some(x => x && kaal(x[1]).length >= 20) } catch (e) { }
       const anders = typeof ld.anders === 'function', stappen = typeof ld.stappen === 'function';
       uit.ko += ko; uit.ku += ku; if (ko && ku / ko < .5 && !denk) uit.weinigKeuze.push(id + ' (' + ku + '/' + ko + ')');
@@ -38,7 +41,7 @@ const opt = n => { const i = arg.indexOf(n); return i >= 0 ? +arg[i + 1] : null 
       else uit.alleenGoed.push(id);
     }
     return uit;
-  });
+  }, TREK);
   await b.close(); if (srv) srv.kill();
   const pc = (a, n) => n ? Math.round(100 * a / n) + '%' : '-';
   console.log(`foutuitleg: ${r.metUitleg} van ${r.ld} leerdoelen (${pc(r.metUitleg, r.ld)}) leggen bij een fout uit waarom`);
