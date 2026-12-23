@@ -5109,6 +5109,7 @@ MORFOLOGIK_RULE_NL_NL | Zeeuwsch | In 1769 werd in Vlissingen het Zeeuwsch Genoo
 MORFOLOGIK_RULE_NL_NL | Zeeuwsch | Zeeuwsch Genootschap der Wetenschappen
 MORFOLOGIK_RULE_NL_NL | Zeisterbos | In 1913 werd het Zeisterbos eigendom van de gemeente Zeist. Na de beurskrach van 1929 kwam ook Nederland in een crisis. De regering bezuinigde en veel mensen we
 MORFOLOGIK_RULE_NL_NL | Zeisterbos | Over welk venster uit de Regio Zuidoost gaat dit? Het Zeisterbos werd in 1913 van de gemeente.
+MORFOLOGIK_RULE_NL_NL | Zeker-fout | Zeker-fout nog één keer
 MORFOLOGIK_RULE_NL_NL | Zesmannen | Roermond kreeg in 1232 stadsrechten. De belangrijke papieren van de stad lagen in een stadskist met drie sloten. Elk slot had een eigen sleutel. Eén was voor he
 MORFOLOGIK_RULE_NL_NL | Zeumeren | Voorthuizen lag al vroeg aan een belangrijke route. Door een station en de spoorlijn Ede-Nijkerk konden stedelingen er makkelijk komen. In 1907 werd de VVV Voor
 MORFOLOGIK_RULE_NL_NL | Zeumeren | Voorthuizen lag al vroeg aan een belangrijke route. Toen er een station kwam en later een spoorlijn tussen Ede en Nijkerk, konden mensen uit de stad er makkelij
