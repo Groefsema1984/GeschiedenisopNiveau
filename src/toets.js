@@ -26,6 +26,17 @@ function instapBlok(k){
 // Plaatsing is voorzichtig: een niveau telt pas met minstens 3 vragen op dat niveau en 60% goed; een goed
 // antwoord met "Gok" telt half (de gokkans bij meerkeuze is 25%). Bij twijfel het lagere niveau: omhoog gaat vanzelf.
 const INSTAP_N = 20;
+// Groep 3-4 (Sander 22-12): succes ervaren gaat voor. De toets is korter, begint op het laagste niveau en blijft bij de stof
+// van de eigen groep: groep 3 krijgt groep-3-vragen, groep 4 een mix van groep 3 en 4. Pas na drie keer zeker goed achter
+// elkaar gaat de toets één niveau omhoog, hooguit één niveau boven de eigen groep. Pas na twee fouten achter elkaar omlaag.
+const INSTAP_JONG_N = 10;
+const instapJong = klas => /^groep [34]$/.test(String(klas||''));
+const instapLaagste = () => typeof instapMin==='function' ? instapMin() : nivMin();
+function instapIntroJong(){
+  return `<div class="wrap smal"><div class="kaart instapjong"><span class="eyebrow" style="color:var(--knop)">Instaptoets</span><h1 style="margin-top:6px">We kijken wat je al kunt.</h1>
+   <ul class="lijst"><li>Je krijgt ${INSTAP_JONG_N} korte vragen.</li><li>Weet je het zeker? Tik dan op <b>Zeker</b>.</li><li>Weet je het niet zeker? Tik dan op <b>Gok</b>.</li><li>Fout is niet erg. Zo leer je.</li></ul>
+   <div class="voet"><button class="knop groot" onclick="startInstap()">Begin</button></div></div></div>`;
+}
 // open vraag waar het kan (geen gokkans); jonge leerlingen (tikken) en leerdoelen zonder open vorm: meerkeuze
 function instapVorm(ld){ if(!ld.antw) return 'mc'; if(ld.opties&&typeof invoerStap==='function'&&invoerStap(ld)==='tik') return 'mc'; return 'open' }
 function instapVraag(){
@@ -38,6 +49,8 @@ function instapVraag(){
 function startInstap(){
   const k=Math.max(nivMin(),Math.min(STARTNIVEAU_KLAS[S.klas]||5,nivMax()));
   SES={soort:'instap',titel:'Instaptoets',k,startK:k,reeks:0,gebruikt:[],log:[],res:[],i:0,n:INSTAP_N,start:Date.now()};
+  if(instapJong(S.klas)){ const eigen=Math.max(nivMin(),Math.min(nivMax(),typeof startNiveau==='function'?startNiveau(S.klas):nivMin()));
+    SES.jong={eigen,fout:0}; SES.n=INSTAP_JONG_N; SES.k=SES.startK=Math.max(instapLaagste(),eigen-1) }   // groep 3: de beginstof, groep 4: de stof van groep 3
   instapVraag(); volgendeItem();
 }
 const instapPunt = x => x.goed ? (x.zeker===false?.5:1) : 0;
@@ -61,9 +74,12 @@ function instapProfiel(log,niv){
 }
 function instapAntwoord(res){
   const it=Q.it; SES.log.push({niv:it.niv,dom:it.dom,ld:it.ld,goed:res.goed,zeker:res.zeker}); SES.res.push(res.goed); SES.i++;
-  if(res.goed){ SES.reeks++; if(SES.reeks>=2&&SES.k<nivMax()){ SES.k++; SES.reeks=0 } }
+  if(SES.jong){ const J=SES.jong;
+    if(res.goed&&res.zeker!==false){ J.fout=0; SES.reeks++; if(SES.reeks>=3&&SES.k<Math.min(nivMax(),J.eigen+1)){ SES.k++; SES.reeks=0 } }
+    else if(!res.goed){ SES.reeks=0; J.fout++; if(J.fout>=2&&SES.k>instapLaagste()){ SES.k--; J.fout=0 } } }
+  else if(res.goed){ SES.reeks++; if(SES.reeks>=2&&SES.k<nivMax()){ SES.k++; SES.reeks=0 } }
   else { SES.reeks=0; if(SES.k>nivMin()) SES.k--; }
-  if(SES.log.length>=INSTAP_N) return instapKlaar(instapNiveau(SES.log));
+  if(SES.log.length>=(SES.n||INSTAP_N)) return instapKlaar(instapNiveau(SES.log));
   instapVraag(); volgendeItem();
 }
 function instapKlaar(niv){
