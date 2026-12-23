@@ -25,7 +25,7 @@ const bestanden = [];
   else if ((rel.startsWith('src') && /\.(js|json)$/.test(f.name)) || /\.html$/.test(f.name)) bestanden.push(p) } })(root);
 const vond = [];
 for (const b of bestanden) { let t = fs.readFileSync(b, 'utf8'); t.split('\n').forEach((regel, i) => {
-  let r = regel; for (const [e, v] of emoji) if (r.includes(e)) { vond.push({ b: path.relative(root, b), r: i + 1, e, v }); r = r.split(e).join(' ') } }) }
+  let r = regel; for (const [e, v] of emoji) if (r.includes(e)) { const n = r.split(e).length - 1; for (let k = 0; k < n; k++) vond.push({ b: path.relative(root, b), r: i + 1, e, v }); r = r.split(e).join(' ') } }) }   // per teken tellen, niet per regel
 const per = {}; vond.forEach(x => { per[x.e] = (per[x.e] || 0) + 1 });
 console.log(`emojicheck: ${vond.length} emoji uit versie 12.0 of nieuwer in ${bestanden.length} bestanden` + (vond.length ? ': ' + Object.entries(per).sort((a, b) => b[1] - a[1]).map(([e, n]) => `${e} ${n}×`).join(', ') : ''));
 if (args.includes('--lijst')) vond.forEach(x => console.log(`  ${x.b}:${x.r}  ${x.e} (emoji ${x.v})`));
