@@ -13,7 +13,7 @@ function sjabloonFilter(ld,vs){
   const ok=vs.filter(v=>!sjGeblokkeerd(sjKey(ld.id,v))); const l=ok.length?ok:vs;
   return l.concat(l.filter(v=>SJ.sterk.includes(sjKey(ld.id,v)))).concat(l.filter(v=>kansGoed(ld,v)));
 }
-// Oefenen werkt het best bij ongeveer 75-85% kans goed (rapport 22-12 punt 4.1, Vermeiren e.a. 2025). De server geeft per sjabloon
+// Vuistregel (rapport 22-12 punt 4.1): oefenen werkt goed bij ongeveer 80% kans goed (richtwaarde, heuristiek; band 75-85%). De server geeft per sjabloon
 // de p-waarde voor sterke en voor zwakke leerlingen (alleen groepsgetallen). Ligt de verwachte kans voor dit kind in die band,
 // dan krijgt die vorm een extra beurt. Geen gegevens: alles blijft zoals het was.
 const KANS_BAND = [75,85];
@@ -33,7 +33,7 @@ function itemEvent(it,res,skip=false){
 }
 // Onthouden meten (rapport 22-12 §5.1): bij een herhalingsmoment ook de stap in het schema (h, 0-4) en het aantal dagen
 // sinds de vorige keer (dg). Herhalingsmomenten komen omdat ze aan de beurt zijn, dus ze meten eerlijk hoeveel een kind onthoudt
-// na 2, 7, 14, 30 en 60 dagen. Alleen getallen, niets over het kind.
+// na 2, 7, 14, 30 en 60 dagen. Alleen getallen; opgeslagen bij het kind (gepseudonimiseerd), alleen als groepsgetal gerapporteerd.
 function herhaalVelden(it){
   const x=it.bron==='onderhoud'&&S.ld&&S.ld[it.ld]; if(!x||!x.hd) return {};
   const h=x.h||0, vorige=x.hd-HERHAAL_DAGEN[h]*DAG; return {h,dg:Math.max(0,Math.round((Date.now()-vorige)/DAG))};

@@ -20,17 +20,20 @@ function metingKlaar(t){
   S.meting=m; bewaar();
   go('meting');
 }
-// Leereffect met een controle binnen hetzelfde kind (rapport 22-12 §5.2): groei op leerdoelen die het kind tussen start- en
-// eindmeting echt oefende (minstens METING_OEFEN keer zelf), min groei op leerdoelen uit dezelfde meting die het niet oefende.
-// Zo vallen ouder worden, lessen op school en wennen aan de toets weg. Alleen getallen naar de server: geen naam, geen antwoorden.
-const METING_OEFEN = 3;
+// Leereffect binnen hetzelfde kind (rapport 22-12 §5.2, keuring 16 LE-4): groei per leerdoel uit de meting, ingedeeld naar hoe vaak
+// het kind dat leerdoel tussen start- en eindmeting zelf oefende (0, 1-2, 3-5, 6 of meer keer). Leerdoelen die bij de start al
+// helemaal goed waren, tellen niet mee (die kunnen niet groeien). Dit is een samenhang, geen bewijs van effect: een kind oefent vooral
+// wat het nog niet kon. Alleen getallen naar de server (gepseudonimiseerd bij het kind, alleen als groepsgetal gerapporteerd).
+const METING_DOSIS = [[0,0,'0'],[1,2,'12'],[3,5,'35'],[6,1e9,'6']];
 function metingEffect(voor,na){
   if(!voor||!voor.perLd||!voor.oef||!na||!na.perLd||!na.oef) return null;
-  const g={n:0,v:0,a:0}, ng={n:0,v:0,a:0};
-  for(const id of Object.keys(na.perLd)){ const pv=voor.perLd[id], pn=na.perLd[id]; if(!pv||!pv[0]||!pn[0]) continue;
-    const x=((na.oef[id]||0)-(voor.oef[id]||0))>=METING_OEFEN?g:ng; x.n++; x.v+=pv[1]/pv[0]; x.a+=pn[1]/pn[0] }
-  const pc=x=>x.n?{n:x.n,voor:Math.round(100*x.v/x.n),na:Math.round(100*x.a/x.n)}:{n:0};
-  return {t:'metingeffect',niv:na.niv,dagen:Math.round((na.tijd-voor.tijd)/864e5),geoefend:pc(g),niet:pc(ng)};
+  const gr={};
+  for(const id of Object.keys(na.perLd)){ const pv=voor.perLd[id], pn=na.perLd[id]; if(!pv||!pv[0]||!pn[0]||pv[1]>=pv[0]) continue;
+    const k=Math.max(0,(na.oef[id]||0)-(voor.oef[id]||0)), d=METING_DOSIS.find(([a,b])=>k>=a&&k<=b)[2];
+    const x=gr[d]||(gr[d]={n:0,v:0,a:0}); x.n++; x.v+=pv[1]/pv[0]; x.a+=pn[1]/pn[0] }
+  const groepen={}; for(const [d,x] of Object.entries(gr)) groepen[d]={n:x.n,voor:Math.round(100*x.v/x.n),na:Math.round(100*x.a/x.n)};
+  if(!Object.keys(groepen).length) return null;
+  return {t:'metingeffect',niv:na.niv,dagen:Math.round((na.tijd-voor.tijd)/864e5),groepen};
 }
 SCHERMEN.meting=function(){
   const m=metingStaat(), dagen=m.voor?Math.floor((Date.now()-m.voor.tijd)/864e5):0;
