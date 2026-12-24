@@ -93,8 +93,8 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const g=await p.evaluate(()=>Q.it.tik.goed); for(const i of g) await p.click(`.tikwoord[data-i="${i}"]`); await foto('aantikken'); r=await klaar(); ok(r.goed,'aantikken: alle meningen aangetikt telt goed');
 
   // afwisseling: in een oefenronde nooit meer dan twee meerkeuzevragen achter elkaar
-  const reeks=await p.evaluate(()=>{ const uit=[]; for(const niv of [2,6,10]){ S.niv=niv; const lds=LDS.filter(l=>l.niv===niv&&!l.film);   // de filmvraag is alleen meerkeuze; volgende() zet hem nooit na twee meerkeuzevragen SES={soort:'oefen',vormen:[]};
-    for(let i=0;i<120;i++) uit.push(itemVoor(lds[i%lds.length].id).vorm); uit.push('|') } return uit });
+  const reeks=await p.evaluate(()=>{ const uit=[]; for(const niv of [2,6,10]){ S.niv=niv; const lds=LDS.filter(l=>l.niv===niv&&!l.film&&nietMcVormen(l).length>0);   // een leerdoel dat alleen meerkeuze kan, vervangt volgendeItem door een ander leerdoel (zie afwisselrondetest)   // de filmvraag is alleen meerkeuze; volgende() zet hem nooit na twee meerkeuzevragen SES={soort:'oefen',vormen:[]};
+    for(let i=0;i<120;i++){ const it=itemVoor(lds[i%lds.length].id); vormGetoond(it); uit.push(it.vorm) } uit.push('|') } return uit });
   const s=reeks.join(','); ok(!/(^|,)mc,mc,mc(,|$)/.test(s),'afwisseling: nooit drie keer meerkeuze achter elkaar');
   const tel={}; reeks.filter(x=>x!=='|').forEach(x=>tel[x]=(tel[x]||0)+1);
   ok(Object.keys(tel).length>=6,'afwisseling: '+Object.entries(tel).map(([k,v])=>k+' '+v).join(', '));
