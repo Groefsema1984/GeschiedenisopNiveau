@@ -4,7 +4,11 @@ const VAST = it => { const l=LD[it.ld]; if(!l.antw) return 'mc'; return !l.optie
 // Vaste regel: nooit twee keer dezelfde vraag in één toets of meting. Dezelfde kenmerkende-aspectzin kan op twee niveaus
 // voorkomen (bewuste herhaling); dan trekt de toets bij een herhaling een andere vraag (hooguit 15 pogingen).
 // Een sjabloonvraag (zelfde vraagzin, andere opties of ander jaartal) telt niet als dubbel: de opties en het antwoord horen bij de sleutel.
-const itemSleutel = it => [it.vraag,it.tekst,it.sab&&it.sab.intro,it.vo&&it.vo.vraag,it.antw,(it.opties||[]).map(o=>o.t).sort().join('|')].map(x=>String(x||'').replace(/<[^>]+>/g,' ')).join(' ').toLowerCase().replace(/[^a-zà-ÿ0-9]+/g,' ').trim();
+// Elke vorm heeft zijn eigen vraagzin (24-12, melding thread 10): bij tik staat de echte vraag in it.tik, bij koppel en volgorde
+// in kvraag en vvraag; it.vraag is daar de meerkeuzevraag van het leerdoel. De vorm hoort bij de sleutel, zodat een tikvraag
+// niet met een meerkeuzevraag botst die er niets mee te maken heeft.
+const vormVraag = it => it.vorm==='tik'?(it.tik?(w=>[it.tik.vraag,w.slice().sort().join(' '),[].concat(it.tik.goed||[]).map(i=>w[i]==null?String(i):w[i]).sort().join(' ')].join('|'))((it.tik.woorden||[]).map(String)):''):it.vorm==='koppel'?it.kvraag:it.vorm==='volgorde'?it.vvraag:it.vraag;
+const itemSleutel = it => [['tik','koppel','volgorde'].includes(it.vorm)?it.vorm:'',vormVraag(it),it.tekst,it.sab&&it.sab.intro,it.vo&&it.vo.vraag,it.antw,(it.opties||[]).map(o=>o.t).sort().join('|')].map(x=>String(x||'').replace(/<[^>]+>/g,' ')).join(' ').toLowerCase().replace(/[^a-zà-ÿ0-9]+/g,' ').trim();
 // tweelingvragen (12-12): ook dezelfde vraag in een andere vorm of met andere keuzes telt als dubbel (tweelingSleutel in adaptief.js)
 const sleutelsVan = it => [itemSleutel(it)].concat(tweelingSleutels(it)).filter(Boolean);
 // reserve: makers voor andere leerdoelen (zelfde domein en niveau). Een leerdoel met weinig eigen vragen (zoals beeldvragen
@@ -13,6 +17,29 @@ function uniekItem(maak,gezien,reserve){ const nieuw=x=>!sleutelsVan(x).some(k=>
   for(let i=0;i<15;i++){ it=maak(); if(nieuw(it)) break }
   if(!nieuw(it)&&reserve) zoek: for(const m of reserve) for(let i=0;i<5;i++){ const x=m(); if(nieuw(x)){ it=x; break zoek } }
   sleutelsVan(it).forEach(k=>gezien.add(k)); return it }
+
+// Zoals uniekItem, maar geeft null als er geen nieuwe vraag meer is (dan liever een extra vraag minder dan een tweeling; keuring 16 G1).
+function uniekOfNiets(maak,gezien,reserve){ const voor=new Set(gezien); const it=uniekItem(maak,gezien,reserve); return sleutelsVan(it).some(k=>voor.has(k))?null:it }
+// Vaste regel (norm A6): nooit drie meerkeuzevragen achter elkaar, ook niet in de niveautoets en bij doortoetsen (24-12).
+// De derde wordt een andere vorm (zelfde leerdoel, anders een ander leerdoel van hetzelfde domein en niveau), anders wisselen
+// vragen van plek; nooit een ander domein of niveau. vanaf = de eerste vraag die nog niet getoond is.
+function toetsNietMc(ld,bron){ if(!ld) return null; const vs=(typeof nietMcVormen==='function'?nietMcVormen(ld):[]).filter(v=>v!=='mc'&&v!=='v3'&&v!=='volgorde'&&!(typeof DENKVORMEN!=='undefined'&&DENKVORMEN.includes(v)));
+  for(const vorm of shuffle(vs)){ try{ const it=maakItem(ld.id,{trede:3,vorm,bron}); if(it&&it.vorm!=='mc') return it }catch(e){} } return null }
+function geenDrieMc(items,bron,vanaf=0,gezien=null){
+  const drie=k=>k>=2&&k<items.length&&items[k].vorm==='mc'&&items[k-1].vorm==='mc'&&items[k-2].vorm==='mc';
+  for(let i=Math.max(2,vanaf);i<items.length;i++){ if(!drie(i)) continue;
+    const bezet=new Set(items.filter((x,k)=>k!==i).flatMap(sleutelsVan)); if(gezien) gezien.forEach(k=>bezet.add(k));
+    const eigen=new Set(sleutelsVan(items[i])); const vrij=x=>!!x&&!sleutelsVan(x).some(k=>bezet.has(k)&&!eigen.has(k));
+    const poging=ld=>{ for(let t=0;t<8;t++){ const x=toetsNietMc(ld,bron); if(vrij(x)) return x } return null };   // een paar seeds proberen: één botsing betekent niet dat het leerdoel op is (keuring 16 B2)
+    const it0=items[i]; let n=poging(LD[it0.ld]);
+    if(!n) for(const ld of shuffle(LDS.filter(l=>l.dom===it0.dom&&l.niv===it0.niv&&l.id!==it0.ld&&!l.kort))){ const x=poging(ld); if(x){ n=x; break } }
+    if(n){ items[i]=n; if(gezien) sleutelsVan(n).forEach(k=>gezien.add(k)); continue }
+    // geen andere vorm binnen dit leerdoel of domein: vragen van plek wisselen (de verdeling over domeinen blijft gelijk)
+    const j=items.findIndex((x,k)=>k>i&&x.vorm!=='mc'); if(j>0){ items[i]=items[j]; items[j]=it0; continue }
+    // aan het eind: een eerdere vraag in een andere vorm (nog niet getoond) naar voren halen, als dat daar geen drie op rij maakt
+    if(i-1>=vanaf) for(let k=i-3;k>=vanaf;k--){ if(items[k].vorm==='mc') continue; const t=items[k]; items[k]=items[i-1]; items[i-1]=t;
+      if(![k,k+1,k+2,i-1,i,i+1].some(drie)) break; items[i-1]=items[k]; items[k]=t } }
+  return items }
 
 const nivMax=()=>Math.max(...LDS.map(l=>l.niv));
 const nivMin=()=>Math.min(...LDS.map(l=>l.niv));
@@ -43,7 +70,15 @@ function instapVraag(){
   const d=DOMEINEN[SES.log.length%DOMEINEN.length].id; let l=toetsLds(SES.k,d).filter(x=>!SES.gebruikt.includes(x.id)); if(!l.length) l=toetsLds(SES.k,d);
   const ld=l[Math.floor(Math.random()*l.length)]; SES.gebruikt.push(ld.id);
   const vorm=instapVorm(ld); SES.gezien=SES.gezien||new Set();
-  const it=uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'}); return it },SES.gezien);
+  let it=uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'instap',vorm:vorm||undefined}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'instap'}); return it },SES.gezien);
+  // vaste regel (norm A6, 24-12): nooit drie meerkeuzevragen achter elkaar, ook niet in de instaptoets. Na twee keer meerkeuze
+  // wordt de derde een andere vorm (zelfde leerdoel, anders een ander leerdoel op dit niveau; nooit een ander niveau).
+  const vormen=SES.vormen=SES.vormen||[];
+  if(it.vorm==='mc'&&vormen.length>=2&&vormen.slice(-2).every(v=>v==='mc')){
+    const vrij=x=>!!x&&!sleutelsVan(x).some(k=>SES.gezien.has(k)); let n=toetsNietMc(ld,'instap'); if(!vrij(n)) n=null;
+    if(!n){ const alle=shuffle([...new Set(DOMEINEN.flatMap(dd=>toetsLds(SES.k,dd.id)))]); for(const x of alle.filter(x=>!SES.gebruikt.includes(x.id)).concat(alle)){ const y=toetsNietMc(x,'instap'); if(vrij(y)){ n=y; SES.gebruikt.push(x.id); break } } }
+    if(n){ sleutelsVan(n).forEach(k=>SES.gezien.add(k)); it=n } }
+  vormen.push(it.vorm);
   SES.blok=[it]; SES.bi=0;
 }
 function startInstap(){
@@ -117,15 +152,20 @@ SCHERMEN.toetsIntro=function(p){
    <ul class="lijst"><li>${doms.length*per} opgaven. Je krijgt pas na de toets te zien wat goed en fout was.</li><li>Gehaald als je per domein minstens 80% goed hebt. Zit je in een domein net onder die grens, dan krijg je daar 4 extra vragen. Met 70% van alle vragen in dat domein goed haal je het dan alsnog.${n<nivMax()?` Dan ga je door naar Niveau ${n+1}.`:''}</li><li>Lees rustig. Bij leesvragen mag je de tekst zo vaak teruglezen als je wilt.</li></ul>
    <div class="voet"><button class="knop groot" onclick="startToets(${n})">Start de toets</button></div></div></div>`;
 };
+// Jonge leerlingen (invoer met tikken) krijgen bij trede 3 standaard meerkeuze. Heeft het leerdoel ook tikken of koppelen,
+// dan komt in de niveautoets ongeveer 4 op 10 keer die vorm (bij de extra vragen na doortoetsen 7 op 10), zodat ook de lage niveaus afwisselen (24-12, melding Burgerschap).
+function jongVorm(it,ld,kans=0.4){ if(!it||it.vorm!=='mc'||typeof invoerStap!=='function'||invoerStap(ld)!=='tik'||Math.random()>=kans) return it;
+  const vs=(typeof nietMcVormen==='function'?nietMcVormen(ld):[]).filter(v=>v==='tik'||v==='koppel');
+  for(const vorm of shuffle(vs)){ try{ const n=maakItem(ld.id,{trede:3,vorm,bron:it.bron}); if(n&&n.vorm===vorm) return n }catch(e){} } return it }
 function startToets(n){
   const herk=toetsHerkDoms(n); const doms=herk||DOMEINEN.map(d=>d.id); const per=herk?8:6; const items=[]; const gezien=new Set();
-  const toetsMaker = ld => ()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3') it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it };
+  const toetsMaker = ld => ()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(it.vorm==='volgorde'||it.vorm==='v3') it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); it=jongVorm(it,ld); return it };
   doms.forEach(d=>{ const lds=shuffle(toetsLds(n,d)); for(let i=0;i<per;i++){ const ld=lds[i%lds.length]; items.push(uniekItem(toetsMaker(ld),gezien,shuffle(lds.filter(x=>x!==ld)).map(toetsMaker))) } });
   // minstens 3 toetsopgaven in de stijl van de doorstroomtoets (als het niveau ze heeft)
   const ctxLds=shuffle(LDS.filter(l=>l.niv===n&&l.ctx&&doms.includes(l.dom)));
   for(const ld of ctxLds){ if(items.filter(x=>LD[x.ld].ctx).length>=3) break; if(items.some(x=>x.ld===ld.id)) continue; const j=items.findIndex(x=>x.dom===ld.dom&&!LD[x.ld].ctx); if(j>=0){ items[j]=uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien) } }
   if(!items.some(x=>x.vorm==='sab')){ const kan=items.map((x,i)=>i).filter(i=>LD[items[i].ld].sab); if(kan.length){ const i=kan[Math.floor(Math.random()*kan.length)]; items[i]=uniekItem(()=>maakItem(items[i].ld,{trede:3,vorm:'sab',bron:'toets'}),gezien) } }
-  SES={soort:'toets',titel:'Niveautoets Niveau '+n,niv:n,herk,gezien,items:shuffle(items),antw:[],res:[],i:0,n:items.length,start:Date.now()};
+  SES={soort:'toets',titel:'Niveautoets Niveau '+n,niv:n,herk,gezien,items:geenDrieMc(shuffle(items),'toets',0,gezien),antw:[],res:[],i:0,n:items.length,start:Date.now()};
   volgendeItem();
 }
 // Slaagregel met doortoetsen. Met 6 vragen per domein en 80% in álle domeinen zakte een leerling die 85% echt
@@ -143,8 +183,8 @@ function toetsVerlengen(){
   const twijfel=doms.filter(d=>toetsDomeinUitslag(d).twijfel); SES.verlengd=twijfel; if(!twijfel.length) return false;
   const extra=[]; twijfel.forEach(d=>{ const gehad=SES.antw.filter(a=>a.it.dom===d).map(a=>a.it.ld); const lds=shuffle(toetsLds(SES.niv,d)).sort((a,b)=>gehad.filter(x=>x===a.id).length-gehad.filter(x=>x===b.id).length);
     const gezien=SES.gezien||new Set(SES.items.flatMap(sleutelsVan));
-    for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; extra.push(uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien)) } });
-  SES.items=SES.items.concat(shuffle(extra)); SES.n=SES.items.length;
+    const maak=ld=>()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); it=jongVorm(it,ld,0.7); return it }; for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; { const x=uniekOfNiets(maak(ld),gezien,shuffle(lds.filter(x=>x!==ld)).map(maak)); if(x) extra.push(x) } } });
+  SES.items=geenDrieMc(SES.items.concat(shuffle(extra)),'toets',SES.i,SES.gezien||null); SES.n=SES.items.length;
   melding(`Bijna! In ${twijfel.map(d=>DOM[d].naam).join(' en ')} zit je net onder de grens. Je krijgt nog ${extra.length} vragen om het zeker te weten.`,6000);
   return true;
 }
@@ -192,7 +232,7 @@ function toonReview(){
   const it=a.it; const d=DOM[it.dom];
   go('uitslag',{html:`<div class="wrap" id="qz"><div class="top"><h1>Fout ${SES.ri+1} van ${fout.length}</h1></div><div class="kaart" style="--k:${d.k}">
    <span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(LD[it.ld].naam)}</span>
-   ${it.tekst?`<details><summary>Bekijk de tekst</summary><div class="leestekst">${it.tekst}</div></details>`:''}<div class="vraag">${it.vorm==='sab'?it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?it.tik.vraag:it.vorm==='volgorde'?it.vvraag:it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
+   ${it.tekst?`<details><summary>Bekijk de tekst</summary><div class="leestekst">${it.tekst}</div></details>`:''}<div class="vraag">${it.vorm==='sab'?it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?(typeof tikVraagMetAantal==='function'?tikVraagMetAantal(it.tik):it.tik.vraag):it.vorm==='volgorde'?it.vvraag:it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
    <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven)}</b>${a.res.zeker===true?' (zeker)':a.res.zeker===false?' (gok)':''}</p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
    <div class="anders"><span class="eyebrow" style="color:var(--knop)">Uitwerking (kijkwijzer)</span>${uitwerkingHtml(it)||andersHtml(it)}</div>
    <label class="label">Wat ging er mis? Kies zelf.</label><div class="segment breed">${['Niet geweten','Tijdvakken door elkaar','Niet goed gelezen','Te snel gewerkt'].map(f=>`<button onclick="kiesFouttype('${f}')">${f}</button>`).join('')}</div></div></div>`});
