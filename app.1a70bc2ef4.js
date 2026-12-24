@@ -309,7 +309,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '8a06a4c89f';
+const BOUW = '1a70bc2ef4';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -318,7 +318,7 @@ const SCHOOLTYPEN = [{id:'vmbo',jaren:3,start:8,doel:11},{id:'havo',jaren:3,star
 const KLASSEN = GROEPEN.concat(...SCHOOLTYPEN.map(t=>Array.from({length:t.jaren},(_,i)=>`klas ${i+1} ${t.id}`)));
 const VER = 2;                            // versie van de opgeslagen staat (zelfde nummering als de andere apps)
 // Ontwikkelaarsmodus (ontgrendeld met de docentcode): eigen opslag, niets naar de server, telt niet mee in statistieken.
-const DEV_VLAG='gesniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return v==='1'||(v===null&&gsMaster()) }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
+const DEV_VLAG='gesniveau-dev', DEV = (()=>{ try{ const v=localStorage.getItem(DEV_VLAG); return gsMaster()&&v!=='0' }catch(e){ return false } })();   // master-inlog (master.js): standaard aan
 const KEY = DEV ? 'gesniveau-dev-staat' : 'gesniveau-v1';
 const OUTBOX = 'gesniveau-outbox';
 const IDLE_MS = 90*1000;

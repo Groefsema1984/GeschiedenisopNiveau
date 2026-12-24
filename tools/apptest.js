@@ -85,6 +85,14 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // alleen de vlaggen zetten (zonder sleutel) opent niets; de oude leesbare 'gs-master' wordt gewist
   { const c5=await b.newContext({serviceWorkers:'block'}); const p5=await c5.newPage(); await p5.goto(URL); await p5.evaluate(()=>{ localStorage.setItem('opn-master-sleutel','aan'); sessionStorage.setItem('opn-master-ok','1'); localStorage.setItem('gs-master','oude-code') }); await p5.reload().catch(()=>{});
     ok(await klaar(p5,()=>typeof DEV!=='undefined'&&!gsMaster()&&!localStorage.getItem('opn-master-sleutel')&&!localStorage.getItem('gs-master')),'master: vlaggen zonder sleutel gaan meteen op slot, en de oude leesbare code is weg'); await c5.close(); }
+  { // P09 herkeuring: de ontwikkelaarsvlag of vervalste master-vlaggen openen zonder code niets, ook niet na herladen
+    const c6=await b.newContext({serviceWorkers:'block'}); await c6.route(/supabase|script\.google|unsplash/, r=>r.abort()); const p6=await c6.newPage(); await p6.goto(URL);
+    await p6.evaluate(()=>{ localStorage.setItem(DEV_VLAG,'1') }); await p6.reload().catch(()=>{}); await p6.waitForTimeout(1500);
+    const a=await p6.evaluate(()=>typeof DEV!=='undefined'&&DEV);
+    await p6.evaluate(()=>{ localStorage.setItem(DEV_VLAG,'1'); localStorage.setItem('opn-master-sleutel','aan'); sessionStorage.setItem('opn-master-ok','1') }); await p6.reload().catch(()=>{});
+    const dicht=await klaar(p6,()=>typeof DEV!=='undefined'&&!gsMaster()&&!localStorage.getItem('opn-master-sleutel')); await p6.reload().catch(()=>{}); await p6.waitForTimeout(1500);
+    const b2=await p6.evaluate(()=>typeof DEV!=='undefined'&&DEV);
+    ok(!a&&dicht&&!b2,'master: de ontwikkelaarsvlag of vervalste vlaggen zonder code geven geen ontwikkelaarsmodus'); await c6.close(); }
   await c3.close(); delete props.MASTER_CODE;
   // tijdlijn die volloopt: tien tijdvakken, vijftig canonvensters; een beheerst venster kleurt vol
   await p.evaluate(()=>{ go('home') }); await p.waitForTimeout(300);
