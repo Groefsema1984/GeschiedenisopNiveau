@@ -107,6 +107,8 @@ jobs:
         run: node tools/afwisselrondetest.js
       - name: Afwisselregel in niveautoets en instaptoets (nooit drie keer meerkeuze)
         run: node tools/toetsafwisseltest.js
+      - name: Tikwoorden geschud (goede woorden niet steeds vooraan)
+        run: node tools/tikschudtest.js
       - name: Groep 3-4 twee voorbeeldbeurten per nieuw leerdoel (4.2)
         run: node tools/voorbeeldjongtest.js
       - name: Vraagkeuze op 75-85% kans goed (4.1)
