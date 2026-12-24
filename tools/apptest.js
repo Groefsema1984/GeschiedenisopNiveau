@@ -62,8 +62,10 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // master-ontwikkelaarscode: in een schone browser (testhash), daarna ontwikkelaarsmodus én docentscherm via de server
   const MC='test-master-code-1234', mz='00112233445566778899aabbccddeeff';
   const mh=require('crypto').pbkdf2Sync(MC,Buffer.from(mz,'hex'),310000,32,'sha256').toString('hex');
+  const klaar=async(pg,f)=>{ for(let i=0;i<120;i++){ try{ if(await pg.evaluate(f)) return true }catch(e){} await pg.waitForTimeout(250) } return false };   // de pagina laadt zichzelf opnieuw na het narekenen
   props.MASTER_CODE=MC;
-  const c3=await b.newContext({viewport:{width:1024,height:768}}); await c3.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/test/exec' }); await c3.route(/script\.google\.com/,async r=>{ const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
+  const c3=await b.newContext({viewport:{width:1024,height:768},serviceWorkers:'block'}); await c3.route(/\/app\.[0-9a-f]+\.js/,async r=>{ const a=await r.fetch(), t=await a.text(); await r.fulfill({response:a,body:t.replace(/(GS_MASTER = \{ zout:')[0-9a-f]+('.*?hash:')[0-9a-f]+'/,(_,x,y)=>x+mz+y+mh+"'")}) });   // testcode in plaats van de echte: ook het narekenen na herladen loopt echt
+   await c3.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/test/exec' }); await c3.route(/script\.google\.com/,async r=>{ const j=post(JSON.parse(r.request().postData())); await r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)}) });
   await c3.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/TEST/exec' }); const p3=await c3.newPage(); p3.on('pageerror',e=>errs.push('master: '+e.message));
   await p3.goto(URL+'#docent'); await p3.waitForTimeout(400);
   await p3.evaluate(([z,h])=>{ GS_MASTER.zout=z; GS_MASTER.hash=h },[mz,mh]);
@@ -71,13 +73,26 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p3.evaluate(()=>!gsMaster()&&!DEV),'master: foute code ontgrendelt niets');
   await p3.evaluate(([z,h])=>{ GS_MASTER.zout=z; GS_MASTER.hash=h },[mz,mh]);
   await p3.fill('#dCode',' Test-Master-Code-1234'); await p3.click('button:has-text("Inloggen")');
-  await p3.waitForTimeout(2500);
+  await klaar(p3,()=>typeof DEV!=='undefined'&&DEV&&gsMaster()&&S&&S.dev);
   ok(await p3.evaluate(()=>DEV&&gsMaster()&&S&&S.dev&&S.niv===12),'master: ontwikkelaarsmodus staat aan, niveau 12');
   ok(/Docentendashboard/.test(await p3.locator('#app').innerText()),'master: docentendashboard via de server geopend');
-  const p4=await c3.newPage(); await p4.goto(URL); await p4.waitForTimeout(500);
+  ok(await p3.evaluate(mc=>!JSON.stringify([Object.entries(localStorage),Object.entries(sessionStorage)]).toLowerCase().includes(mc),MC),'master: de code staat nergens leesbaar in de opslag (P09)');
+  ok(await p3.evaluate(()=>gsOpslag(o=>o.get('m')).then(s=>s instanceof CryptoKey&&!s.extractable)),'master: de bewaarde sleutel is niet uit te lezen');
+  const p4=await c3.newPage(); await p4.goto(URL).catch(()=>{}); await klaar(p4,()=>typeof DEV!=='undefined'&&DEV&&S);
   ok(await p4.evaluate(()=>DEV&&S.max===NIVEAUS.length),'master: nieuw tabblad (andere app op hetzelfde adres) meteen open');
-  await p4.evaluate(()=>{ window.confirm=()=>true; devUit() }); await p4.waitForTimeout(500);
+  await p4.evaluate(()=>{ window.confirm=()=>true; devUit() }).catch(()=>{}); await klaar(p4,()=>typeof DEV!=='undefined'&&!DEV&&gsMaster());
   ok(await p4.evaluate(()=>!DEV&&gsMaster()),'master: ontwikkelaarsmodus verlaten blijft uit, master blijft bewaard');
+  // alleen de vlaggen zetten (zonder sleutel) opent niets; de oude leesbare 'gs-master' wordt gewist
+  { const c5=await b.newContext({serviceWorkers:'block'}); const p5=await c5.newPage(); await p5.goto(URL); await p5.evaluate(()=>{ localStorage.setItem('opn-master-sleutel','aan'); sessionStorage.setItem('opn-master-ok','1'); localStorage.setItem('gs-master','oude-code') }); await p5.reload().catch(()=>{});
+    ok(await klaar(p5,()=>typeof DEV!=='undefined'&&!gsMaster()&&!localStorage.getItem('opn-master-sleutel')&&!localStorage.getItem('gs-master')),'master: vlaggen zonder sleutel gaan meteen op slot, en de oude leesbare code is weg'); await c5.close(); }
+  { // P09 herkeuring: de ontwikkelaarsvlag of vervalste master-vlaggen openen zonder code niets, ook niet na herladen
+    const c6=await b.newContext({serviceWorkers:'block'}); await c6.route(/supabase|script\.google|unsplash/, r=>r.abort()); const p6=await c6.newPage(); await p6.goto(URL);
+    await p6.evaluate(()=>{ localStorage.setItem(DEV_VLAG,'1') }); await p6.reload().catch(()=>{}); await p6.waitForTimeout(1500);
+    const a=await p6.evaluate(()=>typeof DEV!=='undefined'&&DEV);
+    await p6.evaluate(()=>{ localStorage.setItem(DEV_VLAG,'1'); localStorage.setItem('opn-master-sleutel','aan'); sessionStorage.setItem('opn-master-ok','1') }); await p6.reload().catch(()=>{});
+    const dicht=await klaar(p6,()=>typeof DEV!=='undefined'&&!gsMaster()&&!localStorage.getItem('opn-master-sleutel')); await p6.reload().catch(()=>{}); await p6.waitForTimeout(1500);
+    const b2=await p6.evaluate(()=>typeof DEV!=='undefined'&&DEV);
+    ok(!a&&dicht&&!b2,'master: de ontwikkelaarsvlag of vervalste vlaggen zonder code geven geen ontwikkelaarsmodus'); await c6.close(); }
   await c3.close(); delete props.MASTER_CODE;
   // tijdlijn die volloopt: tien tijdvakken, vijftig canonvensters; een beheerst venster kleurt vol
   await p.evaluate(()=>{ go('home') }); await p.waitForTimeout(300);
