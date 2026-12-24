@@ -8,6 +8,8 @@ const KEY='gesniveau-v1';
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
 (async()=>{
   const b=await chromium.launch(); const c=await b.newContext({viewport:{width:900,height:900}});
+  // vaste seed (keuring 16): elke run trekt dezelfde vragen, dus geen wisselvallige uitslag in de CI
+  await c.addInitScript(seed=>{ let t=seed>>>0; Math.random=function(){ t=(t+0x6D2B79F5)>>>0; let r=Math.imul(t^(t>>>15),1|t); r^=r+Math.imul(r^(r>>>7),61|r); return ((r^(r>>>14))>>>0)/4294967296 } },+(process.env.SEED||2412));
   await c.addInitScript(k=>{ window.TON_ENDPOINT=''; localStorage.setItem(k,JSON.stringify({id:'T1',code:'X',naam:'Test',klas:'groep 5',niv:3,max:3,ver:2,ld:{},dom:{},fb:{},toetsen:[],diplomas:{},badges:[],dag:{},week:{},tijd:0,upd:Date.now()})) },KEY);
   await c.route(/unsplash|script\.google/,r=>r.abort());
   const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
