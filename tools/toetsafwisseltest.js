@@ -20,16 +20,16 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await c.route(/unsplash|script\.google/,r=>r.abort());
   const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(1500);
-  const r=await p.evaluate(([UITZ])=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit={toets:0,verlengd:0,instap:0,fout:[],doorFout:0,doorVb:[],startFout:0,startVb:[],startPer:{},doorPer:{},jongPer:{},tw:0,twVb:[],k1:null};
+  const r=await p.evaluate(([UITZ])=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit={toets:0,verlengd:0,instap:0,fout:[],doorFout:0,doorVb:[],startFout:0,startVb:[],startPer:{},doorPer:{},toetsPer:{},doorN:{},jongPer:{},tw:0,twVb:[],k1:null};
     const M=l=>l.map(x=>x.vorm==='mc'?'M':'x').join('');
-    for(let k=0;k<12;k++) for(const n of [...new Set(LDS.map(l=>l.niv))]){ startToets(n); uit.toets++;
+    for(let k=0;k<12;k++) for(const n of [...new Set(LDS.map(l=>l.niv))]){ startToets(n); uit.toets++; uit.toetsPer[n]=(uit.toetsPer[n]||0)+1;
       { const tk=SES.items.filter(x=>x.vorm==='tik'&&x.tik).map(x=>tweelingSleutels(x).filter(k=>k.startsWith('tik|')).join(' ')).filter(Boolean); uit.tikDubbel=(uit.tikDubbel||0)+(tk.length-new Set(tk).size); }
       { const kanTik=LDS.some(l=>l.niv===n&&typeof invoerStap==='function'&&invoerStap(l)==='tik'&&nietMcVormen(l).some(v=>v==='tik'||v==='koppel'));
         if(kanTik){ uit.jongToets=(uit.jongToets||0)+1; const t=SES.items.filter(x=>x.vorm==='tik'||x.vorm==='koppel').length; uit.jongTik=(uit.jongTik||0)+t; uit.jongPer[n]=(uit.jongPer[n]||0)+t } }
       { const s0=M(SES.items); if(/MMM/.test(s0)){ uit.startPer[n]=(uit.startPer[n]||0)+1; if(n!==UITZ){ uit.startFout=(uit.startFout||0)+1; if(uit.startVb.length<2) uit.startVb.push('niveau '+n+': '+s0) } } }
       if(k%2===0){ // doortoetsen: elk domein 2 van de 3 goed, dan komen er extra vragen achter de al getoonde
         SES.antw=SES.items.map((it,i)=>({it,res:{goed:(SES.items.slice(0,i).filter(y=>y.dom===it.dom).length)%3!==0}})); SES.res=SES.antw.map(a=>a.res); SES.i=SES.items.length; SES.verlengd=null;
-        if(toetsVerlengen()){ uit.verlengd++; const s=M(SES.items); if(/MMM/.test(s)){ uit.doorPer[n]=(uit.doorPer[n]||0)+1; if(n!==UITZ){ uit.doorFout++; if(uit.doorVb.length<2) uit.doorVb.push('niveau '+n+': '+s) } } } }
+        if(toetsVerlengen()){ uit.verlengd++; uit.doorN[n]=(uit.doorN[n]||0)+1; const s=M(SES.items); if(/MMM/.test(s)){ uit.doorPer[n]=(uit.doorPer[n]||0)+1; if(n!==UITZ){ uit.doorFout++; if(uit.doorVb.length<2) uit.doorVb.push('niveau '+n+': '+s) } } } }
       { // geen tweelingen in de hele toets, ook niet in de extra vragen na doortoetsen (keuring 16 T1-3)
         const tel=new Map(); SES.items.forEach((it,i)=>tweelingSleutels(it).forEach(k=>{ if(!tel.has(k)) tel.set(k,new Set()); tel.get(k).add(i) }));
         const dub=[...tel].filter(([k,v])=>v.size>1); if(dub.length){ uit.tw++; if(uit.twVb.length<2) uit.twVb.push('niveau '+n+': '+dub[0][0].slice(0,70)) } } }
@@ -48,6 +48,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // jonge leerlingen (invoer met tikken): heeft het niveau tik- of koppelvragen, dan komen die ook in de niveautoets (24-12)
   // per niveau: in 12 toetsen samen minstens 12 tik- of koppelvragen (gemiddeld één per toets)
   for(const [n,t] of Object.entries(r.jongPer)) ok(t>=12,'niveautoets jong niveau '+n+': tik- en koppelvragen komen erin ('+t+' in 12 toetsen)');
+  // ook per niveau (keuring 16 B2): een niveau mag de fouten niet bij elkaar houden terwijl de andere niveaus het totaal laag houden
+  for(const n of Object.keys(r.toetsPer)){ if(+n===UITZ) continue;
+    const sp=r.startPer[n]||0, dp=r.doorPer[n]||0;
+    ok(sp<=Math.max(1,Math.floor(r.toetsPer[n]/PER_TOETS)),'niveau '+n+': niveautoets met drie keer meerkeuze ('+sp+' van '+r.toetsPer[n]+')');
+    if(r.doorN[n]) ok(dp<=Math.max(1,Math.floor(r.doorN[n]/PER_DOOR)),'niveau '+n+': doortoetsen met drie keer meerkeuze ('+dp+' van '+r.doorN[n]+')'); }
   ok(r.k1&&r.k1[0]&&r.k1[1],'tik-sleutel op de woorden: andere zin = andere vraag, geschudde woorden = zelfde vraag');
   ok(!r.tw,'geen tweelingen in de toets, ook niet na doortoetsen ('+r.tw+' toetsen) '+r.twVb.join(' | '));
   if(UITZ!=null){ const sp=r.startPer[UITZ]||0, dp=r.doorPer[UITZ]||0;

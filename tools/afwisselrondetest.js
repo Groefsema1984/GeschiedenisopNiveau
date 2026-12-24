@@ -8,6 +8,7 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
   if (srv) await new Promise(r => setTimeout(r, 1200));
   const b = await chromium.launch(); const p = await b.newPage(); const errs = []; p.on('pageerror', x => errs.push(x.message));
   await p.route(/supabase|googleapis|texttospeech|unsplash|script\.google/, r => r.abort());
+  await p.addInitScript(seed=>{ let t=seed>>>0; Math.random=function(){ t=(t+0x6D2B79F5)>>>0; let r=Math.imul(t^(t>>>15),1|t); r^=r+Math.imul(r^(r>>>7),61|r); return ((r^(r>>>14))>>>0)/4294967296 } },+(process.env.SEED||2412));   // vaste seed (keuring 16 R1): elke run dezelfde ronde, SEED=n voor een andere
   await p.goto(`http://127.0.0.1:${poort}/index.html`); await p.waitForTimeout(1500);
   await p.evaluate(() => { if (!S) { try { laad() } catch (e) { } } if (!S) S = Object.assign(nieuweStaat(), { id: 'T1', code: 'X', naam: 'Test', klas: 'groep 7', niv: 1, max: 1 }); if (!S.klas) S.klas = 'groep 7'; });
   // echte oefenronde (24-12): elke getoonde vraag telt, ook spiegel-, herhaal-, onderhoud- en succesvragen
