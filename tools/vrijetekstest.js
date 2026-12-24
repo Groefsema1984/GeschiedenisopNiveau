@@ -22,7 +22,7 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
     const v3 = gegevenVeilig({ vorm: 'v3' }, { gegeven: 'Eigen aanpak: bijna · ' + GEHEIM });
     const gevallen = {
       getal: gegevenVeilig({ vorm: 'open' }, { gegeven: '12,5' }), telefoon: gegevenVeilig({ vorm: 'open' }, { gegeven: '0612345678' }),
-      woord: gegevenVeilig({ vorm: 'open' }, { gegeven: 'hont' }), zin: gegevenVeilig({ vorm: 'open' }, { gegeven: GEHEIM }),
+      woord: gegevenVeilig({ vorm: 'open' }, { gegeven: 'hont', juist: 'hond' }), naam: gegevenVeilig({ vorm: 'open' }, { gegeven: 'Lauren', juist: 'hond' }), zin: gegevenVeilig({ vorm: 'open' }, { gegeven: GEHEIM }),
       keuze: gegevenVeilig({ vorm: 'mc', opties: [{ t: 'De <b>Rijn</b>' }, { t: 'De Maas' }] }, { gegeven: 'De Rijn' }),
       mail: gegevenVeilig({ vorm: 'open' }, { gegeven: 'a@b.nl' }) };
     const alles = JSON.stringify(outbox()) + JSON.stringify(S.fb);
@@ -34,7 +34,7 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
   ok(r.v3 === 'Eigen aanpak: bijna', 'v3: alleen het eigen oordeel gaat mee (' + r.v3 + ')');
   const g = r.gevallen;
   ok(g.getal === '12,5' && g.woord === 'hont' && g.keuze === 'De Rijn', 'getal, één woord en een eigen keuze blijven bewaard ' + JSON.stringify(g));
-  ok(/^\[eigen antwoord/.test(g.telefoon) && /^\[eigen antwoord/.test(g.zin) && /^\[eigen antwoord/.test(g.mail), 'telefoonnummer, zin en mailadres niet');
+  ok(/^\[eigen antwoord/.test(g.telefoon) && /^\[eigen antwoord/.test(g.zin) && /^\[eigen antwoord/.test(g.mail) && /^\[eigen antwoord/.test(g.naam), 'telefoonnummer, zin, mailadres en een los ander woord (naam) niet');
   ok(!errs.length, 'geen JavaScript-fouten ' + errs.slice(0, 3).join(' | '));
   await b.close(); if (srv) srv.kill();
   console.log(fouten ? '\n' + fouten + ' vrijetekstest(s) mislukt' : '\nGetypte tekst blijft op het apparaat'); process.exit(fouten ? 1 : 0);

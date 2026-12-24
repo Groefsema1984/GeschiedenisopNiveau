@@ -37,13 +37,16 @@ function aandachtspunten(n,d,max=3){
 // gaat daarom alleen: een keuze uit onze eigen lijst, een getal (hooguit 6 cijfers), een bekende denkfout of één woord.
 // Anders alleen hoe lang het antwoord was. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
 const GEGEVEN_MAX = 40;
+function woordAfstand(a,b){ if(Math.abs(a.length-b.length)>3) return 99; let v=Array.from({length:b.length+1},(_,j)=>j);
+  for(let i=1;i<=a.length;i++){ let p=v[0]; v[0]=i; for(let j=1;j<=b.length;j++){ const t=v[j]; v[j]=Math.min(v[j]+1,v[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t } } return v[b.length] }
 function gegevenVeilig(it,res){ const g=String(res&&res.gegeven!=null?res.gegeven:'').replace(/\s+/g,' ').trim(); if(!g) return '';
   if(it&&it.vorm==='v3') return g.split(' · ')[0].slice(0,GEGEVEN_MAX);   // alleen het eigen oordeel (goed, bijna, nog niet), niet de getypte aanpak
   const kaalT=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
   if(it&&Array.isArray(it.opties)&&it.opties.some(o=>kaalT(o.t)===kaalT(g))) return g.slice(0,GEGEVEN_MAX);   // een keuze uit onze eigen lijst
   if(/^[-+]?[\d\s.,:\/%€()=x×·-]+$/.test(g)&&(g.match(/\d/g)||[]).length<=6) return g.slice(0,GEGEVEN_MAX);   // een getal of som
   if(res&&res.mis) return g.slice(0,GEGEVEN_MAX);   // een bekende denkfout
-  if(/^[\p{L}'’-]{1,20}$/u.test(g)) return g;   // één woord (spelling)
+  const juist=String((res&&res.juist!=null&&res.juist!=='')?res.juist:(it&&it.antw!=null&&typeof it.antw!=='object'?it.antw:'')).trim().toLowerCase();
+  if(/^[\p{L}'’-]{1,20}$/u.test(g)&&juist&&woordAfstand(g.toLowerCase(),juist)<=Math.min(3,Math.max(1,Math.floor(juist.length/2)))) return g;   // één woord dat op het goede antwoord lijkt (spelfout), geen los ander woord zoals een naam
   return '[eigen antwoord, '+g.length+' tekens]' }
 // res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
 function verwerk(it,res){
