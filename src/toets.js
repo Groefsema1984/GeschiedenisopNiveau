@@ -7,7 +7,7 @@ const VAST = it => { const l=LD[it.ld]; if(!l.antw) return 'mc'; return !l.optie
 // Elke vorm heeft zijn eigen vraagzin (24-12, melding thread 10): bij tik staat de echte vraag in it.tik, bij koppel en volgorde
 // in kvraag en vvraag; it.vraag is daar de meerkeuzevraag van het leerdoel. De vorm hoort bij de sleutel, zodat een tikvraag
 // niet met een meerkeuzevraag botst die er niets mee te maken heeft.
-const vormVraag = it => it.vorm==='tik'?(it.tik?[it.tik.vraag,[].concat(it.tik.goed||[]).map(String).sort().join(' ')].join(' '):''):it.vorm==='koppel'?it.kvraag:it.vorm==='volgorde'?it.vvraag:it.vraag;
+const vormVraag = it => it.vorm==='tik'?(it.tik?(w=>[it.tik.vraag,w.slice().sort().join(' '),[].concat(it.tik.goed||[]).map(i=>w[i]==null?String(i):w[i]).sort().join(' ')].join('|'))((it.tik.woorden||[]).map(String)):''):it.vorm==='koppel'?it.kvraag:it.vorm==='volgorde'?it.vvraag:it.vraag;
 const itemSleutel = it => [['tik','koppel','volgorde'].includes(it.vorm)?it.vorm:'',vormVraag(it),it.tekst,it.sab&&it.sab.intro,it.vo&&it.vo.vraag,it.antw,(it.opties||[]).map(o=>o.t).sort().join('|')].map(x=>String(x||'').replace(/<[^>]+>/g,' ')).join(' ').toLowerCase().replace(/[^a-zà-ÿ0-9]+/g,' ').trim();
 // tweelingvragen (12-12): ook dezelfde vraag in een andere vorm of met andere keuzes telt als dubbel (tweelingSleutel in adaptief.js)
 const sleutelsVan = it => [itemSleutel(it)].concat(tweelingSleutels(it)).filter(Boolean);
@@ -18,6 +18,8 @@ function uniekItem(maak,gezien,reserve){ const nieuw=x=>!sleutelsVan(x).some(k=>
   if(!nieuw(it)&&reserve) zoek: for(const m of reserve) for(let i=0;i<5;i++){ const x=m(); if(nieuw(x)){ it=x; break zoek } }
   sleutelsVan(it).forEach(k=>gezien.add(k)); return it }
 
+// Zoals uniekItem, maar geeft null als er geen nieuwe vraag meer is (dan liever een extra vraag minder dan een tweeling; keuring 16 G1).
+function uniekOfNiets(maak,gezien,reserve){ const voor=new Set(gezien); const it=uniekItem(maak,gezien,reserve); return sleutelsVan(it).some(k=>voor.has(k))?null:it }
 // Vaste regel (norm A6): nooit drie meerkeuzevragen achter elkaar, ook niet in de niveautoets en bij doortoetsen (24-12).
 // De derde wordt een andere vorm (zelfde leerdoel, anders een ander leerdoel van hetzelfde domein en niveau), anders wisselen
 // vragen van plek; nooit een ander domein of niveau. vanaf = de eerste vraag die nog niet getoond is.
@@ -150,8 +152,8 @@ SCHERMEN.toetsIntro=function(p){
    <div class="voet"><button class="knop groot" onclick="startToets(${n})">Start de toets</button></div></div></div>`;
 };
 // Jonge leerlingen (invoer met tikken) krijgen bij trede 3 standaard meerkeuze. Heeft het leerdoel ook tikken of koppelen,
-// dan komt in de niveautoets ongeveer 4 op 10 keer die vorm, zodat ook niveau 1 en 2 afwisselen (24-12, melding Burgerschap).
-function jongVorm(it,ld){ if(!it||it.vorm!=='mc'||typeof invoerStap!=='function'||invoerStap(ld)!=='tik'||Math.random()>=0.4) return it;
+// dan komt in de niveautoets ongeveer 4 op 10 keer die vorm (bij de extra vragen na doortoetsen 7 op 10), zodat ook de lage niveaus afwisselen (24-12, melding Burgerschap).
+function jongVorm(it,ld,kans=0.4){ if(!it||it.vorm!=='mc'||typeof invoerStap!=='function'||invoerStap(ld)!=='tik'||Math.random()>=kans) return it;
   const vs=(typeof nietMcVormen==='function'?nietMcVormen(ld):[]).filter(v=>v==='tik'||v==='koppel');
   for(const vorm of shuffle(vs)){ try{ const n=maakItem(ld.id,{trede:3,vorm,bron:it.bron}); if(n&&n.vorm===vorm) return n }catch(e){} } return it }
 function startToets(n){
@@ -180,7 +182,7 @@ function toetsVerlengen(){
   const twijfel=doms.filter(d=>toetsDomeinUitslag(d).twijfel); SES.verlengd=twijfel; if(!twijfel.length) return false;
   const extra=[]; twijfel.forEach(d=>{ const gehad=SES.antw.filter(a=>a.it.dom===d).map(a=>a.it.ld); const lds=shuffle(toetsLds(SES.niv,d)).sort((a,b)=>gehad.filter(x=>x===a.id).length-gehad.filter(x=>x===b.id).length);
     const gezien=SES.gezien||new Set(SES.items.flatMap(sleutelsVan));
-    for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; extra.push(uniekItem(()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien)) } });
+    const maak=ld=>()=>{ let it=maakItem(ld.id,{trede:3,bron:'toets'}); if(!['open','mc','sab','tabel'].includes(it.vorm)) it=maakItem(ld.id,{trede:3,vorm:VAST(it),bron:'toets'}); it=jongVorm(it,ld,0.7); return it }; for(let i=0;i<TOETS_EXTRA;i++){ const ld=lds[i%lds.length]; { const x=uniekOfNiets(maak(ld),gezien,shuffle(lds.filter(x=>x!==ld)).map(maak)); if(x) extra.push(x) } } });
   SES.items=geenDrieMc(SES.items.concat(shuffle(extra)),'toets',SES.i,SES.gezien||null); SES.n=SES.items.length;
   melding(`Bijna! In ${twijfel.map(d=>DOM[d].naam).join(' en ')} zit je net onder de grens. Je krijgt nog ${extra.length} vragen om het zeker te weten.`,6000);
   return true;
