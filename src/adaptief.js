@@ -32,34 +32,72 @@ function aandachtspunten(n,d,max=3){
 }
 
 // ---------- verwerken van een antwoord ----------
-// ---------- Getypte tekst naar de server (24-12, privacy; keuring 16 GV-01 t/m GV-09) ----------
-// Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding, toets en de foutenbank in de staat)
-// gaat daarom alleen: een keuze uit onze eigen lijst, een kaal getal (hooguit 6 cijfers, eventueel met een eenheid uit de lijst
-// van de vraag) of tekst die bijna gelijk is aan het goede antwoord (een spelfout). Bij de saboteur blijft "zin N: " staan en
-// volgt het getypte deel dezelfde regel. Al het andere wordt "[eigen antwoord, N tekens]". Een bekende denkfout (res.mis) geeft
-// geen vrijbrief meer. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
-// De server (regels.js, gegevenVeiligServer) en de database (prive.gegeven_veilig) houden dezelfde regel aan.
+// ---------- Getypte tekst naar de server (24-12, privacy; keuring 16 GV2, ronde 3) ----------
+// Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding, toets en de foutenbank in de
+// staat) gaat daarom alleen een waarde die op één strikte witte lijst staat. Er wordt alleen naar de waarde zelf gekeken,
+// niet naar de vorm van de vraag:
+//   een getal of som met hooguit 6 cijfers, eventueel met een gewone eenheid (geen datum); precies één woord van hooguit
+//   20 letters zonder cijfers of spaties; "zin N" (saboteur) met daarachter zo'n waarde; één letter A-F (keuze); een rijtje
+//   korte tekens (koppel, volgorde: "A-2, B-1", "1 → 3 → 2"); ja, nee, waar, niet waar, goed, fout; het eigen oordeel bij
+//   v3 ("Eigen aanpak: goed|bijna|nog niet").
+// Al het andere wordt "[eigen antwoord, N tekens]". Een zin gaat er dus nooit door. De server (regels.js) en de database
+// (prive.gegeven_schoon) doen precies hetzelfde. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
 const GEGEVEN_MAX = 40;
-function woordAfstand(a,b){ if(Math.abs(a.length-b.length)>3) return 99; let v=Array.from({length:b.length+1},(_,j)=>j);
-  for(let i=1;i<=a.length;i++){ let p=v[0]; v[0]=i; for(let j=1;j<=b.length;j++){ const t=v[j]; v[j]=Math.min(v[j]+1,v[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t } } return v[b.length] }
-function gegevenVeilig(it,res){ const g=String(res&&res.gegeven!=null?res.gegeven:'').replace(/\s+/g,' ').trim(); if(!g) return '';
-  if(/^\[eigen antwoord(, \d+ tekens)?\]$/.test(g)) return g;   // al eerder schoongemaakt
-  const anders=t=>'[eigen antwoord, '+t.length+' tekens]';
-  if(it&&it.vorm==='v3'){ const o=g.split(' · ')[0]; return /^Eigen aanpak: (goed|bijna|nog niet)$/.test(o)?o:anders(g) }   // alleen het eigen oordeel, niet de getypte aanpak
-  const kaalT=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
-  if(it&&Array.isArray(it.opties)&&it.opties.some(o=>kaalT(o.t)===kaalT(g))) return g.slice(0,GEGEVEN_MAX);   // een keuze uit onze eigen lijst
-  let pre='', t=g; const zm=/^(zin \d{1,2}: ?)(.*)$/.exec(g); if(zm){ pre=zm[1]; t=zm[2].trim() }   // saboteur: "zin N: " is van ons
-  let eenh=''; if(it&&Array.isArray(it.eenheden)){ const u=it.eenheden.map(String).find(u=>u&&t.endsWith(' '+u)); if(u){ eenh=' '+u; t=t.slice(0,-eenh.length).trim() } }
-  if(t&&/^[-+]?[\d\s.,:\/%€()=x×·-]+$/.test(t)&&(t.match(/\d/g)||[]).length<=6) return (pre+t+eenh).slice(0,GEGEVEN_MAX);   // een kaal getal of som
-  const juist=kaalT((res&&res.juist!=null&&res.juist!=='')?res.juist:(it&&it.antw!=null&&typeof it.antw!=='object'?it.antw:''));
-  if(t&&t.length<=60&&juist&&woordAfstand(t.toLowerCase(),juist)<=Math.min(3,Math.max(1,Math.floor(juist.length/2)))) return (pre+t).slice(0,GEGEVEN_MAX);   // bijna het goede antwoord: een spelfout
-  return pre+anders(t) }
-// Oude foutenbank en wachtrij op dit apparaat: één keer opnieuw door dezelfde regel (zonder de vraag erbij: alleen getal of spelfout).
-function gegevenOpschonen(st){ if(!st||typeof st!=='object') return st;
-  const schoon=o=>{ if(o&&typeof o==='object'&&o.gegeven!=null&&o.gegeven!=='') o.gegeven=gegevenVeilig({vorm:o.vorm},{gegeven:o.gegeven,juist:o.juist}) };
-  if(st.fb&&typeof st.fb==='object') for(const k of Object.keys(st.fb)) schoon(st.fb[k]);
-  try{ if(typeof outbox==='function'){ const l=outbox(); if(Array.isArray(l)&&l.some(e=>e&&e.gegeven)){ l.forEach(schoon); zetOutbox(l) } } }catch(e){}
-  st.gv=1; return st }
+const GEGEVEN_EENHEDEN = ['millimeter', 'centimeter', 'kilometer', 'milliliter', 'kilogram', 'seconden', 'procent', 'minuten', 'seconde', 'graden', 'meter', 'liter', 'gram', 'kilo', 'euro', 'cent', 'minuut', 'dagen', 'weken', 'jaar', 'keer', 'stuks', 'g/cm³', 'km/u', 'km/h', 'm/s', 'mm²', 'cm²', 'dm²', 'km²', 'mm³', 'cm³', 'dm³', 'kWh', 'ton', 'sec', 'min', 'uur', 'dag', '°C', 'm²', 'm³', 'mm', 'cm', 'dm', 'km', 'ha', 'ml', 'cl', 'dl', 'mg', 'kg', 'kW', 'kN', 'Pa', 'Hz', 'dB', 'm', 'l', 'g', 's', 'u', 'h', 'N', 'W', 'V', 'J', '€', '%'];
+const GEGEVEN_LETTER = "A-Za-zÀ-ÖØ-öø-ÿĀ-ž";
+const GEGEVEN_WOORD = new RegExp('^[' + GEGEVEN_LETTER + "][" + GEGEVEN_LETTER + "'’-]{0,19}$");
+function gegevenLengte(t) { return [...String(t)].length; }
+function gegevenPlek(t) { return '[eigen antwoord, ' + gegevenLengte(t) + ' tekens]'; }
+// De bewaarde vorm van een waarde op de witte lijst, of null als de waarde er niet op staat.
+function gegevenOpLijst(t) {
+  if (/\d{1,2}\s*[-/.]\s*\d{1,2}\s*[-/.]\s*\d{2,4}/.test(t)) return null;   // een datum (1-1-2015, 3.3.15) nooit
+  if (/^[A-Fa-f]$/.test(t)) return t.toUpperCase();
+  if (/^(ja|nee|waar|niet waar|goed|fout)$/i.test(t)) return t.toLowerCase();
+  const v3 = /^Eigen aanpak: (goed|bijna|nog niet)( · .*)?$/.exec(t); if (v3) return 'Eigen aanpak: ' + v3[1];
+  let k = t, e = '';
+  for (const u of GEGEVEN_EENHEDEN) {
+    if (k.endsWith(' ' + u)) { e = ' ' + u; k = k.slice(0, -e.length); break; }
+    if (k.length > u.length && k.endsWith(u) && /\d$/.test(k.slice(0, -u.length))) { e = u; k = k.slice(0, -u.length); break; }
+  }
+  k = k.trim(); const cijfers = (k.match(/\d/g) || []).length;
+  if (k && /^[-+]?[\d\s.,:/%€()=x×·-]+$/.test(k) && cijfers >= 1 && cijfers <= 6) return (k + e).slice(0, GEGEVEN_MAX);
+  if (/^([A-Ha-h]|\d{1,2})(\s*[,;→>–-]\s*([A-Ha-h]|\d{1,2}))+$/.test(t)) return t.slice(0, GEGEVEN_MAX);
+  if (GEGEVEN_WOORD.test(t)) return t;
+  return null;
+}
+function gegevenSchoon(v) {
+  if (v == null || typeof v === 'number' || typeof v === 'boolean') return v;
+  if (Array.isArray(v)) return v.every(x => typeof x === 'number' || (typeof x === 'string' && /^([A-Ha-h]|\d{1,2})$/.test(x))) ? v : gegevenPlek(v.map(x => typeof x === 'string' ? x : JSON.stringify(x)).join(', '));
+  if (typeof v === 'object') return '[eigen antwoord]';
+  const g = String(v).replace(/\s+/g, ' ').trim(); if (!g) return '';
+  if (/^(zin \d{1,2}: )?(\[eigen antwoord(, \d+ tekens)?\]|\[weggelaten\])$/.test(g) || g === '(niet gemaakt)') return g;   // al schoon
+  const z = /^zin (\d{1,2}):? ?(.*)$/.exec(g);
+  if (z) { const r = z[2].trim(); if (!r) return 'zin ' + z[1]; const w = gegevenOpLijst(r); return 'zin ' + z[1] + ': ' + (w === null ? gegevenPlek(r) : w); }
+  const w = gegevenOpLijst(g); return w === null ? gegevenPlek(g) : w;
+}
+// In de app: een keuze uit onze eigen lijst gaat als letter (A-F) mee, bij v3 alleen het eigen oordeel. De rest via gegevenSchoon.
+function gegevenVeilig(it, res) {
+  const g = String(res && res.gegeven != null ? res.gegeven : '').replace(/\s+/g, ' ').trim(); if (!g) return '';
+  if (it && it.vorm === 'v3') { const o = g.split(' · ')[0]; return /^Eigen aanpak: (goed|bijna|nog niet)$/.test(o) ? o : gegevenPlek(g); }
+  const kaalT = t => String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+  if (it && Array.isArray(it.opties)) { const i = it.opties.findIndex(o => kaalT(o && o.t) === kaalT(g)); if (i >= 0) return i < 6 ? 'ABCDEF'[i] : gegevenPlek(g); }
+  return gegevenSchoon(g);
+}
+// Zo staat een bewaard antwoord op het scherm (foutenbank, docentenscherm): een keuze heet "keuze B".
+function gegevenTekst(v) { return /^[A-F]$/.test(String(v || '')) ? 'keuze ' + v : (v == null ? '' : String(v)); }
+// Alles wat 'gegeven' heet, in de staat en in de wachtrij naar de server, opnieuw door de witte lijst (ook genest).
+function gegevenDiep(o, d) {
+  if (!o || typeof o !== 'object' || d > 12) return;
+  if (Array.isArray(o)) { o.forEach(x => gegevenDiep(x, d + 1)); return; }
+  for (const k of Object.keys(o)) { if (k === 'gegeven') o[k] = gegevenSchoon(o[k]); else if (o[k] && typeof o[k] === 'object') gegevenDiep(o[k], d + 1); }
+}
+// Bij het laden (één keer per regelversie) en na elke sync met de server.
+function gegevenOpschonen(st) {
+  if (!st || typeof st !== 'object') return st;
+  gegevenDiep(st, 0);
+  try { if (typeof outbox === 'function') { const l = outbox(); if (Array.isArray(l) && JSON.stringify(l).indexOf('"gegeven"') >= 0) { gegevenDiep(l, 0); zetOutbox(l); } } } catch (e) {}
+  st.gv = 2; return st;
+}
 // res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
 function verwerk(it,res){
   const ld=LD[it.ld]; const x=Object.assign({},ldS(it.ld)); const nu=Date.now();

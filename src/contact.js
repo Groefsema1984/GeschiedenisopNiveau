@@ -17,7 +17,7 @@ SCHERMEN.contact = function(){
     <form id="contactForm" onsubmit="contactVerstuur(event)" novalidate>
      <label class="label" for="cRol">Ik ben</label>
      <select id="cRol">${opt('','Kies…')}${opt('ouder','Ouder of verzorger')}${opt('leerkracht','Leerkracht of docent')}${opt('schoolleiding','Schoolleiding of bestuur')}${opt('leerling','Leerling')}${opt('anders','Iets anders')}</select>
-     <label class="label" for="cNaam">Naam</label><input type="text" id="cNaam" autocomplete="name" maxlength="60" value="">
+     <label class="label" for="cNaam">Naam <span class="zacht">(niet nodig)</span></label><input type="text" id="cNaam" autocomplete="off" maxlength="60" value="">
      <label class="label" for="cMail">E-mailadres <span class="zacht">(om u te antwoorden)</span></label><input type="email" id="cMail" autocomplete="email" maxlength="120" inputmode="email">
      <label class="label" for="cOnderwerp">Onderwerp</label><input type="text" id="cOnderwerp" maxlength="120">
      <label class="label" for="cBericht">Bericht</label><textarea id="cBericht" rows="6" maxlength="3000"></textarea>
@@ -30,14 +30,13 @@ SCHERMEN.contact = function(){
 };
 
 function contactMailto(v){
-  const tekst = `${v.bericht}\n\n${v.naam}${v.rol?' ('+v.rol+')':''}`;
+  const tekst = `${v.bericht}\n\n${v.naam?v.naam+(v.rol?' ('+v.rol+')':''):(v.rol||'')}`;
   return `mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(v.onderwerp||'Vraag over Geschiedenis op Niveau')}&body=${encodeURIComponent(tekst)}`;
 }
 async function contactVerstuur(e){
   if(e) e.preventDefault();
   const v = { rol:$('#cRol').value, naam:$('#cNaam').value.trim(), email:$('#cMail').value.trim(), onderwerp:$('#cOnderwerp').value.trim(), bericht:$('#cBericht').value.trim() };
   if(!v.rol){ melding('Kies wie u bent.'); return }
-  if(v.naam.length<2){ melding('Vul uw naam in.'); return }
   if(!/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v.email)){ melding('Vul een geldig e-mailadres in, dan kunnen we u antwoorden.'); return }
   if(v.bericht.length<5){ melding('Vul uw bericht in.'); return }
   const knop=$('#cKnop'); knop.disabled=true; knop.textContent='Bezig met versturen…';
