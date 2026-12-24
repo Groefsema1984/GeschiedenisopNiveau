@@ -123,11 +123,11 @@ function maakItem(ldId,opt={}){
   if(ld.antw) it.antw = ld.antw(v);
   it.eenheid = '';
   if(vorm==='mc'){
-    if(ld.opties) it.opties=it.r.shuffle(ld.opties(v).map(o=>({t:o[0],goed:!!o[1],fb:o[2]||'',tag:o[3]||''})));
+    if(ld.opties) it.opties=it.r.shuffle(ld.opties(v).map((o,n)=>({n,t:o[0],goed:!!o[1],fb:o[2]||'',tag:o[3]||''})));
     else { // meerkeuze uit het goede antwoord en de bekende fouten
       const f=(ld.fouten?ld.fouten(v):[]).filter(x=>!tekstGelijk(x[0],it.antw,ld));
       const uniek=[]; f.forEach(x=>{ if(!uniek.some(u=>normTekst(u[0],ld)===normTekst(x[0],ld))) uniek.push(x) });
-      it.opties=it.r.shuffle([{t:esc(it.antw),goed:true}].concat(uniek.slice(0,3).map(x=>({t:esc(x[0]),goed:false,fb:x[1]||'',tag:x[2]||''}))));
+      it.opties=it.r.shuffle([{n:0,t:esc(it.antw),goed:true}].concat(uniek.slice(0,3).map((x,j)=>({n:j+1,t:esc(x[0]),goed:false,fb:x[1]||'',tag:x[2]||''}))));
     }
     if(ld.optiesOpVolgorde&&it.opties) it.opties.sort((a,b)=>a.t.localeCompare(b.t,'nl',{numeric:true}));   // kaartvragen: Plek 1, 2, 3, 4 in volgorde
   }
