@@ -45,7 +45,7 @@ function regioLaadEigen(){
   [S.fb||{},S.ld||{}].forEach(o=>Object.keys(o).forEach(k=>{ if(!k.startsWith('G.')) return; const d=k.split('.')[1], r=REGIOS.find(x=>x.id.split('/')[1]===d); if(r) ids.add(r.id) }));
   ids.forEach(id=>regioLaad(id));
 }
-const REGIO_SCHERMEN = ['home','regio','regioVenster','werkblad','regioDocent','opstap','opstapVenster','tijdvak'];
+const REGIO_SCHERMEN = ['home','regio','regioVenster','regioKant','werkblad','regioDocent','opstap','opstapVenster','tijdvak'];
 const REGIO_NA_LADEN = ['home','planning'];
 let REGIO_FOUT = false;
 function regioKlaar(rid){
@@ -97,10 +97,34 @@ SCHERMEN.regio=function(p={}){
     <div class="kaart">${r.intro?`<p>${esc(r.intro)}</p>`:''}
      ${r.uitgewerkt.length?`<p class="klein zacht">${af} van ${r.uitgewerkt.length} vensters beheerst.</p><button class="knop vol" onclick="startOefen({modus:'regio',regio:'${r.id}'})">Oefen mijn regio</button>`:`<p>Voor deze regio maken we de lessen nog. Je kunt de vensters wel al lezen op ${regioLink(r,null,'canonvannederland.nl')}.</p>`}
      <p class="klein zacht" style="margin-top:12px">${school?'Je school heeft deze regio gekozen.':`<a href="#" onclick="go('regio',{kies:1});return false">Andere regio kiezen</a>`}</p></div>
+    ${r.uitgewerkt.length?kantenRijHtml(r):''}
     ${r.uitgewerkt.length?`<h2 class="sectie">Vensters met les en opdrachten (${r.uitgewerkt.length})</h2><div class="tlvensterlijst">${r.uitgewerkt.slice().sort((a,b)=>a.j-b.j).map(kaart).join('')}</div>`:''}
     ${overig.length?`<h2 class="sectie">Meer vensters uit deze canon</h2><div class="kaart"><ul class="regiolijst">${overig.map(v=>`<li><span class="zacht klein">${esc(v.periode)}</span> ${regioLink(r,v.nr,v.titel)}</li>`).join('')}</ul><p class="klein zacht">Deze vensters staan op ${esc(regioSite(r,overig[0].nr))}. Lessen en opdrachten volgen.</p></div>`:''}
   </div>${VOET()}`;
 };
+// ---------- je regio van vier kanten (M&M po 25C, vo 24C) ----------
+const kantVensters = (r,k) => r.uitgewerkt.filter(c=>regioKanten(c).includes(k)).sort((a,b)=>a.j-b.j);
+const kantenRijHtml = r => `<h2 class="sectie">Je regio van vier kanten</h2><div class="kantenrij">${KANTEN.map(k=>`<button class="kantknop" onclick="go('regioKant',{regio:'${r.id}',kant:'${k.id}'})"><span class="kantic" aria-hidden="true">${k.ic}</span><b>${esc(k.naam)}</b><small>${esc(k.vraag)}</small><small class="zacht">${kantVensters(r,k.id).length} vensters</small></button>`).join('')}</div>`;
+SCHERMEN.regioKant=function(p){
+  if(!regioKlaar(p.regio)) return `<div class="wrap smal">${regioLaadHtml()}</div>`;
+  const r=REGIO[p.regio], k=KANT(p.kant); if(!r||!k) return SCHERMEN.regio();
+  const lt=p.lt||leeftijdNu(), jong=['a','b'].includes(lt), vs=kantVensters(r,k.id);
+  const topo=k.id==='land'&&TOPO_OMGEVING_LIVE&&topoOmgevingUrl(r);
+  const venster=c=>`<div class="tlvenster"><span class="vnr">${c.nr}</span><div><b>${esc(c.titel)}</b><small>${esc(c.periode)}</small><p>${esc(Cap(c.kern))}</p></div><button class="knop zacht klein" onclick="go('regioVenster',{regio:'${r.id}',nr:${c.nr}})">Bekijk</button></div>`;
+  return `<section class="foto paginakop regiokop noprint" style="border-radius:0;min-height:200px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('regio')">← ${esc(r.naam)}</button>
+     <span class="eyebrow" style="display:block;margin-top:10px">Je regio van vier kanten</span><h1>${k.ic} ${esc(k.naam)}: ${esc(k.vraag)}</h1></div></section>
+   <div class="wrap smal">
+    <div class="kaart"><p>${esc(k.uitleg)}</p>${leeftijdKeuze(lt,`kantLeeftijd`)}
+     <h3 class="kaartkop">Kijk om je heen</h3><ol class="doelijst">${(jong?k.jong:k.oud).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+     <p class="klein zacht">Praat erover in de klas of thuis. Er is geen fout antwoord. Je hoeft niets in te vullen.</p>
+     <div class="voet noprint" style="justify-content:flex-start">${vs.length>=3?`<button class="knop" onclick="startOefen({modus:'regio',regio:'${r.id}',kant:'${k.id}'})">Oefen deze kant</button>`:''}<button class="knop zacht" onclick="window.print()">🖨 Print de kijkvragen</button></div>
+     ${topo?`<p class="klein noprint">Meer over landschap, wonen en werken in je provincie: <a href="${esc(topo)}" target="_blank" rel="noopener">Topo op Niveau</a>.</p>`:''}</div>
+    ${vs.length?`<h2 class="sectie">Vensters die hierbij passen (${vs.length})</h2><div class="tlvensterlijst">${vs.map(venster).join('')}</div>`
+      :`<div class="kaart"><p class="klein zacht">In deze regiocanon gaat geen venster vooral over deze kant. De kijkvragen kun je wel doen.</p></div>`}
+    <div class="kaart noprint"><p class="klein"><b>Andere kanten:</b></p><div class="voet" style="justify-content:flex-start;flex-wrap:wrap">${KANTEN.filter(x=>x.id!==k.id).map(x=>`<button class="knop zacht klein" onclick="go('regioKant',{regio:'${r.id}',kant:'${x.id}'})">${x.ic} ${esc(x.naam)}</button>`).join('')}</div></div>
+   </div>${VOET()}`;
+};
+function kantLeeftijd(lt){ go('regioKant',Object.assign({},param,{lt})) }
 SCHERMEN.regioVenster=function(p){
   if(!regioKlaar(p.regio)) return `<div class="wrap smal">${regioLaadHtml()}</div>`;
   const r=REGIO[p.regio], c=vensterVan(p.regio,p.nr); if(!c) return SCHERMEN.regio();

@@ -14,7 +14,9 @@
   "MM-PO-27C": "Mens en maatschappij po 27C: verbanden verleden en heden, betekenis van erfgoed en herdenken",
   "MM-VO-26A": "Mens en maatschappij onderbouw vo 26A: historische ontwikkelingen beschrijven, prehistorie tot moderne tijd",
   "MM-VO-26B": "Mens en maatschappij onderbouw vo 26B: redeneren met tijdsaanduidingen, tijdlijnen, kaarten en bronnen",
-  "MM-VO-26C": "Mens en maatschappij onderbouw vo 26C: verbanden verleden en heden, erfgoed, wat bewaard en herdacht wordt"
+  "MM-VO-26C": "Mens en maatschappij onderbouw vo 26C: verbanden verleden en heden, erfgoed, wat bewaard en herdacht wordt",
+  "MM-PO-25C": "Mens en maatschappij po 25C: de omgeving van de school verkennen vanuit verschillende invalshoeken (samenvatting; de vier kanten in de app: geschiedenis, economie, samenleving, aardrijkskunde)",
+  "MM-VO-24C": "Mens en maatschappij onderbouw vo 24C: de eigen omgeving onderzoeken vanuit verschillende invalshoeken (samenvatting)"
  },
  "leerdoelen": {
   "T1.eeuw": {
@@ -2590,5 +2592,16 @@
    ],
    "ref": ""
   }
+ },
+ "regio": {
+  "toelichting": "Mijn regio (G.<canon>.<venster>): de regiocanon die de school per klas kiest (nooit per leerling). Elk venster hoort bij de kant geschiedenis; economie, samenleving en aardrijkskunde volgen uit regioKanten in src/inhoud/g7-regio-leerdoelen.js. Aardrijkskunde per provincie vult Topo op Niveau aan (landschap, wonen en werken). Toegevoegd 24-12-2026 (kerndoelen-advies 24-12, punt 6).",
+  "po": [
+   "MM-PO-25C",
+   "MM-PO-27C"
+  ],
+  "vo": [
+   "MM-VO-24C",
+   "MM-VO-26C"
+  ]
  }
 }

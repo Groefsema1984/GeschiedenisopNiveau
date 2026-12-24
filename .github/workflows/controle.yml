@@ -41,6 +41,8 @@ jobs:
         run: node tools/verbodencheck.js
       - name: Kerndoelen (elk leerdoel gekoppeld, po/vo juist)
         run: node tools/kerndoeltest.js
+      - name: Je regio van vier kanten (kantentest)
+        run: node tools/kantentest.js
       - name: Server (Code.gs) met een nagebootste Sheet
         run: node tools/servertest.js
       - name: Beveiliging (server)
