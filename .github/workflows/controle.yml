@@ -111,6 +111,8 @@ jobs:
         run: node tools/leereffecttest.js
       - name: Geen nieuwe emoji die op oude iPads een leeg vakje geven (lat mag alleen omlaag)
         run: node tools/emojicheck.js --max 0
+      - name: Vroeger en nu voor groep 3-4 (korte zinnen, waarom bij elke fout, nooit 3 keuzevragen op rij)
+        run: node tools/vroegertest.js
       - name: Naar de inhoud-link (toegankelijkheid)
         run: node tools/naarinhoudtest.js
       - name: Houdbaarheidsdatum per vraag (regels en actualiteit)

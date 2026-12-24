@@ -188,7 +188,7 @@ function itemHtml(it){
         `<div id="sabverb" hidden><label class="label">${esc(it.sab.vraag||'Hoe moet het wel?')}</label>${invoerVak('antw')}</div>`;
       break;
     case 'volgorde':
-      h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div><p class="zacht">Tik ze aan in de goede volgorde: eerst het oudste.</p><div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><div class="tijdlijnvak"><span class="tlvan">oud</span><ol class="stappen tlvolg" id="volgDoel"></ol><span class="tltot">nieuw</span></div><button class="knop zacht klein nietlezen" onclick="wisVolg()">Opnieuw</button>`;
+      h=`${tekstBlok(it)}<div class="vraag">${it.vvraag||it.vraag}</div><p class="zacht">Sleep ze naar de tijdlijn, of tik ze aan: eerst het oudste.</p><div class="volgorde" id="volgBron">${it.volg.map(i=>`<button class="vstap" data-i="${i}" onclick="tikVolg(${i})">${it.stappen[i][0]}</button>`).join('')}</div><div class="tijdlijnvak"><span class="tlvan">oud</span><ol class="stappen tlvolg" id="volgDoel"></ol><span class="tltot">nieuw</span></div><button class="knop zacht klein nietlezen" onclick="wisVolg()">Opnieuw</button><p id="volgMelding" class="sr-only nietlezen" role="status" aria-live="polite"></p>`;
       break;
     case 'twee':
       h=`<div class="vraag">${it.twee.intro}</div>`+it.twee.delen.map((d,k)=>`<div class="tweedeel"><p class="tweevraag"><span class="tweenr">${k+1}</span>${d.vraag}</p><div class="opties">${d.opties.map((o,i)=>`<button class="optie o2" data-d="${k}" data-i="${i}" onclick="kiesTwee(${k},${i})"><span class="l">${'ABCD'[i]}</span><span>${o.t}</span></button>`).join('')}</div></div>`).join('');
@@ -211,8 +211,48 @@ const vulIn = s => String(s[0]).replace(/\{\?\}/,s[1]!=null?`<b>${esc(s[1])}</b>
 let Q=null;
 function kiesOptie(i){ if(Q.klaar) return; Q.keuze=i; $$('.optie').forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)) }
 function kiesSab(i){ if(Q.klaar) return; Q.sabStap=i; $$('.sabstap').forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)); const v=$('#sabverb'); v.hidden=false; setTimeout(()=>$('#antw').focus(),50) }
-function tikVolg(i){ if(Q.klaar) return; Q.volg=Q.volg||[]; if(Q.volg.includes(i)) return; Q.volg.push(i); $(`.vstap[data-i="${i}"]`).disabled=true; $('#volgDoel').insertAdjacentHTML('beforeend',`<li>${Q.it.stappen[i][0]}</li>`) }
-function wisVolg(){ if(Q.klaar) return; Q.volg=[]; $$('.vstap').forEach(b=>b.disabled=false); $('#volgDoel').innerHTML='' }
+function tekenVolg(){ const d=$('#volgDoel'); if(!d) return; Q.volg=Q.volg||[];
+  d.innerHTML=Q.volg.map(i=>`<li class="vgeplaatst" data-i="${i}">${Q.it.stappen[i][0]}</li>`).join('');
+  $$('.vstap').forEach(b=>{ b.disabled=Q.volg.includes(+b.dataset.i); b.classList.remove('vsleep') }) }
+function tikVolg(i){ if(Q.klaar||volgSleep.net) return; Q.volg=Q.volg||[]; if(Q.volg.includes(i)) return; Q.volg.push(i); tekenVolg(); volgMeld(i) }
+function wisVolg(){ if(Q.klaar) return; Q.volg=[]; tekenVolg() }
+// Slepen op de tijdlijn (adviesrapport 22-12): sleep een kaartje naar de tijdlijn, of schuif het daar naar een andere plek.
+// Tikken blijft werken (ook op oude iPads zonder pointer events). Een kaartje buiten de tijdlijn loslaten = terug naar boven.
+const volgSleep={};
+function volgPlek(x,y){ const li=$$('#volgDoel li:not(.vsleep)'); for(let k=0;k<li.length;k++){ const r=li[k].getBoundingClientRect();
+    if(y<r.top+r.height/2) return k } return li.length }
+function volgOpLijn(y){ const v=$('#volgDoel'), r=v&&v.closest('.tijdlijnvak').getBoundingClientRect(); return !!r&&y>=r.top-30&&y<=r.bottom+30 }
+// melding voor schermlezers na het neerzetten: "X staat nu tussen A en B"
+function volgMeld(i){ const m=$('#volgMelding'); if(!m||!Q||!Q.it) return; const t=k=>zonderHtml(Q.it.stappen[k][0]), p=(Q.volg||[]).indexOf(i);
+  m.textContent=p<0?`${t(i)} staat niet meer op de tijdlijn.`:Q.volg.length===1?`${t(i)} staat op de tijdlijn.`:p===0?`${t(i)} staat nu bovenaan, voor ${t(Q.volg[1])}.`:
+    p===Q.volg.length-1?`${t(i)} staat nu onderaan, na ${t(Q.volg[p-1])}.`:`${t(i)} staat nu tussen ${t(Q.volg[p-1])} en ${t(Q.volg[p+1])}.` }
+// autoscroll pas als het kaartje echt naar de rand is gesleept (minstens 40 px van waar je het pakte), niet meteen bij het pakken
+function volgRol(s){ clearInterval(s.rol); s.rol=null; const y=s.y, h=window.innerHeight, rand=70, ver=Math.abs(y-s.y0)>=40;
+  const v=!ver?0:y<rand&&y<s.y0?-12:y>h-rand&&y>s.y0?12:0; if(v) s.rol=setInterval(()=>{ window.scrollBy(0,v) },16) }
+// slepen stoppen zonder iets te veranderen (tweede vinger, pointercancel, touchcancel, ander scherm)
+function volgAfbreek(){ const s=volgSleep; clearInterval(s.rol); s.rol=null;
+  document.querySelectorAll('.vspook').forEach(g=>g.parentNode.removeChild(g));
+  const d=$('#volgDoel'); if(d) d.classList.remove('vdoelactief','vboven'); if(s.el) s.el.classList.remove('vsleep');
+  if(s.bezig&&d) tekenVolg(); s.el=null; s.bezig=false; s.id=null }
+function volgStart(e){ const s=volgSleep;
+  if(s.el){ volgAfbreek(); return }   // een tweede vinger: niet slepen
+  if(!Q||Q.klaar||!Q.it||Q.it.vorm!=='volgorde'||e.isPrimary===false) return; const el=e.target.closest('.vstap:not(:disabled),#volgDoel li'); if(!el) return;
+  Object.assign(s,{el,i:+el.dataset.i,x0:e.clientX,y0:e.clientY,y:e.clientY,bezig:false,id:e.pointerId}) }
+function volgBeweeg(e){ const s=volgSleep; if(!s.el||e.pointerId!==s.id) return;
+  if(!s.bezig){ if(Math.abs(e.clientX-s.x0)+Math.abs(e.clientY-s.y0)<10) return; s.bezig=true;
+    const g=document.createElement('div'); g.className='vspook'; g.setAttribute('aria-hidden','true'); g.innerHTML=s.el.innerHTML;
+    const rb=s.el.getBoundingClientRect(); s.dx=s.x0-rb.left; s.dy=s.y0-rb.top; g.style.width=rb.width+'px'; document.body.appendChild(g); s.g=g;
+    s.el.classList.add('vsleep'); $('#volgDoel').classList.add('vdoelactief') }
+  e.preventDefault(); s.y=e.clientY; s.g.style.left=(e.clientX-s.dx)+'px'; s.g.style.top=(e.clientY-s.dy)+'px';
+  $('#volgDoel').classList.toggle('vboven',volgOpLijn(e.clientY)); volgRol(s) }
+function volgEind(e){ const s=volgSleep; if(!s.el||e.pointerId!==s.id) return;
+  if(s.bezig){ clearInterval(s.rol); s.rol=null; const op=volgOpLijn(e.clientY), i=s.i;
+    Q.volg=(Q.volg||[]).filter(x=>x!==i); if(op) Q.volg.splice(volgPlek(e.clientX,e.clientY),0,i);
+    s.g.parentNode.removeChild(s.g); $('#volgDoel').classList.remove('vdoelactief','vboven'); tekenVolg(); volgMeld(i); s.net=true; setTimeout(()=>{ s.net=false },60) }
+  s.el=null; s.bezig=false; s.id=null }
+if(typeof document!=='undefined'&&typeof window!=='undefined'&&window.PointerEvent){ document.addEventListener('pointerdown',volgStart); document.addEventListener('pointermove',volgBeweeg,{passive:false});
+  document.addEventListener('pointerup',volgEind); document.addEventListener('pointercancel',volgAfbreek); document.addEventListener('touchcancel',volgAfbreek);
+  window.addEventListener('blur',()=>{ if(volgSleep.el) volgAfbreek() }) }
 function kiesTwee(d,i){ if(Q.klaar) return; Q.twee=Q.twee||[]; Q.twee[d]=i; $$(`.o2[data-d="${d}"]`).forEach(b=>b.classList.toggle('kies',+b.dataset.i===i)) }
 // Wie ben ik?: de volgende hint laten zien (minder hints nodig = knapper)
 function volgendeHint(b){ const l=b.closest('.hintblok'); const v=l.querySelector('li[hidden]'); if(v) v.hidden=false; const n=l.querySelectorAll('li:not([hidden])').length; if(Q) Q.hints=n;

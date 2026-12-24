@@ -110,3 +110,23 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
 .wbteken{height:200px;border:1px dashed #9aa3b5;border-radius:8px}
 .wbantw{font-size:13px;color:var(--zacht);border-top:1px dashed var(--lijn);margin-top:16px;padding-top:6px}
 @media print{.noprint,.topnav,#menu,#profiel,.voettekst{display:none!important}.werkblad{max-width:none;padding:0}.wbblok{border-color:#bbb}body{background:#fff}}
+
+/* slepen op de tijdlijn */
+.vstap,.tlvolg li{touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.vspook{position:fixed;z-index:999;pointer-events:none;padding:10px 12px;border:2px solid var(--acc);border-radius:8px;background:var(--kaart);box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:.95;font-size:16px}
+.vsleep{opacity:.35}
+.tlvolg.vdoelactief{outline:2px dashed var(--lijn);outline-offset:4px;border-radius:8px}
+.tlvolg.vboven{outline-color:var(--acc)}
+/* Vroeger en nu (groep 3-4) */
+.vnkaart .vraag{font-size:22px;line-height:1.35}
+.vnopties{display:grid;gap:12px;margin:14px 0}
+.vnoptie{display:flex;align-items:center;gap:14px;min-height:64px;font-size:19px;text-align:left;position:relative}
+.vnem{font-size:34px;line-height:1;flex:0 0 auto}
+.vnoptie.vnaan{opacity:.55}
+.vnnr{margin-left:auto;font:800 18px var(--kop);background:var(--acc);color:#fff;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center}
+.vnstap{display:flex;gap:6px;margin-bottom:10px}.vnstap i{flex:1;height:6px;border-radius:3px;background:var(--lijn)}.vnstap i.af{background:var(--acc)}.vnstap i.nu{background:var(--knop)}
+.vnvoet{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.vnoptie:disabled{opacity:1}
+.vnkaart .vnoptie.goed{border:3px solid #1f9d6b;background:#e8f6ef}
+.vnkaart .vnoptie.fout{border:3px solid #c0392b;background:#fbeceb}
+.vnkaart .vnoptie.vnaan{opacity:.6}
