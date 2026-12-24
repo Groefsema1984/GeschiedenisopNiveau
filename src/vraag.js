@@ -140,7 +140,7 @@ function maakItem(ldId,opt={}){
   if(vorm==='volgorde'){ const g=ld.volg(v); it.vvraag=g.vraag; it.stappen=g.delen.map(d=>[d]); it.ook=g.ook||[];
     it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
   if(vorm==='sab') it.sab=ld.sab(v);
-  if(vorm==='tik') it.tik=ld.tik(v);
+  if(vorm==='tik') it.tik=schudTik(ld.tik(v),it.r);
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
   if(vorm==='twee'){ const t=ld.twee(v); it.twee={intro:t.intro,delen:t.delen.map(d=>({vraag:d.vraag,opties:it.r.shuffle([{t:d.goed,goed:true}].concat(d.fout.map(f=>({t:f,goed:false,fb:(d.fbs&&d.fbs[f])||d.fb||''}))))}))} }
@@ -206,6 +206,26 @@ function itemHtml(it){
   return h;
 }
 const vulIn = s => String(s[0]).replace(/\{\?\}/,s[1]!=null?`<b>${esc(s[1])}</b>`:'');
+// ---------- Tikwoorden schudden (keuring 16, 24-12) ----------
+// Een lijst met keuzes komt elke keer in een andere volgorde, zodat de goede woorden niet steeds vooraan staan
+// en een kind niet kan raden. Een echte zin (alleen losse woorden, met een leesteken aan het eind of een
+// hoofdletter vooraan) blijft in de volgorde van de zin, en de zinnen van een tekst in de volgorde van de tekst.
+// Bron kan het vastleggen met zin:true of schud:false (nooit schudden) of zin:false of schud:true (altijd schudden).
+function tikIsZin(t){
+  if(t.zin===true||t.schud===false) return true;
+  if(t.zin===false||t.schud===true) return false;
+  const w=(t.woorden||[]).map(x=>String(x).trim());
+  // een zin in losse woorden: leesteken aan het eind, of een hoofdletter vooraan en verder vooral kleine letters (geen lijst als "AOW | WW | WIA")
+  if(w.length>0&&w.every(x=>x&&!/\s/.test(x))&&(/[.?!…]$/.test(w[w.length-1])||(/^\p{Lu}/u.test(w[0])&&w.slice(1).filter(x=>/^\p{Ll}/u.test(x)).length*2>=w.length-1))) return true;
+  // de zinnen van een tekst ("Tik op de zin met het antwoord", "Zoek het bewijs in de tekst") blijven in de volgorde van de tekst
+  const vr=String(t.vraag||'').replace(/<[^>]+>/g,' ');
+  return /\b(?:op|naar) de zin\b|\bde zin(?:nen)? (?:met|waarin|waarmee|waaruit|die|dat|uit)\b|\b(?:in|uit|van) de tekst\b|\bde (?:eerste|laatste|volgende) zin\b/i.test(vr) }
+function schudTik(t,r){
+  if(!t||!Array.isArray(t.woorden)||t.woorden.length<2||tikIsZin(t)) return t;
+  const goed=new Set([].concat(t.goed==null?[]:t.goed)), idx=t.woorden.map((_,i)=>i);
+  const volg=r&&typeof r.shuffle==='function'?r.shuffle(idx):shuffle(idx);
+  return Object.assign({},t,{woorden:volg.map(i=>t.woorden[i]),goed:volg.map((i,j)=>goed.has(i)?j:-1).filter(j=>j>=0)}) }
+
 
 // ---------- interactie per vorm (houdt de keuze bij in Q) ----------
 let Q=null;
