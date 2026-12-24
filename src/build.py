@@ -26,7 +26,7 @@ for g in _groep:
   nm='regio/%s.%s.js'%(os.path.basename(g['f'][0])[:-3],hashlib.sha1(t.encode('utf-8')).hexdigest()[:10])
   _regiojs[nm]=t
   for i in g['ids']: t2=_tel.get(i,[0,'']); _laad[i]=[nm,t2[0]]+([t2[1]] if t2[1] else [])
-app=['didactiek.js','hulpstand.js','opdracht.js','ui.js','gezin.js','school.js','installeren.js','jong.js','vroeger.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','flits.js','misconcepties.js','aoede.js','steun.js','docent.js','ouders.js','oudergrafiek.js','oefentoets.js','films.js','meting.js','dev.js','contact.js','tijdlijn.js','regio.js','voorpagina.js','terug.js','opnvak.js']
+app=['didactiek.js','hulpstand.js','opdracht.js','ui.js','gezin.js','school.js','installeren.js','jong.js','vroeger.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','flits.js','misconcepties.js','uitspraak.js','aoede.js','steun.js','docent.js','ouders.js','oudergrafiek.js','oefentoets.js','films.js','meting.js','dev.js','contact.js','tijdlijn.js','regio.js','voorpagina.js','terug.js','opnvak.js']
 _inh=[open(f,encoding='utf-8').read()+('\nconst REGIO_LAAD = %s;'%json.dumps(_laad,sort_keys=True,ensure_ascii=False) if os.path.basename(f)=='g5-regio.js' else '') for f in inhoud]
 js='\n'.join([r(f) for f in basis]+_inh+[r(f) for f in app])
 css=r('app-basis.css')+'\n'+r('app.css')+'\n'+r('huisstijl-app.css')
