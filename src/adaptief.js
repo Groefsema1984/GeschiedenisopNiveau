@@ -32,7 +32,7 @@ function aandachtspunten(n,d,max=3){
 }
 
 // ---------- verwerken van een antwoord ----------
-// ---------- Getypte tekst naar de server (24-12, privacy; keuring 16 GV2/GV3, ronde 4) ----------
+// ---------- Getypte tekst naar de server (24-12, privacy; keuring 16 GV2/GV3, ronde 5) ----------
 // Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding, toets en de foutenbank in de
 // staat) gaat daarom alleen een waarde die op één strikte witte lijst staat:
 //   een getal of som met hooguit 6 cijfers, eventueel met een gewone eenheid (geen datum); "zin N" of "stap N" (saboteur)
@@ -40,8 +40,9 @@ function aandachtspunten(n,d,max=3){
 //   hooguit 8 cijfers en geen voorloopnul); ja, nee, waar, niet waar, goed, fout; het eigen oordeel bij v3
 //   ("Eigen aanpak: goed|bijna|nog niet");
 //   precies één woord (hooguit 20 letters, alleen letters, hooguit één koppelteken, geen hoofdletter midden in het woord),
-//   en dan alleen als het op het goede antwoord ('juist') lijkt: Levenshtein ≤ min(3, max(1, ⌊lengte/2⌋)) met het hele
-//   goede antwoord of een woord daaruit. Zonder 'juist' gaat een woord dus nooit door (een losse naam valt zo weg).
+//   en dan alleen als het op het goede antwoord ('juist') lijkt: op het hele goede antwoord of een woord daaruit van minstens
+//   3 letters, met een lengteverschil van hoogstens 1 (2 bij 8 letters of meer) en Levenshtein 0 (3 letters), ≤ 1 (4), ≤ 2 (5-7)
+//   of ≤ 3 (8+). Zonder 'juist' gaat een woord nooit door (een losse naam valt zo weg); een woord van de stoplijst nooit.
 // Al het andere wordt "[eigen antwoord, N tekens]". Een zin gaat er nooit door. De server (regels.js) en de database
 // (prive.gegeven_veilig) doen precies hetzelfde. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
 const GEGEVEN_MAX = 40;
@@ -51,6 +52,7 @@ const GEGEVEN_WOORD = new RegExp('^' + GEGEVEN_DEEL + '(-' + GEGEVEN_DEEL + ')?$
 const GEGEVEN_TOKEN = '([A-Ha-h]|[1-9]\\d?|0)';
 const GEGEVEN_RIJTJE = new RegExp('^' + GEGEVEN_TOKEN + '(\\s*[,;→>–-]\\s*' + GEGEVEN_TOKEN + ')+$');
 const GEGEVEN_HOOG = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖØÙÚÛÜÝÞ', GEGEVEN_KLEIN = 'abcdefghijklmnopqrstuvwxyzàáâãäåæçèéêëìíîïðñòóôõöøùúûüýþ';
+const GEGEVEN_STOP = ['gepest', 'geslagen', 'mishandeld', 'misbruikt', 'geschopt', 'bedreigd'];
 function gegevenLengte(t) { return [...String(t)].length; }
 function gegevenPlek(t) { return '[eigen antwoord, ' + gegevenLengte(t) + ' tekens]'; }
 function gegevenKlein(t) { return [...String(t)].map(c => { const i = GEGEVEN_HOOG.indexOf(c); return i < 0 ? c : GEGEVEN_KLEIN[i]; }).join(''); }
@@ -64,8 +66,9 @@ function gegevenAfstand(a, b) {
 // Lijkt één woord op het goede antwoord (of op een woord daaruit)?
 function gegevenLijkt(w, juist) {
   const j = gegevenKlein(gegevenJuist(juist).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim(); if (!j) return false;
-  const x = gegevenKlein(w), n = gegevenLengte(w), tol = Math.min(3, Math.max(1, Math.floor(n / 2)));
-  return [j].concat(j.split(/[^a-zß-öø-ÿĀ-ž-]+/)).some(c => c && Math.abs(gegevenLengte(c) - n) <= tol && gegevenAfstand(x, c) <= tol);
+  const x = gegevenKlein(w), n = gegevenLengte(w), tol = n <= 3 ? 0 : n <= 4 ? 1 : n <= 7 ? 2 : 3, lv = n >= 8 ? 2 : 1;
+  if (GEGEVEN_STOP.includes(x)) return false;
+  return [j].concat(j.split(/[^a-zß-öø-ÿĀ-ž-]+/)).some(c => gegevenLengte(c) >= 3 && Math.abs(gegevenLengte(c) - n) <= lv && gegevenAfstand(x, c) <= tol);
 }
 // De bewaarde vorm van een waarde op de witte lijst, of null als de waarde er niet op staat.
 function gegevenOpLijst(t, juist) {
@@ -99,24 +102,19 @@ function gegevenSchoon(v, juist) {
 function gegevenVeilig(it, res) {
   const g = String(res && res.gegeven != null ? res.gegeven : '').replace(/\s+/g, ' ').trim(); if (!g) return '';
   if (it && it.vorm === 'v3') { const o = g.split(' · ')[0]; return /^Eigen aanpak: (goed|bijna|nog niet)$/.test(o) ? o : gegevenPlek(g); }
-  if (it && Array.isArray(it.opties)) { const i = it.opties.findIndex(o => gegevenKaal(o && o.t).toLowerCase() === gegevenKaal(g).toLowerCase()); if (i >= 0) { const n = typeof it.opties[i].n === 'number' ? it.opties[i].n : i; return n < 6 ? 'ABCDEF'[n] : gegevenPlek(g); } }
+  if (it && Array.isArray(it.opties)) { const z = t => gegevenKaal(t).toLowerCase().replace(/\s+/g, ''); const i = it.opties.findIndex(o => z(o && o.t) === z(g)); if (i >= 0) { const n = typeof it.opties[i].n === 'number' ? it.opties[i].n : i; return n < 6 ? 'ABCDEF'[n] : gegevenPlek(g); } }
   return gegevenSchoon(g, res && res.juist);
 }
 function gegevenKaal(t) { return String(t == null ? '' : t).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); }
 // Zo staat een bewaard antwoord op het scherm (foutenbank, docentenscherm): een keuze heet "keuze B".
 function gegevenTekst(v) { return /^[A-F]$/.test(String(v || '')) ? 'keuze ' + v : (v == null ? '' : String(v)); }
-// De gekozen optie (onze eigen tekst) blijft alleen op dit apparaat, zodat het kind in zijn foutenbank ziet wat het koos.
-// Dit gaat nooit naar de server (eigen sleutel, niet in de staat). Hooguit 300 leerdoelen.
-function keuzeOnthoud(k, it, res) {
-  try {
-    if (!it || !Array.isArray(it.opties)) return; const g = gegevenKaal(res && res.gegeven).toLowerCase();
-    const o = it.opties.find(x => gegevenKaal(x && x.t).toLowerCase() === g); if (!o) return;
-    const m = JSON.parse(localStorage.getItem(KEY + '-keuzes') || '{}'); m[k] = gegevenKaal(o.t).slice(0, 120);
-    const ks = Object.keys(m); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach(x => delete m[x]);
-    localStorage.setItem(KEY + '-keuzes', JSON.stringify(m));
-  } catch (e) {}
+// De gekozen optie als onze eigen tekst ('kz'), of '' als het geen keuze uit onze lijst was. Gaat mee in het fout-event en
+// staat in de foutenbank, zodat kind en docent zien wat er gekozen is. Het is altijd onze eigen tekst, nooit iets getypts.
+function gegevenKeuze(it, res) {
+  if (!it || !Array.isArray(it.opties) || !res || res.goed) return '';
+  const g = gegevenKaal(res.gegeven).toLowerCase().replace(/\s+/g, ''); if (!g) return '';
+  const o = it.opties.find(x => gegevenKaal(x && x.t).toLowerCase().replace(/\s+/g, '') === g); return o ? gegevenKaal(o.t).slice(0, 80) : '';
 }
-function keuzeLokaal(k) { try { return (JSON.parse(localStorage.getItem(KEY + '-keuzes') || '{}') || {})[k] || ''; } catch (e) { return ''; } }
 // Alles wat 'gegeven' heet, in de staat en in de wachtrij naar de server, opnieuw door de witte lijst (ook genest).
 function gegevenDiep(o, d) {
   if (!o || typeof o !== 'object' || d > 12) return;
@@ -128,7 +126,7 @@ function gegevenOpschonen(st) {
   if (!st || typeof st !== 'object') return st;
   gegevenDiep(st, 0);
   try { if (typeof outbox === 'function') { const l = outbox(); if (Array.isArray(l) && JSON.stringify(l).indexOf('"gegeven"') >= 0) { gegevenDiep(l, 0); zetOutbox(l); } } } catch (e) {}
-  st.gv = 3; return st;
+  st.gv = 3; try { localStorage.removeItem(KEY + '-keuzes'); } catch (e) {} return st;
 }
 // res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
 function verwerk(it,res){
@@ -174,8 +172,8 @@ function verwerk(it,res){
   werkDomBij(it.niv,it.dom);
   // 5. log voor de Sheet
   if(!res.goed&&it.trede!==1) event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:TREDE_LABEL[it.vorm]||it.vorm,trede:it.trede,
-    gegeven:gegevenVeilig(it,res),juist:res.juist,zeker:res.zeker,fouttype:res.fouttype||(res.mis?'Misconceptie: '+res.mis:''),misc:misTag(res.fb,res.mis,it.ld),regelkaart:!!it.rkGebruikt});
-  if(it.bron==='spiegel'&&Q&&Q.vorigeFout) event({t:'fout',eid:Q.vorigeFout+'-sp',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Spiegelvraag',trede:3,gegeven:gegevenVeilig(it,res),juist:res.juist,zeker:res.zeker,spiegelGoed:res.goed});
+    gegeven:gegevenVeilig(it,res),kz:gegevenKeuze(it,res),juist:res.juist,zeker:res.zeker,fouttype:res.fouttype||(res.mis?'Misconceptie: '+res.mis:''),misc:misTag(res.fb,res.mis,it.ld),regelkaart:!!it.rkGebruikt});
+  if(it.bron==='spiegel'&&Q&&Q.vorigeFout) event({t:'fout',eid:Q.vorigeFout+'-sp',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:'Spiegelvraag',trede:3,gegeven:gegevenVeilig(it,res),kz:gegevenKeuze(it,res),juist:res.juist,zeker:res.zeker,spiegelGoed:res.goed});
   badgesBijwerken();
   bewaar();
 }
@@ -196,7 +194,7 @@ function foutenbank(it,res){
   if(it.bron==='herhaal'&&f&&!f.opgelost){
     const g=Object.assign({},f,{u:nu});
     if(res.goed){ g.rij=(g.rij||0)+1; if(g.rij>=g.nodig){ g.opgelost=true; g.opgelostOp=nu; if(g.zf) g.na=nu+ZF_NA_DAGEN*864e5 } else { g.dueN=1e12; g.dueT=nu+[1,1,3][g.rij]*864e5 } }
-    else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker===true){ g.zf=true; g.nodig=3 } g.gegeven=gegevenVeilig(it,res); g.juist=res.juist; g.keer=(g.keer||1)+1 }
+    else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker===true){ g.zf=true; g.nodig=3 } g.gegeven=gegevenVeilig(it,res); g.kz=gegevenKeuze(it,res); g.juist=res.juist; g.keer=(g.keer||1)+1 }
     g.geparkeerd=false; S.fb[k]=g; return;
   }
   // Frustratie-noodrem: is na hint en uitleg ook de spiegelvraag fout, dan komt dit leerdoel niet nog eens in deze
@@ -205,8 +203,7 @@ function foutenbank(it,res){
   if(res.goed||it.bron==='spiegel') return;
   const zf=res.zeker===true;   // alleen als het kind echt Zeker koos (niet bij zeker=null: uitgewerkt voorbeeld, opdracht)
   const basis=f&&(!f.opgelost||f.na)?f:{keer:0,t0:nu};   // fout bij de week-terugkomst: verder op het oude item (keer, zf)
-  keuzeOnthoud(k,it,res);   // alleen op dit apparaat (GV3-05)
-  S.fb[k]=Object.assign({},basis,{ld:it.ld,niv:it.niv,dom:it.dom,sub:it.sub,vorm:it.vorm,gegeven:gegevenVeilig(it,res),juist:res.juist,zeker:res.zeker,
+  S.fb[k]=Object.assign({},basis,{ld:it.ld,niv:it.niv,dom:it.dom,sub:it.sub,vorm:it.vorm,gegeven:gegevenVeilig(it,res),kz:gegevenKeuze(it,res),juist:res.juist,zeker:res.zeker,
     zf:!!(basis.zf||zf), nodig:(basis.zf||zf)?3:2, rij:0, na:0, keer:(basis.keer||0)+1, dueN:S.aantal+6+Math.floor(Math.random()*5), dueT:0, opgelost:false, t:nu, u:nu});
 }
 const NOODREM_DAGEN = 2;

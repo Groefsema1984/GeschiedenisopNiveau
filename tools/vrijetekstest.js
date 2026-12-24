@@ -31,7 +31,14 @@ const GEGEVEN_GEVALLEN = [
   ['ikheetlisadevries', P('ikheetlisadevries')], ["Lisa's", P("Lisa's"), "Lisa's"], ['Dorpsstraat', P('Dorpsstraat')], ['Zwolle', P('Zwolle')], ['Zwolle', P('Zwolle'), '12'],
   ['gepest', P('gepest')], ['mishandeld', P('mishandeld'), 'handel'], ['zin 3: gepest', 'zin 3: ' + P('gepest')], ['06,12,34,56,78', P('06,12,34,56,78')],
   ['06 > 12 > 34 > 56 > 78', P('06 > 12 > 34 > 56 > 78')], ['06;12;34;56;78', P('06;12;34;56;78')], ['zin 3: 06,12,34,56,78', 'zin 3: ' + P('06,12,34,56,78')],
-  ['6,12,34,56,78', P('6,12,34,56,78')], ['06-12', '06-12']];
+  ['6,12,34,56,78', P('6,12,34,56,78')], ['06-12', '06-12'],
+  // GV4-01/04 (keuring 16, ronde 4): korte woorden in 'juist' tellen niet, kleinere marge, stoplijst; spelfouten blijven
+  ['Koen', P('Koen'), 'Grieken en Romeinen'], ['Elin', P('Elin'), 'Grieken en Romeinen'], ['Mila', P('Mila'), '82 min'], ['Mia', P('Mia'), '82 min'],
+  ['Nina', P('Nina'), '82 min'], ['Finn', P('Finn'), '82 min'], ['Daan', P('Daan'), 'Commissaris van de Koning'], ['Jan', P('Jan'), 'Commissaris van de Koning'],
+  ['Can', P('Can'), 'Commissaris van de Koning'], ['Lisa', P('Lisa'), 'Hij liest een boek'], ['Saar', P('Saar'), 'kaas'], ['Lisa', P('Lisa'), 'Lies'],
+  ['gepest', P('gepest'), 'gepast'], ['Gepest', P('Gepest'), 'gepakt'], ['misbruikt', P('misbruikt'), 'misbruik'], ['gepest', P('gepest'), 'gepest'],
+  ['scool', 'scool', 'school'], ['polietie', 'polietie', 'politie'], ['freind', 'freind', 'friend'], ['bycicle', 'bycicle', 'bicycle'],
+  ['gebeurd', 'gebeurd', 'gebeurt'], ['zin 2: loopt', 'zin 2: loopt', 'liep loopt']];
 (async () => {
   const srv = process.argv[2] ? null : spawn('python3', ['-m', 'http.server', String(poort), '--bind', '127.0.0.1'], { cwd: path.join(__dirname, '..'), stdio: 'ignore' });
   if (srv) await new Promise(r => setTimeout(r, 1200));
@@ -63,8 +70,15 @@ const GEGEVEN_GEVALLEN = [
       const g = fout.t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), voor = outbox().length; S.fb = {};
       verwerk(it, { goed: false, zeker: false, gegeven: g, juist: '7', mis: '' });
       const ev = outbox().slice(voor).find(e => e && e.t === 'fout');
-      echt = { n: fout.n, letter: ev && ev.gegeven, verwacht: 'ABCDEF'[fout.n], lokaal: keuzeLokaal(it.ld), g, opServer: JSON.stringify(outbox()) + JSON.stringify(S) }; break; }
-    if (echt) echt.lek = echt.opServer.includes(echt.g) && !/^[A-F0-9 ,.-]{1,3}$/.test(echt.g); 
+      echt = { ld: it.ld, n: fout.n, letter: ev && ev.gegeven, verwacht: 'ABCDEF'[fout.n], lokaal: (S.fb[it.ld] || {}).kz, evKz: ev && ev.kz, g, opServer: JSON.stringify(outbox()) + JSON.stringify(S) }; break; }
+    // GV4-07: een latere open fout op hetzelfde leerdoel vervangt de oude keuze
+    let naOpen = null;
+    if (echt) { const lo = LDS.find(l => l.id === echt.ld && vormen(l).includes('open')) || LDS.find(l => vormen(l).includes('open') && vormen(l).includes('mc'));
+      if (lo) { let im, io; try { im = maakItem(lo.id, { trede: 3, vorm: 'mc', bron: 'oefen' }); io = maakItem(lo.id, { trede: 3, vorm: 'open', bron: 'oefen' }) } catch (e) { }
+        if (im && io && Array.isArray(im.opties) && !Array.isArray(io.opties)) { S.fb = {}; const fo = im.opties.find(o => !o.goed);
+          if (fo) { verwerk(im, { goed: false, zeker: false, gegeven: fo.t.replace(/<[^>]+>/g, ' ').trim(), juist: '7', mis: '' }); const a = (S.fb[lo.id] || {}).kz;
+            verwerk(io, { goed: false, zeker: false, gegeven: '12', juist: '7', mis: '' }); naOpen = { a, b: (S.fb[lo.id] || {}).kz || '', g: (S.fb[lo.id] || {}).gegeven }; } } } }
+    if (echt) echt.naOpen = naOpen; 
     // 3. oude staat op dit apparaat (live app: fb met vorm mc en ruwe tekst), reservekopieën en geneste wachtrij
     S.gv = 0; S.fb = { oud1: { ld: 'x', vorm: 'mc', gegeven: 'ik heet Lisa de Vries', juist: '12' }, oud2: { vorm: 'open', gegeven: '125', juist: '12,5' } };
     S.toetsen = (S.toetsen || []).concat([{ score: 7, antw: [{ goed: false, gegeven: 'mijn moeder slaat me' }] }]);
@@ -80,7 +94,7 @@ const GEGEVEN_GEVALLEN = [
       S.srv = 'http://127.0.0.1:9/nep'; S.id = S.id || 'T1'; S.code = S.code || 'X'; S.demo = false;
       await sync(); naSync = JSON.stringify(S) + (localStorage.getItem(KEY) || '');
     } catch (e) { syncFout = e.message } finally { api = oudApi; S.srv = oudSrv; }
-    return { n: GEVALLEN.length, its: its.length, verkeerd, alles, keuze, v3, tekst, twee, naLaden, naSync, syncFout, vast, echt: echt && { n: echt.n, letter: echt.letter, verwacht: echt.verwacht, lokaal: echt.lokaal, g: echt.g, lek: echt.lek } };
+    return { n: GEVALLEN.length, its: its.length, verkeerd, alles, keuze, v3, tekst, twee, naLaden, naSync, syncFout, vast, echt: echt && { n: echt.n, letter: echt.letter, verwacht: echt.verwacht, lokaal: echt.lokaal, evKz: echt.evKz, g: echt.g, naOpen: echt.naOpen } };
   }, GEGEVEN_GEVALLEN);
   ok(r.its >= 5 && !r.verkeerd.length, 'echte fouten via verwerk(): ' + r.n + ' invoeren geven in het event en de foutenbank precies de verwachte uitkomst ' + JSON.stringify(r.verkeerd.slice(0, 4)));
   ok(!/Lisa|Sanne|Sem|Zoë|moeder|gepest|Dorpsstraat|@|gmail|2015|5678/.test(r.alles), 'geen namen in zinnen, adressen, datums, mail of telefoon in de wachtrij of de foutenbank');
@@ -88,7 +102,8 @@ const GEGEVEN_GEVALLEN = [
   ok(r.tekst[0] === 'keuze B' && r.tekst[1] === '12,5' && r.tekst[2] === '', 'op het scherm heet een keuze "keuze B"');
   ok(!r.twee.length, 'twee keer schoonmaken geeft hetzelfde ' + JSON.stringify(r.twee));
   ok(r.vast === 'C' && r.echt && typeof r.echt.n === 'number' && r.echt.letter === r.echt.verwacht, 'een keuze gaat als letter in de vaste volgorde van vóór het schudden (GV3-05) ' + JSON.stringify([r.vast, r.echt]));
-  ok(r.echt && r.echt.lokaal === r.echt.g && !r.echt.lek, 'het kind ziet in zijn foutenbank de gekozen optie; die tekst blijft op het apparaat ' + JSON.stringify(r.echt));
+  ok(r.echt && r.echt.lokaal === r.echt.g && r.echt.evKz === r.echt.g, 'kind (foutenbank) en docent (fout-event kz) zien de gekozen optie als onze eigen tekst (GV4-11) ' + JSON.stringify(r.echt));
+  ok(r.echt && (!r.echt.naOpen || (r.echt.naOpen.a && r.echt.naOpen.b === '' && r.echt.naOpen.g === '12')), 'een latere open fout vervangt de oude keuze in de foutenbank (GV4-07) ' + JSON.stringify(r.echt && r.echt.naOpen));
   const nl = r.naLaden, weg = /Lisa|moeder|Dorpsstraat|Zwolle|Sanne|1-1-2015/;
   ok(!weg.test(nl.s) && !weg.test(nl.ob) && nl.gv === 3 && nl.getal === '125', 'na het laden: oude foutenbank (ook vorm mc), toetsen en geneste wachtrij schoon ' + (nl.s.match(/.{0,30}(Lisa|moeder|Dorps).{0,20}/) || [''])[0]);
   ok(!weg.test(nl.res) && !weg.test(nl.vk), 'ook de reservekopie en de kopie van vóór de migratie zijn schoon');
