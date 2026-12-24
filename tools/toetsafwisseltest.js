@@ -12,13 +12,13 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await c.route(/unsplash|script\.google/,r=>r.abort());
   const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(1500);
-  const r=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit={toets:0,verlengd:0,instap:0,fout:[]};
+  const r=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const uit={toets:0,verlengd:0,instap:0,fout:[],doorFout:0,doorVb:[],startFout:0,startVb:[]};
     const M=l=>l.map(x=>x.vorm==='mc'?'M':'x').join('');
     for(let k=0;k<12;k++) for(const n of [...new Set(LDS.map(l=>l.niv))]){ startToets(n); uit.toets++;
+      { const s0=M(SES.items); if(/MMM/.test(s0)){ uit.startFout=(uit.startFout||0)+1; if(uit.startVb.length<2) uit.startVb.push('niveau '+n+': '+s0) } }
       if(k%2===0){ // doortoetsen: elk domein 2 van de 3 goed, dan komen er extra vragen achter de al getoonde
         SES.antw=SES.items.map((it,i)=>({it,res:{goed:(SES.items.slice(0,i).filter(y=>y.dom===it.dom).length)%3!==0}})); SES.res=SES.antw.map(a=>a.res); SES.i=SES.items.length; SES.verlengd=null;
-        if(toetsVerlengen()) uit.verlengd++ }
-      const s=M(SES.items); if(/MMM/.test(s)&&uit.fout.length<4) uit.fout.push('toets niveau '+n+': '+s) }
+        if(toetsVerlengen()){ uit.verlengd++; const s=M(SES.items); if(/MMM/.test(s)){ uit.doorFout++; if(uit.doorVb.length<2) uit.doorVb.push('niveau '+n+': '+s) } } } }
     const klassen=Object.keys(typeof STARTNIVEAU_KLAS!=='undefined'?STARTNIVEAU_KLAS:{'groep 5':1});
     for(const klas of klassen) for(let ronde=0;ronde<4;ronde++){ S.klas=klas; S.ld={}; startInstap(); const v=[]; let n=0; const N=SES.n||INSTAP_N;
       while(n<N&&Q&&Q.it){ v.push(Q.it); instapAntwoord({goed:Math.random()<.6,zeker:true}); n++ }
@@ -26,7 +26,12 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     S=kopie; bewaar(false); go('home'); return uit });
   ok(r.toets>=12&&r.verlengd>0,'toetsen gemaakt: '+r.toets+', waarvan doorgetoetst: '+r.verlengd);
   ok(r.instap>0,'instaptoetsen gemaakt: '+r.instap);
-  ok(!r.fout.length,'nooit drie keer meerkeuze achter elkaar (niveautoets, doortoetsen, instaptoets) '+r.fout.join(' | '));
+  ok(!r.fout.length,'instaptoets: nooit drie keer meerkeuze achter elkaar '+r.fout.join(' | '));
+  // niveautoets en doortoetsen: elk domein houdt zijn eigen aantal vragen. Heeft een domein geen vraag in een andere vorm meer
+  // over (zonder tweeling), dan mag een enkele keer drie keer meerkeuze, liever dan een scheve toets (keuring 16, 24-12).
+  ok(r.startFout<=Math.max(1,Math.floor(r.toets/20)),'niveautoets: drie keer meerkeuze hooguit 1 op 20 ('+r.startFout+' van '+r.toets+') '+r.startVb.join(' | '));
+  // Hooguit 1 op 10 bij doortoetsen (de extra vragen komen uit één domein).
+  ok(r.doorFout<=Math.max(1,Math.floor(r.verlengd/10)),'doortoetsen: drie keer meerkeuze hooguit 1 op 10 ('+r.doorFout+' van '+r.verlengd+') '+r.doorVb.join(' | '));
   ok(!errs.length,'geen scriptfouten '+errs.slice(0,2).join(' | '));
   await b.close(); console.log(fouten?fouten+' fout(en)':'alles goed'); process.exit(fouten?1:0);
 })();
