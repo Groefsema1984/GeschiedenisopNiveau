@@ -632,6 +632,8 @@ MORFOLOGIK_RULE_NL_NL | Bentheim | In 1843 en 1844 verscheen een boek over Drent
 MORFOLOGIK_RULE_NL_NL | Bentheim | Johan Picardt werd in 1600 geboren in Bentheim, net over de grens. Hij werd dominee, en mocht zich ook arts noemen. Omdat hij in Holland niet allebei mocht zijn
 MORFOLOGIK_RULE_NL_NL | Bentinckslaan | Vanaf de jaren vijftig kwamen Indische Nederlanders naar Hoogeveen. In 1962 volgde een grotere groep Molukkers, die eerst in opvangkampen hadden gewoond, zoals 
 MORFOLOGIK_RULE_NL_NL | Bentvueghels | In de Gouden Eeuw bestelde de kerk na de Reformatie geen schilderijen meer. Rijke kooplieden werden de nieuwe klanten. Ze kochten stillevens, portretten en land
+MORFOLOGIK_RULE_NL_NL | Berckheyde | Berckheyde schilderde de Herengracht in 1672 heel precies. Wat kun je daar als historicus mee?
+MORFOLOGIK_RULE_NL_NL | Berckheyde | Berckheyde schilderde de Herengracht rond 1672. Wat kun je daar als historicus mee?
 MORFOLOGIK_RULE_NL_NL | Bergsche | Aan de Bergsche Maas
 MORFOLOGIK_RULE_NL_NL | Bergsche | De Bergsche Maas (1904).
 MORFOLOGIK_RULE_NL_NL | Bergsche | De Bergsche Maas (1904). Typ de naam of het nummer van het tijdvak.
@@ -6469,6 +6471,7 @@ VLAKBIJ | dichtbij | In de Eerste Wereldoorlog bleef Nederland neutraal. Toch kw
 VROUWELIJK_FUNCTIE | vrouwelijke studenten | De universiteit van Groningen werd in 1614 opgericht. Ubbo Emmius was de eerste rector. Het eerste jaar waren er 82 studenten, en de voertaal was Latijn. Na een
 VROUWELIJK_FUNCTIE | vrouwelijke studenten | Wie was een van de eerste vrouwelijke studenten?
 VTD_GEWORDEN | beroemd geworden | Waarom is de ontsnapping van Hugo de Groot zo beroemd geworden?
+WEEKDAGEN_MAANDEN | Augustus | Dat Augustus bijna een god of held was
 WEEKDAGEN_MAANDEN | Dinsdag | Canon van Culemborg: Dinsdag marktdag
 WEEKDAGEN_MAANDEN | Dinsdag | Drie zinnen over het venster Dinsdag marktdag.
 WEEKDAGEN_MAANDEN | Dinsdag | Drie zinnen over het venster Dinsdag marktdag. Eén zin klopt niet.
