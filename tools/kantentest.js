@@ -14,14 +14,17 @@ ok(ctx.KANTEN.map(k=>k.id).join()==='tijd,werk,samen,land','vier kanten in de go
 const zinnen=t=>t.split(/[.?!:]\s+/).map(z=>z.split(/\s+/).filter(Boolean).length);
 for(const k of ctx.KANTEN){ ok(k.jong.length===3&&k.oud.length===3,k.id+': drie kijkvragen jong en oud');
   k.jong.forEach(v=>ok(Math.max(...zinnen(v))<=8,k.id+' jong te lang: '+v)); k.oud.forEach(v=>ok(Math.max(...zinnen(v))<=12,k.id+' oud te lang: '+v));
-  k.jong.concat(k.oud).forEach(v=>ok(!/\b(woon|adres|straat)\w*/i.test(v),k.id+': vraag niet naar waar een kind woont: '+v)) }
-const kant=(titel,kern)=>ctx.regioKanten({titel,kern});
+  k.jong.concat(k.oud).forEach(v=>ok(!/\b(woon|adres|straat|buurt|thuis|opa|oma)\w*|dorp of stad/i.test(v),k.id+': vraag over de omgeving van de school, niet over het kind: '+v)) }
+const kant=(titel,kern,rid,nr)=>ctx.regioKanten({titel,kern,nr},rid);
 // plaatsnamen en samenstellingen die eerder verkeerd vielen
 [['Een grote stadsbrand','hoe in 1540 bijna heel Nijkerk afbrandde','samen'],['Nieuwe wegen in het geloof','scholen en boeken in Waterland','land'],
  ['De Zeeuwse schuur','de grote houten Zeeuwse schuren','land'],['Kinderkolonie Veenhuizen','Veenhuizen, waar weeskinderen moesten wonen','land'],
- ['De roerige jaren zestig','de jaren zestig in Alkmaar: beatmuziek','werk']].forEach(([t,k,niet])=>ok(!kant(t,k).includes(niet),`${t}: hoort niet bij ${niet}`));
-[['Visserij en havens','de visserij in IJmuiden','werk'],['De gotische Domkerk','de grote gotische kerk van Utrecht','samen'],['Watersnood','hoe de watersnood van 1953 Brabant trof','land']].forEach(([t,k,wel])=>ok(kant(t,k).includes(wel),`${t}: hoort bij ${wel}`));
-let n=0; for(const r of ctx.REGIOS) for(const c of r.uitgewerkt){ n++; ok(ctx.regioKanten(c)[0]==='tijd',r.id+' '+c.nr+': geen kant geschiedenis') }
+ ['De roerige jaren zestig','de jaren zestig in Alkmaar: beatmuziek','werk'],['De Friese vrijheid','hoe de Friezen na de overwinning vrij bleven','werk'],
+ ['Frontlijn tijdens de Nederlandse Opstand','de overwinning op de Spanjaarden','werk'],['De Oosterbeekse School','schilders die in Oosterbeek het landschap schilderden','samen'],['Het stadhuis','het stadhuis aan de Markt, met een strakke gevel','werk'],['Lochem verlicht','hoe gas, water, stroom en telefoon langzaam kwamen','land'],['Richterambt','hoe een richter kleine rechtszaken behandelde','werk'],['Reuzenstenen','de hunebedden, die de eerste boeren bouwden','werk'],['Landbouw','boeren op de arme zandgrond','samen'],['Op voetbal bij Caesar (Beek)','de opkomst van het voetbal','land'],['Aanleg ondergronds spoor','de tunnel zorgde ervoor dat treinen onder de stad reden','samen']].forEach(([t,k,niet])=>ok(!kant(t,k).includes(niet),`${t}: hoort niet bij ${niet}`));
+[['Visserij en havens','de visserij in IJmuiden','werk'],['De gotische Domkerk','de grote gotische kerk van Utrecht','samen'],['Watersnood','hoe de watersnood van 1953 Brabant trof','land'],['Nieuwkomers','Indische Nederlanders en Molukse gezinnen in Tiel','samen'],
+ ['Drentse Taol','het Drents, de streektaal','samen'],['Bloemenveiling','de bloemenveiling in Leidsche Rijn','werk'],['Zwart goud in Schoonebeek','olie uit de grond bij Schoonebeek','werk']].forEach(([t,k,wel])=>ok(kant(t,k).includes(wel),`${t}: hoort bij ${wel}`));
+ok(kant('Zoutzieden','zout maken met veen als brandstof','zeeland/zeeland',8).join()==='tijd,werk','handmatig: Zoutzieden alleen economie');
+let n=0; for(const r of ctx.REGIOS) for(const c of r.uitgewerkt){ n++; ok(ctx.regioKanten(c,r.id)[0]==='tijd',r.id+' '+c.nr+': geen kant geschiedenis') }
 ok(ctx.topoOmgevingUrl(ctx.REGIO['fryslan/fryslan'])==='https://topoopniveau.nl/?omgeving=friesland','Topo-link Friesland');
 ok(ctx.topoOmgevingUrl(ctx.REGIO['caribisch-gebied/curacao'])==='','geen Topo-link buiten de provincies');
 fout.slice(0,30).forEach(f=>console.log('✗',f));

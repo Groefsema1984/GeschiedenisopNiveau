@@ -103,7 +103,7 @@ SCHERMEN.regio=function(p={}){
   </div>${VOET()}`;
 };
 // ---------- je regio van vier kanten (M&M po 25C, vo 24C) ----------
-const kantVensters = (r,k) => r.uitgewerkt.filter(c=>regioKanten(c).includes(k)).sort((a,b)=>a.j-b.j);
+const kantVensters = (r,k) => r.uitgewerkt.filter(c=>regioKanten(c,r.id).includes(k)).sort((a,b)=>a.j-b.j);
 const kantenRijHtml = r => `<h2 class="sectie">Je regio van vier kanten</h2><div class="kantenrij">${KANTEN.map(k=>`<button class="kantknop" onclick="go('regioKant',{regio:'${r.id}',kant:'${k.id}'})"><span class="kantic" aria-hidden="true">${k.ic}</span><b>${esc(k.naam)}</b><small>${esc(k.vraag)}</small><small class="zacht">${kantVensters(r,k.id).length} vensters</small></button>`).join('')}</div>`;
 SCHERMEN.regioKant=function(p){
   if(!regioKlaar(p.regio)) return `<div class="wrap smal">${regioLaadHtml()}</div>`;
