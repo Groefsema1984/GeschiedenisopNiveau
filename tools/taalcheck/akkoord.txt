@@ -633,6 +633,7 @@ MORFOLOGIK_RULE_NL_NL | Bentheim | Johan Picardt werd in 1600 geboren in Benthei
 MORFOLOGIK_RULE_NL_NL | Bentinckslaan | Vanaf de jaren vijftig kwamen Indische Nederlanders naar Hoogeveen. In 1962 volgde een grotere groep Molukkers, die eerst in opvangkampen hadden gewoond, zoals 
 MORFOLOGIK_RULE_NL_NL | Bentvueghels | In de Gouden Eeuw bestelde de kerk na de Reformatie geen schilderijen meer. Rijke kooplieden werden de nieuwe klanten. Ze kochten stillevens, portretten en land
 MORFOLOGIK_RULE_NL_NL | Berckheyde | Berckheyde schilderde de Herengracht in 1672 heel precies. Wat kun je daar als historicus mee?
+MORFOLOGIK_RULE_NL_NL | Berckheyde | Berckheyde schilderde de Herengracht rond 1672. Wat kun je daar als historicus mee?
 MORFOLOGIK_RULE_NL_NL | Bergsche | Aan de Bergsche Maas
 MORFOLOGIK_RULE_NL_NL | Bergsche | De Bergsche Maas (1904).
 MORFOLOGIK_RULE_NL_NL | Bergsche | De Bergsche Maas (1904). Typ de naam of het nummer van het tijdvak.
