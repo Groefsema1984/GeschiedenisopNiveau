@@ -32,22 +32,34 @@ function aandachtspunten(n,d,max=3){
 }
 
 // ---------- verwerken van een antwoord ----------
-// ---------- Getypte tekst naar de server (24-12, privacy) ----------
-// Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding en de foutenbank in de staat)
-// gaat daarom alleen: een keuze uit onze eigen lijst, een getal (hooguit 6 cijfers), een bekende denkfout of één woord.
-// Anders alleen hoe lang het antwoord was. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
+// ---------- Getypte tekst naar de server (24-12, privacy; keuring 16 GV-01 t/m GV-09) ----------
+// Een kind kan in een open vraag iets persoonlijks typen. Naar de server (fout-event, melding, toets en de foutenbank in de staat)
+// gaat daarom alleen: een keuze uit onze eigen lijst, een kaal getal (hooguit 6 cijfers, eventueel met een eenheid uit de lijst
+// van de vraag) of tekst die bijna gelijk is aan het goede antwoord (een spelfout). Bij de saboteur blijft "zin N: " staan en
+// volgt het getypte deel dezelfde regel. Al het andere wordt "[eigen antwoord, N tekens]". Een bekende denkfout (res.mis) geeft
+// geen vrijbrief meer. Op het scherm ziet het kind zijn eigen antwoord gewoon (dat blijft op het apparaat).
+// De server (regels.js, gegevenVeiligServer) en de database (prive.gegeven_veilig) houden dezelfde regel aan.
 const GEGEVEN_MAX = 40;
 function woordAfstand(a,b){ if(Math.abs(a.length-b.length)>3) return 99; let v=Array.from({length:b.length+1},(_,j)=>j);
   for(let i=1;i<=a.length;i++){ let p=v[0]; v[0]=i; for(let j=1;j<=b.length;j++){ const t=v[j]; v[j]=Math.min(v[j]+1,v[j-1]+1,p+(a[i-1]===b[j-1]?0:1)); p=t } } return v[b.length] }
 function gegevenVeilig(it,res){ const g=String(res&&res.gegeven!=null?res.gegeven:'').replace(/\s+/g,' ').trim(); if(!g) return '';
-  if(it&&it.vorm==='v3') return g.split(' · ')[0].slice(0,GEGEVEN_MAX);   // alleen het eigen oordeel (goed, bijna, nog niet), niet de getypte aanpak
+  if(/^\[eigen antwoord(, \d+ tekens)?\]$/.test(g)) return g;   // al eerder schoongemaakt
+  const anders=t=>'[eigen antwoord, '+t.length+' tekens]';
+  if(it&&it.vorm==='v3'){ const o=g.split(' · ')[0]; return /^Eigen aanpak: (goed|bijna|nog niet)$/.test(o)?o:anders(g) }   // alleen het eigen oordeel, niet de getypte aanpak
   const kaalT=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
   if(it&&Array.isArray(it.opties)&&it.opties.some(o=>kaalT(o.t)===kaalT(g))) return g.slice(0,GEGEVEN_MAX);   // een keuze uit onze eigen lijst
-  if(/^[-+]?[\d\s.,:\/%€()=x×·-]+$/.test(g)&&(g.match(/\d/g)||[]).length<=6) return g.slice(0,GEGEVEN_MAX);   // een getal of som
-  if(res&&res.mis) return g.slice(0,GEGEVEN_MAX);   // een bekende denkfout
-  const juist=String((res&&res.juist!=null&&res.juist!=='')?res.juist:(it&&it.antw!=null&&typeof it.antw!=='object'?it.antw:'')).trim().toLowerCase();
-  if(/^[\p{L}'’-]{1,20}$/u.test(g)&&juist&&woordAfstand(g.toLowerCase(),juist)<=Math.min(3,Math.max(1,Math.floor(juist.length/2)))) return g;   // één woord dat op het goede antwoord lijkt (spelfout), geen los ander woord zoals een naam
-  return '[eigen antwoord, '+g.length+' tekens]' }
+  let pre='', t=g; const zm=/^(zin \d{1,2}: ?)(.*)$/.exec(g); if(zm){ pre=zm[1]; t=zm[2].trim() }   // saboteur: "zin N: " is van ons
+  let eenh=''; if(it&&Array.isArray(it.eenheden)){ const u=it.eenheden.map(String).find(u=>u&&t.endsWith(' '+u)); if(u){ eenh=' '+u; t=t.slice(0,-eenh.length).trim() } }
+  if(t&&/^[-+]?[\d\s.,:\/%€()=x×·-]+$/.test(t)&&(t.match(/\d/g)||[]).length<=6) return (pre+t+eenh).slice(0,GEGEVEN_MAX);   // een kaal getal of som
+  const juist=kaalT((res&&res.juist!=null&&res.juist!=='')?res.juist:(it&&it.antw!=null&&typeof it.antw!=='object'?it.antw:''));
+  if(t&&t.length<=60&&juist&&woordAfstand(t.toLowerCase(),juist)<=Math.min(3,Math.max(1,Math.floor(juist.length/2)))) return (pre+t).slice(0,GEGEVEN_MAX);   // bijna het goede antwoord: een spelfout
+  return pre+anders(t) }
+// Oude foutenbank en wachtrij op dit apparaat: één keer opnieuw door dezelfde regel (zonder de vraag erbij: alleen getal of spelfout).
+function gegevenOpschonen(st){ if(!st||typeof st!=='object') return st;
+  const schoon=o=>{ if(o&&typeof o==='object'&&o.gegeven!=null&&o.gegeven!=='') o.gegeven=gegevenVeilig({vorm:o.vorm},{gegeven:o.gegeven,juist:o.juist}) };
+  if(st.fb&&typeof st.fb==='object') for(const k of Object.keys(st.fb)) schoon(st.fb[k]);
+  try{ if(typeof outbox==='function'){ const l=outbox(); if(Array.isArray(l)&&l.some(e=>e&&e.gegeven)){ l.forEach(schoon); zetOutbox(l) } } }catch(e){}
+  st.gv=1; return st }
 // res: {goed, zeker(bool|null), gegeven, juist, mis, fouttype}
 function verwerk(it,res){
   const ld=LD[it.ld]; const x=Object.assign({},ldS(it.ld)); const nu=Date.now();
@@ -214,9 +226,12 @@ function nietMcVormen(ld){ let vs=[...new Set(vormen(ld))].filter(v=>v!=='mc');
   if(typeof sjabloonFilter==='function'&&vs.length) vs=[...new Set(sjabloonFilter(ld,vs))];
   if(typeof invoerStap==='function'&&invoerStap(ld)==='tik') vs=vs.filter(v=>['koppel','volgorde','tik','twee'].concat(TIKVORMEN).includes(v));
   return vs }
+// tweelingvragen: de hele ronde telt mee, spiegelvragen ook (keuring 16)
+const RONDE_TW = 60;
+function rondeTweeling(x){ if(!x||typeof SES==='undefined'||!SES||!SES.tw) return false; const gehad=[].concat(...SES.tw); return tweelingSleutels(x).some(k=>gehad.includes(k)) }
 function andereVorm(it){
   const ld=LD[it.ld]; if(!ld) return null; const vs=nietMcVormen(ld);
-  const gehad=(typeof SES!=='undefined'&&SES&&SES.tw)?[].concat(...SES.tw.slice(-15)):[];   // geen tweelingvraag van wat net geweest is
+  const gehad=(typeof SES!=='undefined'&&SES&&SES.tw)?[].concat(...SES.tw):[];   // geen tweelingvraag van wat net geweest is
   for(const vorm of shuffle(vs)) for(let k=0;k<30;k++){   // sommige opgaven kunnen een vorm niet (dan wordt het meerkeuze): andere seed proberen
     try{ const n=maakItem(it.ld,{trede:it.trede,bron:it.bron,vorm}); if(n.vorm!=='mc'&&!tweelingSleutels(n).some(x=>gehad.includes(x))){ if(it.leeropdracht) n.leeropdracht=it.leeropdracht; return it.lang?taalladder(n):n } }catch(e){} }
   return null }

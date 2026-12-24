@@ -133,6 +133,7 @@ function laad(){
   try{ S=lees(KEY) }catch(e){ S=null }
   if(!S){ try{ S=lees(KEY+'-reserve') }catch(e){} }
   if(S&&(S.ver||1)<VER){ try{ localStorage.setItem(KEY+'-v1-kopie',JSON.stringify(S)) }catch(e){} S=migreer(S); bewaar(false) }
+  if(S&&!S.gv){ try{ gegevenOpschonen(S); bewaar(false) }catch(e){} }   // getypte tekst van vóór 24-12 (privacy)
 }
 function bewaar(sync=true){
   if(!S) return; S.upd=Date.now();

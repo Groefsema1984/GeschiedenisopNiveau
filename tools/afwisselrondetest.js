@@ -13,13 +13,15 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
   // echte oefenronde (24-12): elke getoonde vraag telt, ook spiegel-, herhaal-, onderhoud- en succesvragen
   const ronde=await p.evaluate(()=>{ const kopie=JSON.parse(JSON.stringify(S)); const fout=[]; let totaal=0, spiegels=0, bronnen={};
     const nivs=[...new Set(LDS.map(l=>l.niv))];
-    for(const niv of nivs) for(let r=0;r<4;r++){
+    const mcAlleen=niv=>LDS.filter(l=>l.niv===niv&&!l.oefen&&!l.film&&nietMcVormen(l).length===0); let ldRondes=0;
+    for(const niv of nivs) for(let r=0;r<7;r++){   // r 0-3: slimme ronde; r 4-6: één leerdoel oefenen dat alleen meerkeuze kan (keuring 16)
+      const ldR=r>=4?mcAlleen(niv)[r-4]:null; if(r>=4&&!ldR) continue; if(ldR) ldRondes++;
       S.niv=niv; S.max=Math.max(S.max||niv,niv); S.ld={}; S.fb={};
       // wat voorgeschiedenis: beheerste leerdoelen (voor succes en onderhoud) en open fouten (voor herhaal)
       LDS.filter(l=>l.niv<=niv).forEach((l,i)=>{ if(i%3===0) S.ld[l.id]={n:20,b:90,tr:3,u:Date.now()-20*864e5,l:Date.now()-20*864e5}; else if(i%3===1) S.ld[l.id]={n:6,b:50,tr:3,u:Date.now()} });
       // uitleg vooraf (intro) overslaan: die is geen vraag
       const intro=()=>{ try{ if(typeof INTRO_IT!=='undefined'&&INTRO_IT&&!(Q&&Q.klaar===false&&Q.it)){ const x=INTRO_IT; INTRO_IT=null; (typeof _toonItemIntro==='function'?_toonItemIntro:toonItem)(x) } }catch(e){} };
-      Q=null; startOefen({modus:'slim',n:30}); intro(); const v=[]; let stap=0;
+      Q=null; startOefen(ldR?{modus:'ld',ld:ldR.id,niv}:{modus:'slim',n:30}); intro(); const v=[]; let stap=0;
       while(SES&&SES.soort==='oefen'&&Q&&Q.it&&stap<80){ stap++; const it=Q.it; v.push(it.vorm); (window._bv=window._bv||[]).push(it.vorm+':'+it.bron+':'+it.ld+':'+(SES.vormen||[]).slice(-3).join('/')); bronnen[it.bron||'?']=(bronnen[it.bron||'?']||0)+1; if(it.bron==='spiegel') spiegels++;
         if(it.vorm==='faded1'&&typeof voorbeeldVerder==='function'){ voorbeeldVerder(); intro(); if(Q.it===it) break; continue }
         Q.klaar=true; const goed=Math.random()<.55, res={goed,zeker:Math.random()<.5,gegeven:'',juist:''};
@@ -28,8 +30,8 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
         if(document.querySelector('button[onclick="naarSpiegel()"]')) naarSpiegel(); else naVraag(); intro();
         if(document.querySelector('#scherm .eind, .eindscherm')||!Q||Q.it===it) break }
       totaal+=v.length; const s=v.join(','); if(/(^|,)mc,mc,mc(,|$)/.test(s)) fout.push('niveau '+niv+': '+window._bv.slice(-v.length).join(',').replace(/^.*?((?:[^,]*,){3}mc:[^,]*,mc:[^,]*,mc:[^,]*).*$/,'$1')) }
-    S=kopie; bewaar(false); try{ go('home') }catch(e){} return {fout,totaal,spiegels,bronnen} });
-  ok(ronde.totaal>200,'echte oefenrondes gespeeld: '+ronde.totaal+' vragen, '+ronde.spiegels+' spiegelvragen, bronnen '+JSON.stringify(ronde.bronnen));
+    S=kopie; bewaar(false); try{ go('home') }catch(e){} return {fout,totaal,spiegels,bronnen,ldRondes} });
+  ok(ronde.totaal>200,'echte oefenrondes gespeeld: '+ronde.totaal+' vragen, '+ronde.spiegels+' spiegelvragen, '+ronde.ldRondes+' rondes één leerdoel (alleen meerkeuze), bronnen '+JSON.stringify(ronde.bronnen));
   ok(!ronde.fout.length,'echte oefenronde (ook spiegel, herhaal, onderhoud, succes): nooit drie keer meerkeuze '+ronde.fout.slice(0,2).join(' | ').slice(0,400));
   ok(!errs.length, 'geen JavaScript-fouten ' + errs.slice(0, 3).join(' | '));
   await b.close(); if (srv) srv.kill();
