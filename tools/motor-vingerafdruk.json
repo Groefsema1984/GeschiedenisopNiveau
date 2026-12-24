@@ -17,7 +17,7 @@
   "adaptief.js:domStatus": "af78428c93a7",
   "adaptief.js:aandachtspunten": "5afeaada8667",
   "adaptief.js:werkDomBij": "e9892f7691eb",
-  "adaptief.js:foutenbank": "18dda9405307",
+  "adaptief.js:foutenbank": "2f24cb8a5a3e",
   "adaptief.js:NOODREM_DAGEN": "2832c99a962a",
   "adaptief.js:jongVoorbeeld": "3d130db2197c",
   "adaptief.js:succesItem": "e306218b534d",
@@ -26,6 +26,15 @@
   "adaptief.js:checkVastgelopen": "813283a8b82a",
   "adaptief.js:checkNiveauOmlaag": "57e29c889d9f",
   "adaptief.js:badgesBijwerken": "a5681a1dd5ca",
+  "adaptief.js:GEGEVEN_MAX": "7751c8293485",
+  "adaptief.js:gegevenVeilig": "7e4b01999e1e",
+  "adaptief.js:oefenVormen": "8f4249f4d51c",
+  "adaptief.js:tweeKeerMc": "95b9054cac45",
+  "adaptief.js:nietMcVormen": "a8c108f65fc0",
+  "adaptief.js:andereVorm": "9de309e90486",
+  "adaptief.js:afgewisseld": "6c4ec7693f2e",
+  "adaptief.js:nietMcItem": "df7a8b9f4810",
+  "adaptief.js:vormGetoond": "1de4e583c6bd",
   "herhalen.js:HERHAAL_DAGEN": "6b92661eff53",
   "herhalen.js:DAG": "7b5f01c75ad5",
   "herhalen.js:onderhoudBij": "75b3daac1e9e",
@@ -79,6 +88,6 @@
   "kwaliteit.js:meldOpen": "381cfef873df",
   "kwaliteit.js:meldDicht": "5747e4407b52",
   "kwaliteit.js:meldTekst": "f87030c17c78",
-  "kwaliteit.js:meldStuur": "6ed96ea8b101"
+  "kwaliteit.js:meldStuur": "fe2842fbce3f"
  }
 }
