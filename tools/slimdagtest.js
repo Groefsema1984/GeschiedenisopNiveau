@@ -45,19 +45,26 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   const bw=await p.evaluate(()=>JSON.parse(localStorage.getItem('opn-slimrest-vak')||'null'));
   ok(bw&&bw.deel==='herhaal'&&bw.rest>=175&&bw.rest<=180,'tussendoor bewaard: nog 3 minuten in deel herhaal');
   await p.evaluate(()=>sessionStorage.clear());   /* app dicht: sessionStorage weg, localStorage blijft */
+  await p.goto(URL+'&slimverder=1'); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot>Date.now()+170000&&s.tot<Date.now()+181000,'app opnieuw open, "Ga verder waar je was" (?slimverder=1): verder met nog 3 minuten in plaats van 10');
+  await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+8000)); opnSlimBalk(); sessionStorage.clear() });
+  ok((await p.evaluate(()=>JSON.parse(localStorage.getItem('opn-slimrest-vak')||'null')))?.rest===0,'dicht met minder dan 15 s over: bewaard als klaar (0)');
+  await p.goto(URL+'&slimverder=1'); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot<=Date.now()+1500,'verder met minder dan 15 s: meteen klaar, geen nieuwe 10 minuten (SR2)');
+  await p.evaluate(()=>{ localStorage.setItem('opn-slimrest-vak',JSON.stringify({d:(d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())(new Date()),deel:'herhaal',rest:100})); sessionStorage.clear() });
   await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
-  ok(s.tot>Date.now()+170000&&s.tot<Date.now()+181000,'app opnieuw open, Slimme Start van vandaag: verder met nog 3 minuten in plaats van 10');
-  await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()-1000)); opnSlimBalk(); });
-  ok(!(await p.evaluate(()=>localStorage.getItem('opn-slimrest-vak'))),'blok klaar: de bewaarde rest is weg');
+  ok(s.tot>Date.now()+9*60000&&!(await p.evaluate(()=>localStorage.getItem('opn-slimrest-vak'))),'nieuwe Slimme Start (zonder slimverder): volle 10 minuten, oude rest weg');
+  await p.goto(URL.replace('slim=10','slims=1700')); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot<=Date.now()+601000,'?slims hooguit 10 minuten (SR6)');
   await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
   ok(s.tot>Date.now()+9*60000,'daarna (of de volgende dag) weer de volle 10 minuten');
   await p.evaluate(()=>{ localStorage.setItem('opn-slimrest-vak',JSON.stringify({d:'2020-1-1',deel:'herhaal',rest:100})); sessionStorage.clear() });
-  await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  await p.goto(URL+'&slimverder=1'); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
   ok(s.tot>Date.now()+9*60000,'een rest van een andere dag telt niet');
   await p.evaluate(()=>{ localStorage.setItem('opn-slimrest-vak',JSON.stringify({d:(d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())(new Date()),deel:'nieuw',rest:100})); sessionStorage.clear() });
-  await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  await p.goto(URL+'&slimverder=1'); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
   ok(s.tot>Date.now()+9*60000,'een rest van het andere deel telt niet');
-  ok(/const u = opnStartUrl\(\); try \{ \['opn-slim-tot'/.test(require('fs').readFileSync(OPN,'utf8')),'Stoppen: eerst het adres met de rest, dan pas wissen');
+  ok(/const u = opnStartUrl\(\), bijna = opnSlimTot\(\) - Date\.now\(\) < 15000;/.test(require('fs').readFileSync(OPN,'utf8')) && /location\.href = bijna \? u \+ \(u\.indexOf\('\?'\) > -1 \? '&' : '\?'\) \+ \(volgend \? 'verder=1' : 'slimklaar=1'\) : u;/.test(require('fs').readFileSync(OPN,'utf8')),'Stoppen: eerst het adres met de rest, dan pas wissen; minder dan 15 s over telt als klaar');
   { const src = require('fs').readFileSync(OPN,'utf8'); ok(/position:fixed;left:12px;bottom:calc\(12px \+ env\(safe-area-inset-bottom\)\)[^']*-webkit-touch-callout:none'/.test(src) && /b\.style\.webkitTouchCallout = 'none'; b\.setAttribute\('draggable', 'false'\)/.test(src), 'klok linksonder (niet over de naamknop) en geen voorvertoning bij lang indrukken op klok en knop');
     ok(/Over 8 seconden ga je vanzelf verder\./.test(src) && /setTimeout\(\(\) => \{ if \(document\.body\.contains\(b\) && !document\.hidden\) \{ b\.onclick\(\); location\.href = b\.href; \} \}, 8000\)/.test(src), 'tijd om: na 8 seconden vanzelf verder (ster telt ook zonder tik)');
     ok(!/if \(rest > 0\) el\.querySelectorAll\('\.voet button/.test(src), 'ook na de tijd geen Naar dashboard of Nog een ronde naast de knop'); }
