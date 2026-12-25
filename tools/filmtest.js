@@ -1,6 +1,6 @@
 // Geschiedenis op Niveau © 2026 Op Niveau. Browsertest uitlegfilmpjes (src/films.js): lijst en koppeling komen van
 // op-niveau.nl/uitleg/films (hier nagebootst). Na 2 fouten op hetzelfde leerdoel een kaartje met "Bekijk de uitleg"
-// (1x per dag per leerdoel), het filmpje opent in een venster, daarna een makkelijkere vraag. Bekeken blijft lokaal.
+// (1x per dag per leerdoel), het filmpje staat meteen als beeld en speelt met één tik, daarna een makkelijkere vraag. Bekeken blijft lokaal.
 // Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/filmtest.js
 const {chromium}=require('playwright');
 const URL='http://127.0.0.1:8765/index.html';
@@ -34,21 +34,21 @@ const wacht=async(p,fn)=>{ for(let i=0;i<200;i++){ if(await p.evaluate(fn).catch
     const kaart=document.querySelector('#qfb .filmkaart'); const tekst=kaart?kaart.textContent:'';
     const it3=maakItem(ld,{trede:3,bron:'oefen'}); Q={it:it3,keuze:null,klaar:false}; go('quiz'); verwerk(it3,fout); toonFeedback(it3,fout);
     const na3=!!document.querySelector('#qfb .filmkaart');
-    return {na1,kaart:!!kaart,tekst,na3,gekozen:filmVoorLd(ld).id};
+    return {na1,kaart:!!kaart,video:!!(kaart&&kaart.querySelector('video.filmvideo[poster]')),tekst,na3,gekozen:filmVoorLd(ld).id};
   },leerdoel);
   ok(!r.na1,'na 1 fout nog geen filmkaartje');
-  ok(r.kaart&&/Bekijk de uitleg/.test(r.tekst),'na 2 fouten op hetzelfde leerdoel: kaartje met "Bekijk de uitleg"');
+  ok(r.kaart&&r.video&&!/Bekijk de uitleg/.test(r.tekst),'na 2 fouten op hetzelfde leerdoel: kaartje met het filmpje meteen als beeld (geen knop)');
   ok(!r.na3,'hoogstens 1x per dag per leerdoel');
   ok(r.gekozen==='g6-test','bij meer films: de groep die het dichtst bij het niveau ligt');
   await p.evaluate(ld=>{ const it=maakItem(ld,{trede:3,bron:'oefen'}); Q={it,keuze:null,klaar:false}; go('quiz'); localStorage.removeItem('opn-films-geschiedenis');
     const f=filmNaFout; SES.ldFout={}; const fout={goed:false,zeker:true,gegeven:'1',juist:'2'}; toonFeedback(it,fout); toonFeedback(it,fout) },leerdoel);
-  await p.click('#qfb .filmkaart button'); await p.waitForTimeout(300);
-  const v=await p.evaluate(()=>{ const l=document.getElementById('filmLaag'); const vid=l&&l.querySelector('video'); return {open:!!l,src:vid&&vid.querySelector('source').src,track:vid&&vid.querySelector('track').src,modal:l&&l.getAttribute('aria-modal'),probeer:!!(l&&[...l.querySelectorAll('button')].some(b=>/Probeer/.test(b.textContent)))} });
-  ok(v.open&&v.modal==='true','filmpje opent in een venster');
+  await p.evaluate(()=>document.querySelector('#qfb .filmkaart video').dispatchEvent(new Event('play'))); await p.waitForTimeout(300);
+  const v=await p.evaluate(()=>{ const k=document.querySelector('#qfb .filmkaart'); const vid=k&&k.querySelector('video'); return {open:!!vid&&!document.getElementById('filmLaag'),src:vid&&vid.querySelector('source').src,track:vid&&vid.querySelector('track').src,probeer:!!(k&&[...k.querySelectorAll('.filmna:not([hidden]) button')].some(b=>/Probeer/.test(b.textContent)))} });
+  ok(v.open,'filmpje staat meteen als beeld in de feedback en speelt met één tik, zonder venster');
   ok(/op-niveau\.nl\/uitleg\/films\/geschiedenis\/g6-test\.mp4$/.test(v.src||'')&&/g6-test\.vtt$/.test(v.track||''),'film en ondertitels van op-niveau.nl');
   ok(v.probeer,'knop om daarna zelf een vraag te proberen');
-  await p.evaluate(()=>document.querySelector('#filmLaag video').dispatchEvent(new Event('play')));
-  await p.evaluate(()=>[...document.querySelectorAll('#filmLaag button')].find(b=>/Probeer/.test(b.textContent)).click()); await p.waitForTimeout(300);
+  await p.evaluate(()=>document.querySelector('#qfb .filmkaart video').dispatchEvent(new Event('play')));
+  await p.evaluate(()=>[...document.querySelectorAll('#qfb .filmkaart button')].find(b=>/Probeer/.test(b.textContent)).click()); await p.waitForTimeout(300);
   const na=await p.evaluate(()=>({dicht:!document.getElementById('filmLaag'),bron:Q.it.bron,trede:Q.it.trede,ld:Q.it.ld,label:document.getElementById('app').textContent,lokaal:JSON.parse(localStorage.getItem('opn-films-geschiedenis')||'{}'),staat:JSON.stringify(S)}));
   ok(na.dicht&&na.bron==='film'&&na.trede===2&&na.ld===leerdoel,'na het filmpje: makkelijkere vraag van hetzelfde leerdoel');
   ok(/Na het filmpje/.test(na.label),'label "Na het filmpje · probeer het zelf"');
@@ -56,7 +56,7 @@ const wacht=async(p,fn)=>{ for(let i=0;i<200;i++){ if(await p.evaluate(fn).catch
   ok(!/g6-test|opn-films/.test(na.staat),'niets over filmpjes in de staat die naar de server gaat');
   // nieuw leerdoel: knop bij de leeropdracht
   const nieuw=await p.evaluate(ld=>{ const it=maakItem(ld,{trede:3,bron:'nieuw'}); it.leeropdracht=true; return leeropdrachtHtml(it) },leerdoel);
-  ok(/Bekijk ook het uitlegfilmpje/.test(nieuw),'bij een nieuw leerdoel: filmpje naast de leeropdracht');
+  ok(/<video class="filmvideo"/.test(nieuw)&&!/Bekijk ook/.test(nieuw),'bij een nieuw leerdoel: filmpje meteen als beeld bij de leeropdracht');
   // bibliotheek: eigen niveau bovenaan
   await p.evaluate(()=>go('films')); await p.waitForTimeout(200);
   const bib=await p.evaluate(()=>({kop:document.querySelector('#app .kaart .kaartkop').textContent,eerste:document.querySelector('#app .filmtegel').textContent,meer:document.querySelectorAll('#app details.kaart').length,bekeken:/✓ bekeken/.test(document.getElementById('app').textContent)}));
