@@ -7,7 +7,9 @@
 // - directe feedback die naar het kenmerk in het plaatje wijst (Hattie & Timperley 2007);
 // - vanaf niveau 5 soms "Waaraan zag je het?" na een goede plaatsing: zelfuitleg als generatieve strategie (Fiorella & Mayer 2016).
 // Keuring 16 (25-12): eruit omdat ze bij twee tijdvakken passen (ENIAC 9/10, Bayeux 3/4), niet bij een kenmerk van het tijdvak horen
-// (piramides bij tijdvak 2) of geen PD/CC0 zijn (Lascaux CC BY-SA, bevrijding 'no known restrictions'). Tijdvak 8 heeft nog geen geschikt plaatje.
+// (piramides bij tijdvak 2), of omdat de licentie op Commons niet zeker PD/CC0 is (Lascaux, bevrijding: de beeldbank zegt publiek domein,
+// de keuring zag CC BY-SA en 'no known restrictions'; nog na te gaan). Herkeuring: ook de kruistocht (ridders lijken tijdvak 3) en de
+// handschriften (monniken schreven ook in tijdvak 4) eruit. Tijdvak 3, 4 en 8 hebben nog geen plaatje dat maar bij één tijdvak past.
 // Alleen plaatjes waarop je het kenmerk echt ziet (geen 'seductive details'): geen portretten, geen titelpagina, geen feestfoto,
 // niet het Parthenon (in de steigers, met hijskraan). Elk plaatje is met de hand bekeken (25-12). Alleen de eerste poging telt (gewone mc-nakijk).
 // PLAATS[id] = [wat je ziet (na "Zie je ..."), korte kenmerkzin voor "Waaraan zag je het?"]
@@ -17,9 +19,6 @@ const PLAATS = {
   'colosseum':['de grote ronde arena met bogen','Een Romeinse arena met bogen'],
   'griekse-vaas':['de beschilderde Griekse vaas','Een vaas met Griekse figuren'],
   'denarius':['de zilveren munt met het hoofd van een keizer','Een munt met het hoofd van een keizer'],
-  'book-of-kells':['de versierde letters, met de hand gemaakt','Versierde letters, met de hand gemaakt'],
-  'utrechts-psalter':['de tekeningen en letters, met de hand gemaakt','Tekeningen en letters, met de hand gemaakt'],
-  'kruistocht':['de ridders bij een stad met hoge muren','Ridders bij een stad met muren'],
   'beeldenstorm':['de mensen die beelden uit een kerk halen','Mensen vernielen beelden in een kerk'],
   'mercator-kaart':['de wereldkaart voor zeelieden, met Amerika erop','Een wereldkaart met Amerika erop'],
   'grachtenpand':['de grote huizen van kooplieden aan de gracht','Grote koopmanshuizen aan een gracht'],
@@ -30,7 +29,7 @@ const PLAATS = {
   'maanlanding':['de astronaut op de maan','Een astronaut op de maan']
 };
 // kenmerken die ook op andere plaatjes te zien zijn (handgemaakte letters en tekeningen staan ook op prenten en kaarten): nooit als foute keuze bij "Waaraan zag je het?"
-const PLAATS_NIET_ALS_AFLEIDER = ['book-of-kells','utrechts-psalter'];
+const PLAATS_NIET_ALS_AFLEIDER = [];
 // bronnen: beeldbank (g4-beeld-data.js, alle PD of CC0, nagekeken 22-12); kenmerken van de tijdvakken uit TIJDVAKKEN (g0-data.js)
 const plaatsBeelden = n => BEELDEN.filter(b=>PLAATS[b.id]&&!b.geenTv&&b.tv<=Math.max(beeldTot(n),4));
 // Niveau 1 (groep 5, begin) nog niet: daar is de tijdlijn nog nieuw. Vanaf niveau 2 alle tijdvakken die het kind al kent, minstens 1 t/m 4.
