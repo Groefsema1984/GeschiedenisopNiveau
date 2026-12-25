@@ -122,8 +122,8 @@ function meldDicht(){ const vak=$('#meldVak'); if(vak) vak.innerHTML=`<button ty
 const MELD_GEGEVEN_MAX=30;
 const MELD_TEL=/^(nul|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig|honderd|duizend|miljoen|zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)(de|ste|e|en|s)?$/;
 function meldLijstUitTekst(t){
-  const w={blok:new Set(),naam:new Set(),nl:new Set(),en:new Set()};let deel=null;
-  for(const r of String(t).split('\n')){ if(r==='#blok'||r==='#naam'||r==='#nl'||r==='#en'){deel=w[r.slice(1)];continue} if(deel&&r&&r[0]!=='#') deel.add(r) }
+  const w={blok:new Set(),naam:new Set(),nl:new Set(),en:new Set(),groep:new Set()};let deel=null;
+  for(const r of String(t).split('\n')){ if(r==='#blok'||r==='#naam'||r==='#nl'||r==='#en'||r==='#groep'){deel=w[r.slice(1)];continue} if(deel&&r&&r[0]!=='#') deel.add(r) }
   return w;
 }
 // de vormen van een getypt woord terug naar het woord uit de lesstof: lampjes -> lamp, katten -> kat, bomen -> boom,
@@ -145,29 +145,27 @@ function meldStammen(k,engels){
 function meldGegeven(g,vraag,opties,w,engels){
   if(typeof g!=='string'||!w||!w.nl||!w.nl.size) return null;
   const n=g.normalize('NFKC');
-  if(/[\p{C}\p{N}<>&@]/u.test(n)) return null;
+  if(/[\p{C}\p{N}<>&@:\/]/u.test(n)) return null;
   const s=n.toLowerCase().replace(/\s+/g,' ').trim();
   if(s.length<2||s.length>MELD_GEGEVEN_MAX||!/^[a-zà-öø-ÿ' -]+$/.test(s)) return null;
-  const woorden=s.split(' ');
-  if(woorden.length>2) return null;
+  // ronde 5 (keuring 16, 25-12): één woord, eventueel met een lidwoord ervoor. Meer woorden alleen als die hele woordgroep
+  // letterlijk zo een antwoord van dit vak is (tweede kamer, rode loper): een lijst van woordgroepen, niet per woord.
+  // Zo kan een voornaam + achternaam of een naam + woonplaats er nooit door. Geen samenstellingen buiten de lijst.
+  const kern=s.replace(/^(?:de|het|een|'t|the|an|a) /,'');
+  if(kern.indexOf(' ')>-1||kern.indexOf('-')>-1) return w.groep&&w.groep.has(kern)?s:null;
+  const k=kern.replace(/^'+|'+$/g,'');
+  if(k.length<2) return null;
+  for(const y of meldStammen(k,engels)) if(w.blok.has(y)) return null;   // ook mailtje, appjes: de stoplijst geldt voor elke vorm
   const bekend=new Set(String((vraag==null?'':vraag)+' '+(opties==null?'':opties)).normalize('NFKC').toLowerCase().split(/[^a-zà-öø-ÿ'-]+/));
-  const heeft=x=>{ for(const y of meldStammen(x,engels)) if(y.length>=2&&w.nl.has(y)&&!w.blok.has(y)) return true; return false };
-  // samenstelling van twee woorden uit de lesstof (fietslampje), maar nooit iets wat op een straatnaam eindigt (molenweg)
-  const samen=x=>{ if(x.length<8||/(straat|laan|weg|plein|pad|singel|dreef|gracht|kade|steeg|dijk|park|hof|plantsoen|erf|veld|baan|wijk|dorp|stad|school|waard|meer|broek|hout|horn|dam|dorp|zand|beek|berg|bergen|wolde|veen|hoek|oord|burg|huizen|kerk|woud|wouden|lo|loo|rode|drecht)$/.test(x)) return false;
-    for(let i=3;i<=x.length-3;i++) if(w.nl.has(x.slice(0,i))&&!(w.naam&&w.naam.has(x.slice(0,i)))&&heeft(x.slice(i))) return true; return false };
-  // twee losse stukjes die samen een naam zijn (em ma, lie ve): weg
-  if(woorden.length===2&&w.naam&&w.naam.has(woorden.join('').replace(/['-]/g,''))&&!w.nl.has(woorden.join(''))) return null;
-  for(const x of woorden){
-    const k=x.replace(/^['-]+|['-]+$/g,'');
-    if(k.length<2&&!(engels&&k==='a')) return null;   // Engels: 'a rose'
-    if(k.length>2&&bekend.has(k)) continue;
-    if(MELD_TEL.test(k)||/^(een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)(jarig|jarige|jaar)/.test(k)) return null;
-    for(const y of meldStammen(k,engels)) if(w.blok.has(y)) return null;   // ook mailtje, appjes: de stoplijst geldt voor elke vorm
-    if(k==='a'||w.nl.has(k)) continue;
-    if(w.naam&&w.naam.has(k)) return null;   // een voornaam alleen als hij zelf in de lesstof staat, nooit via een vorm
-    if(!heeft(k)&&!(k.length>=7&&samen(k))) return null;
-  }
-  return s;
+  if(k.length>2&&bekend.has(k)) return s;   // staat in de vraag of de opties van deze melding
+  if(MELD_TEL.test(k)||/^(een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)(jarig|jarige|jaar)/.test(k)) return null;
+  if(w.nl.has(k)) return s;   // precies een antwoordwoord van dit vak (ook roos de bloem)
+  if(w.naam&&w.naam.has(k)) return null;
+  // een gewone vorm van een antwoordwoord (lampjes -> lamp), maar nooit van een voornaam of plaats (roosje, merels: keuring R4-09)
+  const st=[...meldStammen(k,engels)];
+  if(w.naam&&st.some(y=>w.naam.has(y))) return null;
+  for(const y of st) if(y.length>=2&&w.nl.has(y)) return s;
+  return null;
 }
 // De woordenlijst van dit vak (meldwoorden.txt, rond 100 kB) laden we pas bij een melding met een getypt antwoord.
 // Lukt dat niet (offline, oude browser), dan gaat het getypte antwoord niet mee. Relatief pad: werkt ook als het vak
@@ -186,8 +184,9 @@ function meldStuur(){
   const gewoon=()=>{ if(anoniem) meldAnoniem(basis); else event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden,vraag,opties,
     juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(gegevenVeilig(it,res),GEGEVEN_MAX),goed:!!(res&&res.goed)}) };
   // getypt antwoord alleen bij "meer goede antwoorden" en een typvraag, door de witte lijst (Sander 25-12-2026, keuring 16 + 19).
+  // Rekenen stuurt nooit een getypt antwoord mee: daar zijn het bijna altijd getallen (keuring R4-11).
   // Gaat het mee, dan alleen in een losse melding zonder koppeling; een gekoppeld meldevent slaan we dan over (MG-07).
-  const getypt=reden==='meer'&&!it.opties&&res&&!res.goed&&typeof res.gegeven==='string'&&res.gegeven.trim()?res.gegeven:null;
+  const getypt=reden==='meer'&&!it.opties&&!(typeof GEZIN_APP!=='undefined'&&GEZIN_APP==='rekenen')&&res&&!res.goed&&typeof res.gegeven==='string'&&res.gegeven.trim()?res.gegeven:null;
   if(!getypt) gewoon();
   else meldLijst().then(w=>{ const g=meldGegeven(getypt,vraag,opties,w,typeof GEZIN_APP!=='undefined'&&GEZIN_APP==='engels');
     if(g) meldAnoniem(Object.assign({},basis,{gegeven:g},anoniem?{}:{kg:1})); else gewoon() });   // kg: van een gekoppeld kind, zonder te zeggen welk kind (telt mee voor het uitzetten)

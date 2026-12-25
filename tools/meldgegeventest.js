@@ -9,7 +9,7 @@ const src = fs.readFileSync(root + '/src/kwaliteit.js', 'utf8');
 const stuk = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); if (i < 0 || j < 0) throw new Error('niet gevonden: ' + a); return src.slice(i, j) };
 let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); if (!c) fouten++ };
 const lijstTekst = fs.readFileSync(root + '/meldwoorden.txt', 'utf8');
-const APP = (lijstTekst.match(/^#meldwoorden 2 ([a-z]+)\n/) || [])[1];
+const APP = (lijstTekst.match(/^#meldwoorden [23] ([a-z]+)\n/) || [])[1];
 ok(!!APP && lijstTekst.includes('\n#blok\n') && lijstTekst.includes('\n#nl\n') && lijstTekst.length < 600e3, 'meldwoorden.txt staat in de app (witte lijst van dit vak: ' + APP + ', ' + Math.round(lijstTekst.length / 1e3) + ' kB)');
 if (fs.existsSync(root + '/platform/supabase/functions/_shared/meldwoorden.js')) {   // alleen in Rekenen: de server heeft dezelfde lijst
   const js = fs.readFileSync(root + '/platform/supabase/functions/_shared/meldwoorden.js', 'utf8');
@@ -27,7 +27,7 @@ vm.createContext(ctx);
 vm.runInContext('var MELD;' + stuk('const MELD_GEGEVEN_MAX', 'const meldTekst') + stuk('const meldTekst', '\n') + '\n' + stuk('function meldStuur', '\n}\n') + '\n}\n' +
   'this.meldGegeven=meldGegeven;this.meldLijstUitTekst=meldLijstUitTekst;this.meldStuur=meldStuur;this.zet=m=>{MELD=m};this.reset=()=>{MELD_LIJST=null};', ctx);
 const W = ctx.meldLijstUitTekst(lijstTekst);
-const invoer = fs.readFileSync(root + '/tools/meldwoorden/invoer-r4.tsv', 'utf8').split('\n').filter(r => r && r[0] !== '#').map(r => r.split('\t'))
+const invoer = fs.readFileSync(root + '/tools/meldwoorden/invoer-r5.tsv', 'utf8').split('\n').filter(r => r && r[0] !== '#').map(r => r.split('\t'))
   .filter(([vak]) => vak === 'alle' || vak === APP).map(([vak, g, v]) => [JSON.parse(g), v]);
 const mis = invoer.filter(([g, v]) => (ctx.meldGegeven(g, '', '', W, APP === 'engels') !== null) !== (v === 'door'));
 ok(invoer.filter(x => x[1] === 'weg').length >= 250 && !mis.length, `invoerset ronde 3 (${APP}): ${invoer.filter(x => x[1] === 'weg').length}× weg, ${invoer.filter(x => x[1] === 'door').length}× door (mis: ${mis.map(x => JSON.stringify(x[0]) + '=' + x[1]).join(', ')})`);
@@ -38,8 +38,8 @@ const vr = 'Wat moet er voor en achter op je fiets aan?', it = { ld: 'z2', vorm:
 const wacht = () => new Promise(r => setTimeout(r, 20));
 (async () => {
   // zonder koppeling
-  ctx.zet({ it, res: { goed: false, gegeven: 'Meer links', juist: 'licht' } }); ctx.meldStuur(); await wacht();
-  ok(verstuurd.length === 1 && verstuurd[0].gegeven === 'meer links' && verstuurd[0].reden === 'meer' && !('kg' in verstuurd[0]), 'zonder koppeling: getypt antwoord gaat mee (in kleine letters, zonder vlag kg)');
+  ctx.zet({ it, res: { goed: false, gegeven: 'Fiets', juist: 'licht' } }); ctx.meldStuur(); await wacht();
+  ok(verstuurd.length === 1 && verstuurd[0].gegeven === 'fiets' && verstuurd[0].reden === 'meer' && !('kg' in verstuurd[0]), 'zonder koppeling: getypt antwoord gaat mee (in kleine letters, zonder vlag kg)');
   verstuurd.length = 0; ctx.zet({ it, res: { goed: false, gegeven: 'ik ben emma', juist: 'licht' } }); ctx.meldStuur(); await wacht();
   ok(verstuurd.length === 1 && !('gegeven' in verstuurd[0]), 'zonder koppeling: "ik ben emma" gaat nooit mee, de melding wel');
   verstuurd.length = 0; vm.runInContext('document={querySelector:()=>({value:"taal"})}', ctx); gehaald = 0;
@@ -50,13 +50,21 @@ const wacht = () => new Promise(r => setTimeout(r, 20));
   ok(verstuurd.length === 1 && !('gegeven' in verstuurd[0]), 'meerkeuze: geen getypt antwoord');
   // met koppeling
   verstuurd.length = 0; events.length = 0; vm.runInContext('S={id:"k1"}', ctx);
-  ctx.zet({ it, res: { goed: false, gegeven: 'meer links', juist: 'licht' } }); ctx.meldStuur(); await wacht();
-  ok(events.length === 0 && verstuurd.length === 1 && verstuurd[0].gegeven === 'meer links' && !('bij' in verstuurd[0]) && verstuurd[0].kg === 1 && !('id' in verstuurd[0]),
+  ctx.zet({ it, res: { goed: false, gegeven: 'fiets', juist: 'licht' } }); ctx.meldStuur(); await wacht();
+  ok(events.length === 0 && verstuurd.length === 1 && verstuurd[0].gegeven === 'fiets' && !('bij' in verstuurd[0]) && verstuurd[0].kg === 1 && !('id' in verstuurd[0]),
     'met koppeling: het getypte antwoord gaat alleen los, met de vlag kg maar zonder welk kind (R2-07); geen gekoppeld meldevent (MG-07)');
   verstuurd.length = 0; events.length = 0; ctx.zet({ it, res: { goed: false, gegeven: 'insta emma', juist: 'licht' } }); ctx.meldStuur(); await wacht();
   ok(events.length === 1 && events[0].gegeven === '[eigen antwoord]' && verstuurd.length === 0, 'met koppeling: zonder bruikbaar getypt antwoord gewoon het gekoppelde meldevent');
   verstuurd.length = 0; events.length = 0; ctx.reset(); haalOk = false; ctx.zet({ it, res: { goed: false, gegeven: 'lampje', juist: 'licht' } }); ctx.meldStuur(); await wacht();
   ok(events.length === 1 && verstuurd.length === 0, 'woordenlijst niet te laden (offline): de melding gaat wel, het getypte antwoord niet');
+  // ronde 5: Rekenen stuurt nooit een getypt antwoord mee (keuring R4-11); de melding zelf gaat wel
+  verstuurd.length = 0; events.length = 0; ctx.reset(); haalOk = true; vm.runInContext('S=null;var GEZIN_APP="rekenen"', ctx);
+  ctx.zet({ it, res: { goed: false, gegeven: 'fiets', juist: 'licht' } }); ctx.meldStuur(); await wacht();
+  ok(verstuurd.length === 1 && !('gegeven' in verstuurd[0]), 'Rekenen: nooit een getypt antwoord, wel de melding');
+  // ronde 5: meer woorden alleen als woordgroep die letterlijk een goed antwoord is; nooit voornaam + achternaam of naam + plaats
+  const g1 = [...W.groep][0];
+  ok(!g1 || ctx.meldGegeven('De ' + g1, '', '', W, APP === 'engels') === 'de ' + g1, 'een woordgroep uit de antwoorden van het vak gaat mee (ook met lidwoord): ' + g1);
+  ok(['roos bakker', 'storm visser', 'elke groen', 'iris in assen', 'max groen', 'ken bos'].every(g => ctx.meldGegeven(g, '', '', W, APP === 'engels') === null), 'voornaam + achternaam of + plaats gaat nooit mee');
   console.log(fouten ? fouten + ' fout(en)' : 'Getypt antwoord bij melding: witte lijst, nooit een naam of contactgegeven');
   process.exit(fouten ? 1 : 0);
 })();

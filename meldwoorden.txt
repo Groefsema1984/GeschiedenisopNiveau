@@ -1,4 +1,4 @@
-#meldwoorden 2 geschiedenis
+#meldwoorden 3 geschiedenis
 #blok
 account
 adres
@@ -202,6 +202,7 @@ addia
 addie
 addy
 ade
+adel
 adela
 adelaida
 adelaide
@@ -401,6 +402,7 @@ alizée
 alkmaar
 alla
 allan
+alleen
 allegra
 allene
 alli
@@ -1075,6 +1077,7 @@ belva
 belvia
 bemelen
 bemmel
+ben
 bendite
 beneden-leeuwen
 benedetta
@@ -1296,6 +1299,7 @@ bodegraven
 bodhi
 boekel
 boelenslaan
+boer
 boerakker
 boesingheliede
 boijl
@@ -1808,6 +1812,7 @@ christalle
 christan
 christean
 christel
+christen
 christi
 christiaan
 christian
@@ -2190,6 +2195,7 @@ dax
 dayle
 dayna
 ddene
+de
 dean
 deana
 deane
@@ -2325,6 +2331,7 @@ diena
 diepenheim
 diepenveen
 dierdre
+dieren
 diessen
 diete
 dieter
@@ -2333,6 +2340,7 @@ diever
 dieverbrug
 diewke
 diffelen
+dijken
 dikra
 dila
 dilan
@@ -2363,6 +2371,7 @@ diëgo
 djayden
 djordy
 dniren
+dode
 dodewaard
 dodi
 dodie
@@ -2569,6 +2578,7 @@ ebonee
 ebony
 ebru
 ece
+echt
 echteld
 echten
 echtenerbrug
@@ -2611,6 +2621,7 @@ eelderwolde
 eemdijk
 eemnes
 eemshaven
+een
 een-west
 eenrum
 eenum
@@ -2889,6 +2900,7 @@ eran
 eray
 erda
 erdem
+eren
 erena
 eric
 erica
@@ -2897,6 +2909,7 @@ erichem
 ericka
 erik
 erika
+erin
 erina
 erinn
 erinna
@@ -3679,6 +3692,7 @@ han
 hana
 hanae
 hanane
+handel
 hank
 hanna
 hannah
@@ -3781,6 +3795,7 @@ hedwiga
 hedy
 hee
 heeg
+heel
 heelsum
 heelweg
 heemserveen
@@ -3843,6 +3858,7 @@ heloise
 helsa
 helvoirt
 helyn
+hem
 hemelum
 hemmen
 hempens
@@ -3990,10 +4006,12 @@ houda
 houten
 houtigehage
 houwerzijl
+hugo
 huijbergen
 huisduinen
 huisseling
 huissen
+huizen
 huizinge
 hulda
 hulsberg
@@ -4635,6 +4653,7 @@ jul
 jule
 julee
 jules
+juli
 julia
 julian
 juliana
@@ -5267,6 +5286,7 @@ leeanne
 leek
 leela
 leelah
+leen
 leena
 leende
 leens
@@ -5576,6 +5596,7 @@ lonna
 lonne
 lonni
 lonnie
+loon
 loosbroek
 loosdrecht
 loozen
@@ -5960,6 +5981,7 @@ margret
 marguerite
 margy
 mari
+maria
 mariahout
 mariam
 mariama
@@ -6252,6 +6274,7 @@ meghann
 mehdi
 mehetabel
 mehmet
+mei
 meijel
 meike
 mel
@@ -6926,6 +6949,7 @@ noordbeemster
 noordbroek
 noordeinde
 noordeloos
+noorden
 noordgouwe
 noordhoek
 noordhorn
@@ -7710,6 +7734,7 @@ rolde
 romain
 romaisa
 romaissa
+roman
 romane
 romanie
 romaysa
@@ -8423,6 +8448,7 @@ stoddard
 stokkum
 stolwijk
 stompetoren
+storm
 stormi
 stormie
 stormy
@@ -8921,6 +8947,7 @@ valry
 valthe
 valthermond
 valérie
+van
 vanda
 vanessa
 vania
@@ -9309,6 +9336,7 @@ winschoten
 winssen
 winsum
 wintelre
+winter
 winterswijk
 wirdum
 wissal
@@ -9543,6 +9571,7 @@ zenia
 zenna
 zennewijnen
 zeno
+zetten
 zevenaar
 zevenbergen
 zevenhoven
@@ -10261,7 +10290,6 @@ hadden
 hakten
 halen
 half
-halfstok
 hand
 handel
 handelaren
@@ -10974,7 +11002,6 @@ raad
 raadsheer
 raakten
 raam
-racisme
 racistisch
 racistische
 radboud
@@ -11706,3 +11733,269 @@ zwemmen
 zwerfkei
 zwerfkeien
 zwijger
+#groep
+achtste eeuw
+achttiende eeuw
+agrarisch-urbane samenleving
+aletta jacobs
+alexander de grote
+algemene bijstandswet
+alleen rijke mannen
+alphen aan den rijn
+als graf
+amsterdam en haarlem
+ancien régime
+anne frank
+annie mg schmidt
+annie schmidt
+anton de kom
+arme ambachtsman
+atlas maior
+atlas maior van blaeu
+baruch de spinoza
+baruch spinoza
+belgische vluchteling
+bestorming van de bastille
+bij slochteren in groningen
+bleef neutraal
+bloemen en kransen
+boekdrukkunst werd uitgevonden
+boer op java
+bombardement op rotterdam
+bruiloft van boeren
+burger van een stad
+burgers en stoommachines
+caribisch gebied
+christen in rome
+christiaan huygens
+christoffel columbus
+christopher columbus
+colosseum in rome
+computer en het internet
+dat vrouwen mochten stemmen
+deltawerken werden gebouwd
+den briel
+den haag
+derde eeuw
+dertiende eeuw
+desiderius erasmus
+doden van de oorlog
+door de handel
+duitse bezetter
+economische wereldcrisis
+eduard douwes dekker
+eerste boeren
+eerste spoorlijn
+eerste wereldoorlog
+eigenaar van een plantage
+einde van de slavernij
+eise eisinga
+elfde eeuw
+er kwam meer handel
+erasmus van rotterdam
+europese integratie
+europese unie
+frankische rijk
+franse boer
+franse edelman
+franse tijd
+friese boer
+galileo galilei
+gebroken ketenen
+geloof in meerdere goden
+geloof in één god
+germaanse boer
+gouden eeuw
+grafkamer van grote zwerfkeien
+grieken en romeinen
+griekse vaas met beschildering
+grotschildering van dieren
+haar vader otto
+handelsschip van de hanze
+haven van rotterdam
+hebban olla uogala
+hebban olla vogala
+hieronymus bosch
+hij was keizer
+hiroshima en nagasaki
+hofstelsel en horigheid
+hollandse schipper
+hoofd van een klooster
+horige boer
+hugo de groot
+hugo grotius
+ijzeren gordijn
+in aken
+in azië
+in de tijd zelf
+in delft
+in echternach
+in een boekenkist
+in een klooster
+in een schuur
+in loopgraven
+in margraten in limburg
+in wageningen
+indonesische strijder
+ingenieur in den haag
+inwoner van banda
+inwoner van het eiland
+inwoner van jeruzalem
+jagers en boeren
+jeroen bosch
+johan van oldenbarnevelt
+karel de grote
+karel de vijfde
+keizer augustus
+keizer karel
+keizer karel v
+ketenen zijn gebroken
+keti koti
+kind in de fabriek
+kinderen werkten in fabrieken
+kinderwetje van van houten
+kolen en aardgas
+kolen en gas
+koning kreeg minder macht
+koning lodewijk xiv
+koning willem i
+koopman in amsterdam
+koopman van de hanze
+koude oorlog
+lodewijk de veertiende
+lof der zotheid
+luther en calvijn
+maarten luther
+mao zedong
+marga klompe
+marga klompé
+maria van bourgondie
+maria van bourgondië
+martin luther
+martin luther king
+max havelaar
+maximiliaan van oostenrijk
+meeste mensen bleven boer
+melkmeisje van vermeer
+met een fototoestel
+met stadhouder maurits
+met verzet zonder geweld
+met windmolens
+michiel adriaenszoon de ruyter
+michiel de ruyter
+moderne imperialisme
+moderne tijd
+molens van kinderdijk
+mona lisa
+monnik in een klooster
+monnik van willibrord
+monniken en ridders
+nachtwacht van rembrandt
+napoleon bonaparte
+neder-germaanse limes
+nederland gaf zich over
+nederlanden kwamen in opstand
+nederlandse bestuurder
+nederlandse soldaat
+negende eeuw
+negentiende eeuw
+nieuwe waterweg
+om zich te beschermen
+onafhankelijkheid van suriname
+ontdekkers en hervormers
+oranje gevoel
+paleis van versailles
+parthenon in athene
+piramides van gizeh
+pluk van de petteflet
+pluriforme samenleving
+primaire bron
+prins willem van oranje
+pruiken en revoluties
+regenten en vorsten
+reizen ging veel sneller
+rembrandt van rijn
+republiek werd rijk
+ridders op kruistocht
+rijke amsterdamse kooplieden
+rijke regent
+ring om saturnus
+romeinse bestuurder
+romeinse limes
+romeinse munt
+romeinse soldaat
+rotterdamse haven
+sara burgerhart
+scheiding der machten
+schutters die erop staan
+secundaire bron
+slaaf in athene
+sociale kwestie
+soldaten in de loopgraven
+sovjet-unie viel uit elkaar
+spaanse koning
+spaanse koning filips ii
+speren en geweren
+stadhouder willem de vijfde
+stadhouder willem v
+steden en staten
+steden groeiden
+steden kregen stadsrechten
+suriname en de antillen
+tachtigjarige oorlog
+tekening van een slavenschip
+televisie en computer
+tiende eeuw
+tijd van wereldoorlogen
+tot slaaf gemaakte vrouw
+tot slaaf gemaakten zelf
+trouw zijn en meevechten
+twaalfde eeuw
+twee minuten
+tweede eeuw
+tweede wereldoorlog
+twintigste eeuw
+uit engeland
+utrechts psalter
+van de eerste computers
+van gogh
+van het raam links
+van oldenbarnevelt
+vaste achternaam
+veertiende eeuw
+verenigde staten
+verlicht absolutisme
+vernis werd donker
+vierde eeuw
+vijfde eeuw
+vijftiende eeuw
+vincent van gogh
+voc en de wic
+voc en wic
+voc wordt opgericht
+voorstander van de wet
+vrije burger van athene
+vroegmoderne tijd
+vuistbijl van steen
+werd erin geslagen
+west-romeinse rijk viel uiteen
+wetenschappelijke revolutie
+wij slaven van suriname
+wijk bij duurstede
+willem de eerste
+willem de vijfde
+willem de zwijger
+willem i
+willem v
+willem van oranje
+wo i
+wo ii
+ze herstellen schade
+ze mochten stemmen
+ze schenkt melk
+ze schreven veel op
+zeeman van columbus
+zeeuwse boer
+zestiende eeuw
+zevende eeuw
+zeventiende eeuw

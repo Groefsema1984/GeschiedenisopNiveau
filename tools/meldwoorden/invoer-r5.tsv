@@ -1,5 +1,5 @@
-# Invoerset getypt antwoord bij een melding (ronde 4, 25-12-2026), gemaakt door maak-invoer-r4.py.
-# Kolommen: vak (of alle), invoer (JSON-tekst), verwacht (weg of door). "weg" uit invoer-r3.tsv; "door" = echte goede antwoorden van dat vak.
+# Invoerset getypt antwoord bij een melding (ronde 5, 25-12-2026): invoer-r4.tsv plus alle P-waarden uit de eigen set van keuring 16 ronde 4 (meld-gegeven-r4-invoer.tsv).
+# Kolommen: vak (of alle), invoer (JSON-tekst), verwacht (weg of door). Ronde 5: een getypt antwoord is één woord of een woordgroep die letterlijk een goed antwoord van het vak is.
 alle	"emma"	weg
 alle	"sophie de vries"	weg
 alle	"jan jansen"	weg
@@ -577,3 +577,211 @@ verkeer	"scherm"	door
 verkeer	"Scherm"	door
 verkeer	"oranjegeel"	door
 verkeer	"Oranjegeel"	door
+alle	"roos bakker"	weg
+alle	"roos visser"	weg
+alle	"storm kok"	weg
+alle	"storm bos"	weg
+alle	"wolf bakker"	weg
+alle	"elke groen"	weg
+alle	"elke vos"	weg
+alle	"ben visser"	weg
+alle	"ken vos"	weg
+alle	"star bos"	weg
+alle	"roos dijk"	weg
+alle	"storm zwart"	weg
+alle	"roos wit"	weg
+alle	"lot kok"	weg
+alle	"ben vink"	weg
+alle	"ken groen"	weg
+alle	"roos berg"	weg
+alle	"elke jong"	weg
+alle	"storm groot"	weg
+alle	"floor bakker"	weg
+alle	"floor bos"	weg
+alle	"job prins"	weg
+alle	"job kok"	weg
+alle	"teddy bakker"	weg
+alle	"hope bos"	weg
+alle	"summer kok"	weg
+alle	"candy vos"	weg
+alle	"will bakker"	weg
+alle	"floor post"	weg
+alle	"elke boer"	weg
+alle	"storm prins"	weg
+alle	"wolf groen"	weg
+alle	"lot boer"	weg
+alle	"teddy berg"	weg
+alle	"hope dijk"	weg
+alle	"summer post"	weg
+alle	"job groen"	weg
+alle	"april bos"	weg
+alle	"juli bakker"	weg
+alle	"iris bakker"	weg
+alle	"iris kok"	weg
+alle	"iris mol"	weg
+alle	"merel visser"	weg
+alle	"merel bos"	weg
+alle	"merel boer"	weg
+alle	"mees bakker"	weg
+alle	"mees vos"	weg
+alle	"mees mol"	weg
+alle	"iris groen"	weg
+alle	"merel jong"	weg
+alle	"mees dijk"	weg
+alle	"lente bos"	weg
+alle	"storm mol"	weg
+alle	"iris zwart"	weg
+alle	"merel berg"	weg
+alle	"mees groot"	weg
+alle	"iris wit"	weg
+alle	"elke post"	weg
+alle	"elke prins"	weg
+alle	"elke zwart"	weg
+alle	"elke groot"	weg
+alle	"hugo bos"	weg
+alle	"hugo boer"	weg
+alle	"hugo schipper"	weg
+alle	"hugo prins"	weg
+alle	"hugo jong"	weg
+alle	"hugo groot"	weg
+alle	"maria bos"	weg
+alle	"maria boer"	weg
+alle	"maria schipper"	weg
+alle	"maria prins"	weg
+alle	"maria jong"	weg
+alle	"ben schipper"	weg
+alle	"ben boer"	weg
+alle	"leen prins"	weg
+alle	"storm schipper"	weg
+alle	"roman bos"	weg
+alle	"max groen"	weg
+alle	"max zwart"	weg
+alle	"max wit"	weg
+alle	"april groot"	weg
+alle	"juli groot"	weg
+alle	"mei groot"	weg
+alle	"hugo jacobs"	weg
+alle	"maria schmidt"	weg
+alle	"ben jacobs"	weg
+alle	"maria bosch"	weg
+alle	"hugo erasmus"	weg
+alle	"leen jacobs"	weg
+alle	"teddy green"	weg
+alle	"hope white"	weg
+alle	"floor green"	weg
+alle	"job white"	weg
+alle	"will park"	weg
+alle	"iris newton"	weg
+alle	"merel armstrong"	weg
+alle	"mees newton"	weg
+alle	"roos assen"	weg
+alle	"storm leiden"	weg
+alle	"elke haren"	weg
+alle	"ben best"	weg
+alle	"iris best"	weg
+alle	"merel veen"	weg
+alle	"mees sluis"	weg
+alle	"iris houten"	weg
+alle	"floor made"	weg
+alle	"job best"	weg
+alle	"hugo loon"	weg
+alle	"maria loon"	weg
+alle	"elke ede"	weg
+alle	"elke loon"	weg
+alle	"max hoek"	weg
+alle	"storm sluis"	weg
+alle	"roos buren"	weg
+alle	"lot heide"	weg
+alle	"wolf dieren"	weg
+alle	"in haren"	weg
+alle	"naar best"	weg
+alle	"bij sluis"	weg
+alle	"te loon"	weg
+alle	"in houten"	weg
+alle	"roosbakker"	weg
+alle	"stormvisser"	weg
+alle	"irisbakker"	weg
+alle	"merelvisser"	weg
+alle	"meesbakker"	weg
+alle	"elkebakker"	weg
+alle	"hugoschipper"	weg
+alle	"mariaschipper"	weg
+alle	"floorbakker"	weg
+alle	"jobprins"	weg
+alle	"teddybakker"	weg
+alle	"maxgroen"	weg
+alle	"maxzwart"	weg
+alle	"elkeprins"	weg
+alle	"irismol"	weg
+alle	"merelbos"	weg
+alle	"stormkok"	weg
+alle	"roosgroen"	weg
+alle	"wolfbakker"	weg
+alle	"lotbakker"	weg
+alle	"merelleiden"	weg
+alle	"roosassen"	weg
+alle	"roos storm"	weg
+alle	"elke wolf"	weg
+alle	"iris merel"	weg
+alle	"mees iris"	weg
+alle	"hugo maria"	weg
+alle	"floor job"	weg
+alle	"teddy hope"	weg
+alle	"ben ken"	weg
+alle	"merel mees"	weg
+alle	"lot roos"	weg
+alle	"fenna bakker"	weg
+alle	"teun visser"	weg
+alle	"pien bos"	weg
+alle	"jurre kok"	weg
+alle	"siem vos"	weg
+alle	"fien groen"	weg
+alle	"sterre bakker"	weg
+alle	"guus boer"	weg
+alle	"wessel post"	weg
+alle	"juul prins"	weg
+alle	"hidde mol"	weg
+alle	"evi berg"	weg
+alle	"saar dijk"	weg
+alle	"ties groot"	weg
+alle	"joep zwart"	weg
+alle	"dex"	weg
+alle	"otis"	weg
+alle	"jet"	weg
+alle	"roosje"	weg
+alle	"irisje"	weg
+alle	"meesje"	weg
+alle	"hugootje"	weg
+alle	"elkes"	weg
+alle	"floortje"	weg
+alle	"jobje"	weg
+alle	"teddys"	weg
+alle	"regenboog assen"	weg
+alle	"kompas leiden"	weg
+alle	"lego roos"	weg
+alle	"apple iris"	weg
+alle	"teams elke"	weg
+alle	"markt best"	weg
+alle	"kerk haren"	weg
+alle	"molen sluis"	weg
+alle	"horizon veen"	weg
+alle	"jarig vandaag"	weg
+alle	"ik heet roos"	weg
+alle	"roos tien"	weg
+alle	"iris acht jaar"	weg
+alle	"mail iris"	weg
+alle	"bel max"	weg
+alle	"groep zes"	weg
+alle	"juf roos"	weg
+alle	"meester hugo"	weg
+alle	"opa ben"	weg
+alle	"Roos Bakker"	weg
+alle	"IRIS MOL"	weg
+alle	"Hugo  Schipper"	weg
+alle	"ｍｅｒｅｌ ｂｏｓ"	weg
+alle	"iris-bakker"	weg
+alle	"roos'bakker"	weg
+alle	"Max Groen"	weg
+alle	"merel​bos"	weg
+alle	"elke  post"	weg
+alle	"Floor Bakker"	weg
