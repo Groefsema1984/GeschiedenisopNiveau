@@ -79,6 +79,13 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
       for(let y=0;y<=document.documentElement.scrollHeight;y+=80){ window.scrollTo(0,y); await new Promise(z=>requestAnimationFrame(z)); const a=k.getBoundingClientRect();
         document.querySelectorAll('.optie').forEach((o,i)=>{ const c=o.getBoundingClientRect(); if(a.height&&c.top<a.bottom&&c.bottom>a.top&&c.left<a.right&&c.right>a.left&&a.bottom>0&&a.top<innerHeight) mis='antwoord '+i+' bij scroll '+y }) } return mis });
     ok(r==='','klokje op de telefoon dekt geen antwoord af'+(r?': '+r:'')); await t.close(); }
+  { const t=await b.newContext({viewport:{width:390,height:700}}); await t.route(/127\.0\.0\.1:8765\/leeg\.html/,r=>r.fulfill({status:200,contentType:'text/html',body:'<!DOCTYPE html><html><body style="margin:0"><header style="position:sticky;top:0;z-index:10;height:60px;background:#0C1D48"></header><main style="height:3000px"></main></body></html>'})); await t.route(/script\.google|supabase|unsplash/,r=>r.abort());
+    const q=await t.newPage(); await q.goto(URL); await q.addScriptTag({path:OPN}); await q.waitForTimeout(300);
+    const r=await q.evaluate(async()=>{ opnSlimBalk(); document.getElementById('opnSlim').style.pointerEvents='auto'; /* anders ziet elementFromPoint de strook niet */ window.scrollTo(0,20); await new Promise(z=>requestAnimationFrame(z));
+      const e=document.elementFromPoint(195,50); const kop=!!(e&&e.closest('header'));
+      window.scrollTo(0,400); await new Promise(z=>requestAnimationFrame(z)); opnSlimInBeeld(); await new Promise(z=>requestAnimationFrame(z)); return {kop, boven: scrollY===0} });
+    ok(r.kop,'strook schuift onder de vaste kop door, niet eroverheen (keuring 25-12)');
+    ok(r.boven,'opnSlimInBeeld: klokje uit beeld gescrold, dan terug naar boven'); await t.close(); }
   ok(!errs.length,'geen scriptfouten'+(errs.length?': '+errs.slice(0,2).join(' | '):''));
   await b.close(); console.log(fouten?fouten+' fout(en)':'Slimme Start: oud tabblad begint opnieuw, middernacht loopt door, stoppen bewaart de rest'); process.exit(fouten?1:0);
 })();
