@@ -234,6 +234,12 @@ const spiegelVan = (it,bron='spiegel') => maakItem(it.ld,{trede:3,vorm:LD[it.ld]
 
 // ---------- tonen ----------
 const TREDE_LABEL={faded1:'Voorbeeld',faded2:'Invuloefening',open:'Vul in',mc:'Kies het goede antwoord',sab:'Wat klopt er niet?',volgorde:'Zet op de tijdlijn',koppel:'Koppel',v3:'Drie antwoorden vergelijken',tik:'Tik de goede zinnen aan',twee:'Twee vragen, één bron'};
+/* Kopje boven de vraag. Bij een tikvraag volgt het kopje de keuzes: hele zinnen geven 'zinnen', losse woorden 'woorden' (keuring 16, 25-12). */
+function tikZijnZinnen(t){ const w=((t&&t.woorden)||[]).map(x=>String(x).replace(/<[^>]+>/g,' ').trim()).filter(Boolean);
+  return w.length>0&&w.filter(x=>x.split(/\s+/).length>=3).length*2>w.length }
+function vormLabel(it){ if(it&&it.vorm==='tik'&&it.tik&&!it.tik.alineas) return tikZijnZinnen(it.tik)?'Tik de goede zinnen aan':'Tik de goede woorden aan';
+  return TREDE_LABEL[it.vorm] }
+
 // Contrast bij het uitgewerkte voorbeeld: naast de goede vorm ook de meest gemaakte fout laten zien.
 function contrastHtml(it){
   try{ const ld=LD[it.ld]; if(!ld.fouten||it.antw==null) return ''; const f=ld.fouten(it.v).find(x=>x&&x[1]&&!tekstGelijk(x[0],it.antw,ld)); if(!f) return '';
