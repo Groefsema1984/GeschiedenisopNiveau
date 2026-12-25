@@ -249,7 +249,7 @@ function tikLosseWoorden(t){ return ((t&&t.woorden)||[]).every(x=>!/\s/.test(Str
 /* een keuze is een zin als hij met een hoofdletter begint en op een leesteken eindigt (keuring 16): 'op je telefoon kijken' is geen zin */
 function tikKeuzeIsZin(x){ const s=String(x).replace(/<[^>]+>/g,' ').trim().replace(/^["'‘“(]+/,''); const c=s.charAt(0);
   return s.split(/\s+/).length>=2&&c!==c.toLowerCase()&&/[.!?]["'’”)]*$/.test(s) }
-function tikZijnZinnen(t){ if(t&&t.zin===true) return true; const w=((t&&t.woorden)||[]).map(x=>String(x).replace(/<[^>]+>/g,' ').trim()).filter(Boolean);
+function tikZijnZinnen(t){ if(t&&t.kopZinnen===true) return true;   /* kopZinnen = kopje 'zinnen' vastleggen; los van zin (= niet schudden, tikIsZin) */ const w=((t&&t.woorden)||[]).map(x=>String(x).replace(/<[^>]+>/g,' ').trim()).filter(Boolean);
   return w.length>0&&w.filter(tikKeuzeIsZin).length*2>w.length }
 function vormLabel(it){ if(it&&it.vorm==='tik'&&it.tik&&!it.tik.alineas) return tikZijnZinnen(it.tik)?'Tik de goede zinnen aan':tikLosseWoorden(it.tik)?'Tik de goede woorden aan':'Tik de goede antwoorden aan';
   return TREDE_LABEL[it.vorm] }

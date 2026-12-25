@@ -18,7 +18,10 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     uit.vast.push(vormLabel({vorm:'tik',tik:{woorden:['hond','lopen','mooi','snel']}})==='Tik de goede woorden aan');
     uit.vast.push(vormLabel({vorm:'tik',tik:{woorden:['op je telefoon kijken','naar buiten gaan','een boek lezen']}})==='Tik de goede antwoorden aan');   /* woordgroep van 3+ woorden is geen zin */
     uit.vast.push(vormLabel({vorm:'tik',tik:{woorden:['één (1)','twee (2)','drie (3)']}})!=='Tik de goede zinnen aan');
-    uit.vast.push(vormLabel({vorm:'tik',tik:{woorden:['naar buiten','lezen','spelen'],zin:true}})==='Tik de goede zinnen aan');
+    uit.vast.push(vormLabel({vorm:'tik',tik:{woorden:['naar buiten','lezen','spelen'],kopZinnen:true}})==='Tik de goede zinnen aan');
+    uit.vast.push(vormLabel({vorm:'tik',tik:{woorden:['naar buiten','lezen','spelen'],zin:true}})!=='Tik de goede zinnen aan');   /* zin:true = niet schudden, geen kopje */
+    uit.vast.push(vormLabel({vorm:'tik',tik:{woorden:['De hond blaft hard','Ik loop naar school','Wat een mooie dag']}})!=='Tik de goede zinnen aan');   /* zonder leesteken geen zin */
+    uit.vast.push(vormLabel({vorm:'tik',tik:{woorden:['de hond blaft hard.','ik loop naar school.','wat een mooie dag!']}})!=='Tik de goede zinnen aan');   /* zonder hoofdletter geen zin */
     uit.vast.push(vormLabel({vorm:'tik',tik:{woorden:['De','hond','blaft','.']}})==='Tik de goede woorden aan');
     uit.vast.push(vormLabel({vorm:'mc'})===TREDE_LABEL.mc);
     uit.vast.push(vormLabel({vorm:'tik',tik:{woorden:['je schoolfoto','draai naar links','de deur']}})==='Tik de goede antwoorden aan');
@@ -31,10 +34,10 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
       const langst=Math.max(...w.map(x=>x.split(/\s+/).length));
       if(lab==='Tik de goede zinnen aan') uit.zinnen++; else if(lab==='Tik de goede woorden aan') uit.woorden++; else uit.groepen++;
       if(lab==='Tik de goede woorden aan'&&langst>1) uit.fout.push(id+': woorden bij woordgroepen');
-      if(lab==='Tik de goede zinnen aan'&&!it.tik.zin&&w.filter(tikKeuzeIsZin).length*2<=w.length) uit.fout.push(id+': zinnen bij keuzes die geen zin zijn');
+      if(lab==='Tik de goede zinnen aan'&&!it.tik.kopZinnen&&w.filter(tikKeuzeIsZin).length*2<=w.length) uit.fout.push(id+': zinnen bij keuzes die geen zin zijn');
       if(lab!=='Tik de goede zinnen aan'&&w.every(tikKeuzeIsZin)) uit.fout.push(id+': geen zinnen-kopje bij hele zinnen') }
     return uit });
-  ok(r.vast.every(Boolean),'vaste gevallen: zinnen, losse woorden, woordgroepen van 3+ woorden, getallen, zin:true, een zin in losse woorden, andere vormen');
+  ok(r.vast.every(Boolean),'vaste gevallen: zinnen, losse woorden, woordgroepen van 3+ woorden, getallen, kopZinnen, zin:true, zonder leesteken, zonder hoofdletter, een zin in losse woorden, andere vormen');
   console.log('  tikvragen: '+r.zinnen+' met zinnen, '+r.woorden+' met woorden, '+r.groepen+' met woordgroepen');
   ok(!r.fout.length,'kopje past bij de keuzes'+(r.fout.length?' ('+r.fout.slice(0,4).join('; ')+')':''));
   ok(!errs.length,'geen paginafouten'+(errs.length?': '+errs[0]:''));
