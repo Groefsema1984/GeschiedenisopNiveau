@@ -51,8 +51,8 @@ const wacht = () => new Promise(r => setTimeout(r, 20));
   // met koppeling
   verstuurd.length = 0; events.length = 0; vm.runInContext('S={id:"k1"}', ctx);
   ctx.zet({ it, res: { goed: false, gegeven: 'fiets', juist: 'licht' } }); ctx.meldStuur(); await wacht();
-  ok(events.length === 0 && verstuurd.length === 1 && verstuurd[0].gegeven === 'fiets' && !('bij' in verstuurd[0]) && verstuurd[0].kg === 1 && !('id' in verstuurd[0]),
-    'met koppeling: het getypte antwoord gaat alleen los, met de vlag kg maar zonder welk kind (R2-07); geen gekoppeld meldevent (MG-07)');
+  ok(events.length === 0 && verstuurd.length === 1 && verstuurd[0].gegeven === 'fiets' && !('bij' in verstuurd[0]) && !('kg' in verstuurd[0]) && !('id' in verstuurd[0]),
+    'met koppeling: het getypte antwoord gaat alleen los, zonder vlag kg en zonder welk kind (R5-01); geen gekoppeld meldevent (MG-07)');
   verstuurd.length = 0; events.length = 0; ctx.zet({ it, res: { goed: false, gegeven: 'insta emma', juist: 'licht' } }); ctx.meldStuur(); await wacht();
   ok(events.length === 1 && events[0].gegeven === '[eigen antwoord]' && verstuurd.length === 0, 'met koppeling: zonder bruikbaar getypt antwoord gewoon het gekoppelde meldevent');
   verstuurd.length = 0; events.length = 0; ctx.reset(); haalOk = false; ctx.zet({ it, res: { goed: false, gegeven: 'lampje', juist: 'licht' } }); ctx.meldStuur(); await wacht();
