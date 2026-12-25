@@ -428,8 +428,9 @@ body.th-nacht{--ring:#2b323d;--ring-leeg:#232a33}
 .vstap:disabled{opacity:.3}
 .koppelgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .koppelgrid>div{display:grid;gap:8px;align-content:start}
-.kp{position:relative;text-align:left;border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:12px 14px 12px 28px;font-size:16px;min-height:54px}
-.kp.kies{border-color:var(--ink)}.kp .kb{position:absolute;left:8px;top:50%;width:10px;height:10px;border-radius:50%;transform:translateY(-50%)}
+.kopkop{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--zacht,#5b6475)}
+.kp{position:relative;text-align:left;border:2px solid var(--lijn);background:var(--kaart);border-radius:8px;padding:12px 14px 12px 40px;font-size:16px;min-height:54px}
+.kp.kies{border-color:var(--ink)}.kp .kb{position:absolute;left:8px;top:50%;width:24px;height:24px;border-radius:50%;transform:translateY(-50%);display:grid;place-items:center;color:#fff;font:700 13px/1 system-ui,sans-serif;font-style:normal}
 .kp.goed{background:color-mix(in srgb,var(--goed) 9%,var(--kaart))}.kp.fout{background:color-mix(in srgb,var(--fout) 8%,var(--kaart))}
 textarea{width:100%;font:inherit;padding:12px;border-radius:6px;border:1px solid color-mix(in srgb,var(--ink) 22%,var(--lijn));background:var(--kaart);color:var(--ink)}
 .v3ant{border:1px solid var(--lijn);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--bg)}
@@ -464,7 +465,7 @@ table tr.klik{cursor:pointer}table tr.klik:hover td{background:color-mix(in srgb
 @media (max-width:1180px){.gotdash{grid-template-columns:270px minmax(0,1fr)}.rechterkol{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr)}}
 @media (max-width:980px){.domlayout{grid-template-columns:1fr}}
 @media (max-width:860px){.gotdash,.gotdash.docent{grid-template-columns:1fr}.rechterkol{grid-template-columns:1fr}.domgrid{grid-template-columns:1fr}.niveaukop h1{font-size:34px}}
-@media (max-width:560px){.dkbody{grid-template-columns:96px minmax(0,1fr)}.koppelgrid{grid-template-columns:1fr}.minirij{grid-template-columns:80px 1fr 40px auto}.zekerknop,.gokknop{flex:1;min-width:0}}
+@media (max-width:560px){.dkbody{grid-template-columns:96px minmax(0,1fr)}.koppelgrid{grid-template-columns:1fr;gap:22px}.minirij{grid-template-columns:80px 1fr 40px auto}.zekerknop,.gokknop{flex:1;min-width:0}}
 .kp .mini{width:120px;height:auto;display:block;color:var(--zacht)}
 .breuk{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.85em;line-height:1.05;margin:0 2px}
 .breuk sup{border-bottom:1.5px solid currentColor;padding:0 2px;font-size:1em;vertical-align:baseline}.breuk sub{font-size:1em;vertical-align:baseline}
@@ -885,6 +886,14 @@ body.filmopen{overflow:hidden}
 .filmtegel span{padding:8px 10px}
 .filmtegel small{display:block;color:var(--goed,#2a7);margin-top:2px}
 .filmtegel:focus-visible,.filmtegel:hover{outline:2px solid var(--knop)}
+/* filmpje als beeld: één tik speelt af (25-12) */
+.filmbeeld{margin:10px 0 4px}
+.filmvideo{width:100%;aspect-ratio:16/9;border-radius:10px;background:#0f1c3f;display:block}
+.filmna{margin:10px 0 0}
+.filmrij{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.filmtegel{cursor:default}
+.filmtegel .filmvideo{border-radius:0}
+.filmtegel span{padding:8px 10px}
 
 /* ===== Huisstijl Op Niveau v1 (huisstijl/op-niveau.css) voor Geschiedenis op Niveau =====
    Regel: kleur alleen in de boven- en onderbanner (nachtblauw). Lesomgeving rustig: wit, lichtgrijs,
@@ -1037,7 +1046,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app" tabindex="-1"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Geschiedenis oefenen op het eigen niveau, van groep 5 tot en met klas 3</h1><p>Geschiedenis op Niveau helpt uw kind de geschiedenis echt te onthouden: van de hunebedden tot nu. De tien tijdvakken zijn de kapstok, de Canon van Nederland geeft de verhalen, en plaatjes, filmpjes en bronnen laten zien hoe we iets weten over het verleden.</p><h2>Wat oefent uw kind?</h2><ul><li><b>De tien tijdvakken</b>, van jagers en boeren tot televisie en computer.</li><li><b>De 50 vensters van de Canon van Nederland</b>, zoals Willibrord, Karel de Grote en de VOC.</li><li><b>Begrippen en jaartallen</b>, op de tijdlijn.</li><li><b>Bronnen</b>: schilderijen, foto's en voorwerpen uit het verleden.</li></ul><h2>Zo werkt het</h2><p>Begint uw kind aan een nieuw onderdeel, dan krijgt het eerst een korte uitleg en probeert het daarna meteen zelf. Bij elke fout krijgt uw kind uitleg. De vragen wisselen van vorm, en minstens één op de drie vragen heeft een plaatje. Op de tijdlijn ziet uw kind wat het al weet.</p><p><a href="https://geschiedenisopniveau.nl/uitleg/">Zo werkt Geschiedenis op Niveau</a></p><p>Geschiedenis op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>: oefenen op het eigen niveau, met tien vakken in één account. Probeer het zonder account in de <a href="https://op-niveau.nl/demo/">demo</a>. Gemaakt door een docent en vader. Uw kind blijft anoniem: er wordt geen naam gevraagd.</p></section><!--/vindtekst--></div>
-<script src="app.c0f1a5abd9.js"></script>
+<script src="app.26756dc273.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
