@@ -1,6 +1,6 @@
 // Koppelvraag op de telefoon (keuring 16 SR30/SR31): de schermlezer hoort de hele tekst van een gekoppeld vakje, ook de
 // getallen ("40 mm, paar 2"), en de kopjes komen uit de laatste "Koppel ..."-zin, ook als die midden in de vraag staat.
-// Gebruik: node tools/koppeltest.js
+// Gebruik: node tools/koppelkoptest.js
 const fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'vraag.js'), 'utf8');
 const stuk = (van, tot) => { const i = src.indexOf(van), j = src.indexOf(tot, i); if (i < 0 || j < 0) throw new Error('niet gevonden: ' + van); return src.slice(i, j); };
