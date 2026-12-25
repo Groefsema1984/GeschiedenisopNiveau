@@ -10,6 +10,63 @@ if(typeof REGIO_LAAD!=='undefined') Object.keys(REGIO_LAAD).forEach(id=>{ if(REG
 const regioN = r => r.uitgewerkt.length||((typeof REGIO_LAAD!=='undefined'&&REGIO_LAAD[r.id])||[])[1]||0;
 SUBDOMEINEN.G = REGIOS.filter(r=>regioN(r)).map(r=>({id:r.id,naam:r.naam}));
 const regioLdId = (r,nr) => `G.${r.id.split('/')[1]}.${nr}`;
+// ---------- je regio van vier kanten (kerndoel M&M po 25C, vo 24C; kerndoelen-advies 24-12, punt 6) ----------
+// Geschiedenis (alle vensters op volgorde van tijd), economie, samenleving en aardrijkskunde. Een venster hoort bij een kant
+// als de titel of de kern erover gaat (woordenlijsten hieronder; alleen deze twee velden, niet de hele les,
+// zodat een woord als "meer" of "werkte" geen venster in de verkeerde groep zet). Aardrijkskunde per provincie: Topo op Niveau.
+// De kijkvragen gaan over de omgeving van de school. Ze worden niet ingevuld of bewaard en vragen nooit waar een kind woont.
+const KANT_WOORDEN = {
+  werk:/(\w*fabriek\w*|\b(gas|zout|turf|zand|klei|ijzer|olie|grind|steenkool|veen)winning\b|\bzoutzied\w*|\bolie\b|\baardolie|\baardgas\w*|\bjaknikker\w*|\bcompagnie\w*|\bvoc\b|\bwic\b|\bbaksteenfabriek\w*|\bsteenbakker\w*|\bhotel\w*|kooplieden|kooplui|koopman|werkverschaffing|werklozen|werkloosheid|\bwerkplaats\w*|\bwerkers?\b|\bwerkgelegenheid|\w*handel\w*|\bverkocht\w*|\bverkopen\b|\benergie\b|\bgas\b|\bstapelrecht\w*|\bwerken\b|\b(voor|om) (te )?werk(en)?\b|\w*bollen\b|\bbollen\w*|\w*teelt\b|\bkoopm\w*|\w*industrie\w*|\bpottenbakker\w*|\brecreatie\w*|\b(papier|graan|olie|zaag|koren|snuif|run)molens?\b|\w*markt\w*|\bhaven(s|stad|steden|werk\w*|arbeid\w*|bedrijf\w*|gebied\w*)?\b|\w+haven\b|\w+havens\b|\w*investeerder\w*|\bkaarsen\b|\bvakantie\w*|\bvvv\b|\btoerist\w*|\btram\w*|\bgeld (staken|stak)\b|\baandel\w*|\w*bedrijven\b|\btuinder\w*|\bkassen\b|\bvee\b|\bveeteelt\w*|\bmelk\b|\bvlees\b|\bschapen\b|\bschaap\b|\w*leenbank\w*|\brabobank|\bbank(en)?\b|\bwerk (gaf|geven|kregen|vonden)\b|\w*warenhuis\w*|\bbazaar\b|\btrekvaart\w*|\bspoorstad\w*|\w*fabrikant\w*|\bboerenbedrijf\w*|\blandbouw\w*|\bvisserij|\bscheepvaart|\bschipper\w*|\bvissers?\b|\bwalvis\w*|\bharing\w*|\bmijn(en|bouw|werker\w*)?\b|\bsteenkool|\bturf\w*|\bvervening|\btextiel\w*|\bweverij\w*|\bwevers?\b|\bscheepsbouw|\bscheepswerf\w*|\bwinkel\w*|\w*bedrijf\w*|\bambacht\w*|\bbrouwerij\w*|\bbierbrouw\w*|\bbrouwer\w*|\bkaas\w*|\bgraan\w*|\btol\b|\btollen\b|\bnijverheid|\beconomi\w*|\bverdien\w*|\b(fabrieks|haven|land)?arbeiders? (die )?(werkten|staakten|verdienden|kregen loon)\w*|\b\w*arbeidersloon\w*|\b(fabrieks|haven|land|textiel)arbeiders?\b|\blonen\b|\bsteenbakkerij\w*|\bsuiker\w*|\btabak\w*|\bsigaren\w*|\bzuivel\w*|\w*veiling\w*|\w*toerisme\b|\btoeristen|\bbadgasten|\bmunt(slag|huis|meester|recht)\w*|\bmunten (sloeg|slaan|geslagen)\b|\brijk werd|\bwelvaart|\bvervoer\w*|\btrekschuit\w*|\bstoomtram\w*|\bspoorlijn\w*|\bspoorweg\w*|\btreinen\b|\btrein\b)/i,
+  samen:/(\w*voetbal\w*|\b(dorps|schuil|dom|stads|hoofd)kerk\w*|\bjeugd\w*|\bjongeren|\bvrije tijd|\bzorg\b|\bkerk\w*|\bklooster\w*|\bmonniken|\bnonnen|\bschool(en|tje|tjes|kinderen|plicht|strijd|gebouw\w*)?\b|\bleerplicht|\bonderwijs|\bleerlingen|\barmen\b|\barmoede|\barmenzorg|\bweeshuis\w*|\bwezen\b|\bgeloven\b|\bgodsdienst\w*|\bvan elders\b|\w*sterfte\b|\bheks\w*|\bwees\w*|\bculturen\b|\bstadion\w*|\bopgevangen\b|\bvluchtelingen\b|\bbedelaars?\b|\bchristen\w*|\bkerstening\w*|\bvan mannen hielden\b|\bvervolg(d|de|den|ing|ingen)\b|\b(kwamen|komen) (hier )?wonen\b|\b(turkse|marokkaanse|italiaanse|spaanse) arbeiders?\b|\brellen\b|\w+school\b|\bscholen\w*|\bgasthuis\w*|\bziekenhuis\w*|\bvereniging\w*|\bjoden\b|\bjoods\w*|\bmigrant\w*|\bgastarbeider\w*|\bvluchteling\w*|\bfeest(en|dag\w*|je|elijk\w*)?\b|\w+feest\b|\barme (gezinnen|mensen|kinderen|inwoners|bewoners|vrouwen|mannen|oogpatiënten)\b|\bparochie\w*|\bvrouwelijk\w*|\braadslid\b|\braadsvrouw\w*|\w*kiesrecht\b|\bhbs\b|\bgymnasium\b|\buniversiteit\w*|\w+vereniging\w*|\bvrijwillig\w*|\bzorginstelling\w*|\w+zorg\b|\w*festival\w*|\bforensen\b|\bgezinnen\b|\bimmigrant\w*|\bmarokkan\w*|\bwoningwet\b|\bbetaalbare huizen\b|\bbedevaart\w*|\bhagenpre\w*|\bpre(ek|ken|diker\w*|dikant\w*)\b|\bprocessie\w*|\btraditie\w*|\bkermis\w*|\bcarnaval|\bsport\w*|\bstaking\w*|\bvrouwen\b|\bverzuiling|\bbevolking|\bbewoners\b|\bburgers\b|\bgilde\w*|\w*woningen\b|\w*bewoners\b|\bemigr\w*|\bnaar amerika\b|\bgronings\b|\bdrents\b|\btwents\b|\blimburgs\b|\bnedersaksisch\b|\bfries\b|\bzorg(de|den|en)? voor (arme|zieke|oude|wezen|kinderen|mensen|elkaar)\w*|\bbeperking\w*|\bwederdoper\w*|\bdoper\w*|\bmennist\w*|\bdoopsgezind\w*|\broze zaterdag|\bemancipatie\w*|\bdiaspora\b|\bwoningnood|\bgemeenschap\w*|\bdialect\w*|\w*taal\b|\btaol\b|\bnieuwkomers|\bmoluk\w*|\bindische\b|\bpriester\w*|\bpastoor\w*|\bdominee\w*|\babdij\w*|\bprotest\w*|\bhomo\w*|\blesbi\w*|\baids\b|\bpsv\b|\binwoners\b|\bkrant\w*|\bmuseum\b|\bvrijheid\w*|\brechten\b|\bstadsrechten|\bherindeling\w*|\bbestuur\w*|\bgeloof\w*|\bkatholie\w*|\bprotestant\w*|\bmoskee\w*|\bsynagoge\w*|\bslavernij|\btot slaaf)/i,
+  land:/(\bdijk\w*|\b(maas|rijn|zee|lek|waal|ijssel|rivier|ring|winter|zomer|slaper|zuiderzee|band)dijk\w*|\bdrinkwater\b|\bdrooglegging|\w*gemalen\b|\bwaterwolf|\bverkaveling\b|\bzandrug\w*|\bopstuwde\b|\bplas\b|\w*plassen\b|\bpolder\w*|\bwater(s|snood\w*|staat|schap\w*|kering\w*|linie\w*|overlast|wegen|stand|molens?)?\b|\brivier\w*|\bzee(ën|dijk\w*|wering\w*|gat\w*|arm\w*|weg\w*)?\b|\bduin\w*|\boverstroming\w*|\bstormvloed\w*|\bdroogmak\w*|\bdrooggelegd|\binpoldering|\bingepolderd|\w*kanaal\b|\w*kanalen\b|\bvaart\b|\b(trek|willems|dieze|hoofd|zij|binnen|turf|veen|kolonie)vaart\b|\bkanaal\w*|\bhondsrug\w*|\b(rijn|maas|waal|ijssel|vecht|lek|schelde|eem|dommel|dinkel|regge|berkel)\b|\bbos\b|\bbossen\b|\bheuvel(rug)?s?\b|\bhoogste punt\b|\bbeek\b|\bbeken\b|\bterp\w*|\bwierde\w*|\bveen(gebied\w*|grond\w*|moeras\w*|kolonie\w*|koloniën|lijk\w*|derij\w*|en)?\b|\bvenen\b|\bheide\w*|\bbossen\b|\bijstijd\w*|\blandschap\w*|\bzandgrond\w*|\bzandverstuiving\w*|\bkleigrond\w*|\bmeren\b|\bplassen\b|\bwateren\b|\bhoogve(en|nen)\w*|\binpolder\w*|\bzuiderzee\w*|\b(stoom)?gemaal\b|\bgemalen\b|\bingedijkt\w*|\bindijk\w*|\bnationaal park\b|\blandgoed\w*|\bruilverkaveling|\bstuwwal\w*|\bgletsjer\w*|\bnatuur\w*|\beiland\b|\beilanden\b|\bkust\w*|\bdelta\w*|\buiterwaard\w*|\bbeken\b|\bbedijk\w*|\w*zeedijk\w*|\bmoeras\w*|\bontgonnen\b|\bontginn\w*|\w+svloed\b|\bkerstvloed|\bmidwintervloed|\bweiland\w*|\besdorp\w*|\bessen\b|\bboekweit)/i
+};
+const KANTEN = [
+  {id:'tijd',ic:'🕰️',naam:'Geschiedenis',vraag:'Hoe was het vroeger?',
+   uitleg:'Alle vensters van je regiocanon op een rij, van oud naar nieuw.',
+   jong:['Welk gebouw bij school is heel oud?','Wie weet hoe het hier vroeger was?','Wat is bij school anders dan vroeger?'],
+   oud:['Zoek het oudste gebouw bij je school. Hoe oud is het?','Welk venster uit je regiocanon zie je terug bij je school?','Wat is er rond je school veranderd in vijftig jaar?']},
+  {id:'werk',ic:'💼',naam:'Economie',vraag:'Waar verdienden mensen hier hun geld mee?',
+   uitleg:'Werk, handel, boeren, fabrieken en vervoer in je regio.',
+   jong:['Welk werk doen mensen bij school?','Welke winkels zijn er bij school?','Welk werk deden mensen hier vroeger?'],
+   oud:['Waar verdienden mensen hier vroeger hun geld mee? En nu?','Welke bedrijven en winkels zijn er dicht bij je school?','Waarom zit dat werk juist hier? Denk aan grond, water en wegen.']},
+  {id:'samen',ic:'🤝',naam:'Samenleving',vraag:'Hoe leefden mensen hier samen?',
+   uitleg:'Geloof, school, zorg, feesten, verenigingen en wie er kwamen wonen.',
+   jong:['Waar komen mensen bij school samen?','Welk feest viert de plaats van je school?','Wie helpt mensen rond de school?'],
+   oud:['Waar komen mensen bij je school samen: een kerk, sportclub of markt?','Wie kwamen hier vroeger wonen, en waarom?','Hoe zorgden mensen hier vroeger voor elkaar? En nu?']},
+  {id:'land',ic:'🌳',naam:'Aardrijkskunde',vraag:'Hoe ziet het land eruit?',
+   uitleg:'Water, dijken, veen, zand en natuur: hoe het land je regio heeft gevormd.',
+   jong:['Welke natuur zie je bij school?','Waar spelen kinderen bij school buiten?','Waar is het bij school hoog of laag?'],
+   oud:['Waaraan zie je of het land bij school hoog of laag ligt?','Welke dijk, rivier, kanaal of heuvel ligt dicht bij je school?','Hoe hebben mensen het landschap hier veranderd?']}
+];
+const KANT = id => KANTEN.find(k=>k.id===id);
+// tijd: elk venster; de andere kanten volgens de woordenlijsten
+// Een schildersschool is geen school: die woorden halen we eruit voordat we zoeken.
+const KANT_GEEN_SCHOOL = /\b(haagse|bergense|oosterbeekse|larense|amsterdamse|utrechtse|groninger) school\b|\b(schilders|kunstenaars)school\b/gi;
+// Met de hand nagekeken vensters (keuring 16, 24-12): + zet een kant erbij, - haalt hem weg. Sleutel: regio-id#venster.
+const KANT_HANDMATIG = {
+  'zeeland/zeeland#8':'+werk -land',          // Zoutzieden: zout maken (veen was alleen de brandstof)
+  'zeeland/vlissingen#24':'-werk +samen',      // Havendorp: noodwoningen na de oorlog
+  'noord-brabant/grave#45':'-werk +samen'      // rode en blauwe Dorp: wijk, genoemd naar de dakpannen
+};
+// Woorden die op iets anders lijken: 'de eerste boeren' (prehistorie, geen economie), het plein de Markt, 'behandelen', en gas, water en licht in huis (dat is geen landschap).
+const KANT_SCHIJN = /\bmishandel\w*|\bburgers' zoo\b|\bkanaalgravers?\b|\bheuvels? van aarde\b|\bonder een heuvel\b|\bschoon water\b|\blangs het water\b|\blandschap vol kerken\b|\beerste boerderijen\b|\bop de markt\b|\bjagers (werden )?boeren( werden)?\b|\b(de )?eerste (jagers en )?(boeren|landbouwers)\b|\bprehistorische (boeren|landbouwers)\b|\bjagers en (boeren|landbouwers)\b|\b(in|bij) beek\b|\(beek\)|\bgrafheuvels?\b|\beerste (vaste )?bewoners\b|\baan de markt\b|\bbehandel\w*|\b(gas|stroom|licht|elektriciteit)(,| en) water\b|\bwater(,| en) (gas|stroom|licht|elektriciteit)\b|\bwaterleiding\w*|\bwatertoren\w*/gi;
+// In de prehistorie gaan boeren over hoe mensen leefden, niet over economie.
+const KANT_PREHISTORIE = /\b(steentijd|bronstijd|ijzertijd|ijstijd|prehistor\w*|hunebed\w*|vuistbijl\w*|neanderthal\w*|jagers|vlaardingencultuur|\d000 jaar geleden)/i;
+// Boer, geld of loon telt alleen bij economie met een economisch woord erbij (keuring 16 r3: oorlog en plundering op boerderijen).
+const KANT_BOER_LOS = /\b(boer|boeren|boerin\w*|boerderij\w*|geld|loon|lonen)\b/i;
+const KANT_ECON = /\b(verdien\w*|handel\w*|bedrijf\w*|werk|werkten|akker\w*|vee|melk\w*|kaas|boter|graan|oogst\w*|\w*teelt|zuivel\w*|koeien|schapen|bewerk\w*|gewas\w*|mest|ploeg\w*|pacht\w*|verkoch\w*|verkopen|kopen|prijs|prijzen|armoede|rijk|welvaart)\b/i;
+const KANT_BOER = /\b(\w*boer\w*|landbouw\w*)/gi;
+const regioKanten = (c,rid) => { let t=(c.titel+' '+c.kern).replace(KANT_GEEN_SCHOOL,' ').replace(KANT_SCHIJN,' ');
+  if(KANT_PREHISTORIE.test(t)) t=t.replace(KANT_BOER,' ');
+  const naam=/\b(Willem|\w*meester|de) Heuvel\b|\bde Boer\b|\bLoon\b/g; t=t.replace(naam,' ');
+  const ks=new Set(['werk','samen','land'].filter(k=>KANT_WOORDEN[k].test(t)));
+  if(!ks.has('werk') && KANT_BOER_LOS.test(t) && KANT_ECON.test(t)) ks.add('werk');
+  const h=rid&&KANT_HANDMATIG[rid+'#'+c.nr]; if(h) h.split(' ').forEach(x=>{ if(x[0]==='+') ks.add(x.slice(1)); if(x[0]==='-') ks.delete(x.slice(1)) });
+  return ['tijd'].concat(['werk','samen','land'].filter(k=>ks.has(k))) };
+// Topo op Niveau maakt per provincie "Landschap, wonen en werken" (thread 3). De link tonen we pas als die live staat.
+const TOPO_OMGEVING_LIVE = false;
+const TOPO_PROVINCIE = {groningen:'groningen',fryslan:'friesland',drenthe:'drenthe',overijssel:'overijssel',flevoland:'flevoland',gelderland:'gelderland',utrecht:'utrecht','noord-holland':'noord-holland','zuid-holland':'zuid-holland',zeeland:'zeeland','noord-brabant':'noord-brabant',limburg:'limburg'};
+const topoOmgevingUrl = r => { const p=TOPO_PROVINCIE[r.id.split('/')[0]]; return p?`https://topoopniveau.nl/?omgeving=${p}`:'' };
 // jaartal als tekst: negatieve jaren zijn jaren voor Christus (prehistorie)
 const jaarTekst = j => j<0?`${-j} voor Christus`:String(j);
 const uitDe = naam => /^De /.test(naam) ? esc(naam) : `de ${esc(naam)}`;
@@ -17,7 +74,7 @@ const regioVan = id => REGIOS.find(r=>r.uitgewerkt.length&&r.id.split('/')[1]===
 function regioVensterLD(r,c){
   const extra=c.vragen.map(lijstMC), t=TV(c.tv);
   const anderen=()=>r.uitgewerkt.filter(x=>x.nr!==c.nr);
-  const ld=MC({id:regioLdId(r,c.nr),niv:5,dom:'G',sub:r.id,tv:c.tv,regio:r.id,venster:c.nr,naam:`${r.naam}: ${c.titel}`,open:true,
+  const ld=MC({id:regioLdId(r,c.nr),niv:5,dom:'G',sub:r.id,tv:c.tv,regio:r.id,venster:c.nr,naam:`${r.naam}: ${c.titel}`,open:true,kanten:regioKanten(c,r.id),
     uitleg:c.les.oud,
     maak:rr=>{
       const soorten=['hints','kern',...(c.j>0?['jaar']:[]),'tijdvak','open','extra','extra','extra','extra'];

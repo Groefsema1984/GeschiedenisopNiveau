@@ -15,6 +15,8 @@
   "MM-VO-26A": "Mens en maatschappij onderbouw vo 26A: historische ontwikkelingen beschrijven, prehistorie tot moderne tijd",
   "MM-VO-26B": "Mens en maatschappij onderbouw vo 26B: redeneren met tijdsaanduidingen, tijdlijnen, kaarten en bronnen",
   "MM-VO-26C": "Mens en maatschappij onderbouw vo 26C: verbanden verleden en heden, erfgoed, wat bewaard en herdacht wordt",
+  "MM-PO-25C": "Mens en maatschappij po 25C: de omgeving van de school verkennen vanuit geografische, historische, economische en sociale invalshoeken (samenvatting van SLO conceptkerndoelen 2025)",
+  "MM-VO-24C": "Mens en maatschappij onderbouw vo 24C: de omgeving van de school beschrijven vanuit geografische, historische, economische en sociale invalshoeken (samenvatting van SLO conceptkerndoelen 2025)",
   "KC-PO-35C": "Kunst en cultuur po 35C: betekenis geven bij maken en meemaken van kunst (samenvatting)",
   "KC-PO-37B": "Kunst en cultuur po 37B: kunst en erfgoed meemaken en beschouwen (samenvatting)"
  },
@@ -2668,5 +2670,16 @@
    ],
    "ref": "kerndoelen-advies 24-12, punt 8"
   }
+ },
+ "regio": {
+  "toelichting": "Mijn regio (G.<canon>.<venster>): de regiocanon die de school per klas kiest (nooit per leerling). Elk venster hoort bij de kant geschiedenis; economie, samenleving en aardrijkskunde volgen uit regioKanten in src/inhoud/g7-regio-leerdoelen.js. Aardrijkskunde per provincie vult Topo op Niveau aan (landschap, wonen en werken; daar ook po 26B / vo 25B). Toegevoegd 24-12-2026 (kerndoelen-advies 24-12, punt 6).",
+  "po": [
+   "MM-PO-25C",
+   "MM-PO-27C"
+  ],
+  "vo": [
+   "MM-VO-24C",
+   "MM-VO-26C"
+  ]
  }
 }
