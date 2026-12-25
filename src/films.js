@@ -41,13 +41,30 @@ function filmNaFout(it){
   const d=filmLocal(); if(d.a&&d.a[it.ld]===filmDag()) return '';
   filmLocalZet(x=>{ x.a=Object.assign({},x.a,{[it.ld]:filmDag()}) });
   const zin=filmZin(it.ld);
-  return `<div class="filmkaart"><span class="eyebrow">Uitlegfilmpje</span>${zin?`<p>${zin}</p>`:''}<p class="klein zacht">In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p><button class="knop zacht klein" type="button" onclick="filmOpen('${f.id}','${it.ld}')">▶ Bekijk de uitleg</button></div>`;
+  return `<div class="filmkaart"><span class="eyebrow">Uitlegfilmpje</span>${zin?`<p>${zin}</p>`:''}<p class="klein zacht">In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p>${filmBeeld(f,it.ld)}</div>`;
 }
 // knop bij de leeropdracht van een nieuw leerdoel (vraag.js leeropdrachtHtml)
 function filmBijNieuw(ld){
   const f=filmVoorLd(ld); if(!f) return '';
-  return `<p><button class="knop zacht klein" type="button" onclick="filmOpen('${f.id}')">▶ Bekijk ook het uitlegfilmpje</button></p>`;
+  return `${filmBeeld(f)}`;
 }
+// Het filmpje staat meteen als beeld (poster) in de vraag of de feedback: één tik en het speelt af (wens Sander 25-12).
+// Geen knop en geen los venster meer. Bij afspelen: voorlezen stopt, andere filmpjes pauzeren, "bekeken" lokaal.
+function filmVideo(f){
+  const ot=typeof filmOndertitel!=='function'||filmOndertitel();
+  return `<video class="filmvideo" controls playsinline preload="none" crossorigin="anonymous" data-film="${f.id}" aria-label="Uitlegfilmpje: ${esc(f.titel)}" poster="${filmUrl(f,'-poster.jpg')}"><source src="${filmUrl(f,'.mp4')}" type="video/mp4"><track kind="captions" srclang="nl" label="Nederlands" src="${filmUrl(f,'.vtt')}"${ot?' default':''}></video>`;
+}
+function filmBeeld(f,ld){
+  const probeer=ld&&LD[ld]&&scherm==='quiz'&&typeof SES!=='undefined'&&SES&&SES.soort==='oefen';
+  return `<div class="filmbeeld">${filmVideo(f)}${probeer?`<p class="filmna" hidden><button class="knop klein" type="button" onclick="filmProbeer('${ld}')">Probeer er nu zelf een →</button></p>`:''}</div>`;
+}
+document.addEventListener('play',e=>{
+  const v=e.target; if(!v||!v.dataset||!v.dataset.film) return;
+  try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(x){}
+  document.querySelectorAll('video').forEach(w=>{ if(w!==v) try{ w.pause() }catch(x){} });
+  const id=v.dataset.film; filmLocalZet(x=>{ x.b=Object.assign({},x.b,{[id]:1}) });
+  const na=v.parentNode&&v.parentNode.querySelector('.filmna'); if(na) na.hidden=false;
+},true);
 function filmOpen(id,ld){
   const f=UFILMS&&UFILMS.perId[id]; if(!f) return;
   try{ if(typeof stopVoorlezen==='function') stopVoorlezen() }catch(e){}
@@ -87,7 +104,7 @@ SCHERMEN.films=function(){
   if(UFILMS===null){ filmsLaden(); return kop+`<div class="wrap smal"><div class="kaart"><p>Even laden…</p></div></div>` }
   if(!UFILMS) return kop+`<div class="wrap smal"><div class="kaart"><p>De filmpjes zijn nu niet te laden. Probeer het later nog eens.</p><button class="knop zacht" onclick="go('home')">Terug</button></div></div>`;
   const b=filmLocal().b||{}, g=filmGroep(S&&S.niv);
-  const tegel=f=>`<button class="filmtegel" type="button" onclick="filmOpen('${f.id}')"><img src="${filmUrl(f,'-poster.jpg')}" alt="" loading="lazy"><span><b>${esc(f.titel)}</b>${b[f.id]?'<small>✓ bekeken</small>':''}</span></button>`;
+  const tegel=f=>`<div class=\"filmtegel\">${filmVideo(f)}<span><b>${esc(f.titel)}</b>${b[f.id]?'<small>✓ bekeken</small>':''}</span></div>`;
   const groepen=[...new Set(UFILMS.lijst.map(f=>f.groep))].sort((x,y)=>Math.abs(x-g)-Math.abs(y-g)||x-y);
   const naam=x=>x<=8?'groep '+x:'klas '+(x-8);
   const blok=x=>{ const l=UFILMS.lijst.filter(f=>f.groep===x); return `<div class="filmrij">${l.map(tegel).join('')}</div>` };
