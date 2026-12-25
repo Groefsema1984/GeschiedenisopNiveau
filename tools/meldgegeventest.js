@@ -27,7 +27,7 @@ vm.createContext(ctx);
 vm.runInContext('var MELD;' + stuk('const MELD_GEGEVEN_MAX', 'const meldTekst') + stuk('const meldTekst', '\n') + '\n' + stuk('function meldStuur', '\n}\n') + '\n}\n' +
   'this.meldGegeven=meldGegeven;this.meldLijstUitTekst=meldLijstUitTekst;this.meldStuur=meldStuur;this.zet=m=>{MELD=m};this.reset=()=>{MELD_LIJST=null};', ctx);
 const W = ctx.meldLijstUitTekst(lijstTekst);
-const invoer = fs.readFileSync(root + '/tools/meldwoorden/invoer-r3.tsv', 'utf8').split('\n').filter(r => r && r[0] !== '#').map(r => r.split('\t'))
+const invoer = fs.readFileSync(root + '/tools/meldwoorden/invoer-r4.tsv', 'utf8').split('\n').filter(r => r && r[0] !== '#').map(r => r.split('\t'))
   .filter(([vak]) => vak === 'alle' || vak === APP).map(([vak, g, v]) => [JSON.parse(g), v]);
 const mis = invoer.filter(([g, v]) => (ctx.meldGegeven(g, '', '', W, APP === 'engels') !== null) !== (v === 'door'));
 ok(invoer.filter(x => x[1] === 'weg').length >= 250 && !mis.length, `invoerset ronde 3 (${APP}): ${invoer.filter(x => x[1] === 'weg').length}× weg, ${invoer.filter(x => x[1] === 'door').length}× door (mis: ${mis.map(x => JSON.stringify(x[0]) + '=' + x[1]).join(', ')})`);
@@ -38,8 +38,8 @@ const vr = 'Wat moet er voor en achter op je fiets aan?', it = { ld: 'z2', vorm:
 const wacht = () => new Promise(r => setTimeout(r, 20));
 (async () => {
   // zonder koppeling
-  ctx.zet({ it, res: { goed: false, gegeven: 'Lampjes aan', juist: 'licht' } }); ctx.meldStuur(); await wacht();
-  ok(verstuurd.length === 1 && verstuurd[0].gegeven === 'lampjes aan' && verstuurd[0].reden === 'meer' && !('kg' in verstuurd[0]), 'zonder koppeling: getypt antwoord gaat mee (in kleine letters, zonder vlag kg)');
+  ctx.zet({ it, res: { goed: false, gegeven: 'Meer links', juist: 'licht' } }); ctx.meldStuur(); await wacht();
+  ok(verstuurd.length === 1 && verstuurd[0].gegeven === 'meer links' && verstuurd[0].reden === 'meer' && !('kg' in verstuurd[0]), 'zonder koppeling: getypt antwoord gaat mee (in kleine letters, zonder vlag kg)');
   verstuurd.length = 0; ctx.zet({ it, res: { goed: false, gegeven: 'ik ben emma', juist: 'licht' } }); ctx.meldStuur(); await wacht();
   ok(verstuurd.length === 1 && !('gegeven' in verstuurd[0]), 'zonder koppeling: "ik ben emma" gaat nooit mee, de melding wel');
   verstuurd.length = 0; vm.runInContext('document={querySelector:()=>({value:"taal"})}', ctx); gehaald = 0;
@@ -50,8 +50,8 @@ const wacht = () => new Promise(r => setTimeout(r, 20));
   ok(verstuurd.length === 1 && !('gegeven' in verstuurd[0]), 'meerkeuze: geen getypt antwoord');
   // met koppeling
   verstuurd.length = 0; events.length = 0; vm.runInContext('S={id:"k1"}', ctx);
-  ctx.zet({ it, res: { goed: false, gegeven: 'lampjes aan', juist: 'licht' } }); ctx.meldStuur(); await wacht();
-  ok(events.length === 0 && verstuurd.length === 1 && verstuurd[0].gegeven === 'lampjes aan' && !('bij' in verstuurd[0]) && verstuurd[0].kg === 1 && !('id' in verstuurd[0]),
+  ctx.zet({ it, res: { goed: false, gegeven: 'meer links', juist: 'licht' } }); ctx.meldStuur(); await wacht();
+  ok(events.length === 0 && verstuurd.length === 1 && verstuurd[0].gegeven === 'meer links' && !('bij' in verstuurd[0]) && verstuurd[0].kg === 1 && !('id' in verstuurd[0]),
     'met koppeling: het getypte antwoord gaat alleen los, met de vlag kg maar zonder welk kind (R2-07); geen gekoppeld meldevent (MG-07)');
   verstuurd.length = 0; events.length = 0; ctx.zet({ it, res: { goed: false, gegeven: 'insta emma', juist: 'licht' } }); ctx.meldStuur(); await wacht();
   ok(events.length === 1 && events[0].gegeven === '[eigen antwoord]' && verstuurd.length === 0, 'met koppeling: zonder bruikbaar getypt antwoord gewoon het gekoppelde meldevent');
