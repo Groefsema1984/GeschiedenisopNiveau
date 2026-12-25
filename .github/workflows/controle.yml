@@ -31,6 +31,10 @@ jobs:
         run: node tools/controleer.js
       - name: Gedeelde leermotor gelijk aan de andere vakken (motortest)
         run: node tools/motortest.js
+      - name: Getal in woorden en kringloop
+        run: node tools/getalwoordtest.js
+      - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
+        run: node tools/meldgegeventest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Goed antwoord niet steeds het langste (lengtecheck)
@@ -96,6 +100,7 @@ jobs:
           python3 -m http.server 8797 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           POORT=8797 node tools/slimbloktest.js
+          node tools/koppelkoptest.js
       - name: Soepel nakijken (lampje = licht) en foute antwoorden blijven fout
         run: |
           python3 -m http.server 8796 --bind 127.0.0.1 >/dev/null 2>&1 &
