@@ -30,6 +30,17 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   // vandaag opnieuw beginnen vanaf het startscherm: weer de volle tijd
   await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
   ok(s.tot>Date.now()+9*60000,'nieuwe Slimme Start: weer de volle 10 minuten');
+  // eerder stoppen (Sander 25-12): de resterende tijd gaat mee naar het startscherm, en ?slims= begint met precies die rest
+  await p.evaluate(()=>sessionStorage.setItem('opn-slim-tot',String(Date.now()+240000)));
+  let u=await p.evaluate(()=>opnStartUrl());
+  ok(/[?&]slimrest=2(39|40)&slimdeel=herhaal/.test(u),'terug naar alle vakken na 6 minuten: nog 4 minuten gaan mee ('+u.replace(/^.*\?/,'?')+')');
+  await p.evaluate(()=>sessionStorage.setItem('opn-slim-tot',String(Date.now()-1000))); u=await p.evaluate(()=>opnStartUrl());
+  ok(!/slimrest/.test(u),'tijd om: geen rest mee');
+  await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+240000)); sessionStorage.removeItem('opn-slim-deel') }); u=await p.evaluate(()=>opnStartUrl());
+  ok(!/slimrest/.test(u),'Slimme Start van één vak (geen deel): geen rest mee');
+  await p.goto(URL.replace('slim=10','slims=240')); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot>Date.now()+230000&&s.tot<Date.now()+241000&&/nog 4 min/.test(await klok()),'verder met ?slims=240: nog 4 minuten op het klokje');
+  ok(/const u = opnStartUrl\(\); try \{ \['opn-slim-tot'/.test(require('fs').readFileSync(OPN,'utf8')),'Stoppen: eerst het adres met de rest, dan pas wissen');
   ok(!errs.length,'geen scriptfouten'+(errs.length?': '+errs.slice(0,2).join(' | '):''));
-  await b.close(); console.log(fouten?fouten+' fout(en)':'Slimme Start: oud tabblad begint opnieuw, middernacht loopt door'); process.exit(fouten?1:0);
+  await b.close(); console.log(fouten?fouten+' fout(en)':'Slimme Start: oud tabblad begint opnieuw, middernacht loopt door, stoppen bewaart de rest'); process.exit(fouten?1:0);
 })();
