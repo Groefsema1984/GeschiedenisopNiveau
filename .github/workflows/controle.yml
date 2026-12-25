@@ -98,6 +98,7 @@ jobs:
           python3 -m http.server 8797 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           POORT=8797 node tools/slimbloktest.js
+          node tools/koppelkoptest.js
       - name: Soepel nakijken (lampje = licht) en foute antwoorden blijven fout
         run: |
           python3 -m http.server 8796 --bind 127.0.0.1 >/dev/null 2>&1 &
