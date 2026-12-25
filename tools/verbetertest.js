@@ -5,6 +5,7 @@
 // Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/verbetertest.js
 // Andere poort: POORT=8799 node tools/verbetertest.js
 const {chromium}=require('playwright'); const fs=require('fs'), path=require('path');
+const TOON=process.argv.includes('--toon');   /* --toon: elke zin met elk antwoord dat in de zin past, om met de hand te lezen */
 const URL='http://127.0.0.1:'+(process.env.POORT||8765)+'/index.html';
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
 const bron=fs.readFileSync(path.join(__dirname,'..','src','vraag.js'),'utf8');
@@ -18,7 +19,7 @@ ok(/Maar je verbetering klopt nog niet\. Een goede verbetering: <b>\$\{esc\(sb\.
   await c.route(/unsplash|script\.google/,r=>r.abort());
   const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(1500);
-  const r=await p.evaluate(()=>{
+  const r=await p.evaluate(TOON=>{
     const sb=sabMetStuk({fw:'Het idee met de [minste] stemmen won.',stappen:['We kozen samen.','Het idee met de [minste] stemmen won.'],fout:1,juist:'meeste',alt:['de meeste']});
     const vast={
       haakjesWeg:sb.fw==='Het idee met de minste stemmen won.'&&sb.stappen[1]==='Het idee met de minste stemmen won.',
@@ -26,10 +27,14 @@ ok(/Maar je verbetering klopt nog niet\. Een goede verbetering: <b>\$\{esc\(sb\.
       fout:['de minste stemmen','Het idee met de minste stemmen won.','met de stemmen','idee met de','de meeste stemmen won niet','minste meeste'].every(x=>!sabZinGoed(x,sb)),
       zonder:!sabZinGoed('Het idee met de meeste stemmen won.',sabMetStuk({fw:'Het idee met de minste stemmen won.',juist:'meeste'})),
       dubbel:!sabZinGoed('de de meeste stemmen',sb)&&!sabZinGoed('Het idee met de de meeste stemmen won.',sb)&&
-        (x=>sabZinGoed('De club heeft 150 leden.',x)&&sabZinGoed('150 leden',x)&&!sabZinGoed('150 leden leden',x)&&!sabZinGoed('De club heeft 150 leden leden.',x))(sabMetStuk({fw:'De club heeft [100] leden.',juist:'150',alt:['150 leden']}))
+        (x=>sabZinGoed('De club heeft 150 leden.',x)&&sabZinGoed('150 leden',x)&&!sabZinGoed('150 leden leden',x)&&!sabZinGoed('De club heeft 150 leden leden.',x))(sabMetStuk({fw:'De club heeft [100] leden.',juist:'150',alt:['150 leden']})),
+      /* keuring 16 batch J: {…} legt vast welke antwoorden in de zin passen; andere alts niet in de zin */
+      inZin:(x=>x.fw==='De Kamer telt 100 leden.'&&sabZinGoed('De Kamer telt 150 leden.',x)&&sabZinGoed('De Kamer telt honderdvijftig leden.',x)&&!sabZinGoed('De Kamer telt 150 zetels leden.',x))(sabMetStuk({fw:'De Kamer telt [100]{150/honderdvijftig} leden.',juist:'150',alt:['150 zetels']}))&&
+        (x=>!sabZinGoed('De Kamer telt 150 zetels leden.',x)&&sabZinGoed('De Kamer telt 150 leden.',x))(sabMetStuk({fw:'De Kamer telt [100] leden.',juist:'150',alt:['150 zetels']})),
+      echtDubbel:(x=>sabZinGoed('Ik weet dat dat waar is.',x)&&!sabZinGoed('Ik weet dat waar is.',x))(sabMetStuk({fw:'Ik weet [wat] dat waar is.',juist:'dat'}))
     };
     const lds=(typeof LDS!=='undefined'?LDS:Object.values(LD)).map(l=>l.id||l.k).filter(id=>LD[id]&&typeof LD[id].sab==='function');
-    const uit={vast,n:0,metStuk:0,haakjes:[],zinNiet:[],fwGoed:[],dubbel:[]}; const gezien=new Set();
+    const uit={vast,toon:[],n:0,metStuk:0,haakjes:[],zinNiet:[],fwGoed:[],dubbel:[]}; const gezien=new Set();
     for(const id of lds) for(let s=1;s<=30;s++){ let it; try{ it=maakItem(id,{seed:s*7919+3,trede:3,vorm:'sab'}) }catch(e){ continue }
       if(!it||!it.sab||typeof it.sab.fw!=='string'||gezien.has(it.sab.fw)) continue; gezien.add(it.sab.fw); uit.n++;
       const x=it.sab; if([x.fw].concat(x.stappen||[]).some(t=>/\[[^\]]+\]/.test(String(t)))) uit.haakjes.push(id);
@@ -38,13 +43,17 @@ ok(/Maar je verbetering klopt nog niet\. Een goede verbetering: <b>\$\{esc\(sb\.
       if(!sabZinGoed(heel,x)) uit.zinNiet.push(id+': '+heel);
       if(sabZinGoed(x.fw,x)) uit.fwGoed.push(id+': '+x.fw);
       /* een goed antwoord dat een woord van de zin herhaalt, mag niet met dat woord dubbel goed tellen */
-      for(const g of [x.juist].concat(x.alt||[])){ const w=sabWoorden(x.stuk.voor+' '+g+' '+x.fw.slice(x.stuk.voor.length+x.stuk.fout.length));
+      if(TOON) uit.toon.push(id+': '+x.stuk.inZin.map(g=>x.stuk.voor+g+x.fw.slice(x.stuk.voor.length+x.stuk.fout.length)).join(' | '));
+      for(const g of x.stuk.inZin){ const w=sabWoorden(x.stuk.voor+' '+g+' '+x.fw.slice(x.stuk.voor.length+x.stuk.fout.length));
         const fwW=sabWoorden(x.fw), gW=sabWoorden(g), al=(L,y)=>L.some((z,m)=>m&&z===y&&L[m-1]===y); if(w.some((y,n)=>n&&y===w[n-1]&&!al(fwW,y)&&!al(gW,y))&&sabZinGoed(w.join(' '),x)) uit.dubbel.push(id+': '+w.join(' ')) } }
-    return uit });
+    return uit },TOON);
   ok(r.vast.haakjesWeg,'de [ ] verdwijnen uit de foute zin en uit de zinnen die het kind ziet');
   ok(r.vast.goed,'een goede woordgroep of de hele verbeterde zin telt goed');
   ok(r.vast.fout,'de foute zin, een stuk zonder het goede antwoord of iets erbij telt fout');
   ok(r.vast.zonder,'zonder [ ] alleen de lijst met goede antwoorden');
+  if(TOON) r.toon.forEach(z=>console.log('  '+z));
+  ok(r.vast.inZin,'met [stuk]{a/b} tellen alleen a en b in de zin; zonder {…} alleen het goede antwoord, andere alts alleen los');
+  ok(r.vast.echtDubbel,'een echt dubbel woord in de goede zin telt goed (Ik weet dat dat waar is.)');
   ok(r.vast.dubbel,'een woord dat al in de zin staat, telt niet dubbel goed (de de meeste, 150 leden leden)');
   console.log('  verbetervragen in dit vak: '+r.n+', met het foute stuk gemarkeerd: '+r.metStuk);
   ok(!r.haakjes.length,'geen [ ] zichtbaar in een verbetervraag'+(r.haakjes.length?' ('+r.haakjes.slice(0,3).join(', ')+')':''));
