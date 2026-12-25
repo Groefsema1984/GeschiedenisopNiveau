@@ -8,7 +8,7 @@ const ctx={console:{log(){},warn(){},error(){}},Math,Date,JSON,Number,String,Obj
   window:{addEventListener(){}},document:{addEventListener(){},visibilityState:'visible'},localStorage:{getItem(){return null},setItem(){},removeItem(){}},melding(){},navigator:{}};
 vm.createContext(ctx);
 const files=['core.js','vraag.js','adaptief.js'].map(f=>path.join(src,f)).concat(fs.readdirSync(path.join(src,'inhoud')).filter(f=>/\.js$/.test(f)).sort().map(f=>path.join(src,'inhoud',f)));
-vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.KANTEN=KANTEN;globalThis.regioKanten=regioKanten;globalThis.REGIOS=REGIOS;globalThis.topoOmgevingUrl=topoOmgevingUrl;globalThis.REGIO=REGIO;',ctx,{filename:'alles.js'});
+vm.runInContext(files.map(f=>fs.readFileSync(f,'utf8')).join('\n')+'\n;globalThis.KANTEN=KANTEN;globalThis.regioKanten=regioKanten;globalThis.REGIOS=REGIOS;globalThis.topoOmgevingUrl=topoOmgevingUrl;globalThis.topoProvincieNaam=topoProvincieNaam;globalThis.TOPO_OMGEVING_LIVE=TOPO_OMGEVING_LIVE;globalThis.REGIO=REGIO;',ctx,{filename:'alles.js'});
 const fout=[]; const ok=(c,m)=>{ if(!c) fout.push(m) };
 ok(ctx.KANTEN.map(k=>k.id).join()==='tijd,werk,samen,land','vier kanten in de goede volgorde');
 const zinnen=t=>t.split(/[.?!:]\s+/).map(z=>z.split(/\s+/).filter(Boolean).length);
@@ -27,6 +27,10 @@ ok(kant('Zoutzieden','zout maken met veen als brandstof','zeeland/zeeland',8).jo
 let n=0; for(const r of ctx.REGIOS) for(const c of r.uitgewerkt){ n++; ok(ctx.regioKanten(c,r.id)[0]==='tijd',r.id+' '+c.nr+': geen kant geschiedenis') }
 ok(ctx.topoOmgevingUrl(ctx.REGIO['fryslan/fryslan'])==='https://topoopniveau.nl/?omgeving=friesland','Topo-link Friesland');
 ok(ctx.topoOmgevingUrl(ctx.REGIO['caribisch-gebied/curacao'])==='','geen Topo-link buiten de provincies');
+ok(ctx.TOPO_OMGEVING_LIVE===true,'Topo-link staat aan');
+ok(ctx.topoProvincieNaam(ctx.REGIO['fryslan/fryslan'])==='Friesland'&&ctx.topoProvincieNaam(ctx.REGIOS.find(r=>r.id.startsWith('noord-holland/')))==='Noord-Holland','provincienaam');
+const TOPO_SLEUTELS=['groningen','friesland','drenthe','overijssel','flevoland','gelderland','utrecht','noord-holland','zuid-holland','zeeland','noord-brabant','limburg'];
+ctx.REGIOS.forEach(r=>{const u=ctx.topoOmgevingUrl(r); if(u) ok(TOPO_SLEUTELS.includes(u.split('=')[1]),'Topo-sleutel '+r.id)});
 fout.slice(0,30).forEach(f=>console.log('✗',f));
 console.log(`kantentest: ${n} regiovensters, ${fout.length} fouten`);
 process.exit(fout.length?1:0);
