@@ -118,7 +118,7 @@ SCHERMEN.regioKant=function(p){
      <h3 class="kaartkop">Kijk om je heen</h3><ol class="doelijst">${(jong?k.jong:k.oud).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
      <p class="klein zacht">Praat erover in de klas of thuis. Er is geen fout antwoord. Je hoeft niets in te vullen.</p>
      <div class="voet noprint" style="justify-content:flex-start">${vs.length>=3?`<button class="knop" onclick="startOefen({modus:'regio',regio:'${r.id}',kant:'${k.id}'})">Oefen deze kant</button>`:''}<button class="knop zacht" onclick="window.print()">🖨 Print de kijkvragen</button></div>
-     ${topo?`<p class="klein noprint">Meer over landschap, wonen en werken in je provincie: <a href="${esc(topo)}" target="_blank" rel="noopener">Topo op Niveau</a>.</p>`:''}</div>
+     ${topo?`<p class="klein noprint">Meer over landschap, wonen en werken in ${esc(topoProvincieNaam(r))}: ${(typeof alsApp==='function'&&alsApp())?'oefen in Topo op Niveau de set over deze provincie':`<a href="${esc(topo)}" target="_blank" rel="noopener">Topo op Niveau</a>`}.</p>`:''}</div>
     ${vs.length?`<h2 class="sectie">Vensters die hierbij passen (${vs.length})</h2><div class="tlvensterlijst">${vs.map(venster).join('')}</div>`
       :`<div class="kaart"><p class="klein zacht">In deze regiocanon gaat geen venster vooral over deze kant. De kijkvragen kun je wel doen.</p></div>`}
     <div class="kaart noprint"><p class="klein"><b>Andere kanten:</b></p><div class="voet" style="justify-content:flex-start;flex-wrap:wrap">${KANTEN.filter(x=>x.id!==k.id).map(x=>`<button class="knop zacht klein" onclick="go('regioKant',{regio:'${r.id}',kant:'${x.id}'})">${x.ic} ${esc(x.naam)}</button>`).join('')}</div></div>
