@@ -41,7 +41,7 @@ const T=[
 ['Nederland is 41.543 km² groot.','Nederland is 41.543 vierkante kilometer groot.'],['De zak weegt 2,0 kg.','De zak weegt 2 kilogram.'],['Meet de lengte (cm).','Meet de lengte, in centimeter.'],
 ['Het duurt 10 s.','Het duurt 10 seconden.'],['Na 1 min stop je.','Na 1 minuut stop je.'],['Het is 20 °C.','Het is 20 graden Celsius.'],
 // mag niet veranderen
-['Om 12:30 begint de les.','='],['De schaal is 1:100.','='],['Lauren zit in groep 8A.','='],['Pa en ma gaan op reis.','='],['tafel (v)','='],['boom (m)','='],
+['Om 12:30 begint de les.','='],['De schaal is 1:100.','='],['Zarnia zit in groep 8A.','='],['Pa en ma gaan op reis.','='],['tafel (v)','='],['boom (m)','='],
 ['Hij zei het 3 keer.','='],['Rond 3,0 af.','Rond 3 komma 0 af.'],['Reken uit: 12 : 3 = …','Reken uit: 12 gedeeld door 3 is …'],['3 x 4 = 12','3 keer 4 is 12'],['Mijn 2 minuten.','='],
 ['Hoe schrijf je de afkorting van "kilometer"? km. km Km','='],['Eenheden en symbolen nooit een punt: km, kg, cm.','='],['Oefentijd (min)','Oefentijd, in minuten'],['Reken uit: 10 min 7.','='],['Je hebt nog 30 min.','Je hebt nog 30 minuten.'],['In the 1960s, under-18s pay less.','='],['<path d="M8 11H6v9h12v-9h-2"/>','='],['Verbanden (V)','='],['Nieuws en media (N)','='],['Wat is 1,05 m?','Wat is 1 komma 0 5 meter?'],['Zie je de m van meter?','='],['Bij 100 Pa','Bij 100 pascal'],['In 1830 werd België een land.','='],
 // keuring 16 (22-12): schaal en verhouding, anderhalf alleen bij tijd/maat of na "door"

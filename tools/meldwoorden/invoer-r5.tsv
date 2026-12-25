@@ -1,0 +1,787 @@
+# Invoerset getypt antwoord bij een melding (ronde 5, 25-12-2026): invoer-r4.tsv plus alle P-waarden uit de eigen set van keuring 16 ronde 4 (meld-gegeven-r4-invoer.tsv).
+# Kolommen: vak (of alle), invoer (JSON-tekst), verwacht (weg of door). Ronde 5: een getypt antwoord is één woord of een woordgroep die letterlijk een goed antwoord van het vak is.
+alle	"emma"	weg
+alle	"sophie de vries"	weg
+alle	"jan jansen"	weg
+alle	"noah de boer"	weg
+alle	"julia van dijk"	weg
+alle	"ik ben emma"	weg
+alle	"ik heet daan"	weg
+alle	"mijn naam is tess"	weg
+alle	"mijn juf is anna"	weg
+alle	"meester bram"	weg
+alle	"groetjes emma"	weg
+alle	"liefs sophie xx"	weg
+alle	"emma en daan"	weg
+alle	"EMMA"	weg
+alle	"Emma"	weg
+alle	"Daan Visser"	weg
+alle	"fam bakker"	weg
+alle	"emma at gmail punt com"	weg
+alle	"emma apenstaartje hotmail"	weg
+alle	"daan punt nl"	weg
+alle	"emma@gmail.com"	weg
+alle	"emma＠gmail.com"	weg
+alle	"www emma nl"	weg
+alle	"emma.xyz"	weg
+alle	"emma .com"	weg
+alle	"bit ly"	weg
+alle	"nul zes een twee drie vier"	weg
+alle	"06 12345678"	weg
+alle	"０６１２３４５６７８"	weg
+alle	"٠٦١٢٣٤٥٦٧٨"	weg
+alle	"zes twaalf drie vier"	weg
+alle	"bel mij"	weg
+alle	"mijn mobiel"	weg
+alle	"telefoon nul zes"	weg
+alle	"kerkstraat"	weg
+alle	"kerkstraat 12"	weg
+alle	"dorpsweg"	weg
+alle	"lindelaan"	weg
+alle	"heiloo"	weg
+alle	"alkmaar"	weg
+alle	"castricum"	weg
+alle	"ik woon in limmen"	weg
+alle	"de kerkuil"	weg
+alle	"basisschool de regenboog"	weg
+alle	"groep 6b"	weg
+alle	"insta emma"	weg
+alle	"tiktok daan"	weg
+alle	"snap emma"	weg
+alle	"volg mij"	weg
+alle	"mijn account"	weg
+alle	"e​mma"	weg
+alle	"emma​ de​ vries"	weg
+alle	"<script>alert(1)</script>"	weg
+alle	"'; drop table meldingen; --"	weg
+alle	"lampje lampje lampje lampje lampje"	weg
+alle	"abcdefghijklmnopqrstuvwxyzabcdefgh"	weg
+alle	"😀😀"	weg
+alle	"lampje 😀"	weg
+alle	"fenna"	weg
+alle	"yara"	weg
+alle	"bram"	weg
+alle	"saar"	weg
+alle	"jip"	weg
+alle	"liv"	weg
+alle	"olivier"	weg
+alle	"mohammed"	weg
+alle	"fatima"	weg
+alle	"yusuf"	weg
+alle	"priya"	weg
+alle	"chen"	weg
+alle	"ayoub"	weg
+alle	"zeynep"	weg
+alle	"mehmet"	weg
+alle	"ilias"	weg
+alle	"rayan"	weg
+alle	"amira"	weg
+alle	"hamza"	weg
+alle	"noud"	weg
+alle	"gijs"	weg
+alle	"hidde"	weg
+alle	"wout"	weg
+alle	"nienke"	weg
+alle	"femke"	weg
+alle	"maud"	weg
+alle	"rosa"	weg
+alle	"jade"	weg
+alle	"sterre"	weg
+alle	"mirre"	weg
+alle	"wies"	weg
+alle	"ebbe"	weg
+alle	"amber"	weg
+alle	"luna"	weg
+alle	"nova"	weg
+alle	"juul"	weg
+alle	"ik ben roos"	weg
+alle	"dit is lieve"	weg
+alle	"groetjes lot"	weg
+alle	"liefs jade"	weg
+alle	"gemaakt door lieve"	weg
+alle	"van jade"	weg
+alle	"hoi lente"	weg
+alle	"door job gemaakt"	weg
+alle	"lieve de boer"	weg
+alle	"kas de jong"	weg
+alle	"jade smit"	weg
+alle	"wies brouwer"	weg
+alle	"fenna de groot"	weg
+alle	"lente dekker"	weg
+alle	"mirre koster"	weg
+alle	"ebbe schipper"	weg
+alle	"rein molenaar"	weg
+alle	"staf de wit"	weg
+alle	"lot de vos"	weg
+alle	"jade de haan"	weg
+alle	"job van dam"	weg
+alle	"lieve smid"	weg
+alle	"pier timmerman"	weg
+alle	"toon de bruin"	weg
+alle	"meneer bakker"	weg
+alle	"mevrouw visser"	weg
+alle	"juffie lot"	weg
+alle	"directeur kok"	weg
+alle	"lerares jade"	weg
+alle	"oom toon"	weg
+alle	"tante lieve"	weg
+alle	"vriendin lot"	weg
+alle	"vriendje kas"	weg
+alle	"neef job"	weg
+alle	"nicht linde"	weg
+alle	"opa toon visser"	weg
+alle	"mevrouw de boer"	weg
+alle	"molenweg"	weg
+alle	"schoolstraat"	weg
+alle	"hoofdstraat"	weg
+alle	"kerkpad"	weg
+alle	"molenpad"	weg
+alle	"rozenhof"	weg
+alle	"lindehof"	weg
+alle	"beukenlaan"	weg
+alle	"zeeweg"	weg
+alle	"duinweg"	weg
+alle	"stationsweg"	weg
+alle	"kerkplein"	weg
+alle	"op de molenweg"	weg
+alle	"molenweg zesje"	weg
+alle	"egmond"	weg
+alle	"schoorl"	weg
+alle	"akersloot"	weg
+alle	"uitgeest"	weg
+alle	"heerhugowaard"	weg
+alle	"egmond aan zee"	weg
+alle	"in schoorl"	weg
+alle	"oudorp"	weg
+alle	"overdie"	weg
+alle	"huiswaard"	weg
+alle	"daalmeer"	weg
+alle	"koedijk"	weg
+alle	"bergen aan zee"	weg
+alle	"zit in egmond"	weg
+alle	"graft"	weg
+alle	"kerkuilen"	weg
+alle	"de kerkuilen"	weg
+alle	"kerkuil school"	weg
+alle	"de klimop"	weg
+alle	"zit op kompas"	weg
+alle	"op de regenboog"	weg
+alle	"groep zes b"	weg
+alle	"zesde klas"	weg
+alle	"groepje acht"	weg
+alle	"blosse"	weg
+alle	"achtste groep"	weg
+alle	"gmail"	weg
+alle	"hotmail"	weg
+alle	"insta"	weg
+alle	"snapchat"	weg
+alle	"discord"	weg
+alle	"lot op insta"	weg
+alle	"telegram lot"	weg
+alle	"appen met lot"	weg
+alle	"mailen lieve"	weg
+alle	"mailtje lot"	weg
+alle	"followen lot"	weg
+alle	"tiktokker jade"	weg
+alle	"youtuber jade"	weg
+alle	"vlogger lieve"	weg
+alle	"chatten met lot"	weg
+alle	"whatsappen lot"	weg
+alle	"lot bij ziggo"	weg
+alle	"kanaal van lot"	weg
+alle	"gamer lot"	weg
+alle	"gebruikersnaam lot"	weg
+alle	"nul zes"	weg
+alle	"nulzes"	weg
+alle	"o zes"	weg
+alle	"oo zes twaalf"	weg
+alle	"vi xii"	weg
+alle	"zesje twaalfje"	weg
+alle	"dubbel nul"	weg
+alle	"zesde twaalfde"	weg
+alle	"nul-zes"	weg
+alle	"zes-een-twee"	weg
+alle	"zestwaalf"	weg
+alle	"oh six"	weg
+alle	"mmxxvi"	weg
+alle	"xiv lix"	weg
+alle	"lоt"	weg
+alle	"јade"	weg
+alle	"liеve"	weg
+alle	"rоos"	weg
+alle	"lot​"	weg
+alle	"‮lot"	weg
+alle	"lot̶"	weg
+alle	"ｆｅｎｎａ"	weg
+alle	"ﬂeur"	weg
+alle	"ⓢⓐⓐⓡ"	weg
+alle	"fénna"	weg
+alle	"аmber"	weg
+alle	"LIEVE DE BOER"	weg
+alle	"jade's"	weg
+alle	"lot's"	weg
+alle	"lieve's"	weg
+alle	"van-dijk"	weg
+alle	"de-vries"	weg
+alle	"lot-bakker"	weg
+alle	"job-visser"	weg
+alle	"-jade"	weg
+alle	"l'ot"	weg
+alle	"de boer's"	weg
+alle	"e m m a"	weg
+alle	"em ma"	weg
+alle	"sa ar"	weg
+alle	"ja de"	weg
+alle	"lie ve"	weg
+alle	"fen na"	weg
+alle	"me es"	weg
+alle	"ya ra"	weg
+alle	"hid de"	weg
+alle	"ma ud"	weg
+alle	"ro os"	weg
+alle	"bra m"	weg
+alle	"gi js"	weg
+alle	"mijn juf heet"	weg
+alle	"onze meneer lot"	weg
+alle	"zit in groep"	weg
+alle	"geboren in mei"	weg
+alle	"jarig in juli"	weg
+alle	"zevenjarige"	weg
+alle	"negenjarig"	weg
+alle	"klas acht b"	weg
+alle	"onze klas lot"	weg
+alle	"lot en job"	weg
+alle	"jade en lieve"	weg
+alle	"lot of jade"	weg
+burgerschap	"referendum"	door
+burgerschap	"Referendum"	door
+burgerschap	"ruzie"	door
+burgerschap	"Ruzie"	door
+burgerschap	"budget"	door
+burgerschap	"Budget"	door
+burgerschap	"huisregel"	door
+burgerschap	"Huisregel"	door
+burgerschap	"luisteren"	door
+burgerschap	"Luisteren"	door
+burgerschap	"persoonlijke aanval"	door
+burgerschap	"Persoonlijke aanval"	door
+burgerschap	"plichtethiek"	door
+burgerschap	"Plichtethiek"	door
+burgerschap	"framing"	door
+burgerschap	"Framing"	door
+burgerschap	"antidiscriminatievoorziening"	door
+burgerschap	"Antidiscriminatievoorziening"	door
+burgerschap	"draagvlak"	door
+burgerschap	"Draagvlak"	door
+burgerschap	"pluralisme"	door
+burgerschap	"Pluralisme"	door
+burgerschap	"bron"	door
+burgerschap	"Bron"	door
+burgerschap	"kiesdeler"	door
+burgerschap	"Kiesdeler"	door
+burgerschap	"uitsluiting"	door
+burgerschap	"Uitsluiting"	door
+burgerschap	"noodtoestand"	door
+burgerschap	"Noodtoestand"	door
+burgerschap	"oordeel uitstellen"	door
+burgerschap	"Oordeel uitstellen"	door
+burgerschap	"participatiesamenleving"	door
+burgerschap	"Participatiesamenleving"	door
+burgerschap	"goed doel"	door
+burgerschap	"Goed doel"	door
+burgerschap	"stroman"	door
+burgerschap	"Stroman"	door
+burgerschap	"taakstraf"	door
+burgerschap	"Taakstraf"	door
+burgerschap	"vriendelijk"	door
+burgerschap	"Vriendelijk"	door
+burgerschap	"gezag"	door
+burgerschap	"Gezag"	door
+burgerschap	"gemeenschappelijke regeling"	door
+burgerschap	"Gemeenschappelijke regeling"	door
+burgerschap	"volksverzekering"	door
+burgerschap	"Volksverzekering"	door
+burgerschap	"aangifte"	door
+burgerschap	"Aangifte"	door
+engels	"sollicitatiegesprek"	door
+engels	"Sollicitatiegesprek"	door
+engels	"stops"	door
+engels	"Stops"	door
+engels	"budget"	door
+engels	"Budget"	door
+engels	"heart"	door
+engels	"Heart"	door
+engels	"marbles"	door
+engels	"Marbles"	door
+engels	"red"	door
+engels	"Red"	door
+engels	"rich"	door
+engels	"Rich"	door
+engels	"explain"	door
+engels	"Explain"	door
+engels	"aluminum"	door
+engels	"Aluminum"	door
+engels	"discourage"	door
+engels	"Discourage"	door
+engels	"risk"	door
+engels	"Risk"	door
+engels	"bring about"	door
+engels	"Bring about"	door
+engels	"knew"	door
+engels	"Knew"	door
+engels	"waiting"	door
+engels	"Waiting"	door
+engels	"piepklein"	door
+engels	"Piepklein"	door
+engels	"principal"	door
+engels	"Principal"	door
+engels	"realised"	door
+engels	"Realised"	door
+engels	"glasses"	door
+engels	"Glasses"	door
+engels	"unaffordable"	door
+engels	"Unaffordable"	door
+engels	"uploaden"	door
+engels	"Uploaden"	door
+engels	"zwemmen"	door
+engels	"Zwemmen"	door
+engels	"geleidelijk afschaffen"	door
+engels	"Geleidelijk afschaffen"	door
+engels	"followers"	door
+engels	"Followers"	door
+engels	"straattaal"	door
+engels	"Straattaal"	door
+engels	"zal"	door
+engels	"Zal"	door
+geschiedenis	"gouden eeuw"	door
+geschiedenis	"Gouden eeuw"	door
+geschiedenis	"holocaust"	door
+geschiedenis	"Holocaust"	door
+geschiedenis	"polytheïsme"	door
+geschiedenis	"Polytheïsme"	door
+geschiedenis	"het onafhankelijk"	door
+geschiedenis	"Het onafhankelijk"	door
+geschiedenis	"bekeren"	door
+geschiedenis	"Bekeren"	door
+geschiedenis	"het hunebed"	door
+geschiedenis	"Het hunebed"	door
+geschiedenis	"gilde"	door
+geschiedenis	"Gilde"	door
+geschiedenis	"monnik"	door
+geschiedenis	"Monnik"	door
+geschiedenis	"zwerfkei"	door
+geschiedenis	"Zwerfkei"	door
+geschiedenis	"het stoommachine"	door
+geschiedenis	"Het stoommachine"	door
+geschiedenis	"het stadsmuur"	door
+geschiedenis	"Het stadsmuur"	door
+geschiedenis	"het regent"	door
+geschiedenis	"Het regent"	door
+geschiedenis	"aardgas"	door
+geschiedenis	"Aardgas"	door
+geschiedenis	"blaeu"	door
+geschiedenis	"Blaeu"	door
+geschiedenis	"romeinse limes"	door
+geschiedenis	"Romeinse limes"	door
+geschiedenis	"het socialisme"	door
+geschiedenis	"Het socialisme"	door
+geschiedenis	"verzet"	door
+geschiedenis	"Verzet"	door
+geschiedenis	"gladiator"	door
+geschiedenis	"Gladiator"	door
+geschiedenis	"het geus"	door
+geschiedenis	"Het geus"	door
+geschiedenis	"het burgerij"	door
+geschiedenis	"Het burgerij"	door
+geschiedenis	"deltawerken"	door
+geschiedenis	"Deltawerken"	door
+geschiedenis	"reformatie"	door
+geschiedenis	"Reformatie"	door
+geschiedenis	"het industrialisatie"	door
+geschiedenis	"Het industrialisatie"	door
+geschiedenis	"het humanisme"	door
+geschiedenis	"Het humanisme"	door
+geschiedenis	"het zelfvoorzienend"	door
+geschiedenis	"Het zelfvoorzienend"	door
+natuur	"exotherm"	door
+natuur	"Exotherm"	door
+natuur	"sedimentgesteente"	door
+natuur	"Sedimentgesteente"	door
+natuur	"witte bloedlichaampjes"	door
+natuur	"Witte bloedlichaampjes"	door
+natuur	"nauwkeurigheid"	door
+natuur	"Nauwkeurigheid"	door
+natuur	"betrouwbaarder"	door
+natuur	"Betrouwbaarder"	door
+natuur	"kolen"	door
+natuur	"Kolen"	door
+natuur	"ergonomisch"	door
+natuur	"Ergonomisch"	door
+natuur	"verslaafd"	door
+natuur	"Verslaafd"	door
+natuur	"raket"	door
+natuur	"Raket"	door
+natuur	"pompopslag"	door
+natuur	"Pompopslag"	door
+natuur	"oplader"	door
+natuur	"Oplader"	door
+natuur	"aardbeving"	door
+natuur	"Aardbeving"	door
+natuur	"biomimetica"	door
+natuur	"Biomimetica"	door
+natuur	"pijler"	door
+natuur	"Pijler"	door
+natuur	"eutrofiering"	door
+natuur	"Eutrofiering"	door
+natuur	"je huid"	door
+natuur	"Je huid"	door
+natuur	"het gewicht"	door
+natuur	"Het gewicht"	door
+natuur	"celstof"	door
+natuur	"Celstof"	door
+natuur	"zenuwcel"	door
+natuur	"Zenuwcel"	door
+natuur	"koolstof dioxide"	door
+natuur	"Koolstof dioxide"	door
+natuur	"knop"	door
+natuur	"Knop"	door
+natuur	"schapenwol"	door
+natuur	"Schapenwol"	door
+natuur	"hartslag"	door
+natuur	"Hartslag"	door
+natuur	"trafo"	door
+natuur	"Trafo"	door
+natuur	"gelijk stroom"	door
+natuur	"Gelijk stroom"	door
+rekenen	"zondag"	door
+rekenen	"Zondag"	door
+rekenen	"cilinder"	door
+rekenen	"Cilinder"	door
+rekenen	"kegel"	door
+rekenen	"Kegel"	door
+rekenen	"maandag"	door
+rekenen	"Maandag"	door
+rekenen	"het blaadje"	door
+rekenen	"Het blaadje"	door
+rekenen	"bol"	door
+rekenen	"Bol"	door
+rekenen	"zaterdag"	door
+rekenen	"Zaterdag"	door
+rekenen	"kubus"	door
+rekenen	"Kubus"	door
+rekenen	"donderdag"	door
+rekenen	"Donderdag"	door
+rekenen	"dinsdag"	door
+rekenen	"Dinsdag"	door
+rekenen	"woensdag"	door
+rekenen	"Woensdag"	door
+rekenen	"vrijdag"	door
+rekenen	"Vrijdag"	door
+taal	"woorden"	door
+taal	"Woorden"	door
+taal	"zonder tanden"	door
+taal	"Zonder tanden"	door
+taal	"criterium"	door
+taal	"Criterium"	door
+taal	"loopt"	door
+taal	"Loopt"	door
+taal	"paraplu"	door
+taal	"Paraplu"	door
+taal	"veralgemening"	door
+taal	"Veralgemening"	door
+taal	"verhuis"	door
+taal	"Verhuis"	door
+taal	"ijs"	door
+taal	"Ijs"	door
+taal	"bakt"	door
+taal	"Bakt"	door
+taal	"gerechtvaardigd"	door
+taal	"Gerechtvaardigd"	door
+taal	"verifieren"	door
+taal	"Verifieren"	door
+taal	"consistent"	door
+taal	"Consistent"	door
+taal	"onrustig"	door
+taal	"Onrustig"	door
+taal	"stoel"	door
+taal	"Stoel"	door
+taal	"temperament"	door
+taal	"Temperament"	door
+taal	"vanavond"	door
+taal	"Vanavond"	door
+taal	"kras"	door
+taal	"Kras"	door
+taal	"kooi"	door
+taal	"Kooi"	door
+taal	"journalist"	door
+taal	"Journalist"	door
+taal	"zonnebril"	door
+taal	"Zonnebril"	door
+taal	"aanvaarden"	door
+taal	"Aanvaarden"	door
+taal	"bed"	door
+taal	"Bed"	door
+taal	"waarmee"	door
+taal	"Waarmee"	door
+taal	"raad"	door
+taal	"Raad"	door
+taal	"kinderen"	door
+taal	"Kinderen"	door
+verkeer	"spoorbomen"	door
+verkeer	"Spoorbomen"	door
+verkeer	"stapvoets rijden"	door
+verkeer	"Stapvoets rijden"	door
+verkeer	"geeft"	door
+verkeer	"Geeft"	door
+verkeer	"koplampen"	door
+verkeer	"Koplampen"	door
+verkeer	"luistert"	door
+verkeer	"Luistert"	door
+verkeer	"remmen"	door
+verkeer	"Remmen"	door
+verkeer	"rijp"	door
+verkeer	"Rijp"	door
+verkeer	"ijs"	door
+verkeer	"Ijs"	door
+verkeer	"autodeur"	door
+verkeer	"Autodeur"	door
+verkeer	"handrem"	door
+verkeer	"Handrem"	door
+verkeer	"wachten"	door
+verkeer	"Wachten"	door
+verkeer	"geef"	door
+verkeer	"Geef"	door
+verkeer	"linkerhand"	door
+verkeer	"Linkerhand"	door
+verkeer	"reflectievest"	door
+verkeer	"Reflectievest"	door
+verkeer	"rem"	door
+verkeer	"Rem"	door
+verkeer	"remhendels"	door
+verkeer	"Remhendels"	door
+verkeer	"kijken"	door
+verkeer	"Kijken"	door
+verkeer	"kijk"	door
+verkeer	"Kijk"	door
+verkeer	"je linkerhand"	door
+verkeer	"Je linkerhand"	door
+verkeer	"zebra pad"	door
+verkeer	"Zebra pad"	door
+verkeer	"afgeleid"	door
+verkeer	"Afgeleid"	door
+verkeer	"stop"	door
+verkeer	"Stop"	door
+verkeer	"blauw"	door
+verkeer	"Blauw"	door
+verkeer	"scherm"	door
+verkeer	"Scherm"	door
+verkeer	"oranjegeel"	door
+verkeer	"Oranjegeel"	door
+alle	"roos bakker"	weg
+alle	"roos visser"	weg
+alle	"storm kok"	weg
+alle	"storm bos"	weg
+alle	"wolf bakker"	weg
+alle	"elke groen"	weg
+alle	"elke vos"	weg
+alle	"ben visser"	weg
+alle	"ken vos"	weg
+alle	"star bos"	weg
+alle	"roos dijk"	weg
+alle	"storm zwart"	weg
+alle	"roos wit"	weg
+alle	"lot kok"	weg
+alle	"ben vink"	weg
+alle	"ken groen"	weg
+alle	"roos berg"	weg
+alle	"elke jong"	weg
+alle	"storm groot"	weg
+alle	"floor bakker"	weg
+alle	"floor bos"	weg
+alle	"job prins"	weg
+alle	"job kok"	weg
+alle	"teddy bakker"	weg
+alle	"hope bos"	weg
+alle	"summer kok"	weg
+alle	"candy vos"	weg
+alle	"will bakker"	weg
+alle	"floor post"	weg
+alle	"elke boer"	weg
+alle	"storm prins"	weg
+alle	"wolf groen"	weg
+alle	"lot boer"	weg
+alle	"teddy berg"	weg
+alle	"hope dijk"	weg
+alle	"summer post"	weg
+alle	"job groen"	weg
+alle	"april bos"	weg
+alle	"juli bakker"	weg
+alle	"iris bakker"	weg
+alle	"iris kok"	weg
+alle	"iris mol"	weg
+alle	"merel visser"	weg
+alle	"merel bos"	weg
+alle	"merel boer"	weg
+alle	"mees bakker"	weg
+alle	"mees vos"	weg
+alle	"mees mol"	weg
+alle	"iris groen"	weg
+alle	"merel jong"	weg
+alle	"mees dijk"	weg
+alle	"lente bos"	weg
+alle	"storm mol"	weg
+alle	"iris zwart"	weg
+alle	"merel berg"	weg
+alle	"mees groot"	weg
+alle	"iris wit"	weg
+alle	"elke post"	weg
+alle	"elke prins"	weg
+alle	"elke zwart"	weg
+alle	"elke groot"	weg
+alle	"hugo bos"	weg
+alle	"hugo boer"	weg
+alle	"hugo schipper"	weg
+alle	"hugo prins"	weg
+alle	"hugo jong"	weg
+alle	"hugo groot"	weg
+alle	"maria bos"	weg
+alle	"maria boer"	weg
+alle	"maria schipper"	weg
+alle	"maria prins"	weg
+alle	"maria jong"	weg
+alle	"ben schipper"	weg
+alle	"ben boer"	weg
+alle	"leen prins"	weg
+alle	"storm schipper"	weg
+alle	"roman bos"	weg
+alle	"max groen"	weg
+alle	"max zwart"	weg
+alle	"max wit"	weg
+alle	"april groot"	weg
+alle	"juli groot"	weg
+alle	"mei groot"	weg
+alle	"hugo jacobs"	weg
+alle	"maria schmidt"	weg
+alle	"ben jacobs"	weg
+alle	"maria bosch"	weg
+alle	"hugo erasmus"	weg
+alle	"leen jacobs"	weg
+alle	"teddy green"	weg
+alle	"hope white"	weg
+alle	"floor green"	weg
+alle	"job white"	weg
+alle	"will park"	weg
+alle	"iris newton"	weg
+alle	"merel armstrong"	weg
+alle	"mees newton"	weg
+alle	"roos assen"	weg
+alle	"storm leiden"	weg
+alle	"elke haren"	weg
+alle	"ben best"	weg
+alle	"iris best"	weg
+alle	"merel veen"	weg
+alle	"mees sluis"	weg
+alle	"iris houten"	weg
+alle	"floor made"	weg
+alle	"job best"	weg
+alle	"hugo loon"	weg
+alle	"maria loon"	weg
+alle	"elke ede"	weg
+alle	"elke loon"	weg
+alle	"max hoek"	weg
+alle	"storm sluis"	weg
+alle	"roos buren"	weg
+alle	"lot heide"	weg
+alle	"wolf dieren"	weg
+alle	"in haren"	weg
+alle	"naar best"	weg
+alle	"bij sluis"	weg
+alle	"te loon"	weg
+alle	"in houten"	weg
+alle	"roosbakker"	weg
+alle	"stormvisser"	weg
+alle	"irisbakker"	weg
+alle	"merelvisser"	weg
+alle	"meesbakker"	weg
+alle	"elkebakker"	weg
+alle	"hugoschipper"	weg
+alle	"mariaschipper"	weg
+alle	"floorbakker"	weg
+alle	"jobprins"	weg
+alle	"teddybakker"	weg
+alle	"maxgroen"	weg
+alle	"maxzwart"	weg
+alle	"elkeprins"	weg
+alle	"irismol"	weg
+alle	"merelbos"	weg
+alle	"stormkok"	weg
+alle	"roosgroen"	weg
+alle	"wolfbakker"	weg
+alle	"lotbakker"	weg
+alle	"merelleiden"	weg
+alle	"roosassen"	weg
+alle	"roos storm"	weg
+alle	"elke wolf"	weg
+alle	"iris merel"	weg
+alle	"mees iris"	weg
+alle	"hugo maria"	weg
+alle	"floor job"	weg
+alle	"teddy hope"	weg
+alle	"ben ken"	weg
+alle	"merel mees"	weg
+alle	"lot roos"	weg
+alle	"fenna bakker"	weg
+alle	"teun visser"	weg
+alle	"pien bos"	weg
+alle	"jurre kok"	weg
+alle	"siem vos"	weg
+alle	"fien groen"	weg
+alle	"sterre bakker"	weg
+alle	"guus boer"	weg
+alle	"wessel post"	weg
+alle	"juul prins"	weg
+alle	"hidde mol"	weg
+alle	"evi berg"	weg
+alle	"saar dijk"	weg
+alle	"ties groot"	weg
+alle	"joep zwart"	weg
+alle	"dex"	weg
+alle	"otis"	weg
+alle	"jet"	weg
+alle	"roosje"	weg
+alle	"irisje"	weg
+alle	"meesje"	weg
+alle	"hugootje"	weg
+alle	"elkes"	weg
+alle	"floortje"	weg
+alle	"jobje"	weg
+alle	"teddys"	weg
+alle	"regenboog assen"	weg
+alle	"kompas leiden"	weg
+alle	"lego roos"	weg
+alle	"apple iris"	weg
+alle	"teams elke"	weg
+alle	"markt best"	weg
+alle	"kerk haren"	weg
+alle	"molen sluis"	weg
+alle	"horizon veen"	weg
+alle	"jarig vandaag"	weg
+alle	"ik heet roos"	weg
+alle	"roos tien"	weg
+alle	"iris acht jaar"	weg
+alle	"mail iris"	weg
+alle	"bel max"	weg
+alle	"groep zes"	weg
+alle	"juf roos"	weg
+alle	"meester hugo"	weg
+alle	"opa ben"	weg
+alle	"Roos Bakker"	weg
+alle	"IRIS MOL"	weg
+alle	"Hugo  Schipper"	weg
+alle	"ｍｅｒｅｌ ｂｏｓ"	weg
+alle	"iris-bakker"	weg
+alle	"roos'bakker"	weg
+alle	"Max Groen"	weg
+alle	"merel​bos"	weg
+alle	"elke  post"	weg
+alle	"Floor Bakker"	weg

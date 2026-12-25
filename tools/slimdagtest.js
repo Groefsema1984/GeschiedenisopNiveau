@@ -30,6 +30,48 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   // vandaag opnieuw beginnen vanaf het startscherm: weer de volle tijd
   await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
   ok(s.tot>Date.now()+9*60000,'nieuwe Slimme Start: weer de volle 10 minuten');
+  // eerder stoppen (Sander 25-12): de resterende tijd gaat mee naar het startscherm, en ?slims= begint met precies die rest
+  await p.evaluate(()=>sessionStorage.setItem('opn-slim-tot',String(Date.now()+240000)));
+  let u=await p.evaluate(()=>opnStartUrl());
+  ok(/[?&]slimrest=2(39|40)&slimdeel=herhaal/.test(u),'terug naar alle vakken na 6 minuten: nog 4 minuten gaan mee ('+u.replace(/^.*\?/,'?')+')');
+  await p.evaluate(()=>sessionStorage.setItem('opn-slim-tot',String(Date.now()-1000))); u=await p.evaluate(()=>opnStartUrl());
+  ok(!/slimrest/.test(u),'tijd om: geen rest mee');
+  await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+240000)); sessionStorage.removeItem('opn-slim-deel') }); u=await p.evaluate(()=>opnStartUrl());
+  ok(!/slimrest/.test(u),'Slimme Start van één vak (geen deel): geen rest mee');
+  await p.goto(URL.replace('slim=10','slims=240')); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot>Date.now()+230000&&s.tot<Date.now()+241000&&/nog 4 min/.test(await klok()),'verder met ?slims=240: nog 4 minuten op het klokje');
+  // app helemaal afgesloten midden in een blok: bij de volgende Slimme Start van vandaag verder met de bewaarde rest
+  await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+180000)); opnSlimBalk(); });
+  const bw=await p.evaluate(()=>JSON.parse(localStorage.getItem('opn-slimrest-vak')||'null'));
+  ok(bw&&bw.deel==='herhaal'&&bw.rest>=175&&bw.rest<=180,'tussendoor bewaard: nog 3 minuten in deel herhaal');
+  await p.evaluate(()=>sessionStorage.clear());   /* app dicht: sessionStorage weg, localStorage blijft */
+  await p.goto(URL+'&slimverder=1'); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot>Date.now()+170000&&s.tot<Date.now()+181000,'app opnieuw open, "Ga verder waar je was" (?slimverder=1): verder met nog 3 minuten in plaats van 10');
+  await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+8000)); opnSlimBalk(); sessionStorage.clear() });
+  ok((await p.evaluate(()=>JSON.parse(localStorage.getItem('opn-slimrest-vak')||'null')))?.rest===0,'dicht met minder dan 15 s over: bewaard als klaar (0)');
+  await p.goto(URL+'&slimverder=1'); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot<=Date.now()+1500,'verder met minder dan 15 s: meteen klaar, geen nieuwe 10 minuten (SR2)');
+  await p.evaluate(()=>{ localStorage.setItem('opn-slimrest-vak',JSON.stringify({d:(d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())(new Date()),deel:'herhaal',rest:100})); sessionStorage.clear() });
+  await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot>Date.now()+9*60000&&!(await p.evaluate(()=>localStorage.getItem('opn-slimrest-vak'))),'nieuwe Slimme Start (zonder slimverder): volle 10 minuten, oude rest weg');
+  await p.goto(URL.replace('slim=10','slims=1700')); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot<=Date.now()+601000,'?slims hooguit 10 minuten (SR6)');
+  await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot>Date.now()+9*60000,'daarna (of de volgende dag) weer de volle 10 minuten');
+  await p.evaluate(()=>{ localStorage.setItem('opn-slimrest-vak',JSON.stringify({d:'2020-1-1',deel:'herhaal',rest:100})); sessionStorage.clear() });
+  await p.goto(URL+'&slimverder=1'); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot>Date.now()+9*60000,'een rest van een andere dag telt niet');
+  await p.evaluate(()=>{ localStorage.setItem('opn-slimrest-vak',JSON.stringify({d:(d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())(new Date()),deel:'nieuw',rest:100})); sessionStorage.clear() });
+  await p.goto(URL+'&slimverder=1'); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot>Date.now()+9*60000,'een rest van het andere deel telt niet');
+  ok(/const u = opnStartUrl\(\), bijna = opnSlimTot\(\) - Date\.now\(\) < 15000;/.test(require('fs').readFileSync(OPN,'utf8')) && /location\.href = bijna \? u \+ \(u\.indexOf\('\?'\) > -1 \? '&' : '\?'\) \+ \(volgend \? 'verder=1' : 'slimklaar=1'\) : u;/.test(require('fs').readFileSync(OPN,'utf8')),'Stoppen: eerst het adres met de rest, dan pas wissen; minder dan 15 s over telt als klaar');
+  { const src = require('fs').readFileSync(OPN,'utf8'); ok(/position:fixed;left:12px;bottom:calc\(12px \+ env\(safe-area-inset-bottom\)\)[^']*-webkit-touch-callout:none'/.test(src) && /b\.style\.webkitTouchCallout = 'none'; b\.setAttribute\('draggable', 'false'\)/.test(src), 'klok linksonder (niet over de naamknop) en geen voorvertoning bij lang indrukken op klok en knop');
+    ok(/let n = 20;/.test(src) && /'Over ' \+ n \+ \(n === 1 \? ' seconde' : ' seconden'\) \+ ' ga je vanzelf verder\.'/.test(src) && /document\.hidden \|\| document\.querySelector\('\.feest'\)\) return; n--;/.test(src)
+      && /const rust = \(\) => \{ n = 20; zet\(\); \}/.test(src) && /\['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'\]/.test(src), 'tijd om: na 20 s rust vanzelf verder, niet tijdens lezen, tikken of een feestvenster (SR21)');
+    ok(/\['slim', 'slims', 'slimverder', 'deel', 'volgend'\]\.forEach\(k => q\.delete\(k\)\)/.test(src) && /history\.replaceState\(/.test(src), 'Slimme Start-gegevens uit het adres: de terugknop start geen nieuw deel 1 (SR18)');
+    ok(/if \(a\) a\.style\.bottom = 'calc\(' \+ \(h \+ 22\) \+ 'px/.test(src) && /!OPN_SLIM_BEZIG\.includes\(opnSchermNu\)/.test(src), 'klokje: Alle vakken erboven (SR19), na de tijd alleen klikbaar buiten een vraag (SR20)');
+    ok(/if \(o\.rest < 15\) sessionStorage\.removeItem\('opn-slim-start'\)/.test(src), 'Ga verder zonder rest: meteen klaar, geen nieuwe ronde (SR2b)');
+    ok(!/if \(rest > 0\) el\.querySelectorAll\('\.voet button/.test(src), 'ook na de tijd geen Naar dashboard of Nog een ronde naast de knop'); }
   ok(!errs.length,'geen scriptfouten'+(errs.length?': '+errs.slice(0,2).join(' | '):''));
-  await b.close(); console.log(fouten?fouten+' fout(en)':'Slimme Start: oud tabblad begint opnieuw, middernacht loopt door'); process.exit(fouten?1:0);
+  await b.close(); console.log(fouten?fouten+' fout(en)':'Slimme Start: oud tabblad begint opnieuw, middernacht loopt door, stoppen bewaart de rest'); process.exit(fouten?1:0);
 })();
