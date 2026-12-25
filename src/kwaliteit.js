@@ -109,30 +109,59 @@ function meldOpen(){
     <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knop klein" onclick="meldStuur()">Versturen</button><button type="button" class="knop zacht klein" onclick="meldDicht()">Annuleren</button></div></div>`;
 }
 function meldDicht(){ const vak=$('#meldVak'); if(vak) vak.innerHTML=`<button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button>` }
-// Getypt antwoord bij een melding: letterlijk dezelfde regel als meldGegeven op de server (_shared/regels.js).
-// Weg bij meer dan 30 tekens, een cijfer, @, url of schuine streep, woorden als heet/naam/woon/adres/mail/telefoon,
-// of een woord met een hoofdletter dat niet in de vraag of de opties staat (waarschijnlijk een naam).
+// Getypt antwoord bij een melding "Er zijn meer goede antwoorden" (Sander 25-12-2026; keuring 16 MG-01 t/m MG-14 en
+// privacy 19): een WITTE LIJST. Mee gaat alleen een antwoord van hooguit 3 woorden met alleen letters (na NFKC), waarvan
+// elk woord in kleine letters in de woordenlijst staat (OpenTaal, alleen de kleine-letterwoorden; bij Engels ook de
+// Engelse lijst) of in de vraag of de opties. Een woord van de blokkeerlijst (voornamen, woonplaatsen, straatnamen,
+// contact, social, school, familie, 'ik', 'mijn') of een telwoord mag alleen als het in de vraag of de opties staat.
+// Al het andere wordt null. De lijst: tools/meldwoorden/meldwoorden.txt (app: /meldwoorden.txt). Opgeslagen in kleine
+// letters. Letterlijk dezelfde regel in de app (src/kwaliteit.js) en op de server (_shared/regels.js).
 const MELD_GEGEVEN_MAX=30;
-function meldGegeven(g,vraag,opties){
-  const s=String(g==null?'':g).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-  if(!s||s.length>MELD_GEGEVEN_MAX) return null;
-  if(/[0-9@\/\\]/.test(s)||/https?:|www\.|\.(nl|com|be|org|net|eu|io)\b/i.test(s)) return null;
-  if(/(^|[^\p{L}])(heet|heten|naam|woon|woont|adres|mail|email|telefoon|mobiel)([^\p{L}]|$)/iu.test(s)) return null;
-  const bekend=new Set(String((vraag==null?'':vraag)+' '+(opties==null?'':opties)).replace(/<[^>]+>/g,' ').toLowerCase().split(/[^\p{L}]+/u).filter(Boolean));
-  for(const w of s.split(/[^\p{L}]+/u).filter(Boolean)) if(/\p{Lu}/u.test(w)&&!bekend.has(w.toLowerCase())) return null;
+const MELD_TEL=/^(nul|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig|zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)$|(een|twee|drie|vier|vijf|zes|zeven|acht|negen)[eë]n(twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)$|honderd|duizend|miljoen|miljard|hundred|thousand|million/;
+function meldLijstUitTekst(t){
+  const w={blok:new Set(),nl:new Set(),en:new Set()};let deel=null;
+  for(const r of String(t).split('\n')){ if(r==='#blok'||r==='#nl'||r==='#en'){deel=w[r.slice(1)];continue} if(deel&&r&&r[0]!=='#') deel.add(r) }
+  return w;
+}
+function meldGegeven(g,vraag,opties,w,engels){
+  if(typeof g!=='string'||!w||!w.nl||!w.nl.size) return null;
+  const n=g.normalize('NFKC');
+  if(/[\p{C}\p{N}<>&@]/u.test(n)) return null;
+  const s=n.toLowerCase().replace(/\s+/g,' ').trim();
+  if(s.length<2||s.length>MELD_GEGEVEN_MAX||!/^[a-zà-öø-ÿ' -]+$/.test(s)) return null;
+  const woorden=s.split(' ');
+  if(woorden.length>3) return null;
+  const bekend=new Set(String((vraag==null?'':vraag)+' '+(opties==null?'':opties)).normalize('NFKC').toLowerCase().split(/[^a-zà-öø-ÿ'-]+/));
+  for(const x of woorden){
+    const k=x.replace(/^['-]+|['-]+$/g,'');
+    if(k.length<2) return null;
+    if(bekend.has(k)) continue;
+    if(w.blok.has(k)||MELD_TEL.test(k)) return null;
+    if(!w.nl.has(k)&&!(engels&&w.en.has(k))) return null;
+  }
   return s;
+}
+// De woordenlijst (/meldwoorden.txt, ruim 7 MB, gecomprimeerd 2 MB) laden we pas bij een melding met een getypt
+// antwoord. Lukt dat niet (offline, oude browser), dan gaat het getypte antwoord niet mee.
+let MELD_LIJST=null;
+function meldLijst(){
+  if(!MELD_LIJST) MELD_LIJST=fetch('/meldwoorden.txt').then(r=>r.ok?r.text():Promise.reject(r.status)).then(meldLijstUitTekst).catch(()=>{MELD_LIJST=null;return null});
+  return MELD_LIJST;
 }
 const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 function meldStuur(){
   if(!MELD) return; const {it,res}=MELD; const r=document.querySelector('input[name="meldReden"]:checked');
   const vc=vraagCode(it), reden=r?r.value:'antwoord', vraag=meldTekst(it.vraag,400), opties=it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'';
-  // getypt antwoord alleen bij "meer goede antwoorden" en een typvraag, kort en gefilterd (Sander 25-12-2026)
-  const getypt=reden==='meer'&&!it.opties&&res&&!res.goed?meldGegeven(res.gegeven,vraag,opties):null;
-  if(!S||!S.id||S.demo||demoModus||!serverModus()) meldAnoniem(Object.assign({vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,niv:it.niv,reden,vraag,opties},getypt?{gegeven:getypt}:{}));
-  else { event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden,vraag,opties,
-    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(gegevenVeilig(it,res),GEGEVEN_MAX),goed:!!(res&&res.goed)});
-    // het getypte antwoord gaat NIET mee in het event (dat is aan het account gekoppeld), maar los en zonder koppeling
-    if(getypt) meldAnoniem({vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,niv:it.niv,reden,vraag,opties,gegeven:getypt,bij:1}); }
+  const basis={vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,niv:it.niv,reden,vraag,opties};
+  const anoniem=!S||!S.id||S.demo||demoModus||!serverModus();
+  const gewoon=()=>{ if(anoniem) meldAnoniem(basis); else event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden,vraag,opties,
+    juist:meldTekst(res&&res.juist,120),gegeven:meldTekst(gegevenVeilig(it,res),GEGEVEN_MAX),goed:!!(res&&res.goed)}) };
+  // getypt antwoord alleen bij "meer goede antwoorden" en een typvraag, door de witte lijst (Sander 25-12-2026, keuring 16 + 19).
+  // Gaat het mee, dan alleen in een losse melding zonder koppeling; een gekoppeld meldevent slaan we dan over (MG-07).
+  const getypt=reden==='meer'&&!it.opties&&res&&!res.goed&&typeof res.gegeven==='string'&&res.gegeven.trim()?res.gegeven:null;
+  if(!getypt) gewoon();
+  else meldLijst().then(w=>{ const g=meldGegeven(getypt,vraag,opties,w,typeof GEZIN_APP!=='undefined'&&GEZIN_APP==='engels');
+    if(g) meldAnoniem(Object.assign({},basis,{gegeven:g})); else gewoon() });
   if(!GEMELD.includes(vc)){ GEMELD.push(vc); try{ localStorage.setItem(GEMELD_KEY,JSON.stringify(GEMELD.slice(-200))) }catch(e){} }
   MELD=null; const vak=$('#meldVak'); if(vak) vak.innerHTML=`<p class="zacht klein">Dank je! We kijken deze vraag na. Jij krijgt hem niet meer.</p>`;
 }
