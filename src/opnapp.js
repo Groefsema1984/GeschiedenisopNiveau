@@ -26,6 +26,10 @@ let OPN_KOPPELEN = OPN_APP && (() => { try { return /[?&]koppelen=1/.test(locati
     sessionStorage.setItem('opn-slim-tot', String(Date.now() + (s ? Math.min(1800, Math.max(30, +s[0])) * 1000 : Math.min(30, Math.max(5, +m[0])) * 60000))); sessionStorage.setItem('opn-slim-start', '1');
     const deel = q.get('deel'), volgend = q.get('volgend') || '';
     if (deel === 'herhaal' || deel === 'nieuw') sessionStorage.setItem('opn-slim-deel', deel); else sessionStorage.removeItem('opn-slim-deel');
+    // werd dit blok vandaag al eens afgebroken (app helemaal afgesloten)? Dan verder met de bewaarde rest (Sander 25-12)
+    if (!s && (deel === 'herhaal' || deel === 'nieuw')) { const d = new Date(), vandaag = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+      const o = JSON.parse(localStorage.getItem('opn-slimrest-vak') || 'null');
+      if (o && o.d === vandaag && o.deel === deel && o.rest >= 15) sessionStorage.setItem('opn-slim-tot', String(Date.now() + Math.min(1800, o.rest) * 1000)); }
     if (deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend)) sessionStorage.setItem('opn-slim-volgend', volgend); else sessionStorage.removeItem('opn-slim-volgend');
   }
 } catch (e) { } })();
@@ -39,8 +43,15 @@ const opnSlimTot = () => { try {
   const tot = +sessionStorage.getItem('opn-slim-tot') || 0;
   if (tot && Date.now() - tot > OPN_SLIM_OUD) { ['opn-slim-tot', 'opn-slim-start', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-dag'].forEach(k => sessionStorage.removeItem(k)); return 0; }
   return +sessionStorage.getItem('opn-slim-tot') || 0; } catch (e) { return 0; } };
-if (typeof document !== 'undefined') { const opnWeerInBeeld = () => { if (!document.hidden && typeof opnSlimBalk === 'function' && document.body) opnSlimBalk(); };
-  document.addEventListener('visibilitychange', opnWeerInBeeld); window.addEventListener('pageshow', opnWeerInBeeld); }
+// De resterende tijd van een blok ook op dit apparaat bewaren (Sander 25-12): wordt de app midden in een blok helemaal
+// afgesloten, dan gaat dit vak bij de volgende Slimme Start van vandaag verder met die rest ('opn-slimrest-vak', alleen hier).
+function opnSlimBewaar() { try {
+  const tot = +sessionStorage.getItem('opn-slim-tot') || 0, deel = opnSlimDeel(); if (!deel) return;
+  const d = new Date(), rest = Math.round((tot - Date.now()) / 1000);
+  if (rest >= 15) localStorage.setItem('opn-slimrest-vak', JSON.stringify({ d: d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(), deel, rest }));
+  else localStorage.removeItem('opn-slimrest-vak'); } catch (e) { } }
+if (typeof document !== 'undefined') { const opnWeerInBeeld = () => { if (document.hidden) { opnSlimBewaar(); return; } if (typeof opnSlimBalk === 'function' && document.body) opnSlimBalk(); };
+  document.addEventListener('visibilitychange', opnWeerInBeeld); window.addEventListener('pageshow', opnWeerInBeeld); window.addEventListener('pagehide', opnSlimBewaar); }
 // Gratis instaptoets (?test=1, vanaf het startscherm bij een vak dat nog niet open is): zonder account één keer per vak
 // per apparaat de instaptoets (Typen: de proefles). Daarna gaat het vak dicht: uitslag en "vraag je ouder om te koppelen".
 // Er gaat niets naar de server; de uitslag (alleen getallen) staat in localStorage 'opn-test-<vak>'. Zie OPN_VAK.test.
@@ -173,6 +184,7 @@ function opnKnop(scherm, reclame) {
 }
 // Knopje rechtsboven tijdens Slimme Start: hoeveel minuten nog, daarna terug naar alle vakken (of door naar deel 2).
 function opnSlimBalk() {
+  opnSlimBewaar();   /* elke 20 seconden (en bij terugkomen) de rest bewaren */
   const tot = opnSlimTot(); let b = document.getElementById('opnSlim');
   if (!tot) { if (b) b.hidden = true; return; }
   const deel = opnSlimDeel(), volgend = opnSlimVolgend();

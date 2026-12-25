@@ -40,6 +40,23 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   ok(!/slimrest/.test(u),'Slimme Start van één vak (geen deel): geen rest mee');
   await p.goto(URL.replace('slim=10','slims=240')); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
   ok(s.tot>Date.now()+230000&&s.tot<Date.now()+241000&&/nog 4 min/.test(await klok()),'verder met ?slims=240: nog 4 minuten op het klokje');
+  // app helemaal afgesloten midden in een blok: bij de volgende Slimme Start van vandaag verder met de bewaarde rest
+  await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+180000)); opnSlimBalk(); });
+  const bw=await p.evaluate(()=>JSON.parse(localStorage.getItem('opn-slimrest-vak')||'null'));
+  ok(bw&&bw.deel==='herhaal'&&bw.rest>=175&&bw.rest<=180,'tussendoor bewaard: nog 3 minuten in deel herhaal');
+  await p.evaluate(()=>sessionStorage.clear());   /* app dicht: sessionStorage weg, localStorage blijft */
+  await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot>Date.now()+170000&&s.tot<Date.now()+181000,'app opnieuw open, Slimme Start van vandaag: verder met nog 3 minuten in plaats van 10');
+  await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()-1000)); opnSlimBalk(); });
+  ok(!(await p.evaluate(()=>localStorage.getItem('opn-slimrest-vak'))),'blok klaar: de bewaarde rest is weg');
+  await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot>Date.now()+9*60000,'daarna (of de volgende dag) weer de volle 10 minuten');
+  await p.evaluate(()=>{ localStorage.setItem('opn-slimrest-vak',JSON.stringify({d:'2020-1-1',deel:'herhaal',rest:100})); sessionStorage.clear() });
+  await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot>Date.now()+9*60000,'een rest van een andere dag telt niet');
+  await p.evaluate(()=>{ localStorage.setItem('opn-slimrest-vak',JSON.stringify({d:(d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())(new Date()),deel:'nieuw',rest:100})); sessionStorage.clear() });
+  await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
+  ok(s.tot>Date.now()+9*60000,'een rest van het andere deel telt niet');
   ok(/const u = opnStartUrl\(\); try \{ \['opn-slim-tot'/.test(require('fs').readFileSync(OPN,'utf8')),'Stoppen: eerst het adres met de rest, dan pas wissen');
   ok(!errs.length,'geen scriptfouten'+(errs.length?': '+errs.slice(0,2).join(' | '):''));
   await b.close(); console.log(fouten?fouten+' fout(en)':'Slimme Start: oud tabblad begint opnieuw, middernacht loopt door, stoppen bewaart de rest'); process.exit(fouten?1:0);
