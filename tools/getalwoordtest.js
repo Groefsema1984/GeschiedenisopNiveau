@@ -12,6 +12,7 @@ ok(fout.every(([x, g]) => !c.g(x, g, {}, 'Hoeveel?')), 'blijft fout: ' + fout.ma
 ok(!c.g('vijf', '5', {}, 'Schrijf het getal in letters.') && !c.g('vijf', '5', { streng: true }, 'Hoeveel?'), 'niet bij een vraag om letters en niet bij ld.streng');
 ok(JSON.stringify(c.k(4)) === '[[0,1,2,3],[1,2,3,0],[2,3,0,1],[3,0,1,2]]', 'kringloop: elke draaiing van de volgorde');
 ok(/it\.kring=!!g\.kring;/.test(vraag) && /concat\(it\.kring\?kringRotaties\(it\.stappen\.length\):\[\]\)/.test(vraag) || !/vorm==='volgorde'\)\{ const g=ld\.volg/.test(vraag), 'kring:true uit ld.volg telt mee bij het nakijken');
+ok(!/\/\/[^\n]*goed=ok\.some/.test(vraag), 'het nakijken van een volgorde staat niet achter een commentaar');
 ok(/it\.fig = ld\.fig&&vorm!=='volgorde'&&vorm!=='koppel'\?ld\.fig\(v\):''/.test(vraag), 'het plaatje van de vraag staat niet bij een tijdlijn of koppelvraag');
 ok(/getalGelijk\(gegeven,|getalUitWoord\(\$\('#antw'\)\.value\)/.test(vraag), 'het nakijken van een open vraag gebruikt het getal in woorden');
 console.log(fouten ? fouten + ' fout(en)' : 'Getal in woorden en kringloop werken'); process.exit(fouten ? 1 : 0);
