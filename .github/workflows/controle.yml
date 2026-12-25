@@ -81,6 +81,7 @@ jobs:
           node tools/contacttest.js
           node tools/voorpaginatest.js
           node tools/vormtest.js
+          node tools/plaatstest.js
           node tools/regiotest.js
           node tools/toetsdubbeltest.js
           node tools/voorleestest.js

@@ -1013,6 +1013,16 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
 .vsleep{opacity:.35}
 .tlvolg.vdoelactief{outline:2px dashed var(--lijn);outline-offset:4px;border-radius:8px}
 .tlvolg.vboven{outline-color:var(--acc)}
+.plaatssleep{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.plaatssleep img{-webkit-user-drag:none;pointer-events:none}
+.plaatssleep img{max-height:34vh;width:auto;max-width:100%}
+.plaatssleep.psleep{opacity:.45}
+.pspook{padding:4px}.pspook img{width:100px;height:auto;display:block;border-radius:4px}
+.plaatslijn{list-style:none;margin:10px 0 0;padding:0 0 0 14px;border-left:4px solid var(--lijn)}
+.plaatslijn li{margin:6px 0}.plaatsrij{width:100%;text-align:left}.plaatsrij small{opacity:.75}
+.plaatsrij.pboven{outline:3px solid var(--acc);outline-offset:2px}
+.plaatslijn.vdoelactief{border-left-color:var(--acc)}
+.waarom{margin-top:10px}.waarom .optie{display:block;width:100%;margin:6px 0;text-align:left}
 /* Vroeger en nu (groep 3-4) */
 .vnkaart .vraag{font-size:22px;line-height:1.35}
 .vnopties{display:grid;gap:12px;margin:14px 0}
@@ -1045,7 +1055,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app" tabindex="-1"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Geschiedenis oefenen op het eigen niveau, van groep 5 tot en met klas 3</h1><p>Geschiedenis op Niveau helpt uw kind de geschiedenis echt te onthouden: van de hunebedden tot nu. De tien tijdvakken zijn de kapstok, de Canon van Nederland geeft de verhalen, en plaatjes, filmpjes en bronnen laten zien hoe we iets weten over het verleden.</p><h2>Wat oefent uw kind?</h2><ul><li><b>De tien tijdvakken</b>, van jagers en boeren tot televisie en computer.</li><li><b>De 50 vensters van de Canon van Nederland</b>, zoals Willibrord, Karel de Grote en de VOC.</li><li><b>Begrippen en jaartallen</b>, op de tijdlijn.</li><li><b>Bronnen</b>: schilderijen, foto's en voorwerpen uit het verleden.</li></ul><h2>Zo werkt het</h2><p>Begint uw kind aan een nieuw onderdeel, dan krijgt het eerst een korte uitleg en probeert het daarna meteen zelf. Bij elke fout krijgt uw kind uitleg. De vragen wisselen van vorm, en minstens één op de drie vragen heeft een plaatje. Op de tijdlijn ziet uw kind wat het al weet.</p><p><a href="https://geschiedenisopniveau.nl/uitleg/">Zo werkt Geschiedenis op Niveau</a></p><p>Geschiedenis op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>: oefenen op het eigen niveau, met tien vakken in één account. Probeer het zonder account in de <a href="https://op-niveau.nl/demo/">demo</a>. Gemaakt door een docent en vader. Uw kind blijft anoniem: er wordt geen naam gevraagd.</p></section><!--/vindtekst--></div>
-<script src="app.14b188f363.js"></script>
+<script src="app.ffcf3b3592.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
