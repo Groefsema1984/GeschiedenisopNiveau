@@ -197,7 +197,7 @@ const OPN_SLIM_BEZIG = ['quiz', 'oefentoets', 'examen', 'exTaalQ', 'lokaalQuiz',
 // Komt de volgende vraag in beeld terwijl het klokje boven uit beeld is gescrold, dan terug naar boven (Topo, keuring 25-12).
 function opnSlimInBeeld() {
   const b = document.getElementById('opnSlim');
-  if (b && !b.hidden && b.getBoundingClientRect().bottom < 0) window.scrollTo(0, 0);
+  if (b && !b.hidden && b.getBoundingClientRect().top < 0) window.scrollTo(0, 0);   /* ook half uit beeld telt (keuring 16) */
 }
 function opnSlimBalk() {
   opnSlimBewaar();   /* elke 20 seconden (en bij terugkomen) de rest bewaren */
