@@ -64,8 +64,9 @@ const regioKanten = (c,rid) => { let t=(c.titel+' '+c.kern).replace(KANT_GEEN_SC
   const h=rid&&KANT_HANDMATIG[rid+'#'+c.nr]; if(h) h.split(' ').forEach(x=>{ if(x[0]==='+') ks.add(x.slice(1)); if(x[0]==='-') ks.delete(x.slice(1)) });
   return ['tijd'].concat(['werk','samen','land'].filter(k=>ks.has(k))) };
 // Topo op Niveau maakt per provincie "Landschap, wonen en werken" (thread 3). De link tonen we pas als die live staat.
-const TOPO_OMGEVING_LIVE = false;
+const TOPO_OMGEVING_LIVE = true;   // live sinds 25-12 (Topo PR 98)
 const TOPO_PROVINCIE = {groningen:'groningen',fryslan:'friesland',drenthe:'drenthe',overijssel:'overijssel',flevoland:'flevoland',gelderland:'gelderland',utrecht:'utrecht','noord-holland':'noord-holland','zuid-holland':'zuid-holland',zeeland:'zeeland','noord-brabant':'noord-brabant',limburg:'limburg'};
+const topoProvincieNaam = r => { const p=TOPO_PROVINCIE[r.id.split('/')[0]]; return p?p.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join('-'):'' };
 const topoOmgevingUrl = r => { const p=TOPO_PROVINCIE[r.id.split('/')[0]]; return p?`https://topoopniveau.nl/?omgeving=${p}`:'' };
 // jaartal als tekst: negatieve jaren zijn jaren voor Christus (prehistorie)
 const jaarTekst = j => j<0?`${-j} voor Christus`:String(j);
