@@ -21,12 +21,15 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   ok(await p.evaluate(()=>{ const b=[...document.querySelectorAll('#opnSlimVerder button')].find(x=>x.textContent==='Stoppen'); return !!b&&!!b.offsetParent }),'kleine knop Stoppen staat erbij');
   await p.evaluate(()=>{ SES.vormen=['mc','mc'] });
   await p.evaluate(()=>document.querySelector('#opnSlimVerder button').click()); await p.waitForTimeout(200);
-  ok(await p.evaluate(()=>{ const v=SES.vormen||[]; return !(v[0]==='mc'&&v[1]==='mc'&&v[2]==='mc') }),'na mc, mc in de vorige ronde is de eerste vraag geen meerkeuze');
+  await p.evaluate(()=>{ if(scherm==='intro'&&typeof introKlaar==='function') introKlaar() });   // eerst de uitleg weg, dan staat de eerste vraag
+  ok(await p.evaluate(()=>{ const v=SES.vormen||[]; return v.length>=3&&v[0]==='mc'&&v[1]==='mc'&&v[2]!=='mc' }),'na mc, mc in de vorige ronde is de eerste vraag geen meerkeuze (vormen gaan mee: '+JSON.stringify(await p.evaluate(()=>SES.vormen))+')');
   const na=await p.evaluate(()=>({scherm, modus:SES&&SES.ctx&&SES.ctx.modus, dom:SES&&SES.ctx&&SES.ctx.dom}));
   ok(['quiz','intro'].includes(na.scherm)&&na.modus==='domein'&&na.dom===r.dom,'verder: nieuwe stof in hetzelfde onderdeel ('+na.modus+' '+na.dom+')');
   ok(await p.evaluate(()=>{ SES.slimTot=Date.now()-1; volgendeItem(); return scherm==='uitslag' }),'tijd om midden in een ronde: de ronde stopt na de vraag van nu');
   await p.evaluate(d=>{ startOefen({modus:'domein',dom:d}) },r.dom); await p.waitForTimeout(100);
   r=await ronde('domein');
+  ok(await p.evaluate(()=>{ const t=Date.now()+30000; sessionStorage.setItem('opn-slim-tot',String(t)); document.getElementById('opnSlimVerder').remove(); opnSlimNaRonde(document.querySelector('#app .kaart'),SES); return /Nog even/.test(document.getElementById('opnSlimVerder').textContent)&&!/1 min/.test(document.getElementById('opnSlimVerder').textContent) }),'onder een minuut: "Nog even", niet "Nog 1 min"');
+  ok(await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()-1)); document.querySelector('#opnSlimVerder button').click(); const k=document.getElementById('opnSlimVerder'); const z=scherm==='uitslag'&&!!k&&!!k.querySelector('a'); sessionStorage.setItem('opn-slim-tot',String(Date.now()+600000)); k.remove(); opnSlimNaRonde(document.querySelector('#app .kaart'),SES); return z }),'na de tijd op Verder oefenen: geen nieuwe ronde, maar door naar het volgende deel');
   ok(r.knop&&/Goed bezig/.test(r.tekst),'daarna gaat het gewoon door tot de tijd om is');
   await p.evaluate(()=>document.querySelector('#opnSlimVerder button').click()); await p.waitForTimeout(200);
   ok(await p.evaluate(()=>['quiz','intro'].includes(scherm)&&SES.ctx.modus==='slim'),'na nieuwe stof: slim oefenen in dit vak');
