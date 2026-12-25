@@ -191,7 +191,7 @@ function maakItem(ldId,opt={}){
   const it={ key:ldId+'#'+seed, ld:ldId, niv:ld.niv, dom:ld.dom, sub:ld.sub, seed, v, vorm, trede, bron:opt.bron||'oefen', rm:false, r:RNG(seed+99) };
   it.vraag = ld.vraag?ld.vraag(v,vorm):'';
   it.tekst = ld.tekst?ld.tekst(v):'';
-  it.fig = ld.fig&&vorm!=='volgorde'&&vorm!=='koppel'?ld.fig(v):'';   // het plaatje hoort bij de vraag zelf, niet bij een tijdlijn of koppelvraag (N&T 25-12)
+  it.fig = ld.fig&&vorm!=='volgorde'&&vorm!=='koppel'?ld.fig(v):'';   // het plaatje hoort bij de vraag zelf, niet bij een tijdlijn of koppelvraag (25-12)
   it.dictee = ld.dictee?ld.dictee(v):'';
   if(ld.antw) it.antw = ld.antw(v);
   it.eenheid = '';
