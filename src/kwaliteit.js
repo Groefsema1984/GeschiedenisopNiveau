@@ -109,19 +109,38 @@ function meldOpen(){
     <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="knop klein" onclick="meldStuur()">Versturen</button><button type="button" class="knop zacht klein" onclick="meldDicht()">Annuleren</button></div></div>`;
 }
 function meldDicht(){ const vak=$('#meldVak'); if(vak) vak.innerHTML=`<button type="button" class="knop zacht klein" onclick="meldOpen()">Klopt deze vraag niet?</button>` }
-// Getypt antwoord bij een melding "Er zijn meer goede antwoorden" (Sander 25-12-2026; keuring 16 MG-01 t/m MG-14 en
-// privacy 19): een WITTE LIJST. Mee gaat alleen een antwoord van hooguit 3 woorden met alleen letters (na NFKC), waarvan
-// elk woord in kleine letters in de woordenlijst staat (OpenTaal, alleen de kleine-letterwoorden; bij Engels ook de
-// Engelse lijst) of in de vraag of de opties. Een woord van de blokkeerlijst (voornamen, woonplaatsen, straatnamen,
-// contact, social, school, familie, 'ik', 'mijn') of een telwoord mag alleen als het in de vraag of de opties staat.
-// Al het andere wordt null. De lijst: tools/meldwoorden/meldwoorden.txt (app: /meldwoorden.txt). Opgeslagen in kleine
-// letters. Letterlijk dezelfde regel in de app (src/kwaliteit.js) en op de server (_shared/regels.js).
+// Getypt antwoord bij een melding "Er zijn meer goede antwoorden" (Sander 25-12-2026; keuring 16 en privacy 19, ronde 3):
+// een WITTE LIJST met alleen de woordenschat van DIT vak. Mee gaat alleen een antwoord van hooguit 2 woorden met alleen
+// letters (na NFKC), waarvan elk woord in de lesstof van het vak staat, of een gewone vorm daarvan is (lampjes, katten,
+// bomen, verdampt), of uit twee woorden van de lesstof bestaat (fietslampje). Woorden uit de vraag of de opties mogen
+// ook. Een woord van de stoplijst (contact, social, school, familie, 'ik', 'mijn') of een telwoord mag alleen als het in
+// de vraag of de opties staat. Een voornaam alleen als hij zelf in de lesstof staat (roos, merel), nooit via een
+// vorm of samenstelling. Al het andere wordt null. De lijst per vak: meldwoorden.txt (gemaakt door
+// tools/meldwoorden/maak.py in Rekenen). Opgeslagen in kleine letters. Letterlijk dezelfde regel in de app
+// (src/kwaliteit.js) en op de server (_shared/regels.js). In beheer is een getypt antwoord pas te zien als het minstens
+// 3 keer los gemeld is.
 const MELD_GEGEVEN_MAX=30;
-const MELD_TEL=/^(nul|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig|zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)$|(een|twee|drie|vier|vijf|zes|zeven|acht|negen)[eë]n(twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig)$|honderd|duizend|miljoen|miljard|hundred|thousand|million/;
+const MELD_TEL=/^(nul|één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|dertien|veertien|vijftien|zestien|zeventien|achttien|negentien|twintig|dertig|veertig|vijftig|zestig|zeventig|tachtig|negentig|honderd|duizend|miljoen|zero|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million)(de|ste|e|en|s)?$/;
 function meldLijstUitTekst(t){
-  const w={blok:new Set(),nl:new Set(),en:new Set()};let deel=null;
-  for(const r of String(t).split('\n')){ if(r==='#blok'||r==='#nl'||r==='#en'){deel=w[r.slice(1)];continue} if(deel&&r&&r[0]!=='#') deel.add(r) }
+  const w={blok:new Set(),naam:new Set(),nl:new Set(),en:new Set()};let deel=null;
+  for(const r of String(t).split('\n')){ if(r==='#blok'||r==='#naam'||r==='#nl'||r==='#en'){deel=w[r.slice(1)];continue} if(deel&&r&&r[0]!=='#') deel.add(r) }
   return w;
+}
+// de vormen van een getypt woord terug naar het woord uit de lesstof: lampjes -> lamp, katten -> kat, bomen -> boom,
+// verdampt -> verdampen. Alleen gewone uitgangen; een meervoud op -s alleen na -el, -er, -en, -em of -je (tafels).
+const MELD_AF=['etjes','etje','tjes','pjes','jes','tje','pje','je','en','e'], MELD_WW=['ten','den','te','de','t','d'], MELD_EN=['ies','es','ed','ing','s'];
+function meldStammen(k,engels){
+  const uit=new Set([k]);
+  const stam=b=>{ uit.add(b);
+    if(b.length>=4&&b[b.length-1]===b[b.length-2]) uit.add(b.slice(0,-1));
+    const l=/[^aeiou][aeiou][^aeiou]$/.test(b)?b.slice(0,-2)+b[b.length-2]+b.slice(-2):null;
+    for(const x of l?[b,l]:[b]){ uit.add(x); if(x.endsWith('v')) uit.add(x.slice(0,-1)+'f'); if(x.endsWith('z')) uit.add(x.slice(0,-1)+'s') } };
+  for(const s of MELD_AF) if(k.endsWith(s)&&k.length-s.length>=3) stam(k.slice(0,-s.length));
+  if(/(el|er|en|em|je)s$/.test(k)) uit.add(k.slice(0,-1));
+  for(const s of MELD_WW) if(k.endsWith(s)&&k.length-s.length>=3){ const b=k.slice(0,-s.length); uit.add(b+'en'); if(b.endsWith('v')) uit.add(b.slice(0,-1)+'ven'); if(b.endsWith('z')) uit.add(b.slice(0,-1)+'zen') }
+  if(k.length>=6&&k.startsWith('ge')) for(const s of ['t','d']) if(k.endsWith(s)) uit.add(k.slice(2,-1)+'en');
+  if(engels) for(const s of MELD_EN) if(k.endsWith(s)&&k.length-s.length>=3){ const b=k.slice(0,-s.length); uit.add(b); if(s==='ies'||s==='ied') uit.add(b+'y'); if(s==='ed'||s==='ing') uit.add(b+'e') }
+  return uit;
 }
 function meldGegeven(g,vraag,opties,w,engels){
   if(typeof g!=='string'||!w||!w.nl||!w.nl.size) return null;
@@ -130,22 +149,32 @@ function meldGegeven(g,vraag,opties,w,engels){
   const s=n.toLowerCase().replace(/\s+/g,' ').trim();
   if(s.length<2||s.length>MELD_GEGEVEN_MAX||!/^[a-zà-öø-ÿ' -]+$/.test(s)) return null;
   const woorden=s.split(' ');
-  if(woorden.length>3) return null;
+  if(woorden.length>2) return null;
   const bekend=new Set(String((vraag==null?'':vraag)+' '+(opties==null?'':opties)).normalize('NFKC').toLowerCase().split(/[^a-zà-öø-ÿ'-]+/));
+  const heeft=x=>{ for(const y of meldStammen(x,engels)) if(y.length>=2&&w.nl.has(y)&&!w.blok.has(y)) return true; return false };
+  // samenstelling van twee woorden uit de lesstof (fietslampje), maar nooit iets wat op een straatnaam eindigt (molenweg)
+  const samen=x=>{ if(x.length<8||/(straat|laan|weg|plein|pad|singel|dreef|gracht|kade|steeg|dijk|park|hof|plantsoen|erf|veld|baan|wijk|dorp|stad|school|waard|meer|broek|hout|horn|dam|dorp|zand|beek|berg|bergen|wolde|veen|hoek|oord|burg|huizen|kerk|woud|wouden|lo|loo|rode|drecht)$/.test(x)) return false;
+    for(let i=3;i<=x.length-3;i++) if(w.nl.has(x.slice(0,i))&&!(w.naam&&w.naam.has(x.slice(0,i)))&&heeft(x.slice(i))) return true; return false };
+  // twee losse stukjes die samen een naam zijn (em ma, lie ve): weg
+  if(woorden.length===2&&w.naam&&w.naam.has(woorden.join('').replace(/['-]/g,''))&&!w.nl.has(woorden.join(''))) return null;
   for(const x of woorden){
     const k=x.replace(/^['-]+|['-]+$/g,'');
-    if(k.length<2) return null;
-    if(bekend.has(k)) continue;
-    if(w.blok.has(k)||MELD_TEL.test(k)) return null;
-    if(!w.nl.has(k)&&!(engels&&w.en.has(k))) return null;
+    if(k.length<2&&!(engels&&k==='a')) return null;   // Engels: 'a rose'
+    if(k.length>2&&bekend.has(k)) continue;
+    if(MELD_TEL.test(k)||/^(een|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf)(jarig|jarige|jaar)/.test(k)) return null;
+    for(const y of meldStammen(k,engels)) if(w.blok.has(y)) return null;   // ook mailtje, appjes: de stoplijst geldt voor elke vorm
+    if(k==='a'||w.nl.has(k)) continue;
+    if(w.naam&&w.naam.has(k)) return null;   // een voornaam alleen als hij zelf in de lesstof staat, nooit via een vorm
+    if(!heeft(k)&&!(k.length>=7&&samen(k))) return null;
   }
   return s;
 }
-// De woordenlijst (/meldwoorden.txt, ruim 7 MB, gecomprimeerd 2 MB) laden we pas bij een melding met een getypt
-// antwoord. Lukt dat niet (offline, oude browser), dan gaat het getypte antwoord niet mee.
+// De woordenlijst van dit vak (meldwoorden.txt, rond 100 kB) laden we pas bij een melding met een getypt antwoord.
+// Lukt dat niet (offline, oude browser), dan gaat het getypte antwoord niet mee. Relatief pad: werkt ook als het vak
+// later onder op-niveau.nl/<vak>/ staat (privacy 19, R2-11).
 let MELD_LIJST=null;
 function meldLijst(){
-  if(!MELD_LIJST) MELD_LIJST=fetch('/meldwoorden.txt').then(r=>r.ok?r.text():Promise.reject(r.status)).then(meldLijstUitTekst).catch(()=>{MELD_LIJST=null;return null});
+  if(!MELD_LIJST) MELD_LIJST=fetch('meldwoorden.txt').then(r=>r.ok?r.text():Promise.reject(r.status)).then(meldLijstUitTekst).catch(()=>{MELD_LIJST=null;return null});
   return MELD_LIJST;
 }
 const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
@@ -161,7 +190,7 @@ function meldStuur(){
   const getypt=reden==='meer'&&!it.opties&&res&&!res.goed&&typeof res.gegeven==='string'&&res.gegeven.trim()?res.gegeven:null;
   if(!getypt) gewoon();
   else meldLijst().then(w=>{ const g=meldGegeven(getypt,vraag,opties,w,typeof GEZIN_APP!=='undefined'&&GEZIN_APP==='engels');
-    if(g) meldAnoniem(Object.assign({},basis,{gegeven:g})); else gewoon() });
+    if(g) meldAnoniem(Object.assign({},basis,{gegeven:g},anoniem?{}:{kg:1})); else gewoon() });   // kg: van een gekoppeld kind, zonder te zeggen welk kind (telt mee voor het uitzetten)
   if(!GEMELD.includes(vc)){ GEMELD.push(vc); try{ localStorage.setItem(GEMELD_KEY,JSON.stringify(GEMELD.slice(-200))) }catch(e){} }
   MELD=null; const vak=$('#meldVak'); if(vak) vak.innerHTML=`<p class="zacht klein">Dank je! We kijken deze vraag na. Jij krijgt hem niet meer.</p>`;
 }

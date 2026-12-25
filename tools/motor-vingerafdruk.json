@@ -111,11 +111,13 @@
   "kwaliteit.js:meldOpen": "381cfef873df",
   "kwaliteit.js:meldDicht": "5747e4407b52",
   "kwaliteit.js:meldTekst": "f87030c17c78",
-  "kwaliteit.js:meldStuur": "c409ad57cae0",
+  "kwaliteit.js:meldStuur": "15d959ad791f",
   "kwaliteit.js:MELD_GEGEVEN_MAX": "857a27e4a737",
-  "kwaliteit.js:MELD_TEL": "1037cd55697a",
-  "kwaliteit.js:meldLijstUitTekst": "c7d1f9325651",
-  "kwaliteit.js:meldGegeven": "557e34519487",
-  "kwaliteit.js:meldLijst": "32a904ec63b1"
+  "kwaliteit.js:MELD_TEL": "1aeba7794b90",
+  "kwaliteit.js:meldLijstUitTekst": "b7bb571b8aa2",
+  "kwaliteit.js:MELD_AF": "a777686d25d3",
+  "kwaliteit.js:meldStammen": "16bd1917b517",
+  "kwaliteit.js:meldGegeven": "085ffbf444fb",
+  "kwaliteit.js:meldLijst": "fd8789d82325"
  }
 }

@@ -9,23 +9,29 @@ const src = fs.readFileSync(root + '/src/kwaliteit.js', 'utf8');
 const stuk = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); if (i < 0 || j < 0) throw new Error('niet gevonden: ' + a); return src.slice(i, j) };
 let fouten = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); if (!c) fouten++ };
 const lijstTekst = fs.readFileSync(root + '/meldwoorden.txt', 'utf8');
-ok(lijstTekst.startsWith('#meldwoorden 1\n#blok\n') && lijstTekst.length > 5e6, '/meldwoorden.txt staat in de app (witte lijst, ' + Math.round(lijstTekst.length / 1e6) + ' MB)');
+const APP = (lijstTekst.match(/^#meldwoorden 2 ([a-z]+)\n/) || [])[1];
+ok(!!APP && lijstTekst.includes('\n#blok\n') && lijstTekst.includes('\n#nl\n') && lijstTekst.length < 600e3, 'meldwoorden.txt staat in de app (witte lijst van dit vak: ' + APP + ', ' + Math.round(lijstTekst.length / 1e3) + ' kB)');
 if (fs.existsSync(root + '/platform/supabase/functions/_shared/meldwoorden.js')) {   // alleen in Rekenen: de server heeft dezelfde lijst
-  const b64 = fs.readFileSync(root + '/platform/supabase/functions/_shared/meldwoorden.js', 'utf8').match(/MELDWOORDEN_GZ = "([^"]+)"/)[1];
-  ok(require('zlib').gunzipSync(Buffer.from(b64, 'base64')).toString('utf8') === lijstTekst, 'server en app hebben precies dezelfde woordenlijst');
+  const js = fs.readFileSync(root + '/platform/supabase/functions/_shared/meldwoorden.js', 'utf8');
+  const b64 = (js.match(new RegExp('"' + APP + '": "([^"]+)"')) || [])[1];
+  ok(!!b64 && require('zlib').gunzipSync(Buffer.from(b64, 'base64')).toString('utf8') === lijstTekst, 'server en app hebben precies dezelfde woordenlijst voor ' + APP);
+  const vakken = [...js.matchAll(/^"([a-z]+)": "/gm)].map(m => m[1]).sort().join(',');
+  ok(vakken === 'burgerschap,engels,geschiedenis,natuur,rekenen,taal,verkeer', 'de server heeft een lijst per vak (' + vakken + ')');
 }
 const verstuurd = [], events = []; let haalOk = true, gehaald = 0;
 const ctx = { console, S: null, demoModus: false, serverModus: () => true, localStorage: { setItem() {}, getItem() { return null } },
   document: { querySelector: () => ({ value: 'meer' }) }, $: () => null, GEGEVEN_MAX: 40, gegevenVeilig: () => '[eigen antwoord]',
   vraagCode: () => 'vq:test', sjKey: () => 'sj', event: e => events.push(e), meldAnoniem: m => verstuurd.push(m), GEMELD: [], GEMELD_KEY: 'x',
-  fetch: async u => { gehaald++; if (!haalOk) throw new Error('offline'); if (u !== '/meldwoorden.txt') throw new Error(u); return { ok: true, text: async () => lijstTekst } } };
+  fetch: async u => { gehaald++; if (!haalOk) throw new Error('offline'); if (u !== 'meldwoorden.txt') throw new Error(u);   /* relatief pad (R2-11) */ return { ok: true, text: async () => lijstTekst } } };
 vm.createContext(ctx);
 vm.runInContext('var MELD;' + stuk('const MELD_GEGEVEN_MAX', 'const meldTekst') + stuk('const meldTekst', '\n') + '\n' + stuk('function meldStuur', '\n}\n') + '\n}\n' +
   'this.meldGegeven=meldGegeven;this.meldLijstUitTekst=meldLijstUitTekst;this.meldStuur=meldStuur;this.zet=m=>{MELD=m};this.reset=()=>{MELD_LIJST=null};', ctx);
 const W = ctx.meldLijstUitTekst(lijstTekst);
-const invoer = fs.readFileSync(root + '/tools/meldwoorden/invoer-16.tsv', 'utf8').split('\n').filter(r => r && r[0] !== '#').map(r => [r.slice(0, r.lastIndexOf('\t')), r.slice(r.lastIndexOf('\t') + 1)]);
-const mis = invoer.filter(([g, v]) => (ctx.meldGegeven(g, '', '', W, false) !== null) !== (v === 'door'));
-ok(invoer.length >= 100 && !mis.length, `invoerset van 16: ${invoer.length} waarden, ${invoer.filter(x => x[1] === 'weg').length}× weg, ${invoer.filter(x => x[1] === 'door').length}× door (mis: ${mis.map(x => JSON.stringify(x[0])).join(', ') || 'geen'})`);
+const invoer = fs.readFileSync(root + '/tools/meldwoorden/invoer-r3.tsv', 'utf8').split('\n').filter(r => r && r[0] !== '#').map(r => r.split('\t'))
+  .filter(([vak]) => vak === 'alle' || vak === APP).map(([vak, g, v]) => [JSON.parse(g), v]);
+const mis = invoer.filter(([g, v]) => (ctx.meldGegeven(g, '', '', W, APP === 'engels') !== null) !== (v === 'door'));
+ok(invoer.filter(x => x[1] === 'weg').length >= 250 && !mis.length, `invoerset ronde 3 (${APP}): ${invoer.filter(x => x[1] === 'weg').length}× weg, ${invoer.filter(x => x[1] === 'door').length}× door (mis: ${mis.map(x => JSON.stringify(x[0]) + '=' + x[1]).join(', ')})`);
+ok(ctx.meldGegeven('lampjes aan fiets', '', '', W, false) === null && ctx.meldGegeven('ik', '', '', W, false) === null, 'hooguit 2 woorden; een los voornaamwoord gaat nooit mee');
 ok(ctx.meldGegeven('Emma', 'Emma koopt 3 appels. Hoeveel?', '', W, false) === 'emma' && ctx.meldGegeven('emma', 'Wat zit op je fiets?', '', W, false) === null, 'een naam mag alleen als hij in de vraag staat');
 ok(ctx.meldGegeven('lampje', '', '', null, false) === null, 'zonder woordenlijst gaat er niets mee');
 const vr = 'Wat moet er voor en achter op je fiets aan?', it = { ld: 'z2', vorm: 'open', niv: 4, vraag: vr };
@@ -33,7 +39,7 @@ const wacht = () => new Promise(r => setTimeout(r, 20));
 (async () => {
   // zonder koppeling
   ctx.zet({ it, res: { goed: false, gegeven: 'Lampjes aan', juist: 'licht' } }); ctx.meldStuur(); await wacht();
-  ok(verstuurd.length === 1 && verstuurd[0].gegeven === 'lampjes aan' && verstuurd[0].reden === 'meer', 'zonder koppeling: getypt antwoord gaat mee (in kleine letters)');
+  ok(verstuurd.length === 1 && verstuurd[0].gegeven === 'lampjes aan' && verstuurd[0].reden === 'meer' && !('kg' in verstuurd[0]), 'zonder koppeling: getypt antwoord gaat mee (in kleine letters, zonder vlag kg)');
   verstuurd.length = 0; ctx.zet({ it, res: { goed: false, gegeven: 'ik ben emma', juist: 'licht' } }); ctx.meldStuur(); await wacht();
   ok(verstuurd.length === 1 && !('gegeven' in verstuurd[0]), 'zonder koppeling: "ik ben emma" gaat nooit mee, de melding wel');
   verstuurd.length = 0; vm.runInContext('document={querySelector:()=>({value:"taal"})}', ctx); gehaald = 0;
@@ -45,8 +51,8 @@ const wacht = () => new Promise(r => setTimeout(r, 20));
   // met koppeling
   verstuurd.length = 0; events.length = 0; vm.runInContext('S={id:"k1"}', ctx);
   ctx.zet({ it, res: { goed: false, gegeven: 'lampjes aan', juist: 'licht' } }); ctx.meldStuur(); await wacht();
-  ok(events.length === 0 && verstuurd.length === 1 && verstuurd[0].gegeven === 'lampjes aan' && !('bij' in verstuurd[0]),
-    'met koppeling: het getypte antwoord gaat alleen los en zonder koppeling; geen gekoppeld meldevent (MG-07)');
+  ok(events.length === 0 && verstuurd.length === 1 && verstuurd[0].gegeven === 'lampjes aan' && !('bij' in verstuurd[0]) && verstuurd[0].kg === 1 && !('id' in verstuurd[0]),
+    'met koppeling: het getypte antwoord gaat alleen los, met de vlag kg maar zonder welk kind (R2-07); geen gekoppeld meldevent (MG-07)');
   verstuurd.length = 0; events.length = 0; ctx.zet({ it, res: { goed: false, gegeven: 'insta emma', juist: 'licht' } }); ctx.meldStuur(); await wacht();
   ok(events.length === 1 && events[0].gegeven === '[eigen antwoord]' && verstuurd.length === 0, 'met koppeling: zonder bruikbaar getypt antwoord gewoon het gekoppelde meldevent');
   verstuurd.length = 0; events.length = 0; ctx.reset(); haalOk = false; ctx.zet({ it, res: { goed: false, gegeven: 'lampje', juist: 'licht' } }); ctx.meldStuur(); await wacht();
