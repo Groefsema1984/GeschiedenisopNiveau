@@ -24,9 +24,11 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
       if(!it||it.vorm!=='open'||!it.antw||String(it.antw).length<6||/[\s\d]/.test(it.antw)) continue;
       const a=String(it.antw), fout=a.slice(0,2)+(a[2]==='e'?'a':'e')+a.slice(3);
       toonItem(it); document.querySelector('#antw').value=fout; const met=nakijk();
-      S.leessteun=false; toonItem(it); document.querySelector('#antw').value=fout; const zonder=nakijk(); S.leessteun=true;
-      l.tikfout=tf; return {met:met.goed,zonder:zonder.goed,ld:l.id} } l.tikfout=tf; } return null });
-  ok(r&&r.met&&!r.zonder,'dyslexiemodus: kleine spelfout in een getypt begrip telt niet mee, zonder dyslexiemodus wel'+(r?' ('+r.ld+')':' (geen open vraag gevonden)'));
+      S.leessteun=false; const st=l.streng; l.streng=true; toonItem(it); document.querySelector('#antw').value=fout; const zonder=nakijk(); l.streng=st;
+      toonItem(it); document.querySelector('#antw').value=fout; const soepel=nakijk(); S.leessteun=true;
+      l.tikfout=tf; return {met:met.goed,zonder:zonder.goed,soepel:soepel.goed,ld:l.id} } l.tikfout=tf; } return null });
+  // 25-12 soepel nakijken: zonder dyslexiemodus telt één tikfout (woord vanaf 5 letters) nu ook goed, behalve bij een strenge vraag (definitie, vakbegrip)
+  ok(r&&r.met&&!r.zonder&&r.soepel,'dyslexiemodus: kleine spelfout telt niet mee; zonder dyslexiemodus ook goed, behalve bij een strenge vraag'+(r?' ('+r.ld+')':' (geen open vraag gevonden)'));
   r=await p.evaluate(()=>{ S.gezin=true; zetSteun('leessteun',false); steunVanServer({lezen:true,rekenen:false}); return S.leessteun });
   ok(r,'stand uit het ouderportaal wordt overgenomen');
   ok(!errs.length,'geen fouten in de pagina'+(errs.length?': '+errs.join(' | '):''));
