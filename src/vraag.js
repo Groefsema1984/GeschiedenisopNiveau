@@ -74,6 +74,24 @@ function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng
   const naam=alle.some(g=>/\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(kaal(g)));
   return alle.some(g=>{ const b=normTekst(g,ld); if(a===b) return true; if(!soepel||!a) return false; const sa=soepelTekst(a), sz=soepelTekst(zonderLidwoord(a)), sb=soepelTekst(b);
     return sa===sb||sz===sb||(!naam&&(sa===soepelTekst(zonderLidwoord(b))||sz===soepelTekst(zonderLidwoord(b)))) }) }
+// 25-12 (Sander: "lampje" bij licht; voorstel 16): bij een gewoon woord tellen enkelvoud, meervoud en verkleinwoord als
+// hetzelfde woord (lamp, lampen, lampje, lampjes) en mag er "je" voor of "aan" achter staan ("je lampjes aan").
+// Niet bij ld.streng (definities en vakbegrippen: daar alleen de lijst), niet bij namen en niet bij getallen.
+let VORMEN_SOEPEL=true;
+function woordStammen(w){ const s=new Set([w]); if(w.length<4) return s;
+  const d=w.replace(/(?:etjes|etje|tjes|tje|pjes|pje|jes|je)$/,''); if(d!==w&&d.length>=3) s.add(d);
+  // meervoud: -en of -s; een woord op -el/-er/-en krijgt -s, dus spiegelen (doen) is niet het meervoud van spiegel
+  const m=w.replace(/(?:en|s)$/,''); if(m!==w&&m.length>=3&&!(/en$/.test(w)&&/(?:el|er|en)$/.test(m))){ s.add(m); if(/(.)\1$/.test(m)) s.add(m.slice(0,-1)) }   // ballen -> bal
+  return s }
+function vormGelijk(x,goed,ld){ if(!VORMEN_SOEPEL||(ld&&ld.streng)) return false;
+  const alle=[].concat(goed), naam=alle.some(g=>/\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim())); if(naam) return false;
+  const kaal=t=>soepelTekst(zonderLidwoord(normTekst(t,Object.assign({},ld,{hoofd:false})))), woorden=t=>t.split(/[\s/]+/).filter(Boolean);
+  const a=kaal(x); if(!a||/\d/.test(a)) return false;
+  return alle.some(g=>{ const b=kaal(g); if(!b||/\d/.test(b)) return false; let wa=woorden(a); const wb=woorden(b);
+    if(wa[0]==='je'&&wb[0]!=='je') wa=woorden(zonderLidwoord(wa.slice(1).join(' ')));
+    if(wa.length>1&&wa[wa.length-1]==='aan'&&wb[wb.length-1]!=='aan') wa=wa.slice(0,-1);
+    if(wa.join(' ')===b) return true; if(!wa.length||wa.length!==wb.length) return false;
+    return wa.every((w,i)=>{ if(w===wb[i]) return true; const sa=woordStammen(w), sb=woordStammen(wb[i]); for(const z of sa) if(sb.has(z)) return true; return false }) }) }
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 
 // Vrije verbetering (~), keuring 16 ronde 6: nakijken op de goede voorbeelden (juist + alt). Goed als bij één voorbeeld:
@@ -330,11 +348,11 @@ function nakijk(){
   switch(it.vorm){
     case 'open': {
       gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
-      goed=tekstGelijk(gegeven,alle,ld); juist=it.antw;
+      goed=tekstGelijk(gegeven,alle,ld)||vormGelijk(gegeven,alle,ld); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       // namen en begrippen (geschiedenis): één tikfout mag, zolang het geen getal is; we laten wel de goede spelling zien
-      if(!goed&&!fb&&(ld.tikfout||leesSteun())&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a,alle))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
+      if(!goed&&!fb&&(ld.tikfout||leesSteun()||(VORMEN_SOEPEL&&!ld.streng&&soepelTekst(normTekst(gegeven)).replace(/^(?:de|het|een) /,'').length>=5))&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a,alle))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': {
