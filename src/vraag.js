@@ -187,6 +187,26 @@ const ECHTWOORDEN=new Set('/*ECHTWOORDEN*/'.split(' '));   // bestaande woorden 
 const NAAMWOORDEN=new Set('/*NAAMWOORDEN*/'.split(' '));   // woorden die in de app midden in een zin met een hoofdletter staan (namen; build.py)
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
+/* Verbetervraag (sab): het foute stuk van de foute zin mag tussen [ ] staan, bijv. "*Het idee met de [minste] stemmen won."
+   Dan telt naast de lijst met goede antwoorden ook een goede woordgroep of de hele verbeterde zin goed: elk stuk van de
+   verbeterde zin waar het goede antwoord helemaal in staat ("de meeste stemmen", "Het idee met de meeste stemmen won.").
+   Zonder [ ] blijft alleen de lijst gelden: de plek van de fout raden is niet betrouwbaar genoeg (keuring 16, 25-12). */
+function sabMetStuk(sb){
+  if(!sb||typeof sb.fw!=='string') return sb;
+  const m=/\[([^\]]+)\]/.exec(sb.fw); const weg=x=>typeof x==='string'?x.replace(/\[([^\]]+)\]/g,'$1'):x;
+  const uit=Object.assign({},sb,{fw:weg(sb.fw)});
+  if(Array.isArray(sb.stappen)) uit.stappen=sb.stappen.map(weg);
+  if(m){ const voor=sb.fw.slice(0,m.index).replace(/\[([^\]]+)\]/g,'$1'); uit.stuk={voor,fout:m[1]} }
+  return uit }
+function sabWoorden(s){ return (typeof soepelTekst==='function'?soepelTekst:x=>x)(normTekst(String(s||'').replace(/<[^>]+>/g,' '),{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean) }
+function sabZinGoed(getypt,sb){
+  if(!sb||!sb.stuk) return false;
+  const T=sabWoorden(getypt), F=sabWoorden(sb.fw), s=sabWoorden(sb.stuk.voor).length, k=sabWoorden(sb.stuk.fout).length;
+  if(!T.length||!k) return false;
+  return [sb.juist].concat(sb.alt||[]).map(sabWoorden).filter(a=>a.length).some(a=>{
+    const C=F.slice(0,s).concat(a,F.slice(s+k)), b=s, e=s+a.length;
+    for(let i=0;i<=b;i++){ const j=i+T.length; if(j<e||j>C.length) continue; if(T.every((x,n)=>C[i+n]===x)) return true }
+    return false }) }
 function maakItem(ldId,opt={}){
   const ld=LD[ldId]; let seed=opt.seed||nieuweSeed(); let r=RNG(seed); let v=ld.gen(r);
   const trede=opt.trede||3;
@@ -232,7 +252,7 @@ function maakItem(ldId,opt={}){
     it.leeg=(midden.length&&it.r.f()<.6)?it.r.pick(midden):kand[kand.length-1] }
   if(vorm==='volgorde'){ const g=ld.volg(v); it.vvraag=g.vraag; it.stappen=g.delen.map(d=>[d]); it.ook=g.ook||[]; it.kring=!!g.kring;
     it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
-  if(vorm==='sab') it.sab=ld.sab(v);
+  if(vorm==='sab') it.sab=sabMetStuk(ld.sab(v));
   if(vorm==='tik') it.tik=schudTik(ld.tik(v),it.r);
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
@@ -455,11 +475,11 @@ function nakijk(){
       break; }
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout;
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb));
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb);
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
-      if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg}`;
-      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je verbetering klopt nog niet.`;
+      if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg} Een goede verbetering: <b>${esc(sb.juist)}</b>.`;
+      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je verbetering klopt nog niet. Een goede verbetering: <b>${esc(sb.juist)}</b>.`;   /* keuring 16, 25-12: altijd het goede antwoord laten zien */
       else fb=sb.uitleg+(sb.vrij?` Een mogelijke verbetering: <b>${esc(sb.juist)}</b>.`:'');
       if(!goed) mis=sb.tag||'';
       break; }

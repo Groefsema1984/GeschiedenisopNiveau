@@ -1,0 +1,46 @@
+// Op Niveau © 2026. Test verbetervraag (sab), keuring 16 (25-12):
+// - na een foute verbetering staat het goede antwoord in de uitleg;
+// - staat het foute stuk tussen [ ] in de foute zin, dan telt ook een goede woordgroep of de hele verbeterde zin goed,
+//   en de foute zin zelf of een stuk zonder het goede antwoord niet; de [ ] zie je nooit in de vraag.
+// Start eerst een webserver in de map van de repo (python3 -m http.server 8765), draai dan: node tools/verbetertest.js
+// Andere poort: POORT=8799 node tools/verbetertest.js
+const {chromium}=require('playwright'); const fs=require('fs'), path=require('path');
+const URL='http://127.0.0.1:'+(process.env.POORT||8765)+'/index.html';
+let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
+const bron=fs.readFileSync(path.join(__dirname,'..','src','vraag.js'),'utf8');
+ok(/Maar je verbetering klopt nog niet\. Een goede verbetering: <b>\$\{esc\(sb\.juist\)\}<\/b>\./.test(bron),'na een foute verbetering staat het goede antwoord erbij');
+(async()=>{
+  const b=await chromium.launch(); const c=await b.newContext();
+  await c.addInitScript(()=>{ window.TON_ENDPOINT='' });
+  await c.route(/unsplash|script\.google/,r=>r.abort());
+  const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await p.goto(URL); await p.waitForTimeout(1500);
+  const r=await p.evaluate(()=>{
+    const sb=sabMetStuk({fw:'Het idee met de [minste] stemmen won.',stappen:['We kozen samen.','Het idee met de [minste] stemmen won.'],fout:1,juist:'meeste',alt:['de meeste']});
+    const vast={
+      haakjesWeg:sb.fw==='Het idee met de minste stemmen won.'&&sb.stappen[1]==='Het idee met de minste stemmen won.',
+      goed:['de meeste stemmen','meeste stemmen','Het idee met de meeste stemmen won.','idee met de meeste'].every(x=>sabZinGoed(x,sb)),
+      fout:['de minste stemmen','Het idee met de minste stemmen won.','met de stemmen','idee met de','de meeste stemmen won niet','minste meeste'].every(x=>!sabZinGoed(x,sb)),
+      zonder:!sabZinGoed('Het idee met de meeste stemmen won.',sabMetStuk({fw:'Het idee met de minste stemmen won.',juist:'meeste'}))
+    };
+    const lds=(typeof LDS!=='undefined'?LDS:Object.values(LD)).map(l=>l.id||l.k).filter(id=>LD[id]&&typeof LD[id].sab==='function');
+    const uit={vast,n:0,metStuk:0,haakjes:[],zinNiet:[],fwGoed:[]}; const gezien=new Set();
+    for(const id of lds) for(let s=1;s<=30;s++){ let it; try{ it=maakItem(id,{seed:s*7919+3,trede:3,vorm:'sab'}) }catch(e){ continue }
+      if(!it||!it.sab||typeof it.sab.fw!=='string'||gezien.has(it.sab.fw)) continue; gezien.add(it.sab.fw); uit.n++;
+      const x=it.sab; if([x.fw].concat(x.stappen||[]).some(t=>/\[[^\]]+\]/.test(String(t)))) uit.haakjes.push(id);
+      if(!x.stuk) continue; uit.metStuk++;
+      const heel=x.fw.slice(0,x.stuk.voor.length)+x.juist+x.fw.slice(x.stuk.voor.length+x.stuk.fout.length);
+      if(!sabZinGoed(heel,x)) uit.zinNiet.push(id+': '+heel);
+      if(sabZinGoed(x.fw,x)) uit.fwGoed.push(id+': '+x.fw) }
+    return uit });
+  ok(r.vast.haakjesWeg,'de [ ] verdwijnen uit de foute zin en uit de zinnen die het kind ziet');
+  ok(r.vast.goed,'een goede woordgroep of de hele verbeterde zin telt goed');
+  ok(r.vast.fout,'de foute zin, een stuk zonder het goede antwoord of iets erbij telt fout');
+  ok(r.vast.zonder,'zonder [ ] alleen de lijst met goede antwoorden');
+  console.log('  verbetervragen in dit vak: '+r.n+', met het foute stuk gemarkeerd: '+r.metStuk);
+  ok(!r.haakjes.length,'geen [ ] zichtbaar in een verbetervraag'+(r.haakjes.length?' ('+r.haakjes.slice(0,3).join(', ')+')':''));
+  ok(!r.zinNiet.length,'de hele verbeterde zin telt goed'+(r.zinNiet.length?' ('+r.zinNiet.slice(0,3).join(' | ')+')':''));
+  ok(!r.fwGoed.length,'de foute zin zelf telt nooit goed'+(r.fwGoed.length?' ('+r.fwGoed.slice(0,3).join(' | ')+')':''));
+  ok(!errs.length,'geen paginafouten'+(errs.length?': '+errs[0]:''));
+  await b.close(); process.exit(fouten?1:0);
+})();
