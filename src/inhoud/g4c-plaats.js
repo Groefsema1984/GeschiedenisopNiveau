@@ -31,6 +31,9 @@ const PLAATS = {
 // kenmerken die ook op andere plaatjes te zien zijn (handgemaakte letters en tekeningen staan ook op prenten en kaarten): nooit als foute keuze bij "Waaraan zag je het?"
 const PLAATS_NIET_ALS_AFLEIDER = [];
 // bronnen: beeldbank (g4-beeld-data.js, alle PD of CC0, nagekeken 22-12); kenmerken van de tijdvakken uit TIJDVAKKEN (g0-data.js)
+// keuring 16 (25-12): een tijdvak zonder eigen plaatje is nooit het goede antwoord; dan komt het ook niet als foute keuze op de tijdlijn
+// (anders leert een kind dat tijdvak 3, 4 en 8 nooit kloppen). De rijen houden hun echte nummer.
+const plaatsTv = () => new Set(BEELDEN.filter(b=>PLAATS[b.id]&&!b.geenTv).map(b=>b.tv));
 const plaatsBeelden = n => BEELDEN.filter(b=>PLAATS[b.id]&&!b.geenTv&&b.tv<=Math.max(beeldTot(n),4));
 // Niveau 1 (groep 5, begin) nog niet: daar is de tijdlijn nog nieuw. Vanaf niveau 2 alle tijdvakken die het kind al kent, minstens 1 t/m 4.
 for(let n=2;n<=12;n++){
@@ -41,7 +44,8 @@ for(let n=2;n<=12;n++){
     // alleen bij de sleepvorm de sleepuitleg; bij meerkeuze en de spiegelvraag kun je niet slepen (keuring 16)
     vraag:(v,vorm)=>vorm==='plaats'?`${v.vraag} Sleep het plaatje naar dat tijdvak. Of tik op het tijdvak.`:v.vraag,
     maak:r=>{ const b=r.pick(plaatsBeelden(n)), [kijk,kenmerk]=PLAATS[b.id], tot=n>=9?10:Math.max(beeldTot(n),4,b.tv);
-      const rijen=TIJDVAKKEN.filter(x=>x.nr<=tot).map(x=>({t:tvNaam(x.nr),sub:x.jaren,goed:x.nr===b.tv,fb:x.nr===b.tv?'':`Zie je ${kijk}? Dat hoort bij tijdvak ${b.tv}.`}));
+      const kand=TIJDVAKKEN.filter(x=>plaatsTv().has(x.nr)), tijd=kand.filter(x=>x.nr<=tot); kand.forEach(x=>{ if(tijd.length<4&&!tijd.includes(x)) tijd.push(x) });   // minstens 4 tijdvakken op de lijn
+      const rijen=tijd.sort((a,c)=>a.nr-c.nr).map(x=>({t:tvNaam(x.nr),sub:x.jaren,goed:x.nr===b.tv,fb:x.nr===b.tv?'':`Zie je ${kijk}? Dat hoort bij tijdvak ${b.tv}.`}));
       const ander=rijen.filter(x=>!x.goed), fout=ander.map(x=>x.t), fbs=Object.fromEntries(ander.map(x=>[x.t,x.fb]));
       // "Waaraan zag je het?" (zelfuitleg): het eigen kenmerk en twee kenmerken van plaatjes uit een ander tijdvak
       const anderK=r.shuffle(Object.keys(PLAATS).filter(id=>{ const x=BEELDEN.find(y=>y.id===id); return x&&x.tv!==b.tv&&!PLAATS_NIET_ALS_AFLEIDER.includes(id) })).slice(0,2).map(id=>PLAATS[id][1]);

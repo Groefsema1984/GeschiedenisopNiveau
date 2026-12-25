@@ -272,7 +272,7 @@ function itemHtml(it){
       break;
     case 'plaats':
       h=`${tekstBlok(it)}<div class="vraag">${it.vraag}</div><div class="figuur plaatssleep" id="plaatsSleep" title="Sleep mij naar de tijdlijn">${it.fig}</div>`+
-        `<ol class="plaatslijn" id="plaatsLijn" aria-label="Tijdlijn met tijdvakken">${it.opties.map((o,i)=>`<li><button class="optie plaatsrij" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${i+1}</span><span>${o.t.replace(/^\d+\. /,'')}<small> ${o.sub||''}</small></span></button></li>`).join('')}</ol>`+
+        `<ol class="plaatslijn" id="plaatsLijn" aria-label="Tijdlijn met tijdvakken">${it.opties.map((o,i)=>`<li><button class="optie plaatsrij" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${(o.t.match(/^\d+/)||[i+1])[0]}</span><span>${o.t.replace(/^\d+\. /,'')}<small> ${o.sub||''}</small></span></button></li>`).join('')}</ol>`+
         `<p id="plaatsMelding" class="sr-only nietlezen" role="status" aria-live="polite"></p>`;
       break;
     case 'faded1':
