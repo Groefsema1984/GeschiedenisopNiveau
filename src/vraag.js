@@ -86,9 +86,14 @@ const isBegrip=(goed,ld)=>!!(ld&&ld.streng)||[].concat(goed).some(g=>BEGRIP.has(
 // dus lamp/lampen/lampje/lampjes en boom/bomen/boompje tellen gelijk, maar mol/molen, kok/koken en bom/bomen niet.
 const nlOnbeklemtoond = w => /[^aeiou]e[lnrm]$/.test(w) && (w.match(/[aeiouy]+/g) || []).length >= 2;   // tafel, vader, bezem, wagen
 const NL_KORT_RE = /^(.*[^aeiou])?([aeiou])([bdfgklmnprst])$/;
-const NL_KORT = { test: w => NL_KORT_RE.test(w) && !nlOnbeklemtoond(w), exec: w => nlOnbeklemtoond(w) ? null : w.match(NL_KORT_RE) };   // korte klinker + één medeklinker: bal, mol, kat
+// Latijnse woorden op -tor/-sor/-nor/-mor (sector, motor, sensor, donor): meervoud op -en en -s, geen korte klinker
+// (sectoren/sectors, niet sectorren). Niet bij andere -or (bevror, gebor: stammen van werkwoorden; keuring K1, 25-12)
+const nlOpOr = w => /[tsnm]or$/.test(w) && (w.match(/[aeiouy]+/g) || []).length >= 2;
+const NL_KORT = { test: w => NL_KORT_RE.test(w) && !nlOnbeklemtoond(w) && !nlOpOr(w), exec: w => nlOnbeklemtoond(w) || nlOpOr(w) ? null : w.match(NL_KORT_RE) };   // korte klinker + één medeklinker: bal, mol, kat
 // meervoud met een lange klinker na een korte (vat/vaten, dag/dagen) en andere uitzonderingen
-const NL_ONREGELMATIG = { dag: ['dagen'], vat: ['vaten'], glas: ['glazen'], pad: ['paden'], gat: ['gaten'], slot: ['sloten'], schip: ['schepen'], lid: ['leden'], weg: ['wegen'], bad: ['baden'], blad: ['bladen', 'bladeren'], dak: ['daken'], hof: ['hoven'], god: ['goden'], staf: ['staven'], spel: ['spelen'], verbod: ['verboden'], gebod: ['geboden'], gebed: ['gebeden'], oorlog: ['oorlogen'], kind: ['kinderen'], ei: ['eieren'], kalf: ['kalveren'], lam: ['lammeren'], rund: ['runderen'], volk: ['volken', 'volkeren'], stad: ['steden'], smid: ['smeden'], koe: ['koeien'], vlo: ['vlooien'], stoel: ['stoelen'] };
+const NL_ONREGELMATIG = { dag: ['dagen'], vat: ['vaten'], glas: ['glazen'], pad: ['paden'], gat: ['gaten'], slot: ['sloten'], schip: ['schepen'], lid: ['leden'], weg: ['wegen'], bad: ['baden'], blad: ['bladen', 'bladeren'], dak: ['daken'], hof: ['hoven'], god: ['goden'], staf: ['staven'], spel: ['spellen', 'spelen'], schildpad: ['schildpadden'], verbod: ['verboden'], gebod: ['geboden'], gebed: ['gebeden'], oorlog: ['oorlogen'], slag: ['slagen'], gebrek: ['gebreken'], bevel: ['bevelen'], kind: ['kinderen'], ei: ['eieren'], kalf: ['kalveren'], lam: ['lammeren'], rund: ['runderen'], volk: ['volken', 'volkeren'], stad: ['steden'], smid: ['smeden'], koe: ['koeien'], vlo: ['vlooien'], stoel: ['stoelen'] };
+// geen samenstelling, al lijkt het einde op een woord uit de lijst hierboven (over+dag, is+lam; keuring K2/K3)
+const NL_GEEN_SAMEN = new Set(['overdag', 'onderweg', 'islam', 'bevat', 'omvat']);
 // kleuren zijn bijvoeglijke naamwoorden: alleen de vorm met -e (rode), geen meervoud of verkleinwoord (witten, blauws)
 const NL_KLEUR = new Set(['rood', 'wit', 'geel', 'groen', 'blauw', 'zwart', 'oranje', 'paars', 'roze', 'grijs', 'bruin']);
 const NL_LANG = /^(.*[^aeiou])?(aa|ee|oo|uu)([^aeiouyj])$/;          // lange klinker + één medeklinker: boom, maag, been
@@ -96,6 +101,11 @@ const nlZv = x => x.replace(/s$/, 'z').replace(/f$/, 'v');
 function nlMeervouden(w) {
   const r = [];
   if (NL_ONREGELMATIG[w]) return NL_ONREGELMATIG[w];
+  // samenstelling: het laatste deel bepaalt het meervoud (toeslag/toeslagen, werkdag/werkdagen, fietspad/fietspaden).
+  // Voorstuk minstens 3 letters en niet op ge-/be- (geslot, beweg, opgeslag zijn werkwoordstammen; keuring K2)
+  if (!NL_GEEN_SAMEN.has(w)) for (let i = 3; i <= w.length - 3; i++) { const st = w.slice(i), vs = w.slice(0, i);
+    if (NL_ONREGELMATIG[st] && !/(?:ge|be)$/.test(vs)) return NL_ONREGELMATIG[st].map(x => vs + x); }
+  if (nlOpOr(w)) return [w + 'en', w + 's'];
   if (/heid$/.test(w)) return [w.slice(0, -4) + 'heden'];
   if (nlOnbeklemtoond(w) || /(?:je)$/.test(w)) return [w + 's'];   // tafels, vaders, bezems, lampjes
   if (/[aiouy]$/.test(w)) return [w + 's'];                                          // auto's (zonder apostrof)
