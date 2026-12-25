@@ -196,6 +196,13 @@ function opnSlimBalk() {
 // vak verder (OPN_VAK.verder: na het herhalen nieuwe stof, bij voorkeur in hetzelfde onderdeel). Er komt dus geen herhaling
 // van steeds dezelfde twee of drie vragen. Is de tijd om, dan wijst één grote knop naar deel 2 of terug naar alle vakken.
 // el: de kaart met de uitslag van de ronde; vorig: de ronde die net klaar is (alleen om het onderdeel te kiezen).
+// Tijd om tijdens een ronde die binnen de Slimme Start begon: de ronde stopt na de vraag van nu (keuring 16 SB2).
+// Een ronde die pas na de tijd begint (bijvoorbeeld Nog een ronde) loopt gewoon door.
+function opnSlimVoorbij(ses) {
+  const t = opnSlimTot(); if (!t || !ses) return false;
+  if (ses.slimTot == null) ses.slimTot = Date.now() < t ? t : 0;
+  return !!ses.slimTot && Date.now() >= ses.slimTot;
+}
 function opnSlimNaRonde(el, vorig) {
   try {
     const tot = opnSlimTot(); if (!tot || !el || typeof OPN_VAK === 'undefined' || typeof document === 'undefined') return false;
@@ -217,6 +224,12 @@ function opnSlimNaRonde(el, vorig) {
       b.onclick = () => { try { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend'].forEach(k => sessionStorage.removeItem(k)); } catch (e) { } };
     } else return false;
     knop.appendChild(p); knop.appendChild(b);
+    if (rest > 0) {   // stoppen mag altijd; dan begint de Slimme Start de volgende keer opnieuw
+      const st = document.createElement('button'); st.type = 'button'; st.textContent = 'Stoppen';
+      st.style.cssText = 'display:block;margin:10px auto 0;background:none;border:0;color:#0C1D48;font:600 15px/1.2 system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:40px;padding:6px 12px';
+      st.onclick = () => { try { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-start'].forEach(k => sessionStorage.removeItem(k)); } catch (e) { } location.href = opnStartUrl(); };
+      knop.appendChild(st);
+    }
     el.insertBefore(knop, el.firstChild);
     // tijdens het blok geen andere wegen uit de uitslag: de andere knoppen onderaan verdwijnen (stoppen mag, maar dan begint het blok opnieuw)
     if (rest > 0) el.querySelectorAll('.voet button, .voet a, .rij button, .rij a').forEach(x => { if (!knop.contains(x)) x.style.display = 'none'; });

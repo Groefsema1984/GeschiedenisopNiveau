@@ -18,9 +18,14 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   let r=await ronde('herhaal');
   ok(r.knop&&/Verder oefenen/.test(r.tekst)&&/nieuwe vragen/.test(r.tekst),'herhaling klaar, tijd over: knop "Verder oefenen" met nieuwe vragen');
   ok(r.anders===0,'tijdens het blok geen andere knoppen onder de uitslag');
+  ok(await p.evaluate(()=>{ const b=[...document.querySelectorAll('#opnSlimVerder button')].find(x=>x.textContent==='Stoppen'); return !!b&&!!b.offsetParent }),'kleine knop Stoppen staat erbij');
+  await p.evaluate(()=>{ SES.vormen=['mc','mc'] });
   await p.evaluate(()=>document.querySelector('#opnSlimVerder button').click()); await p.waitForTimeout(200);
+  ok(await p.evaluate(()=>{ const v=SES.vormen||[]; return !(v[0]==='mc'&&v[1]==='mc'&&v[2]==='mc') }),'na mc, mc in de vorige ronde is de eerste vraag geen meerkeuze');
   const na=await p.evaluate(()=>({scherm, modus:SES&&SES.ctx&&SES.ctx.modus, dom:SES&&SES.ctx&&SES.ctx.dom}));
   ok(['quiz','intro'].includes(na.scherm)&&na.modus==='domein'&&na.dom===r.dom,'verder: nieuwe stof in hetzelfde onderdeel ('+na.modus+' '+na.dom+')');
+  ok(await p.evaluate(()=>{ SES.slimTot=Date.now()-1; volgendeItem(); return scherm==='uitslag' }),'tijd om midden in een ronde: de ronde stopt na de vraag van nu');
+  await p.evaluate(d=>{ startOefen({modus:'domein',dom:d}) },r.dom); await p.waitForTimeout(100);
   r=await ronde('domein');
   ok(r.knop&&/Goed bezig/.test(r.tekst),'daarna gaat het gewoon door tot de tijd om is');
   await p.evaluate(()=>document.querySelector('#opnSlimVerder button').click()); await p.waitForTimeout(200);
