@@ -53,7 +53,16 @@ function itemExtra(it,res,skip){
   const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const x={vc:vraagCode(it)}, vt=kaal(it.vraag); if(vt) x.vt=vt.slice(0,120);
   if(!skip&&res&&!res.goed&&Array.isArray(it.opties)&&it.opties.some(o=>kaal(o.t)===kaal(res.gegeven))) x.kz=kaal(res.gegeven).slice(0,80);
+  if(it.arm==='A'||it.arm==='B'){ x.arm=it.arm; x.pi=it.pi?1:0 }   /* werkvormen meten: groep en of dit de proefvorm was */
   return x;
+}
+// Werkvormen meten (Sander 25-12, akkoord 16 en 19): bij een leerdoel met een proef (ld.proef) krijgt een thuisaccount
+// toevallig groep A of B. Afgeleid van de bestaande apparaatcode, dus er komt niets extra op het apparaat. School- en
+// pilotaccounts doen niet mee: die krijgen altijd de gewone stof (groep A). Beide groepen krijgen volwaardige lesstof.
+function proefArm(ldId){
+  if(!S||!S.gezin||S.pilot||S.demo||demoModus) return '';
+  let h=2166136261; for(const c of apparaatNr()+'|'+ldId){ h^=c.charCodeAt(0); h=Math.imul(h,16777619)>>>0 }
+  return h%2?'B':'A';
 }
 
 // ===== Twijfelvragen: melden, uitzetten en vervangen (zie KWALITEIT.md, punt 5) =====
