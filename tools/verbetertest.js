@@ -21,25 +21,32 @@ ok(/Maar je verbetering klopt nog niet\. Een goede verbetering: <b>\$\{esc\(sb\.
       haakjesWeg:sb.fw==='Het idee met de minste stemmen won.'&&sb.stappen[1]==='Het idee met de minste stemmen won.',
       goed:['de meeste stemmen','meeste stemmen','Het idee met de meeste stemmen won.','idee met de meeste'].every(x=>sabZinGoed(x,sb)),
       fout:['de minste stemmen','Het idee met de minste stemmen won.','met de stemmen','idee met de','de meeste stemmen won niet','minste meeste'].every(x=>!sabZinGoed(x,sb)),
-      zonder:!sabZinGoed('Het idee met de meeste stemmen won.',sabMetStuk({fw:'Het idee met de minste stemmen won.',juist:'meeste'}))
+      zonder:!sabZinGoed('Het idee met de meeste stemmen won.',sabMetStuk({fw:'Het idee met de minste stemmen won.',juist:'meeste'})),
+      dubbel:!sabZinGoed('de de meeste stemmen',sb)&&!sabZinGoed('Het idee met de de meeste stemmen won.',sb)&&
+        (x=>sabZinGoed('De club heeft 150 leden.',x)&&sabZinGoed('150 leden',x)&&!sabZinGoed('150 leden leden',x)&&!sabZinGoed('De club heeft 150 leden leden.',x))(sabMetStuk({fw:'De club heeft [100] leden.',juist:'150',alt:['150 leden']}))
     };
     const lds=(typeof LDS!=='undefined'?LDS:Object.values(LD)).map(l=>l.id||l.k).filter(id=>LD[id]&&typeof LD[id].sab==='function');
-    const uit={vast,n:0,metStuk:0,haakjes:[],zinNiet:[],fwGoed:[]}; const gezien=new Set();
+    const uit={vast,n:0,metStuk:0,haakjes:[],zinNiet:[],fwGoed:[],dubbel:[]}; const gezien=new Set();
     for(const id of lds) for(let s=1;s<=30;s++){ let it; try{ it=maakItem(id,{seed:s*7919+3,trede:3,vorm:'sab'}) }catch(e){ continue }
       if(!it||!it.sab||typeof it.sab.fw!=='string'||gezien.has(it.sab.fw)) continue; gezien.add(it.sab.fw); uit.n++;
       const x=it.sab; if([x.fw].concat(x.stappen||[]).some(t=>/\[[^\]]+\]/.test(String(t)))) uit.haakjes.push(id);
       if(!x.stuk) continue; uit.metStuk++;
       const heel=x.fw.slice(0,x.stuk.voor.length)+x.juist+x.fw.slice(x.stuk.voor.length+x.stuk.fout.length);
       if(!sabZinGoed(heel,x)) uit.zinNiet.push(id+': '+heel);
-      if(sabZinGoed(x.fw,x)) uit.fwGoed.push(id+': '+x.fw) }
+      if(sabZinGoed(x.fw,x)) uit.fwGoed.push(id+': '+x.fw);
+      /* een goed antwoord dat een woord van de zin herhaalt, mag niet met dat woord dubbel goed tellen */
+      for(const g of [x.juist].concat(x.alt||[])){ const w=sabWoorden(x.stuk.voor+' '+g+' '+x.fw.slice(x.stuk.voor.length+x.stuk.fout.length));
+        const fwW=sabWoorden(x.fw), gW=sabWoorden(g), al=(L,y)=>L.some((z,m)=>m&&z===y&&L[m-1]===y); if(w.some((y,n)=>n&&y===w[n-1]&&!al(fwW,y)&&!al(gW,y))&&sabZinGoed(w.join(' '),x)) uit.dubbel.push(id+': '+w.join(' ')) } }
     return uit });
   ok(r.vast.haakjesWeg,'de [ ] verdwijnen uit de foute zin en uit de zinnen die het kind ziet');
   ok(r.vast.goed,'een goede woordgroep of de hele verbeterde zin telt goed');
   ok(r.vast.fout,'de foute zin, een stuk zonder het goede antwoord of iets erbij telt fout');
   ok(r.vast.zonder,'zonder [ ] alleen de lijst met goede antwoorden');
+  ok(r.vast.dubbel,'een woord dat al in de zin staat, telt niet dubbel goed (de de meeste, 150 leden leden)');
   console.log('  verbetervragen in dit vak: '+r.n+', met het foute stuk gemarkeerd: '+r.metStuk);
   ok(!r.haakjes.length,'geen [ ] zichtbaar in een verbetervraag'+(r.haakjes.length?' ('+r.haakjes.slice(0,3).join(', ')+')':''));
   ok(!r.zinNiet.length,'de hele verbeterde zin telt goed'+(r.zinNiet.length?' ('+r.zinNiet.slice(0,3).join(' | ')+')':''));
+  ok(!r.dubbel.length,'geen vals goed door een dubbel woord'+(r.dubbel.length?' ('+r.dubbel.slice(0,3).join(' | ')+')':''));
   ok(!r.fwGoed.length,'de foute zin zelf telt nooit goed'+(r.fwGoed.length?' ('+r.fwGoed.slice(0,3).join(' | ')+')':''));
   ok(!errs.length,'geen paginafouten'+(errs.length?': '+errs[0]:''));
   await b.close(); process.exit(fouten?1:0);
