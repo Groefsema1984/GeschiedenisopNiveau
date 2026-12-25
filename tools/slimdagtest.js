@@ -58,6 +58,9 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   await p.goto(URL); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
   ok(s.tot>Date.now()+9*60000,'een rest van het andere deel telt niet');
   ok(/const u = opnStartUrl\(\); try \{ \['opn-slim-tot'/.test(require('fs').readFileSync(OPN,'utf8')),'Stoppen: eerst het adres met de rest, dan pas wissen');
+  { const src = require('fs').readFileSync(OPN,'utf8'); ok(/position:fixed;left:12px;bottom:calc\(12px \+ env\(safe-area-inset-bottom\)\)[^']*-webkit-touch-callout:none'/.test(src) && /b\.style\.webkitTouchCallout = 'none'; b\.setAttribute\('draggable', 'false'\)/.test(src), 'klok linksonder (niet over de naamknop) en geen voorvertoning bij lang indrukken op klok en knop');
+    ok(/Over 8 seconden ga je vanzelf verder\./.test(src) && /setTimeout\(\(\) => \{ if \(document\.body\.contains\(b\) && !document\.hidden\) \{ b\.onclick\(\); location\.href = b\.href; \} \}, 8000\)/.test(src), 'tijd om: na 8 seconden vanzelf verder (ster telt ook zonder tik)');
+    ok(!/if \(rest > 0\) el\.querySelectorAll\('\.voet button/.test(src), 'ook na de tijd geen Naar dashboard of Nog een ronde naast de knop'); }
   ok(!errs.length,'geen scriptfouten'+(errs.length?': '+errs.slice(0,2).join(' | '):''));
   await b.close(); console.log(fouten?fouten+' fout(en)':'Slimme Start: oud tabblad begint opnieuw, middernacht loopt door, stoppen bewaart de rest'); process.exit(fouten?1:0);
 })();
