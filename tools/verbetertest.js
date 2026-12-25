@@ -9,7 +9,7 @@ const TOON=process.argv.includes('--toon');   /* --toon: elke zin met elk antwoo
 const URL='http://127.0.0.1:'+(process.env.POORT||8765)+'/index.html';
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
 const bron=fs.readFileSync(path.join(__dirname,'..','src','vraag.js'),'utf8');
-ok(/Maar je verbetering klopt nog niet\. Een goede verbetering: <b>\$\{esc\(sb\.juist\)\}<\/b>\./.test(bron),'na een foute verbetering staat het goede antwoord erbij');
+ok(/Maar je \$\{sb\.vraag\?'antwoord':'verbetering'\} klopt nog niet\. \$\{goedTxt\}: <b>\$\{esc\(sb\.juist\)\}<\/b>\./.test(bron)&&/goedTxt=sb\.vraag\?'Het goede antwoord':'Een goede verbetering'/.test(bron),'na een foute verbetering staat het goede antwoord erbij (bij een eigen vraag: Het goede antwoord)');
 /* keuring 16 batch J: het nakijken zelf moet sabZinGoed gebruiken, anders telt een goede woordgroep of hele zin in de app fout */
 { const blok=(bron.split("case 'sab': {").pop()||'').split('break;')[0];
   ok(/valGoed=[^;]*\|\|\s*sabZinGoed\(getypt,\s*sb\)/.test(blok)&&/goed=stapGoed&&valGoed/.test(blok),'het nakijken van de verbetervraag gebruikt sabZinGoed (woordgroep of hele zin telt goed in de app)') }
