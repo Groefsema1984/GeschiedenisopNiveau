@@ -41,6 +41,7 @@ for(const ld of LDS.concat(REGIO_LDS)){   // ook Mijn regio (niet in LDS)
         if(sb.stappen.length<3||sb.stappen.length>7){ meld(ld,'sab aantal zinnen '+sb.stappen.length); break } }
       if(vorm==='tik'){ const t=it.tik; if(!t.goed.length||t.goed.some(i=>i<0||i>=t.woorden.length)){ meld(ld,'tik zonder doelwoord: '+t.woorden.join(' ')); break }
         if(t.goed.length===t.woorden.length){ meld(ld,'tik: alle woorden zijn goed'); break } }
+      if(vorm==='plaats'){ const o=it.opties; if(o.length<4||o.filter(x=>x.goed).length!==1||o.some(x=>!x.goed&&!x.fb)||/undefined|null/.test(o.map(x=>x.t).join(' '))){ meld(ld,'plaats: tijdvakken kloppen niet'); break } }
       if(vorm==='volgorde'){ if(it.stappen.length<3){ meld(ld,'volgorde met < 3 delen'); break }
         const d=it.stappen.map(x=>tekst(x[0]).trim()); if(new Set(d).size!==d.length){ meld(ld,'volgorde met dubbele delen: '+d.join(' | ')); break } }
       if(vorm==='twee'){ const t=it.twee; if(!t||t.delen.length!==2){ meld(ld,'twee zonder twee delen'); break }
@@ -50,7 +51,7 @@ for(const ld of LDS.concat(REGIO_LDS)){   // ook Mijn regio (niet in LDS)
     }
   }
   vormTel[echteVormen.size>=2?'ok':'een'].push(ld.id);
-  if(ld.opties&&gezien.size<4){ console.log('⚠',ld.id,'weinig verschillende meerkeuzevragen ('+gezien.size+')'); waarsch++ }
+  if(ld.opties&&!ld.plaats&&gezien.size<4){ console.log('⚠',ld.id,'weinig verschillende meerkeuzevragen ('+gezien.size+')'); waarsch++ }
 }
 // dekking: elk niveau elk domein minstens 3 leerdoelen (anders toets en instaptoets te eentonig)
 const tel={}; LDS.forEach(l=>{ const k=l.niv+'.'+l.dom; tel[k]=(tel[k]||0)+1 });

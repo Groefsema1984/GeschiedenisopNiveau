@@ -34,6 +34,7 @@ const st = (t,x=null) => [t,x];
 
 // welke vraagvormen kan dit leerdoel op trede 3 (zelf doen)?
 function vormen(ld){
+  if(ld.plaats) return ['plaats','mc'];   // plaatje op de tijdlijn: half slepen of tikken, half gewone meerkeuze (zelfde plaatje). Zo meet de leereffectmeting per vorm of slepen meer oplevert (advies 25-12)
   const v=[];
   if(ld.opties){ v.push('mc'); if(!ld.antw) v.push('mc') }
   if(ld.antw) v.push('open','open');
@@ -42,12 +43,13 @@ function vormen(ld){
   return v;
 }
 // vormen waarvoor je niet hoeft te typen (jonge leerlingen beginnen hiermee)
-const TIKVORMEN = ['mc','koppel','volgorde','tik','twee'];
+const TIKVORMEN = ['mc','koppel','volgorde','tik','twee','plaats'];
 // heeft deze opgave (v) wat de vorm nodig heeft? Bij geschiedenis is dat afhankelijk van het soort vraag dat gen koos.
 function vormKan(ld,v,vorm){
   try{
     if(vorm==='open') { const a=ld.antw?ld.antw(v):null; return a!=null&&String(a)!=='' }
     if(vorm==='volgorde') return !!(ld.volg&&ld.volg(v)); if(vorm==='sab') return !!(ld.sab&&ld.sab(v));
+    if(vorm==='plaats') return !!(ld.plaats&&ld.plaats(v));
     if(vorm==='tik') return !!(ld.tik&&ld.tik(v)); if(vorm==='twee') return !!(ld.twee&&ld.twee(v));
   }catch(e){ return false }
   return true;
@@ -224,6 +226,7 @@ function maakItem(ldId,opt={}){
     }
     if(ld.optiesOpVolgorde&&it.opties) it.opties.sort((a,b)=>a.t.localeCompare(b.t,'nl',{numeric:true}));   // kaartvragen: Plek 1, 2, 3, 4 in volgorde
   }
+  if(vorm==='plaats'){ it.plaats=ld.plaats(v); it.opties=it.plaats.rijen.map((x,n)=>({n,t:x.t,sub:x.sub,goed:x.goed,fb:x.fb||'',tag:''})) }   // tijdvakken in volgorde, niet geschud
   if(vorm==='faded1'||vorm==='faded2'){ it.stappen=ld.stappen(v) }
   if(vorm==='faded1'){ const w=ld.waarom?(typeof ld.waarom==='function'?ld.waarom(v):ld.waarom):foutAnalyseVraag(ld,v,it.r);
     it.check={vraag:w.vraag,opties:it.r.shuffle(w.opties.map((t,i)=>({t,goed:i===0})))} }
@@ -266,6 +269,11 @@ function itemHtml(it){
     case 'open': h=vraag+invoerVak('antw'); break;
     case 'mc':
       h=vraag+`<div class="opties">${it.opties.map((o,i)=>`<button class="optie" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${'ABCDEF'[i]}</span><span>${o.t}</span></button>`).join('')}</div>`;
+      break;
+    case 'plaats':
+      h=`${tekstBlok(it)}<div class="vraag">${it.vraag}</div><div class="figuur plaatssleep" id="plaatsSleep" title="Sleep mij naar de tijdlijn">${it.fig}</div>`+
+        `<ol class="plaatslijn" id="plaatsLijn" aria-label="Tijdlijn met tijdvakken">${it.opties.map((o,i)=>`<li><button class="optie plaatsrij" data-i="${i}" onclick="kiesOptie(${i})"><span class="l">${(o.t.match(/^\d+/)||[i+1])[0]}</span><span>${o.t.replace(/^\d+\. /,'')}<small> ${o.sub||''}</small></span></button></li>`).join('')}</ol>`+
+        `<p id="plaatsMelding" class="sr-only nietlezen" role="status" aria-live="polite"></p>`;
       break;
     case 'faded1':
       h=`<div class="uitlegblok"><span class="eyebrow">Zo werkt het</span><p>${ld.uitleg}</p></div>`+vraag+
@@ -363,6 +371,32 @@ function volgEind(e){ const s=volgSleep; if(!s.el||e.pointerId!==s.id) return;
     Q.volg=(Q.volg||[]).filter(x=>x!==i); if(op) Q.volg.splice(volgPlek(e.clientX,e.clientY),0,i);
     s.g.parentNode.removeChild(s.g); $('#volgDoel').classList.remove('vdoelactief','vboven'); tekenVolg(); volgMeld(i); s.net=true; setTimeout(()=>{ s.net=false },60) }
   s.el=null; s.bezig=false; s.id=null }
+// Plaatje op de tijdlijn (Sander 25-12): sleep de afbeelding naar een tijdvak, of tik op het tijdvak. Loslaten op een tijdvak = dat tijdvak
+// kiezen (zoals tikken); daarna Zeker of Gok. Alleen de eerste poging telt: het is gewoon nakijken zoals bij meerkeuze.
+const plaatsSl={};
+function plaatsRij(x,y){ const l=$$('#plaatsLijn .plaatsrij'); for(const b of l){ const r=b.getBoundingClientRect(); if(y>=r.top&&y<=r.bottom&&x>=r.left-40&&x<=r.right+40) return b } return null }
+function plaatsStart(e){ const s=plaatsSl; if(s.el){ plaatsAfbreek(); return }
+  if(!Q||Q.klaar||!Q.it||Q.it.vorm!=='plaats'||e.isPrimary===false) return; const el=e.target.closest('#plaatsSleep'); if(!el) return;
+  Object.assign(s,{el,x0:e.clientX,y0:e.clientY,y:e.clientY,bezig:false,id:e.pointerId}) }
+function plaatsBeweeg(e){ const s=plaatsSl; if(!s.el||e.pointerId!==s.id) return;
+  if(!s.bezig){ if(Math.abs(e.clientX-s.x0)+Math.abs(e.clientY-s.y0)<10) return; s.bezig=true;
+    const g=document.createElement('div'); g.className='vspook pspook'; g.setAttribute('aria-hidden','true'); const im=s.el.querySelector('img'); if(im) g.appendChild(im.cloneNode(false));
+    document.body.appendChild(g); s.g=g; s.el.classList.add('psleep'); $('#plaatsLijn').classList.add('vdoelactief') }
+  e.preventDefault(); s.y=e.clientY; s.g.style.left=(e.clientX-50)+'px'; s.g.style.top=(e.clientY-40)+'px';
+  const b=plaatsRij(e.clientX,e.clientY); $$('#plaatsLijn .plaatsrij').forEach(x=>x.classList.toggle('pboven',x===b)); volgRol(s) }
+function plaatsAfbreek(){ const s=plaatsSl; clearInterval(s.rol); s.rol=null; document.querySelectorAll('.pspook').forEach(g=>g.parentNode.removeChild(g));
+  const l=$('#plaatsLijn'); if(l) l.classList.remove('vdoelactief'); $$('#plaatsLijn .plaatsrij').forEach(x=>x.classList.remove('pboven'));
+  if(s.el) s.el.classList.remove('psleep'); s.el=null; s.bezig=false; s.id=null }
+function plaatsEind(e){ const s=plaatsSl; if(!s.el||e.pointerId!==s.id) return; const b=s.bezig?plaatsRij(e.clientX,e.clientY):null; plaatsAfbreek();
+  if(b){ kiesOptie(+b.dataset.i); const m=$('#plaatsMelding'); if(m) m.textContent=`Het plaatje staat bij ${zonderHtml(Q.it.opties[+b.dataset.i].t)}.` } }
+// "Waaraan zag je het?" na een goede plaatsing (vanaf niveau 5, af en toe): zelf uitleggen, telt niet mee voor de score
+function waaromHtml(w){ return `<div class="waarom" id="waaromVak"><p><b>Waaraan zag je het?</b></p>${w.keuzes.map((k,i)=>`<button class="optie klein" data-k="${i}" onclick="kiesWaarom(${i})"><span>${esc(k)}</span></button>`).join('')}<p id="waaromFb" aria-live="polite"></p></div>` }
+function kiesWaarom(i){ const w=Q&&Q.it&&Q.it.plaats&&Q.it.plaats.waarom, f=$('#waaromFb'); if(!w||!f||f.textContent) return;
+  $$('#waaromVak .optie').forEach(b=>{ const k=w.keuzes[+b.dataset.k]; b.disabled=true; if(k===w.goed) b.classList.add('goed'); else if(+b.dataset.k===i) b.classList.add('fout') });
+  f.textContent=w.keuzes[i]===w.goed?'Ja, precies. Daaraan herken je het tijdvak.':`Dat zie je niet op dit plaatje. Kijk nog eens: zie je ${w.kijk}?` }
+if(typeof document!=='undefined'&&typeof window!=='undefined'&&window.PointerEvent){ document.addEventListener('pointerdown',plaatsStart); document.addEventListener('pointermove',plaatsBeweeg,{passive:false});
+  document.addEventListener('pointerup',plaatsEind); document.addEventListener('pointercancel',plaatsAfbreek); document.addEventListener('touchcancel',plaatsAfbreek);
+  window.addEventListener('blur',()=>{ if(plaatsSl.el) plaatsAfbreek() }) }
 if(typeof document!=='undefined'&&typeof window!=='undefined'&&window.PointerEvent){ document.addEventListener('pointerdown',volgStart); document.addEventListener('pointermove',volgBeweeg,{passive:false});
   document.addEventListener('pointerup',volgEind); document.addEventListener('pointercancel',volgAfbreek); document.addEventListener('touchcancel',volgAfbreek);
   window.addEventListener('blur',()=>{ if(volgSleep.el) volgAfbreek() }) }
@@ -417,7 +451,7 @@ function tekenKoppel(){
 function heeftAntwoord(){
   const it=Q.it;
   switch(it.vorm){
-    case 'mc': case 'faded1': return Q.keuze!=null;
+    case 'mc': case 'faded1': case 'plaats': return Q.keuze!=null;
     case 'open': case 'faded2': return $('#antw').value.trim()!=='';
     case 'sab': return Q.sabStap!=null && $('#antw').value.trim()!=='';
     case 'volgorde': return (Q.volg||[]).length===it.stappen.length;
@@ -443,8 +477,8 @@ function nakijk(){
       if(!goed&&!fb&&(ld.tikfout||leesSteun()||(VORMEN_SOEPEL&&!isBegrip(alle,ld)&&soepelTekst(normTekst(gegeven)).replace(/^(?:de|het|een) /,'').length>=5))&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a,alle))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
-    case 'mc': case 'faded1': {
-      const l=it.vorm==='mc'?it.opties:it.check.opties; const o=l[Q.keuze]; goed=o.goed; gegeven=zonderHtml(o.t);
+    case 'mc': case 'faded1': case 'plaats': {
+      const l=it.vorm==='faded1'?it.check.opties:it.opties; const o=l[Q.keuze]; goed=o.goed; gegeven=zonderHtml(o.t);
       if(!goed){ fb=o.fb||''; mis=o.tag||(o.fb?'misconceptie':'') }
       $$('.optie').forEach((b,i)=>{ if(l[i].goed) b.classList.add('goed'); else if(i===Q.keuze) b.classList.add('fout') });
       juist=zonderHtml(l.find(o=>o.goed).t);
@@ -490,7 +524,8 @@ function nakijk(){
       if(!goed) fb='Goede paren: '+it.paren.map(p=>`${p[0]} ↔ ${p[1]}`).join(' · ');
       break; }
   }
-  return {goed,gegeven,juist:zonderHtml(juist),fb,mis,spelling:!!Q.spelling,hints:Q.hints||0};
+  const na=goed&&it.vorm==='plaats'&&it.plaats.waarom?waaromHtml(it.plaats.waarom):'';
+  return {goed,gegeven,juist:zonderHtml(juist),fb,mis,na,spelling:!!Q.spelling,hints:Q.hints||0};
 }
 // keuring 16 (17-12, ronde 6): een tikfout telt alleen goed in het woord waar het verschil zit, en niet als dat woord daardoor
 // een ander woord uit dit vak wordt (holle/bolle, orkaan/orgaan, licht/lucht, stoom/stroom: VAKWOORDEN). Niet in een kort
