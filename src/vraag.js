@@ -173,10 +173,65 @@ const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // alle inhoudswoorden erin staan (volgorde vrij, tikfout mag bij woorden van 5+ letters), de ontkenningen van het voorbeeld erin
 // staan en er geen extra ontkenning bij komt ("niet vanwege de veiligheid" is fout), en er hooguit 2 onbekende woorden bij staan.
 const KORT_WOORD=/^(de|het|een|je|ik|we|wij|ze|zij|hij|is|in|op|en|of|te|om|bij|als|dat|die|dan|nu|er|al|zo|met|van|voor|naar|kan|kun|mag|wel|ook|wordt|worden|heeft|hebben|zijn|omdat|want|maar)$/u;
+/* Getallen bij een vrije verbetering (melding Economie 26-12; keuring 16 r4: klein en voorspelbaar). Gedeeld door Burgerschap,
+   Geschiedenis, N&T, Economie en Digitaal (kopie: project-files platform/verbetering/getalregel.js). Gebruikt getalNl uit core.js als die er is.
+   Wat telt als getal: cijfers (1.000 = 1 000 = 1000; 2,5 = 2,50 = 2.50; 9:30 = 9.30; 1/2; 2 euro 50; 18 miljoen; -5, min vijf, 5 graden onder nul;
+   eenheid of uitgang erachter valt weg: 5km, 17e, 3x, 50%), Nederlandse getalwoorden (twee, twintig, tweeduizend, eenentwintig),
+   rangtelwoorden (eerste, zeventiende, twintigste), half tien, helft/half/halve, kwart, anderhalf, dozijn, tiental, een Romeins
+   cijfer na een naam (Willem V), en vage woorden (paar, enkele) die precies zo terug moeten komen.
+   Nooit een getal: "een"/"één" als lidwoord, "ten", "in acht", cijfers vast aan letters (CO2, H2O). Vast geval: "een euro" = 1 euro.
+   Regel: de nieuwe getallen uit het goede antwoord moeten erin staan, en elk getypt getal staat in het goede antwoord of elders in de
+   opgave, maar is nooit het foute getal in het [stuk]. De regel maakt een
+   antwoord nooit goed, alleen fout; de gewone woordcontrole beslist de rest. Zonder [stuk] is er geen verbod op getallen uit de foute zin.
+   "een of" en "een paar" tellen als vaag: bij een exact getal fout. */
+const SAB_GW={nul:0,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12,dertien:13,veertien:14,vijftien:15,zestien:16,zeventien:17,achttien:18,negentien:19,twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90,honderd:100,duizend:1000};
+const SAB_RANG={eerste:1,derde:3,achtste:8};
+const SAB_DEEL={half:0.5,halve:0.5,helft:0.5,kwart:0.25,anderhalf:1.5,anderhalve:1.5,dozijn:12,tiental:10};
+const SAB_VAAG=new Set(['paar','enkele','tientallen','honderden','duizenden','miljoenen','talloze']);
+function sabWoordGetal(w){ if(w==='een'||w==='één'||w==='ten') return null;
+  const n=typeof getalNl==='function'?getalNl(w):(w in SAB_GW?SAB_GW[w]:null); return n==null||w===''?null:n }
+function sabRang(w){ if(w in SAB_RANG) return SAB_RANG[w]; const m=/^(\p{L}+?)(?:ste|de)$/u.exec(w); return m?sabWoordGetal(m[1]):null }
+/* gelijk: ook 18 = 18 miljoen (het kind of het goede antwoord laat "miljoen" weg), maar 1 is nooit 1 miljoen */
+function sabZelfde(a,b){ if(a===b) return true; if(typeof a!=='number'||typeof b!=='number') return false; const z=(x,y)=>Math.abs(x-y)<=1e-9*Math.max(1,Math.abs(y));
+  return z(a,b)||a!==1&&b!==1&&(z(a,b*1e6)||z(b,a*1e6)||z(a,b*1e9)||z(b,a*1e9)) }
+function sabGetallen(t,opgave){ const s0=String(t||'').normalize('NFC'), tal=[], zelfde=sabZelfde;
+  let s=' '+s0.toLowerCase().replace(/eén/g,'één')+' ';
+  /* Romeins cijfer direct na een naam: Willem V, Lodewijk XIV */
+  const ro=s0.split(/[^\p{L}\d]+/u); for(let i=1;i<ro.length;i++) if(/^\p{Lu}\p{Ll}+$/u.test(ro[i-1])&&/^(?=[IVX])X{0,3}(?:IX|IV|V?I{0,3})$/.test(ro[i])){
+    let v=0,p=0; for(const c of ro[i].split('').reverse()){ const x={I:1,V:5,X:10}[c]; v+=x<p?-x:x; p=Math.max(p,x) } tal.push(v) }
+  const neem=(v,voor,na)=>{ if(/(?:^|[^\d\s])\s*min\s+$/u.test(voor)) v=-v;
+    if(/^\s*(?:graden\s+|°c?\s*)?onder (?:nul|het vriespunt)/.test(na)) v=-Math.abs(v); tal.push(v); return ' ' };
+  const getal=x=>/^\d{1,3}(?:[. \u00a0]\d{3})+(?:,\d+)?$/.test(x)?+x.replace(/[. \u00a0]/g,'').replace(',','.'):+x.replace(',','.');
+  const NUM='\\d{1,3}(?:[. \\u00a0]\\d{3})+(?:,\\d+)?(?!\\d)|\\d+(?:[.,:]\\d+)?';
+  s=s.replace(new RegExp('([^\\p{L}\\d])(-?)('+NUM+')(?:\\s*/\\s*(\\d+))?(?:\\s*euro\\s+(\\d{2})(?!\\d))?(?:\\s*(miljoen|miljard))?','gu'),(m,voor,min,a,b,c,mil,off,str)=>{
+    let v=/^\d{1,2}:\d{2}$/.test(a)?+a.split(':')[0]+a.split(':')[1]/100:getal(a);
+    if(b) v=v/+b; if(c) v=v+c/100; if(mil) v*=mil==='miljoen'?1e6:1e9; if(min) v=-v;
+    return voor+neem(v,str.slice(0,off+voor.length),str.slice(off+m.length)) });
+  const w=s.split(/[^\p{L}]+/u).filter(Boolean);
+  for(let i=0;i<w.length;i++){ const x=w[i], volg=w[i+1]||'', vorig=w[i-1]||'';
+    if((x==='een'||x==='één')&&volg==='of'){ tal.push('vaag:een-of'); continue }   /* een of twee: geen exact getal (een paar: via paar) */
+    if(x==='een'||x==='één'){ if(volg==='euro'||opgave&&!SAB_DEEL[volg]&&!SAB_VAAG.has(volg)&&volg!=='miljoen'&&volg!=='miljard') tal.push(1); continue }
+    if(x==='acht'&&vorig==='in'||x==='nul'&&vorig==='onder') continue;
+    if(x==='half'&&sabWoordGetal(volg)!=null){ tal.push(sabWoordGetal(volg)-1+0.3); i++; continue }
+    if(x==='miljoen'||x==='miljard'){ const f=x==='miljoen'?1e6:1e9; if(sabWoordGetal(vorig)!=null) tal[tal.length-1]*=f; else tal.push(f); continue }
+    if(x in SAB_DEEL){ tal.push(SAB_DEEL[x]); continue }
+    if(SAB_VAAG.has(x)){ tal.push('vaag:'+x); continue }
+    let v=sabWoordGetal(x); if(v==null) v=sabRang(x); if(v==null) continue;
+    if(vorig==='min'&&!/\d/.test(w[i-2]||'')) v=-v; if(/^(?:graden )?onder (?:nul|het vriespunt)/.test(w.slice(i+1,i+4).join(' '))) v=-Math.abs(v);
+    tal.push(v) }
+  tal.heeft=x=>tal.some(y=>zelfde(x,y)); return tal }
+function sabIsGetalWoord(x){ x=String(x).toLowerCase(); return /^\d/.test(x)||sabWoordGetal(x)!=null||sabRang(x)!=null||x in SAB_DEEL||SAB_VAAG.has(x)||x==='miljoen'||x==='miljard' }
+function sabGetallenKloppen(getypt,goed,sb){ sb=sb||{};
+  const T=sabGetallen(getypt), G=sabGetallen(goed), O=sabGetallen([sb.fw].concat(Array.isArray(sb.stappen)?sb.stappen:[],sb.vraag||'').join(' . '),true);
+  const F=sb.stuk&&sb.stuk.fout!=null?sabGetallen(sb.stuk.fout):[];   /* zonder [ ] geen verbod: dan geldt alleen de lijst (keuring 16 r4) */
+  const nieuw=G.filter(x=>!O.heeft(x));
+  if(nieuw.length?!nieuw.every(x=>T.heeft(x)):G.length&&!G.some(x=>T.heeft(x))) return false;   /* het goede getal moet erin */
+  return T.every(x=>G.heeft(x)||(O.heeft(x)&&!F.some(y=>sabZelfde(x,y)))) }   /* geen ander getal, nooit het foute */
 function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w(sb.fw)), ontk=x=>/^(niet|geen|nooit)$/.test(x), neg=a=>a.filter(ontk).length;
-  const inhoud=x=>!KORT_WOORD.test(x)&&!ontk(x), lijkt=(x,y)=>x===y||(y.length>=5&&bijnaGoed(x,y));
-  return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v), ki=k.filter(inhoud); if(!ki.length||neg(tw)>neg(k)||!k.filter(ontk).every(n=>tw.includes(n))) return false;
+  const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w([sb.fw].concat(Array.isArray(sb.stappen)?sb.stappen:[]).join(' '))), ontk=x=>/^(niet|geen|nooit)$/.test(x), neg=a=>a.filter(ontk).length;
+  const inhoud=x=>!KORT_WOORD.test(x)&&!ontk(x)&&!sabIsGetalWoord(x), lijkt=(x,y)=>x===y||(y.length>=5&&bijnaGoed(x,y));
+  return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v), ki=k.filter(inhoud); if((!ki.length&&!k.some(sabIsGetalWoord))||neg(tw)>neg(k)||!k.filter(ontk).every(n=>tw.includes(n))) return false;
+    if(!sabGetallenKloppen(getypt,v,sb)) return false;
     if(!ki.every(y=>tw.some(x=>lijkt(x,y)))) return false;
     // extra woorden: uit de foute zin mag (het kind schrijft de hele zin goed); anders hooguit 2, en alleen echte woorden uit dit vak (geen "abc")
     const extra=tw.filter(x=>inhoud(x)&&!/^\d+$/.test(x)&&!fw.has(x)&&!ki.some(y=>lijkt(x,y)));
@@ -187,6 +242,34 @@ const ECHTWOORDEN=new Set('/*ECHTWOORDEN*/'.split(' '));   // bestaande woorden 
 const NAAMWOORDEN=new Set('/*NAAMWOORDEN*/'.split(' '));   // woorden die in de app midden in een zin met een hoofdletter staan (namen; build.py)
 // ---------- opgave maken ----------
 // opt: {vorm, trede, seed, bron:'oefen'|'spiegel'|'herhaal'|'toets'|'instap'}
+/* Verbetervraag (sab): het foute stuk van de foute zin mag tussen [ ] staan, bijv. "*Het idee met de [minste] stemmen won."
+   Dan telt naast de lijst met goede antwoorden ook een goede woordgroep of de hele verbeterde zin goed: elk stuk van de
+   verbeterde zin waar het goede antwoord helemaal in staat ("de meeste stemmen", "Het idee met de meeste stemmen won.").
+   Zonder [ ] blijft alleen de lijst gelden: de plek van de fout raden is niet betrouwbaar genoeg (keuring 16, 25-12). */
+function sabMetStuk(sb){
+  if(!sb||typeof sb.fw!=='string') return sb;
+  /* [stuk]{alt1/alt2}: alleen die antwoorden passen op de plek van het stuk (keuring 16 batch J). Zonder {…} past
+     alleen sb.juist in de zin; de andere alts tellen dan alleen als los antwoord. */
+  const m=/\[([^\]]+)\](?:\{([^}]*)\})?/.exec(sb.fw); const weg=x=>typeof x==='string'?x.replace(/\[([^\]]+)\](?:\{[^}]*\})?/g,'$1'):x;
+  const uit=Object.assign({},sb,{fw:weg(sb.fw)});
+  if(Array.isArray(sb.stappen)) uit.stappen=sb.stappen.map(weg);
+  if(m){ const voor=weg(sb.fw.slice(0,m.index)); uit.stuk={voor,fout:m[1],inZin:m[2]!=null?m[2].split('/').map(x=>x.trim()).filter(Boolean):[sb.juist]} }
+  return uit }
+function sabWoorden(s){ return (typeof soepelTekst==='function'?soepelTekst:x=>x)(normTekst(String(s||'').replace(/<[^>]+>/g,' '),{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean) }
+function sabZinGoed(getypt,sb){
+  if(!sb||!sb.stuk) return false;
+  const T=sabWoorden(getypt), F=sabWoorden(sb.fw), s=sabWoorden(sb.stuk.voor).length, k=sabWoorden(sb.stuk.fout).length;
+  if(!T.length||!k) return false;
+  return (sb.stuk.inZin||[sb.juist]).map(sabWoorden).filter(a=>a.length).some(a=>{
+    /* de rest van de zin blijft gelijk aan de foute zin: staat een woord van het goede antwoord al voor of na het
+       gemarkeerde stuk ('de meeste' na 'de'), dan telt dat woord maar één keer (keuring 16: geen 'de de meeste') */
+    let pre=F.slice(0,s), post=F.slice(s+k);
+    /* alleen als het antwoord meer is dan de overlap: 'Ik weet [wat] dat waar is.' met 'dat' blijft 'dat dat' */
+    for(let n=Math.min(a.length-1,pre.length);n>0;n--) if(a.slice(0,n).join(' ')===pre.slice(pre.length-n).join(' ')){ pre=pre.slice(0,pre.length-n); break }
+    for(let n=Math.min(a.length-1,post.length);n>0;n--) if(a.slice(a.length-n).join(' ')===post.slice(0,n).join(' ')){ post=post.slice(n); break }
+    const C=pre.concat(a,post), b=pre.length, e=b+a.length;
+    for(let i=0;i<=b;i++){ const j=i+T.length; if(j<e||j>C.length) continue; if(T.every((x,n)=>C[i+n]===x)) return true }
+    return false }) }
 function maakItem(ldId,opt={}){
   const ld=LD[ldId]; let seed=opt.seed||nieuweSeed(); let r=RNG(seed); let v=ld.gen(r);
   const trede=opt.trede||3;
@@ -232,7 +315,7 @@ function maakItem(ldId,opt={}){
     it.leeg=(midden.length&&it.r.f()<.6)?it.r.pick(midden):kand[kand.length-1] }
   if(vorm==='volgorde'){ const g=ld.volg(v); it.vvraag=g.vraag; it.stappen=g.delen.map(d=>[d]); it.ook=g.ook||[]; it.kring=!!g.kring;
     it.volg=it.r.shuffle(it.stappen.map((s,i)=>i)); if(it.volg.every((x,i)=>x===i)) it.volg.reverse() }
-  if(vorm==='sab') it.sab=ld.sab(v);
+  if(vorm==='sab') it.sab=sabMetStuk(ld.sab(v));
   if(vorm==='tik') it.tik=schudTik(ld.tik(v),it.r);
   if(vorm==='koppel'){ const k=ld.koppel(v,it.r); it.kvraag=k.vraag; it.paren=k.paren; it.rechts=it.r.shuffle(k.paren.map((p,i)=>i)) }
   if(vorm==='v3'){ const k=ld.v3(v); it.v3=k; it.v3volg=it.r.shuffle([0,1,2]) }
@@ -455,11 +538,12 @@ function nakijk(){
       break; }
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout;
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb));
+      const goedTxt=sb.vraag?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb);
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
-      if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg}`;
-      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je verbetering klopt nog niet.`;
+      if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg} ${goedTxt}: <b>${esc(sb.juist)}</b>.`;
+      else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je ${sb.vraag?'antwoord':'verbetering'} klopt nog niet. ${goedTxt}: <b>${esc(sb.juist)}</b>.`;   /* keuring 16, 25-12: altijd het goede antwoord laten zien */
       else fb=sb.uitleg+(sb.vrij?` Een mogelijke verbetering: <b>${esc(sb.juist)}</b>.`:'');
       if(!goed) mis=sb.tag||'';
       break; }
