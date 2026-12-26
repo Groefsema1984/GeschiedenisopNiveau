@@ -1,5 +1,5 @@
 {
-"_uitleg": "Vaste gevallen getalregel vrije verbetering (keuring 16, 26-12): [naam, getypt, goed antwoord, opgave, 1 = telt goed / 0 = telt fout]. 97 van 16, de rest eigen gevallen die elk een mutatie vangen.",
+"_uitleg": "Vaste gevallen getalregel vrije verbetering (keuring 16, 26-12): [naam, getypt, goed antwoord, opgave, 1 = telt goed / 0 = telt fout]. 97 van 16 (r3), de rest eigen gevallen en r4-punten; elk vangt een mutatie.",
 "gevallen": [
 [
 "een-lidwoord-goed",
@@ -197,7 +197,7 @@
 {
 "fw": "Het kost vijf euro."
 },
-0
+1
 ],
 [
 "een-euro-vijf-uit-zin-met-stuk",
@@ -979,7 +979,7 @@
 {
 "fw": "In 1944 kwam de bevrijding na 5 jaar."
 },
-0
+1
 ],
 [
 "oud-6-jaar",
@@ -997,7 +997,7 @@
 {
 "fw": "In 1944 kwam de bevrijding."
 },
-0
+1
 ],
 [
 "decimaal-2,4",
@@ -1253,6 +1253,87 @@
 "fw": "Het vriest bij 5 graden."
 },
 1
+],
+[
+"tweede-kamer-zonder-stuk",
+"De Tweede Kamer controleert de regering.",
+"controleert",
+{
+"fw": "De Tweede Kamer bestuurt de regering."
+},
+1
+],
+[
+"eerste-wereldoorlog-zonder-stuk",
+"De Eerste Wereldoorlog begon in 1914.",
+"1914",
+{
+"fw": "De Eerste Wereldoorlog begon in 1918."
+},
+1
+],
+[
+"een-of-twee",
+"een of twee kinderen",
+"twee kinderen",
+{
+"fw": "Hij had drie kinderen."
+},
+0
+],
+[
+"één-of-twee",
+"één of twee kinderen",
+"twee kinderen",
+{
+"fw": "Hij had drie kinderen."
+},
+0
+],
+[
+"een-paar-bij-exact",
+"een paar kinderen",
+"twee kinderen",
+{
+"fw": "Hij had drie kinderen."
+},
+0
+],
+[
+"romeins-iv-is-4",
+"Willem de Vierde",
+"Willem IV",
+{
+"fw": "Willem III regeerde."
+},
+1
+],
+[
+"romeins-iv-niet-6",
+"Willem de Zesde",
+"Willem IV",
+{
+"fw": "Willem III regeerde."
+},
+0
+],
+[
+"romeins-niet-na-kleine-letter",
+"In het teken V zit geen getal.",
+"het teken",
+{
+"fw": "In het woord zit geen getal."
+},
+1
+],
+[
+"vaag-zonder-getal",
+"enkele leden stemden voor",
+"leden stemden voor",
+{
+"fw": "Alle leden stemden tegen."
+},
+0
 ]
 ]
 }

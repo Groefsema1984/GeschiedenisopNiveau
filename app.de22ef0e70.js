@@ -416,7 +416,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'f5e9fb1b27';
+const BOUW = 'de22ef0e70';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -937,8 +937,9 @@ const KORT_WOORD=/^(de|het|een|je|ik|we|wij|ze|zij|hij|is|in|op|en|of|te|om|bij|
    cijfer na een naam (Willem V), en vage woorden (paar, enkele) die precies zo terug moeten komen.
    Nooit een getal: "een"/"één" als lidwoord, "ten", "in acht", cijfers vast aan letters (CO2, H2O). Vast geval: "een euro" = 1 euro.
    Regel: de nieuwe getallen uit het goede antwoord moeten erin staan, en elk getypt getal staat in het goede antwoord of elders in de
-   opgave, maar is nooit het foute getal (met [stuk]: het getal in het stuk; zonder [ ]: de getallen uit de foute zin). De regel maakt een
-   antwoord nooit goed, alleen fout; de gewone woordcontrole beslist de rest. */
+   opgave, maar is nooit het foute getal in het [stuk]. De regel maakt een
+   antwoord nooit goed, alleen fout; de gewone woordcontrole beslist de rest. Zonder [stuk] is er geen verbod op getallen uit de foute zin.
+   "een of" en "een paar" tellen als vaag: bij een exact getal fout. */
 const SAB_GW={nul:0,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12,dertien:13,veertien:14,vijftien:15,zestien:16,zeventien:17,achttien:18,negentien:19,twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90,honderd:100,duizend:1000};
 const SAB_RANG={eerste:1,derde:3,achtste:8};
 const SAB_DEEL={half:0.5,halve:0.5,helft:0.5,kwart:0.25,anderhalf:1.5,anderhalve:1.5,dozijn:12,tiental:10};
@@ -964,6 +965,7 @@ function sabGetallen(t,opgave){ const s0=String(t||'').normalize('NFC'), tal=[],
     return voor+neem(v,str.slice(0,off+voor.length),str.slice(off+m.length)) });
   const w=s.split(/[^\p{L}]+/u).filter(Boolean);
   for(let i=0;i<w.length;i++){ const x=w[i], volg=w[i+1]||'', vorig=w[i-1]||'';
+    if((x==='een'||x==='één')&&volg==='of'){ tal.push('vaag:een-of'); continue }   /* een of twee: geen exact getal (een paar: via paar) */
     if(x==='een'||x==='één'){ if(volg==='euro'||opgave&&!SAB_DEEL[volg]&&!SAB_VAAG.has(volg)&&volg!=='miljoen'&&volg!=='miljard') tal.push(1); continue }
     if(x==='acht'&&vorig==='in'||x==='nul'&&vorig==='onder') continue;
     if(x==='half'&&sabWoordGetal(volg)!=null){ tal.push(sabWoordGetal(volg)-1+0.3); i++; continue }
@@ -977,7 +979,7 @@ function sabGetallen(t,opgave){ const s0=String(t||'').normalize('NFC'), tal=[],
 function sabIsGetalWoord(x){ x=String(x).toLowerCase(); return /^\d/.test(x)||sabWoordGetal(x)!=null||sabRang(x)!=null||x in SAB_DEEL||SAB_VAAG.has(x)||x==='miljoen'||x==='miljard' }
 function sabGetallenKloppen(getypt,goed,sb){ sb=sb||{};
   const T=sabGetallen(getypt), G=sabGetallen(goed), O=sabGetallen([sb.fw].concat(Array.isArray(sb.stappen)?sb.stappen:[],sb.vraag||'').join(' . '),true);
-  const F=sabGetallen(sb.stuk&&sb.stuk.fout!=null?sb.stuk.fout:sb.fw);
+  const F=sb.stuk&&sb.stuk.fout!=null?sabGetallen(sb.stuk.fout):[];   /* zonder [ ] geen verbod: dan geldt alleen de lijst (keuring 16 r4) */
   const nieuw=G.filter(x=>!O.heeft(x));
   if(nieuw.length?!nieuw.every(x=>T.heeft(x)):G.length&&!G.some(x=>T.heeft(x))) return false;   /* het goede getal moet erin */
   return T.every(x=>G.heeft(x)||(O.heeft(x)&&!F.some(y=>sabZelfde(x,y)))) }   /* geen ander getal, nooit het foute */
