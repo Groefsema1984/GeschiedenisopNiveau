@@ -8,6 +8,7 @@ const {chromium}=require('playwright'); const fs=require('fs'), path=require('pa
 const TOON=process.argv.includes('--toon');   /* --toon: elke zin met elk antwoord dat in de zin past, om met de hand te lezen */
 const URL='http://127.0.0.1:'+(process.env.POORT||8765)+'/index.html';
 let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else console.log('✓ '+t) };
+const GEVALLEN=JSON.parse(fs.readFileSync(path.join(__dirname,'getalgevallen.json'),'utf8')).gevallen;
 const bron=fs.readFileSync(path.join(__dirname,'..','src','vraag.js'),'utf8');
 ok(/Maar je \$\{sb\.vraag\?'antwoord':'verbetering'\} klopt nog niet\. \$\{goedTxt\}: <b>\$\{esc\(sb\.juist\)\}<\/b>\./.test(bron)&&/goedTxt=sb\.vraag\?'Het goede antwoord':'Een goede verbetering'/.test(bron),'na een foute verbetering staat het goede antwoord erbij (bij een eigen vraag: Het goede antwoord)');
 /* keuring 16 batch J: het nakijken zelf moet sabZinGoed gebruiken, anders telt een goede woordgroep of hele zin in de app fout */
@@ -19,7 +20,7 @@ ok(/Maar je \$\{sb\.vraag\?'antwoord':'verbetering'\} klopt nog niet\. \$\{goedT
   await c.route(/unsplash|script\.google/,r=>r.abort());
   const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(1500);
-  const r=await p.evaluate(TOON=>{
+  const r=await p.evaluate(([TOON,GV])=>{
     const sb=sabMetStuk({fw:'Het idee met de [minste] stemmen won.',stappen:['We kozen samen.','Het idee met de [minste] stemmen won.'],fout:1,juist:'meeste',alt:['de meeste']});
     const vast={
       haakjesWeg:sb.fw==='Het idee met de minste stemmen won.'&&sb.stappen[1]==='Het idee met de minste stemmen won.',
@@ -35,17 +36,10 @@ ok(/Maar je \$\{sb\.vraag\?'antwoord':'verbetering'\} klopt nog niet\. \$\{goedT
       vrijGetal:(x=>vrijeVerbetering('een euro',x)&&vrijeVerbetering('1 euro',x)&&!vrijeVerbetering('2 euro',x)&&!vrijeVerbetering('twee euro',x)&&!vrijeVerbetering('een euro 2',x))({fw:'Het kost vijf euro.',juist:'een euro',vrij:true})&&
         (x=>vrijeVerbetering('in 1945 kwam de bevrijding',x)&&!vrijeVerbetering('in 1944 kwam de bevrijding',x))({fw:'In 1944 kwam de bevrijding.',juist:'in 1945',vrij:true}),
       /* keuring 16 (Digitaal): vals goed en vals fout bij getallen */
-      getalRegel:(()=>{ const k=(g,j,sb)=>sabGetallenKloppen(g,j,sb), e={fw:'Het kost vijf euro.'};
-        const goed=[k('1.000 euro','duizend euro',{fw:'Het kost 100 euro.'}),k('1000 euro','1.000 euro',{fw:'Het kost 100 euro.'}),k('2,5 euro','2,50 euro',{fw:'Het kost 3 euro.'}),
-          k('1e klas','eerste klas',{fw:'Hij zat in de 2e klas.'}),k('In 1945 kwam de bevrijding na 5 jaar','in 1945',{fw:'In 1944 kwam de bevrijding na 5 jaar.'}),
-          k('Er wonen 18 miljoen mensen','18',{fw:'Er wonen 17 miljoen mensen.',stuk:{fout:'17'}}),k('een euro','een euro',e),k('1 euro','een euro',e)];
-        const fout=[k('een paar euro','een euro',e),k('een halve euro','een euro',e),k('een miljoen euro','een euro',e),k('2 euro','een euro',e),
-          k('In 1945 kwam de bevrijding na 6 jaar','in 1945',{fw:'In 1944 kwam de bevrijding na 5 jaar.'}),k('Er wonen 17 miljoen mensen','18',{fw:'Er wonen 17 miljoen mensen.',stuk:{fout:'17'}})];
-        /* Economie (thread 29): los "euro" bij "een euro" fout; 1.000 bij duizend ook via vrijeVerbetering; getallen uit de stappen mogen */
-        const v=(g,sb)=>vrijeVerbetering(g,Object.assign({vrij:true},sb));
-        goed.push(v('1.000 euro',{fw:'Het kost 100 euro.',juist:'duizend euro'}),v('4 min 3 is 1 euro',{fw:'Dat is 2 euro.',stappen:['Hij rekende 4 min 3.','Dat is 2 euro.'],juist:'1 euro'}),v('een euro',{fw:'Dat kost veel.',juist:'een euro'}));
-        fout.push(v('euro',{fw:'Dat kost veel.',juist:'een euro'}),v('4 min 3 is 2 euro',{fw:'Dat is 2 euro.',stappen:['Hij rekende 4 min 3.','Dat is 2 euro.'],juist:'1 euro'}));
-        return goed.every(Boolean)&&!fout.some(Boolean) })(),
+      /* keuring 16 r4 (26-12): alle vaste gevallen uit tools/getalgevallen.json; elk geval dat anders uitkomt, staat in de melding */
+      getalRegel:GV.filter(([n,g,j,sb,e])=>+sabGetallenKloppen(g,j,sb)!==e).map(x=>x[0]),
+      /* Digitaal (26-12): een goed antwoord met alleen "een" en kleine woorden maakt niet alles goed */
+      eenLeeg:!vrijeVerbetering('de regel',{fw:'Dat is de regel.',juist:'een',vrij:true})&&!vrijeVerbetering('foto de regel',{fw:'Dat is de regel.',juist:'een van',vrij:true}),
       echtDubbel:(x=>sabZinGoed('Ik weet dat dat waar is.',x)&&!sabZinGoed('Ik weet dat waar is.',x))(sabMetStuk({fw:'Ik weet [wat] dat waar is.',juist:'dat'}))
     };
     const lds=(typeof LDS!=='undefined'?LDS:Object.values(LD)).map(l=>l.id||l.k).filter(id=>LD[id]&&typeof LD[id].sab==='function');
@@ -61,7 +55,7 @@ ok(/Maar je \$\{sb\.vraag\?'antwoord':'verbetering'\} klopt nog niet\. \$\{goedT
       if(TOON) uit.toon.push(id+': '+x.stuk.inZin.map(g=>x.stuk.voor+g+x.fw.slice(x.stuk.voor.length+x.stuk.fout.length)).join(' | '));
       for(const g of x.stuk.inZin){ const w=sabWoorden(x.stuk.voor+' '+g+' '+x.fw.slice(x.stuk.voor.length+x.stuk.fout.length));
         const fwW=sabWoorden(x.fw), gW=sabWoorden(g), al=(L,y)=>L.some((z,m)=>m&&z===y&&L[m-1]===y); if(w.some((y,n)=>n&&y===w[n-1]&&!al(fwW,y)&&!al(gW,y))&&sabZinGoed(w.join(' '),x)) uit.dubbel.push(id+': '+w.join(' ')) } }
-    return uit },TOON);
+    return uit },[TOON,GEVALLEN]);
   ok(r.vast.haakjesWeg,'de [ ] verdwijnen uit de foute zin en uit de zinnen die het kind ziet');
   ok(r.vast.goed,'een goede woordgroep of de hele verbeterde zin telt goed');
   ok(r.vast.fout,'de foute zin, een stuk zonder het goede antwoord of iets erbij telt fout');
@@ -69,7 +63,8 @@ ok(/Maar je \$\{sb\.vraag\?'antwoord':'verbetering'\} klopt nog niet\. \$\{goedT
   if(TOON) r.toon.forEach(z=>console.log('  '+z));
   ok(r.vast.inZin,'met [stuk]{a/b} tellen alleen a en b in de zin; zonder {…} alleen het goede antwoord, andere alts alleen los');
   ok(r.vast.vrijGetal,'vrije verbetering: een ander getal telt fout (2 euro bij een euro), een euro / 1 euro / 1945 goed');
-  ok(r.vast.getalRegel,'getallen: 1.000 = duizend, 2,5 = 2,50, 1e = eerste, getallen uit de rest van de opgave goed; een paar/halve/miljoen euro en los euro fout');
+  ok(!r.vast.getalRegel.length,'getallen: alle '+GEVALLEN.length+' vaste gevallen kloppen'+(r.vast.getalRegel.length?' (anders: '+r.vast.getalRegel.slice(0,5).join(', ')+')':''));
+  ok(r.vast.eenLeeg,'een goed antwoord met alleen "een" maakt niet elk antwoord goed');
   ok(r.vast.echtDubbel,'een echt dubbel woord in de goede zin telt goed (Ik weet dat dat waar is.)');
   ok(r.vast.dubbel,'een woord dat al in de zin staat, telt niet dubbel goed (de de meeste, 150 leden leden)');
   console.log('  verbetervragen in dit vak: '+r.n+', met het foute stuk gemarkeerd: '+r.metStuk);

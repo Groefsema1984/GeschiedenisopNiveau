@@ -1,0 +1,1258 @@
+{
+"_uitleg": "Vaste gevallen getalregel vrije verbetering (keuring 16, 26-12): [naam, getypt, goed antwoord, opgave, 1 = telt goed / 0 = telt fout]. 97 van 16, de rest eigen gevallen die elk een mutatie vangen.",
+"gevallen": [
+[
+"een-lidwoord-goed",
+"Een laptop is een computer.",
+"een computer",
+{
+"fw": "Een laptop is een printer."
+},
+1
+],
+[
+"een-lidwoord-in-goed-getal-elders",
+"In 1945 eindigde de oorlog.",
+"in 1945 kwam er een einde aan de oorlog",
+{
+"fw": "In 1944 kwam er een einde aan de oorlog."
+},
+1
+],
+[
+"een-lidwoord-vrij-zonder-getal",
+"Een computer is een apparaat.",
+"een apparaat",
+{
+"fw": "Een computer is een dier."
+},
+1
+],
+[
+"een-euro-een",
+"een euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+1
+],
+[
+"een-euro-1",
+"1 euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+1
+],
+[
+"een-euro-één",
+"één euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+1
+],
+[
+"een-euro-Één-zinsbegin",
+"Eén euro.",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+1
+],
+[
+"een-euro-ÉÉN-hoofdletters",
+"ÉÉN euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+1
+],
+[
+"een-euro-1,00",
+"1,00 euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+1
+],
+[
+"een-euro-€1",
+"€1",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+1
+],
+[
+"een-euro-paar",
+"een paar euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-halve",
+"een halve euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-miljoen",
+"een miljoen euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-miljard",
+"een miljard euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-2",
+"2 euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-twee",
+"twee euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-eenentwintig",
+"eenentwintig euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-tientallen",
+"een tientallen euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-tiental",
+"een tiental euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-dozijn",
+"een dozijn euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-enkele",
+"enkele euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-vijf-uit-zin-zonder-stuk",
+"Het kost vijf euro of een euro.",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-vijf-uit-zin-met-stuk",
+"Het kost vijf euro of een euro.",
+"een euro",
+{
+"fw": "Het kost vijf euro.",
+"stuk": {
+"fout": "vijf"
+}
+},
+0
+],
+[
+"een-euro-zonder-getal-in-zin",
+"euro",
+"een euro",
+{
+"fw": "Het kost veel geld.",
+"stuk": {
+"fout": "veel geld"
+}
+},
+0
+],
+[
+"een-euro-paar-zonder-getal-in-zin",
+"een paar euro",
+"een euro",
+{
+"fw": "Het kost veel geld.",
+"stuk": {
+"fout": "veel geld"
+}
+},
+0
+],
+[
+"uit-twee",
+"twee kinderen",
+"2 kinderen",
+{
+"fw": "Hij had 3 kinderen."
+},
+1
+],
+[
+"uit-twintig",
+"twintig leden",
+"20 leden",
+{
+"fw": "De club heeft 30 leden."
+},
+1
+],
+[
+"uit-honderd",
+"honderd jaar",
+"100 jaar",
+{
+"fw": "Het duurde 80 jaar."
+},
+1
+],
+[
+"uit-tweeduizend",
+"tweeduizend",
+"2000",
+{
+"fw": "Dat was in 1999."
+},
+1
+],
+[
+"uit-negentienhonderdvijfenveertig",
+"in negentienhonderdvijfenveertig",
+"in 1945",
+{
+"fw": "In 1944 kwam de bevrijding."
+},
+1
+],
+[
+"uit-duizend-1.000",
+"1.000 euro",
+"duizend euro",
+{
+"fw": "Het kost 100 euro."
+},
+1
+],
+[
+"uit-1000-1.000",
+"1000 euro",
+"1.000 euro",
+{
+"fw": "Het kost 100 euro."
+},
+1
+],
+[
+"duizendtal-spatie",
+"1 000 euro",
+"1000 euro",
+{
+"fw": "Het kost 100 euro."
+},
+1
+],
+[
+"duizendtal-1.000.000",
+"1.000.000 inwoners",
+"een miljoen inwoners",
+{
+"fw": "Er wonen 100 inwoners."
+},
+1
+],
+[
+"miljoen-18",
+"18.000.000 mensen",
+"18 miljoen mensen",
+{
+"fw": "Er wonen 17 miljoen mensen.",
+"stuk": {
+"fout": "17"
+}
+},
+1
+],
+[
+"jaar-1795",
+"In 1795 kwamen de Fransen.",
+"in 1795",
+{
+"fw": "In 1800 kwamen de Fransen.",
+"stuk": {
+"fout": "1800"
+}
+},
+1
+],
+[
+"jaar-1796-fout",
+"In 1796 kwamen de Fransen.",
+"in 1795",
+{
+"fw": "In 1800 kwamen de Fransen.",
+"stuk": {
+"fout": "1800"
+}
+},
+0
+],
+[
+"jaar-1800-fout-stuk",
+"In 1800 kwamen de Fransen.",
+"in 1795",
+{
+"fw": "In 1800 kwamen de Fransen.",
+"stuk": {
+"fout": "1800"
+}
+},
+0
+],
+[
+"eeuw-17e",
+"de 17e eeuw",
+"de zeventiende eeuw",
+{
+"fw": "De Gouden Eeuw was de 16e eeuw."
+},
+1
+],
+[
+"eeuw-zeventiende",
+"de zeventiende eeuw",
+"de 17e eeuw",
+{
+"fw": "De Gouden Eeuw was de 16e eeuw."
+},
+1
+],
+[
+"eeuw-17de",
+"de 17de eeuw",
+"de 17e eeuw",
+{
+"fw": "De Gouden Eeuw was de 16e eeuw."
+},
+1
+],
+[
+"eeuw-1e",
+"de 1e eeuw",
+"de eerste eeuw",
+{
+"fw": "De Romeinen kwamen in de 3e eeuw."
+},
+1
+],
+[
+"eeuw-18e-fout",
+"de 18e eeuw",
+"de 17e eeuw",
+{
+"fw": "De Gouden Eeuw was de 16e eeuw."
+},
+0
+],
+[
+"eeuw-twintigste",
+"de twintigste eeuw",
+"de 20e eeuw",
+{
+"fw": "De Eerste Wereldoorlog was in de 19e eeuw."
+},
+1
+],
+[
+"romeins-V",
+"Willem V vluchtte.",
+"Willem V",
+{
+"fw": "Willem IV vluchtte."
+},
+1
+],
+[
+"romeins-VI-fout",
+"Willem VI vluchtte.",
+"Willem V",
+{
+"fw": "Willem IV vluchtte."
+},
+0
+],
+[
+"romeins-vijfde",
+"Willem de Vijfde vluchtte.",
+"Willem V",
+{
+"fw": "Willem IV vluchtte."
+},
+1
+],
+[
+"breuk-1/2-helft",
+"1/2 van de klas",
+"de helft van de klas",
+{
+"fw": "Een kwart van de klas stemde."
+},
+1
+],
+[
+"breuk-helft-1/2",
+"de helft",
+"1/2",
+{
+"fw": "Een kwart van de klas stemde."
+},
+1
+],
+[
+"breuk-halve-0,5",
+"0,5 liter",
+"een halve liter",
+{
+"fw": "Er past 2 liter in."
+},
+1
+],
+[
+"breuk-anderhalf-1,5",
+"1,5 liter",
+"anderhalve liter",
+{
+"fw": "Er past 2 liter in."
+},
+1
+],
+[
+"breuk-kwart-helft-fout",
+"een kwart",
+"de helft",
+{
+"fw": "Een derde van de klas stemde."
+},
+0
+],
+[
+"pct-50%-vijftig",
+"vijftig procent",
+"50%",
+{
+"fw": "Daar stemde 40% voor."
+},
+1
+],
+[
+"pct-50%-50procent",
+"50 procent",
+"50%",
+{
+"fw": "Daar stemde 40% voor."
+},
+1
+],
+[
+"pct-60-fout",
+"60%",
+"50%",
+{
+"fw": "Daar stemde 40% voor."
+},
+0
+],
+[
+"neg-min5-als-5",
+"5 graden",
+"-5 graden",
+{
+"fw": "Het vriest bij 5 graden."
+},
+0
+],
+[
+"neg-min-vijf",
+"min vijf graden",
+"-5 graden",
+{
+"fw": "Het vriest bij 5 graden."
+},
+1
+],
+[
+"neg-onder-nul",
+"5 graden onder nul",
+"-5 graden",
+{
+"fw": "Het was 5 graden."
+},
+1
+],
+[
+"neg-0-graden",
+"0 graden",
+"0 °C",
+{
+"fw": "Water bevriest bij 10 °C."
+},
+1
+],
+[
+"tijd-9.30-half-tien",
+"om 9.30 uur",
+"om half tien",
+{
+"fw": "De school begint om 10 uur."
+},
+1
+],
+[
+"tijd-9:30-9.30",
+"om 9:30 uur",
+"om 9.30 uur",
+{
+"fw": "De school begint om 10 uur."
+},
+1
+],
+[
+"tijd-half-tien-9.30",
+"om half tien",
+"om 9.30 uur",
+{
+"fw": "De school begint om 10 uur."
+},
+1
+],
+[
+"tijd-10.30-fout",
+"om 10.30 uur",
+"om 9.30 uur",
+{
+"fw": "De school begint om 10 uur."
+},
+0
+],
+[
+"datum-5-mei",
+"op 5 mei",
+"op 5 mei",
+{
+"fw": "Bevrijdingsdag is op 4 mei.",
+"stuk": {
+"fout": "4"
+}
+},
+1
+],
+[
+"datum-vijf-mei",
+"op vijf mei",
+"op 5 mei",
+{
+"fw": "Bevrijdingsdag is op 4 mei.",
+"stuk": {
+"fout": "4"
+}
+},
+1
+],
+[
+"datum-4-mei-fout",
+"op 4 mei",
+"op 5 mei",
+{
+"fw": "Bevrijdingsdag is op 4 mei.",
+"stuk": {
+"fout": "4"
+}
+},
+0
+],
+[
+"datum-5-mei-1945-jaar-erbij",
+"op 5 mei 1945",
+"op 5 mei",
+{
+"fw": "Bevrijdingsdag is op 4 mei.",
+"stuk": {
+"fout": "4"
+}
+},
+0
+],
+[
+"valuta-€2,50-2,5",
+"€ 2,50",
+"2,5 euro",
+{
+"fw": "Het kost 3 euro."
+},
+1
+],
+[
+"valuta-2-euro-50",
+"2 euro 50",
+"2,50 euro",
+{
+"fw": "Het kost 3 euro."
+},
+1
+],
+[
+"valuta-2.50-punt",
+"2.50 euro",
+"2,50 euro",
+{
+"fw": "Het kost 3 euro."
+},
+1
+],
+[
+"valuta-2,05-fout",
+"2,05 euro",
+"2,50 euro",
+{
+"fw": "Het kost 3 euro."
+},
+0
+],
+[
+"eenheid-5km",
+"5km",
+"5 km",
+{
+"fw": "Het is 3 km lopen."
+},
+1
+],
+[
+"eenheid-5-km",
+"5 km",
+"5km",
+{
+"fw": "Het is 3 km lopen."
+},
+1
+],
+[
+"eenheid-6km-fout",
+"6km",
+"5 km",
+{
+"fw": "Het is 3 km lopen."
+},
+0
+],
+[
+"eenheid-100km/u",
+"100km/u",
+"100 km/u",
+{
+"fw": "Je mag hier 80 km/u."
+},
+1
+],
+[
+"rang-tweede-2e",
+"de 2e plaats",
+"de tweede plaats",
+{
+"fw": "Hij werd derde."
+},
+1
+],
+[
+"rang-2de-tweede",
+"de 2de plaats",
+"de tweede plaats",
+{
+"fw": "Hij werd derde."
+},
+1
+],
+[
+"rang-dertiende-13e",
+"de dertiende eeuw",
+"de 13e eeuw",
+{
+"fw": "Dat was in de 12e eeuw."
+},
+1
+],
+[
+"rang-derde-fout",
+"de derde plaats",
+"de tweede plaats",
+{
+"fw": "Hij werd vierde."
+},
+0
+],
+[
+"rang-eerste-een-fout",
+"Hij werd een.",
+"Hij werd eerste.",
+{
+"fw": "Hij werd tweede.",
+"stuk": {
+"fout": "tweede"
+}
+},
+0
+],
+[
+"ten-noorden",
+"Het ligt ten noorden van de rivier.",
+"ten noorden",
+{
+"fw": "Het ligt ten zuiden van de rivier."
+},
+1
+],
+[
+"ten-toegevoegd",
+"Het ligt ten noorden van de rivier.",
+"noorden",
+{
+"fw": "Het ligt in het zuiden van de rivier."
+},
+1
+],
+[
+"acht-in-acht-nemen",
+"Je moet de regels in acht nemen.",
+"de regels",
+{
+"fw": "Je moet de wetten negeren."
+},
+1
+],
+[
+"co2-formule",
+"Planten nemen CO2 op.",
+"koolstofdioxide",
+{
+"fw": "Planten nemen zuurstof op.",
+"stuk": {
+"fout": "zuurstof"
+}
+},
+1
+],
+[
+"h2o-formule",
+"H2O is water.",
+"water",
+{
+"fw": "H2O is zout.",
+"stuk": {
+"fout": "zout"
+}
+},
+1
+],
+[
+"stappen-getal-andere-zin",
+"punten is 6",
+"punten is 5 + 1 = 6",
+{
+"fw": "punten is 7",
+"stappen": [
+"Je hebt 5 punten en krijgt er 1 bij.",
+"5 + 1 = 7"
+]
+},
+1
+],
+[
+"stappen-5-uit-andere-zin",
+"5 + 1 = 6",
+"6",
+{
+"fw": "punten is 7",
+"stappen": [
+"Je hebt 5 punten en krijgt er 1 bij.",
+"5 + 1 = 7"
+]
+},
+1
+],
+[
+"zin-rest-getal",
+"In 2020 kostte een ijsje 1 euro.",
+"1 euro",
+{
+"fw": "In 2020 kostte een ijsje 2 euro.",
+"stuk": {
+"fout": "2"
+}
+},
+1
+],
+[
+"zin-Eén-in-fw",
+"1 byte is 8 bits.",
+"8",
+{
+"fw": "Eén byte is 10 bits.",
+"stuk": {
+"fout": "10"
+}
+},
+1
+],
+[
+"zin-een-in-fw-klein",
+"1 byte is 8 bits.",
+"8",
+{
+"fw": "een byte is 10 bits.",
+"stuk": {
+"fout": "10"
+}
+},
+1
+],
+[
+"dubbel-getal-1945-1944",
+"in 1945 of 1944",
+"in 1945",
+{
+"fw": "In 1943 kwam de bevrijding.",
+"stuk": {
+"fout": "1943"
+}
+},
+0
+],
+[
+"leeg-getal-weg",
+"kwam de bevrijding",
+"in 1945",
+{
+"fw": "In 1944 kwam de bevrijding."
+},
+0
+],
+[
+"eenheid-extra-getal-plak",
+"5 km of 7km",
+"5 km",
+{
+"fw": "Het is 3 km lopen."
+},
+0
+],
+[
+"keer-3x-plak",
+"2 keer of 3x",
+"2 keer",
+{
+"fw": "Het gebeurde 4 keer."
+},
+0
+],
+[
+"een-euro-anderhalve",
+"anderhalve euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-geen",
+"geen euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-1-euro-dubbel-2",
+"1 euro of 2 euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"oud-18-miljoen-stuk",
+"Er wonen 18 miljoen mensen",
+"18",
+{
+"fw": "Er wonen 17 miljoen mensen.",
+"stuk": {
+"fout": "17"
+}
+},
+1
+],
+[
+"oud-17-miljoen-stuk",
+"Er wonen 17 miljoen mensen",
+"18",
+{
+"fw": "Er wonen 17 miljoen mensen.",
+"stuk": {
+"fout": "17"
+}
+},
+0
+],
+[
+"stuk-17-en-18",
+"Er wonen 17 en 18 miljoen mensen",
+"18 miljoen",
+{
+"fw": "Er wonen 17 miljoen mensen.",
+"stuk": {
+"fout": "17"
+}
+},
+0
+],
+[
+"zonder-stuk-ander-getal-uit-zin",
+"In 1945 kwam de bevrijding na 5 jaar",
+"in 1945",
+{
+"fw": "In 1944 kwam de bevrijding na 5 jaar."
+},
+0
+],
+[
+"oud-6-jaar",
+"In 1945 kwam de bevrijding na 6 jaar",
+"in 1945",
+{
+"fw": "In 1944 kwam de bevrijding na 5 jaar."
+},
+0
+],
+[
+"zonder-stuk-fout-getal-terug",
+"In 1945 of 1944",
+"in 1945",
+{
+"fw": "In 1944 kwam de bevrijding."
+},
+0
+],
+[
+"decimaal-2,4",
+"2,4 euro",
+"2,5 euro",
+{
+"fw": "Het kost 3 euro."
+},
+0
+],
+[
+"decimaal-2,59",
+"2,59 euro",
+"2,5 euro",
+{
+"fw": "Het kost 3 euro."
+},
+0
+],
+[
+"het-kost-euro",
+"Het kost euro.",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"een-euro-één-klein",
+"één euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+1
+],
+[
+"ten-zuiden",
+"ten zuiden van de rivier",
+"ten zuiden",
+{
+"fw": "Het ligt ten noorden."
+},
+1
+],
+[
+"ten-niet-10",
+"ten noorden",
+"10 km noorden",
+{
+"fw": "Het ligt 20 km zuiden."
+},
+0
+],
+[
+"een-lidwoord-niet-verplicht",
+"in 1945",
+"in 1945 kwam er een einde",
+{
+"fw": "In 1944 kwam er een einde."
+},
+1
+],
+[
+"willem-vi",
+"Willem VI vluchtte",
+"Willem V",
+{
+"fw": "Willem IV vluchtte."
+},
+0
+],
+[
+"co2-geen-2",
+"CO2 is een gas",
+"koolstofdioxide",
+{
+"fw": "Zuurstof is een gas."
+},
+1
+],
+[
+"vaag-paar-weg",
+"een euro",
+"een paar euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"vaag-beide",
+"een paar euro",
+"een paar euro",
+{
+"fw": "Het kost vijf euro."
+},
+1
+],
+[
+"half-tien-fout",
+"om half elf",
+"om 9.30 uur",
+{
+"fw": "De school begint om 10 uur."
+},
+0
+],
+[
+"min-som",
+"4 min 3 is 1",
+"1",
+{
+"fw": "Dat is 2.",
+"stappen": [
+"Hij rekende 4 min 3."
+]
+},
+1
+],
+[
+"min-vijf-fout",
+"min vier graden",
+"-5 graden",
+{
+"fw": "Het was 5 graden."
+},
+0
+],
+[
+"1-0-miljoen",
+"een miljoen euro",
+"een euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"18-zonder-miljoen",
+"18 mensen",
+"18 miljoen mensen",
+{
+"fw": "Er wonen 17 miljoen mensen.",
+"stuk": {
+"fout": "17"
+}
+},
+1
+],
+[
+"in-acht-nemen-8-fout",
+"8 regels",
+"de regels",
+{
+"fw": "Je moet de wetten negeren."
+},
+0
+],
+[
+"twintigste-21",
+"de eenentwintigste eeuw",
+"de 20e eeuw",
+{
+"fw": "De 19e eeuw."
+},
+0
+],
+[
+"dertig-procent",
+"30 procent",
+"50%",
+{
+"fw": "Daar stemde 40% voor."
+},
+0
+],
+[
+"breuk-1/4",
+"1/4",
+"de helft",
+{
+"fw": "Een derde van de klas."
+},
+0
+],
+[
+"met-stuk-ander-getal-uit-zin",
+"In 1945 kwam de bevrijding na 5 jaar",
+"1945",
+{
+"fw": "In [1944] kwam de bevrijding na 5 jaar.",
+"stuk": {
+"fout": "1944"
+}
+},
+1
+],
+[
+"twee-getallen-een-mist",
+"van 5 uur",
+"van 5 tot 6 uur",
+{
+"fw": "Van 4 tot 7 uur."
+},
+0
+],
+[
+"goed-getal-uit-stappen-mist",
+"punten",
+"5 + 1",
+{
+"fw": "Punten is 7.",
+"stappen": [
+"Je had 5 punten en kreeg er 1 bij."
+]
+},
+0
+],
+[
+"ten-naast-getal",
+"Het ligt ten noorden, 5 km.",
+"5 km",
+{
+"fw": "Het ligt 6 km zuiden."
+},
+1
+],
+[
+"vaag-ander-vaag",
+"enkele euro",
+"een paar euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"1-miljoen-cijfer",
+"1 miljoen euro",
+"1 euro",
+{
+"fw": "Het kost vijf euro."
+},
+0
+],
+[
+"min-cijfer",
+"min 5 graden",
+"-5 graden",
+{
+"fw": "Het vriest bij 5 graden."
+},
+1
+]
+]
+}
