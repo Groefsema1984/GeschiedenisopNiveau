@@ -41,6 +41,10 @@ ok(/Maar je \$\{sb\.vraag\?'antwoord':'verbetering'\} klopt nog niet\. \$\{goedT
           k('Er wonen 18 miljoen mensen','18',{fw:'Er wonen 17 miljoen mensen.',stuk:{fout:'17'}}),k('een euro','een euro',e),k('1 euro','een euro',e)];
         const fout=[k('een paar euro','een euro',e),k('een halve euro','een euro',e),k('een miljoen euro','een euro',e),k('2 euro','een euro',e),
           k('In 1945 kwam de bevrijding na 6 jaar','in 1945',{fw:'In 1944 kwam de bevrijding na 5 jaar.'}),k('Er wonen 17 miljoen mensen','18',{fw:'Er wonen 17 miljoen mensen.',stuk:{fout:'17'}})];
+        /* Economie (thread 29): los "euro" bij "een euro" fout; 1.000 bij duizend ook via vrijeVerbetering; getallen uit de stappen mogen */
+        const v=(g,sb)=>vrijeVerbetering(g,Object.assign({vrij:true},sb));
+        goed.push(v('1.000 euro',{fw:'Het kost 100 euro.',juist:'duizend euro'}),v('4 min 3 is 1 euro',{fw:'Dat is 2 euro.',stappen:['Hij rekende 4 min 3.','Dat is 2 euro.'],juist:'1 euro'}),v('een euro',{fw:'Dat kost veel.',juist:'een euro'}));
+        fout.push(v('euro',{fw:'Dat kost veel.',juist:'een euro'}),v('4 min 3 is 2 euro',{fw:'Dat is 2 euro.',stappen:['Hij rekende 4 min 3.','Dat is 2 euro.'],juist:'1 euro'}));
         return goed.every(Boolean)&&!fout.some(Boolean) })(),
       echtDubbel:(x=>sabZinGoed('Ik weet dat dat waar is.',x)&&!sabZinGoed('Ik weet dat waar is.',x))(sabMetStuk({fw:'Ik weet [wat] dat waar is.',juist:'dat'}))
     };
@@ -65,7 +69,7 @@ ok(/Maar je \$\{sb\.vraag\?'antwoord':'verbetering'\} klopt nog niet\. \$\{goedT
   if(TOON) r.toon.forEach(z=>console.log('  '+z));
   ok(r.vast.inZin,'met [stuk]{a/b} tellen alleen a en b in de zin; zonder {…} alleen het goede antwoord, andere alts alleen los');
   ok(r.vast.vrijGetal,'vrije verbetering: een ander getal telt fout (2 euro bij een euro), een euro / 1 euro / 1945 goed');
-  ok(r.vast.getalRegel,'getallen: 1.000 = duizend, 2,5 = 2,50, 1e = eerste, getallen uit de rest van de zin goed; een paar/halve/miljoen euro fout');
+  ok(r.vast.getalRegel,'getallen: 1.000 = duizend, 2,5 = 2,50, 1e = eerste, getallen uit de rest van de opgave goed; een paar/halve/miljoen euro en los euro fout');
   ok(r.vast.echtDubbel,'een echt dubbel woord in de goede zin telt goed (Ik weet dat dat waar is.)');
   ok(r.vast.dubbel,'een woord dat al in de zin staat, telt niet dubbel goed (de de meeste, 150 leden leden)');
   console.log('  verbetervragen in dit vak: '+r.n+', met het foute stuk gemarkeerd: '+r.metStuk);
