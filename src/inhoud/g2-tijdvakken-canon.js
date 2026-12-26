@@ -15,7 +15,9 @@ const jaarSpan = c => { const d=String(c.jaar).split('–'), vc=/v\.\s?Chr/.test
   return /^vanaf/.test(c.jaar) ? [g[0],2026] : [g[0],g[g.length-1]] };
 const overlapTv = c => { const [lo,hi]=jaarSpan(c); return TIJDVAKKEN.filter(x=>x.nr!==c.tv&&(lo===hi?x.van<=lo&&lo<=x.tot:lo<x.tot&&hi>x.van)).map(x=>x.nr) };
 // keuring 16 (25-12): loopt een venster over in een ander tijdvak, dan telt dat tijdvak ook goed; zeg dat dan ook in de uitleg
-const ookTv = c => { const o=overlapTv(c); if(!o.length) return ''; return ' '+o.map(n=>`Ook tijdvak ${n} (${TV(n).naam}) telt goed.`).join(' ')+(jaarSpan(c)[0]===jaarSpan(c)[1]?` Het jaar ${c.jaar} valt op de grens.`:` De jaren ${c.jaar} vallen daar ook in.`) };
+const ookTv = c => { const o=overlapTv(c); if(!o.length) return ''; const [lo,hi]=jaarSpan(c);
+  return ' '+o.map(n=>{ const x=TV(n), a=Math.max(lo,x.van), b=Math.min(hi,x.tot);   // alleen de jaren van het venster die in dat tijdvak vallen
+    return `Ook tijdvak ${n} (${x.naam}) telt goed. `+(lo===hi?`Het jaar ${c.jaar} valt op de grens.`:a===b?`Het jaar ${jTekst(a)} valt daar ook in.`:`De jaren ${jTekst(a)} – ${jTekst(b)} vallen daar ook in.`) }).join(' ') };
 const zonderOverlap = (lijst,c) => { const o=overlapTv(c); return lijst.filter(x=>!o.includes(x.nr)) };
 const tvAltC = c => tvAlt(c.tv).concat(...overlapTv(c).map(tvAlt));
 // venster midden in een zin, met het goede werkwoord: "In welk tijdvak horen de hunebedden?"
@@ -151,7 +153,8 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
     uitleg:`De vensters uit tijdvak ${k} zijn voorbeelden van de kenmerkende aspecten van de tijd van ${tvKlein(TV(k))}. Met een venster kun je een kenmerkend aspect uitleggen.`,
     // kern: een kenmerkend aspect komt maar één keer per ronde terug (ook niet andersom gevraagd)
     maak:r=>{ const c=r.pick(vs), a=KAN[c.ka], s=r.pick(['ka','ka','venster','extra','hints']);
-      const kaFout=FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3&&kaMag(a,x)),x=>x.ka,fbKa), vFout=FB(CANON.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3),x=>x.naam,x=>`${x.naam} ${hoort(x)} bij tijdvak ${x.tv}. ${kernZin(x)}`);
+      const ov=overlapTv(c);   // keuring 16: loopt het venster over in een ander tijdvak, dan geen afleiders uit dat tijdvak (anders twee goede antwoorden)
+      const kaFout=FB(KA.filter(x=>x.tv!==k&&!ov.includes(x.tv)&&Math.abs(x.tv-k)<=3&&kaMag(a,x)),x=>x.ka,fbKa), vFout=FB(CANON.filter(x=>x.tv!==k&&!overlapTv(x).includes(k)&&Math.abs(x.tv-k)<=3),x=>x.naam,x=>`${x.naam} ${hoort(x)} bij tijdvak ${x.tv}. ${kernZin(x)}`);
       if(s==='ka'&&a) return {kern:'ka '+a.nr,vraag:`Bij welk kenmerkend aspect past het canonvenster <b>${mid(c.naam)}</b>?`,goed:a.ka,...kaFout,uitleg:`${c.naam}: ${c.kern}. Dat past bij dit kenmerkend aspect van tijdvak ${k}: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)}.`};
       if(s==='venster'&&a) return {kern:'ka '+a.nr,vraag:`Welk canonvenster is een voorbeeld van dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:c.naam,...vFout,uitleg:`${c.naam} (${c.jaar}) ${c.mv?'zijn':'is'} een voorbeeld. ${kernZin(c)}`};
       if(s==='hints') return {vraag:`Over welk canonvenster gaat dit?<br><i>${c.hints[0]} ${c.hints[1]}</i>`,goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster),uitleg:`Het gaat over ${mid(c.naam)}: ${c.kern}.`};
@@ -161,7 +164,7 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
     tweeMaak:r=>{ const c=r.pick(vs), a=KAN[c.ka]; if(!a) return null;
       return {intro:`<div class="leestekst bron">${Cap(c.kern)}.</div>`,delen:[
         {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster)},
-        {vraag:'Bij welk kenmerkend aspect past het?',goed:a.ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3&&kaMag(a,x)),x=>x.ka,fbKa)}],
+        {vraag:'Bij welk kenmerkend aspect past het?',goed:a.ka,...FB(KA.filter(x=>x.tv!==k&&!overlapTv(c).includes(x.tv)&&Math.abs(x.tv-k)<=3&&kaMag(a,x)),x=>x.ka,fbKa)}],
         uitleg:`${c.naam} (${c.jaar}) ${hoort(c)} bij tijdvak ${k}. Het past bij dit kenmerkend aspect: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)}.`} },
     anders:()=>vs.map(c=>`<b>${mid(c.naam)}</b>: ${c.kern}.`).join(' ')
   });
