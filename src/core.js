@@ -247,9 +247,14 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 // Oefentijd per apparaat per dag (23-12-2026). S.dag neemt bij samenvoegen het hoogste getal van twee apparaten; hier
 // telt elk apparaat zijn eigen seconden, zodat school + thuis op dezelfde dag samen optellen (server en ouderportaal).
 // Het apparaatnummer is willekeurig en blijft op dit apparaat; het zegt niets over wie er oefent.
-function apparaatNr(){ try{ let a=localStorage.getItem('opn-apparaat'); if(!a){ a=Math.random().toString(36).slice(2,10); localStorage.setItem('opn-apparaat',a) } return a }catch(e){ return 'x' } }
+// apparaatnummer per account (privacy, 26-12): op één apparaat krijgen een schoolaccount en een thuisaccount elk een eigen
+// willekeurig nummer, zodat de server ze niet via S.tpa aan elkaar kan koppelen. Het oude gedeelde nummer ('opn-apparaat')
+// zet tijdPerApparaat om naar het nieuwe.
+function apparaatNr(){ try{ const acc=(S&&S.id)?((S.pilot||S.school?'s':S.gezin?'g':'a')+':'+S.id):'los', k='opn-apparaat:'+acc; let a=localStorage.getItem(k);
+  if(!a){ a=Math.random().toString(36).slice(2,10); localStorage.setItem(k,a) } return a }catch(e){ return 'x' } }
 function tijdPerApparaat(d,sec){
   S.tpa=S.tpa||{}; const a=apparaatNr(), t=S.tpa[a]=S.tpa[a]||{}; t[d]=(t[d]||0)+sec;
+  try{ const oud=localStorage.getItem('opn-apparaat'); if(oud&&oud!==a&&S.tpa[oud]){ for(const [x,v] of Object.entries(S.tpa[oud]||{})) t[x]=Math.max(t[x]||0,+v||0); delete S.tpa[oud] } }catch(e){}   /* oud gedeeld nummer omzetten (max: zo telt niets dubbel als de server het nog eens terugstuurt) */
   // niet langer bewaren dan 62 dagen (afspraak privacy 23-12-2026): oudere datums en lege apparaten gaan eruit
   const g=new Date(); g.setDate(g.getDate()-62); const grens=g.getFullYear()+'-'+String(g.getMonth()+1).padStart(2,'0')+'-'+String(g.getDate()).padStart(2,'0');
   for(const [x,m] of Object.entries(S.tpa)){ for(const k of Object.keys(m||{})) if(k<grens) delete m[k]; if(!m||!Object.keys(m).length) delete S.tpa[x] }
