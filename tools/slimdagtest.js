@@ -65,13 +65,27 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   await p.goto(URL+'&slimverder=1'); await p.addScriptTag({path:OPN}); await p.waitForTimeout(300); s=await st();
   ok(s.tot>Date.now()+9*60000,'een rest van het andere deel telt niet');
   ok(/const u = opnStartUrl\(\), bijna = opnSlimTot\(\) - Date\.now\(\) < 15000;/.test(require('fs').readFileSync(OPN,'utf8')) && /location\.href = bijna \? u \+ \(u\.indexOf\('\?'\) > -1 \? '&' : '\?'\) \+ \(volgend \? 'verder=1' : 'slimklaar=1'\) : u;/.test(require('fs').readFileSync(OPN,'utf8')),'Stoppen: eerst het adres met de rest, dan pas wissen; minder dan 15 s over telt als klaar');
-  { const src = require('fs').readFileSync(OPN,'utf8'); ok(/position:fixed;left:12px;bottom:calc\(12px \+ env\(safe-area-inset-bottom\)\)[^']*-webkit-touch-callout:none'/.test(src) && /b\.style\.webkitTouchCallout = 'none'; b\.setAttribute\('draggable', 'false'\)/.test(src), 'klok linksonder (niet over de naamknop) en geen voorvertoning bij lang indrukken op klok en knop');
+  { const src = require('fs').readFileSync(OPN,'utf8'); ok(/b\.style\.cssText = 'display:block;position:relative;[^']*-webkit-touch-callout:none'/.test(src) && !/b\.style\.cssText = 'position:fixed/.test(src) && /kop\.after\(b\)/.test(src) && /b\.style\.webkitTouchCallout = 'none'; b\.setAttribute\('draggable', 'false'\)/.test(src), 'klok als strook onder de kop, niet zwevend (dekt geen antwoord af), en geen voorvertoning bij lang indrukken');
     ok(/let n = 20;/.test(src) && /'Over ' \+ n \+ \(n === 1 \? ' seconde' : ' seconden'\) \+ ' ga je vanzelf verder\.'/.test(src) && /document\.hidden \|\| document\.querySelector\('\.feest'\)\) return; n--;/.test(src)
       && /const rust = \(\) => \{ n = 20; zet\(\); \}/.test(src) && /\['scroll', 'touchstart', 'pointerdown', 'keydown', 'wheel'\]/.test(src), 'tijd om: na 20 s rust vanzelf verder, niet tijdens lezen, tikken of een feestvenster (SR21)');
     ok(/\['slim', 'slims', 'slimverder', 'deel', 'volgend'\]\.forEach\(k => q\.delete\(k\)\)/.test(src) && /history\.replaceState\(/.test(src), 'Slimme Start-gegevens uit het adres: de terugknop start geen nieuw deel 1 (SR18)');
-    ok(/if \(a\) a\.style\.bottom = 'calc\(' \+ \(h \+ 22\) \+ 'px/.test(src) && /!OPN_SLIM_BEZIG\.includes\(opnSchermNu\)/.test(src), 'klokje: Alle vakken erboven (SR19), na de tijd alleen klikbaar buiten een vraag (SR20)');
+    ok(/!OPN_SLIM_BEZIG\.includes\(opnSchermNu\)/.test(src), 'klokje: na de tijd alleen klikbaar buiten een vraag (SR20)');
     ok(/if \(o\.rest < 15\) sessionStorage\.removeItem\('opn-slim-start'\)/.test(src), 'Ga verder zonder rest: meteen klaar, geen nieuwe ronde (SR2b)');
     ok(!/if \(rest > 0\) el\.querySelectorAll\('\.voet button/.test(src), 'ook na de tijd geen Naar dashboard of Nog een ronde naast de knop'); }
+  /* iPhone (390 px): het klokje staat als strook onder de kop en dekt bij geen enkele scrollstand een antwoord af (melding 25-12) */
+  { const t=await b.newContext({viewport:{width:390,height:700}}); await t.route(/127\.0\.0\.1:8765\/leeg\.html/,r=>r.fulfill({status:200,contentType:'text/html',body:'<!DOCTYPE html><html><body style="margin:0"><header style="height:60px;background:#0C1D48"></header><main>'+Array.from({length:8},(_,i)=>'<button class="optie" style="display:block;width:90%;height:120px;margin:12px auto">Antwoord '+i+'</button>').join('')+'</main></body></html>'})); await t.route(/script\.google|supabase|unsplash/,r=>r.abort());
+    const q=await t.newPage(); await q.goto(URL); await q.addScriptTag({path:OPN}); await q.waitForTimeout(300);
+    const r=await q.evaluate(async()=>{ opnSlimBalk(); const k=document.getElementById('opnSlim'); if(!k||k.hidden) return 'geen klokje'; if(k.previousElementSibling!==document.querySelector('header')) return 'niet onder de kop'; let mis='';
+      for(let y=0;y<=document.documentElement.scrollHeight;y+=80){ window.scrollTo(0,y); await new Promise(z=>requestAnimationFrame(z)); const a=k.getBoundingClientRect();
+        document.querySelectorAll('.optie').forEach((o,i)=>{ const c=o.getBoundingClientRect(); if(a.height&&c.top<a.bottom&&c.bottom>a.top&&c.left<a.right&&c.right>a.left&&a.bottom>0&&a.top<innerHeight) mis='antwoord '+i+' bij scroll '+y }) } return mis });
+    ok(r==='','klokje op de telefoon dekt geen antwoord af'+(r?': '+r:'')); await t.close(); }
+  { const t=await b.newContext({viewport:{width:390,height:700}}); await t.route(/127\.0\.0\.1:8765\/leeg\.html/,r=>r.fulfill({status:200,contentType:'text/html',body:'<!DOCTYPE html><html><body style="margin:0"><header style="position:sticky;top:0;z-index:10;height:60px;background:#0C1D48"></header><main style="height:3000px"></main></body></html>'})); await t.route(/script\.google|supabase|unsplash/,r=>r.abort());
+    const q=await t.newPage(); await q.goto(URL); await q.addScriptTag({path:OPN}); await q.waitForTimeout(300);
+    const r=await q.evaluate(async()=>{ opnSlimBalk(); document.getElementById('opnSlim').style.pointerEvents='auto'; /* anders ziet elementFromPoint de strook niet */ window.scrollTo(0,20); await new Promise(z=>requestAnimationFrame(z));
+      const e=document.elementFromPoint(195,50); const kop=!!(e&&e.closest('header'));
+      window.scrollTo(0,400); await new Promise(z=>requestAnimationFrame(z)); opnSlimInBeeld(); await new Promise(z=>requestAnimationFrame(z)); return {kop, boven: scrollY===0} });
+    ok(r.kop,'strook schuift onder de vaste kop door, niet eroverheen (keuring 25-12)');
+    ok(r.boven,'opnSlimInBeeld: klokje uit beeld gescrold, dan terug naar boven'); await t.close(); }
   ok(!errs.length,'geen scriptfouten'+(errs.length?': '+errs.slice(0,2).join(' | '):''));
   await b.close(); console.log(fouten?fouten+' fout(en)':'Slimme Start: oud tabblad begint opnieuw, middernacht loopt door, stoppen bewaart de rest'); process.exit(fouten?1:0);
 })();
