@@ -53,7 +53,18 @@ function itemExtra(it,res,skip){
   const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const x={vc:vraagCode(it)}, vt=kaal(it.vraag); if(vt) x.vt=vt.slice(0,120);
   if(!skip&&res&&!res.goed&&Array.isArray(it.opties)&&it.opties.some(o=>kaal(o.t)===kaal(res.gegeven))) x.kz=kaal(res.gegeven).slice(0,80);
+  if(it.proef&&typeof it.proef==='object'){ x.proef=it.proef; x.pi=it.pi?1:0 }   /* werkvormen meten: {vorm:'n'|'o'} en of dit de proefvorm was */
   return x;
+}
+// Werkvormen meten (besluit 25-12, keuring 16 en 19; r2 26-12): bij een leerdoel met een proef (ld.proef = vorm) komt een
+// thuiskind in groep n (met de nieuwe vorm) of o (zonder). De groep komt uit de pseudoniem-id van het kind (S.id), dus op elk
+// apparaat dezelfde en niets nieuws op het apparaat of de server. Per leerdoel en vorm onafhankelijk (murmur3-menging).
+// School, pilot en demo doen niet mee: die krijgen altijd de gewone stof. Beide groepen krijgen volwaardige lesstof.
+function proefGroep(ldId,vorm){
+  if(!S||!S.id||!S.gezin||S.pilot||S.school||S.demo||S.demoAcc||(typeof demoModus!=='undefined'&&demoModus)) return '';
+  let h=2166136261; for(const c of String(S.id)+'|'+vorm+'|'+ldId){ h^=c.charCodeAt(0); h=Math.imul(h,16777619)>>>0 }
+  h^=h>>>16; h=Math.imul(h,0x85ebca6b)>>>0; h^=h>>>13; h=Math.imul(h,0xc2b2ae35)>>>0; h^=h>>>16;
+  return (h>>>31)?'o':'n';
 }
 
 // ===== Twijfelvragen: melden, uitzetten en vervangen (zie KWALITEIT.md, punt 5) =====
