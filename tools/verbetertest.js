@@ -31,6 +31,9 @@ ok(/Maar je \$\{sb\.vraag\?'antwoord':'verbetering'\} klopt nog niet\. \$\{goedT
       /* keuring 16 batch J: {…} legt vast welke antwoorden in de zin passen; andere alts niet in de zin */
       inZin:(x=>x.fw==='De Kamer telt 100 leden.'&&sabZinGoed('De Kamer telt 150 leden.',x)&&sabZinGoed('De Kamer telt honderdvijftig leden.',x)&&!sabZinGoed('De Kamer telt 150 zetels leden.',x))(sabMetStuk({fw:'De Kamer telt [100]{150/honderdvijftig} leden.',juist:'150',alt:['150 zetels']}))&&
         (x=>!sabZinGoed('De Kamer telt 150 zetels leden.',x)&&sabZinGoed('De Kamer telt 150 leden.',x))(sabMetStuk({fw:'De Kamer telt [100] leden.',juist:'150',alt:['150 zetels']})),
+      /* melding Economie 26-12: bij een vrije verbetering telt een ander getal niet goed */
+      vrijGetal:(x=>vrijeVerbetering('een euro',x)&&vrijeVerbetering('1 euro',x)&&!vrijeVerbetering('2 euro',x)&&!vrijeVerbetering('twee euro',x)&&!vrijeVerbetering('een euro 2',x))({fw:'Het kost vijf euro.',juist:'een euro',vrij:true})&&
+        (x=>vrijeVerbetering('in 1945 kwam de bevrijding',x)&&!vrijeVerbetering('in 1944 kwam de bevrijding',x))({fw:'In 1944 kwam de bevrijding.',juist:'in 1945',vrij:true}),
       echtDubbel:(x=>sabZinGoed('Ik weet dat dat waar is.',x)&&!sabZinGoed('Ik weet dat waar is.',x))(sabMetStuk({fw:'Ik weet [wat] dat waar is.',juist:'dat'}))
     };
     const lds=(typeof LDS!=='undefined'?LDS:Object.values(LD)).map(l=>l.id||l.k).filter(id=>LD[id]&&typeof LD[id].sab==='function');
@@ -53,6 +56,7 @@ ok(/Maar je \$\{sb\.vraag\?'antwoord':'verbetering'\} klopt nog niet\. \$\{goedT
   ok(r.vast.zonder,'zonder [ ] alleen de lijst met goede antwoorden');
   if(TOON) r.toon.forEach(z=>console.log('  '+z));
   ok(r.vast.inZin,'met [stuk]{a/b} tellen alleen a en b in de zin; zonder {…} alleen het goede antwoord, andere alts alleen los');
+  ok(r.vast.vrijGetal,'vrije verbetering: een ander getal telt fout (2 euro bij een euro), een euro / 1 euro / 1945 goed');
   ok(r.vast.echtDubbel,'een echt dubbel woord in de goede zin telt goed (Ik weet dat dat waar is.)');
   ok(r.vast.dubbel,'een woord dat al in de zin staat, telt niet dubbel goed (de de meeste, 150 leden leden)');
   console.log('  verbetervragen in dit vak: '+r.n+', met het foute stuk gemarkeerd: '+r.metStuk);

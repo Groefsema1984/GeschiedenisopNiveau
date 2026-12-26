@@ -176,7 +176,14 @@ const KORT_WOORD=/^(de|het|een|je|ik|we|wij|ze|zij|hij|is|in|op|en|of|te|om|bij|
 function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w(sb.fw)), ontk=x=>/^(niet|geen|nooit)$/.test(x), neg=a=>a.filter(ontk).length;
   const inhoud=x=>!KORT_WOORD.test(x)&&!ontk(x), lijkt=(x,y)=>x===y||(y.length>=5&&bijnaGoed(x,y));
+  /* getallen (melding Economie 26-12): "een" is meestal een lidwoord en telt alleen als 1 waar het goede antwoord een getal
+     heeft; elk getal uit het goede antwoord moet erin staan, en elk getypt getal moet in het goede antwoord staan of in de zin
+     buiten het foute stuk ("2 euro" bij "een euro" is fout) */
+  const getal=x=>/^\d+$/.test(x)?+x:(x!=='een'&&typeof getalUitWoord==='function'?getalUitWoord(x):null), tal=a=>a.map(getal).filter(n=>n!=null);
+  const metEen=a=>tal(a).concat(a.filter(x=>x==='een').map(()=>1)), tg=tal(tw), tgEen=metEen(tw);
+  const zinTal=sb.stuk?tal(w(sb.fw)).filter(n=>!tal(w(sb.stuk.fout)).includes(n)):[];
   return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v), ki=k.filter(inhoud); if(!ki.length||neg(tw)>neg(k)||!k.filter(ontk).every(n=>tw.includes(n))) return false;
+    const kg=tal(k), kgEen=metEen(k); if(!kg.every(n=>tgEen.includes(n))||!tg.every(n=>kgEen.includes(n)||zinTal.includes(n))) return false;
     if(!ki.every(y=>tw.some(x=>lijkt(x,y)))) return false;
     // extra woorden: uit de foute zin mag (het kind schrijft de hele zin goed); anders hooguit 2, en alleen echte woorden uit dit vak (geen "abc")
     const extra=tw.filter(x=>inhoud(x)&&!/^\d+$/.test(x)&&!fw.has(x)&&!ki.some(y=>lijkt(x,y)));
