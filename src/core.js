@@ -249,12 +249,15 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 // Het apparaatnummer is willekeurig en blijft op dit apparaat; het zegt niets over wie er oefent.
 // apparaatnummer per account (privacy, 26-12): op één apparaat krijgen een schoolaccount en een thuisaccount elk een eigen
 // willekeurig nummer, zodat de server ze niet via S.tpa aan elkaar kan koppelen. Het oude gedeelde nummer ('opn-apparaat')
-// zet tijdPerApparaat om naar het nieuwe.
+// zet tijdPerApparaat om naar het nieuwe en haalt het daarna van het apparaat. Nieuwe nummers zijn 'p' + 8 tekens; oude nummers
+// gaan ook op de server weg (snoeiTpa, prive.tpa_snoeien), zodat het oude gedeelde nummer nergens blijft staan (privacy 19, 26-12).
 function apparaatNr(){ try{ const acc=(S&&S.id)?((S.pilot||S.school?'s':S.gezin?'g':'a')+':'+S.id):'los', k='opn-apparaat:'+acc; let a=localStorage.getItem(k);
-  if(!a){ a=Math.random().toString(36).slice(2,10); localStorage.setItem(k,a) } return a }catch(e){ return 'x' } }
+  if(!a){ a='p'+(Math.random().toString(36)+'00000000').slice(2,10); localStorage.setItem(k,a) } return a }catch(e){ return 'x' } }
+const TPA_NR=/^(p[a-z0-9]{8}|x)$/;   /* nieuw apparaatnummer per account; 'x' als localStorage niet werkt */
 function tijdPerApparaat(d,sec){
   S.tpa=S.tpa||{}; const a=apparaatNr(), t=S.tpa[a]=S.tpa[a]||{}; t[d]=(t[d]||0)+sec;
-  try{ const oud=localStorage.getItem('opn-apparaat'); if(oud&&oud!==a&&S.tpa[oud]){ for(const [x,v] of Object.entries(S.tpa[oud]||{})) t[x]=Math.max(t[x]||0,+v||0); delete S.tpa[oud] } }catch(e){}   /* oud gedeeld nummer omzetten (max: zo telt niets dubbel als de server het nog eens terugstuurt) */
+  try{ const oud=localStorage.getItem('opn-apparaat'); if(oud){ if(oud!==a&&S.tpa[oud]) for(const [x,v] of Object.entries(S.tpa[oud]||{})) t[x]=Math.max(t[x]||0,+v||0); localStorage.removeItem('opn-apparaat') } }catch(e){}
+  for(const x of Object.keys(S.tpa)) if(!TPA_NR.test(x)) delete S.tpa[x];   /* oud gedeeld nummer omzetten (max: zo telt niets dubbel als de server het nog eens terugstuurt) */
   // niet langer bewaren dan 62 dagen (afspraak privacy 23-12-2026): oudere datums en lege apparaten gaan eruit
   const g=new Date(); g.setDate(g.getDate()-62); const grens=g.getFullYear()+'-'+String(g.getMonth()+1).padStart(2,'0')+'-'+String(g.getDate()).padStart(2,'0');
   for(const [x,m] of Object.entries(S.tpa)){ for(const k of Object.keys(m||{})) if(k<grens) delete m[k]; if(!m||!Object.keys(m).length) delete S.tpa[x] }
