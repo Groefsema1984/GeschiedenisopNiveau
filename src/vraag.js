@@ -173,17 +173,34 @@ const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // alle inhoudswoorden erin staan (volgorde vrij, tikfout mag bij woorden van 5+ letters), de ontkenningen van het voorbeeld erin
 // staan en er geen extra ontkenning bij komt ("niet vanwege de veiligheid" is fout), en er hooguit 2 onbekende woorden bij staan.
 const KORT_WOORD=/^(de|het|een|je|ik|we|wij|ze|zij|hij|is|in|op|en|of|te|om|bij|als|dat|die|dan|nu|er|al|zo|met|van|voor|naar|kan|kun|mag|wel|ook|wordt|worden|heeft|hebben|zijn|omdat|want|maar)$/u;
+/* Getallen bij een vrije verbetering (melding Economie 26-12, keuring 16 r2). Gedeeld: Burgerschap, Geschiedenis, N&T, Economie, Digitaal.
+   - cijfers: 1.000 = 1000, 2,5 = 2,50, 1e = eerste = 1; getalwoorden via getalUitWoord (tien, duizend, ...)
+   - "een" is meestal een lidwoord: getypt mag altijd; in het goede antwoord telt het als 1 als er getallen in het spel zijn
+   - vage hoeveelheden (paar, half, miljoen, ...) moeten precies kloppen
+   - elk getal uit het goede antwoord moet erin staan; elk getypt getal moet in het goede antwoord staan of in de zin buiten
+     het foute stuk (zonder [ ] in de hele zin, want een letterlijk stuk van de foute zin telt al niet) */
+const SAB_RANG={eerste:1,tweede:2,derde:3,vierde:4,vijfde:5,zesde:6,zevende:7,achtste:8,negende:9,tiende:10,elfde:11,twaalfde:12};
+const SAB_VAAG={paar:'paar',half:'half',halve:'half',anderhalf:'anderhalf',anderhalve:'anderhalf',kwart:'kwart',helft:'helft',dozijn:'dozijn',
+  tiental:'tiental',miljoen:'miljoen',miljoenen:'miljoenen',miljard:'miljard',miljarden:'miljarden',biljoen:'biljoen',honderden:'honderden',duizenden:'duizenden',enkele:'enkele'};
+function sabGetallen(t){ const s=String(t||'').toLowerCase().normalize('NFC'), tal=[], vaag=[]; let een=0;
+  const rest=s.replace(/(\d{1,3}(?:\.\d{3})+|\d+)(?:[.,](\d+))?(?:ste|de|e)?(?![\p{L}\d])/gu,(m,a,b)=>{ tal.push(+a.replace(/\./g,'')+(b?+('0.'+b):0)); return ' ' });
+  for(const x of rest.split(/[^\p{L}]+/u).filter(Boolean)){ if(x==='een'||x==='één') een++; else if(SAB_VAAG[x]) vaag.push(SAB_VAAG[x]); else if(SAB_RANG[x]) tal.push(SAB_RANG[x]);
+    else if(x.length>1&&typeof getalUitWoord==='function'){ const v=getalUitWoord(x); if(v!=null) tal.push(v) } }
+  return {tal,vaag,een} }
+function sabGetallenKloppen(getypt,goed,sb){ const T=sabGetallen(getypt), G=sabGetallen(goed), F=sabGetallen(sb&&sb.fw), S=sabGetallen(sb&&sb.stuk?sb.stuk.fout:'');
+  const zelfde=(a,b)=>Math.abs(a-b)<1e-9, heeft=(L,x)=>L.some(y=>zelfde(x,y)), min=(L,M,eq)=>L.filter(x=>!M.some(y=>eq(x,y)));
+  const metGetal=G.tal.length||F.tal.length||G.vaag.length||F.vaag.length;
+  const nodig=G.tal.concat(metGetal?Array(G.een).fill(1):[]), heb=T.tal.concat(Array(T.een).fill(1));
+  const zinTal=sb&&sb.stuk?min(F.tal,S.tal,zelfde):F.tal, zinVaag=sb&&sb.stuk?min(F.vaag,S.vaag,(a,b)=>a===b):F.vaag;
+  if(!nodig.every(x=>heeft(heb,x))) return false;
+  if(!T.tal.every(x=>heeft(G.tal.concat(metGetal?Array(G.een).fill(1):[]),x)||heeft(zinTal,x))) return false;
+  if(!G.vaag.every(x=>T.vaag.includes(x))||!T.vaag.every(x=>G.vaag.includes(x)||zinVaag.includes(x))) return false;
+  return true }
 function vrijeVerbetering(getypt,sb){ const w=s=>soepelTekst(normTekst(s,{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   const tw=w(getypt); if(!tw.length) return false; const fw=new Set(w(sb.fw)), ontk=x=>/^(niet|geen|nooit)$/.test(x), neg=a=>a.filter(ontk).length;
   const inhoud=x=>!KORT_WOORD.test(x)&&!ontk(x), lijkt=(x,y)=>x===y||(y.length>=5&&bijnaGoed(x,y));
-  /* getallen (melding Economie 26-12): "een" is meestal een lidwoord en telt alleen als 1 waar het goede antwoord een getal
-     heeft; elk getal uit het goede antwoord moet erin staan, en elk getypt getal moet in het goede antwoord staan of in de zin
-     buiten het foute stuk ("2 euro" bij "een euro" is fout) */
-  const getal=x=>/^\d+$/.test(x)?+x:(x!=='een'&&typeof getalUitWoord==='function'?getalUitWoord(x):null), tal=a=>a.map(getal).filter(n=>n!=null);
-  const metEen=a=>tal(a).concat(a.filter(x=>x==='een').map(()=>1)), tg=tal(tw), tgEen=metEen(tw);
-  const zinTal=sb.stuk?tal(w(sb.fw)).filter(n=>!tal(w(sb.stuk.fout)).includes(n)):[];
   return [sb.juist].concat(sb.alt||[]).some(v=>{ const k=w(v), ki=k.filter(inhoud); if(!ki.length||neg(tw)>neg(k)||!k.filter(ontk).every(n=>tw.includes(n))) return false;
-    const kg=tal(k), kgEen=metEen(k); if(!kg.every(n=>tgEen.includes(n))||!tg.every(n=>kgEen.includes(n)||zinTal.includes(n))) return false;
+    if(!sabGetallenKloppen(getypt,v,sb)) return false;
     if(!ki.every(y=>tw.some(x=>lijkt(x,y)))) return false;
     // extra woorden: uit de foute zin mag (het kind schrijft de hele zin goed); anders hooguit 2, en alleen echte woorden uit dit vak (geen "abc")
     const extra=tw.filter(x=>inhoud(x)&&!/^\d+$/.test(x)&&!fw.has(x)&&!ki.some(y=>lijkt(x,y)));
