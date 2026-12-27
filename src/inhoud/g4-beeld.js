@@ -15,7 +15,7 @@ const typNaam = b => b.soort==='persoon'&&!!b.naam&&CANON.some(c=>c.naam.toLower
 const beeldAlt = b => { const c=b.naam&&CANON.find(x=>x.soort==='persoon'&&(x.naam.toLowerCase()===b.naam.toLowerCase()||(x.alt||[]).includes(b.naam.toLowerCase())));
   return (b.alt||[]).concat(c?[c.naam].concat(c.alt||[]):[]) };
 // keuring 27-12: plaatjes waarin het antwoord als tekst staat (titelpagina "ENCYCLOPEDIE", "Karolus magnus", Engelse kop bij het slavenschip)
-// krijgen geen vraag "wie of wat zie je?", wel de tijdvakvraag en de bronvraag
+// krijgen geen vraag "wie of wat zie je?", wel de tijdvakvraag (als die eenduidig is, anders geenTv: dan doen ze hier niet mee) en de bronvraag
 const TEKST_IN_BEELD = ['encyclopedie','karel-de-grote','slavenschip'];
 const tekstInBeeld = b => TEKST_IN_BEELD.includes(b.id);
 const beeldFig = b => `<img class="beeldvraag" src="beeld/${b.id}.jpg" width="${b.w}" height="${b.h}" alt="Afbeelding bij de vraag" loading="lazy" decoding="async">`;
@@ -59,7 +59,7 @@ const wnr = b => b.stam||String(b.wanneer).split(',')[0];
 // keuring 27-12: in de kijkvraag staat alleen wanneer het plaatje gemaakt is, niet wie of wat erop staat en niet de levensjaren.
 // Het kind moet dus zelf op het plaatje zien wie of wat het is en uit welke tijd dat komt. Zonder echt jaartal of eeuw ('in de prehistorie',
 // '200 jaar na de dood van Alexander') of als het verschil maar een paar jaar is (Columbus, Maria van Bourgondië) doet een plaatje hier niet mee.
-const BB_ALLEEN_MET_NAAM = ['columbus','maria-van-bourgondie'];
+const BB_ALLEEN_MET_NAAM = ['columbus','maria-van-bourgondie','kruistocht'];   // kruistocht: ridders bestonden in 1474 ook nog
 const bbDatum = b => String(b.stam||b.wanneer).split(/,| \(/)[0].trim();
 const bbKijk = b => !BB_ALLEEN_MET_NAAM.includes(b.id) && /\d|eeuw/.test(bbDatum(b)) && !/ na | dood /.test(bbDatum(b));
 const BB_TIJD='In de tijd zelf: een primaire bron', BB_LATER='Later: een secundaire bron', BB_NOOIT='Dat kun je aan een plaatje nooit weten';
@@ -71,7 +71,7 @@ for(let n=5;n<=12;n++){
       if(b.redeneer&&r.f()<.6){ const q=lijstMC(b.redeneer); return {fig:beeldFig(b),vraag:`<b>${Cap(b.wat)}</b>. ${q.vraag}`,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:`${b.uitleg} Gemaakt: ${b.wanneer}. ${beeldBron(b)}`,kern:'beeldbron '+b.id} }
       // later gemaakte plaatjes zijn er weinig: kies er zo'n derde van de keren een, anders is 'in de tijd zelf' bijna altijd goed
       const kijk=pool.filter(bbKijk), lat=kijk.filter(x=>x.gemaakt==='later');
-      if(!bbKijk(b)||(lat.length&&r.f()<.35)) b=r.pick(lat.length&&r.f()<.5?lat:kijk);
+      if(!bbKijk(b)||(lat.length&&r.f()<.2)) b=r.pick(lat.length&&r.f()<.5?lat:kijk);   // nog weinig later gemaakte plaatjes: niet te vaak dezelfde
       const tijd=b.gemaakt==='tijd';
       return {fig:beeldFig(b),vraag:`Dit plaatje is gemaakt ${bbDatum(b)}. Kijk wie of wat je ziet. Is het plaatje gemaakt in de tijd zelf, of later?`,goed:tijd?BB_TIJD:BB_LATER,fout:[tijd?BB_LATER:BB_TIJD,BB_NOOIT],
         fbs:{[BB_LATER]:'Het plaatje is gemaakt toen het gebeurde of toen de persoon leefde. Dan is het een primaire bron.',[BB_TIJD]:'De maker was er zelf niet bij: het plaatje is pas later gemaakt. Dan is het een secundaire bron.',[BB_NOOIT]:'Dat kun je vaak wel weten. Kijk wanneer het plaatje gemaakt is en wanneer het gebeurde.'},
@@ -79,7 +79,7 @@ for(let n=5;n<=12;n++){
     // aantikken: welke plaatjes zijn later gemaakt? (minstens één van elke soort)
     tikMaak:r=>{ const l=r.shuffle(pool), g=l.filter(b=>b.gemaakt==='later'), t=l.filter(b=>b.gemaakt==='tijd'); if(!g.length||t.length<3) return null;
       const ng=Math.min(g.length,r.int(1,2)), z=r.shuffle(g.slice(0,ng).concat(t.slice(0,4-ng)));
-      return {vraag:'Tik de plaatjes aan die <b>later</b> gemaakt zijn, door iemand die er niet bij was.',woorden:z.map(b=>`${Cap(b.wat)}, gemaakt ${wnr(b)}`),goed:z.map((b,i)=>b.gemaakt==='later'?i:-1).filter(i=>i>=0),zinnen:true,
+      return {vraag:'Tik de bronnen aan die <b>later</b> gemaakt zijn, door iemand die er niet bij was.',woorden:z.map(b=>`${Cap(b.wat)}, gemaakt ${wnr(b)}`),goed:z.map((b,i)=>b.gemaakt==='later'?i:-1).filter(i=>i>=0),zinnen:true,
         uitleg:'Later gemaakt: '+z.filter(b=>b.gemaakt==='later').map(b=>b.wat).join(', ')+'. De makers waren er zelf niet bij: het zijn secundaire bronnen.'} },
     fig:v=>v.fig });
 }
