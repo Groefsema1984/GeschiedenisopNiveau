@@ -18,7 +18,7 @@ const POORT = process.env.POORT || 8797;
       const alle = [];
       if (typeof TH !== 'undefined') for (const t of Object.values(TH)) for (const x of (t.sab || [])) alle.push(sabMetStuk(x));
       for (const k of Object.keys(LD)) { if (!LD[k].sab) continue; for (let n = 1; n < 12; n++) { try { const it = maakItem(k, { vorm: 'sab', trede: 3, seed: n * 7919 }); if (it && it.sab) alle.push(it.sab) } catch (e) {} } }
-      const vind = t => alle.find(x => x.stuk && x.fw.includes(t));
+      const vind = t => alle.find(x => x.stuk && x.fw.includes(t)) || alle.find(x => String(x.fw || '').includes(t));
       const goedV = (g, sb) => !!(tekstGelijk(g, [sb.juist].concat(sb.alt || []), { hoofd: false }) || sabZinGoed(g, sb) || sabRuim(g, sb));   // zoals het nakijken in vraag.js
       const uit = [], mis = []; const c = (t, g, moet) => { const sb = vind(t); if (sb) uit.push([g, goedV(g, sb), moet]); else mis.push(t) };
       // voorbeelden uit de praktijk (27-12)
@@ -50,6 +50,37 @@ const POORT = process.env.POORT || 8797;
       c('Voetbal is de leukste sport', '"Voetbal is de leukste sport" is een niet feit', false);
       c('Voetbal is de leukste sport', 'geen feit', true);
       c('Het idee met de', 'Het idee met de niet minste stemmen won', false);
+      // keuring 16 r3 B6/B7: de gewone ontkenning, ook als hele zin
+      c('De gemeenteraad wordt gekozen door de koning', 'De gemeenteraad wordt niet gekozen door de koning', true);
+      c('De provincie wordt geleid', 'De provincie wordt niet geleid door de burgemeester.', true);
+      c('voert de wetten uit', 'De Tweede Kamer voert de wetten niet uit', true);
+      c('De koning legt zelf verantwoording', 'De koning legt zelf geen verantwoording af aan het parlement', true);
+      c('Het Europees Parlement wordt benoemd', 'Het Europees Parlement wordt niet benoemd door de regeringen', true);
+      c('mag een demonstratie verbieden', 'De burgemeester mag een demonstratie niet verbieden omdat hij het niet eens is met de mening', true);
+      c('praten we er doorheen', 'Als iemand praat, praten we er niet doorheen', true);
+      c('Internationaal Strafhof', 'Klachten over het EVRM gaan niet naar het Internationaal Strafhof', true);
+      c('ombudsman doet uitspraak', 'De Nationale ombudsman doet geen uitspraak in strafzaken', true);
+      c('naar de gevangenis gaat', 'De politie bepaalt niet of iemand naar de gevangenis gaat', true);
+      c('welke straf de verdachte', 'De politie bepaalt niet welke straf de verdachte krijgt', true);
+      c('tellen sommige kinderen meer mee', 'Daarom tellen sommige kinderen niet meer mee dan anderen', true);
+      c('Een norm is iets', 'Een norm is niet iets wat je belangrijk vindt', true);
+      c('Val de persoon', 'Val de persoon niet aan als je het niet eens bent', true);
+      c('Batterijen gooi je', 'Batterijen gooi je niet bij het gewone afval', true);
+      c('winst van de koning', 'De verzorgingsstaat wordt niet betaald uit de winst van de koning', true);
+      c('Voetbal is de leukste sport', '"Voetbal is de leukste sport" is geen feit', true);
+      c('De burgemeester wordt door de inwoners gekozen', 'De burgemeester wordt niet gekozen door de inwoners', true);
+      c('regeert altijd in haar eentje', 'De partij met de meeste stemmen regeert niet altijd in haar eentje', true);
+      c('De rechters krijgen hun opdrachten', 'De rechters krijgen geen opdrachten van de minister', true);
+      c('Je identiteit blijft', 'Je identiteit blijft niet je hele leven precies hetzelfde', true);
+      c('Joden vieren', 'Joden vieren Divali niet', true);
+      c('Het algoritme laat iedereen', 'Het algoritme laat niet iedereen precies dezelfde berichten zien', true);
+      // B8: niet sterker dan de uitleg
+      c('Bij een dilemma is er', 'Bij een dilemma is er geen antwoord dat goed is', false);
+      c('Bij een dilemma is er', 'Bij een dilemma is er niet één antwoord dat goed is', false);
+      c('Bij een dilemma is er', 'Bij een dilemma is er niet altijd één antwoord dat goed is', true);
+      c('Een deepfake herken je', 'Een deepfake herken je bijna nooit', false);
+      // B4: een zin uit de uitleg loopt niet over een dubbele punt heen
+      c('Het idee met de', 'meeste stemmen de meerderheid beslist', false);
       // B4: geen vrije extra woorden achter het goede stuk
       c('Kinderrechten gelden alleen', 'voor alle kinderen in Nederland', false);
       c('Kinderrechten gelden alleen', 'voor alle kinderen behalve in Afrika', false);
