@@ -1,4 +1,4 @@
-// Spelfout bij een begrip en het hersteld-balkje (Sander 27-12, voorstel + keuring 16).
+// Spelfout bij een begrip en het hersteld-balkje (27-12, voorstel + keuring 16).
 // 1. Een begrip met één tikfout telt goed, het kind tikt het woord over (vakjes t/m niveau 4, anders het hele woord; bij een herhaling
 //    nooit vakjes) en kan pas daarna verder; de vraag gaat als 'met hulp goed' de foutenbank in (komt later terug).
 // 2. Een fout gevolgd door een goede spiegelvraag kleurt het streepje in het balkje 'hersteld' (gestreept); een foute spiegelvraag niet.

@@ -273,33 +273,28 @@ function sabZinGoed(getypt,sb){
     return false }) }
 // Eigen vraag (bijv. Geschiedenis: "Bij welk tijdvak hoort die zin wel?"): geen verbetering van de zin zelf. Burgerschap vraagt
 // "Hoe moet het wel?": dat is wel een verbetering (keuring 16 B1, 27-12).
-const sabEigen = sb => !!(sb&&sb.vraag&&!/^hoe moet het wel\b/i.test(String(sb.vraag).trim()));
+const sabEigen = sb => !!(sb&&sb.vraag&&!/^hoe moet\b[^?]*\bwel\?/i.test(String(sb.vraag).trim()));   // ook 'Hoe moet "snuffeld" wel?' (Taal, Engels)
 const SAB_ONTKEN=new Set(['niet','geen','nooit','nergens','niemand','alleen','maar','behalve','zonder','uitgezonderd','soms','weinig']);
 const SAB_NIET_NA=new Set(['altijd','alleen','alle','allemaal','iedereen','overal','elke','ieder','nooit']);
-/* Ruimer nakijken van een verbetering (Sander 27-12; keuring 16 B3/B4). Alleen in de feitenvakken, alleen als het foute stuk [ ] bekend is,
+/* Ruimer nakijken van een verbetering (keuring 16, 27-12). Alleen in de feitenvakken, alleen als het foute stuk [ ] bekend is,
    niet bij een eigen vraag en niet als de foute zin een getal heeft (ook als woord: "vijf procent").
-   1. Ontkenning: precies de foute zin met 'niet' direct vóór het foute stuk ("wordt niet door de inwoners gekozen", "gelden niet alleen",
-      "bestaat niet altijd"), of 'een' vooraan in het foute stuk vervangen door 'geen'. Nergens anders, en nooit 'niet' direct na altijd/alleen/alle.
-   2. Langere zin: het goede stuk met ervoor (een deel van) het begin van de zin en erachter (een deel van) wat in de zin op het foute stuk volgt.
-      Of: precies een stuk uit de goede zin in de uitleg ("voor alle kinderen in de wereld"). Geen vrije extra woorden. */
+   Een ontkenning telt NIET via een regel (keuring 16 r2: een plaatsregel gaf vaak geen goed Nederlands): goede ontkenningen staan per
+   vraag met de hand in {…} achter het foute stuk ("niet door de inwoners gekozen").
+   Wel: het goede stuk met ervoor (een deel van) het begin van de zin en erachter (een deel van) wat in de zin op het foute stuk volgt,
+   of een zin die precies eindigt zoals een zin uit de uitleg ("voor alle kinderen in de wereld"). Geen vrije extra woorden. */
 function sabRuim(getypt,sb){
   if(!sb||sabEigen(sb)||!sb.stuk) return false;
   const F=sabWoorden(sb.fw), T=sabWoorden(getypt); if(!T.length||!F.length||F.some(sabIsGetalWoord)) return false;
-  const s=sabWoorden(sb.stuk.voor).length, fw=sabWoorden(sb.stuk.fout), k=fw.length, pre=F.slice(0,s), post=F.slice(s+k);
-  if(!F.some(w=>/^(niet|geen|nooit|nergens|niemand)$/.test(w))&&k){
-    // 1a: 'niet' direct voor het foute stuk, de rest precies de foute zin (ook alleen vanaf het foute stuk mag: "niet door de inwoners gekozen")
-    const metNiet=pre.concat(['niet'],F.slice(s)), naNiet=s>0&&SAB_NIET_NA.has(pre[s-1]);
-    if(!naNiet){ for(let b=0;b<=s;b++){ const v=metNiet.slice(b); if(T.length===v.length&&T.every((w,i)=>w===v[i])) return true } }
-    // 1b: 'een' vooraan in het foute stuk wordt 'geen'
-    if(fw[0]==='een'){ const g=pre.concat(['geen'],F.slice(s+1)); for(let b=0;b<=s;b++){ const v=g.slice(b); if(T.length===v.length&&T.every((w,i)=>w===v[i])) return true } }
-  }
-  const A=(sb.stuk.inZin||[sb.juist]).map(sabWoorden).filter(a=>a.length), U=sabWoorden(sb.uitleg);
-  const inUitleg=x=>{ for(let i=0;i+x.length<=U.length;i++) if(x.every((w,n)=>U[i+n]===w)) return true; return false };
+  const s=sabWoorden(sb.stuk.voor).length, k=sabWoorden(sb.stuk.fout).length, pre=F.slice(0,s), post=F.slice(s+k);
+  const A=(sb.stuk.inZin||[sb.juist]).map(sabWoorden).filter(a=>a.length);
+  // zinnen uit de uitleg, elk apart (een stuk mag niet over een zinsgrens lopen)
+  const Z=String(sb.uitleg||'').replace(/<[^>]+>/g,' ').split(/[.!?]+(?:\s|$)/).map(sabWoorden).filter(z=>z.length);
+  const eindVanZin=x=>Z.some(z=>z.length>=x.length&&x.every((w,n)=>z[z.length-x.length+n]===w));
   return A.some(a=>{ for(let i=0;i+a.length<=T.length;i++){ if(!a.every((x,n)=>T[i+n]===x)) continue;
     const voor=T.slice(0,i), na=T.slice(i+a.length);
     if(voor.length&&voor.join(' ')!==pre.slice(pre.length-voor.length).join(' ')) continue;   // ervoor: (een deel van) het begin van de zin
     if(!na.length) continue;                                                                   // zonder extra woorden is het sabZinGoed
-    if(T.length<=12&&inUitleg(T)) return true;                                                 // precies een stuk van de goede zin in de uitleg
+    if(T.length<=12&&eindVanZin(T)) return true;                                               // het einde van een zin uit de uitleg
     if(na.length<=post.length&&na.every((w,n)=>w===post[n])) return true }                    // erachter: wat in de zin op het foute stuk volgt
     return false }) }
 function maakItem(ldId,opt={}){

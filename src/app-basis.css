@@ -232,7 +232,7 @@ select.goed,input.goed{border-color:var(--goed);border-width:2px} select.fout,in
 .voortgang-uitleg span{display:inline-flex;align-items:center;gap:5px}
 .voortgang-uitleg i{display:inline-block;width:18px;height:6px;border-radius:9px}
 .voortgang-uitleg i.g{background:var(--goed)} .voortgang-uitleg i.f{background:var(--fout)}
-/* invulvak zo breed als het kader: lange antwoorden blijven zichtbaar (Sander 27-12) */
+/* invulvak zo breed als het kader: lange antwoorden blijven zichtbaar (27-12) */
 .reken.taalin input,body[data-fase] .reken.taalin #antw{width:100%;max-width:100%}
 .label{display:block;font-weight:700;margin:14px 0 6px}
 .code{font:700 24px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--knop)}
