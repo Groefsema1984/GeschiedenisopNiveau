@@ -10,4 +10,14 @@ t('<p>Welke toren is het laagst?</p>',[{t:'Toren C'},{t:'Toren A'},{t:'Toren B'}
 t('<p>Welk woord?</p>',[{t:'Appel'},{t:'Banaan'}],'ABCDEF','woorden met hoofdletter zijn geen losse letter');
 t('<p>Kies</p>',[{t:'Een auto'},{t:'Twee B'}],'123456','woord + losse letter telt als letter');
 t('<table><tr><td>Amsterdam</td></tr></table>',[{t:'x'}],'ABCDEF','tabel zonder losse letter: letters');
+t('<p>Welk standpunt past bij de VVD?</p><p>Standpunt A: lagere belasting.</p>',[{t:'Standpunt A'},{t:'Standpunt B'}],'123456','Standpunt A/B: cijfers');
+t('<p>Lees Tekst A en Tekst B.</p>',[{t:'In tekst A staat een mening.'},{t:'Allebei'}],'123456','Tekst A in de vraag: cijfers');
+t('<p>Welke klopt?</p>',[{t:'B, want die is groter'},{t:'C, want die is kleiner'}],'123456','keuze begint met losse letter (B, want): cijfers');
+t('<p>Welke klopt?</p>',[{t:'Alleen A klopt'},{t:'Allebei kloppen'}],'123456','Alleen A klopt: cijfers');
+t('<p>Land C heeft de hoogste belasting.</p>',[{t:'Ja'},{t:'Nee'}],'123456','Land C in de vraag: cijfers');
+t('<p>A: Ik vind het leuk. B: Ik niet.</p>',[{t:'Ja'},{t:'Nee'}],'123456','A: in de vraag: cijfers');
+t('<p>Who is speaking?</p>',[{t:'Speaker A'},{t:'Speaker B'}],'123456','Speaker A (Engels): cijfers');
+t('<p>Choose the right sentence.</p>',[{t:'A dog is barking.'},{t:'The dog are barking.'}],'ABCDEF','Engels lidwoord A: letters');
+t('<p>Welke vitamine zit in sinaasappels?</p>',[{t:'Vitamine C'},{t:'Vitamine D'}],'ABCDEF','vitamine C is geen keuzeletter');
+t('<p>Wat is een a?</p>',[{t:'Een klinker'},{t:'Een medeklinker'}],'ABCDEF','gewoon woord met a: letters');
 if(fout){ console.log(fout+' fout(en)'); process.exit(1) } console.log('Keuzeletters botsen niet met letters in plaatje, tabel of keuzes');
