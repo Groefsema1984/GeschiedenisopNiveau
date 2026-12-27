@@ -347,10 +347,16 @@ function hintMogelijk(it){ if(it.vorm==='sab') return !!(SES&&SES.soort==='oefen
 // Bijna goed: het goede woord in een andere vorm (fouten-regel met tag 'woordvorm', bijv. Engels winning/win). Nog één poging,
 // zonder 'bekende denkfout' en niet als zekere fout (melding Engels 27-12).
 function bijnaVorm(it,res){ return !!(res&&res.mis==='woordvorm'&&res.fb&&SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.bron!=='spiegel') }
+// verbetering die alleen 'niet' of 'geen' toevoegt aan het foute stuk ('CO2 maakt de aarde niet kouder'): klopt, maar is niet precies (keuring 16 r4)
+function sabAlleenNiet(sb,res){   // keuring 16 r5: alleen als er precies één 'niet' of 'geen' direct vóór of na het foute stuk staat en de rest gelijk is aan de foute zin
+  if(!sb||!sb.stuk||sb.stuk.fout==null||typeof sabWoorden!=='function') return false;
+  const T=sabWoorden(res&&res.gegeven).map(w=>w.toLowerCase()), F=sabWoorden(sb.fw).map(w=>w.toLowerCase()), s=sabWoorden(sb.stuk.voor).length, k=sabWoorden(sb.stuk.fout).length;
+  if(!k||T.length!==F.length+1) return false;
+  return [s,s+k].some(q=>(T[q]==='niet'||T[q]==='geen')&&T.slice(0,q).join(' ')===F.slice(0,q).join(' ')&&T.slice(q+1).join(' ')===F.slice(q).join(' ')) }
 function hintTekst(it,res){
   if(it.vorm==='sab'){ const sb=it.sab;   // keuring 16 K3/K4: in Taal en Engels gaat het om de vorm van het woord; groep 3-4 kort
     if((it.niv||9)<=2) return `<p>Goed gezien. Lees de zin nog eens.</p>`;
-    return `<p>Goed gezien: zin ${sb.fout+1} is fout. Maar je ${sabEigen(sb)?'antwoord':'verbetering'} klopt nog niet. ${typeof sabRuim==='function'||sabEigen(sb)?'Lees de zin nog eens: wat is er niet waar?':/^herschrijf\b/i.test(String(sb.vraag||''))?'Lees de zin nog eens: wat kan er beter?':'Kijk nog eens goed naar de spelling of de vorm van het woord.'}</p>` }
+    return `<p>Goed gezien: zin ${sb.fout+1} is fout. Maar je ${sabEigen(sb)?'antwoord':'verbetering'} klopt nog niet. ${typeof sabRuim==='function'||sabEigen(sb)?(sabAlleenNiet(sb,res)?'Je zin klopt, maar maak hem precies: wat is er wél zo?':'Lees de zin nog eens: wat is er niet waar?'):/^herschrijf\b/i.test(String(sb.vraag||''))?'Lees de zin nog eens: wat kan er beter?':'Kijk nog eens goed naar de spelling of de vorm van het woord.'}</p>` }
   const ld=LD[it.ld];
   if(res.fb&&res.mis&&res.mis!=='eenheid'&&res.mis!=='woordvorm') return `<p><b>Je antwoord past bij een bekende denkfout.</b> ${res.fb}</p>`;
   if(res.fb) return `<p>${res.fb}</p>`;
