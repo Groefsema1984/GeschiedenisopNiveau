@@ -17,7 +17,7 @@ const klaarVoorToets = (n=S.niv) => !!n && toetsDomeinen(n).every(d=>domB(n,d.id
 const nogOnderdelen = (n=S.niv) => toetsDomeinen(n).filter(d=>domB(n,d.id)<DREMPEL).length;
 // keuring 16: zet de leerkracht de toets op slot, dan zegt het dashboard dat ook (zoals toetsOpen)
 const toetsOpSlot = () => !!(S.klasinst&&S.klasinst.toetsVrij===false);
-const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n); if(!k&&toetsOpSlot()) return 'Klaar. Je juf of meester zet de toets open.'; return k===1?'Klaar voor de toets. Nog 1 onderdeel.':k?`Klaar voor de toets. Nog ${k} onderdelen.`:'Klaar voor de toets.' };
+const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n); if(toetsOpSlot()) return !k?'Klaar. Je juf of meester zet de toets open.':`Klaar. Nog ${k===1?'1 onderdeel':k+' onderdelen'}, dan zet je juf of meester de toets open.`; return k===1?'Klaar voor de toets. Nog 1 onderdeel.':k?`Klaar voor de toets. Nog ${k} onderdelen.`:'Klaar voor de toets.' };
 // Groei deze week: de stand bij het eerste bezoek van de week onthouden. Alleen vooruitgang wordt getoond, nooit een min.
 function groeiWeek(){
   const w=weekId(), p=opWeg();
