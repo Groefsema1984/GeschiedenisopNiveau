@@ -122,6 +122,8 @@ const leerling={id:'T1',code:'X',naam:'Test',klas:'groep 7',niv:6,max:6,ver:2,ld
     await p.goto(URL); await p.waitForTimeout(600);
     await p.evaluate(()=>{ docentDemo(); DOC.klas=DOC.data.klassen.find(k=>/groep 6/.test(k))||DOC.data.klassen[0]; go('regioDocent') }); await p.waitForTimeout(150);
     await p.selectOption('#rgProv','Noord-Holland'); await p.waitForTimeout(80); await p.selectOption('#rgCanon','noord-holland/alkmaar'); await p.click('button:has-text("Kiezen")'); await p.waitForTimeout(150);
+    // de regio-inhoud laadt los (PR 174): wacht tot de knoppen er zijn in plaats van een vaste tijd (in CI soms te kort)
+    await p.waitForFunction(()=>document.querySelectorAll('button').length&&[...document.querySelectorAll('button')].filter(x=>/Lesbrief en uitje/.test(x.textContent)).length>=40,null,{timeout:8000}).catch(()=>{});
     ok(await p.locator('button:has-text("Lesbrief en uitje")').count()===40,'docent: per venster een werkblad en een lesbrief');
     await foto(p,'docent-regio');
     await p.locator('button:has-text("Lesbrief en uitje")').first().click(); await p.waitForTimeout(150);
