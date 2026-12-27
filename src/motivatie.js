@@ -15,7 +15,9 @@ const toetsDomeinen = n => typeof domsVan==='function'?domsVan(n):DOMEINEN;   //
 const klaarVoorToets = (n=S.niv) => !!n && toetsDomeinen(n).every(d=>domB(n,d.id)>=DREMPEL);
 // "Klaar voor de toets. Nog 4 onderdelen." (Sander 27-12): hoeveel domeinen staan nog onder de drempel
 const nogOnderdelen = (n=S.niv) => toetsDomeinen(n).filter(d=>domB(n,d.id)<DREMPEL).length;
-const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n); return k===1?'Klaar voor de toets. Nog 1 onderdeel.':k?`Klaar voor de toets. Nog ${k} onderdelen.`:'Klaar voor de toets.' };
+// keuring 16: zet de leerkracht de toets op slot, dan zegt het dashboard dat ook (zoals toetsOpen)
+const toetsOpSlot = () => !!(S.klasinst&&S.klasinst.toetsVrij===false);
+const klaarTekst = (n=S.niv) => { const k=nogOnderdelen(n); if(!k&&toetsOpSlot()) return 'Klaar. Je juf of meester zet de toets open.'; return k===1?'Klaar voor de toets. Nog 1 onderdeel.':k?`Klaar voor de toets. Nog ${k} onderdelen.`:'Klaar voor de toets.' };
 // Groei deze week: de stand bij het eerste bezoek van de week onthouden. Alleen vooruitgang wordt getoond, nooit een min.
 function groeiWeek(){
   const w=weekId(), p=opWeg();
@@ -24,6 +26,7 @@ function groeiWeek(){
 }
 function groeiTekst(n,p,g){
   if(S.diplomas&&S.diplomas[n]&&n>=12) return 'Je hebt het hoogste niveau gehaald. Knap gedaan!';
+  if(klaarVoorToets(n)&&toetsOpSlot()) return `<b>Je bent klaar voor de toets van ${nivTekst(n)}.</b> Je juf of meester zet de toets open.`;
   if(klaarVoorToets(n)) return `<b>Klaar voor de toets van ${nivTekst(n)}.</b> Haal je hem, dan ga je naar ${nivTekst(n+1)}.`;
   if(g>0) return `Deze week ben je <b>${g}% verder</b> gekomen.`;
   return 'Elke ronde brengt je een stukje verder.';

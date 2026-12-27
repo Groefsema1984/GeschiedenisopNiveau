@@ -26,12 +26,16 @@ let fout = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if 
     ds.forEach(d => window.__b[d.id] = 90); go('home');
     u.tekst0 = klaarTekst(n); u.knop = !!document.querySelector('.groeitoets button[onclick*="toetsIntro"]'); u.klaar = klaarVoorToets(n); u.open = toetsOpen(n);
     ds.forEach((d, i) => window.__b[d.id] = i === ds.length - 1 ? 70 : 90); u.tekstEen = klaarTekst(n);
+    // keuring 16: toets op slot bij de leerkracht
+    ds.forEach(d => window.__b[d.id] = 90); const ki = S.klasinst; S.klasinst = Object.assign({}, ki || {}, { toetsVrij: false }); go('home');
+    u.slotTekst = klaarTekst(n); u.slotGroei = (document.querySelector('.groeikaart') || {}).textContent || ''; u.slotKnop = !!document.querySelector('button[onclick*="toetsIntro"]'); S.klasinst = ki;
     domB = oud; return u });
   ok(r.nog1 === r.aantal - 1 && r.tekst1 === `Klaar voor de toets. Nog ${r.aantal - 1} onderdelen.`, 'domein op 80%: ' + r.tekst1);
   ok(r.label.length === 1 && r.label[0] === r.tekst1, 'label op de domeinkaart: ' + r.label.join(' | '));
   ok(r.tekstEen === 'Klaar voor de toets. Nog 1 onderdeel.', 'enkelvoud: ' + r.tekstEen);
   ok(r.tekst0 === 'Klaar voor de toets.', 'alles op 80%: ' + r.tekst0);
   ok(r.inGroei && !r.losseKaart, 'niveautoets staat in Jouw groei, niet meer als losse kaart onderaan');
+  ok(r.slotTekst === 'Klaar. Je juf of meester zet de toets open.' && !r.slotKnop && /juf of meester zet de toets open/.test(r.slotGroei) && !/Klaar voor de toets van/.test(r.slotGroei) && !/gaat open als/.test(r.slotGroei), 'toets op slot: geen "Klaar voor de toets", wel "je juf of meester zet de toets open"');
   ok(r.groeiEerst, 'Jouw groei is de eerste kaart rechts');
   ok(r.knop && r.klaar === r.open, 'alles op 80%: knop "Start" in Jouw groei, groene balk en knop volgen dezelfde domeinen');
   if (process.env.FOTO) { await p.evaluate(() => { const oud = domB; domB = (n, id) => toetsDomeinen(n)[0].id === id ? 85 : 40; go('home'); }); await p.screenshot({ path: process.env.FOTO, fullPage: false }) }
