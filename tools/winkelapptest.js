@@ -31,7 +31,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>inStoreApp()&&alsApp()&&!gezinEerstBeginscherm()),'telt als winkel-app: geen betaalscherm, geen beginscherm-uitleg');
   { await p.evaluate(()=>{S.niv=S.niv||5;bewaar()}); await p.goto(URL+'?slim=15'); await p.waitForTimeout(900);
     ok(await p.evaluate(()=>scherm)==='quiz','Slimme Start (?slim=15) begint meteen met Slim oefenen');
-    ok(/Nog 15 min voor een ster/.test(await p.textContent('#opnSlim')),'Slimme Start: knopje met de minuten');
+    ok(/Nog 15 minuten voor een ster/.test(await p.textContent('#opnSlim')),'Slimme Start: knopje met de minuten');
     await p.evaluate(()=>sessionStorage.setItem('opn-slim-tot',String(Date.now()-1000))); ok(await p.evaluate(()=>{opnSlimBalk();const k=document.getElementById('opnSlim');return /Tijd is om/.test(k.textContent)&&!k.getAttribute('href')}),'tijd om midden in een vraag: eerst afmaken, nog geen knop (keuring 16 SR18)'); await p.evaluate(()=>{opnSchermNu='films';opnSlimBalk()});
     ok(/op-niveau\.nl\/app\//.test(await p.getAttribute('#opnSlim','href')||'')&&/Terug naar alle vakken/.test(await p.textContent('#opnSlim'))&&/vg=/.test(await p.getAttribute('#opnSlim','href')),'na een kwartier: terug naar alle vakken, met voortgang'); }
   { await p.goto(URL+'?slim=10&deel=herhaal&volgend=Taal'); await p.waitForTimeout(900);
