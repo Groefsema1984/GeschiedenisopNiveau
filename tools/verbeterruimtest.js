@@ -10,25 +10,52 @@ const POORT = process.env.POORT || 8797;
   await p.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());
   await p.goto(`http://127.0.0.1:${POORT}/index.html`, { waitUntil: 'load' }); await p.waitForTimeout(1500);
   let fout = 0; const ok = (c, t) => { console.log((c ? '✓ ' : '✗ ') + t); if (!c) fout++; };
-  // vaste gevallen (sb zoals sabMetStuk hem maakt)
+  // vaste gevallen met ECHTE vragen uit de app (keuring 16 B1: geen nagebouwde sb-objecten)
   const feit = await p.evaluate(() => typeof sabRuim === 'function');
   if (feit) {
     const gevallen = await p.evaluate(() => {
-      const sb = (fw, juist) => sabMetStuk({ fw, fout: 0, juist, uitleg: '' });
-      const B = sb('De burgemeester wordt [door de inwoners gekozen]{benoemd/niet gekozen maar benoemd}.', 'benoemd');
-      const K = sb('Kinderrechten gelden [alleen voor kinderen in Nederland]{voor alle kinderen/voor elk kind/overal}.', 'voor alle kinderen');
-      const G = sb('Een gezin bestaat [altijd]{niet altijd/vaak} uit een vader, een moeder en kinderen.', 'niet altijd');
-      const T = sb('De Tweede Kamer heeft [100]{150} leden.', '150');
-      const N = sb('Kinderen mogen [nooit]{soms} meebeslissen.', 'soms');
-      const c = (g, s, moet) => [g, !!sabRuim(g, s), moet];
-      return [c('De burgemeester wordt niet door de inwoners gekozen', B, true), c('de burgemeester wordt niet door de inwoners gekozen.', B, true),
-        c('Kinderrechten gelden niet alleen voor kinderen in Nederland', K, true), c('voor alle kinderen in de wereld', K, true),
-        c('Kinderrechten gelden voor alle kinderen in de wereld', K, true), c('Een gezin bestaat niet altijd uit een vader, een moeder en kinderen', G, true),
-        c('voor alle kinderen in Nederland', K, false), c('voor alle kinderen behalve in Afrika', K, false), c('voor alle kinderen niet', K, false),
-        c('De burgemeester wordt door de inwoners gekozen', B, false), c('De Tweede Kamer heeft niet 100 leden', T, false),
-        c('Kinderen mogen niet nooit meebeslissen', N, false), c('benoemd door de inwoners', B, false)];
+      // alle verbetervragen zoals de app ze maakt: Burgerschap via de themalijst, andere vakken via maakItem
+      const alle = [];
+      if (typeof TH !== 'undefined') for (const t of Object.values(TH)) for (const x of (t.sab || [])) alle.push(sabMetStuk(x));
+      for (const k of Object.keys(LD)) { if (!LD[k].sab) continue; for (let n = 1; n < 12; n++) { try { const it = maakItem(k, { vorm: 'sab', trede: 3, seed: n * 7919 }); if (it && it.sab) alle.push(it.sab) } catch (e) {} } }
+      const vind = t => alle.find(x => x.stuk && x.fw.includes(t));
+      const uit = [], mis = []; const c = (t, g, moet) => { const sb = vind(t); if (sb) uit.push([g, !!sabRuim(g, sb), moet]); else mis.push(t) };
+      // Sanders voorbeelden (27-12)
+      c('De burgemeester wordt door de inwoners gekozen', 'De burgemeester wordt niet door de inwoners gekozen', true);
+      c('De burgemeester wordt door de inwoners gekozen', 'de burgemeester wordt niet door de inwoners gekozen.', true);
+      c('De burgemeester wordt door de inwoners gekozen', 'niet door de inwoners gekozen', true);
+      c('Kinderrechten gelden alleen', 'Kinderrechten gelden niet alleen voor kinderen in Nederland', true);
+      c('Kinderrechten gelden alleen', 'voor alle kinderen in de wereld', true);
+      c('Kinderrechten gelden alleen', 'Kinderrechten gelden voor alle kinderen in de wereld', true);
+      c('Een gezin bestaat altijd', 'Een gezin bestaat niet altijd uit een vader, een moeder en kinderen', true);
+      // B3: 'niet' alleen direct voor het foute stuk; 'geen' alleen op 'een' in het foute stuk; getallen nooit
+      c('De burgemeester wordt door de inwoners gekozen', 'De burgemeester niet wordt door de inwoners gekozen', false);
+      c('De burgemeester wordt door de inwoners gekozen', 'De burgemeester wordt door de inwoners niet gekozen', false);
+      c('De burgemeester wordt door de inwoners gekozen', 'De burgemeester wordt door de inwoners gekozen', false);
+      c('Kinderrechten gelden alleen', 'Kinderrechten gelden alleen niet voor kinderen in Nederland', false);
+      c('Een gezin bestaat altijd', 'Een gezin bestaat altijd niet uit een vader, een moeder en kinderen', false);
+      c('Een gezin bestaat altijd', 'Geen gezin bestaat altijd uit een vader, een moeder en kinderen', false);
+      c('stemhokje zei een buurman', 'In het stemhokje zei geen buurman wat hij moest kiezen', true);
+      c('De Tweede Kamer heeft', 'De Tweede Kamer heeft niet 75 leden', false);
+      c('kiesdrempel van', 'Er is geen kiesdrempel van vijf procent', false);
+      c('kiesdrempel van', 'Er is een kiesdrempel van niet vijf procent', false);
+      c('Na vier weken', 'Na vier weken heb ik niet 8 euro gespaard', false);
+      // B4: geen vrije extra woorden achter het goede stuk
+      c('Kinderrechten gelden alleen', 'voor alle kinderen in Nederland', false);
+      c('Kinderrechten gelden alleen', 'voor alle kinderen behalve in Afrika', false);
+      c('Kinderrechten gelden alleen', 'voor alle kinderen niet', false);
+      c('Kinderrechten gelden alleen', 'voor alle kinderen is fout', false);
+      c('Kinderrechten gelden alleen', 'voor alle kinderen klopt', false);
+      c('De burgemeester wordt door de inwoners gekozen', 'benoemd door de inwoners', false);
+      c('De burgemeester wordt door de inwoners gekozen', 'benoemd op de app', false);
+      // B1: een eigen vraag (Geschiedenis: bij welk tijdvak hoort het wel?) wordt nooit ruimer nagekeken
+      const eigen = alle.filter(x => x.vraag && !/^hoe moet het wel/i.test(x.vraag));
+      for (const sb of eigen.slice(0, 5)) uit.push(['eigen vraag: ' + sb.vraag.slice(0, 30), !!sabRuim('niet ' + sb.fw, sb) || !!sabRuim(sb.juist + ' in de wereld', sb), false]);
+      return { uit, mis, n: alle.length, metStuk: alle.filter(x => x.stuk).length, eigen: eigen.length, burg: typeof TH !== 'undefined' };
     });
-    gevallen.forEach(([g, r, m]) => ok(r === m, `"${g}" telt ${m ? 'goed' : 'fout'}`));
+    console.log(`· ${gevallen.n} verbetervragen uit de app, ${gevallen.metStuk} met een foute stuk, ${gevallen.eigen} met een eigen vraag`);
+    if (gevallen.burg) ok(!gevallen.mis.length, `alle vaste gevallen gevonden in de echte vragen (${gevallen.uit.length})` + (gevallen.mis.length ? ', mist: ' + gevallen.mis.join(' | ') : ''));
+    gevallen.uit.forEach(([g, r, m]) => ok(r === m, `"${g}" telt ${m ? 'goed' : 'fout'}`));
   } else console.log('· taalvak: alleen de tweede poging en kiezen uit drie');
   // het verloop: fout, nog één poging, fout, kiezen uit drie
   const st = await p.evaluate(() => {
