@@ -110,7 +110,7 @@ const NL_LANG = /^(.*[^aeiou])?(aa|ee|oo|uu)([^aeiouyj])$/;          // lange kl
 const nlZv = x => x.replace(/s$/, 'z').replace(/f$/, 'v');
 // Kwaliteitsronde 27-12 (16, A3): korte Engelse leenwoorden krijgen een meervoud op -s (bots, robots, prompts, bugs).
 // Een vaste lijst, zodat gewone Nederlandse woorden (bom/bommen, pot/potten) niet ook op -s goed tellen.
-const NL_LEEN_S = new Set('bot robot prompt bug account app chip game link website blog vlog tablet laptop hacker gamer influencer like post tweet selfie meme cookie update download upload chat podcast trend hashtag'.split(' '));
+const NL_LEEN_S = new Set('bot robot prompt bug account app chip game link website blog vlog laptop hacker tablet gamer influencer like post tweet selfie meme cookie update download upload chat podcast trend hashtag'.split(' '));
 function nlMeervouden(w) {
   const r = [];
   if (NL_ONREGELMATIG[w]) return NL_ONREGELMATIG[w];
@@ -180,12 +180,16 @@ const INLEIDING=/^(?:ik denk(?: dat)?(?: het)?|het is|dat is|dit is|het zijn|dat
 function zonderInleiding(x,goed){ const t=String(x==null?'':x).replace(/\s+/g,' ').trim();
   if(!INLEIDING.test(t)||[].concat(goed).some(g=>INLEIDING.test(zonderHtml(g).replace(/\s+/g,' ').trim()))) return null;
   const rest=t.replace(INLEIDING,''); return /\S/.test(rest)?rest:null }
-// Kwaliteitsronde 27-12 (16, A3): volksnamen (Germanen, Romeinen, Vikingen, Batavieren) tellen in enkelvoud en meervoud,
-// met of zonder hoofdletter. Alleen als het goede antwoord één woord met een hoofdletter is en de vorm een echt meervoud is.
+// Kwaliteitsronde 27-12 (16, A3): volksnamen tellen in enkelvoud en meervoud, met of zonder hoofdletter (Germaan = Germanen).
+// Alleen voor een vaste lijst volken (16: persoonsnamen blijven streng, dus "Karels" telt niet bij Karel).
+const VOLKEN=[['romein','romeinen'],['germaan','germanen'],['bataaf','bataven'],['batavier','batavieren'],['kelt','kelten'],['fries','friezen'],
+  ['frank','franken'],['saks','saksen'],['viking','vikingen'],['noorman','noormannen'],['griek','grieken'],['egyptenaar','egyptenaren'],
+  ['geus','geuzen'],['hugenoot','hugenoten'],['patriot','patriotten'],['prinsgezinde','prinsgezinden'],['kanunnefaat','kanunnefaten'],
+  ['hun','hunnen'],['moor','moren'],['spanjaard','spanjaarden'],['indiaan','indianen'],['azteek','azteken'],['mongool','mongolen']];
 function volkGelijk(x,goed,ld){ if(ld&&ld.streng) return false;
-  const k=t=>soepelTekst(zonderLidwoord(normTekst(t,Object.assign({},ld,{hoofd:false})))); const a=k(x); if(!a||/[\s\d]/.test(a)||a.length<4) return false;
-  return [].concat(goed).some(g=>{ const r=zonderHtml(g).replace(/^(?:de|het)\s+/i,'').trim(); if(!/^\p{Lu}\p{Ll}{2,}$/u.test(r)) return false;
-    const b=k(r); return a===b||nlMeervouden(a).includes(b)||nlMeervouden(b).includes(a)||(/ie$/.test(a)&&b===a+'ren')||(/ie$/.test(b)&&a===b+'ren') }) }
+  const k=t=>soepelTekst(zonderLidwoord(normTekst(t,Object.assign({},ld,{hoofd:false})))).replace(/['’]/g,"'");
+  const paar=w=>VOLKEN.find(p=>p.includes(w)); const pa=paar(k(x)); if(!pa) return false;
+  return [].concat(goed).some(g=>{ const pb=paar(k(g)); return !!pb&&pb===pa }) }
 
 // Vrije verbetering (~), keuring 16 ronde 6: nakijken op de goede voorbeelden (juist + alt). Goed als bij één voorbeeld:
 // alle inhoudswoorden erin staan (volgorde vrij, tikfout mag bij woorden van 5+ letters), de ontkenningen van het voorbeeld erin
