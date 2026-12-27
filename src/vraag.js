@@ -270,6 +270,29 @@ function sabZinGoed(getypt,sb){
     const C=pre.concat(a,post), b=pre.length, e=b+a.length;
     for(let i=0;i<=b;i++){ const j=i+T.length; if(j<e||j>C.length) continue; if(T.every((x,n)=>C[i+n]===x)) return true }
     return false }) }
+// Verbetervraag ruimer nakijken (Sander 27-12, voorstel + akkoord). Alleen in de feitenvakken (Burgerschap, N&T, Geschiedenis): in Taal
+// en Engels gaat het om de taalfout zelf. Niet bij een eigen vraag (sb.vraag) en niet als de foute zin een getal heeft: dat moet je echt verbeteren.
+// 1. Ontkenning: de foute zin met 'niet' erin, of 'een' wordt 'geen' ("De burgemeester wordt niet door de inwoners gekozen"). Niet als de
+//    foute zin zelf al een ontkenning heeft (dan wordt het een dubbele ontkenning).
+// 2. Een goede woordgroep binnen een langere zin: het goede stuk staat erin en wat erachter staat zijn hooguit vier gewone woorden uit de app,
+//    zonder ontkenning of uitzondering en zonder woorden uit het foute stuk ("voor alle kinderen in de wereld" bevat "voor alle kinderen").
+const SAB_ONTKEN=new Set(['niet','geen','nooit','nergens','niemand','alleen','maar','behalve','zonder','uitgezonderd','soms','weinig']);
+function sabRuim(getypt,sb){
+  if(!sb||sb.vraag||/\d/.test(String(sb.fw||''))) return false;
+  const T=sabWoorden(getypt), F=sabWoorden(sb.fw); if(!T.length||!F.length) return false;
+  if(!F.some(w=>/^(niet|geen|nooit|nergens|niemand)$/.test(w))) for(let i=0;i<T.length;i++){
+    if(T[i]==='niet'&&T.length===F.length+1&&T.slice(0,i).concat(T.slice(i+1)).join(' ')===F.join(' ')) return true;
+    if(T[i]==='geen'&&T.length===F.length&&F[i]==='een'&&T.slice(0,i).concat(['een'],T.slice(i+1)).join(' ')===F.join(' ')) return true }
+  if(!sb.stuk) return false;
+  const fout=new Set(sabWoorden(sb.stuk.fout)), s=sabWoorden(sb.stuk.voor).length, k=fout.size?sabWoorden(sb.stuk.fout).length:0, pre=F.slice(0,s), post=F.slice(s+k);
+  const A=(sb.stuk.inZin||[sb.juist]).map(sabWoorden).filter(a=>a.length);
+  return A.some(a=>{ for(let i=0;i+a.length<=T.length;i++){ if(!a.every((x,n)=>T[i+n]===x)) continue;
+    const voor=T.slice(0,i); let na=T.slice(i+a.length);
+    if(voor.length&&voor.join(' ')!==pre.slice(pre.length-voor.length).join(' ')) continue;   // ervoor: (een deel van) het begin van de zin
+    if(post.length&&na.length>=post.length&&na.slice(na.length-post.length).join(' ')===post.join(' ')) na=na.slice(0,na.length-post.length);
+    if(!na.length||na.length>4) continue;   // zonder extra woorden is het sabZinGoed
+    if(na.every(w=>!SAB_ONTKEN.has(w)&&!(w.length>3&&fout.has(w)&&!a.includes(w))&&(VAKWOORDEN.has(w)||w.length<=3))) return true }
+    return false }) }
 function maakItem(ldId,opt={}){
   const ld=LD[ldId]; let seed=opt.seed||nieuweSeed(); let r=RNG(seed); let v=ld.gen(r);
   const trede=opt.trede||3;
@@ -548,9 +571,9 @@ function nakijk(){
       if(!goed) fb=`In deze stap hoort <b>${esc(s[1])}</b>.`;
       break; }
     case 'sab': {
-      const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout;
+      const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout; Q.sabStapGoed=stapGoed;
       const goedTxt=sb.vraag?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb);
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb)||sabRuim(getypt,sb);
       goed=stapGoed&&valGoed; juist=sb.juist;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg} ${goedTxt}: <b>${esc(sb.juist)}</b>.`;

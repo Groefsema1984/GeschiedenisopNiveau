@@ -227,6 +227,13 @@ select.goed,input.goed{border-color:var(--goed);border-width:2px} select.fout,in
 .voortgang{display:flex;gap:5px;margin:16px 0}
 .voortgang i{flex:1;height:6px;border-radius:9px;background:var(--lijn)}
 .voortgang i.g{background:var(--goed)} .voortgang i.f{background:var(--fout)} .voortgang i.nu{background:var(--acc)}
+.voortgang i.h,.voortgang-uitleg i.h{background:repeating-linear-gradient(135deg,var(--goed) 0 3px,#a9d8b8 3px 6px)}   /* hersteld (27-12) */
+.voortgang-uitleg{display:flex;gap:14px;margin:-10px 0 12px;font-size:13px;color:var(--zacht,#666)}
+.voortgang-uitleg span{display:inline-flex;align-items:center;gap:5px}
+.voortgang-uitleg i{display:inline-block;width:18px;height:6px;border-radius:9px}
+.voortgang-uitleg i.g{background:var(--goed)} .voortgang-uitleg i.f{background:var(--fout)}
+/* invulvak zo breed als het kader: lange antwoorden blijven zichtbaar (Sander 27-12) */
+.reken.taalin input,body[data-fase] .reken.taalin #antw{width:100%;max-width:100%}
 .label{display:block;font-weight:700;margin:14px 0 6px}
 .code{font:700 24px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--knop)}
 
