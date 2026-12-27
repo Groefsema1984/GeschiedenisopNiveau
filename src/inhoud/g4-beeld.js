@@ -11,6 +11,13 @@ const beeldMagSamen = (b,x) => !(BEELD_NIET_SAMEN[b.id]||[]).includes(x.id);
 const BEELD_SOORT = {persoon:'Wie zie je op deze afbeelding?', plek:'Wat zie je op deze afbeelding?', voorwerp:'Wat zie je op deze afbeelding?', gebeurtenis:'Wat zie je op deze afbeelding?'};
 // een naam typen bij een portret alleen bij personen uit de canon (die heeft de leerling geleerd), anders alleen meerkeuze
 const typNaam = b => b.soort==='persoon'&&!!b.naam&&CANON.some(c=>c.naam.toLowerCase().includes(b.naam.toLowerCase())||(c.alt||[]).includes(b.naam.toLowerCase()));
+// keuring 27-12: bij een getypte naam tellen dezelfde andere namen goed als bij de canonvraag ("Erasmus van Rotterdam", "prins Willem van Oranje")
+const beeldAlt = b => { const c=b.naam&&CANON.find(x=>x.soort==='persoon'&&(x.naam.toLowerCase()===b.naam.toLowerCase()||(x.alt||[]).includes(b.naam.toLowerCase())));
+  return (b.alt||[]).concat(c?[c.naam].concat(c.alt||[]):[]) };
+// keuring 27-12: plaatjes waarin het antwoord als tekst staat (titelpagina "ENCYCLOPEDIE", "Karolus magnus", Engelse kop bij het slavenschip)
+// krijgen geen vraag "wie of wat zie je?", wel de tijdvakvraag en de bronvraag
+const TEKST_IN_BEELD = ['encyclopedie','karel-de-grote','slavenschip'];
+const tekstInBeeld = b => TEKST_IN_BEELD.includes(b.id);
 const beeldFig = b => `<img class="beeldvraag" src="beeld/${b.id}.jpg" width="${b.w}" height="${b.h}" alt="Afbeelding bij de vraag" loading="lazy" decoding="async">`;
 const beeldBron = b => `<span class="zacht klein">Afbeelding: ${b.maker?b.maker+', ':''}${b.bron} (${b.licentie}).</span>`;
 const beeldTot = n => Math.max(tvTot(n),3);   // groep 5 kent vanaf het begin ook Romeinen, monniken en ridders
@@ -21,12 +28,12 @@ for(let n=1;n<=12;n++){
   if(!BEELDEN.some(b=>b.tv<=beeldTot(n))) continue;
   MC({id:`R${n}.beeld`,niv:n,dom:'R',sub:'beeld',naam:'Kijken naar plaatjes uit het verleden',open:true,beeld:true,
     uitleg:'Een schilderij, foto of voorwerp is ook een bron. Kijk goed: wie of wat zie je, welke kleding, gebouwen of spullen? Daaraan herken je uit welk tijdvak het komt.',
-    maak:r=>{ const pool=beeldenVoor(n), b=r.pick(pool);
+    maak:r=>{ const pool=beeldenVoor(n).filter(x=>!tekstInBeeld(x)||(n>=2&&!x.geenTv)), b=r.pick(pool);   // tekst in beeld: alleen de tijdvakvraag
       const soortgenoten=BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&x.soort===b.soort&&x.tv<=Math.max(beeldTot(n),b.tv+2));
       const anders=BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&x.soort!=='persoon'&&b.soort!=='persoon'&&x.tv<=Math.max(beeldTot(n),b.tv+2));
       const uitleg=`${b.uitleg} ${beeldBron(b)}`;
       // jonge leerlingen (niveau 1-2) alleen 'wie of wat'; daarna ook 'uit welk tijdvak'
-      const tijdvakVraag = n>=2 && !b.geenTv && r.f()<.35;   // geenTv: jaartal en tijdvak van het onderwerp lopen uiteen
+      const tijdvakVraag = n>=2 && !b.geenTv && (tekstInBeeld(b)||r.f()<.35);   // geenTv: jaartal en tijdvak van het onderwerp lopen uiteen
       if(tijdvakVraag){ const ander=buren(b.tv,beeldTot(n)).slice(0,5);
         return {fig:beeldFig(b),vraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?`,goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv),
           openVraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?${TYP_TV}`,open:tvToon(b.tv),alt:tvAlt(b.tv),uitleg} }
@@ -34,9 +41,9 @@ for(let n=1;n<=12;n++){
       const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}. Wat je ziet, hoort bij tijdvak ${b.tv}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit.${x.tv!==b.tv?` Het hoort bij tijdvak ${x.tv}.`:''} Kijk nog eens goed naar de afbeelding.`]));
       return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),fbs,
         openVraag:typNaam(b)?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
-        open:typNaam(b)?b.naam:null,alt:b.alt||[],uitleg,b} },
+        open:typNaam(b)?b.naam:null,alt:beeldAlt(b),uitleg,b} },
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
-    tweeMaak:(r,v)=>{ const b=v.b; if(!b||b.geenTv) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
+    tweeMaak:(r,v)=>{ const b=v.b; if(!b||b.geenTv||tekstInBeeld(b)) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
       const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}: de tijd van ${tvKlein(TV(x.tv))}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit. Kijk nog eens goed naar de afbeelding.`);
       return {intro:`<div class="figuur">${beeldFig(b)}</div>Bekijk de afbeelding en beantwoord twee vragen.`,uitleg:v.uitleg,
         delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),...zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv)}]} },
@@ -49,15 +56,24 @@ for(let n=1;n<=12;n++){
 const BRONBEELD = BEELDEN.filter(b=>b.gemaakt&&b.wanneer);
 // in de vraag alleen het moment ('rond 1474'), niet de redenering erachter ('lang na de kruistochten'): die moet het kind zelf maken
 const wnr = b => b.stam||String(b.wanneer).split(',')[0];
+// keuring 27-12: in de kijkvraag staat alleen wanneer het plaatje gemaakt is, niet wie of wat erop staat en niet de levensjaren.
+// Het kind moet dus zelf op het plaatje zien wie of wat het is en uit welke tijd dat komt. Zonder echt jaartal of eeuw ('in de prehistorie',
+// '200 jaar na de dood van Alexander') of als het verschil maar een paar jaar is (Columbus, Maria van Bourgondië) doet een plaatje hier niet mee.
+const BB_ALLEEN_MET_NAAM = ['columbus','maria-van-bourgondie'];
+const bbDatum = b => String(b.stam||b.wanneer).split(/,| \(/)[0].trim();
+const bbKijk = b => !BB_ALLEEN_MET_NAAM.includes(b.id) && /\d|eeuw/.test(bbDatum(b)) && !/ na | dood /.test(bbDatum(b));
 const BB_TIJD='In de tijd zelf: een primaire bron', BB_LATER='Later: een secundaire bron', BB_NOOIT='Dat kun je aan een plaatje nooit weten';
 for(let n=5;n<=12;n++){
   const pool=BRONBEELD.filter(b=>b.tv<=beeldTot(n)); if(pool.length<6) continue;
   MC({id:`R${n}.beeldbron`,niv:n,dom:'R',sub:'beeld',naam:'Een plaatje als bron: wie maakte het, wanneer en waarom?',beeld:true,
     uitleg:'Ook een schilderij of foto is door iemand gemaakt. Dat gebeurde op een bepaald moment, met een bedoeling. Is het gemaakt in de tijd zelf, dan is het een primaire bron. Is het later gemaakt, dan heeft de maker het zich voorgesteld: een secundaire bron.',
-    maak:r=>{ const b=r.pick(pool.concat(pool.filter(x=>x.redeneer)));
+    maak:r=>{ let b=r.pick(pool.concat(pool.filter(x=>x.redeneer)));
       if(b.redeneer&&r.f()<.6){ const q=lijstMC(b.redeneer); return {fig:beeldFig(b),vraag:`<b>${Cap(b.wat)}</b>. ${q.vraag}`,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:`${b.uitleg} Gemaakt: ${b.wanneer}. ${beeldBron(b)}`,kern:'beeldbron '+b.id} }
+      // later gemaakte plaatjes zijn er weinig: kies er zo'n derde van de keren een, anders is 'in de tijd zelf' bijna altijd goed
+      const kijk=pool.filter(bbKijk), lat=kijk.filter(x=>x.gemaakt==='later');
+      if(!bbKijk(b)||(lat.length&&r.f()<.35)) b=r.pick(lat.length&&r.f()<.5?lat:kijk);
       const tijd=b.gemaakt==='tijd';
-      return {fig:beeldFig(b),vraag:`<b>${Cap(b.wat)}</b>, gemaakt ${wnr(b)}. Is dit plaatje gemaakt in de tijd zelf, of later?`,goed:tijd?BB_TIJD:BB_LATER,fout:[tijd?BB_LATER:BB_TIJD,BB_NOOIT],
+      return {fig:beeldFig(b),vraag:`Dit plaatje is gemaakt ${bbDatum(b)}. Kijk wie of wat je ziet. Is het plaatje gemaakt in de tijd zelf, of later?`,goed:tijd?BB_TIJD:BB_LATER,fout:[tijd?BB_LATER:BB_TIJD,BB_NOOIT],
         fbs:{[BB_LATER]:'Het plaatje is gemaakt toen het gebeurde of toen de persoon leefde. Dan is het een primaire bron.',[BB_TIJD]:'De maker was er zelf niet bij: het plaatje is pas later gemaakt. Dan is het een secundaire bron.',[BB_NOOIT]:'Dat kun je vaak wel weten. Kijk wanneer het plaatje gemaakt is en wanneer het gebeurde.'},
         uitleg:`${b.uitleg} Gemaakt: ${b.wanneer}. ${beeldBron(b)}`,kern:'beeldbron '+b.id} },
     // aantikken: welke plaatjes zijn later gemaakt? (minstens één van elke soort)

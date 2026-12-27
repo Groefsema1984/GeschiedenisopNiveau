@@ -173,7 +173,25 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
 // ---------- Begrippen ----------
 // 'begrip|betekenis' (po = basisschool, vo = onderbouw)
 // andere woorden die ook goed zijn bij een getypt begrip
-const BEGRIP_ALT = {edelman:['edele','edelen','edelvrouw','heer','leenheer','adel']};
+// keuring 27-12: zelfde begrip als ander woord of andere woordsoort telt ook goed (zelfde lijst als de canonvragen)
+const BEGRIP_ALT = {edelman:['edele','edelen','edelvrouw','heer','leenheer','adel','edellieden','edelman'],
+ neutraal:['neutraliteit','de neutraliteit','neutraal blijven'], onafhankelijk:['onafhankelijkheid','de onafhankelijkheid'],
+ collaboratie:['collaboreren','collaborateur'], bezetting:['bezet','bezetten'], bevrijding:['bevrijden','bevrijd'],
+ bekeren:['bekering','de bekering'], centralisatie:['centraliseren'], emancipatie:['emanciperen'], dekolonisatie:['dekoloniseren'],
+ industrialisatie:['industrialiseren'], ontzuiling:['ontzuilen'],
+ Opstand:['tachtigjarige oorlog','de tachtigjarige oorlog','80-jarige oorlog','de 80-jarige oorlog'],
+ 'scheiding der machten':['trias politica','de trias politica','machtenscheiding','scheiding van de machten','scheiding van machten'],
+ kiesrecht:['stemrecht','het stemrecht'], watersnoodramp:['watersnood','de watersnood'], 'Europese Unie':['eu','de eu'],
+ Jodenster:['davidster','de davidster','jodensterren'], Holocaust:['shoah','de shoah'], Vikingen:['noormannen','de noormannen','viking','de viking'],
+ vazal:['leenman','de leenman'], leenstelsel:['feodalisme','het feodalisme','feodaal stelsel','het feodaal stelsel','feodale stelsel','het feodale stelsel'],
+ nationaalsocialisme:['nazisme','het nazisme'], veeteelt:['veehouderij','de veehouderij'], Hanze:['hanzeverbond','het hanzeverbond'],
+ VOC:['verenigde oost-indische compagnie','de verenigde oost-indische compagnie'], WIC:['west-indische compagnie','de west-indische compagnie'],
+ 'jager-verzamelaar':['jagers-verzamelaars','jagers verzamelaars','de jagers-verzamelaars'], Germanen:['germaan','de germaan'], Romeinen:['romein','de romein'],
+ Deltawerken:['deltawerk','het deltawerk'], grafgift:['grafgeschenk','grafgiften','grafgeschenken'], kasteel:['burcht','de burcht'],
+ pelgrim:['bedevaartganger','pelgrims','bedevaartgangers'], boekdrukkunst:['boekdrukken','het boekdrukken','drukkunst','de drukkunst'],
+ 'Franse tijd':['franse overheersing','de franse overheersing'], stoommachine:['stoommotor','de stoommotor'], horige:['lijfeigene','horigen','lijfeigenen'],
+ 'polytheïsme':['veelgodendom','het veelgodendom','polytheisme'], 'monotheïsme':['monotheisme'], missionaris:['zendeling','de zendeling','missionarissen','zendelingen'],
+ crisis:['economische crisis','de economische crisis','crisistijd']};
 const BEGRIPPEN = {
  1:{po:['jager-verzamelaar|iemand die leeft van jagen, vissen en planten zoeken','nomade|iemand die geen vaste woonplaats heeft en rondtrekt','landbouw|het verbouwen van gewassen zoals graan','veeteelt|het houden van dieren zoals koeien, schapen en geiten','hunebed|een grafkamer van grote zwerfkeien','prehistorie|de tijd waarin mensen nog niet konden schrijven','archeoloog|iemand die resten uit het verleden opgraaft en onderzoekt','steentijd|de lange periode waarin mensen hun werktuigen vooral van steen maakten','grafgift|een voorwerp dat bij een dode in het graf werd gelegd','zwerfkei|een grote steen, in de ijstijd meegevoerd door het ijs'],
     vo:['landbouwsamenleving|een samenleving waarin de meeste mensen leven van het verbouwen van gewassen en het houden van vee','vuursteen|harde steen waarvan werktuigen zoals bijlen en messen werden gemaakt','landbouwrevolutie|de overgang van jagen en verzamelen naar landbouw en een vaste woonplaats']},
