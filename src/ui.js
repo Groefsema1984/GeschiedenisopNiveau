@@ -345,8 +345,11 @@ function indienenRest(it,res){
 function hintMogelijk(it){ if(it.vorm==='sab') return !!(SES&&SES.soort==='oefen'&&Q&&Q.sabStapGoed&&it.bron!=='spiegel');   // verbetervraag: goede zin gekozen, verbetering nog niet goed: nog één poging (27-12)
   const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
 // verbetering die alleen 'niet' of 'geen' toevoegt aan het foute stuk ('CO2 maakt de aarde niet kouder'): klopt, maar is niet precies (keuring 16 r4)
-function sabAlleenNiet(sb,res){ const k=s=>String(s||'').toLowerCase().replace(/<[^>]+>/g,' ').replace(/[^a-z0-9à-ÿ]+/g,' ').trim(), g=k(res&&res.gegeven), st=k(sb&&sb.stuk);
-  return !!st&&/\b(niet|geen)\b/.test(g)&&(' '+g+' ').includes(' '+st+' ') }
+function sabAlleenNiet(sb,res){   // keuring 16 r5: alleen als er precies één 'niet' of 'geen' direct vóór of na het foute stuk staat en de rest gelijk is aan de foute zin
+  if(!sb||!sb.stuk||sb.stuk.fout==null||typeof sabWoorden!=='function') return false;
+  const T=sabWoorden(res&&res.gegeven).map(w=>w.toLowerCase()), F=sabWoorden(sb.fw).map(w=>w.toLowerCase()), s=sabWoorden(sb.stuk.voor).length, k=sabWoorden(sb.stuk.fout).length;
+  if(!k||T.length!==F.length+1) return false;
+  return [s,s+k].some(q=>(T[q]==='niet'||T[q]==='geen')&&T.slice(0,q).join(' ')===F.slice(0,q).join(' ')&&T.slice(q+1).join(' ')===F.slice(q).join(' ')) }
 function hintTekst(it,res){
   if(it.vorm==='sab'){ const sb=it.sab;   // keuring 16 K3/K4: in Taal en Engels gaat het om de vorm van het woord; groep 3-4 kort
     if((it.niv||9)<=2) return `<p>Goed gezien. Lees de zin nog eens.</p>`;

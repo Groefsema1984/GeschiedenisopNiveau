@@ -108,6 +108,23 @@ const POORT = process.env.POORT || 8797;
     if (gevallen.burg) ok(!gevallen.mis.length, `alle vaste gevallen gevonden in de echte vragen (${gevallen.uit.length})` + (gevallen.mis.length ? ', mist: ' + gevallen.mis.join(' | ') : ''));
     gevallen.uit.forEach(([g, r, m]) => ok(r === m, `"${g}" telt ${m ? 'goed' : 'fout'}`));
   } else console.log('· taalvak: alleen de tweede poging en kiezen uit drie');
+    // keuring 16 r5: de hint 'Je zin klopt, maar maak hem precies' alleen bij precies één niet/geen direct bij het foute stuk
+    const hints = await p.evaluate(() => {
+      const sb = (fw, juist) => sabMetStuk({ fw, fout: 0, juist, uitleg: '' });
+      const B = sb('De burgemeester wordt [door de inwoners gekozen]{benoemd/niet gekozen maar benoemd}.', 'benoemd');
+      const T = sb('De Tweede Kamer heeft [100]{150} leden.', '150');
+      const N = sb('Kinderen mogen [nooit]{soms} meebeslissen.', 'soms');
+      const M = sb('Je moet [de minste] stemmen halen om te winnen.', 'de meeste');
+      const h = (g, s, moet) => [g, !!sabAlleenNiet(s, { gegeven: g }), moet];
+      return [h('De Tweede Kamer heeft niet 100 leden', T, true), h('de tweede kamer heeft niet 100 leden.', T, true), h('Kinderen mogen niet nooit meebeslissen', N, true),
+        h('De Tweede Kamer heeft 100 niet leden', T, true), h('De burgemeester wordt door de niet inwoners gekozen', B, false), h('De niet burgemeester wordt door de inwoners gekozen', B, false),
+        h('door de niet burgemeester', B, false), h('minste niet', M, false), h('Je moet de minste niet', M, false), h('De Tweede Kamer heeft 100 leden', T, false),
+        h('De Tweede Kamer heeft niet 150 leden', T, false), h('Niet de Tweede Kamer heeft 100 leden', T, false), h('De Tweede Kamer heeft niet niet 100 leden', T, false),
+        h('Kinderen mogen nooit niet geen meebeslissen', N, false),
+        ['hintTekst toont de zin', /maak hem precies/.test(hintTekst({ vorm: 'sab', sab: T, niv: 5 }, { gegeven: 'De Tweede Kamer heeft niet 100 leden' })), typeof sabRuim === 'function' || sabEigen(T)],   // taalvak: daar gaat het om de vorm, geen feitenhint
+        ['hintTekst zonder niet', /maak hem precies/.test(hintTekst({ vorm: 'sab', sab: T, niv: 5 }, { gegeven: 'De Tweede Kamer heeft 120 leden' })), false]];
+    });
+    hints.forEach(([g, r, m]) => ok(r === m, `hint "maak hem precies" bij "${g}": ${m ? 'ja' : 'nee'}`));
   // het verloop: fout, nog één poging, fout, kiezen uit drie
   const st = await p.evaluate(() => {
     if (!S) { S = nieuweStaat(); S.id = 'TEST-VR'; S.demo = true } if (typeof KLASSEN !== 'undefined' && !KLASSEN.includes(S.klas)) S.klas = KLASSEN[5]; if (!S.niv) S.niv = 5;
