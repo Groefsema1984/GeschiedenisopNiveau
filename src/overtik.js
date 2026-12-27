@@ -29,26 +29,28 @@ function otMarkeer(woord, fout) { return Array.from(woord).map((c, i) => fout.in
 function overtikToon(doos, it, res, klaar) {
   const d = otDelen(res.gegeven, it.antw), herhaal = it.bron === 'herhaal';
   const heel = (d.voor ? esc(d.voor) + ' ' : '') + `<b>${otMarkeer(d.woord, d.fout)}</b>` + (d.na ? ' ' + esc(d.na) : '');
-  doos.insertAdjacentHTML('beforeend', `<div class="overtik"><p><b>Je weet het begrip!</b> Alleen de spelling is net anders: ${heel}</p><div class="otvak"></div></div>`);
+  // keuring 16 U1/U2/K4: 'Je kent het begrip!'; komt de vraag later terug, dan het goede woord pas laten zien na een fout; groep 3-4 kort
+  const jong = (it.niv || 9) <= 2;
+  doos.insertAdjacentHTML('beforeend', `<div class="overtik"><p><b>Je kent het begrip!</b> ${herhaal ? 'Alleen de spelling is net anders.' : jong ? heel : 'Alleen de spelling is net anders: ' + heel}</p><div class="otvak"></div></div>`);
   const alle = doos.querySelectorAll('.otvak'), vak = alle[alle.length - 1];
-  const vakjes = () => otVakjes(vak, d.woord, klaar);
+  const vakjes = () => otVakjes(vak, d.woord, klaar, jong);
   if (!herhaal && it.niv <= 4) return vakjes();
   vak.innerHTML = `<label class="klein" for="otin">Typ ${d.voor || d.na ? 'het woord' : 'het'} goed over:</label><div class="reken taalin"><input type="text" id="otin" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typ ${esc(d.woord)} goed over"></div><button class="knop klein" type="button">Klaar</button><p class="otmelding klein" role="status"></p>`;
   const inp = vak.querySelector('#otin'), kn = vak.querySelector('button'), m = vak.querySelector('.otmelding');
   const kijk = () => {
     if (!inp.value.trim()) return;
     if (otZacht(inp.value) === otZacht(d.woord) && otKaal(inp.value).length === otKaal(d.woord).length) { inp.disabled = true; kn.remove(); m.textContent = 'Goed geschreven!'; return klaar(); }
-    if (herhaal) { m.textContent = 'Nog niet goed. Kijk naar de gemarkeerde letters en probeer het nog eens.'; inp.select(); return; }
+    if (herhaal) { m.innerHTML = `Nog niet goed. Zo schrijf je het: ${heel}. Probeer het nog eens.`; inp.select(); return; }
     m.textContent = 'Nog niet goed. Typ het nu letter voor letter in de vakjes.'; setTimeout(vakjes, 900);
   };
   kn.addEventListener('click', kijk); inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); kijk(); } });
   setTimeout(() => inp.focus(), 50);
 }
 // één vakje per letter; alleen de goede letter komt in het vakje (zoals de spellingsoefening in Topo)
-function otVakjes(vak, woord, klaar) {
+function otVakjes(vak, woord, klaar, jong) {
   const tekens = Array.from(woord), basis = c => otZacht(c); let pos = 0;
   const volgende = () => { while (pos < tekens.length && !otLetter(tekens[pos])) pos++; };
-  vak.innerHTML = `<p class="klein"><b>Schrijf het goed:</b> typ de ${tekens.filter(otLetter).length} letters in de vakjes.</p><div class="vakjes">` +
+  vak.innerHTML = `<p class="klein">${jong ? '<b>Typ het woord in de vakjes.</b>' : `<b>Schrijf het goed:</b> typ de ${tekens.filter(otLetter).length} letters in de vakjes.`}</p><div class="vakjes">` +
     tekens.map((c, i) => otLetter(c) ? `<span class="vakje" data-i="${i}"></span>` : `<span class="otvast">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('') +
     `<input class="otvakin" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typ de letters van ${esc(woord)}"></div>`;
   const inp = vak.querySelector('.otvakin'), cel = i => vak.querySelector(`.vakje[data-i="${i}"]`);
