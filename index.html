@@ -265,7 +265,7 @@ select.goed,input.goed{border-color:var(--goed);border-width:2px} select.fout,in
 .voet{display:flex;gap:10px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
 .voortgang{display:flex;gap:5px;margin:16px 0}
 .voortgang i{flex:1;height:6px;border-radius:9px;background:var(--lijn)}
-.voortgang i.g{background:var(--goed)} .voortgang i.f{background:var(--fout)} .voortgang i.nu{background:var(--acc)}
+.voortgang i.g{background:var(--goed)} .voortgang i.f{background:var(--fout)} .voortgang i.nu{background:transparent;box-shadow:inset 0 0 0 2px var(--ink)}   /* keuring 16 H1: nu = omlijnd, niet te verwarren met nog fout */
 .voortgang i.h,.voortgang-uitleg i.h{background:repeating-linear-gradient(135deg,var(--goed) 0 3px,#a9d8b8 3px 6px)}   /* hersteld (27-12) */
 .voortgang-uitleg{display:flex;gap:14px;margin:-10px 0 12px;font-size:13px;color:var(--zacht,#666)}
 .voortgang-uitleg span{display:inline-flex;align-items:center;gap:5px}
@@ -913,6 +913,7 @@ mark.spelfout{background:#ffd9a8;color:inherit;border-radius:3px;padding:0 1px}
 .vakje.mis{animation:otschud .3s;border-color:var(--fout);background:#fbe6e2}
 .otvast{font:700 22px var(--kop,inherit);min-width:10px;text-align:center}
 .vakjes.klaar .vakje{border-color:var(--goed)}
+@media (max-width:360px){.vakjes{gap:3px}.vakje{width:24px;height:32px;font-size:17px}.otvast{font-size:17px}}   /* keuring 16 U1 */
 .otvakin{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;cursor:pointer}
 @keyframes otschud{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 @media (max-width:420px){.vakje{width:28px;height:36px;font-size:19px}.otvast{font-size:19px}}
@@ -1069,7 +1070,7 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
  <div class="rechts" id="profiel"></div>
 </div><div class="rij2"><nav class="menu" id="menu"></nav></div></header>
 <div id="app" tabindex="-1"><!--vindtekst--><section class="vindtekst" style="max-width:46rem;margin:2rem auto;padding:0 1.25rem;line-height:1.6"><h1>Geschiedenis oefenen op het eigen niveau, van groep 5 tot en met klas 3</h1><p>Geschiedenis op Niveau helpt uw kind de geschiedenis echt te onthouden: van de hunebedden tot nu. De tien tijdvakken zijn de kapstok, de Canon van Nederland geeft de verhalen, en plaatjes, filmpjes en bronnen laten zien hoe we iets weten over het verleden.</p><h2>Wat oefent uw kind?</h2><ul><li><b>De tien tijdvakken</b>, van jagers en boeren tot televisie en computer.</li><li><b>De 50 vensters van de Canon van Nederland</b>, zoals Willibrord, Karel de Grote en de VOC.</li><li><b>Begrippen en jaartallen</b>, op de tijdlijn.</li><li><b>Bronnen</b>: schilderijen, foto's en voorwerpen uit het verleden.</li></ul><h2>Zo werkt het</h2><p>Begint uw kind aan een nieuw onderdeel, dan krijgt het eerst een korte uitleg en probeert het daarna meteen zelf. Bij elke fout krijgt uw kind uitleg. De vragen wisselen van vorm, en minstens één op de drie vragen heeft een plaatje. Op de tijdlijn ziet uw kind wat het al weet.</p><p><a href="https://geschiedenisopniveau.nl/uitleg/">Zo werkt Geschiedenis op Niveau</a></p><p>Geschiedenis op Niveau hoort bij <a href="https://op-niveau.nl/">Op Niveau</a>: oefenen op het eigen niveau, met tien vakken in één account. Probeer het zonder account in de <a href="https://op-niveau.nl/demo/">demo</a>. Gemaakt door een docent en vader. Uw kind blijft anoniem: er wordt geen naam gevraagd.</p></section><!--/vindtekst--></div>
-<script src="app.35908e699d.js"></script>
+<script src="app.48bd3727f5.js"></script>
 <script>
 start();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)) window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

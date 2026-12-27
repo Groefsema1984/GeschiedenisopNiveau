@@ -70,5 +70,20 @@ const POORT = process.env.POORT || 8797;
     k.innerHTML = '<div class="reken taalin"><input type="text" id="antw"></div>'; document.querySelectorAll('#antw').forEach(x => x.id = 'antw-oud'); document.body.appendChild(k);
     const r = k.querySelector('input').getBoundingClientRect().width / k.getBoundingClientRect().width; k.remove(); document.body.dataset.fase = f || ''; return r });   // tekstantwoord (jong en midden hadden max 260px)
   ok(breed > .8, `invulvak bijna zo breed als het kader (${Math.round(breed * 100)}%)`);
+  // keuring 16 T2: een letter erbij of eraf die een ander bestaand woord maakt (helpen/helen, kopen/knopen) telt niet als tikfout,
+  // behalve een buiging (-s/-e/-n); een letter vergeten die geen woord maakt (fosiele) wel
+  const t2 = await p.evaluate(() => { if (typeof ECHTPLUS === 'undefined') return null;
+    const nm = /typeof naam==='function'/.test(tikfoutMag.toString()) ? () => false : false;   // Geschiedenis geeft een functie mee
+    const vw = [...VAKWOORDEN].filter(w => w.length >= 5), uit = { anderWoord: [], anderGoed: 0, buiging: 0, buigingFout: [], vergeten: 0, vergetenFout: [] };
+    for (const x of [...ECHTPLUS].slice(0, 400)) { const y = vw.find(v => v[0] === x[0] && Math.abs(v.length - x.length) === 1 && bijnaGoed(x, v)); if (!y) continue; if (/d$/.test(x) && x + 't' === y || /d$/.test(y) && y + 't' === x) continue;   // d/t aan het eind is een spelfout (keuring 21-12)
+      uit.anderWoord.push(x); if (tikfoutMag(x, y, nm, new Set())) { uit.anderGoed++; (uit.anderLijst = uit.anderLijst || []).push(x + '/' + y) } }
+    for (const y of vw.slice(0, 300)) { for (const z of ['s', 'n']) { const x = y + z; if (VAKWOORDEN.has(x) || ECHTWOORDEN.has(x)) continue; uit.buiging++; if (!tikfoutMag(x, y, nm, new Set())) uit.buigingFout.push(x + '/' + y) } }
+    for (const y of vw.filter(v => v.length >= 7).slice(0, 300)) { const x = y.slice(0, 3) + y.slice(4); if (ECHTPLUS.has(x) || VAKWOORDEN.has(x) || x[2] === y[3]) continue; uit.vergeten++; if (!tikfoutMag(x, y, nm, new Set())) uit.vergetenFout.push(x + '/' + y) }
+    uit.n = uit.anderWoord.length; uit.anderWoord = uit.anderWoord.slice(0, 4); return uit });
+  if (t2) {
+    ok(t2.n >= 20 && t2.anderGoed === 0, `letter erbij/eraf die een ander bestaand woord maakt telt fout (${t2.n} getest, bijv. ${t2.anderWoord.join(', ')})` + (t2.anderGoed ? ': ' + t2.anderLijst.slice(0, 8).join(', ') : ''));
+    ok(t2.buiging >= 50 && !t2.buigingFout.length, `buiging -s/-n telt als tikfout (${t2.buiging})` + (t2.buigingFout.length ? ': ' + t2.buigingFout.slice(0, 4).join(', ') : ''));
+    ok(t2.vergeten >= 50 && !t2.vergetenFout.length, `letter vergeten zonder ander woord (zoals fosiele) telt als tikfout (${t2.vergeten})` + (t2.vergetenFout.length ? ': ' + t2.vergetenFout.slice(0, 4).join(', ') : ''));
+  }
   await b.close(); console.log(fout ? `\n${fout} fout(en)` : '\nOvertikken en hersteld-balkje werken'); process.exit(fout ? 1 : 0);
 })();

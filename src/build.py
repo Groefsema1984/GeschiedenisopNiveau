@@ -60,6 +60,12 @@ _echt={x for v in _vws for x in _buren(v) if len(x)==len(v) and x in _nl and x n
 # ook een echt woord dat met een d/t-wissel aan het eind uit een woord van de app komt, als het zelf in de app staat (hard/hart, keuring 21-12)
 _echt=sorted(_echt|{v[:-1]+('t' if v[-1]=='d' else 'd') for v in _vws if len(v)>=4 and v[-1] in 'dt' and v[:-1]+('t' if v[-1]=='d' else 'd') in _nl})
 js=js.replace("'/*ECHTWOORDEN*/'",json.dumps(' '.join(_echt),ensure_ascii=False),1)
+# keuring 16 T2 (27-12): een letter erbij of eraf die een ander bestaand woord maakt (helpen/helen, kopen/knopen, kerk/klerk) telt niet als
+# tikfout, behalve een buiging: -s, -e of -n erbij of eraf aan het eind (feit/feite niet, maar wel staat/staats, rode/roden)
+def _buiging(x,v): k,l=(x,v) if len(x)>len(v) else (v,x); return k[:-1]==l and k[-1] in 'sen'
+_plus=sorted({x for v in _vws for x in _buren(v) if abs(len(x)-len(v))==1 and len(v)>=4 and x in _nl and x not in _vws and x[:1]==v[:1] and not _buiging(x,v)})
+assert "'/*ECHTPLUS*/'" in js, 'vraag.js: /*ECHTPLUS*/ niet gevonden'
+js=js.replace("'/*ECHTPLUS*/'",json.dumps(' '.join(_plus),ensure_ascii=False),1)
 # namen: woorden met een hoofdletter midden in een zin (na een kleine letter of komma en een spatie), zonder commentaar
 assert "'/*NAAMWOORDEN*/'" in js, 'vraag.js: /*NAAMWOORDEN*/ niet gevonden'
 _z=lambda t:''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c))
