@@ -74,6 +74,16 @@ const POORT = process.env.POORT || 8797;
       c('Je identiteit blijft', 'Je identiteit blijft niet je hele leven precies hetzelfde', true);
       c('Joden vieren', 'Joden vieren Divali niet', true);
       c('Het algoritme laat iedereen', 'Het algoritme laat niet iedereen precies dezelfde berichten zien', true);
+      // r4 (keuring 16 B6b/B9): middenveldvolgorde, leestekens, inspraak.3
+      c('De gemeenteraad wordt gekozen', 'De gemeenteraad wordt niet door de koning gekozen', true);
+      c('De provincie wordt geleid', 'De provincie wordt niet door de burgemeester geleid', true);
+      c('benoemd door de regeringen', 'Het Europees Parlement wordt niet door de regeringen benoemd', true);
+      c('winst van de koning', 'De verzorgingsstaat wordt niet uit de winst van de koning betaald', true);
+      c('Voetbal is de leukste sport', 'Voetbal is de leukste sport is geen feit', true);
+      c('Voetbal is de leukste sport', "'Voetbal is de leukste sport' is geen feit", true);
+      c('praten we er doorheen', 'Als iemand praat praten we er niet doorheen', true);
+      c('stemmen won', 'Het idee met de minste stemmen won niet', true);
+      c('CO2 maakt de aarde', 'CO2 maakt de aarde niet kouder', false);
       // B8: niet sterker dan de uitleg
       c('Bij een dilemma is er', 'Bij een dilemma is er geen antwoord dat goed is', false);
       c('Bij een dilemma is er', 'Bij een dilemma is er niet één antwoord dat goed is', false);
