@@ -77,9 +77,10 @@ for(let n=5;n<=12;n++){
         fbs:{[BB_LATER]:'Het plaatje is gemaakt toen het gebeurde of toen de persoon leefde. Dan is het een primaire bron.',[BB_TIJD]:'De maker was er zelf niet bij: het plaatje is pas later gemaakt. Dan is het een secundaire bron.',[BB_NOOIT]:'Dat kun je vaak wel weten. Kijk wanneer het plaatje gemaakt is en wanneer het gebeurde.'},
         uitleg:`${b.uitleg} Gemaakt: ${b.wanneer}. ${beeldBron(b)}`,kern:'beeldbron '+b.id} },
     // aantikken: welke plaatjes zijn later gemaakt? (minstens één van elke soort)
-    tikMaak:r=>{ const l=r.shuffle(pool), g=l.filter(b=>b.gemaakt==='later'), t=l.filter(b=>b.gemaakt==='tijd'); if(!g.length||t.length<3) return null;
+    tikMaak:r=>{ const l=r.shuffle(pool), g=l.filter(b=>b.gemaakt==='later'&&!/ na |dood/.test(wnr(b))),   // Alexander: '200 jaar na zijn dood' verklapt het
+        t=l.filter(b=>b.gemaakt==='tijd'); if(!g.length||t.length<3) return null;
       const ng=Math.min(g.length,r.int(1,2)), z=r.shuffle(g.slice(0,ng).concat(t.slice(0,4-ng)));
-      return {vraag:'Tik de bronnen aan die <b>later</b> gemaakt zijn, door iemand die er niet bij was.',woorden:z.map(b=>`${Cap(b.wat)}, gemaakt ${wnr(b)}`),goed:z.map((b,i)=>b.gemaakt==='later'?i:-1).filter(i=>i>=0),zinnen:true,
+      return {vraag:ng===1?'Tik de bron aan die <b>later</b> gemaakt is, door iemand die er niet bij was.':'Tik de <b>twee</b> bronnen aan die <b>later</b> gemaakt zijn, door iemand die er niet bij was.',woorden:z.map(b=>`${Cap(b.wat)}, gemaakt ${wnr(b)}`),goed:z.map((b,i)=>b.gemaakt==='later'?i:-1).filter(i=>i>=0),zinnen:true,
         uitleg:'Later gemaakt: '+z.filter(b=>b.gemaakt==='later').map(b=>b.wat).join(', ')+'. De makers waren er zelf niet bij: het zijn secundaire bronnen.'} },
     fig:v=>v.fig });
 }
