@@ -345,8 +345,14 @@ function indienenRest(it,res){
 function hintMogelijk(it){ if(it.vorm==='sab') return !!(SES&&SES.soort==='oefen'&&Q&&Q.sabStapGoed&&it.bron!=='spiegel');   // verbetervraag: goede zin gekozen, verbetering nog niet goed: nog één poging (27-12)
   const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
 // verbetering die alleen 'niet' of 'geen' toevoegt aan het foute stuk ('CO2 maakt de aarde niet kouder'): klopt, maar is niet precies (keuring 16 r4)
-function sabAlleenNiet(sb,res){ const k=s=>String(s||'').toLowerCase().replace(/<[^>]+>/g,' ').replace(/[^a-z0-9à-ÿ]+/g,' ').trim(), g=k(res&&res.gegeven), st=k(sb&&sb.stuk);
-  return !!st&&/\b(niet|geen)\b/.test(g)&&(' '+g+' ').includes(' '+st+' ') }
+function sabAlleenNiet(sb,res){   // keuring 16 r5/r6: hint alleen bij precies één niet/geen direct vóór het foute stuk (niet na een lidwoord), of bij alleen 'niet <stuk>'
+  if(!sb||!sb.stuk||sb.stuk.fout==null||typeof sabWoorden!=='function') return false;
+  const lc=w=>w.toLowerCase(), g=String(res&&res.gegeven||'').replace(/^\s*zin\s+\d+\s*:\s*/i,'');   // in de app staat er 'zin 2: ' voor
+  const T=sabWoorden(g).map(lc), F=sabWoorden(sb.fw).map(lc), S=sabWoorden(sb.stuk.fout).map(lc), s=sabWoorden(sb.stuk.voor).length, k=S.length;
+  if(!k) return false; const niet=w=>w==='niet'||w==='geen';
+  if(T.length===k+1&&niet(T[0])&&T.slice(1).join(' ')===S.join(' ')) return true;   // alleen het zinsdeel: 'niet kouder'
+  if(T.length!==F.length+1||!niet(T[s])||['de','het','een',"'n",'the','a','an'].includes(F[s-1])) return false;
+  return T.slice(0,s).join(' ')===F.slice(0,s).join(' ')&&T.slice(s+1).join(' ')===F.slice(s).join(' ') }
 function hintTekst(it,res){
   if(it.vorm==='sab'){ const sb=it.sab;   // keuring 16 K3/K4: in Taal en Engels gaat het om de vorm van het woord; groep 3-4 kort
     if((it.niv||9)<=2) return `<p>Goed gezien. Lees de zin nog eens.</p>`;
