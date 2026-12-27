@@ -433,7 +433,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'fd838193fc';
+const BOUW = '26f91d152a';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -4247,11 +4247,14 @@ function hintMogelijk(it){ if(it.vorm==='sab') return !!(SES&&SES.soort==='oefen
 // zonder 'bekende denkfout' en niet als zekere fout (melding Engels 27-12).
 function bijnaVorm(it,res){ return !!(res&&res.mis==='woordvorm'&&res.fb&&SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.bron!=='spiegel') }
 // verbetering die alleen 'niet' of 'geen' toevoegt aan het foute stuk ('CO2 maakt de aarde niet kouder'): klopt, maar is niet precies (keuring 16 r4)
-function sabAlleenNiet(sb,res){   // keuring 16 r5: alleen als er precies één 'niet' of 'geen' direct vóór of na het foute stuk staat en de rest gelijk is aan de foute zin
+function sabAlleenNiet(sb,res){   // keuring 16 r5/r6: hint alleen bij precies één niet/geen direct vóór het foute stuk (niet na een lidwoord), of bij alleen 'niet <stuk>'
   if(!sb||!sb.stuk||sb.stuk.fout==null||typeof sabWoorden!=='function') return false;
-  const T=sabWoorden(res&&res.gegeven).map(w=>w.toLowerCase()), F=sabWoorden(sb.fw).map(w=>w.toLowerCase()), s=sabWoorden(sb.stuk.voor).length, k=sabWoorden(sb.stuk.fout).length;
-  if(!k||T.length!==F.length+1) return false;
-  return [s,s+k].some(q=>(T[q]==='niet'||T[q]==='geen')&&T.slice(0,q).join(' ')===F.slice(0,q).join(' ')&&T.slice(q+1).join(' ')===F.slice(q).join(' ')) }
+  const lc=w=>w.toLowerCase(), g=String(res&&res.gegeven||'').replace(/^\s*zin\s+\d+\s*:\s*/i,'');   // in de app staat er 'zin 2: ' voor
+  const T=sabWoorden(g).map(lc), F=sabWoorden(sb.fw).map(lc), S=sabWoorden(sb.stuk.fout).map(lc), s=sabWoorden(sb.stuk.voor).length, k=S.length;
+  if(!k) return false; const niet=w=>w==='niet'||w==='geen';
+  if(T.length===k+1&&niet(T[0])&&T.slice(1).join(' ')===S.join(' ')) return true;   // alleen het zinsdeel: 'niet kouder'
+  if(T.length!==F.length+1||!niet(T[s])||['de','het','een',"'n",'the','a','an'].includes(F[s-1])) return false;
+  return T.slice(0,s).join(' ')===F.slice(0,s).join(' ')&&T.slice(s+1).join(' ')===F.slice(s).join(' ') }
 function hintTekst(it,res){
   if(it.vorm==='sab'){ const sb=it.sab;   // keuring 16 K3/K4: in Taal en Engels gaat het om de vorm van het woord; groep 3-4 kort
     if((it.niv||9)<=2) return `<p>Goed gezien. Lees de zin nog eens.</p>`;

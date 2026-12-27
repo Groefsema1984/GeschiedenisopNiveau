@@ -117,11 +117,11 @@ const POORT = process.env.POORT || 8797;
       const M = sb('Je moet [de minste] stemmen halen om te winnen.', 'de meeste');
       const h = (g, s, moet) => [g, !!sabAlleenNiet(s, { gegeven: g }), moet];
       return [h('De Tweede Kamer heeft niet 100 leden', T, true), h('de tweede kamer heeft niet 100 leden.', T, true), h('Kinderen mogen niet nooit meebeslissen', N, true),
-        h('De Tweede Kamer heeft 100 niet leden', T, true), h('De burgemeester wordt door de niet inwoners gekozen', B, false), h('De niet burgemeester wordt door de inwoners gekozen', B, false),
+        h('De Tweede Kamer heeft 100 niet leden', T, false), h('zin 1: De Tweede Kamer heeft niet 100 leden', T, true), h('niet 100', T, true), h('zin 1: niet 100', T, true), h('100 niet', T, false), h('Je moet niet de minste stemmen halen om te winnen', M, true), h('Je moet de niet minste stemmen halen om te winnen', M, false), h('Kinderen mogen nooit niet meebeslissen', N, false), h('De burgemeester wordt door de niet inwoners gekozen', B, false), h('De niet burgemeester wordt door de inwoners gekozen', B, false),
         h('door de niet burgemeester', B, false), h('minste niet', M, false), h('Je moet de minste niet', M, false), h('De Tweede Kamer heeft 100 leden', T, false),
         h('De Tweede Kamer heeft niet 150 leden', T, false), h('Niet de Tweede Kamer heeft 100 leden', T, false), h('De Tweede Kamer heeft niet niet 100 leden', T, false),
         h('Kinderen mogen nooit niet geen meebeslissen', N, false),
-        ['hintTekst toont de zin', /maak hem precies/.test(hintTekst({ vorm: 'sab', sab: T, niv: 5 }, { gegeven: 'De Tweede Kamer heeft niet 100 leden' })), typeof sabRuim === 'function' || sabEigen(T)],   // taalvak: daar gaat het om de vorm, geen feitenhint
+        ['hintTekst toont de zin', /maak hem precies/.test(hintTekst({ vorm: 'sab', sab: T, niv: 5 }, { gegeven: 'zin 1: De Tweede Kamer heeft niet 100 leden' })), typeof sabRuim === 'function' || sabEigen(T)],   // taalvak: daar gaat het om de vorm, geen feitenhint
         ['hintTekst zonder niet', /maak hem precies/.test(hintTekst({ vorm: 'sab', sab: T, niv: 5 }, { gegeven: 'De Tweede Kamer heeft 120 leden' })), false]];
     });
     hints.forEach(([g, r, m]) => ok(r === m, `hint "maak hem precies" bij "${g}": ${m ? 'ja' : 'nee'}`));
