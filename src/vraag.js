@@ -110,7 +110,7 @@ const NL_LANG = /^(.*[^aeiou])?(aa|ee|oo|uu)([^aeiouyj])$/;          // lange kl
 const nlZv = x => x.replace(/s$/, 'z').replace(/f$/, 'v');
 // Kwaliteitsronde 27-12 (16, A3): korte Engelse leenwoorden krijgen een meervoud op -s (bots, robots, prompts, bugs).
 // Een vaste lijst, zodat gewone Nederlandse woorden (bom/bommen, pot/potten) niet ook op -s goed tellen.
-const NL_LEEN_S = new Set('robot prompt bug account app chip game link website blog vlog laptop hacker tablet gamer influencer like post tweet selfie meme cookie update download upload chat podcast trend hashtag'.split(' '));
+const NL_LEEN_S = new Set('robot chatbot prompt bug account app chip game link website blog vlog laptop hacker tablet gamer influencer like post tweet selfie meme cookie update download upload chat podcast trend hashtag'.split(' '));
 function nlMeervouden(w) {
   const r = [];
   if (NL_ONREGELMATIG[w]) return NL_ONREGELMATIG[w];
