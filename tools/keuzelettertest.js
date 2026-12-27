@@ -20,4 +20,7 @@ t('<p>Who is speaking?</p>',[{t:'Speaker A'},{t:'Speaker B'}],'123456','Speaker 
 t('<p>Choose the right sentence.</p>',[{t:'A dog is barking.'},{t:'The dog are barking.'}],'ABCDEF','Engels lidwoord A: letters');
 t('<p>Welke vitamine zit in sinaasappels?</p>',[{t:'Vitamine C'},{t:'Vitamine D'}],'ABCDEF','vitamine C is geen keuzeletter');
 t('<p>Wat is een a?</p>',[{t:'Een klinker'},{t:'Een medeklinker'}],'ABCDEF','gewoon woord met a: letters');
+// punt 6 r2: docentscherm, flits en werkblad kijken ook naar het plaatje en de tekst, net als de vraag zelf
+for(const b of ['docent.js','flits.js','werkblad.js']){ const p=path.join(__dirname,'..','src',b); if(!fs.existsSync(p)) continue;
+  const z=fs.readFileSync(p,'utf8'), ok=!/keuzeLabels\(it\.vraag,/.test(z); if(!ok) fout++; console.log((ok?'✓ ':'✗ ')+b+': keuzeletters met plaatje en tekst') }
 if(fout){ console.log(fout+' fout(en)'); process.exit(1) } console.log('Keuzeletters botsen niet met letters in plaatje, tabel of keuzes');
