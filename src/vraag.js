@@ -683,8 +683,9 @@ function uitwerkingHtml(it){
 function vormModel(){ return '' }
 function modelHtml(){ return '' }
 function andersHtml(it){
-  const ld=LD[it.ld]; if(!ld.anders) return typeof document!=='undefined'&&document.querySelector('#qbody .modelsteun')?'':`<p>${ld.uitleg}</p>`;   // de regel staat al boven de vraag: niet twee keer dezelfde tekst (melding Engels 27-12)
-  const a=ld.anders(it.v); return `<p>${typeof a==='string'?a:a.tekst}</p>`;
+  const ld=LD[it.ld], a=ld.anders?ld.anders(it.v):null, t=a==null?'':typeof a==='string'?a:a.tekst;
+  if(!ld.anders||t===ld.uitleg) return typeof document!=='undefined'&&document.querySelector('#qbody .modelsteun')?'':`<p>${ld.uitleg}</p>`;   // de regel staat al boven de vraag: niet twee keer dezelfde tekst (melding Engels 27-12; ook als anders = uitleg, keuring 16 r2)
+  return `<p>${t}</p>`;
 }
 // Zelfuitleg bij het uitgewerkte voorbeeld: "Iemand schrijft X. Welke fout is dat?" (uit fouten(v) van het leerdoel)
 function foutAnalyseVraag(ld,v,r){
