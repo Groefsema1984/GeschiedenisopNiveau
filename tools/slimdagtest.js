@@ -95,6 +95,12 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
     await p.evaluate(()=>{ localStorage.removeItem('opn-slimrest-vak'); sessionStorage.clear() });
     s=await laad('slim=15&slims=0'); ok(s.tot>Date.now()+14*60000,'?slims=0 is ongeldig: geen ster na 15 s, gewoon een kwartier (V2)');
     s=await laad('slim=15&slims=14'); ok(s.tot>Date.now()+14*60000,'?slims=14 is ook ongeldig');
+    s=await laad('slim=15&slims=014'); ok(s.tot>Date.now()+14*60000,'?slims=014 (voorloopnul) is ongeldig (V2d)');
+    s=await laad('slim=15&slims=00000'); ok(s.tot>Date.now()+14*60000,'?slims=00000 is ongeldig');
+    ok(await p.evaluate(()=>{ const echt=Date.now, n=1e12; Date.now=()=>n; try { return opnMinuten(n+59000)==='even'&&opnMinuten(n+60000)==='1 minuut'&&opnMinuten(n+61000)==='2 minuten'&&opnMinuten(n+119000)==='2 minuten'&&opnMinuten(n+300000)==='5 minuten' } finally { Date.now=echt } }),'opnMinuten: even, 1 minuut, 2 minuten (naar boven afgerond)');
+    await p.evaluate(()=>{ sessionStorage.setItem('opn-slim-tot',String(Date.now()+300000)); sessionStorage.setItem('opn-slim-deel','herhaal') });
+    ok(/Deel 1 · herhalen · nog 5 minuten/.test(await klok()),'grote Slimme Start: "Deel 1 · herhalen · nog 5 minuten" (T3)');
+    await p.evaluate(()=>sessionStorage.removeItem('opn-slim-deel'));
     await p.evaluate(()=>{ localStorage.setItem('opn-slimrest-vak',JSON.stringify({d:(d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())(new Date()),deel:'vak',rest:5000})); sessionStorage.clear() });
     s=await laad(); ok(s.tot<=Date.now()+901000,'bewaarde rest 5000: hooguit een kwartier (M2)');
     await p.evaluate(()=>{ localStorage.setItem('opn-slimrest-vak',JSON.stringify({d:(d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate())(new Date()),deel:'vak',rest:0})); sessionStorage.clear() });
