@@ -296,7 +296,7 @@ function sabZinGoed(getypt,sb){
     return false }) }
 // Eigen vraag (bijv. Geschiedenis: "Bij welk tijdvak hoort die zin wel?"): geen verbetering van de zin zelf. Burgerschap vraagt
 // "Hoe moet het wel?": dat is wel een verbetering (keuring 16 B1, 27-12).
-const sabEigen = sb => !!(sb&&sb.vraag&&!/^hoe moet\b[^?]*\bwel\?/i.test(String(sb.vraag).trim()));   // ook 'Hoe moet "snuffeld" wel?' (Taal, Engels)
+const sabEigen = sb => !!(sb&&sb.vraag&&!/^(hoe moet\b[^?]*\bwel\?|herschrijf\b)/i.test(String(sb.vraag).trim()));   // ook 'Hoe moet "snuffeld" wel?' (Taal, Engels)
 const SAB_ONTKEN=new Set(['niet','geen','nooit','nergens','niemand','alleen','maar','behalve','zonder','uitgezonderd','soms','weinig']);
 const SAB_NIET_NA=new Set(['altijd','alleen','alle','allemaal','iedereen','overal','elke','ieder','nooit']);
 /* Ruimer nakijken van een verbetering (keuring 16, 27-12). Alleen in de feitenvakken, alleen als het foute stuk [ ] bekend is,
@@ -311,7 +311,7 @@ function sabRuim(getypt,sb){
   const s=sabWoorden(sb.stuk.voor).length, k=sabWoorden(sb.stuk.fout).length, pre=F.slice(0,s), post=F.slice(s+k);
   const A=(sb.stuk.inZin||[sb.juist]).map(sabWoorden).filter(a=>a.length);
   // zinnen uit de uitleg, elk apart (een stuk mag niet over een zinsgrens lopen)
-  const Z=String(sb.uitleg||'').replace(/<[^>]+>/g,' ').split(/[.!?]+(?:\s|$)/).map(sabWoorden).filter(z=>z.length);
+  const Z=String(sb.uitleg||'').replace(/<[^>]+>/g,' ').split(/[.!?:;]+(?:\s|$)/).map(sabWoorden).filter(z=>z.length);
   const eindVanZin=x=>Z.some(z=>z.length>=x.length&&x.every((w,n)=>z[z.length-x.length+n]===w));
   return A.some(a=>{ for(let i=0;i+a.length<=T.length;i++){ if(!a.every((x,n)=>T[i+n]===x)) continue;
     const voor=T.slice(0,i), na=T.slice(i+a.length);
