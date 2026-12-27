@@ -66,6 +66,16 @@ function normTekst(s,ld={}){
 // ld.streng: precies zo nakijken (bijvoorbeeld als het lidwoord zelf het antwoord is).
 const soepelTekst = t => t.normalize('NFD').replace(/\p{M}/gu,'').replace(/([\p{L}\p{N}])\s*-+\s*(?=\p{L})/gu,'$1 ').replace(/\s+/g,' ').trim();
 const zonderLidwoord = t => t.replace(/^(?:de|het|een|'t)\s+(?=\S)/,'');   // alleen van de invoer: "de Ruyter" mag niet als "Ruyter" goed tellen
+// 25-12 (keuring 16, onterecht fout): een rangtelwoord in cijfers is hetzelfde als voluit ("1e Wereldoorlog" = "Eerste Wereldoorlog",
+// "1ste" en "1de" ook), en bij een eeuw mag een Romeins cijfer ("XVI" of "XVIe eeuw" = "16e eeuw"). Niet bij ld.streng.
+const RANG_WOORD = ['eerste','tweede','derde','vierde','vijfde','zesde','zevende','achtste','negende','tiende','elfde','twaalfde','dertiende','veertiende','vijftiende','zestiende','zeventiende','achttiende','negentiende','twintigste','eenentwintigste'];
+const romeinsGetal = r => { const w={i:1,v:5,x:10,l:50,c:100}; let n=0; for(let k=0;k<r.length;k++){ const a=w[r[k]], b=w[r[k+1]]||0; n+= a<b?-a:a } return n };
+function rangNorm(t){
+  t=t.replace(/\b(\d+)\s*(?:ste|de|e)\b/g,'$1e').replace(/\p{L}+/gu,w=>{ const i=RANG_WOORD.indexOf(w); return i<0?w:(i+1)+'e' });
+  const m=t.match(/^(de )?([ivxlc]+)(e)?( eeuw)?$/); if(m&&(m[4]||m[3]||t===m[2])){ const n=romeinsGetal(m[2]); if(n>0&&n<=21) t=(m[1]||'')+n+'e'+(m[4]||'') }
+  return t }
+// alleen als het goede antwoord zelf een rangtelwoord of eeuw bevat; anders geldt de gewone naamregel (keuring 16: 'groot' mocht niet goed zijn bij Hugo de Groot)
+function rangGelijk(a,b){ const ra=rangNorm(a), rb=rangNorm(b); if(!/\b\d+e\b/.test(rb)) return false; return ra===rb||ra+' eeuw'===rb||ra===rb+' eeuw'||('de '+ra)===rb||ra===('de '+rb) }
 function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng), alle=[].concat(goed);
   // bij een gewoon zelfstandig naamwoord ("het huishouden", "het Franse leger") mag het lidwoord ook in het antwoord wegvallen,
   // bij een naam niet ("de Ruyter", "De Gelderlander", "De Nachtwacht van Rembrandt"). Naam = een van de goede antwoorden
@@ -73,7 +83,7 @@ function tekstGelijk(x,goed,ld){ const a=normTekst(x,ld), soepel=!(ld&&ld.streng
   const kaal=g=>NORM_QUOTES(g).replace(/<[^>]+>/g,'').trim();
   const naam=alle.some(g=>/\p{Lu}[\p{L}\p{N}'’.-]*$/u.test(kaal(g)));
   return alle.some(g=>{ const b=normTekst(g,ld); if(a===b) return true; if(!soepel||!a) return false; const sa=soepelTekst(a), sz=soepelTekst(zonderLidwoord(a)), sb=soepelTekst(b);
-    return sa===sb||sz===sb||(!naam&&(sa===soepelTekst(zonderLidwoord(b))||sz===soepelTekst(zonderLidwoord(b)))) }) }
+    return sa===sb||sz===sb||(!naam&&(sa===soepelTekst(zonderLidwoord(b))||sz===soepelTekst(zonderLidwoord(b))))||rangGelijk(sa,sb)||rangGelijk(sz,soepelTekst(zonderLidwoord(b))) }) }
 // 25-12 (Sander: "lampje" bij licht; voorstel en keuring 16): bij een gewoon woord tellen enkelvoud, meervoud, verkleinwoord
 // en de vorm met -e als hetzelfde woord (lamp, lampen, lampje, lampjes), en mag er "je" voor of "aan" achter staan ("je lampjes aan").
 // Niet bij ld.streng, niet bij vakbegrippen uit BEGRIP (daar alleen de lijst), niet bij namen en niet bij getallen.
