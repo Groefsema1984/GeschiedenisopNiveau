@@ -433,7 +433,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '075fcfb1ad';
+const BOUW = 'a96712b9d8';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -892,13 +892,13 @@ const NL_LANG = /^(.*[^aeiou])?(aa|ee|oo|uu)([^aeiouyj])$/;          // lange kl
 const nlZv = x => x.replace(/s$/, 'z').replace(/f$/, 'v');
 // Kwaliteitsronde 27-12 (16, A3): korte Engelse leenwoorden krijgen een meervoud op -s (bots, robots, prompts, bugs).
 // Een vaste lijst, zodat gewone Nederlandse woorden (bom/bommen, pot/potten) niet ook op -s goed tellen.
-const NL_LEEN_S = new Set('bot robot prompt bug account app chip game link website blog vlog laptop hacker tablet gamer influencer like post tweet selfie meme cookie update download upload chat podcast trend hashtag'.split(' '));
+const NL_LEEN_S = new Set('robot prompt bug account app chip game link website blog vlog laptop hacker tablet gamer influencer like post tweet selfie meme cookie update download upload chat podcast trend hashtag'.split(' '));
 function nlMeervouden(w) {
   const r = [];
   if (NL_ONREGELMATIG[w]) return NL_ONREGELMATIG[w];
   if (NL_LEEN_S.has(w)) return [w + 's'];
   // 16 A3: -aar na een onbeklemtoonde lettergreep krijgt -s en -en (verzamelaars, leraren/leraars, jagers-verzamelaars)
-  if (/[^aeiou]aar$/.test(w) && (w.match(/[aeiouy]+/g) || []).length >= 3) return [w + 's', w.slice(0, -3) + 'aren'];
+  if (/[^aeiou]aar$/.test(w) && !/(jaar|haar|baar)$/.test(w) && (w.match(/[aeiouy]+/g) || []).length >= 3) return [w + 's', w.slice(0, -3) + 'aren'];   // niet bij -jaar, -haar, -baar (keuring 16: schrikkeljaren, isobaren)
   // samenstelling: het laatste deel bepaalt het meervoud (toeslag/toeslagen, werkdag/werkdagen, fietspad/fietspaden).
   // Voorstuk minstens 3 letters en niet op ge-/be- (geslot, beweg, opgeslag zijn werkwoordstammen; keuring K2)
   if (!NL_GEEN_SAMEN.has(w)) for (let i = 3; i <= w.length - 3; i++) { const st = w.slice(i), vs = w.slice(0, i);
@@ -964,8 +964,9 @@ function zonderInleiding(x,goed){ const t=String(x==null?'':x).replace(/\s+/g,' 
   const rest=t.replace(INLEIDING,''); return /\S/.test(rest)?rest:null }
 // Kwaliteitsronde 27-12 (16, A3): volksnamen tellen in enkelvoud en meervoud, met of zonder hoofdletter (Germaan = Germanen).
 // Alleen voor een vaste lijst volken (16: persoonsnamen blijven streng, dus "Karels" telt niet bij Karel).
+// geen ['frank','franken']: de Franken telde dan goed bij Anne Frank (keuring 16, 27-12)
 const VOLKEN=[['romein','romeinen'],['germaan','germanen'],['bataaf','bataven'],['batavier','batavieren'],['kelt','kelten'],['fries','friezen'],
-  ['frank','franken'],['saks','saksen'],['viking','vikingen'],['noorman','noormannen'],['griek','grieken'],['egyptenaar','egyptenaren'],
+  ['saks','saksen'],['viking','vikingen'],['noorman','noormannen'],['griek','grieken'],['egyptenaar','egyptenaren'],
   ['geus','geuzen'],['hugenoot','hugenoten'],['patriot','patriotten'],['prinsgezinde','prinsgezinden'],['kanunnefaat','kanunnefaten'],
   ['hun','hunnen'],['moor','moren'],['spanjaard','spanjaarden'],['indiaan','indianen'],['azteek','azteken'],['mongool','mongolen']];
 function volkGelijk(x,goed,ld){ if(ld&&ld.streng) return false;

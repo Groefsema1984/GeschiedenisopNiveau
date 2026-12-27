@@ -6,6 +6,6 @@ const t=(x,g,v)=>{ const r=vm.runInContext(`(tekstGelijk(${JSON.stringify(x)},${
   console.log((r===v?'✓':'✗')+' '+JSON.stringify(x)+' bij '+JSON.stringify(g)+' -> '+r); if(r!==v) process.exitCode=1 };
 t('het is bezetting','bezetting',true); t('dat is filtreren','filtreren',true); t('het is de bezetting','bezetting',true); t('ik denk de Unie van Utrecht','de Unie van Utrecht',true);
 t('Het is een afweging','afweging',true); t('dat heet democratie','democratie',true); t('het is','bezetting',false); t('het is niet bezetting','bezetting',false);
-t('het is laat','het is laat',true); t('bots','bot',true); t('robots','robot',true); t('prompts','prompt',true); t('bommen','bom',true); t('boms','bom',false); t('pots','pot',false);
+t('het is laat','het is laat',true); t('bots','botten',false); t('botten','bot',true); t('schrikkeljaars','schrikkeljaar',false); t('isobaars','isobaar',false); t('wortelhaars','wortelhaar',false); t('de Franken','Frank',false); t('Franken','Anne Frank',false); t('robots','robot',true); t('prompts','prompt',true); t('bommen','bom',true); t('boms','bom',false); t('pots','pot',false);
 t('Germaan','Germanen',true); t('Romein','Romeinen',true); t('viking','Vikingen',true); t('Vikingen','Viking',true); t('Bataaf','Bataven',true); t('Batavier','Batavieren',true);
 t('Romeins','Romeinen',false); t('Germ','Germanen',false); t('jagers-verzamelaars','jager-verzamelaar',true); t('Karels','Karel',false); t('Kelt','Kelten',true); t('Friezen','Fries',true); t('Geuzen','geus',true); t('Romeinen','Grieken',false);
