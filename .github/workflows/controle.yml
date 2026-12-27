@@ -33,6 +33,8 @@ jobs:
         run: node tools/motortest.js
       - name: Bijna goed bij een andere woordvorm
         run: node tools/woordvormtest.js
+      - name: Dashboard niveautoets
+        run: node tools/dashboardtoetstest.js
       - name: Getal in woorden en kringloop
         run: node tools/getalwoordtest.js
       - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
