@@ -1,4 +1,4 @@
-// ===== Spelfout bij een begrip: goed rekenen, één keer goed overtikken, later nog eens terug (Sander 27-12, voorstel + keuring 16) =====
+// ===== Spelfout bij een begrip: goed rekenen, één keer goed overtikken, later nog eens terug (27-12, voorstel + keuring 16) =====
 // Een open antwoord met één tikfout (tikfoutGoed in vraag.js) telt goed voor het begrip. Het kind ziet de foute letters gemarkeerd en
 // tikt het woord één keer goed over voordat het verder kan ("copy, cover, compare"). Niveau 1-4 (groep 3-6): in vakjes, één per letter,
 // zoals in Topo. Vanaf groep 7: het hele woord typen; gaat dat mis, dan alsnog vakjes. Bij een begrip van meer woorden alleen het foute

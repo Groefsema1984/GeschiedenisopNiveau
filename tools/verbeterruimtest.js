@@ -1,4 +1,4 @@
-// Verbetervraag (De Saboteur) ruimer nakijken en kiezen uit drie (Sander 27-12, voorstel + akkoord).
+// Verbetervraag (De Saboteur) ruimer nakijken en kiezen uit drie (27-12, voorstel + akkoord).
 // Feitenvakken: een ontkenning van de foute zin en een goede woordgroep in een langere zin tellen goed; uitzonderingen, het foute stuk
 // en getallen niet. Alle vakken met een verbetervraag: na een foute verbetering nog één poging, daarna kiezen uit drie.
 // Gebruik: POORT=8797 node tools/verbeterruimtest.js
@@ -19,8 +19,9 @@ const POORT = process.env.POORT || 8797;
       if (typeof TH !== 'undefined') for (const t of Object.values(TH)) for (const x of (t.sab || [])) alle.push(sabMetStuk(x));
       for (const k of Object.keys(LD)) { if (!LD[k].sab) continue; for (let n = 1; n < 12; n++) { try { const it = maakItem(k, { vorm: 'sab', trede: 3, seed: n * 7919 }); if (it && it.sab) alle.push(it.sab) } catch (e) {} } }
       const vind = t => alle.find(x => x.stuk && x.fw.includes(t));
-      const uit = [], mis = []; const c = (t, g, moet) => { const sb = vind(t); if (sb) uit.push([g, !!sabRuim(g, sb), moet]); else mis.push(t) };
-      // Sanders voorbeelden (27-12)
+      const goedV = (g, sb) => !!(tekstGelijk(g, [sb.juist].concat(sb.alt || []), { hoofd: false }) || sabZinGoed(g, sb) || sabRuim(g, sb));   // zoals het nakijken in vraag.js
+      const uit = [], mis = []; const c = (t, g, moet) => { const sb = vind(t); if (sb) uit.push([g, goedV(g, sb), moet]); else mis.push(t) };
+      // voorbeelden uit de praktijk (27-12)
       c('De burgemeester wordt door de inwoners gekozen', 'De burgemeester wordt niet door de inwoners gekozen', true);
       c('De burgemeester wordt door de inwoners gekozen', 'de burgemeester wordt niet door de inwoners gekozen.', true);
       c('De burgemeester wordt door de inwoners gekozen', 'niet door de inwoners gekozen', true);
@@ -35,11 +36,20 @@ const POORT = process.env.POORT || 8797;
       c('Kinderrechten gelden alleen', 'Kinderrechten gelden alleen niet voor kinderen in Nederland', false);
       c('Een gezin bestaat altijd', 'Een gezin bestaat altijd niet uit een vader, een moeder en kinderen', false);
       c('Een gezin bestaat altijd', 'Geen gezin bestaat altijd uit een vader, een moeder en kinderen', false);
-      c('stemhokje zei een buurman', 'In het stemhokje zei geen buurman wat hij moest kiezen', true);
+      c('stemhokje zei een buurman', 'In het stemhokje zei geen buurman wat hij moest kiezen', false);
       c('De Tweede Kamer heeft', 'De Tweede Kamer heeft niet 75 leden', false);
       c('kiesdrempel van', 'Er is geen kiesdrempel van vijf procent', false);
       c('kiesdrempel van', 'Er is een kiesdrempel van niet vijf procent', false);
       c('Na vier weken', 'Na vier weken heb ik niet 8 euro gespaard', false);
+      // keuring 16 r2: ontkenningen alleen als ze per vraag met de hand in {…} staan
+      c('De rechters krijgen hun opdrachten', 'De rechters niet krijgen hun opdrachten van de minister', false);
+      c('De rechters krijgen hun opdrachten', 'De rechters krijgen hun opdrachten niet van de minister', true);
+      c('Joden vieren', 'Joden vieren geen Divali', true);
+      c('Joden vieren', 'Pesach Divali', false);
+      c('Beledigen en aanzetten', 'Beledigen en aanzetten tot haat zijn niet altijd toegestaan', false);
+      c('Voetbal is de leukste sport', '"Voetbal is de leukste sport" is een niet feit', false);
+      c('Voetbal is de leukste sport', 'geen feit', true);
+      c('Het idee met de', 'Het idee met de niet minste stemmen won', false);
       // B4: geen vrije extra woorden achter het goede stuk
       c('Kinderrechten gelden alleen', 'voor alle kinderen in Nederland', false);
       c('Kinderrechten gelden alleen', 'voor alle kinderen behalve in Afrika', false);
