@@ -433,7 +433,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '801643755b';
+const BOUW = '06fedfeb30';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -3076,7 +3076,7 @@ const PERSP = [
  {id:'napoleon',soort:'gevolg',tv:7,ev:'de Franse tijd in Nederland',a:['een ambtenaar','Napoleon brengt nieuwe wetten en orde.'],z:['een moeder','Mijn zoon moet vechten in het leger van Napoleon.'],r:'Ze merkten elk een andere kant van zijn bestuur'},
  {id:'fabriek',soort:'geld',tv:8,ev:'de fabrieken rond 1870',a:['een fabriekseigenaar','Mijn fabriek maakt veel en goedkoop dankzij de machines.'],z:['een kind in de fabriek','Ik werk twaalf uur per dag en ben altijd moe.'],r:'De een verdiende eraan, de ander moest zwaar werken'},
  {id:'kinderwet',soort:'geld',tv:8,ev:'het Kinderwetje van 1874',a:['een fabrikant','Zonder kinderen worden mijn producten duurder.'],z:['een voorstander van de wet','Kinderen onder de twaalf horen niet in een fabriek.'],r:'De een dacht aan winst, de ander aan de kinderen'},
- {id:'kiesrecht',soort:'macht',tv:8,ev:'het vrouwenkiesrecht rond 1900',a:['een voorstander','Vrouwen betalen ook belasting, dus ze moeten mogen stemmen.'],z:['een tegenstander','Politiek is voor mannen. Vrouwen horen thuis.'],r:'Ze dachten anders over wat vrouwen mochten'},
+ {id:'kiesrecht',soort:'macht',tv:8,ev:'het vrouwenkiesrecht rond 1890',a:['een voorstander','Vrouwen betalen ook belasting, dus ze moeten mogen stemmen.'],z:['een tegenstander','Politiek is voor mannen. Vrouwen horen thuis.'],r:'Ze dachten anders over wat vrouwen mochten'},
  {id:'java',soort:'geld',tv:8,ev:'het cultuurstelsel op Java',a:['een Nederlandse bestuurder','De koffie en suiker van Java maken Nederland rijk.'],z:['een boer op Java','Ik moet koffie telen in plaats van rijst voor mijn gezin.'],r:'Nederland verdiende eraan, de boeren werden uitgebuit',oordeel:'Door dit stelsel leden veel boeren op Java honger.'},
  {id:'vluchteling',soort:'gevolg',tv:9,ev:'de Eerste Wereldoorlog',a:['een Belgische vluchteling','In Nederland is geen oorlog. Hier zijn we veilig.'],z:['een Nederlandse boer bij de grens','Er komen zoveel mensen. Is er wel genoeg eten?'],r:'De een zocht veiligheid, de ander maakte zich zorgen'},
  {id:'bezetting',soort:'strijd',tv:9,ev:'de Duitse bezetting',a:['een NSB\'er','Duitsland brengt orde. We moeten met ze samenwerken.'],z:['iemand van het verzet','De bezetter is de vijand. Wij helpen onderduikers.'],r:'Ze kozen een andere kant in de oorlog',oordeel:'De NSB werkte samen met de Duitse bezetter. Die vervolgde en doodde veel mensen.'},
