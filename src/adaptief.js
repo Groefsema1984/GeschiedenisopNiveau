@@ -309,12 +309,20 @@ function volgende(ctx){
 const jongVoorbeeld = id => !!(LD[id] && LD[id].niv <= 2 && LD[id].stappen && S && (S.niv || 1) <= 2);
 function plaatjesVraag(ctx,niv,recent,inScope){
   if(!['slim','domein'].includes(ctx.modus)||typeof SES==='undefined'||!SES||SES.soort!=='oefen'||!SES.n) return null;
-  if((SES.i||0)<Math.floor(SES.n/2)||(SES.figN||0)>=2||tweeKeerMc()) return null;
+  if((SES.i||0)<Math.floor(SES.n/2)||(SES.figN||0)>=2||(SES.plN||0)>=2||tweeKeerMc()) return null;   /* hoogstens 2 gestuurde vragen per ronde (16) */
+  // keuring 16: beide proefgroepen krijgen evenveel van deze leerdoelen; groep 'o' krijgt de vraag zonder plaatje, zodat alleen het plaatje verschilt
   const zonder=l=>l.proef&&typeof proefGroep==='function'&&proefGroep(l.id,l.proef)==='o';
-  const kand=LDS.filter(l=>l.plaatjes&&l.opties&&l.niv<=niv&&inScope(l.id)&&!zonder(l)&&!recent.slice(-2).includes(l.id));
+  const kand=LDS.filter(l=>l.plaatjes&&l.opties&&l.niv<=niv&&inScope(l.id)&&!recent.slice(-2).includes(l.id));
   if(!kand.length) return null;
-  const l=kand[Math.floor(Math.random()*kand.length)], x=ldS(l.id);
-  return maakItem(l.id,{trede:x.tr||3,vorm:'mc',bron:x.tr===0?'nieuw':'oefen'});
+  const nieuwFig=x=>x.fig&&!(SES.figZien||[]).includes(x.fig);
+  // willekeurige volgorde; per leerdoel een paar pogingen, maar nooit een plaatje dat het kind deze ronde al zag
+  // (N&T: soms maar 1-2 schema's per leerdoel). Groep 'o' krijgt meteen de vraag zonder plaatje. Geen nieuw plaatje te vinden: niet sturen.
+  for(const l of kand.sort(()=>Math.random()-0.5)){
+    const x=ldS(l.id), opt={trede:x.tr||3,vorm:'mc',bron:x.tr===0?'nieuw':'oefen'};
+    if(zonder(l)){ const it=maakItem(l.id,opt); it.plaatjesBeurt=true; return it }
+    for(let p=0;p<8;p++){ const it=maakItem(l.id,opt); if(nieuwFig(it)){ it.plaatjesBeurt=true; return it } }
+  }
+  return null;
 }
 // ---------- Afwisselregel voor het hele oefenen (24-12) ----------
 // Nooit drie meerkeuzevragen achter elkaar. Elke getoonde oefenvraag telt mee (ook spiegel-, herhaal-, onderhoud-, succes- en
@@ -345,7 +353,7 @@ function nietMcItem(ctx,gehad){ const niv=ctx.niv||S.niv, recent=ctx.recent||[];
   for(const l of kand.slice(0,8)){ let x=null; try{ x=afgewisseld(itemVoor(l.id)) }catch(e){}
     if(x&&x.vorm!=='mc'&&!tweelingSleutels(x).some(k=>(gehad||[]).includes(k))) return x }
   return null }
-function vormGetoond(it){ const h=oefenVormen(); if(h&&it){ h.push(it.vorm); if(h.length>10) h.shift(); if(it.fig) SES.figN=(SES.figN||0)+1;   /* plaatjes in deze ronde tellen (N&T 28-12) */
+function vormGetoond(it){ const h=oefenVormen(); if(h&&it){ h.push(it.vorm); if(h.length>10) h.shift(); if(it.fig||it.plaatjesBeurt) SES.figN=(SES.figN||0)+1; if(it.fig) (SES.figZien=SES.figZien||[]).push(it.fig); if(it.plaatjesBeurt) SES.plN=(SES.plN||0)+1;   /* plaatjes in deze ronde tellen (N&T 28-12); een gestuurde beurt telt ook voor proefgroep 'o' (keuring 16) */
   // één leerdoel oefenen: een getoonde vraag uit een ander leerdoel is een tussenvraag (label, telt niet mee); tel hoeveel vragen sindsdien
   if(SES.ctx&&SES.ctx.modus==='ld'&&SES.ctx.ld){ if(it.ld!==SES.ctx.ld) it.tussen=true; SES.sindsTussen=it.tussen?0:(SES.sindsTussen==null?99:SES.sindsTussen)+1 } } }
 function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?(jongVoorbeeld(id)?1:3):x.tr,bron:x.tr===0?'nieuw':'oefen'};
