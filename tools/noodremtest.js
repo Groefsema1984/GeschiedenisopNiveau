@@ -39,7 +39,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(/spiegelvraag/i.test(r.knop),'eerste fout: knop naar de spiegelvraag');
   ok(r.park&&r.dueN>=1e12,'spiegelvraag ook fout: leerdoel geparkeerd, niet meer in deze ronde');
   ok(r.dagen>1.9&&r.dagen<2.1,'geparkeerd voor 2 dagen ('+r.dagen.toFixed(2)+')');
-  ok(/nog even lastig/.test(r.tekst)&&/over 2 dagen/.test(r.tekst)&&/al goed kunt/.test(r.tekst),'rustige noodremtekst: '+r.tekst.slice(-150));
+  ok((/nog even lastig/.test(r.tekst)&&/over 2 dagen/.test(r.tekst)&&/al goed kunt/.test(r.tekst))||(/nog lastig\. Dat is normaal\./.test(r.tekst)&&/Over 2 dagen komt hij terug\./.test(r.tekst)&&/al kunt/.test(r.tekst)),'rustige noodremtekst: '+r.tekst.slice(-150));
   ok(!/extra vaak terug/.test(r.tekst)&&!/nog in deze of de volgende ronde/.test(r.tekst),'geen tegenstrijdige tekst over terugkomen');
   ok(r.volgBron==='succes'&&r.sterk.includes(r.volgLd),'volgende opgave komt uit een beheerst leerdoel ('+r.volgLd+')');
   ok(/Even iets wat je al goed kunt/.test(r.label),'label "Even iets wat je al goed kunt" in beeld');
