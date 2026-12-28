@@ -41,10 +41,19 @@ let OPN_KOPPELEN = OPN_APP && (() => { try { return /[?&]koppelen=1/.test(locati
       else localStorage.removeItem('opn-slimrest-vak'); }
     if (deel === 'herhaal' && /^[A-Za-z &]{2,30}$/.test(volgend)) sessionStorage.setItem('opn-slim-volgend', volgend); else sessionStorage.removeItem('opn-slim-volgend');
     /* gelezen: weg uit het adres. De terugknop (Android, iOS vegen) in deel 2 start zo geen nieuw deel 1 (keuring 16 SR18) */
+    sessionStorage.setItem('opn-slim-len', String(Math.max(0, (+sessionStorage.getItem('opn-slim-tot') || 0) - Date.now()))); sessionStorage.removeItem('opn-slim-gemeld');   /* lengte van dit blok, voor de meting */
     ['slim', 'slims', 'slimverder', 'deel', 'volgend'].forEach(k => q.delete(k)); const z = q.toString();
     history.replaceState(history.state, '', location.pathname + (z ? '?' + z : '') + location.hash);
   }
 } catch (e) { } })();
+// Slimme Start meten (Sander 28-12, privacy 19): per afgerond of gestopt blok één event { t: 'slim', vak, deel, min }.
+// Geen tijdstip, volgorde of apparaat: de server bewaart alleen deze vier velden, en alleen bij thuisaccounts.
+function opnSlimMeld() { try {
+  const deel = opnSlimDeel(), tot = +sessionStorage.getItem('opn-slim-tot') || 0, len = +sessionStorage.getItem('opn-slim-len') || 0;
+  if (!tot || !len || (deel !== 'herhaal' && deel !== 'nieuw') || sessionStorage.getItem('opn-slim-gemeld') === String(tot) || typeof event !== 'function' || typeof OPN_VAK === 'undefined') return;
+  sessionStorage.setItem('opn-slim-gemeld', String(tot));
+  event({ t: 'slim', vak: OPN_VAK.id, deel, min: Math.max(0, Math.min(15, Math.round((len - Math.max(0, tot - Date.now())) / 60000))) });
+} catch (e) { } }
 const opnSlimDeel = () => { try { return sessionStorage.getItem('opn-slim-deel') || ''; } catch (e) { return ''; } };
 const opnSlimVolgend = () => { try { return sessionStorage.getItem('opn-slim-volgend') || ''; } catch (e) { return ''; } };
 // Een oude Slimme Start (tabblad bleef bv. 's nachts open, tijd al meer dan een uur om) telt niet meer: dan verdwijnt
@@ -231,6 +240,7 @@ function opnSlimBalk() {
   const wat = deel === 'herhaal' ? 'Deel 1 · herhalen' : deel === 'nieuw' ? 'Deel 2 · nieuwe stof' : 'Slimme Start';
   if (rest > 0) { b.textContent = '⏱ ' + (deel ? wat + ' · nog ' + opnMinuten(tot) : 'Nog ' + opnMinuten(tot) + ' voor een ster'); b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
   else {
+    opnSlimMeld();   /* tijd om: blok telt */
     const vrij = !OPN_SLIM_BEZIG.includes(opnSchermNu);
     b.textContent = !vrij ? '⏱ Tijd is om · maak dit af' : volgend ? '✓ Klaar! Naar deel 2 →' : '✓ Klaar! Terug naar alle vakken →';   /* kort: 1-2 regels (SR20) */
     if (vrij) { b.href = klaarUrl(); b.style.pointerEvents = 'auto'; b.style.opacity = '1'; } else { b.removeAttribute('href'); b.style.pointerEvents = 'none'; b.style.opacity = '.92'; }
@@ -271,6 +281,7 @@ function opnSlimNaRonde(el, vorig) {
       b.onclick = () => { if (Date.now() >= opnSlimTot()) { knop.remove(); opnSlimNaRonde(el, vorig); return; }   /* tijd intussen om: geen nieuwe ronde meer */
         try { OPN_VAK.verder(vorig); } catch (e) { } };
     } else if (rest <= 0) {
+      opnSlimMeld();
       p.textContent = volgend ? 'Deel 1 is klaar!' : 'Je Slimme Start is klaar!';
       b.textContent = volgend ? 'Door naar deel 2: ' + volgend + ' →' : 'Terug naar alle vakken →';
       const u = opnStartUrl(); b.href = u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1');
@@ -291,6 +302,7 @@ function opnSlimNaRonde(el, vorig) {
       st.style.cssText = 'display:block;margin:10px auto 0;background:none;border:0;color:#0C1D48;font:600 15px/1.2 system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;min-width:120px;padding:8px 16px;border-radius:10px';
       st.onfocus = () => { st.style.outline = '3px solid #0C1D48'; st.style.outlineOffset = '2px'; }; st.onblur = () => { st.style.outline = ''; };
       st.onclick = () => { const u = opnStartUrl(), bijna = opnSlimTot() - Date.now() < 15000;   /* minder dan 15 s over: telt als klaar (keuring 16 SR2) */
+        opnSlimMeld();   /* gestopt: de minuten tot nu tellen */
         try { ['opn-slim-tot', 'opn-slim-deel', 'opn-slim-volgend', 'opn-slim-start'].forEach(k => sessionStorage.removeItem(k)); localStorage.removeItem('opn-slimrest-vak'); } catch (e) { }
         location.href = bijna ? u + (u.indexOf('?') > -1 ? '&' : '?') + (volgend ? 'verder=1' : 'slimklaar=1') : u; };
       knop.appendChild(st);
