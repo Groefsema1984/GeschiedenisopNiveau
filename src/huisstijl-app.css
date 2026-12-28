@@ -117,6 +117,16 @@ body[data-fase=jong] .optie,body[data-fase=midden] .optie{font-size:19px;font-we
 .vsleep{opacity:.35}
 .tlvolg.vdoelactief{outline:2px dashed var(--lijn);outline-offset:4px;border-radius:8px}
 .tlvolg.vboven{outline-color:var(--acc)}
+.plaatssleep{cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.plaatssleep img{-webkit-user-drag:none;pointer-events:none}
+.plaatssleep img{max-height:34vh;width:auto;max-width:100%}
+.plaatssleep.psleep{opacity:.45}
+.pspook{padding:4px}.pspook img{width:100px;height:auto;display:block;border-radius:4px}
+.plaatslijn{list-style:none;margin:10px 0 0;padding:0 0 0 14px;border-left:4px solid var(--lijn)}
+.plaatslijn li{margin:6px 0}.plaatsrij{width:100%;text-align:left}.plaatsrij small{opacity:.75}
+.plaatsrij.pboven{outline:3px solid var(--acc);outline-offset:2px}
+.plaatslijn.vdoelactief{border-left-color:var(--acc)}
+.waarom{margin-top:10px}.waarom .optie{display:block;width:100%;margin:6px 0;text-align:left}
 /* Vroeger en nu (groep 3-4) */
 .vnkaart .vraag{font-size:22px;line-height:1.35}
 .vnopties{display:grid;gap:12px;margin:14px 0}

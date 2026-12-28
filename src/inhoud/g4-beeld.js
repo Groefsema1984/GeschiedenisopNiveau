@@ -38,7 +38,7 @@ for(let n=1;n<=12;n++){
       const tijdvakVraag = n>=2 && !b.geenTv && (tekstInBeeld(b)||r.f()<.35);   // geenTv: jaartal en tijdvak van het onderwerp lopen uiteen
       if(tijdvakVraag){ const ander=buren(b.tv,beeldTot(n)).slice(0,5);
         return {fig:beeldFig(b),vraag:`${beeldOnder(b)} Uit welk tijdvak komt wat je ziet?`,goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv),
-          openVraag:`${beeldOnder(b)} Uit welk tijdvak komt wat je ziet?${TYP_TV}`,open:tvToon(b.tv),alt:tvAlt(b.tv),uitleg} }
+          openVraag:`${beeldOnder(b)} Uit welk tijdvak komt wat je ziet?${TYP_TV}`,open:tvToon(b.tv),alt:tvAlt(b.tv),uitleg,kern:'beeldbron '+b.id} }
       const fout=(b.soort==='persoon'?soortgenoten:soortgenoten.concat(anders)).map(x=>x.wat);
       const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}. Wat je ziet, hoort bij tijdvak ${b.tv}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit.${x.tv!==b.tv?` Het hoort bij tijdvak ${x.tv}.`:''} Kijk nog eens goed naar de afbeelding.`]));
       return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),fbs,
