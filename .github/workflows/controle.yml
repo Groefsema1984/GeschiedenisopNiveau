@@ -31,6 +31,8 @@ jobs:
         run: node tools/controleer.js
       - name: Gedeelde leermotor gelijk aan de andere vakken (motortest)
         run: node tools/motortest.js
+      - name: Slimme Start meten (alleen vier velden)
+        run: node tools/slimmeldtest.js
       - name: Bijna goed bij een andere woordvorm
         run: node tools/woordvormmotortest.js
       - name: Zeker en Twijfel (geen Gok meer, uitleg en voorlezen)
