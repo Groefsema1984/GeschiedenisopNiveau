@@ -25,7 +25,7 @@ let fout = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if 
     u.groeiEerst = (() => { const k = [...document.querySelectorAll('.rechterkol > .kaart')]; return k.length && k[0].classList.contains('groeikaart') })();
     ds.forEach(d => window.__b[d.id] = 90); go('home');
     u.tekst0 = klaarTekst(n); u.knop = !!document.querySelector('.groeitoets button[onclick*="toetsIntro"]'); u.klaar = klaarVoorToets(n); u.open = toetsOpen(n);
-    ds.forEach((d, i) => window.__b[d.id] = i === ds.length - 1 ? 70 : 90); u.tekstEen = klaarTekst(n); { const kl=S.klas; S.klas='groep 3'; u.jong=klaarTekst(n); S.klas=kl; }
+    ds.forEach((d, i) => window.__b[d.id] = i === ds.length - 1 ? 70 : 90); u.tekstEen = klaarTekst(n); { const kl=S.klas; S.klas='groep 3'; u.jong=klaarTekst(n); const ki0=S.klasinst; S.klasinst={toetsVrij:false}; u.jongSlot=klaarTekst(n); S.klasinst=ki0; S.klas=kl; }
     // keuring 16: toets op slot bij de leerkracht
     ds.forEach(d => window.__b[d.id] = 90); const ki = S.klasinst; S.klasinst = Object.assign({}, ki || {}, { toetsVrij: false }); go('home');
     u.slotTekst = klaarTekst(n); u.slotGroei = (document.querySelector('.groeikaart') || {}).textContent || ''; u.slotKnop = !!document.querySelector('button[onclick*="toetsIntro"]'); u.slotTwee = ((document.querySelector('.groeikaart') || {}).textContent || '').split('juf of meester').length - 1;
@@ -35,6 +35,7 @@ let fout = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if 
   ok(r.label.length === 1 && r.label[0] === r.tekst1, 'label op de domeinkaart: ' + r.label.join(' | '));
   ok(r.tekstEen === 'Dit beheers je goed. Nog 1 onderdeel tot de toets.', 'enkelvoud: ' + r.tekstEen);
   ok(r.jong === 'Dit gaat goed! Nog 1 onderdeel tot de toets.', 'groep 3-4: ' + r.jong);
+  ok(r.jongSlot === 'Dit gaat goed! Nog 1 onderdeel. Daarna opent je juf of meester de toets.' && r.jongSlot.split(/[.!] /).every(z => z.split(' ').length <= 8), 'groep 3-4 op slot, korte zinnen: ' + r.jongSlot);
   ok(r.tekst0 === 'Dit beheers je goed. Je kunt de toets maken.', 'alles op 80%: ' + r.tekst0);
   ok(r.inGroei && !r.losseKaart, 'niveautoets staat in Jouw groei, niet meer als losse kaart onderaan');
   ok(r.slotTekst === 'Dit beheers je goed. Je juf of meester zet de toets open.' && !r.slotKnop && /juf of meester zet de toets open/.test(r.slotGroei) && !/Klaar voor de toets van/.test(r.slotGroei) && !/gaat open als/.test(r.slotGroei), 'toets op slot: geen "Klaar voor de toets", wel "je juf of meester zet de toets open"');
