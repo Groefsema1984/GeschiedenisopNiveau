@@ -22,4 +22,11 @@ ok(/Bijna! Probeer het nog één keer\./.test(ui)&&/Goed! Nu klopt de vorm ook\.
 ok(!/foutenbank\(it,[^;]*res\.goed\?/.test(ad)||/res\.goed&&!res\.woordvorm\?/.test(ad),'goed na een woordvorm gaat niet de foutenbank in');
 ok(!/function misTag\(fb,tag/.test(mc)||/if\(tag==='woordvorm'\) return 'Woordvorm \(betekenis goed\)'/.test(mc),'docent ziet "Woordvorm (betekenis goed)", geen spelling');
 ok(!/leesSteun\(\)&&\['L'/.test(vr)||/\(!mis\|\|mis==='woordvorm'\)&&leesSteun\(\)/.test(vr),'dyslexiemodus wordt niet strenger door een woordvorm');
+// Twee keer achter elkaar een woordvorm (Winning, dan weer winning): gewone fout, niet zeker, niet in de foutenbank (melding Engels 28-12)
+{ const regel=ui.match(/  if\(Q\.hint&&Q\.hint\.vorm&&!res\.goed&&res\.mis==='woordvorm'\)\{[^\n]*\}/); ok(!!regel,'tweede woordvorm herkend');
+  const Q={hint:{vorm:true,zeker:null}}; const res={goed:false,mis:'woordvorm',zeker:true}; if(regel) eval(regel[0]);
+  ok(res.zeker===null&&res.vormWeer===true,'tweede woordvorm: niet zeker en gemarkeerd');
+  const Q2={hint:{vorm:true}}; const r2={goed:false,mis:'misconceptie',zeker:true}; if(regel) eval(regel[0].replace(/Q\./g,'Q2.').replace(/res\./g,'r2.'));
+  ok(r2.zeker===true&&!r2.vormWeer,'een andere fout na de hint blijft gewoon tellen');
+  ok(/if\(\(it\.trede===3\|\|it\.bron==='spiegel'\)&&!res\.vormWeer\) foutenbank\(/.test(ad),'tweede woordvorm gaat niet de foutenbank in'); }
 console.log(fout?fout+' fout(en)':'Alles goed'); process.exit(fout?1:0);
