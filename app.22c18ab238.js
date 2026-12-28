@@ -433,7 +433,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '3a1580570e';
+const BOUW = '22c18ab238';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -1936,6 +1936,10 @@ function tweelingSleutels(it){ if(!it) return [];
   if(vr&&antw&&!['koppel','volgorde','tik','sab'].includes(it.vorm)) uit.push(schoon(it.tekst).slice(0,80)+'|'+vr+'|'+antw);   // bij koppel, volgorde, tik en sab zegt de opdrachtzin alleen niet genoeg
   if(it.vorm==='tik'&&it.tik&&vr){ const w=(it.tik.woorden||[]).map(String), g=[].concat(it.tik.goed==null?[]:it.tik.goed);   // zelfde tikvraag = zelfde opdracht, zelfde woorden en dezelfde goede woorden (24-12). Op de woorden zelf en niet op hun plek: een geschudde luistervraag blijft dezelfde, twee zinnen met de goede op plek 0 zijn verschillend
     uit.push('tik|'+vr+'|'+w.slice().sort().join(' ')+'|'+g.map(i=>w[i]==null?String(i):w[i]).sort().join(' ')) }
+  // koppel en volgorde (melding Sander 28-12: dezelfde koppel- of volgordevraag kwam twee of drie keer in één toets): wat het kind ziet,
+  // los van de volgorde waarin het op het scherm staat
+  if(it.vorm==='koppel'&&Array.isArray(it.paren)) uit.push('koppel|'+it.paren.map(x=>schoon(Array.isArray(x)?x.join(' = '):JSON.stringify(x))).sort().join('|'));
+  if(it.vorm==='volgorde'&&Array.isArray(it.stappen)) uit.push('volg|'+vr+'|'+it.stappen.map(x=>schoon(Array.isArray(x)?x[0]:x)).sort().join('|'));
   // zelfde vraagtekst en zelfde goede antwoord in hetzelfde leerdoel = zelfde vraag, welke vorm of keuzes er ook bij staan
   const nrm=t=>(t!=null&&typeof t==='object'?JSON.stringify(t):String(t==null?'':t)).replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ').toLowerCase().replace(/[^\p{L}\p{N} ]/gu,' ').replace(/\s+/g,' ').trim();
   const q=it.sab?nrm('sab '+(it.sab.intro||'')+' '+(it.sab.fw||'')):nrm(it.vraag||it.v), gd=nrm(it.antw!=null?it.antw:(it.opties||[]).filter(o=>o.goed).map(o=>o.t).join(' '));
