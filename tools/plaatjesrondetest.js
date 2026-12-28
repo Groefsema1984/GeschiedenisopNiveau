@@ -17,7 +17,7 @@ const POORT = process.env.POORT || 8765;
     l.plaatjes = true; const gOud = window.proefGroep; window.proefGroep = () => 'b';   // groep met plaatjes
     ses(); const it = plaatjesVraag(ctx, l.niv, [], inS); u.met = it && { ld: it.ld, vorm: it.vorm, fig: !!it.fig, beurt: !!it.plaatjesBeurt }; u.heeftFig = !!l.fig; window.proefGroep = gOud;
     ses({ plN: 2 }); u.maxPl = plaatjesVraag(ctx, l.niv, [], inS);
-    window.proefGroep = () => 'b'; ses(); const e1 = plaatjesVraag(ctx, l.niv, [], inS); ses({ figZien: e1 && e1.fig ? [e1.fig] : [] }); let her = 0; for (let k = 0; k < 10; k++) { const e2 = plaatjesVraag(ctx, l.niv, [], inS); if (e1 && e1.fig && e2 && e2.fig === e1.fig) her++ } u.herhaal = her; const fNu = l.fig; l.fig = () => '<svg vast></svg>'; ses({ figZien: ['<svg vast></svg>'] }); u.alGezien = plaatjesVraag(ctx, l.niv, [], inS); l.fig = fNu; window.proefGroep = gOud;
+    window.proefGroep = () => 'b'; ses(); const e1 = plaatjesVraag(ctx, l.niv, [], inS); ses({ figZien: e1 && e1.fig ? [e1.fig] : [] }); let her = 0; for (let k = 0; k < 10; k++) { const e2 = plaatjesVraag(ctx, l.niv, [], inS); if (e1 && e1.fig && e2 && e2.fig === e1.fig) her++ } u.herhaal = her; const fNu = l.fig; l.fig = () => '<svg vast></svg>'; ses({ figZien: ['<svg vast></svg>'] }); u.alGezien = plaatjesVraag(ctx, l.niv, [], inS); { const oudPr = l.proef; l.proef = 'testproef'; window.proefGroep = () => 'o'; ses({ figZien: ['<svg vast></svg>'] }); u.oAlGezien = plaatjesVraag(ctx, l.niv, [], inS); l.proef = oudPr; window.proefGroep = () => 'b' } l.fig = fNu; window.proefGroep = gOud;
     ses({ i: 2 }); u.vroeg = plaatjesVraag(ctx, l.niv, [], inS);
     ses({ figN: 2 }); u.genoeg = plaatjesVraag(ctx, l.niv, [], inS);
     ses({ vormen: ['mc', 'mc'] }); u.tweeMc = plaatjesVraag(ctx, l.niv, [], inS);
@@ -42,6 +42,7 @@ const POORT = process.env.POORT || 8765;
   ok(r.maxPl === null, 'hoogstens 2 gestuurde vragen per ronde');
   ok(r.herhaal === 0, 'een plaatje dat het kind deze ronde al zag, komt niet terug (' + r.herhaal + ' van 10)');
   ok(r.alGezien === null, 'is er alleen een plaatje dat het kind al zag, dan stuurt de motor niet');
+  ok(r.oAlGezien === null, "groep 'o' wordt ook niet gestuurd als groep 'n' geen nieuw plaatje zou krijgen");
   ok(r.oTelt === 1, "een gestuurde beurt telt ook in groep 'o' mee, ook zonder plaatje");
   ok(r.telt === 1, 'vormGetoond telt alleen vragen met een plaatje');
   ok(r.volgende === r.ld, 'volgende() kiest het leerdoel met plaatjes');
