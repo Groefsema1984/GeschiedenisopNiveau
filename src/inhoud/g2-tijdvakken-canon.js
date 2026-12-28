@@ -34,7 +34,10 @@ const fbKa = x => `Dat kenmerkend aspect hoort bij tijdvak ${x.tv} (${tvKlein(TV
 // goede antwoorden bij een getypt tijdvak: naam, nummer, 'tijdvak 3', 'de tijd van monniken en ridders'
 // tvToon: zo laten we het goede antwoord zien als je naam of nummer mag typen (Sander 25-12: nummer én naam in de uitleg)
 const tvToon = k => `tijdvak ${k}: ${TV(k).naam}`;
-const tvAlt = k => { const t=TV(k); return [t.naam,tvNaam(k),String(k),'tijdvak '+k,'tijdvak '+k+': '+t.naam,'de tijd van '+tvKlein(t),'tijd van '+tvKlein(t)] };
+// ronde 28-12: nummer en naam samen mogen met of zonder leesteken ertussen ("tijdvak 2 Grieken en Romeinen", "Grieken en Romeinen (2)"), en "tijdvak twee"
+const TV_WOORD = ['','een','twee','drie','vier','vijf','zes','zeven','acht','negen','tien'];
+const tvAlt = k => { const t=TV(k); return [t.naam,tvNaam(k),String(k),'tijdvak '+k,'tijdvak '+k+': '+t.naam,'tijdvak '+k+' '+t.naam,k+' '+t.naam,t.naam+' ('+k+')',t.naam+' '+k,
+  'tijdvak '+TV_WOORD[k],'tijdvak '+TV_WOORD[k]+' '+t.naam,'de tijd van '+tvKlein(t),'tijd van '+tvKlein(t)] };
 const naamAlt = c => (c.alt||[]).concat([c.naam.replace(/^(De|Het) /,'')]);
 const TYP_TV = ' <span class="zacht klein">Typ de naam of het nummer van het tijdvak.</span>';
 // tijdlijn: een eigen item plus anderen uit pool, minstens 25 jaar uit elkaar, gesorteerd van oud naar nieuw
@@ -173,7 +176,25 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
 // ---------- Begrippen ----------
 // 'begrip|betekenis' (po = basisschool, vo = onderbouw)
 // andere woorden die ook goed zijn bij een getypt begrip
-const BEGRIP_ALT = {edelman:['edele','edelen','edelvrouw','heer','leenheer','adel']};
+// keuring 27-12: zelfde begrip als ander woord of andere woordsoort telt ook goed (zelfde lijst als de canonvragen)
+const BEGRIP_ALT = {edelman:['edele','edelen','edelvrouw','heer','leenheer','adel','edellieden','edelman'],
+ neutraal:['neutraliteit','de neutraliteit','neutraal blijven'], onafhankelijk:['onafhankelijkheid','de onafhankelijkheid'],
+ collaboratie:['collaboreren'], bezetting:['bezet','bezetten'], bevrijding:['bevrijden','bevrijd'],
+ bekeren:['bekering','de bekering'], centralisatie:['centraliseren'], emancipatie:['emanciperen'], dekolonisatie:['dekoloniseren'],
+ industrialisatie:['industrialiseren'], ontzuiling:['ontzuilen'],
+ VOC:['verenigde oost-indische compagnie','de verenigde oost-indische compagnie'], WIC:['west-indische compagnie','de west-indische compagnie','geoctrooieerde west-indische compagnie'],
+ Opstand:['tachtigjarige oorlog','de tachtigjarige oorlog','80-jarige oorlog','de 80-jarige oorlog'],
+ 'scheiding der machten':['trias politica','de trias politica','machtenscheiding','scheiding van de machten','scheiding van machten'],
+ kiesrecht:['stemrecht','het stemrecht'], watersnoodramp:['watersnood','de watersnood'], 'Europese Unie':['eu','de eu'],
+ Jodenster:['davidster','de davidster','jodensterren'], Holocaust:['shoah','de shoah'], Vikingen:['noormannen','de noormannen','viking','de viking'],
+ vazal:['leenman','de leenman'], leenstelsel:['feodalisme','het feodalisme','feodaal stelsel','het feodaal stelsel','feodale stelsel','het feodale stelsel'],
+ nationaalsocialisme:['nazisme','het nazisme'], veeteelt:['veehouderij','de veehouderij'], Hanze:['hanzeverbond','het hanzeverbond'],
+ 'jager-verzamelaar':['jagers-verzamelaars','jagers verzamelaars','de jagers-verzamelaars'], Germanen:['germaan','de germaan'], Romeinen:['romein','de romein'],
+ Deltawerken:['deltawerk','het deltawerk'], grafgift:['grafgeschenk','grafgiften','grafgeschenken'], kasteel:['burcht','de burcht'],
+ pelgrim:['bedevaartganger','pelgrims','bedevaartgangers'], boekdrukkunst:['boekdrukken','het boekdrukken','drukkunst','de drukkunst'],
+ 'Franse tijd':['franse overheersing','de franse overheersing'], stoommachine:['stoommotor','de stoommotor'], horige:['lijfeigene','horigen','lijfeigenen'],
+ 'polytheïsme':['veelgodendom','het veelgodendom','polytheisme'], 'monotheïsme':['monotheisme'], missionaris:['zendeling','de zendeling','missionarissen','zendelingen'],
+ crisis:['economische crisis','de economische crisis','crisistijd']};
 const BEGRIPPEN = {
  1:{po:['jager-verzamelaar|iemand die leeft van jagen, vissen en planten zoeken','nomade|iemand die geen vaste woonplaats heeft en rondtrekt','landbouw|het verbouwen van gewassen zoals graan','veeteelt|het houden van dieren zoals koeien, schapen en geiten','hunebed|een grafkamer van grote zwerfkeien','prehistorie|de tijd waarin mensen nog niet konden schrijven','archeoloog|iemand die resten uit het verleden opgraaft en onderzoekt','steentijd|de lange periode waarin mensen hun werktuigen vooral van steen maakten','grafgift|een voorwerp dat bij een dode in het graf werd gelegd','zwerfkei|een grote steen, in de ijstijd meegevoerd door het ijs'],
     vo:['landbouwsamenleving|een samenleving waarin de meeste mensen leven van het verbouwen van gewassen en het houden van vee','vuursteen|harde steen waarvan werktuigen zoals bijlen en messen werden gemaakt','landbouwrevolutie|de overgang van jagen en verzamelen naar landbouw en een vaste woonplaats']},
@@ -185,7 +206,7 @@ const BEGRIPPEN = {
     vo:['burgerij|de inwoners van een stad met burgerrecht, zoals kooplieden en ambachtslieden','centralisatie|het bundelen van de macht bij één centraal bestuur','investituurstrijd|de strijd tussen paus en keizer over wie bisschoppen mocht benoemen','staatsvorming|het ontstaan van een staat met één bestuur, één wet en één leger','agrarisch-urbane samenleving|een samenleving met zowel boeren op het platteland als steden met handel']},
  5:{po:['ontdekkingsreis|een reis naar onbekende gebieden over zee','boekdrukkunst|het drukken van boeken met losse letters, uitgevonden rond 1450','renaissance|de tijd waarin men de kunst van Grieken en Romeinen herontdekte','beeldenstorm|het vernielen van beelden in katholieke kerken in 1566','protestant|een christen die zich afkeerde van de katholieke kerk','Opstand|de strijd van de Nederlanden tegen de Spaanse koning','geus|een opstandeling die tegen de Spaanse koning vocht','ketter|iemand die iets anders gelooft dan de kerk leert','kompas|een instrument met een naald die naar het noorden wijst'],
     vo:['reformatie|de hervorming van de kerk waardoor protestantse kerken ontstonden','humanisme|een beweging van geleerden die de klassieke teksten bestudeerden en de mens centraal zetten','expansie|uitbreiding van macht of gebied','aflaat|een bewijs van de kerk dat je minder straf kreeg voor je zonden','inquisitie|een rechtbank van de katholieke kerk die ketters vervolgde']},
- 6:{po:['regent|een rijke burger die de stad of het land bestuurde','Republiek|een land zonder koning, zoals de Zeven Verenigde Nederlanden','stadhouder|de legeraanvoerder en belangrijkste bestuurder van een gewest in de Republiek','Gouden Eeuw|de zeventiende eeuw, toen de Republiek rijk werd door handel','kolonie|een gebied ver weg dat door een ander land wordt bestuurd','plantage|een grote boerderij in de koloniën met tot slaaf gemaakte arbeiders','VOC|de Verenigde Oost-Indische Compagnie, een handelsbedrijf dat handel dreef in Azië','WIC|de West-Indische Compagnie, die handel dreef met Afrika en Amerika','specerijen|kruiden zoals peper, kruidnagel en nootmuskaat uit Azië'],
+ 6:{po:['regent|een rijke burger die de stad of het land bestuurde','Republiek|een land zonder koning, zoals de Zeven Verenigde Nederlanden','stadhouder|de legeraanvoerder en belangrijkste bestuurder van een gewest in de Republiek','Gouden Eeuw|de zeventiende eeuw, toen de Republiek rijk werd door handel','kolonie|een gebied ver weg dat door een ander land wordt bestuurd','plantage|een grote boerderij in de koloniën met tot slaaf gemaakte arbeiders','VOC|het Nederlandse handelsbedrijf voor Azië, vanaf 1602','WIC|het Nederlandse handelsbedrijf voor Afrika en Amerika, vanaf 1621','specerijen|kruiden zoals peper, kruidnagel en nootmuskaat uit Azië'],
     vo:['absolutisme|een bestuursvorm waarbij een vorst alle macht heeft','handelskapitalisme|een economie waarin kooplieden geld investeren in handel om winst te maken','aandeelhouder|iemand die een deel van een bedrijf bezit en meedeelt in de winst','wetenschappelijke revolutie|de verandering waarbij kennis werd gezocht met waarnemingen en proeven','monopolie|het recht om als enige te handelen in een product of gebied']},
  7:{po:['pruik|kunstmatig haar dat rijke mensen droegen','verlichting|een stroming die vond dat mensen hun verstand moesten gebruiken','revolutie|een snelle, grote verandering, vaak met geweld tegen het bestuur','patriot|iemand die in de achttiende eeuw meer invloed voor burgers wilde','slavernij|het bezitten en verhandelen van mensen alsof ze eigendom zijn','guillotine|een valbijl waarmee tijdens de Franse Revolutie veel mensen werden onthoofd','Franse tijd|de periode van 1795 tot 1813, onder Franse invloed of bestuur'],
     vo:['abolitionisme|de beweging die de slavernij wilde afschaffen','grondrechten|rechten die voor iedereen gelden, zoals vrijheid van meningsuiting','scheiding der machten|het verdelen van de macht over wetgevende, uitvoerende en rechtsprekende organen','ancien régime|de oude orde voor de Franse Revolutie, met een vorst, adel en geestelijkheid','verlicht absolutisme|een vorst met alle macht die wel regeerde volgens de ideeën van de verlichting']},

@@ -1,6 +1,6 @@
 // ===== Automatische kwaliteitscontrole van opgaven (itemanalyse per opgavesjabloon) =====
 // Een opgavesjabloon = leerdoel + vraagvorm (bv. "V4.terugrekenen|mc"). Na elke opgave stuurt de app
-// een klein event naar de Sheet: goed/fout, Zeker/Gok, tijd, overgeslagen, en of de leerling sterk is.
+// een klein event naar de Sheet: goed/fout, Zeker/Twijfel, tijd, overgeslagen, en of de leerling sterk is.
 // Code.gs telt alles op en zet sjablonen die slecht werken op "Geblokkeerd" (bv. bijna iedereen fout,
 // vaak overgeslagen, of sterke leerlingen maken hem vaker fout dan zwakke). De app haalt die lijst op
 // en biedt geblokkeerde sjablonen niet meer aan; sjablonen die goed werken krijgen vaker een beurt.
@@ -53,7 +53,18 @@ function itemExtra(it,res,skip){
   const kaal=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
   const x={vc:vraagCode(it)}, vt=kaal(it.vraag); if(vt) x.vt=vt.slice(0,120);
   if(!skip&&res&&!res.goed&&Array.isArray(it.opties)&&it.opties.some(o=>kaal(o.t)===kaal(res.gegeven))) x.kz=kaal(res.gegeven).slice(0,80);
+  if(it.proef&&typeof it.proef==='object'){ x.proef=it.proef; x.pi=it.pi?1:0 }   /* werkvormen meten: {vorm:'n'|'o'} en of dit de proefvorm was */
   return x;
+}
+// Werkvormen meten (besluit 25-12, keuring 16 en 19; r2 26-12): bij een leerdoel met een proef (ld.proef = vorm) komt een
+// thuiskind in groep n (met de nieuwe vorm) of o (zonder). De groep komt uit de pseudoniem-id van het kind (S.id), dus op elk
+// apparaat dezelfde en niets nieuws op het apparaat of de server. Per leerdoel en vorm onafhankelijk (murmur3-menging).
+// School, pilot en demo doen niet mee: die krijgen altijd de gewone stof. Beide groepen krijgen volwaardige lesstof.
+function proefGroep(ldId,vorm){
+  if(!S||!S.id||!S.gezin||S.pilot||S.school||S.demo||S.demoAcc||(typeof demoModus!=='undefined'&&demoModus)) return '';
+  let h=2166136261; for(const c of String(S.id)+'|'+vorm+'|'+ldId){ h^=c.charCodeAt(0); h=Math.imul(h,16777619)>>>0 }
+  h^=h>>>16; h=Math.imul(h,0x85ebca6b)>>>0; h^=h>>>13; h=Math.imul(h,0xc2b2ae35)>>>0; h^=h>>>16;
+  return (h>>>31)?'o':'n';
 }
 
 // ===== Twijfelvragen: melden, uitzetten en vervangen (zie KWALITEIT.md, punt 5) =====
@@ -176,9 +187,26 @@ function meldLijst(){
   return MELD_LIJST;
 }
 const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+// Kwaliteitsronde 27-12 (16): de melding bewaart de vraag zoals het kind hem zag. Bij een koppel-, volgorde-, tik-,
+// verbeter- of stappenvraag staat die niet in it.vraag maar in een eigen veld.
+function meldVraagTekst(it){ if(!it) return '';
+  /* de vraag zoals het kind hem op het scherm zag (keuring 16 punt 7): bij een tikvraag met het aantal (tikVraagMetAantal) en de
+     woorden om aan te tikken, bij 'twee' de inleiding met beide deelvragen, bij een schrijfopdracht de taak */
+  if(it.vorm==='tik'&&it.tik){ const t=it.tik, q=typeof tikVraagMetAantal==='function'&&Array.isArray(t.goed)?tikVraagMetAantal(t):t.vraag;
+    const w=(t.woorden||[]).map(String), g=Array.isArray(t.goed)?t.goed:[];
+    /* hele zinnen om aan te tikken (bewijszinnen): eerst de goede, anders valt die bij 400 tekens weg (keuring 16 punt 7 r2) */
+    if(!t.zin&&w.join(' | ').length+String(q||'').length>300&&g.length) return [q,'Goed: '+g.map(i=>w[i]).filter(Boolean).join(' | '),'Andere: '+w.filter((x,i)=>!g.includes(i)).join(' | ')].filter(x=>typeof x==='string'&&x.trim()).join(' ');
+    return [q,w.join(t.zin?' ':' | ')].filter(x=>typeof x==='string'&&x.trim()).join(' ') }
+  if(it.vorm==='twee'&&it.twee) return [it.twee.intro].concat((it.twee.delen||[]).map((d,k)=>(k+1)+'. '+d.vraag)).filter(x=>typeof x==='string'&&x.trim()).join(' ');
+  if(it.vorm==='opdracht'&&it.opdr&&typeof it.opdr.taak==='string') return it.opdr.taak;
+  const v=[it.sab&&it.sab.intro, it.vorm==='volgorde'&&it.vvraag, it.vorm==='koppel'&&it.kvraag,
+  it.v3&&it.v3.vraag, it.vraag].find(x=>typeof x==='string'&&x.trim()); return meldVraagVoor(v||'') }
+/* een lange vraag met eerst een tekst (Taal schrijfopdracht, Engels L11): de vraagzin zelf vooraan, anders valt hij bij 400 tekens weg */
+function meldVraagVoor(t){ const plat=String(t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim(); if(plat.length<=400) return t;
+  const m=/([^.!?:]{3,}\?)[^?]*$/.exec(plat); return m?m[1].trim()+' · '+plat:t }
 function meldStuur(){
   if(!MELD) return; const {it,res}=MELD; const r=document.querySelector('input[name="meldReden"]:checked');
-  const vc=vraagCode(it), reden=r?r.value:'antwoord', vraag=meldTekst(it.vraag,400), opties=it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'';
+  const vc=vraagCode(it), reden=r?r.value:'antwoord', vraag=meldTekst(meldVraagTekst(it),400), opties=it.opties?it.opties.map(o=>meldTekst(o.t,80)).join(' | ').slice(0,400):'';
   const basis={vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,niv:it.niv,reden,vraag,opties};
   const anoniem=!S||!S.id||S.demo||demoModus||!serverModus();
   const gewoon=()=>{ if(anoniem) meldAnoniem(basis); else event({t:'melding',vc,sj:sjKey(it.ld,it.vorm),ld:it.ld,vorm:it.vorm,niv:it.niv,reden,vraag,opties,

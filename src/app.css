@@ -588,3 +588,25 @@ body.filmopen{overflow:hidden}
 .filmtegel{cursor:default}
 .filmtegel .filmvideo{border-radius:0}
 .filmtegel span{padding:8px 10px}
+/* spelfout bij een begrip: overtikken, in vakjes voor groep 3-6 (27-12, zoals Topo) */
+.overtik{margin-top:12px;padding:12px 14px;border-radius:var(--r);background:#fff7e8;border:1px solid #f3d6a4}
+.overtik p{margin:0 0 8px}
+.overtik .knop{margin-top:8px}
+mark.spelfout{background:#ffd9a8;color:inherit;border-radius:3px;padding:0 1px}
+.vakjes{position:relative;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.vakje{width:34px;height:42px;border:2px solid var(--lijn);border-radius:6px;background:#fff;color:#171c24;display:flex;align-items:center;justify-content:center;font:700 22px var(--kop,inherit)}
+.vakje.nu{border-color:var(--acc);box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+.vakje.goed{border-color:var(--goed);background:#e3f4ea}
+.vakje.mis{animation:otschud .3s;border-color:var(--fout);background:#fbe6e2}
+.otvast{font:700 22px var(--kop,inherit);min-width:10px;text-align:center}
+.vakjes.klaar .vakje{border-color:var(--goed)}
+.otvakin{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;cursor:pointer}
+@keyframes otschud{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (max-width:420px){.vakje{width:28px;height:36px;font-size:19px}.otvast{font-size:19px}}
+.sabkies{display:grid;gap:8px;margin-top:10px}   /* verbetervraag: kiezen uit drie (27-12) */
+@media (max-width:360px){.vakjes{gap:3px}.vakje{width:24px;height:32px;font-size:17px}.otvast{font-size:17px}}   /* keuring 16 U1 */   /* na de 420px-regel */
+
+/* niveautoets bovenaan bij Jouw groei (27-12) */
+.groeitoets{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--knop) 6%,transparent)}
+.groeitoets .groeitoetskop{margin:0 0 6px;font-size:15px}
+.groeitoets p{margin:0 0 8px}

@@ -55,7 +55,7 @@ const bezigMetVoorlezen=()=>STEM.bezig||AOEDE.bezig||!!(window.speechSynthesis&&
 function spreek(t){ stopVoorlezen(); aoedeLees([{taal:'nl',t}],{aoedeTempo:roosTempo()}) }   // alleen Aoede, nooit de computerstem
 function voorlezen(){
   if(bezigMetVoorlezen()){ stopVoorlezen(); return }
-  const t=voorleesTekst(); if(!t) return;
+  const t0=voorleesTekst(); if(!t0) return; const t=t0+twijfelVoorlees();   // Zeker/Twijfel uitleggen (Sander 28-12)
   // stem Aoede (aoede.js), met een meeloopbalk; nooit de computerstem (vaste regel Sander 12-12)
   aoedeLees([{taal:'nl',t}],{tempo:leesTempo(),aoedeTempo:roosTempo()});
 }

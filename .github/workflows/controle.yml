@@ -31,6 +31,14 @@ jobs:
         run: node tools/controleer.js
       - name: Gedeelde leermotor gelijk aan de andere vakken (motortest)
         run: node tools/motortest.js
+      - name: Slimme Start meten (alleen vier velden)
+        run: node tools/slimmeldtest.js
+      - name: Bijna goed bij een andere woordvorm
+        run: node tools/woordvormmotortest.js
+      - name: Zeker en Twijfel (geen Gok meer, uitleg en voorlezen)
+        run: node tools/twijfeltest.js
+      - name: Leerroute (instapplaatsing, plaatsingscontrole, zwak/sterk kind, Vooruit)
+        run: node tools/leerroutetest.js
       - name: Getal in woorden en kringloop
         run: node tools/getalwoordtest.js
       - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
@@ -73,6 +81,7 @@ jobs:
           npx playwright install --with-deps chromium
           python3 -m http.server 8765 --bind 127.0.0.1 &
           sleep 1
+          node tools/instapplektest.js
           node tools/apptest.js
           node tools/itemtest.js
           node tools/noodremtest.js
@@ -95,6 +104,8 @@ jobs:
           node tools/steuntest.js
           node tools/waaromtest.js
           node tools/filmtest.js
+      - name: Dashboard niveautoets
+        run: node tools/dashboardtoetstest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
       - name: Slimme Start-blok gaat door tot de 10 minuten om zijn (geen herhaling van dezelfde vragen)
@@ -103,11 +114,30 @@ jobs:
           sleep 1
           POORT=8797 node tools/slimbloktest.js
           node tools/koppelkoptest.js
+          POORT=8797 node tools/verbetertest.js
+          # opdracht past bij de vorm (keuring 16, 25-12); lat = bekende gevallen die de vakthread herschrijft, alleen omlaag
+          POORT=8797 node tools/opdrachtvormcheck.js --max 0
+          POORT=8797 node tools/tikkoptest.js
       - name: Soepel nakijken (lampje = licht) en foute antwoorden blijven fout
         run: |
           python3 -m http.server 8796 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           POORT=8796 node tools/soepeltest.js
+      - name: Keuzeletters botsen niet met letters in plaatje, tabel of keuzes (keuring 16, 27-12)
+        run: node tools/keuzelettertest.js
+      - name: Overtikken bij een spelfout, hersteld-balkje en verbetervraag (Sander 27-12)
+        run: |
+          python3 -m http.server 8793 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          POORT=8793 node tools/overtiktest.js
+          POORT=8793 node tools/toetsherhaaltest.js 20
+          POORT=8793 node tools/lagerniveautest.js
+          POORT=8793 node tools/toetsbalktest.js
+          POORT=8793 node tools/verbeterruimtest.js
+      - name: Melding bewaart de getoonde vraag (kwaliteitsronde 27-12)
+        run: node tools/meldvraagtest.js
+      - name: Kwaliteitsronde 27-12 (inleiding, leenwoorden, volksnamen)
+        run: node tools/kwaliteitsrondetest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &

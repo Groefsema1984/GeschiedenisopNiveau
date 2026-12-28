@@ -38,7 +38,7 @@ const plaatsBeelden = n => BEELDEN.filter(b=>PLAATS[b.id]&&!b.geenTv&&b.tv<=Math
 // Niveau 1 (groep 5, begin) nog niet: daar is de tijdlijn nog nieuw. Vanaf niveau 2 alle tijdvakken die het kind al kent, minstens 1 t/m 4.
 for(let n=2;n<=12;n++){
   if(plaatsBeelden(n).length<4) continue;
-  MC({id:`T${n}.plaats`,niv:n,dom:'T',sub:'perioden',naam:'Plaatje op de tijdlijn',optiesOpVolgorde:true,beeld:true,
+  MC({id:`T${n}.plaats`,niv:n,dom:'T',sub:'perioden',naam:'Plaatje op de tijdlijn',optiesOpVolgorde:true,beeld:true,proef:'plaats',
     uitleg:'Kijk goed naar de afbeelding. Wat zie je: gebouwen, kleding, spullen of een gebeurtenis? Zoek het tijdvak dat erbij past. Zet het plaatje daar op de tijdlijn.',
     plaats:v=>v.plaats, fig:v=>v.fig,
     // alleen bij de sleepvorm de sleepuitleg; bij meerkeuze en de spiegelvraag kun je niet slepen (keuring 16)

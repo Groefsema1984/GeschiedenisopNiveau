@@ -26,7 +26,7 @@ for g in _groep:
   nm='regio/%s.%s.js'%(os.path.basename(g['f'][0])[:-3],hashlib.sha1(t.encode('utf-8')).hexdigest()[:10])
   _regiojs[nm]=t
   for i in g['ids']: t2=_tel.get(i,[0,'']); _laad[i]=[nm,t2[0]]+([t2[1]] if t2[1] else [])
-app=['didactiek.js','hulpstand.js','opdracht.js','ui.js','gezin.js','school.js','installeren.js','jong.js','vroeger.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','flits.js','misconcepties.js','uitspraak.js','aoede.js','steun.js','docent.js','ouders.js','oudergrafiek.js','oefentoets.js','films.js','meting.js','dev.js','contact.js','tijdlijn.js','regio.js','voorpagina.js','terug.js','opnvak.js']
+app=['didactiek.js','hulpstand.js','opdracht.js','ui.js','overtik.js','gezin.js','school.js','installeren.js','jong.js','vroeger.js','kwaliteit.js','herhalen.js','motivatie.js','toets.js','flits.js','misconcepties.js','uitspraak.js','aoede.js','steun.js','docent.js','ouders.js','oudergrafiek.js','oefentoets.js','films.js','meting.js','dev.js','contact.js','tijdlijn.js','regio.js','voorpagina.js','terug.js','opnvak.js']
 _inh=[open(f,encoding='utf-8').read()+('\nconst REGIO_LAAD = %s;'%json.dumps(_laad,sort_keys=True,ensure_ascii=False) if os.path.basename(f)=='g5-regio.js' else '') for f in inhoud]
 js='\n'.join([r(f) for f in basis]+_inh+[r(f) for f in app])
 css=r('app-basis.css')+'\n'+r('app.css')+'\n'+r('huisstijl-app.css')
@@ -60,6 +60,12 @@ _echt={x for v in _vws for x in _buren(v) if len(x)==len(v) and x in _nl and x n
 # ook een echt woord dat met een d/t-wissel aan het eind uit een woord van de app komt, als het zelf in de app staat (hard/hart, keuring 21-12)
 _echt=sorted(_echt|{v[:-1]+('t' if v[-1]=='d' else 'd') for v in _vws if len(v)>=4 and v[-1] in 'dt' and v[:-1]+('t' if v[-1]=='d' else 'd') in _nl})
 js=js.replace("'/*ECHTWOORDEN*/'",json.dumps(' '.join(_echt),ensure_ascii=False),1)
+# keuring 16 T2 (27-12): een letter erbij of eraf die een ander bestaand woord maakt (helpen/helen, kopen/knopen, kerk/klerk) telt niet als
+# tikfout, behalve een buiging: -s, -e of -n erbij of eraf aan het eind (feit/feite niet, maar wel staat/staats, rode/roden)
+def _buiging(x,v): k,l=(x,v) if len(x)>len(v) else (v,x); return k[:-1]==l and k[-1] in 'sen'
+_plus=sorted({x for v in _vws for x in _buren(v) if abs(len(x)-len(v))==1 and len(v)>=4 and x in _nl and x not in _vws and x[:1]==v[:1] and not _buiging(x,v)})
+assert "'/*ECHTPLUS*/'" in js, 'vraag.js: /*ECHTPLUS*/ niet gevonden'
+js=js.replace("'/*ECHTPLUS*/'",json.dumps(' '.join(_plus),ensure_ascii=False),1)
 # namen: woorden met een hoofdletter midden in een zin (na een kleine letter of komma en een spatie), zonder commentaar
 assert "'/*NAAMWOORDEN*/'" in js, 'vraag.js: /*NAAMWOORDEN*/ niet gevonden'
 _z=lambda t:''.join(c for c in unicodedata.normalize('NFD',t.lower()) if not unicodedata.combining(c))
