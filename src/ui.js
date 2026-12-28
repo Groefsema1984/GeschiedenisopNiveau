@@ -221,8 +221,9 @@ function vorigeVormen(){ if(typeof SES==='undefined'||!SES) return []; if(SES.vo
 function vorigeTw(){ return (typeof SES!=='undefined'&&SES&&SES.soort==='oefen'&&SES.tw)?SES.tw.slice(-RONDE_TW):[] }
 function startOefen(ctx,vormenVan){   // vormenVan: de laatste vormen van de vorige ronde (Slimme Start: nooit 3x meerkeuze over de rondegrens)
   ctx=Object.assign({niv:ctx.niv||S.niv},ctx);
-  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Tijdvak '+ctx.tv+': '+TV(ctx.tv).naam : ctx.modus==='regio'?REGIO[ctx.regio].naam+(ctx.kant&&KANT(ctx.kant)?': '+KANT(ctx.kant).naam.toLowerCase():'') : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen'+(ctx.niv&&S&&ctx.niv<S.niv?' · Niveau '+ctx.niv:'');
-  SES={soort:'oefen',ctx,titel,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],vormen:(vormenVan||vorigeVormen()).slice(-2),tw:vorigeTw(),start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
+  const titel = ctx.opdracht?'Opdracht van je docent': ctx.modus==='fouten'?'Herhaal je fouten': ctx.modus==='herhaal'?'Herhaalmomenten': ctx.modus==='ld'?LD[ctx.ld].naam : ctx.modus==='tijdvak'?'Tijdvak '+ctx.tv+': '+TV(ctx.tv).naam : ctx.modus==='regio'?REGIO[ctx.regio].naam+(ctx.kant&&KANT(ctx.kant)?': '+KANT(ctx.kant).naam.toLowerCase():'') : ctx.modus==='sub'?subVan(ctx.dom,ctx.sub).naam : ctx.modus==='domein'?DOM[ctx.dom].naam : 'Slim oefenen';
+  const titelNiv = ctx.niv&&S&&ctx.niv<S.niv&&!ctx.opdracht&&!['herhaal','fouten'].includes(ctx.modus) ? titel+' · Niveau '+ctx.niv : titel;   // zelf gekozen lager niveau
+  SES={soort:'oefen',ctx,titel:titelNiv,n:ctx.modus==='fouten'?Math.min(10,Math.max(1,fbOpen().length)):ctx.modus==='herhaal'?Math.min(10,Math.max(1,herhaalNu())):ctx.n||10,i:0,res:[],recent:[],vormen:(vormenVan||vorigeVormen()).slice(-2),tw:vorigeTw(),start:{b:DOMEINEN.map(d=>domB(ctx.niv,d.id)),ld:{}}};
   volgendeItem();
 }
 function volgendeItem(){
@@ -250,7 +251,7 @@ function volgendeItem(){
 }
 function toonItem(it){ if(SES&&SES.soort==='oefen') vormGetoond(it);   /* wisselen gebeurt in volgendeItem en bij de spiegel; een vraag die hier expliciet komt (dev, na de toets) blijft zoals hij is */ Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
 // Oefent het kind op een lager niveau dan het eigen niveau? Dan gaat de knop na de ronde naar dat niveau, niet naar de toets.
-function lagerNiv(){ return !!(SES&&SES.ctx&&SES.ctx.niv&&S&&SES.ctx.niv<S.niv) }
+function lagerNiv(){ return !!(SES&&SES.ctx&&SES.ctx.niv&&S&&SES.ctx.niv<S.niv&&!SES.ctx.opdracht) }
 function quizHtml(){
   const it=Q.it, ld=LD[it.ld], d=DOM[it.dom];
   const herst = i => !!(SES.herst&&SES.herst.includes(i));   // gestreept groen: fout, daarna de spiegelvraag goed (strepen, dus ook zonder kleur te zien)
@@ -431,7 +432,7 @@ function eindeSessie(){
     ${rijen?`<div style="text-align:left;margin:18px 0">${rijen}</div>`:''}
     ${ditKunJeNuHtml()}
     ${(()=>{ const t=new Date(); t.setHours(0,0,0,0); const h=Object.values(S.fb||{}).filter(f=>f.opgelost&&f.opgelostOp>=+t).length; return h?`<p class="zacht">🌱 Vandaag ${h===1?'1 fout':h+' fouten'} hersteld.</p>`:'' })()}
-    ${S.plaatsVoorstel===S.niv+1&&S.niv<nivMax()?`<div class="kaart melden"><b>Dit gaat heel goed!</b> Je had bijna alles goed. Wil je naar Niveau ${S.niv+1}?<div class="voet" style="justify-content:center"><button class="knop zacht" onclick="plaatsNee()">Nee, hier blijven</button><button class="knop" onclick="plaatsOmhoog()">Ja, naar Niveau ${S.niv+1}</button></div></div>`:''}
+    ${S.plaatsVoorstel===S.niv+1&&!lagerNiv()&&S.niv<nivMax()?`<div class="kaart melden"><b>Dit gaat heel goed!</b> Je had bijna alles goed. Wil je naar Niveau ${S.niv+1}?<div class="voet" style="justify-content:center"><button class="knop zacht" onclick="plaatsNee()">Nee, hier blijven</button><button class="knop" onclick="plaatsOmhoog()">Ja, naar Niveau ${S.niv+1}</button></div></div>`:''}
     ${open&&!lagerNiv()?`<div class="kaart melden"><b>Alle domeinen staan op 80% of meer.</b> Je mag de niveautoets van Niveau ${S.niv} maken.</div>`:''}
     <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('home')">Naar dashboard</button>${open&&!lagerNiv()?`<button class="knop" onclick="go('toetsIntro',{niv:${S.niv}})">Naar de niveautoets</button>`:`<button class="knop" onclick="startOefen(SES.ctx)">Nog een ronde${lagerNiv()?' op Niveau '+SES.ctx.niv:''}</button>`}</div></div></div>`});
 }
