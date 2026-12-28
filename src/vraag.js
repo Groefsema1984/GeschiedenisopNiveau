@@ -557,7 +557,7 @@ function tekenKoppel(){
   Object.entries(Q.paar).forEach(([l,r])=>{ const c=kl[+l%kl.length]; const bl=$(`.kp.links[data-i="${l}"]`), br=$(`.kp.rechts[data-i="${r}"]`); [bl,br].forEach(b=>{b.style.borderColor=c;b.insertAdjacentHTML('afterbegin',`<i class="kb" style="background:${c}" aria-hidden="true">${+l+1}</i>`)}); bl.setAttribute('aria-label',zonderHtmlKp(bl)+', paar '+(+l+1)); br.setAttribute('aria-label',zonderHtmlKp(br)+', paar '+(+l+1)) });
 }
 
-// is er iets ingevuld? (voordat Zeker/Gok werkt)
+// is er iets ingevuld? (voordat Zeker/Twijfel werkt)
 function heeftAntwoord(){
   const it=Q.it;
   switch(it.vorm){
@@ -692,7 +692,7 @@ function tikfoutMag(a,b,naam,ander){ naam=typeof naam==='function'?naam:(()=>!!n
 // één letter anders, erbij of eraf (tikfout of klein spellingprobleem)
 function bijnaGoed(a,b){ a=soepelTekst(normTekst(a)); b=soepelTekst(normTekst(b));   // trema's tellen niet als tikfout
   if(!a||!b||Math.abs(a.length-b.length)>1||a===b) return false;
-  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)
+  let i=0; while(i<a.length&&a[i]===b[i]) i++; return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||(a.length===b.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))   /* twee buurletters verwisseld: affodr (melding Engels 28-12) */
     ||(a.length===b.length&&a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2)) }   // twee letters omgedraaid
 
 // uitwerking van een opgave en andere uitleg
