@@ -118,6 +118,8 @@ jobs:
           sleep 1
           POORT=8793 node tools/overtiktest.js
           POORT=8793 node tools/verbeterruimtest.js
+      - name: Melding bewaart de getoonde vraag (kwaliteitsronde 27-12)
+        run: node tools/meldvraagtest.js
       - name: Kwaliteitsronde 27-12 (inleiding, leenwoorden, volksnamen)
         run: node tools/kwaliteitsrondetest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
