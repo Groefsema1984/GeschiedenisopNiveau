@@ -58,4 +58,9 @@ for(let n=1;n<=NIVEAUS.length;n++) for(const d of DOMEINEN.map(x=>x.id)){ const 
 const perNiv=NIVEAUS.map(x=>LDS.filter(l=>l.niv===x.n).length).join(' · ');
 if(vormTel.een.length){ console.log('✗ leerdoelen met maar één vraagvorm: '+vormTel.een.join(', ')); fouten++ }
 console.log(LDS.length+' leerdoelen ('+perNiv+') + '+REGIO_LDS.length+' regioleerdoelen, '+TEKSTEN.length+' leesteksten gecontroleerd: '+fouten+' fouten, '+waarsch+' waarschuwingen');
+// ronde 28-12: bij een bron met één jaartal moet het tijdvak van de vraag "Uit welk tijdvak komt deze bron?" kloppen met dat jaartal
+{ const lijst=vm.runInContext('(typeof PM!=="undefined"?PM:[]).concat(typeof PI!=="undefined"?PI:[])',ctx), TV=vm.runInContext('TIJDVAKKEN',ctx);
+  let n=0; for(const q of lijst){ if(!q.tv) continue; const j=[...new Set((String(q.bron||'').match(/\b1[0-9]{3}\b/g)||[]))]; if(j.length!==1) continue; n++;
+    const t=TV.find(x=>x.nr===q.tv), y=+j[0]; if(!(y>=t.van&&y<=t.tot)){ console.log(`✗ bron "${String(q.bron).slice(0,50)}" (${y}) staat bij tijdvak ${q.tv} (${t.van}-${t.tot})`); fouten++ } }
+  console.log(`bronjaartallen: ${n} bronnen met één jaartal nagekeken tegen hun tijdvak`) }
 process.exit(fouten?1:0);

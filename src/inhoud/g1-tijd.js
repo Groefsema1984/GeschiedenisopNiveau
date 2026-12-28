@@ -26,7 +26,7 @@ function MC(def){
     opties:v=>[[v.goed,true]].concat(v.fout.map(f=>[f,false,(v.fbs&&v.fbs[f])||v.fb||(typeof def.waarom==='function'?def.waarom(v,f):def.waarom)||'',def.tag||''])),
     goedUitleg:v=>v._u||v.uitleg||''
   },def);
-  if(def.open){ d.antw=v=>v.open; d.alt=v=>v.alt||[]; d.tikfout=true }
+  if(def.open){ d.antw=v=>v.open; d.alt=v=>v.alt||[]; d.tikfout=true; if(!def.fouten) d.fouten=v=>v.foutOpen||[] }   // foutOpen: bekende denkfout bij typen [antwoord, uitleg, soort]
   if(def.volgMaak) d.volg=v=>v.volg; if(def.sabMaak) d.sab=v=>v.sab; if(def.tikMaak) d.tik=v=>v.tik; if(def.tweeMaak) d.twee=v=>v.twee;
   return L(d);
 }
@@ -56,7 +56,9 @@ for(let n=1;n<=12;n++){
       const e=eeuwVan(j); const vb=Math.floor(j/100);
       return {vraag:`In welke eeuw ligt het jaar <b>${j}</b>?`,goed:`${e}e eeuw`,fout:[`${e-1}e eeuw`,`${e+1}e eeuw`,`${e+2}e eeuw`].filter(x=>!/^0|^-/.test(x)),
         fbs:{[`${e-1}e eeuw`]:`Je nam alleen de honderdtallen (${vb}). Tel er nog één bij op: ${vb} + 1 = ${e}.`,[`${e+1}e eeuw`]:`Eén te veel: ${j} begint met ${vb}, en ${vb} + 1 = ${e}.`,[`${e+2}e eeuw`]:`Te ver: ${j} begint met ${vb}, en ${vb} + 1 = ${e}.`},
-        open:String(e),alt:[`${e}e`,`${e}de`,`${e}e eeuw`,`${e}de eeuw`,TELW[e]||'',(TELW[e]||'')+' eeuw'].filter(Boolean),
+        open:String(e),alt:[`${e}e`,`${e}de`,`${e}e eeuw`,`${e}de eeuw`,`${e} eeuw`,TELW[e]||'',(TELW[e]||'')+' eeuw'].filter(Boolean),
+        // ronde 28-12: de eeuw zonder +1 is een denkfout, geen tikfout: dan de regel uitleggen, niet "kijk letter voor letter"
+        foutOpen:[vb,e+1].filter(x=>x>0).flatMap(x=>[String(x),`${x}e`,`${x}de`,`${x}e eeuw`,`${x} eeuw`,TELW[x]||'',(TELW[x]||'')+' eeuw'].filter(y=>y&&y!==' eeuw').map(y=>[y,x===vb?`Je nam alleen de honderdtallen (${vb}). Tel er nog één bij op: ${vb} + 1 = ${e}.`:`Eén te veel: ${j} begint met ${vb}, en ${vb} + 1 = ${e}.`,'eeuw-plus-een'])),
         uitleg:`${j} begint met ${vb}. Tel er één bij op: ${vb} + 1 = ${e}. Het jaar ${j} ligt dus in de ${e}e eeuw.`} },
     koppel:(v,r)=>{ const es=r.shuffle(Array.from({length:n<=2?10:20},(x,i)=>i+(n<=2?11:2))).slice(0,4);
       return {vraag:'Koppel elk jaartal aan de goede eeuw.',paren:es.map(e=>{ let j; do{ j=(e-1)*100+r.int(1,e===21?25:99) }while(j%100===0); return [String(j),`${e}e eeuw`] })} } });
@@ -73,8 +75,8 @@ for(let n=1;n<=12;n++){
   if(n===1){
     L({id:`T1.orden`,niv:1,dom:'T',sub:'ordenen',naam:'Tijdvakken in de goede volgorde',uitleg:'Er zijn tien tijdvakken. Het eerste is de tijd van jagers en boeren. Het laatste is de tijd van televisie en computer. Wat het langst geleden is, komt eerst.',
       gen:r=>{ const k=r.int(3,4); const s=r.shuffle(TIJDVAKKEN).slice(0,k).sort((a,b)=>a.nr-b.nr); return {s} },
-      vraag:v=>'Zet de tijdvakken in de goede volgorde: wat het langst geleden is eerst.',
-      volg:v=>({vraag:'Zet de tijdvakken in de goede volgorde: wat het langst geleden is eerst.',delen:v.s.map(t=>`Tijd van ${tvKlein(t)}`)}),
+      vraag:v=>'Zet de tijdvakken in volgorde. Het oudste eerst.',
+      volg:v=>({vraag:'Zet de tijdvakken in volgorde. Het oudste eerst.',delen:v.s.map(t=>`Tijd van ${tvKlein(t)}`)}),
       opties:v=>{ const g=v.s[0]; return [[`Tijd van ${tvKlein(g)}`,true]].concat(v.s.slice(1).map(t=>[`Tijd van ${tvKlein(t)}`,false,'Kijk welk tijdvak het langst geleden is.','volgorde'])) },
       goedUitleg:v=>'De volgorde is: '+v.s.map(t=>`${t.nr}. ${t.naam} (${t.jaren})`).join(', ')+'.'});
     // vraag bij de meerkeuze: welk tijdvak was het eerst?

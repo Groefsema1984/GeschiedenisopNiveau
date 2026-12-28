@@ -271,6 +271,12 @@ function volgende(ctx){
     const mc2=(SES.vormen||[]).length>=2&&SES.vormen.slice(-2).every(v=>v==='mc');   // een filmvraag is meerkeuze: nooit als derde meerkeuze op rij
     if(film&&!mc2&&vs.length>=5&&!vs.slice(-5).some(Boolean)) return itemVoor(film.id);
     if(f.length>=2&&!f.slice(-2).some(Boolean)){ const b=LD['R'+niv+'.beeld']; if(b) return itemVoor(b.id) } }
+  // 2c. ronde 28-12 (panel): perspectief en kaartlezen zijn gebouwd, maar kwamen in slim oefenen bijna niet voor (2% en 1%).
+  // Daarom ongeveer één perspectiefvraag per tien vragen, en vanaf niveau 5 (groep 7) ongeveer één kaartvraag per tien.
+  if(ctx.modus==='slim'&&recent.length>=3){ const sub=id=>LD[id]&&LD[id].sub;
+    const pv=LD['V'+niv+'.perspectief'], kv=LD['R'+niv+'.kaart'];
+    if(pv&&!recent.slice(-9).some(id=>sub(id)==='perspectief')) return itemVoor(pv.id);
+    if(kv&&niv>=5&&recent.length>=6&&!recent.slice(-9).some(id=>/\.kaart$/.test(id))) return itemVoor(kv.id); }
   // 3. domein kiezen (slim: zwakste domein krijgt voorrang) en daarbinnen het zwakste leerdoel
   let doms=ctx.dom?[ctx.dom]:DOMEINEN.map(d=>d.id);
   if(doms.length>1){
