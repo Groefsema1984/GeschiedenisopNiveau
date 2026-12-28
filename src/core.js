@@ -142,7 +142,7 @@ function bewaar(sync=true){
 }
 
 // ---------- samenvoegen (zelfde regels als server/Code.gs) ----------
-const MAX_VELDEN = new Set(['tijd','aantal','goed','max']);
+const MAX_VELDEN = new Set(['tijd','aantal','goed','max','instapVrij']);   // instapVrij: de nieuwste toestemming van de ouder wint (Economie 28-12)
 function merge(a,b,pad=''){
   if(a===undefined||a===null) return b; if(b===undefined||b===null) return a;
   if(Array.isArray(a)&&Array.isArray(b)){
