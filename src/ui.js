@@ -247,7 +247,9 @@ function volgendeItem(){
 function toonItem(it){ if(SES&&SES.soort==='oefen') vormGetoond(it);   /* wisselen gebeurt in volgendeItem en bij de spiegel; een vraag die hier expliciet komt (dev, na de toets) blijft zoals hij is */ Q={it,keuze:null,klaar:false,start:Date.now()}; oefenActief=true; go('quiz') }
 function quizHtml(){
   const it=Q.it, ld=LD[it.ld], d=DOM[it.dom];
-  const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':'f'):i===SES.i?'nu':''}"></i>`).join('')}</div>`;
+  const herst = i => !!(SES.herst&&SES.herst.includes(i));   // gestreept groen: fout, daarna de spiegelvraag goed (strepen, dus ook zonder kleur te zien)
+  const dots = `<div class="voortgang">${Array.from({length:SES.n},(_,i)=>`<i class="${i<SES.res.length?(SES.res[i]?'g':herst(i)?'h':'f'):i===SES.i?'nu':''}"${i<SES.res.length?` title="${SES.res[i]?'goed':herst(i)?'hersteld':'nog fout'}"`:''}></i>`).join('')}</div>`
+    + (SES.soort==='oefen'&&SES.res.some(x=>!x)?`<div class="voortgang-uitleg" aria-hidden="true"><span><i class="g"></i>goed</span><span><i class="h"></i>hersteld</span><span><i class="f"></i>nog fout</span></div>`:'');
   const label = it.tussen&&it.bron!=='spiegel'&&it.bron!=='succes'?'Even iets anders, daarna weer verder met je onderdeel':it.bron==='spiegel'?'Spiegelvraag · zelfde regel, andere opgave':it.bron==='succes'?'Even iets wat je al goed kunt':it.bron==='film'?'Na het filmpje · probeer het zelf':it.bron==='herhaal'?'Uit je foutenbank':it.bron==='onderhoud'?'Herhaalmoment · haal op wat je al kon':vormLabel(it);
   const fase = SES.soort==='oefen'&&it.bron!=='spiegel'&&it.bron!=='succes'&&it.bron!=='herhaal'&&it.bron!=='onderhoud'?(it.trede===1?'Fase 1':it.trede===2?'Fase 2':'Fase 3'):'';
   const tk = regelkaartKnop(it);
@@ -318,6 +320,11 @@ function indienen(zeker){
   if(Q.hint){ res.metHint=true; res.zeker1=Q.hint.zeker }
   // Hintladder (oefenen, open vraag): bij de eerste fout eerst een hint en nog één poging, pas daarna de uitwerking.
   if(!res.goed&&!Q.hint&&hintMogelijk(it)) return toonHint(it,res);
+  // verbetervraag: na een tweede foute verbetering kiest het kind uit drie verbeteringen (de eerste poging telt; 27-12)
+  if(!res.goed&&it.vorm==='sab'&&Q.hint&&Q.sabStapGoed&&!Q.sabKeuze&&SES&&SES.soort==='oefen'&&it.sab) return sabKiesDrie(it,res);
+  indienenRest(it,res);
+}
+function indienenRest(it,res){
   $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
   if(it.vorm==='sab'&&res.goed) S.sabGoed=(S.sabGoed||0)+1;
   try{ if(!Q.hint) itemEvent(it,res) }catch(e){}   // na een hint geen tweede event: de eerste poging ging al als item mee (toonHint)
@@ -325,15 +332,31 @@ function indienen(zeker){
   if(SES.soort==='toets'){ SES.res.push(res.goed); SES.antw.push({it,res}); SES.i++; return volgendeItem() }
   // oefenen: verwerken + feedback
   onthoudBegin(it); verwerk(it,res);
-  if(it.bron!=='spiegel'){ if(!it.tussen) SES.res.push(res.goed); SES.recent.push(it.ld) }
+  // hersteld-balkje (27-12): onthoud waar een fout in het balkje staat; een goede spiegelvraag maakt dat streepje 'hersteld'.
+  // De eerste poging blijft tellen (SES.res, uitslag, leereffect); alleen de kleur van het streepje verandert.
+  if(it.bron!=='spiegel'){ if(!it.tussen){ SES.res.push(res.goed); if(!res.goed) (SES.foutI=SES.foutI||{})[it.key]=SES.res.length-1 } SES.recent.push(it.ld) }
+  else if(res.goed&&SES.foutI&&Q.vorigeFout!=null&&SES.foutI[Q.vorigeFout]!=null) (SES.herst=SES.herst||[]).push(SES.foutI[Q.vorigeFout]);
   toonFeedback(it,res);
 }
 // ---------- hintladder ----------
 // Stap 1: een hint (de denkfout die bij het antwoord past, of de eerste stap van de uitwerking zonder uitkomst) en nog één
 // poging. Stap 2 (weer fout): de gewone feedback met model en uitwerking. Goed na een hint telt als invulsom en de
 // opgave komt terug in de foutenbank. De itemanalyse gebruikt alleen de eerste poging.
-function hintMogelijk(it){ const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
+function hintMogelijk(it){ if(it.vorm==='sab') return !!(SES&&SES.soort==='oefen'&&Q&&Q.sabStapGoed&&it.bron!=='spiegel');   // verbetervraag: goede zin gekozen, verbetering nog niet goed: nog één poging (27-12)
+  const ld=LD[it.ld]; return SES&&SES.soort==='oefen'&&it.vorm==='open'&&it.trede===3&&it.bron!=='spiegel'&&!!ld.stappen }
+// verbetering die alleen 'niet' of 'geen' toevoegt aan het foute stuk ('CO2 maakt de aarde niet kouder'): klopt, maar is niet precies (keuring 16 r4)
+function sabAlleenNiet(sb,res){   // keuring 16 r5/r6: hint alleen bij precies één niet/geen direct vóór het foute stuk (niet na een lidwoord), of bij alleen 'niet <stuk>'
+  if(!sb||!sb.stuk||sb.stuk.fout==null||typeof sabWoorden!=='function') return false;
+  const lc=w=>w.toLowerCase(), g=String(res&&res.gegeven||'').replace(/^\s*zin\s+\d+\s*:\s*/i,'');   // in de app staat er 'zin 2: ' voor
+  const T=sabWoorden(g).map(lc), F=sabWoorden(sb.fw).map(lc), S=sabWoorden(sb.stuk.fout).map(lc), s=sabWoorden(sb.stuk.voor).length, k=S.length;
+  if(!k) return false; const niet=w=>w==='niet'||w==='geen';
+  if(T.length===k+1&&niet(T[0])&&T.slice(1).join(' ')===S.join(' ')) return true;   // alleen het zinsdeel: 'niet kouder'
+  if(T.length!==F.length+1||!niet(T[s])||['de','het','een',"'n",'the','a','an'].includes(F[s-1])) return false;
+  return T.slice(0,s).join(' ')===F.slice(0,s).join(' ')&&T.slice(s+1).join(' ')===F.slice(s).join(' ') }
 function hintTekst(it,res){
+  if(it.vorm==='sab'){ const sb=it.sab;   // keuring 16 K3/K4: in Taal en Engels gaat het om de vorm van het woord; groep 3-4 kort
+    if((it.niv||9)<=2) return `<p>Goed gezien. Lees de zin nog eens.</p>`;
+    return `<p>Goed gezien: zin ${sb.fout+1} is fout. Maar je ${sabEigen(sb)?'antwoord':'verbetering'} klopt nog niet. ${typeof sabRuim==='function'||sabEigen(sb)?(sabAlleenNiet(sb,res)?'Je zin klopt, maar maak hem precies: wat is er wél zo?':'Lees de zin nog eens: wat is er niet waar?'):/^herschrijf\b/i.test(String(sb.vraag||''))?'Lees de zin nog eens: wat kan er beter?':'Kijk nog eens goed naar de spelling of de vorm van het woord.'}</p>` }
   const ld=LD[it.ld];
   if(res.fb&&res.mis&&res.mis!=='eenheid') return `<p><b>Je antwoord past bij een bekende denkfout.</b> ${res.fb}</p>`;
   if(res.fb) return `<p>${res.fb}</p>`;
@@ -353,11 +376,14 @@ function toonFeedback(it,res){
   const fb=$('#qfb'), kn=$('#qknoppen');
   if(res.goed){
     const extra = res.metHint?'Goed! Met de hint lukte het. Deze opgave komt later nog eens terug, dan zonder hint.': it.bron==='spiegel'?'Het kwartje is gevallen. 👍': it.vorm==='faded1'?(jongVoorbeeld(it.ld)&&ldS(it.ld).t1r?'Goed zo. Nog één voorbeeld, dan jij.':'Precies. Nu ga je het zelf proberen.'): res.zeker===false?'Goed! Je gokte, maar het klopte. Volgende keer durf je vast "Zeker".':it.niv<=4?['Goed zo! ⭐','Knap gedaan! 🌟','Top, helemaal goed! ⭐'][Math.floor(Math.random()*3)]:'Goed!';
-    fb.innerHTML=`<div class="fb goed"><b>${extra}</b>${res.fb&&(it.vorm==='sab'||res.spelling)?`<p>${res.fb}</p>`:''}${res.hints?`<p>${res.hints===1?'⭐⭐⭐ Geraden met maar één hint!':res.hints===2?'⭐⭐ Geraden met twee hints.':'⭐ Geraden met alle hints.'}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
+    const ot=res.spelling&&it.vorm==='open'&&!!it.antw&&SES&&SES.soort==='oefen'&&typeof overtikToon==='function';   // spelfout bij een begrip: eerst overtikken (27-12)
+    if(ot) res.fb='';
+    fb.innerHTML=`<div class="fb goed"><b>${ot?'Goed!':extra}</b>${res.fb&&(it.vorm==='sab'||res.spelling)?`<p>${res.fb}</p>`:''}${res.hints?`<p>${res.hints===1?'⭐⭐⭐ Geraden met maar één hint!':res.hints===2?'⭐⭐ Geraden met twee hints.':'⭐ Geraden met alle hints.'}</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p class="klein">${LD[it.ld].goedUitleg(it.v)}</p>`:''}${herhaalInfo(it,res)}${uitwerkingHtml(it)?`<details><summary>Bekijk de uitwerking</summary>${uitwerkingHtml(it)}</details>`:''}</div>`;
     kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
+    if(ot){ kn.innerHTML=''; overtikToon(fb.querySelector('.fb.goed')||fb,it,res,()=>{ kn.innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`; const v=kn.querySelector('button'); if(v) v.focus() }) }
   } else {
-    const zf=res.zeker===true&&it.bron!=='spiegel'?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
-    fb.innerHTML=`<div class="fb fout"><b>Nog niet goed.</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(String(res.juist).replace(/[.!?]$/,''))}</b>.</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
+    const zf=res.zeker===true&&it.bron!=='spiegel'&&!(Q&&Q.sabKozenGoed)?`<p class="zf">Je was zeker, maar het was fout. Juist deze vraag komt extra vaak terug.</p>`:'';
+    fb.innerHTML=`<div class="fb fout"><b>${Q&&Q.sabKozenGoed?'Goed gekozen.':'Nog niet goed.'}</b>${res.fb?`<p>${res.fb}</p>`:''}${!['sab','faded1','koppel','volgorde'].includes(it.vorm)&&res.juist?`<p>Het goede antwoord is <b>${esc(String(res.juist).replace(/[.!?]$/,''))}</b>.</p>`:''}${LD[it.ld].goedUitleg&&it.vorm!=='sab'?`<p>${LD[it.ld].goedUitleg(it.v)}</p>`:''}${zf}${herhaalInfo(it,res)}</div>
       <div class="anders"><span class="eyebrow" style="color:var(--knop)">Andere uitleg</span>${andersHtml(it)}${uitwerkingHtml(it)?`<details ${it.vorm==='faded1'?'':'open'}><summary>Uitwerking stap voor stap</summary>${uitwerkingHtml(it)}</details>`:''}</div>${typeof filmNaFout==='function'?filmNaFout(it):''}`;
     // spiegelvraag alvast maken: zou het de derde meerkeuzevraag op rij worden en kan dit leerdoel niets anders, dan geen spiegelvraag maar Volgende
     let sp=null; if(it.bron!=='spiegel'&&it.vorm!=='faded1'&&!it.tussen){ for(let p=0;p<5;p++){ let x=null; try{ x=afgewisseld(spiegelVan(it)) }catch(e){} if(x&&!rondeTweeling(x)){ sp=x; break } } } Q.spiegel=sp; Q.spiegelVan=null;   // ook een spiegelvraag is geen tweeling van wat al geweest is
@@ -449,3 +475,24 @@ function start(){
 
 // Rustige modus (dyslexie, prikkelgevoelig): meer ruimte, rustiger beeld, geen bewegingen, 50% extra tijd bij oefentoetsen.
 function zetRustig(aan){ S.rustig=aan; bewaar(false); hulpstandToepassen(); melding(aan?'Rustige modus staat aan.':'Rustige modus staat uit.'); if(scherm==='account') go('account') }
+// ---------- verbetervraag: kiezen uit drie (27-12) ----------
+// Na twee foute verbeteringen kiest het kind uit drie: de goede verbetering, het foute stuk zelf en een goede verbetering uit een andere
+// vraag van hetzelfde leerdoel (die hier niet past). Zo blijft het een denkvraag, zonder dat het kind op de formulering vastloopt.
+// Het telt als fout (de eerste poging telt); daarna de gewone feedback met het goede antwoord en een spiegelvraag.
+function sabKiesDrie(it,res){
+  Q.sabKeuze=true; const sb=it.sab, kaal=t=>zonderHtml(String(t||'')).trim(), juist=kaal(sb.juist), fout=kaal(sb.stuk?sb.stuk.fout:sb.fw);
+  /* keuring 16 K1 (27-12): een derde keuze ook uit andere leerdoelen met een verbetervraag, eerst uit hetzelfde onderwerp.
+     Verschillen het goede en het foute antwoord alleen in hoofdletters (saturday/Saturday), dan hoofdlettergevoelig vergelijken. */
+  const sleutel=normTekst(juist,{})===normTekst(fout,{})?(x=>String(x).trim()):(x=>normTekst(x,{})), alts=new Set((sb.alt||[]).map(x=>normTekst(kaal(x),{}))), eigen=sabEigen(sb), soort=x=>/^tijdvak\s*\d/i.test(x), kan=j=>j&&j.split(' ').length<=6&&soort(j)===soort(juist)&&sleutel(j)!==sleutel(juist)&&sleutel(j)!==sleutel(fout)&&normTekst(j,{})!==normTekst(juist,{})&&!alts.has(normTekst(j,{}));
+  // bij een eigen vraag (bijv. tijdvak) is de foute zin zelf geen keuze: dan twee andere antwoorden (keuring 16 r2, Gesch K1)
+  const andere=[]; let ander=''; const romp=String(it.ld).replace(/[.\-_]?[^.\-_]*$/,''), lds=[it.ld].concat(Object.keys(LD).filter(k=>k!==it.ld&&LD[k].sab).sort((a,b)=>b.startsWith(romp)-a.startsWith(romp)));
+  for(const ld of lds.slice(0,25)){ for(let n=1;n<(ld===it.ld?12:3)&&!ander;n++){ try{ const x=maakItem(ld,{vorm:'sab',trede:3,seed:it.seed+n*7919}); const j=x.sab&&kaal(x.sab.juist); if(kan(j)&&!andere.some(y=>sleutel(y)===sleutel(j))){ andere.push(j); if(andere.length>=(eigen?2:1)) ander=j } }catch(e){} } if(ander) break }
+  const opties=it.r.shuffle((eigen?[juist].concat(andere):[juist,fout,andere[0]]).filter((x,i,l)=>x&&l.findIndex(y=>sleutel(y)===sleutel(x))===i));
+  $$('#qbody input,#qbody select,#qbody textarea').forEach(x=>x.disabled=true);
+  $('#qfb').innerHTML=`<div class="fb hint" role="status"><b>Nog niet goed. Kies ${sabEigen(sb)?'het goede antwoord':'de goede verbetering'} voor zin ${sb.fout+1}:</b><div class="sabkies">${opties.map((o,i)=>`<button type="button" class="optie" data-i="${i}">${esc(o)}</button>`).join('')}</div></div>`;
+  $('#qknoppen').innerHTML='';
+  $$('.sabkies>.optie').forEach(b=>b.addEventListener('click',()=>{ if(Q.sabGekozen) return; Q.sabGekozen=true; const o=opties[+b.dataset.i], goed=o===juist;
+    $$('.sabkies>.optie').forEach((x,i)=>{ x.disabled=true; if(opties[i]===juist) x.classList.add('goed'); else if(x===b) x.classList.add('fout') });
+    Q.sabKozenGoed=goed;   // keuring 16 K2: na een goede keuze geen 'Nog niet goed' of 'klopt nog niet'
+    res.fb=goed?`Deze vraag komt later terug. ${sb.uitleg||''}`:`Dat is niet ${sabEigen(sb)?'het goede antwoord':'de goede verbetering'}. ${sabEigen(sb)?'Het goede antwoord':'De goede verbetering'} is <b>${esc(juist)}</b>. ${sb.uitleg||''}`;
+    setTimeout(()=>indienenRest(it,res),goed?700:1100) })) }

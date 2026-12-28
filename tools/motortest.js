@@ -14,7 +14,7 @@ const GEDEELD={
   'herhalen.js':['HERHAAL_DAGEN','DAG','onderhoudBij','onderhoudDue','herhaalNu','herhaalPlanning','dagStart','dagenTot','wanneerTekst','intervalLadder','herhaalInfo','planningKaart','zfWeekKlaar'],
   'motivatie.js':['OEFENDAG_SEC','dagSleutel','oefendag','oefendagen','opWeg','klaarVoorToets','groeiWeek','groeiTekst','weekKaart','onthoudBegin','ditKunJeNuHtml'],
   'vraag.js':['keuzeLabels'],   // keuring 16 punt 6: keuzeletters overal gelijk
-  'kwaliteit.js':['SJ','sjKey','sjGeblokkeerd','sjabloonFilter','KANS_BAND','kansGoed','haalSjablonen','leerlingSterk','itemEvent','herhaalVelden','oefenTel','apparaatNr','tijdPerApparaat','tpaNaSync','tijdOpDag','secTussen','itemExtra','proefGroep','UITGEZET','VRIJGEGEVEN','vraagCode','GEMELD_KEY','GEMELD','vraagUit','MELD','meldAnoniem','MELD_REDENEN','meldKnop','meldOpen','meldDicht','meldTekst','meldStuur','MELD_GEGEVEN_MAX','MELD_TEL','meldLijstUitTekst','MELD_AF','meldStammen','meldGegeven','meldLijst']
+  'kwaliteit.js':['SJ','sjKey','sjGeblokkeerd','sjabloonFilter','KANS_BAND','kansGoed','haalSjablonen','leerlingSterk','itemEvent','herhaalVelden','oefenTel','apparaatNr','tijdPerApparaat','tpaNaSync','tijdOpDag','secTussen','itemExtra','proefGroep','UITGEZET','VRIJGEGEVEN','vraagCode','GEMELD_KEY','GEMELD','vraagUit','MELD','meldAnoniem','MELD_REDENEN','meldKnop','meldOpen','meldDicht','meldTekst','meldVraagTekst','meldStuur','MELD_GEGEVEN_MAX','MELD_TEL','meldLijstUitTekst','MELD_AF','meldStammen','meldGegeven','meldLijst']
 };
 // knipt een bestand in top-level stukken: van "function naam" of "const/let naam =" tot het volgende stuk
 function stukken(src){ const r={}; let naam=null, buf=[];
