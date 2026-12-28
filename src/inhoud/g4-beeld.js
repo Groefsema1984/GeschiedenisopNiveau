@@ -18,6 +18,8 @@ const beeldAlt = b => { const c=b.naam&&CANON.find(x=>x.soort==='persoon'&&(x.na
 // krijgen geen vraag "wie of wat zie je?", wel de tijdvakvraag (als die eenduidig is, anders geenTv: dan doen ze hier niet mee) en de bronvraag
 const TEKST_IN_BEELD = ['encyclopedie','karel-de-grote','slavenschip'];
 const tekstInBeeld = b => TEKST_IN_BEELD.includes(b.id);
+// ronde 28-12: bij de tijdvakvraag staat erbij wat je ziet (zonder naam of jaartal kon een kind het tijdvak niet weten)
+const beeldOnder = b => `Je ziet ${b.wat}.`;
 const beeldFig = b => `<img class="beeldvraag" src="beeld/${b.id}.jpg" width="${b.w}" height="${b.h}" alt="Afbeelding bij de vraag" loading="lazy" decoding="async">`;
 const beeldBron = b => `<span class="zacht klein">Afbeelding: ${b.maker?b.maker+', ':''}${b.bron} (${b.licentie}).</span>`;
 const beeldTot = n => Math.max(tvTot(n),3);   // groep 5 kent vanaf het begin ook Romeinen, monniken en ridders
@@ -35,8 +37,8 @@ for(let n=1;n<=12;n++){
       // jonge leerlingen (niveau 1-2) alleen 'wie of wat'; daarna ook 'uit welk tijdvak'
       const tijdvakVraag = n>=2 && !b.geenTv && (tekstInBeeld(b)||r.f()<.35);   // geenTv: jaartal en tijdvak van het onderwerp lopen uiteen
       if(tijdvakVraag){ const ander=buren(b.tv,beeldTot(n)).slice(0,5);
-        return {fig:beeldFig(b),vraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?`,goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv),
-          openVraag:`Uit welk tijdvak komt wat je op deze afbeelding ziet?${TYP_TV}`,open:tvToon(b.tv),alt:tvAlt(b.tv),uitleg} }
+        return {fig:beeldFig(b),vraag:`${beeldOnder(b)} Uit welk tijdvak komt wat je ziet?`,goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv),
+          openVraag:`${beeldOnder(b)} Uit welk tijdvak komt wat je ziet?${TYP_TV}`,open:tvToon(b.tv),alt:tvAlt(b.tv),uitleg} }
       const fout=(b.soort==='persoon'?soortgenoten:soortgenoten.concat(anders)).map(x=>x.wat);
       const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}. Wat je ziet, hoort bij tijdvak ${b.tv}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit.${x.tv!==b.tv?` Het hoort bij tijdvak ${x.tv}.`:''} Kijk nog eens goed naar de afbeelding.`]));
       return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),fbs,
@@ -80,7 +82,7 @@ for(let n=5;n<=12;n++){
     tikMaak:r=>{ const l=r.shuffle(pool), g=l.filter(b=>b.gemaakt==='later'&&!/ na |dood/.test(wnr(b))),   // Alexander: '200 jaar na zijn dood' verklapt het
         t=l.filter(b=>b.gemaakt==='tijd'); if(!g.length||t.length<3) return null;
       const ng=Math.min(g.length,r.int(1,2)), z=r.shuffle(g.slice(0,ng).concat(t.slice(0,4-ng)));
-      return {vraag:ng===1?'Tik de bron aan die <b>later</b> gemaakt is, door iemand die er niet bij was.':'Tik de <b>twee</b> bronnen aan die <b>later</b> gemaakt zijn, door iemand die er niet bij was.',woorden:z.map(b=>`${Cap(b.wat)}, gemaakt ${wnr(b)}`),goed:z.map((b,i)=>b.gemaakt==='later'?i:-1).filter(i=>i>=0),zinnen:true,
+      return {vraag:ng===1?'Tik de bron aan die <b>later</b> gemaakt is. De maker was er zelf niet bij.':'Tik de <b>twee</b> bronnen aan die <b>later</b> gemaakt zijn. De maker was er zelf niet bij.',woorden:z.map(b=>`${Cap(b.wat)}, gemaakt ${wnr(b)}`),goed:z.map((b,i)=>b.gemaakt==='later'?i:-1).filter(i=>i>=0),zinnen:true,
         uitleg:'Later gemaakt: '+z.filter(b=>b.gemaakt==='later').map(b=>b.wat).join(', ')+'. De makers waren er zelf niet bij: het zijn secundaire bronnen.'} },
     fig:v=>v.fig });
 }

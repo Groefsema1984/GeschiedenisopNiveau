@@ -34,7 +34,10 @@ const fbKa = x => `Dat kenmerkend aspect hoort bij tijdvak ${x.tv} (${tvKlein(TV
 // goede antwoorden bij een getypt tijdvak: naam, nummer, 'tijdvak 3', 'de tijd van monniken en ridders'
 // tvToon: zo laten we het goede antwoord zien als je naam of nummer mag typen (Sander 25-12: nummer én naam in de uitleg)
 const tvToon = k => `tijdvak ${k}: ${TV(k).naam}`;
-const tvAlt = k => { const t=TV(k); return [t.naam,tvNaam(k),String(k),'tijdvak '+k,'tijdvak '+k+': '+t.naam,'de tijd van '+tvKlein(t),'tijd van '+tvKlein(t)] };
+// ronde 28-12: nummer en naam samen mogen met of zonder leesteken ertussen ("tijdvak 2 Grieken en Romeinen", "Grieken en Romeinen (2)"), en "tijdvak twee"
+const TV_WOORD = ['','een','twee','drie','vier','vijf','zes','zeven','acht','negen','tien'];
+const tvAlt = k => { const t=TV(k); return [t.naam,tvNaam(k),String(k),'tijdvak '+k,'tijdvak '+k+': '+t.naam,'tijdvak '+k+' '+t.naam,k+' '+t.naam,t.naam+' ('+k+')',t.naam+' '+k,
+  'tijdvak '+TV_WOORD[k],'tijdvak '+TV_WOORD[k]+' '+t.naam,'de tijd van '+tvKlein(t),'tijd van '+tvKlein(t)] };
 const naamAlt = c => (c.alt||[]).concat([c.naam.replace(/^(De|Het) /,'')]);
 const TYP_TV = ' <span class="zacht klein">Typ de naam of het nummer van het tijdvak.</span>';
 // tijdlijn: een eigen item plus anderen uit pool, minstens 25 jaar uit elkaar, gesorteerd van oud naar nieuw
