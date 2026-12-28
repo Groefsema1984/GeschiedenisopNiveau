@@ -31,6 +31,8 @@ jobs:
         run: node tools/controleer.js
       - name: Gedeelde leermotor gelijk aan de andere vakken (motortest)
         run: node tools/motortest.js
+      - name: Bijna goed bij een andere woordvorm
+        run: node tools/woordvormmotortest.js
       - name: Getal in woorden en kringloop
         run: node tools/getalwoordtest.js
       - name: Getypt antwoord bij melding (kort, gefilterd, nooit een naam)
@@ -95,6 +97,8 @@ jobs:
           node tools/steuntest.js
           node tools/waaromtest.js
           node tools/filmtest.js
+      - name: Dashboard niveautoets
+        run: node tools/dashboardtoetstest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
       - name: Slimme Start-blok gaat door tot de 10 minuten om zijn (geen herhaling van dezelfde vragen)
@@ -112,6 +116,18 @@ jobs:
           python3 -m http.server 8796 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           POORT=8796 node tools/soepeltest.js
+      - name: Keuzeletters botsen niet met letters in plaatje, tabel of keuzes (keuring 16, 27-12)
+        run: node tools/keuzelettertest.js
+      - name: Overtikken bij een spelfout, hersteld-balkje en verbetervraag (Sander 27-12)
+        run: |
+          python3 -m http.server 8793 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 1
+          POORT=8793 node tools/overtiktest.js
+          POORT=8793 node tools/verbeterruimtest.js
+      - name: Melding bewaart de getoonde vraag (kwaliteitsronde 27-12)
+        run: node tools/meldvraagtest.js
+      - name: Kwaliteitsronde 27-12 (inleiding, leenwoorden, volksnamen)
+        run: node tools/kwaliteitsrondetest.js
       - name: Lanceercheck (donkere telefoon, geen naamvraag, koppellink twee keer)
         run: |
           python3 -m http.server 8799 --bind 127.0.0.1 >/dev/null 2>&1 &

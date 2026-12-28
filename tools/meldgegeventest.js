@@ -24,7 +24,7 @@ const ctx = { console, S: null, demoModus: false, serverModus: () => true, local
   vraagCode: () => 'vq:test', sjKey: () => 'sj', event: e => events.push(e), meldAnoniem: m => verstuurd.push(m), GEMELD: [], GEMELD_KEY: 'x',
   fetch: async u => { gehaald++; if (!haalOk) throw new Error('offline'); if (u !== 'meldwoorden.txt') throw new Error(u);   /* relatief pad (R2-11) */ return { ok: true, text: async () => lijstTekst } } };
 vm.createContext(ctx);
-vm.runInContext('var MELD;' + stuk('const MELD_GEGEVEN_MAX', 'const meldTekst') + stuk('const meldTekst', '\n') + '\n' + stuk('function meldStuur', '\n}\n') + '\n}\n' +
+vm.runInContext('var MELD;' + stuk('const MELD_GEGEVEN_MAX', 'const meldTekst') + stuk('const meldTekst', '\n') + '\n' + stuk('function meldVraagTekst', '\nfunction meldStuur') + '\n' + stuk('function meldStuur', '\n}\n') + '\n}\n' +
   'this.meldGegeven=meldGegeven;this.meldLijstUitTekst=meldLijstUitTekst;this.meldStuur=meldStuur;this.zet=m=>{MELD=m};this.reset=()=>{MELD_LIJST=null};', ctx);
 const W = ctx.meldLijstUitTekst(lijstTekst);
 const invoer = fs.readFileSync(root + '/tools/meldwoorden/invoer-r5.tsv', 'utf8').split('\n').filter(r => r && r[0] !== '#').map(r => r.split('\t'))
