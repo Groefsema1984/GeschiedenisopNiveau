@@ -361,7 +361,7 @@ const BADGES = [
   {id:'zf5',e:'💡',naam:'Denkfout gevonden',uit:'5 fouten opgelost waarbij je eerst zeker was',test:()=>Object.values(S.fb||{}).filter(f=>f.opgelost&&f.zf).length>=5},
   {id:'sab',e:'🕵️',naam:'Saboteur-jager',uit:'10 Saboteurs ontmaskerd (fout in een tekst gevonden en verbeterd)',test:()=>(S.sabGoed||0)>=10},
   {id:'fb10',e:'🧹',naam:'Opruimer',uit:'10 fouten uit je foutenbank opgelost',test:()=>Object.values(S.fb).filter(f=>f.opgelost).length>=10},
-  {id:'zilver4',e:'🎯',naam:'Klaar voor de check',uit:'Alle zes domeinen op zilver',test:()=>S.niv&&DOMEINEN.every(d=>domB(S.niv,d.id)>=80)},
+  {id:'zilver4',e:'🎯',naam:'Klaar voor de toets',uit:'Alle zes domeinen op zilver',test:()=>S.niv&&DOMEINEN.every(d=>domB(S.niv,d.id)>=80)},
   {id:'dip1',e:'🎓',naam:'Eerste diploma',uit:'Een niveautoets gehaald',test:()=>Object.keys(S.diplomas).length>=1},
   {id:'po',e:'🏅',naam:'Klaar voor de brugklas',uit:'Niveautoets van Niveau 8 gehaald: de hele tijdlijn',test:()=>!!S.diplomas[8]},
   {id:'k3',e:'🏅',naam:'Moderne tijd',uit:'Niveautoets van Niveau 11 gehaald',test:()=>!!S.diplomas[11]},

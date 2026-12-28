@@ -605,3 +605,8 @@ mark.spelfout{background:#ffd9a8;color:inherit;border-radius:3px;padding:0 1px}
 @media (max-width:420px){.vakje{width:28px;height:36px;font-size:19px}.otvast{font-size:19px}}
 .sabkies{display:grid;gap:8px;margin-top:10px}   /* verbetervraag: kiezen uit drie (27-12) */
 @media (max-width:360px){.vakjes{gap:3px}.vakje{width:24px;height:32px;font-size:17px}.otvast{font-size:17px}}   /* keuring 16 U1 */   /* na de 420px-regel */
+
+/* niveautoets bovenaan bij Jouw groei (27-12) */
+.groeitoets{margin:12px 0 4px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--knop) 6%,transparent)}
+.groeitoets .groeitoetskop{margin:0 0 6px;font-size:15px}
+.groeitoets p{margin:0 0 8px}

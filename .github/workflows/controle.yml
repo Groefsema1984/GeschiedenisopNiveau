@@ -97,6 +97,8 @@ jobs:
           node tools/steuntest.js
           node tools/waaromtest.js
           node tools/filmtest.js
+      - name: Dashboard niveautoets
+        run: node tools/dashboardtoetstest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
         run: node tools/slimdagtest.js
       - name: Slimme Start-blok gaat door tot de 10 minuten om zijn (geen herhaling van dezelfde vragen)
