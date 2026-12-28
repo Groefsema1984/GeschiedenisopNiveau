@@ -127,6 +127,7 @@ jobs:
           python3 -m http.server 8793 --bind 127.0.0.1 >/dev/null 2>&1 &
           sleep 1
           POORT=8793 node tools/overtiktest.js
+          POORT=8793 node tools/toetsbalktest.js
           POORT=8793 node tools/verbeterruimtest.js
       - name: Melding bewaart de getoonde vraag (kwaliteitsronde 27-12)
         run: node tools/meldvraagtest.js
