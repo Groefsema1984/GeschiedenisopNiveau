@@ -128,14 +128,26 @@ function foutenLijstHtml(fout,jong){   // jong: groep 3-4, korte zinnen (hooguit
    <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven||'')}</b></p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
    <div class="anders"><span class="eyebrow" style="color:var(--knop)">Zo zit het</span>${uitwerkingHtml(it)||andersHtml(it)}</div></details>` }).join('')}</div>`;
 }
+// Instaptoets opnieuw (Sander 28-12, gelijk in alle vakken): met een account één keer per maand. Ging het niveau
+// bij de vorige keer omhoog, dan mag het meteen weer; een ouder kan het eerder toestaan (S.instapVrij, tijd van het
+// toestaan, uit het ouderportaal). Zonder account (alleen dit apparaat) en in de ontwikkelaarsmodus altijd.
+const INSTAP_WACHT=30*864e5;
+function instapMag(){
+  const p=S.plaatsing;
+  if(!p||!(S.gezin||S.pilot)||(typeof DEV!=='undefined'&&DEV)) return {mag:true};
+  if(S.instapVrij&&S.instapVrij>(p.tijd||0)) return {mag:true,ouder:true};
+  if(p.omhoog) return {mag:true};
+  const vanaf=(p.tijd||0)+INSTAP_WACHT; return {mag:Date.now()>=vanaf,vanaf};
+}
+const instapVanafTekst=m=>new Date(m.vanaf).toLocaleDateString('nl-NL',{day:'numeric',month:'long'});
 function instapKlaar(niv){
   oefenActief=false;
   // goed beantwoorde leerdoelen hoeven niet met het uitgewerkte voorbeeld te beginnen
   SES.log.forEach(x=>{ const s=ldS(x.ld); if(x.goed&&s.tr===0) S.ld[x.ld]=Object.assign({},s,{b:Math.max(s.b,x.zeker===false?20:35),n:1,tr:x.zeker===false?2:3,l:Date.now(),u:Date.now()}) });
-  const vorige=S.niv;
+  const vorige=S.niv, eerder=!!S.plaatsing;
   S.niv=(S.gezin||S.pilot)&&vorige>niv?vorige:niv; S.max=Math.max(S.max||0,niv);   /* met een account zakt het niveau nooit door een instaptoets (keuring 16, IP-5) */ S.rec=[]; S.recNiv=niv;
   S.plaatsCheck={niv:S.niv,n:0,g:0}; delete S.plaatsVoorstel;   // plaatsingscontrole in de eerste 20 opgaven (leerroute 28-12)
-  S.plaatsing={niv,tijd:Date.now(),vragen:SES.log.length,goed:SES.log.filter(x=>x.goed).length,profiel:instapProfiel(SES.log,niv)};
+  S.plaatsing={niv,omhoog:eerder&&S.niv>vorige,tijd:Date.now(),vragen:SES.log.length,goed:SES.log.filter(x=>x.goed).length,profiel:instapProfiel(SES.log,niv)};
   DOMEINEN.forEach(d=>werkDomBij(niv,d.id));
   const perNiv={}; SES.log.forEach(x=>{ perNiv[x.niv]=perNiv[x.niv]||[0,0]; perNiv[x.niv][1]++; if(x.goed) perNiv[x.niv][0]++ });
   const perDom={}; DOMEINEN.forEach(d=>{ const l=SES.log.filter(x=>x.dom===d.id); perDom[d.id]=l.length?Math.round(100*l.filter(x=>x.goed).length/l.length):'' });
