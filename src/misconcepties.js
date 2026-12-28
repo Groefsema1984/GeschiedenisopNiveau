@@ -34,6 +34,7 @@ const MIS_VAN_LD = ld => { if(!ld) return ''; const s=ld.sub||'', d=ld.dom;
   if(d==='V') return s==='perspectief'?'maker':s==='oorzaak'?'oorzaak':s==='verandering'?'continuiteit':'heden';
   return '' };
 function misTag(fb,tag,ldId){
+  if(tag==='woordvorm') return 'Woordvorm (betekenis goed)';   // geen spelling: het woord klopt, de vorm niet
   if(tag&&tag!=='misconceptie'){ const m=MISCONCEPTIES.find(x=>x.id===tag); if(m) return m.naam }
   const t=String(fb||'').replace(/<[^>]+>/g,' ').toLowerCase();
   if(t.trim()){ const m=MISCONCEPTIES.find(x=>x.re.test(t)); if(m) return m.naam }
