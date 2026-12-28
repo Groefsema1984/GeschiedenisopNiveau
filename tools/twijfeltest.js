@@ -8,11 +8,13 @@ ok(!zichtbaar.length,'nergens meer een knop of tekst "Gok"'+(zichtbaar.length?':
 const ui=fs.readFileSync(path.join(src,'ui.js'),'utf8');
 ok(/class="knop gokknop" onclick="indienen\(false\)" title="Ik twijfel"><b>\?<\/b> Twijfel<\/button>/.test(ui),'knop "? Twijfel"');
 const f1=ui.match(/function twijfelUitleg\(it\)\{[\s\S]*?\}\n/); ok(!!f1,'twijfelUitleg bestaat');
-if(f1){ const S={}; const tw=new Function('S','return ('+f1[0]+')')(S);
+if(f1){ const S={}; let wacht=null; const tw=new Function('S','setTimeout','return ('+f1[0]+')')(S,f=>{ wacht=f });
   ok(/Weet je het niet zeker\? Kies dan <b>\? Twijfel<\/b>\./.test(tw({vorm:'open'})),'eerste vraag: uitleg erbij');
-  ok(tw({vorm:'open'})==='','tweede vraag: geen uitleg meer in beeld'); }
+  globalThis.document={querySelector:q=>q==='.gokknop'?null:{remove(){ globalThis.weg=true }}}; wacht(); ok(!S.twijfelUitleg&&globalThis.weg,'geen knoppen in beeld: uitleg weg en niet onthouden');
+  globalThis.document={querySelector:q=>q==='.gokknop'?{offsetParent:{}}:null}; globalThis.bewaar=()=>{}; tw({vorm:'open'}); wacht(); ok(S.twijfelUitleg===1,'knoppen in beeld: onthouden');
+  ok(tw({vorm:'open'})==='','daarna geen uitleg meer in beeld'); }
 ok(/\$\{itemHtml\(it\)\}<\/div>\$\{twijfelUitleg\(it\)\}/.test(ui),'uitleg staat onder de vraag, buiten de voorleestekst');
-ok(/function twijfelVoorlees\(\)\{ return document\.querySelector\('\.gokknop:not\(\[disabled\]\)'\)\?' Weet je het niet zeker\? Kies dan Twijfel\.':'' \}/.test(ui),'voorlezen legt Twijfel uit zolang de knoppen er staan');
+ok(/function twijfelVoorlees\(\)\{ return document\.querySelector\('\.gokknop:not\(\[disabled\]\)'\)&&typeof SES!=='undefined'&&SES&&\(SES\.i\|\|0\)<3\?' Weet je het niet zeker\? Kies dan Twijfel\.':'' \}/.test(ui),'voorlezen legt Twijfel uit bij de eerste 3 vragen van een ronde');
 const st=alles.map(x=>x[1]).join('\n');
 ok(/const t=t0\+twijfelVoorlees\(\)|st\.push\(\{taal:'nl',t:twijfelVoorlees\(\)\.trim\(\)\}\)/.test(st),'voorleesknop gebruikt twijfelVoorlees');
 console.log(fout?fout+' fout(en)':'Alles goed'); process.exit(fout?1:0);
