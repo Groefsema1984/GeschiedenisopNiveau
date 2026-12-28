@@ -155,7 +155,7 @@ function verwerk(it,res){
   if(it.bron==='spiegel'){ if(!res.goed) x.tr=Math.min(x.tr||3,2) }
   else if(x.tr===0&&it.trede!==1){ x.tr = res.goed ? (res.zeker!==false?3:2) : 1 }      // instapvraag van een nieuw leerdoel
   // groep 3-4 (niveau 1-2): twee voorbeeldbeurten (trede 1) voordat het kind zelf ophaalt (rapport 22-12 punt 4.2, Káldi e.a. 2025)
-  else if(it.trede===1){ if(jongVoorbeeld(it.ld)&&!x.t1r&&!(res.goed&&res.zeker===true)&&!(res.goed&&(S.rec||[]).slice(-2).join('')==='11')){   /* 2 keer goed op rij: meteen zelf doen (leerroute 28-12, Kalyuga 2007) */ x.t1r=1 } else { x.tr=2; delete x.t1r } }
+  else if(it.trede===1){ if(jongVoorbeeld(it.ld)&&!x.t1r&&!(res.goed&&res.zeker===true)&&!(res.goed&&(S.rec||[]).slice(-2).join('')==='11')){   /* goed, en de vorige twee zelfstandige antwoorden op het eigen niveau (S.rec) ook goed: meteen zelf doen, geen tweede voorbeeldbeurt (leerroute 28-12, Kalyuga 2007) */ x.t1r=1 } else { x.tr=2; delete x.t1r } }
   else if(it.trede===2){ if(res.goed){ x.tr=3; x.frij=0 } else { x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=1; x.frij=0 } } }
   else if(res.metHint){ x.rij=0; if(!res.goed){ x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
   else { if(res.goed){ x.rij=(x.rij||0)+1; x.frij=0 } else { x.rij=0; x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
@@ -170,7 +170,8 @@ function verwerk(it,res){
   S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
   if(it.niv===S.niv&&it.trede===3&&it.bron!=='spiegel'){ if(S.recNiv!==S.niv){S.rec=[];S.recNiv=S.niv} S.rec=S.rec.concat([res.goed?1:0]).slice(-24) }
   // plaatsingscontrole na de instaptoets (leerroute 28-12): de eerste 20 opgaven. 90% of meer goed = voorstel een niveau omhoog.
-  if(S.plaatsCheck&&S.plaatsCheck.niv===S.niv&&it.trede!==1&&it.bron!=='spiegel'&&it.bron!=='instap'){ const P=S.plaatsCheck; P.n++; if(res.goed) P.g++;
+  // alleen zelfstandige opgaven op het eigen niveau: geen lager niveau, geen Vooruit, geen spiegel-, succes- of instapvraag (keuring 16)
+  if(S.plaatsCheck&&S.plaatsCheck.niv===S.niv&&it.niv===S.niv&&it.trede===3&&!it.vooruit&&!['spiegel','instap','succes'].includes(it.bron)){ const P=S.plaatsCheck; P.n++; if(res.goed) P.g++;
     if(P.n>=20){ if(P.g/P.n>=.9&&S.niv<nivMax()) S.plaatsVoorstel=S.niv+1; delete S.plaatsCheck } }
   werkDomBij(it.niv,it.dom);
   // 5. log voor de Sheet

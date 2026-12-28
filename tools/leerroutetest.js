@@ -12,15 +12,22 @@ function trap(start,max,antw){ let k=start,reeks=0; const log=[]; antw.forEach(g
 for(const start of [1,2,3,4]) for(const plek of [0,1,2,3]){ const a=Array(20).fill(true); a[plek]=false; const log=trap(start,8,a); const n=instapNiveau(log);
   ok(n>=Math.max(...log.slice(-6).map(x=>x.niv))-1&&n>1,`19 van 20 goed, fout op vraag ${plek+1}, start ${start}: niveau ${n} (niet 1)`) }
 { const log=[5,5,5,5,6,6,6,6,6,6].map((niv,i)=>({niv,goed:niv===6||i%2===0})); ok(instapNiveau(log)<=5,'Taal: niveau 5 half fout, dan niet op niveau 6 ('+instapNiveau(log)+')') }
+{ const a=Array(20).fill(true); a[19]=false; const log=trap(2,8,a); const n=instapNiveau(log); ok(n>=Math.max(...log.slice(-6).map(x=>x.niv))-1&&n>1,'fout op de allerlaatste vraag: niveau '+n) }
 { const log=trap(3,8,Array(20).fill(false)); ok(instapNiveau(log)===1,'alles fout: laagste niveau') }
 { const log=trap(1,8,Array(20).fill(true)); ok(instapNiveau(log)>=7,'alles goed: hoog niveau ('+instapNiveau(log)+')') }
 // plaatsingscontrole in de eerste 20 opgaven
 ok(/S\.plaatsCheck=\{niv:S\.niv,n:0,g:0\}/.test(toets),'plaatsingscontrole start na de instaptoets');
 const tel=ad.match(/  if\(S\.plaatsCheck&&S\.plaatsCheck\.niv===S\.niv[^\n]*\n[^\n]*\n/); ok(!!tel,'telling plaatsingscontrole');
 { const nivMax=()=>8; let S={niv:3,plaatsCheck:{niv:3,n:0,g:0}}; const f=new Function('S','it','res','nivMax',tel[0]);
-  for(let i=0;i<20;i++) f(S,{trede:3,bron:'oefen'},{goed:i!==4},nivMax); ok(S.plaatsVoorstel===4&&!S.plaatsCheck,'19 van 20 goed: voorstel een niveau omhoog');
-  S={niv:3,plaatsCheck:{niv:3,n:0,g:0}}; for(let i=0;i<20;i++) f(S,{trede:3,bron:'oefen'},{goed:i%4!==0},nivMax); ok(!S.plaatsVoorstel&&!S.plaatsCheck,'75% goed: geen voorstel');
-  S={niv:3,plaatsCheck:{niv:3,n:0,g:0}}; f(S,{trede:3,bron:'spiegel'},{goed:true},nivMax); ok(S.plaatsCheck.n===0,'spiegelvraag telt niet mee') }
+  for(let i=0;i<20;i++) f(S,{niv:3,trede:3,bron:'oefen'},{goed:i!==4},nivMax); ok(S.plaatsVoorstel===4&&!S.plaatsCheck,'19 van 20 goed: voorstel een niveau omhoog');
+  S={niv:3,plaatsCheck:{niv:3,n:0,g:0}}; for(let i=0;i<20;i++) f(S,{niv:3,trede:3,bron:'oefen'},{goed:i%4!==0},nivMax); ok(!S.plaatsVoorstel&&!S.plaatsCheck,'75% goed: geen voorstel');
+  S={niv:3,plaatsCheck:{niv:3,n:0,g:0}}; f(S,{niv:3,trede:3,bron:'spiegel'},{goed:true},nivMax); ok(S.plaatsCheck.n===0,'spiegelvraag telt niet mee');
+  f(S,{niv:2,trede:3,bron:'oefen'},{goed:true},nivMax); ok(S.plaatsCheck.n===0,'opgave van een lager niveau telt niet mee');
+  f(S,{niv:4,trede:3,bron:'oefen',vooruit:true},{goed:true},nivMax); ok(S.plaatsCheck.n===0,'Vooruit-opgave telt niet mee');
+  f(S,{niv:3,trede:3,bron:'succes'},{goed:true},nivMax); ok(S.plaatsCheck.n===0,'succesvraag telt niet mee');
+  f(S,{niv:3,trede:2,bron:'oefen'},{goed:true},nivMax); ok(S.plaatsCheck.n===0,'voorbeeldtrede telt niet mee') }
+ok(/if\(Q\.it&&Q\.it\.vooruit&&!res\.goed\) res\.zeker=null;/.test(ui),'Vooruit fout: geen zekere fout');
+ok(/if\(it\.bron==='spiegel'&&!it\.vooruit\)\{/.test(ui)&&/if\(x&&it\.vooruit\) x\.vooruit=true/.test(ui),'Vooruit: geen noodrem, ook niet bij de spiegelvraag');
 ok(/P\.n>=10&&P\.g\/P\.n<\.4/.test(ad),'onder 40% na 10 opgaven eerder terug');
 ok(/S\.rec\.length<14\) return false/.test(ad),'niveau terug na 14 zelfstandige antwoorden (was 24)');
 ok(/function plaatsOmhoog\(\)/.test(ad)&&/onclick="plaatsOmhoog\(\)"/.test(ui)&&/onclick="plaatsNee\(\)"/.test(ui),'kind kiest zelf: omhoog of blijven');
