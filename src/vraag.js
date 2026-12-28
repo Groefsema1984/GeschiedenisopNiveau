@@ -557,7 +557,7 @@ function tekenKoppel(){
   Object.entries(Q.paar).forEach(([l,r])=>{ const c=kl[+l%kl.length]; const bl=$(`.kp.links[data-i="${l}"]`), br=$(`.kp.rechts[data-i="${r}"]`); [bl,br].forEach(b=>{b.style.borderColor=c;b.insertAdjacentHTML('afterbegin',`<i class="kb" style="background:${c}" aria-hidden="true">${+l+1}</i>`)}); bl.setAttribute('aria-label',zonderHtmlKp(bl)+', paar '+(+l+1)); br.setAttribute('aria-label',zonderHtmlKp(br)+', paar '+(+l+1)) });
 }
 
-// is er iets ingevuld? (voordat Zeker/Gok werkt)
+// is er iets ingevuld? (voordat Zeker/Twijfel werkt)
 function heeftAntwoord(){
   const it=Q.it;
   switch(it.vorm){
