@@ -132,6 +132,7 @@ jobs:
           POORT=8793 node tools/toetsherhaaltest.js 20
           POORT=8793 node tools/lagerniveautest.js
           POORT=8793 node tools/toetsbalktest.js
+          POORT=8793 node tools/instapopnieuwtest.js
           POORT=8793 node tools/verbeterruimtest.js
       - name: Melding bewaart de getoonde vraag (kwaliteitsronde 27-12)
         run: node tools/meldvraagtest.js
