@@ -277,6 +277,10 @@ function volgende(ctx){
     const pv=LD['V'+niv+'.perspectief'], kv=LD['R'+niv+'.kaart'];
     if(pv&&!recent.slice(-9).some(id=>sub(id)==='perspectief')) return itemVoor(pv.id);
     if(kv&&niv>=5&&recent.length>=6&&!recent.slice(-9).some(id=>/\.kaart$/.test(id))) return itemVoor(kv.id); }
+  // 2c. plaatjes (N&T 28-12, advies 16: minstens 2 vragen met een plaatje per ronde). Heeft de ronde halverwege nog geen 2 vragen
+  // met een plaatje, dan eerst een leerdoel met plaatjes:true, als meerkeuze (daar staat het plaatje). Nooit een leerdoel waarvoor
+  // het kind in proefgroep 'o' (zonder plaatjes) zit: dan blijft de meting zuiver. De afwisselregel gaat voor. Vakken zonder de vlag merken niets.
+  const pl=plaatjesVraag(ctx,niv,recent,inScope); if(pl) return pl;
   // 3. domein kiezen (slim: zwakste domein krijgt voorrang) en daarbinnen het zwakste leerdoel
   let doms=ctx.dom?[ctx.dom]:DOMEINEN.map(d=>d.id);
   if(doms.length>1){
@@ -303,6 +307,25 @@ function volgende(ctx){
 // groep 3-4: een nieuw leerdoel met een uitgewerkt voorbeeld (stappen) begint met 2 voorbeeldbeurten. Alleen voor een kind dat zelf op
 // niveau 1-2 zit (bij een ouder kind werken voorbeelden minder goed: expertise-reversal) en alleen als er echt een voorbeeld is.
 const jongVoorbeeld = id => !!(LD[id] && LD[id].niv <= 2 && LD[id].stappen && S && (S.niv || 1) <= 2);
+function plaatjesVraag(ctx,niv,recent,inScope){
+  if(!['slim','domein'].includes(ctx.modus)||typeof SES==='undefined'||!SES||SES.soort!=='oefen'||!SES.n) return null;
+  if((SES.i||0)<Math.floor(SES.n/2)||(SES.figN||0)>=2||(SES.plN||0)>=2||tweeKeerMc()) return null;   /* hoogstens 2 gestuurde vragen per ronde (16) */
+  // keuring 16: beide proefgroepen krijgen evenveel van deze leerdoelen; groep 'o' krijgt de vraag zonder plaatje, zodat alleen het plaatje verschilt
+  const zonder=l=>l.proef&&typeof proefGroep==='function'&&proefGroep(l.id,l.proef)==='o';
+  const kand=LDS.filter(l=>l.plaatjes&&l.opties&&l.niv<=niv&&inScope(l.id)&&!recent.slice(-2).includes(l.id));
+  if(!kand.length) return null;
+  const nieuwFig=x=>x.fig&&!(SES.figZien||[]).includes(x.fig);
+  // willekeurige volgorde; per leerdoel een paar pogingen, maar nooit een plaatje dat het kind deze ronde al zag
+  // (N&T: soms maar 1-2 schema's per leerdoel). Groep 'o' krijgt meteen de vraag zonder plaatje. Geen nieuw plaatje te vinden: niet sturen.
+  for(const l of kand.sort(()=>Math.random()-0.5)){
+    const x=ldS(l.id), opt={trede:x.tr||3,vorm:'mc',bron:x.tr===0?'nieuw':'oefen'};
+    if(zonder(l)){   // groep 'o': alleen sturen als groep 'n' hier ook een nieuw plaatje zou krijgen (keuring 16), zodat beide groepen even vaak gestuurd worden
+      const pg=proefGroep; let kan=false; try{ proefGroep=()=>'n'; for(let p=0;p<8&&!kan;p++) kan=!!nieuwFig(maakItem(l.id,opt)) } finally{ proefGroep=pg }
+      if(!kan) continue; const it=maakItem(l.id,opt); it.plaatjesBeurt=true; return it }
+    for(let p=0;p<8;p++){ const it=maakItem(l.id,opt); if(nieuwFig(it)){ it.plaatjesBeurt=true; return it } }
+  }
+  return null;
+}
 // ---------- Afwisselregel voor het hele oefenen (24-12) ----------
 // Nooit drie meerkeuzevragen achter elkaar. Elke getoonde oefenvraag telt mee (ook spiegel-, herhaal-, onderhoud-, succes- en
 // wachtrijvragen): vormGetoond() zet hem in SES.vormen. Na twee keer meerkeuze krijgt de volgende vraag eerst een andere vorm
@@ -332,7 +355,7 @@ function nietMcItem(ctx,gehad){ const niv=ctx.niv||S.niv, recent=ctx.recent||[];
   for(const l of kand.slice(0,8)){ let x=null; try{ x=afgewisseld(itemVoor(l.id)) }catch(e){}
     if(x&&x.vorm!=='mc'&&!tweelingSleutels(x).some(k=>(gehad||[]).includes(k))) return x }
   return null }
-function vormGetoond(it){ const h=oefenVormen(); if(h&&it){ h.push(it.vorm); if(h.length>10) h.shift();
+function vormGetoond(it){ const h=oefenVormen(); if(h&&it){ h.push(it.vorm); if(h.length>10) h.shift(); if(it.fig||it.plaatjesBeurt) SES.figN=(SES.figN||0)+1; if(it.fig) (SES.figZien=SES.figZien||[]).push(it.fig); if(it.plaatjesBeurt) SES.plN=(SES.plN||0)+1;   /* plaatjes in deze ronde tellen (N&T 28-12); een gestuurde beurt telt ook voor proefgroep 'o' (keuring 16) */
   // één leerdoel oefenen: een getoonde vraag uit een ander leerdoel is een tussenvraag (label, telt niet mee); tel hoeveel vragen sindsdien
   if(SES.ctx&&SES.ctx.modus==='ld'&&SES.ctx.ld){ if(it.ld!==SES.ctx.ld) it.tussen=true; SES.sindsTussen=it.tussen?0:(SES.sindsTussen==null?99:SES.sindsTussen)+1 } } }
 function itemVoor(id){ const x=ldS(id), opt={trede:x.tr===0?(jongVoorbeeld(id)?1:3):x.tr,bron:x.tr===0?'nieuw':'oefen'};
