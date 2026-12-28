@@ -90,11 +90,13 @@ function startInstap(){
 }
 const instapPunt = x => x.goed ? (x.zeker===false?.5:1) : 0;
 function instapNiveau(log){
+  // Leerroute 28-12 (keuring 16, Levitt 1971): het niveau waar de trap op uitkomt (gemiddelde van de laatste 6 vragen),
+  // maar nooit boven een niveau waar de helft of meer fout was (minstens 2 vragen op dat niveau).
   const st={}; log.forEach(x=>{ st[x.niv]=st[x.niv]||[0,0]; st[x.niv][1]++; st[x.niv][0]+=instapPunt(x) });
-  const ok=Object.keys(st).map(Number).filter(n=>st[n][1]>=3&&st[n][0]/st[n][1]>=.6);
-  if(ok.length) return Math.max(...ok);
-  // geen niveau met genoeg bewijs: het laagste niveau van de laatste 6 vragen (daar kwam de trap op uit)
-  return Math.max(nivMin(),Math.min(...log.slice(-6).map(x=>x.niv)));
+  const laatste=log.slice(-6); let niv=Math.round(laatste.reduce((a,x)=>a+x.niv,0)/Math.max(1,laatste.length));
+  const slecht=Object.keys(st).map(Number).filter(n=>st[n][1]>=2&&st[n][0]/st[n][1]<=.5);
+  if(slecht.length) niv=Math.min(niv,Math.min(...slecht));
+  return Math.max(nivMin(),niv);
 }
 // Profiel per domein: op welk niveau zit de leerling in dit domein ongeveer? Hoogste niveau waarop dit domein
 // een (zeker) goed antwoord had, maar nooit hoger dan het plaatsingsniveau; een fout op of onder het plaatsingsniveau
@@ -132,6 +134,7 @@ function instapKlaar(niv){
   SES.log.forEach(x=>{ const s=ldS(x.ld); if(x.goed&&s.tr===0) S.ld[x.ld]=Object.assign({},s,{b:Math.max(s.b,x.zeker===false?20:35),n:1,tr:x.zeker===false?2:3,l:Date.now(),u:Date.now()}) });
   const vorige=S.niv;
   S.niv=(S.gezin||S.pilot)&&vorige>niv?vorige:niv; S.max=Math.max(S.max||0,niv);   /* met een account zakt het niveau nooit door een instaptoets (keuring 16, IP-5) */ S.rec=[]; S.recNiv=niv;
+  S.plaatsCheck={niv:S.niv,n:0,g:0}; delete S.plaatsVoorstel;   // plaatsingscontrole in de eerste 20 opgaven (leerroute 28-12)
   S.plaatsing={niv,tijd:Date.now(),vragen:SES.log.length,goed:SES.log.filter(x=>x.goed).length,profiel:instapProfiel(SES.log,niv)};
   DOMEINEN.forEach(d=>werkDomBij(niv,d.id));
   const perNiv={}; SES.log.forEach(x=>{ perNiv[x.niv]=perNiv[x.niv]||[0,0]; perNiv[x.niv][1]++; if(x.goed) perNiv[x.niv][0]++ });

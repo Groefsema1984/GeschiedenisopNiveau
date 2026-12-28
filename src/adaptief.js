@@ -155,7 +155,7 @@ function verwerk(it,res){
   if(it.bron==='spiegel'){ if(!res.goed) x.tr=Math.min(x.tr||3,2) }
   else if(x.tr===0&&it.trede!==1){ x.tr = res.goed ? (res.zeker!==false?3:2) : 1 }      // instapvraag van een nieuw leerdoel
   // groep 3-4 (niveau 1-2): twee voorbeeldbeurten (trede 1) voordat het kind zelf ophaalt (rapport 22-12 punt 4.2, Káldi e.a. 2025)
-  else if(it.trede===1){ if(jongVoorbeeld(it.ld)&&!x.t1r&&!(res.goed&&res.zeker===true)){ x.t1r=1 } else { x.tr=2; delete x.t1r } }
+  else if(it.trede===1){ if(jongVoorbeeld(it.ld)&&!x.t1r&&!(res.goed&&res.zeker===true)&&!(res.goed&&(S.rec||[]).slice(-2).join('')==='11')){   /* 2 keer goed op rij: meteen zelf doen (leerroute 28-12, Kalyuga 2007) */ x.t1r=1 } else { x.tr=2; delete x.t1r } }
   else if(it.trede===2){ if(res.goed){ x.tr=3; x.frij=0 } else { x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=1; x.frij=0 } } }
   else if(res.metHint){ x.rij=0; if(!res.goed){ x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
   else { if(res.goed){ x.rij=(x.rij||0)+1; x.frij=0 } else { x.rij=0; x.frij=(x.frij||0)+1; if(x.frij>=2){ x.tr=2; x.frij=0 } } }
@@ -169,6 +169,9 @@ function verwerk(it,res){
   // 4. tellers, recente resultaten (voor niveau omlaag), domeinstatus
   S.aantal=(S.aantal||0)+1; if(res.goed) S.goed=(S.goed||0)+1;
   if(it.niv===S.niv&&it.trede===3&&it.bron!=='spiegel'){ if(S.recNiv!==S.niv){S.rec=[];S.recNiv=S.niv} S.rec=S.rec.concat([res.goed?1:0]).slice(-24) }
+  // plaatsingscontrole na de instaptoets (leerroute 28-12): de eerste 20 opgaven. 90% of meer goed = voorstel een niveau omhoog.
+  if(S.plaatsCheck&&S.plaatsCheck.niv===S.niv&&it.trede!==1&&it.bron!=='spiegel'&&it.bron!=='instap'){ const P=S.plaatsCheck; P.n++; if(res.goed) P.g++;
+    if(P.n>=20){ if(P.g/P.n>=.9&&S.niv<nivMax()) S.plaatsVoorstel=S.niv+1; delete S.plaatsCheck } }
   werkDomBij(it.niv,it.dom);
   // 5. log voor de Sheet
   if(!res.goed&&it.trede!==1) event({t:'fout',niveau:it.niv,domein:it.dom,leerdoel:it.ld,opgave:it.key,type:TREDE_LABEL[it.vorm]||it.vorm,trede:it.trede,
@@ -276,11 +279,18 @@ function volgende(ctx){
   let kand=LDS.filter(l=>l.niv===niv&&l.dom===doms[0]&&(!ctx.sub||l.sub===ctx.sub));
   // af en toe onderhoud van lagere niveaus; vaker (35%) in een domein waar de instaptoets een lager niveau aangaf, tot dat lagere niveau op 80% staat
   const prof=S.plaatsing&&S.plaatsing.profiel&&S.plaatsing.profiel[doms[0]]; const zwakDom=ctx.modus==='slim'&&prof&&prof<niv&&domB(prof,doms[0])<DREMPEL;
-  if(ctx.modus==='slim'&&Math.random()<(zwakDom?.35:.12)){ const lager=LDS.filter(l=>l.niv<niv&&l.niv>=(zwakDom?prof:niv-2)&&l.dom===doms[0]); if(lager.length) kand=lager }
+  if(ctx.modus==='slim'&&Math.random()<((zwakDom||zwakNu())?.35:.12)){ const lager=LDS.filter(l=>l.niv<niv&&l.niv>=(zwakDom?prof:niv-2)&&l.dom===doms[0]); if(lager.length) kand=lager }
   if(!kand.length) kand=LDS.filter(l=>l.niv===niv);
-  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) };
+  // Vooruit (leerroute 28-12): staat dit domein op 80% of meer, dan 30% kans op een leerdoel van het volgende niveau in dat domein.
+  // Telt niet mee voor toets, diploma, ouder of school: alleen het leerdoel zelf groeit.
+  let vooruit=false;
+  if(ctx.modus==='slim'&&!ctx.sub&&niv===S.niv&&niv<nivMax()&&domB(niv,doms[0])>=DREMPEL&&Math.random()<.3){ const v=LDS.filter(l=>l.niv===niv+1&&l.dom===doms[0]&&!l.regio); if(v.length){ kand=v; vooruit=true } }
+  // sterk kind (85% of meer goed): eerst de leerdoelen afmaken die al begonnen zijn, pas daarna nieuwe (het kind ziet iets af)
+  const bezig=sterkNu()?kand.filter(l=>{ const x=ldS(l.id); return x.n>0&&x.b<DREMPEL }).length:0;
+  const score=l=>{ const x=ldS(l.id); return (100-x.b) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) + (bezig>=3?(x.n>0&&x.b<DREMPEL?40:x.n===0?-40:0):0) };
   kand.sort((a,b)=>score(b)-score(a));
-  return itemVoor(kand[0].id);
+  const it=itemVoor(kand[0].id); if(vooruit&&it) it.vooruit=true;
+  return it;
 }
 // Afwisselregel: nooit meer dan twee keer achter elkaar meerkeuze als het leerdoel ook een andere vorm heeft.
 // groep 3-4: een nieuw leerdoel met een uitgewerkt voorbeeld (stappen) begint met 2 voorbeeldbeurten. Alleen voor een kind dat zelf op
@@ -340,8 +350,22 @@ function checkVastgelopen(){
   event({t:'signaal',soort:'vastgelopen',niveau:S.niv,leerdoelen:zwak.map(l=>l.id).join(' '),pGoed:Math.round(100*laatste.reduce((a,b)=>a+b,0)/10)});
   bewaar(); return true;
 }
+// Voorstel na de plaatsingscontrole: het kind kiest zelf of het een niveau omhoog gaat.
+function plaatsOmhoog(){ if(S.plaatsVoorstel!==S.niv+1||S.niv>=nivMax()) return go('home'); const van=S.niv; S.niv=van+1; S.max=Math.max(S.max||0,S.niv); S.rec=[]; S.recNiv=S.niv; delete S.plaatsVoorstel;
+  DOMEINEN.forEach(d=>werkDomBij(S.niv,d.id)); event({t:'niveau',van,naar:S.niv,reden:'plaatsingscontrole omhoog'}); bewaar(); go('home') }
+function plaatsNee(){ delete S.plaatsVoorstel; bewaar(); go('home') }
+// Hoe het nu gaat over de laatste 10 zelfstandige antwoorden op het eigen niveau (leerroute 28-12)
+const recP = () => { const r=(S.rec||[]).slice(-10); return r.length>=10?r.reduce((a,b)=>a+b,0)/r.length:null };
+const zwakNu = () => { const p=recP(); return p!==null&&p<.5 };
+const sterkNu = () => { const p=recP(); return p!==null&&p>=.85 };
+// Korte vaste zinnen voor groep 3-6 (melding Engels 28-12)
+const kortZin = () => /^groep [3-6]$/.test(String(S.klas||'')) || (!S.klas&&(S.niv||1)<=4);
 function checkNiveauOmlaag(){
-  if(!S.niv||S.niv<=nivMin()||S.recNiv!==S.niv||S.rec.length<24) return false;
+  // plaatsingscontrole: onder 40% goed na 10 opgaven gaat het niveau eerder terug (leerroute 28-12)
+  const P=S.plaatsCheck; if(P&&P.niv===S.niv&&S.niv>nivMin()&&P.n>=10&&P.g/P.n<.4){ const van=S.niv; S.niv=van-1; S.rec=[]; S.recNiv=S.niv; delete S.plaatsCheck; delete S.plaatsVoorstel;
+    event({t:'niveau',van,naar:S.niv,reden:'plaatsingscontrole'}); bewaar(); return true }
+  // na 14 zelfstandige antwoorden in plaats van 24 (leerroute 28-12: een zwak kind zit anders te lang te laag te scoren)
+  if(!S.niv||S.niv<=nivMin()||S.recNiv!==S.niv||S.rec.length<14) return false;
   const p=S.rec.reduce((a,b)=>a+b,0)/S.rec.length;
   if(p>=.4) return false;
   const van=S.niv; S.niv=van-1; S.rec=[]; S.recNiv=S.niv;
