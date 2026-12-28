@@ -20,6 +20,9 @@ const OPN_VAK = {
     const c = vorig && vorig.ctx, tel = {};
     if (c && (c.modus === 'herhaal' || c.modus === 'fouten')) for (const k of vorig.recent || []) { const d = LD[k] && LD[k].dom; if (d) tel[d] = (tel[d] || 0) + 1; }
     const dom = Object.keys(tel).sort((a, b) => tel[b] - tel[a])[0];
+    // Zelf een lager niveau gekozen (melding Economie 28-12): de Slimme Start gaat verder op dat niveau, niet terug naar het eigen niveau
+    // (niet bij een opdracht van de docent; een los leerdoel gaat daarna verder met slim oefenen op dat niveau)
+    if (c && c.niv && c.niv < S.niv && !c.opdracht && !['herhaal', 'fouten'].includes(c.modus)) return startOefen(c.modus === 'ld' || vorig.alGehad || c.les ? { modus: 'slim', niv: c.niv } : c, vorig && vorig.vormen);
     startOefen(dom && DOM[dom] ? { modus: 'domein', dom } : { modus: 'slim' }, vorig && vorig.vormen);
   },
   // Gratis instaptoets in de app (zie opnapp.js): een anonieme toestand op dit apparaat ('Gast', demo: er gaat niets naar
