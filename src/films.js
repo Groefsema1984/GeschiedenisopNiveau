@@ -33,16 +33,7 @@ function filmZin(ld){
   const t=String((LD[ld]&&LD[ld].uitleg)||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
   const m=t.match(/^.{10,160}?[.!?](\s|$)/); return m?m[0].trim():t.length<=160?t:'';
 }
-// kaartje in de feedback bij een fout antwoord (ui.js toonFeedback)
-function filmNaFout(it){
-  if(!it||!UFILMS||typeof SES==='undefined'||!SES||it.bron==='voorbeeld') return '';
-  SES.ldFout=SES.ldFout||{}; const n=SES.ldFout[it.ld]=(SES.ldFout[it.ld]||0)+1;
-  if(n<FILM_FOUTEN) return ''; const f=filmVoorLd(it.ld); if(!f) return '';
-  const d=filmLocal(); if(d.a&&d.a[it.ld]===filmDag()) return '';
-  filmLocalZet(x=>{ x.a=Object.assign({},x.a,{[it.ld]:filmDag()}) });
-  const zin=filmZin(it.ld);
-  return `<div class="filmkaart"><span class="eyebrow">Uitlegfilmpje</span>${zin?`<p>${zin}</p>`:''}<p class="klein zacht">In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p>${filmBeeld(f,it.ld)}</div>`;
-}
+// filmNaFout (kaartje in de feedback bij een fout antwoord) staat sinds 29-12 in kijkvraag.js, gedeeld in de zes motorvakken
 // knop bij de leeropdracht van een nieuw leerdoel (vraag.js leeropdrachtHtml)
 function filmBijNieuw(ld){
   const f=filmVoorLd(ld); if(!f) return '';
