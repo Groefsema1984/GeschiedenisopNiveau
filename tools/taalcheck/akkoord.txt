@@ -6048,6 +6048,7 @@ NASI_NAZI | Nasi | Drie zinnen over het venster Nasi en pizza.
 NASI_NAZI | Nasi | Drie zinnen over het venster Nasi en pizza. Eén zin klopt niet.
 NASI_NAZI | Nasi | Nasi en pizza
 NASI_NAZI | nasi | Na de Tweede Wereldoorlog werden Indonesië (1949) en Suriname (1975) onafhankelijk. Veel mensen uit die landen kwamen naar Nederland, ook naar Overijssel. Rond 
+NASI_NAZI | nasi | Waarom eten veel Nederlanders saté, nasi en loempia?
 NL_CHECKCASE_BATAAFSE_REVOLUTIE | Bataafse revolutie | Het streven naar grondrechten en naar politieke invloed van de burgerij in de Franse en Bataafse revolutie.
 NL_CHECKCASE_CARNAVAL | Carnaval | Canon van Curaçao: Carnaval
 NL_CHECKCASE_CARNAVAL | Carnaval | Drie zinnen over het venster Carnaval.
