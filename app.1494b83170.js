@@ -445,7 +445,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '8d6d4c068b';
+const BOUW = '1494b83170';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -6611,14 +6611,14 @@ eindeToets=function(){
 };
 
 // ===== Uitlegfilmpjes =====
-// De filmpjes staan op op-niveau.nl/uitleg/films (één plek voor alle vakken). films.json geeft {id,vak,groep,titel},
+// De filmpjes staan op media.op-niveau.nl/uitleg/films (sinds 29-12; eerder op-niveau.nl/uitleg/films) (één plek voor alle vakken). films.json geeft {id,vak,groep,titel},
 // koppeling.json per vak: film-id -> lijst leerdoel-id's. Lukt het laden niet (offline, nog niet live), dan is er
 // gewoon geen filmknop. Wat het kind bekeken heeft, blijft alleen op dit apparaat (localStorage, nooit naar de server).
 // Adaptief: na 2 fouten op hetzelfde leerdoel in één sessie een kaartje met één zin uitleg en "Bekijk de uitleg"
 // (nooit verplicht, hoogstens 1x per dag per leerdoel). Na het filmpje: een makkelijkere vraag van hetzelfde leerdoel.
 // testlink (raw.githack.com): films van een testtak van doorsturen-op-niveau, kies met ?filmref=<tak of commit>
 const FILM_TEST=location.hostname==='raw.githack.com'?(new URLSearchParams(location.search).get('filmref')||'claude/project-thread-n6mjf8').replace(/[^\w./-]/g,''):'';
-const FILM_BASIS=FILM_TEST?'https://raw.githack.com/Groefsema1984/doorsturen-op-niveau/'+FILM_TEST+'/uitleg/films/':'https://op-niveau.nl/uitleg/films/', FILM_VAK='geschiedenis', FILM_SLEUTEL='opn-films-'+FILM_VAK, FILM_FOUTEN=2;
+const FILM_BASIS=FILM_TEST?'https://raw.githack.com/Groefsema1984/doorsturen-op-niveau/'+FILM_TEST+'/uitleg/films/':'https://media.op-niveau.nl/uitleg/films/', FILM_VAK='geschiedenis', FILM_SLEUTEL='opn-films-'+FILM_VAK, FILM_FOUTEN=2;
 let UFILMS=null;   // (FILMS is in dit vak al de lijst eigen kijkfilms met kijkvragen, g4-beeld-film.js)   // null = nog niet geladen, false = niet beschikbaar, anders {lijst,perLd,perId}
 function filmsLaden(){
   if(UFILMS!==null||filmsLaden.bezig||typeof fetch!=='function') return; filmsLaden.bezig=true;
