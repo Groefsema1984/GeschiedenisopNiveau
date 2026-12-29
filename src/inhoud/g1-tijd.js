@@ -83,11 +83,14 @@ for(let n=1;n<=12;n++){
     LD['T1.orden'].vraag=v=>'Welk van deze tijdvakken was <b>het eerst</b>?';
   } else {
     L({id:`T${n}.orden`,niv:n,dom:'T',sub:'ordenen',naam:'Gebeurtenissen ordenen op de tijdlijn',uitleg:'Bij ordenen zet je gebeurtenissen van lang geleden naar nu. Weet je de jaartallen niet precies? Kijk dan eerst in welk tijdvak iets hoort.',
-      gen:r=>{ const k=n<=4?3:n<=8?4:5; const pool=n>=9?CANON:vensterTot(n); let s, p=0; do{ s=r.shuffle(pool).slice(0,k); p++ }while(new Set(s.map(c=>c.j)).size<k||(p<300&&new Set(s.map(c=>c.tv)).size<k)); s.sort((a,b)=>a.j-b.j); return {s} },
-      vraag:v=>'Welke gebeurtenis was <b>het eerst</b>?',
-      volg:v=>({vraag:'Zet de gebeurtenissen in de goede volgorde: van lang geleden naar nu.',delen:v.s.map(c=>c.g)}),
-      opties:v=>[[v.s[0].g,true]].concat(v.s.slice(1).map(c=>[c.g,false,`Dat was in ${jTekst(c.j)}, in tijdvak ${c.tv}. Kijk eerst in welk tijdvak elke gebeurtenis hoort.`,'volgorde'])),
-      goedUitleg:v=>v.s.map(c=>`${c.g} (${jTekst(c.j)})`).join(' → ')+'.'});
+      gen:r=>{ const k=n<=4?3:n<=8?4:5; const laatst=r.ja();
+        // weekmonitor 29-12: niveau 2-3 kent nog maar 5 of 9 vensters; daar ook tijdvakken ordenen (die kennen ze vanaf niveau 1)
+        if(n<=3&&r.ja(.4)){ const s=r.shuffle(TIJDVAKKEN).slice(0,k).sort((a,b)=>a.nr-b.nr).map(t=>({g:`Tijd van ${tvKlein(t)}`,tv:t.nr,tvak:true})); return {s,laatst,tvs:true} }
+        const pool=n>=9?CANON:vensterTot(n); let s, p=0; do{ s=r.shuffle(pool).slice(0,k); p++ }while(new Set(s.map(c=>c.j)).size<k||(p<300&&new Set(s.map(c=>c.tv)).size<k)); s.sort((a,b)=>a.j-b.j); return {s,laatst} },
+      vraag:v=>v.tvs?`Welk van deze tijdvakken was <b>${v.laatst?'het laatst':'het eerst'}</b>?`:`Welke gebeurtenis was <b>${v.laatst?'het laatst':'het eerst'}</b>?`,
+      volg:v=>v.tvs?{vraag:'Zet de tijdvakken in volgorde. Het oudste eerst.',delen:v.s.map(c=>c.g)}:{vraag:'Zet de gebeurtenissen in de goede volgorde: van lang geleden naar nu.',delen:v.s.map(c=>c.g)},
+      opties:v=>{ const gi=v.laatst?v.s.length-1:0; return [[v.s[gi].g,true]].concat(v.s.filter((c,i)=>i!==gi).map(c=>[c.g,false,v.tvs?`Dat is tijdvak ${c.tv}. ${v.laatst?'Er is een tijdvak dat later kwam.':'Er is een tijdvak dat eerder kwam.'}`:`Dat was in ${jTekst(c.j)}, in tijdvak ${c.tv}. Kijk eerst in welk tijdvak elke gebeurtenis hoort.`,'volgorde'])) },
+      goedUitleg:v=>v.tvs?'De volgorde is: '+v.s.map(c=>{ const t=TV(c.tv); return `${t.nr}. ${t.naam} (${t.jaren})` }).join(', ')+'.':v.s.map(c=>`${c.g} (${jTekst(c.j)})`).join(' → ')+'.'});
   }
   // ---- jaartal → tijdvak ----
   if(n>=2) MC({id:`T${n}.tijdvakjaar`,niv:n,dom:'T',sub:'perioden',naam:'In welk tijdvak valt dit jaar?',flits:true,open:true,
