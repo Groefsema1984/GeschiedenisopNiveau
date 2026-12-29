@@ -445,7 +445,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'b1121a6efd';
+const BOUW = '8d6d4c068b';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -6755,14 +6755,14 @@ function kvHtml(q){
   const lab=typeof keuzeLabels==='function'?keuzeLabels(mix.length):mix.map((_,i)=>'ABCD'[i]);
   return {mix,html:`<span class="eyebrow">Kijkvraag</span><p class="kvvraag">${esc(q.vraag)}</p><div class="kvopties">${mix.map((o,i)=>`<button class="knop zacht klein kvoptie" type="button" data-kv="${i}"><b>${esc(lab[i]||'')}</b> ${esc(o.t)}</button>`).join('')}</div><div class="kvfb" aria-live="polite"></div>`};
 }
-// na het uitkijken: de kijkvraag onder het filmpje; "Probeer er nu zelf een" pas na het antwoord
+// na het uitkijken: de kijkvraag onder het filmpje, boven "Probeer er nu zelf een" (die knop blijft altijd te kiezen)
 document.addEventListener('ended',e=>{
   const v=e.target; if(!v||!v.dataset||!v.dataset.film||!v.parentNode) return;
   const F=kvFilms(), f=F&&F.perId[v.dataset.film]; if(!f||v.parentNode.querySelector('.kijkvraag')) return;
   const q=kvKies(f); if(!q) return;
   const blok=document.createElement('div'); blok.className='kijkvraag'; blok.setAttribute('role','group'); blok.setAttribute('aria-label','Kijkvraag');
   const k=kvHtml(q); blok.innerHTML=k.html; blok._kv={q,mix:k.mix,v};
-  const na=v.parentNode.querySelector('.filmna'); if(na){ na.hidden=true; v.parentNode.insertBefore(blok,na) } else v.parentNode.appendChild(blok);
+  const na=v.parentNode.querySelector('.filmna'); if(na) v.parentNode.insertBefore(blok,na); else v.parentNode.appendChild(blok);
   try{ if(typeof oefenVormen==='function'){ const h=oefenVormen(); if(h){ h.push('mc'); if(h.length>10) h.shift() } } }catch(x){}   /* telt als meerkeuze: nooit 3x achter elkaar */
   try{ blok.querySelector('.kvoptie').focus({preventScroll:true}) }catch(x){}
 },true);
@@ -6798,7 +6798,8 @@ function filmZonderKaart(ld){
   if(!zin&&!probeer) return '';
   return `<div class="filmkaart"><span class="eyebrow">Uitleg</span>${zin?`<p>${zin}</p>`:''}${probeer?`<p><button class="knop klein" type="button" onclick="filmProbeer('${ld}')">Probeer er nu zelf een →</button></p>`:''}</div>`;
 }
-// herhaling: bij een fout het filmpje achter een hulpknop (niet als dit leerdoel in de meting in groep o zit; hoogstens 1x per dag per leerdoel)
+// herhaling: bij een fout het filmpje achter een hulpknop (niet als dit leerdoel in de meting in groep o zit). De dag telt zodra de knop er staat,
+// ook als het kind niet kijkt: hoogstens 1x per dag per leerdoel. De meting kijkt naar het eerste antwoord op de herhaalvraag, dus vóór deze hulp.
 function filmHulp(it){
   const f=filmVoorLd(it.ld); if(!f||filmMeetTag(it.ld)==='o') return '';
   const d=filmLocal(); if(d.a&&d.a[it.ld]===filmDag()) return '';
@@ -6816,7 +6817,8 @@ function filmNaFout(it){
   filmLocalZet(x=>{ x.a=Object.assign({},x.a,{[it.ld]:filmDag()}) });
   if(filmMeetStart(it.ld)==='o') return filmZonderKaart(it.ld);
   const zin=filmZin(it.ld);
-  return `<div class="filmkaart"><span class="eyebrow">Uitlegfilmpje</span>${zin?`<p>${zin}</p>`:''}<p class="klein zacht">In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p>${filmBeeld(f,it.ld)}</div>`;
+  /* "Probeer er nu zelf een" meteen zichtbaar, net als in groep o: ook wie het filmpje niet (uit)kijkt, krijgt de makkelijkere vraag (keuring 16) */
+  return `<div class="filmkaart"><span class="eyebrow">Uitlegfilmpje</span>${zin?`<p>${zin}</p>`:''}<p class="klein zacht">In het filmpje "${esc(f.titel)}" zie je hoe het werkt.</p>${filmBeeld(f,it.ld).replace('<p class="filmna" hidden>','<p class="filmna">')}</div>`;
 }
 
 // ===== Effectmeting: voormeting en nameting (zelfde opgavesoorten, andere opgaven) met rapportage =====
