@@ -105,6 +105,7 @@ jobs:
           node tools/waaromtest.js
           node tools/filmtest.js
           POORT=8765 node tools/kijkvraagtest.js
+          node tools/vraagcodetest.js
       - name: Dashboard niveautoets
         run: node tools/dashboardtoetstest.js
       - name: Slimme Start begint elke dag opnieuw (geen klokje van gisteren)
