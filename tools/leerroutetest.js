@@ -47,4 +47,7 @@ if(bg){ const normTekst=x=>String(x).toLowerCase().trim(), soepelTekst=x=>x; con
 ok(/kortZin\(\)\?`<p class="hinfo">📅 Deze vraag komt later nog eens terug\.<\/p>`/.test(hh),'korte zin foutenbank voor groep 3-6');
 ok(/Je was zeker, maar het was fout\. Deze komt vaker terug\./.test(ui),'korte zin zeker-fout voor groep 3-6');
 ok(/addEventListener\('focusin'/.test(ui)&&/scrollIntoView\(\{block:'center'/.test(ui),'invulvak blijft in beeld boven het toetsenbord');
+// einde van een ronde (keuring Digitaal 30-12): geen voorstel 'naar Niveau n+1' als de niveautoets al open is; geen '0 oefendagen'
+ok(/S\.plaatsVoorstel===S\.niv\+1&&!open&&/.test(ui),'geen voorstel naar het volgende niveau als de niveautoets open is');
+{ const mv=lees('motivatie.js'); ok(/\$\{od\?` · \$\{od\} oefendag/.test(mv)&&!/· \$\{od\} oefendag\$\{od===1\?'':'en'\}\./.test(mv),'geen "0 oefendagen" na een eerste korte ronde') }
 console.log(fout?fout+' fout(en)':'Alles goed'); process.exit(fout?1:0);
