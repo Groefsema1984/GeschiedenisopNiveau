@@ -445,7 +445,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '1494b83170';
+const BOUW = '2111c1137e';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -5169,8 +5169,17 @@ const VRIJGEGEVEN = [
 ];
 // vaste code per vraag: vraagtekst + goed antwoord (de vraagtekst alleen is vaak gelijk, bv. "Welke zin is goed?")
 function vraagCode(it){
-  const goed=it&&it.opties?((it.opties.find(o=>o.goed)||{}).t||''):(it&&it.antw!=null?it.antw:'');
-  const t=String((it&&it.vraag||'')+'|'+goed).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  const schoon=t=>String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+  let t;
+  // tik, koppel en volgorde hebben geen opties of antw: zonder hun inhoud kregen alle varianten van een leerdoel dezelfde code
+  // (melding 30-12, Engels K3.woorden: 399 varianten onder één code). Nu: opdracht + wat het kind ziet of hoort + wat goed is,
+  // los van de geschudde volgorde op het scherm. Meerkeuze en open houden hun oude code.
+  if(it&&it.vorm==='tik'&&it.tik){ const w=(it.tik.woorden||[]).map(x=>schoon(x)), g=[].concat(it.tik.goed==null?[]:it.tik.goed);
+    t='tik|'+schoon(it.tik.vraag)+'|'+schoon(it.tik.audio)+'|'+w.slice().sort().join(' ')+'|'+g.map(i=>w[i]==null?String(i):w[i]).sort().join(' ') }
+  else if(it&&it.vorm==='koppel'&&Array.isArray(it.paren)) t='koppel|'+schoon(it.kvraag)+'|'+it.paren.map(x=>schoon(Array.isArray(x)?x.join(' = '):JSON.stringify(x))).sort().join('|');
+  else if(it&&it.vorm==='volgorde'&&Array.isArray(it.stappen)) t='volg|'+schoon(it.vvraag)+'|'+it.stappen.map(x=>schoon(Array.isArray(x)?x[0]:x)).join('|');
+  else { const goed=it&&it.opties?((it.opties.find(o=>o.goed)||{}).t||''):(it&&it.antw!=null?it.antw:'');
+    t=String((it&&it.vraag||'')+'|'+goed).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase() }
   let h=2166136261; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,16777619) }
   return 'vq:'+(h>>>0).toString(36);
 }
