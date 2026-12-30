@@ -5,7 +5,7 @@
 // bestand komt altijd direct uit de cache (snel starten op een oude Chromebook, ook met slecht wifi).
 // Zonder internet wordt altijd de laatst bewaarde versie gebruikt. Verzenden naar de server (POST) gaat er nooit doorheen.
 const APP = 'gon-app-v3', EXTRA = 'gon-extra-v1';
-const KERN = ['./', './index.html', './manifest.webmanifest', './huisstijl/op-niveau.css', './huisstijl/fonts/montserrat-latin.woff2', './huisstijl/fonts/lexend-latin.woff2', './huisstijl/logo/icoon.svg', './huisstijl/logo/woordmerk-geschiedenis-licht.svg', './huisstijl/logo/png/icoon-192.png', './huisstijl/logo/png/icoon-512.png', './huisstijl/logo/png/icoon-maskable-192.png', './huisstijl/logo/png/icoon-maskable-512.png', './huisstijl/logo/png/icoon-vierkant-180.png'];
+const KERN = ['./', './index.html', './actie.js', './manifest.webmanifest', './huisstijl/op-niveau.css', './huisstijl/fonts/montserrat-latin.woff2', './huisstijl/fonts/lexend-latin.woff2', './huisstijl/logo/icoon.svg', './huisstijl/logo/woordmerk-geschiedenis-licht.svg', './huisstijl/logo/png/icoon-192.png', './huisstijl/logo/png/icoon-512.png', './huisstijl/logo/png/icoon-maskable-192.png', './huisstijl/logo/png/icoon-maskable-512.png', './huisstijl/logo/png/icoon-vierkant-180.png'];
 const WACHT_MS = 2000;
 const APPJS = /\/app\.[0-9a-f]{10}\.js$/;
 const REGIOJS = /\/regio\/[a-z0-9-]+\.[0-9a-f]{10}\.js$/;   // regiobestanden: naam verandert bij elke nieuwe versie
