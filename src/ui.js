@@ -434,7 +434,7 @@ function eindeSessie(){
     ${rijen?`<div style="text-align:left;margin:18px 0">${rijen}</div>`:''}
     ${ditKunJeNuHtml()}
     ${(()=>{ const t=new Date(); t.setHours(0,0,0,0); const h=Object.values(S.fb||{}).filter(f=>f.opgelost&&f.opgelostOp>=+t).length; return h?`<p class="zacht">🌱 Vandaag ${h===1?'1 fout':h+' fouten'} hersteld.</p>`:'' })()}
-    ${S.plaatsVoorstel===S.niv+1&&!lagerNiv()&&S.niv<nivMax()?`<div class="kaart melden"><b>Dit gaat heel goed!</b> Je had bijna alles goed. Wil je naar Niveau ${S.niv+1}?<div class="voet" style="justify-content:center"><button class="knop zacht" onclick="plaatsNee()">Nee, hier blijven</button><button class="knop" onclick="plaatsOmhoog()">Ja, naar Niveau ${S.niv+1}</button></div></div>`:''}
+    ${S.plaatsVoorstel===S.niv+1&&!open&&!lagerNiv()&&S.niv<nivMax()?`<div class="kaart melden"><b>Dit gaat heel goed!</b> Je had bijna alles goed. Wil je naar Niveau ${S.niv+1}?<div class="voet" style="justify-content:center"><button class="knop zacht" onclick="plaatsNee()">Nee, hier blijven</button><button class="knop" onclick="plaatsOmhoog()">Ja, naar Niveau ${S.niv+1}</button></div></div>`:''}
     ${open&&!lagerNiv()?`<div class="kaart melden"><b>Alle domeinen staan op 80% of meer.</b> Je mag de niveautoets van Niveau ${S.niv} maken.</div>`:''}
     <div class="voet" style="justify-content:center"><button class="knop zacht" onclick="go('home')">Naar dashboard</button>${open&&!lagerNiv()?`<button class="knop" onclick="go('toetsIntro',{niv:${S.niv}})">Naar de niveautoets</button>`:`<button class="knop" onclick="startOefen(SES.ctx)">Nog een ronde${lagerNiv()?' op Niveau '+SES.ctx.niv:''}</button>`}</div></div></div>`});
 }
