@@ -455,7 +455,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '428833a7f5';
+const BOUW = 'a815e9f6af';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -3131,7 +3131,7 @@ const OORZAAK = [ // 'band|tijdvak|oorzaak|gevolg'
  '1|9|Het verzet wilde de bezetter tegenwerken|verzetsmensen maakten verboden kranten',
  '1|9|De bezetter vervolgde Joodse mensen|Anne Frank en haar familie moesten onderduiken',
  '1|9|De Duitsers stopten het vervoer van voedsel naar het westen|in de winter van 1944-1945 was er honger: de Hongerwinter',
- '2|9|Vrouwen streden lang voor kiesrecht|vanaf 1919 hadden ook zij stemrecht',
+ '2|9|Vrouwen streden lang voor kiesrecht|vanaf 1919 mocht iedereen van 25 jaar en ouder stemmen',
  '2|10|De dijken waren te zwak voor de storm van 1953|de Deltawerken werden gebouwd',
  '2|10|Fabrieken hadden in de jaren zestig te weinig arbeiders|er kwamen gastarbeiders naar Nederland',
  '2|10|In 1959 werd bij Slochteren een enorme gasbel gevonden|bijna alle huizen gingen koken en stoken op aardgas',
