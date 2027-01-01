@@ -36,7 +36,7 @@ const REF_GRENS=70;   // eigen indicatiegrens per referentieniveau (geen offici√
 let toetsKlokTimer=null;
 function toetsKlokStart(){ clearInterval(toetsKlokTimer); toetsKlokTimer=setInterval(toetsKlokTik,1000) }
 function toetsKlokTik(){
-  if(!SES||!SES.eind||scherm!=='quiz'){ clearInterval(toetsKlokTimer); return }
+  if(!SES||!SES.eind||scherm!=='quiz'){ clearInterval(toetsKlokTimer); return }   // gestopt of ander scherm: de klok stopt, er wordt niets bewaard (kwaliteitscontrole 1-1-2027)
   const rest=Math.max(0,SES.eind-Date.now()); const el=$('#toetsKlok');
   // De klok staat standaard verborgen (tijdsdruk kan toetsangst versterken); de leerling kan hem zelf tonen.
   // In de laatste 5 minuten is hij altijd zichtbaar.

@@ -22,6 +22,10 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     ok(!await kijk('P8.tv8',tv8[0],tv8[1],x),`blijft fout: "${x}"`);
   ok(await kijk('T9.jaren','1601',[],'Het antwoord is 1601'),'goed: "Het antwoord is 1601"');
   ok(await kijk('T9.jaren','1401',[],'in 1401')&&await kijk('T9.jaren','1401',[],'het jaar 1401'),'goed: "in 1401" en "het jaar 1401"');
+  ok(await kijk('T9.jaren','in de steden',[],'in de steden')&&await p.evaluate(()=>zonderInleiding('in de steden',['in de steden'])===null),'een goed antwoord dat zelf met "in" begint, blijft goed (geen "in" weghalen)');
+  // voor- en nameting: geen drie meerkeuzevragen op rij, en precies dezelfde leerdoelen (alleen de volgorde wisselt)
+  ok(await p.evaluate(()=>{ for(let i=0;i<40;i++){ const its=shuffle(Array.from({length:20},(x,k)=>({vorm:k<13?'mc':'open',ld:'L'+k}))), o=metingVolgorde(its.slice());
+      let n=0,m=0; for(const x of o){ n=x.vorm==='mc'?n+1:0; m=Math.max(m,n) } if(m>2||o.map(x=>x.ld).sort().join()!==its.map(x=>x.ld).sort().join()) return false } return true }),'meting: hooguit 2 meerkeuzevragen op rij, zelfde leerdoelen');
   // canon en begrippen: antwoorden die eerst fout telden
   const alt=await p.evaluate(()=>{ const c=n=>CANON.find(x=>x.nr===n); return {46:naamAlt(c(46)),29:naamAlt(c(29)),40:naamAlt(c(40)),47:naamAlt(c(47)),23:naamAlt(c(23)),32:naamAlt(c(32)),naam:{46:c(46).naam,29:c(29).naam,40:c(40).naam,47:c(47).naam,23:c(23).naam,32:c(32).naam}} });
   for(const [n,x] of [[46,'steenkool'],[46,'kolen'],[29,'de eerste trein'],[29,'stoomtrein'],[40,'de watersnoodramp van 1953'],[40,'stormvloed'],[47,'Nederlandse Antillen'],[23,'slavenhandel'],[32,'kinderwet']])
