@@ -16,7 +16,9 @@ SCHERMEN.oefentoets=function(){
 };
 // toets volgens de verdeling over de domeinen, met de niveaus door elkaar; liefst toetsopgaven (ld.ctx) en elk leerdoel hooguit één keer
 function maakToetsVolgensWijzer(e,bron){
-  const per={}; let rest=e.n; DOMEINEN.forEach(d=>{ per[d.id]=Math.round(e.n*e.verdeling[d.id]); rest-=per[d.id] }); per.L+=rest;
+  const per={}; let rest=e.n; DOMEINEN.forEach(d=>{ per[d.id]=Math.round(e.n*e.verdeling[d.id]); rest-=per[d.id] });
+  // afronding verrekenen met het grootste domein van dit vak (kwaliteitscontrole 1-1: er bestaat geen domein L, dus 31 of 32 vragen)
+  { const gr=DOMEINEN.map(d=>d.id).sort((a,b)=>(e.verdeling[b]||0)-(e.verdeling[a]||0))[0]; per[gr]=Math.max(0,(per[gr]||0)+rest) }
   const slots=[]; DOMEINEN.forEach(d=>{ for(let i=0;i<per[d.id];i++) slots.push({dom:d.id,niv:e.niveaus[i%e.niveaus.length]}) });
   const items=[];
   const gezien=new Set();   // nooit twee keer dezelfde vraag (zie uniekItem in toets.js)
@@ -26,10 +28,10 @@ function maakToetsVolgensWijzer(e,bron){
     if(gekozen) items.push(gekozen) });
   return shuffle(items);
 }
-const maakToetsItems=(niveaus,n,bron)=>maakToetsVolgensWijzer({n,niveaus,verdeling:{L:.4,W:.2,S:.2,Z:.2}},bron);
+const maakToetsItems=(niveaus,n,bron)=>maakToetsVolgensWijzer({n,niveaus,verdeling:Object.fromEntries(DOMEINEN.map(d=>[d.id,1/DOMEINEN.length]))},bron);
 function startOefentoets(id){
   const e=EXAMENS.find(x=>x.id===id); const items=maakToetsVolgensWijzer(e,'toets');
-  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items:zonderTweelingen(items),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(extraTijd()?1.5:1)};
+  SES={soort:'toets',oefentoets:e,titel:'Oefentoets '+e.naam,niv:Math.max(...e.niveaus),herk:null,items:geenDrieMc(zonderTweelingen(items),'toets'),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+e.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 const REF_GRENS=70;   // eigen indicatiegrens per referentieniveau (geen officiële cesuur)

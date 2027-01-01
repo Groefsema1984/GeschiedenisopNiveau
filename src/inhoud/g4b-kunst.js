@@ -52,6 +52,9 @@ const KU = [[
 ]].map(l=>l.map(regel=>{ const i=regel.indexOf('|'), id=regel.slice(0,i); return Object.assign(lijstMC(regel.slice(i+1)),{beeld:id==='-'?null:id}) }));
 // koppelen: soorten kunstwerken. Die staan niet in de meerkeuzevragen (geen dubbele feiten); de technieken vraagt de meerkeuze.
 const KU_SOORT = [['Portret','Eén persoon, geschilderd door een ander'],['Zelfportret','De schilder zelf'],['Landschap','Land, bomen en lucht'],['Stilleven','Spullen op een tafel'],['Stadsgezicht','Straten, grachten en huizen'],['Zeegezicht','Schepen op het water']];
+// klas 1-3 koppelt kunststromingen, niet de soorten van de basisschool (kwaliteitscontrole 1-1)
+const KU_STROMING = [['Renaissance','Kunst naar voorbeeld van de Grieken en Romeinen, met perspectief'],['Barok','Veel beweging en sterk licht en donker'],['Romantiek','Gevoel en ruige natuur, zoals storm en bergen'],
+ ['Impressionisme','Snelle streken die het licht van het moment vangen'],['Abstracte kunst','Geen herkenbare dingen, alleen vormen en kleuren'],['Pop-art','Reclame, strips en spullen uit de winkel']];
 const kuPool = n => n<=4 ? KU[0] : n<=8 ? KU[0].concat(KU[1]) : KU[1].concat(KU[2]);
 const kuBeeld = id => BEELDEN.find(b=>b.id===id);
 for(let n=1;n<=10;n++){
@@ -60,6 +63,6 @@ for(let n=1;n<=10;n++){
     uitleg:'Kijk eerst goed: wat zie je? Hoe is het gemaakt? Wie maakte het, en waarom? En waarom bewaren we het nog?',
     maak:r=>{ const q=r.pick(pool), b=q.beeld&&kuBeeld(q.beeld);
       return {fig:b?beeldFig(b):'',vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),fbs:q.fbs,uitleg:(q.uitleg||'Kijk goed en denk na over de maker.')+(b?' '+beeldBron(b):''),kern:'kunst '+q.goed} },
-    koppel:(v,r)=>({vraag:'Koppel elk soort kunstwerk aan wat je erop ziet.',paren:r.shuffle(KU_SOORT.slice()).slice(0,4)}),
+    koppel:(v,r)=>(n>=9?{vraag:'Koppel elke kunststroming aan wat erbij past.',paren:r.shuffle(KU_STROMING.slice()).slice(0,4)}:{vraag:'Koppel elk soort kunstwerk aan wat je erop ziet.',paren:r.shuffle(KU_SOORT.slice()).slice(0,4)}),
     fig:v=>v.fig });
 }
