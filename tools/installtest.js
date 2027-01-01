@@ -13,7 +13,7 @@ const CB='Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, li
 (async()=>{
   const b=await chromium.launch(); const errs=[];
   const open=async(ua,touch,hash='#installeren',init)=>{ const c=await b.newContext({viewport:{width:820,height:1180},userAgent:ua}); const p=await c.newPage(); p.on('pageerror',e=>errs.push(e.message));
-    await c.route(/script\.google\.com|unsplash/,r=>r.abort()); if(touch) await p.addInitScript(()=>Object.defineProperty(navigator,'maxTouchPoints',{get:()=>5})); if(init) await p.addInitScript(init);
+    await c.route(/__testserver|unsplash/,r=>r.abort()); if(touch) await p.addInitScript(()=>Object.defineProperty(navigator,'maxTouchPoints',{get:()=>5})); if(init) await p.addInitScript(init);
     await p.goto(URL+hash); await p.waitForTimeout(700); return [c,p] };
   let [c,p]=await open(IPAD,true); let t=await p.locator('#app').innerText();
   ok(/Als app gebruiken/.test(t)&&/iPad of iPhone \(Safari\)/.test(t.split('Ander apparaat')[0])&&/Zet op beginscherm/.test(t),'iPad (Safari) krijgt eerst de stappen voor Zet op beginscherm');
@@ -22,14 +22,14 @@ const CB='Mozilla/5.0 (X11; CrOS x86_64 14541.0.0) AppleWebKit/537.36 (KHTML, li
   ok(/^[\s\S]*Chromebook[\s\S]*Ander apparaat/.test(t)&&/Pagina installeren|App installeren/.test(t),'Chromebook krijgt eerst de Chromebook-stappen'); await c.close();
   [c,p]=await open(IPAD,true,''); ok(await p.locator('text=als app').count()===1,'welkomstscherm heeft de link naar de uitleg'); await c.close();
   [c,p]=await open(IPAD,true,'',()=>Object.defineProperty(navigator,'standalone',{get:()=>true})); ok(await p.locator('text=als app').count()===0,'al geïnstalleerd: geen link'); await c.close();
-  const pl=await b.newContext(); const pp=await pl.newPage(); await pl.route(/script\.google\.com|unsplash/,r=>r.abort());
+  const pl=await b.newContext(); const pp=await pl.newPage(); await pl.route(/__testserver|unsplash/,r=>r.abort());
   await pp.goto(URL+'?bron=play'); await pp.waitForTimeout(500); ok(await pp.evaluate(()=>inStoreApp()),'gestart vanuit Google Play (?bron=play): inStoreApp() is waar');
   await pp.goto(URL+'?bron=web'); await pp.waitForTimeout(500); ok(!(await pp.evaluate(()=>inStoreApp())),'?bron=web zet het terug');
   // snelheid en offline: app-code in een los bestand met de bouwcode in de naam, door de service worker bewaard
   const html=fs.readFileSync('index.html','utf8'); const js=(html.match(/src="(app\.[0-9a-f]{10}\.js)"/)||[])[1];
   ok(js&&fs.existsSync(js)&&html.length<120000,'index.html is klein ('+Math.round(html.length/1000)+' kB) en laadt '+js);
   ok(fs.readdirSync('.').filter(x=>/^app\.[0-9a-f]{10}\.js$/.test(x)).length===1,'precies één app-bestand in de map (oude versies opgeruimd)');
-  const oc=await b.newContext(); const op=await oc.newPage(); op.on('pageerror',e=>errs.push('offline: '+e.message)); await oc.route(/script\.google\.com|unsplash/,r=>r.abort());
+  const oc=await b.newContext(); const op=await oc.newPage(); op.on('pageerror',e=>errs.push('offline: '+e.message)); await oc.route(/__testserver|unsplash/,r=>r.abort());
   await op.goto(URL); // Zelf peilen met evaluate: waitForFunction draait in Playwright 1.49 (CI) globalThis.eval in de pagina, en onze CSP verbiedt eval.
   for(let t=0;t<50&&!(await op.evaluate(()=>!!(navigator.serviceWorker&&navigator.serviceWorker.controller)));t++) await op.waitForTimeout(200);
   await op.waitForTimeout(1500); await oc.setOffline(true); await op.reload(); await op.waitForTimeout(800);

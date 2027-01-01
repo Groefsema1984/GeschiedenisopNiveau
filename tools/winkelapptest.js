@@ -7,7 +7,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
 (async()=>{
   const b=await chromium.launch(); const errs=[];
   const c=await b.newContext({viewport:{width:390,height:844},userAgent:UA});
-  await c.route(/script\.google\.com|unsplash/,r=>r.abort());
+  await c.route(/__testserver|unsplash/,r=>r.abort());
   await c.route('https://op-niveau.nl/**',r=>r.fulfill({status:200,contentType:'text/html',body:'<title>op-niveau</title>'}));
   await c.route('https://pgdnappzbdlukhtjpkhk.supabase.co/**',r=>r.fulfill({status:200,contentType:'application/json',
     body:JSON.stringify({ok:true,id:'k1',code:'X',naam:'Kim',klas:'groep 6',staat:null,toegang:{ok:true,tot:Date.now()+864e5}})}));
@@ -48,7 +48,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   await p.waitForURL(u=>String(u).startsWith('https://op-niveau.nl/koppel.html'),{timeout:10000}).catch(()=>{});
   ok(p.url().startsWith('https://op-niveau.nl/koppel.html'),'al gekoppeld: meteen door naar de koppelpagina');
   { // gratis niveautest (?test=1): zonder account de instaptoets, daarna dicht; een tweede keer meteen dicht
-    const t=await b.newContext({viewport:{width:390,height:844},userAgent:UA}); await t.route(/script\.google\.com|unsplash|supabase/,r=>r.abort());
+    const t=await b.newContext({viewport:{width:390,height:844},userAgent:UA}); await t.route(/__testserver|unsplash|supabase/,r=>r.abort());
     await t.route('https://op-niveau.nl/**',r=>r.fulfill({status:200,contentType:'text/html',body:'<title>op-niveau</title>'}));
     const q=await t.newPage(); q.on('pageerror',e=>errs.push(e.message)); await q.goto(URL+'?test=1'); await q.waitForTimeout(1000);
     ok(await q.evaluate(()=>scherm==='klasKiezen'&&S.opnTest&&S.demo&&S.naam==='Gast'),'niveautest: anoniem beginnen met groep kiezen');
@@ -67,7 +67,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
     await t.close(); }
   const p2=await c.newPage(); await p2.goto(URL+'?terug='+encodeURIComponent('https://boos.example/')); await p2.waitForTimeout(500);
   ok(await p2.evaluate(()=>OPN_TERUG)==='','vreemd terug-adres genegeerd');
-  const g=await b.newContext(); await g.route(/script\.google\.com|unsplash/,r=>r.abort()); const p3=await g.newPage(); await p3.goto(URL); await p3.waitForTimeout(600);
+  const g=await b.newContext(); await g.route(/__testserver|unsplash/,r=>r.abort()); const p3=await g.newPage(); await p3.goto(URL); await p3.waitForTimeout(600);
   ok(p3.url().startsWith('http://127.0.0.1')&&!(await p3.$('#opnAlle')),'gewone browser: niets anders');
   ok(!errs.length,'geen JavaScript-fouten '+errs.join(' | '));
   await b.close(); if(fouten){ console.log(fouten+' fout(en)'); process.exit(1) } console.log('winkel-app: alles in orde');
