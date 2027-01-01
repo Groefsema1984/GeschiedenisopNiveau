@@ -61,7 +61,7 @@ const wnr = b => b.stam||String(b.wanneer).split(',')[0];
 // keuring 27-12: in de kijkvraag staat alleen wanneer het plaatje gemaakt is, niet wie of wat erop staat en niet de levensjaren.
 // Het kind moet dus zelf op het plaatje zien wie of wat het is en uit welke tijd dat komt. Zonder echt jaartal of eeuw ('in de prehistorie',
 // '200 jaar na de dood van Alexander') of als het verschil maar een paar jaar is (Columbus, Maria van Bourgondië) doet een plaatje hier niet mee.
-const BB_ALLEEN_MET_NAAM = ['columbus','maria-van-bourgondie','kruistocht'];   // kruistocht: ridders bestonden in 1474 ook nog
+const BB_ALLEEN_MET_NAAM = ['columbus','maria-van-bourgondie','kruistocht','kogge'];   // kruistocht: ridders bestonden in 1474 ook nog; kogge: zeilschepen voeren rond 1900 ook nog
 const bbDatum = b => String(b.stam||b.wanneer).split(/,| \(/)[0].trim();
 const bbKijk = b => !BB_ALLEEN_MET_NAAM.includes(b.id) && /\d|eeuw/.test(bbDatum(b)) && !/ na | dood /.test(bbDatum(b));
 const BB_TIJD='In de tijd zelf: een primaire bron', BB_LATER='Later: een secundaire bron', BB_NOOIT='Dat kun je aan een plaatje nooit weten';
