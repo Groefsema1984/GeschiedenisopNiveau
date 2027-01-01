@@ -2114,6 +2114,12 @@
    ],
    "ref": ""
   },
+  "V10.redeneren": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
   "V10.verandering": {
    "kd": [
     "MM-VO-26A"
@@ -2132,6 +2138,12 @@
    ],
    "ref": ""
   },
+  "V11.redeneren": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
   "V11.verandering": {
    "kd": [
     "MM-VO-26A"
@@ -2145,6 +2157,12 @@
    "ref": ""
   },
   "V12.oorzaak": {
+   "kd": [
+    "MM-VO-26B"
+   ],
+   "ref": ""
+  },
+  "V12.redeneren": {
    "kd": [
     "MM-VO-26B"
    ],
