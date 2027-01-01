@@ -28,6 +28,7 @@ DER | der | De tuin der lusten is van Jeroen Bosch.
 DER | der | Jeroen Bosch leefde van ongeveer 1450 tot 1516 in 's-Hertogenbosch. Zijn echte naam was Jheronimus van Aken. Hij noemde zich naar zijn stad. Bosch schilderde ee
 DER | der | Jeroen Bosch schildert De tuin der lusten
 DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. Aletta Jacobs gaat als eerste vrouw naar de universiteit in 1871. Hoeveel jaar zit daartussen?
+DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. Aletta Jacobs wordt als eerste vrouw officieel toegelaten tot de universiteit in 1871. Hoeveel jaar zit daart
 DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. Christiaan Huygens vindt het slingeruurwerk uit in 1656. Hoeveel jaar zit daartussen?
 DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. De Beemster wordt drooggemalen in 1612. Hoeveel jaar zit daartussen?
 DER | der | Jeroen Bosch schildert De tuin der lusten in 1500. De eerste verhaaltjes van Jip en Janneke verschijnen in 1952. Hoeveel jaar zit daartussen?
@@ -38,6 +39,7 @@ DER | der | Mijn bekendste schilderij heet De tuin der lusten.
 DER | der | Rond 970 wordt een kerk in Varik al genoemd. De dikke toren is vanaf ongeveer 1300 in fasen gebouwd, onderaan van tufsteen en hoger van baksteen. Op een kaart v
 DER | der | Rond 970 wordt een kerk in Varik al genoemd. De dikke toren werd vanaf ongeveer 1300 in stukken gebouwd. Onderaan is hij van tufsteen, hoger van baksteen. Op ee
 DER | der | Scheiding der machten betekent iets anders: het verdelen van de macht over wetgevende, uitvoerende en rechtsprekende organen.
+DER | der | scheiding der machten
 DES | des | In 1872 opende Vlissingen een badplaats en ging de stad zich richten op toerisme. Er kwamen meer badkoetsen, een weg naar het strand en het Grand Hotel des Bain
 DES | des | In 1872 opende Vlissingen een badplaats en ging de stad zich richten op toerisme. Er kwamen meer badkoetsen, een weg van de stad naar het strand en het Grand Ho
 DES | des | Willem van Heeckeren van Kell was directeur van het Kabinet des Konings van Willem III. Ook was hij minister van Buitenlandse Zaken en lid van de Tweede Kamer. 
@@ -5705,6 +5707,8 @@ MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala hoort bij tijdvak 4. Dat is ee
 MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala hoort bij tijdvak 4: een van de oudste geschreven zinnen in het Nederlands.
 MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala is een oude zin, geen lied over Willem.
 MORFOLOGIK_RULE_NL_NL | olla | Hebban olla vogala is een van de oudste Nederlandse zinnen, geen lied over Willem van Oranje.
+MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala (ca. 1100)?
+MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala (ca. 1100)? Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | olla | In welk tijdvak hoort Hebban olla vogala? Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | olla | In welke grote periode hoort Hebban olla vogala?
@@ -5999,6 +6003,8 @@ MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala hoort bij tijdvak 4. Dat is 
 MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala hoort bij tijdvak 4: een van de oudste geschreven zinnen in het Nederlands.
 MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala is een oude zin, geen lied over Willem.
 MORFOLOGIK_RULE_NL_NL | vogala | Hebban olla vogala is een van de oudste Nederlandse zinnen, geen lied over Willem van Oranje.
+MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala (ca. 1100)?
+MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala (ca. 1100)? Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala?
 MORFOLOGIK_RULE_NL_NL | vogala | In welk tijdvak hoort Hebban olla vogala? Typ de naam of het nummer van het tijdvak.
 MORFOLOGIK_RULE_NL_NL | vogala | In welke grote periode hoort Hebban olla vogala?
