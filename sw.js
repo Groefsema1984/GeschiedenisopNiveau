@@ -56,7 +56,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   // foto's: uit de cache als ze er zijn, op de achtergrond verversen
-  if (/images\.unsplash\.com$|fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
+  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
     e.respondWith(caches.open(EXTRA).then(c => c.match(r).then(hit => {
       const net = fetch(r).then(res => { if (res.ok || res.type === 'opaque') c.put(r, res.clone()); return res; }).catch(() => hit);
       return hit || net;
