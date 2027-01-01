@@ -225,8 +225,8 @@ function succesItem(ctx,nietLd){
 }
 const fbOpen = () => Object.entries(S.fb).filter(([k,f])=>!f.opgelost&&LD[k]);
 const ZF_NA_DAGEN = 7;
-const fbNa = () => Object.entries(S.fb).filter(([k,f])=>f.opgelost&&f.na&&f.na<=Date.now()&&LD[k]);   // opgeloste Zeker-fouten waarvan de week om is
-const fbDue = (grens=Date.now()) => fbOpen().filter(([k,f])=>(f.dueN<=S.aantal)||(f.dueT&&f.dueT<=grens)).concat(fbNa());
+const fbNa = (grens=Date.now()) => Object.entries(S.fb).filter(([k,f])=>f.opgelost&&f.na&&f.na<=grens&&LD[k]);   // opgeloste Zeker-fouten waarvan de week om is
+const fbDue = (grens=Date.now()) => fbOpen().filter(([k,f])=>(f.dueN<=S.aantal)||(f.dueT&&f.dueT<=grens)||(grens>Date.now()&&!f.dueT)).concat(fbNa(grens));   // met een grens later vandaag (Herhaal nu) telt een verse fout ook mee, net als in herhaalPlanning
 
 // ---------- welke vraag komt nu? ----------
 // ctx: {modus:'slim'|'domein'|'sub'|'ld'|'tijdvak'|'fouten', niv, tv, dom, sub, ld, recent:[ldIds]}

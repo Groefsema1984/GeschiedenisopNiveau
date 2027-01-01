@@ -40,6 +40,9 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
   ok(/Drie keer fout op rij/.test(r.tekst) && /iets makkelijkers/.test(r.tekst), 'drie fouten op rij: tekst belooft iets makkelijkers');
   ok(r.volg === 'succes' && r.volgB >= 80, `daarna echt iets wat het kind al kan (bron ${r.volg}, stand ${r.volgB})`);
   ok(!r.spiegelMeteen, 'de even moeilijke spiegelvraag komt niet meteen na de makkelijke vraag terug');
+  { const v = await p.evaluate(() => { S.fb = {}; S.ld = {}; const k = Object.keys(LD).find(x => LD[x].niv === S.niv) || Object.keys(LD)[0];
+      S.fb[k] = { dueN: S.aantal + 8, opgelost: false, n: 1 }; const n = herhaalNu(); startOefen({ modus: 'herhaal' }); return { n, sesN: SES.n, plan: herhaalPlanning().filter(x => dagenTot(x.t) <= 0).length, eerste: Q.it && Q.it.ld === k }; });
+    ok(v.n === 1 && v.sesN === 1 && v.plan === 1 && v.eerste, 'verse fout: de knop, de rondelengte en de eerste vraag zijn het eens (' + JSON.stringify(v) + ')'); }
   ok(/Drie keer fout op rij/.test(r.tekst1) && !/iets makkelijkers/.test(r.tekst1) && !/spiegelvraag/i.test(r.knoppen1), 'niveau 1 zonder iets beheerst: geen belofte die niet klopt ("' + r.tekst1.slice(-80).trim() + '")');
   ok(!js.length, 'geen JavaScript-fouten' + (js.length ? ': ' + js[0] : ''));
   await b.close(); console.log(fouten ? fouten + ' fout(en)' : 'Herstel tweede controle: goed'); process.exit(fouten ? 1 : 0);
