@@ -43,7 +43,7 @@ for(let n=1;n<=12;n++){
       const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}. Wat je ziet, hoort bij tijdvak ${b.tv}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit.${x.tv!==b.tv?` Het hoort bij tijdvak ${x.tv}.`:''} Kijk nog eens goed naar de afbeelding.`]));
       return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),fbs,
         openVraag:typNaam(b)?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
-        open:typNaam(b)?b.naam:null,alt:beeldAlt(b),uitleg,b} },
+        open:typNaam(b)?b.naam:null,alt:beeldAlt(b),uitleg,b,kern:'beeldbron '+b.id} },   // zelfde kern als de redeneervraag: niet samen in één ronde (de kop noemt de naam, keuring 16 1-1)
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
     tweeMaak:(r,v)=>{ const b=v.b; if(!b||b.geenTv||tekstInBeeld(b)) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
       const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}: de tijd van ${tvKlein(TV(x.tv))}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit. Kijk nog eens goed naar de afbeelding.`);
