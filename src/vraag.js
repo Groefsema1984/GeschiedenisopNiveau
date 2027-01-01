@@ -185,7 +185,7 @@ const INLEIDING=/^(?:(?:het|mijn) (?:goede |juiste )?antwoord is:?|ik denk(?: da
 // ("met je longen" bij "Waarmee adem je?", "in tijdvak 9" bij "In welk tijdvak ...?"). Niet als een goed antwoord zelf zo begint.
 function zonderVoorzetsel(x,goed,vraag){ const q=zonderHtml(vraag).replace(/\s+/g,' ').toLowerCase(), t=String(x==null?'':x).replace(/\s+/g,' ').trim();
   const m=t.match(/^(met|in|uit|van|door|op|aan|bij)\s+(?:(?:de|het|een|je|jouw|zijn|haar|hun|mijn)\s+)?(?=\S)/i); if(!m) return null;
-  const vz=m[1].toLowerCase(); const zin=q.split(/(?<=[.!?])\s+/).filter(z=>/\?/.test(z)).pop()||q;
+  const vz=m[1].toLowerCase(); const zin=q.replace(/([.!?])\s+/g,"$1\n").split("\n").filter(z=>/\?/.test(z)).pop()||q;
   if(!new RegExp('(?:^|[^a-z])(?:'+(vz==='met'?'waarmee|':'waar'+vz+'|')+vz+' (?:welke?|wat|wie)'+(vz==='in'||vz==='op'||vz==='bij'||vz==='aan'?'|waar(?= )':'')+')','i').test(zin)) return null;
   if([].concat(goed).some(g=>new RegExp('^'+vz+'\\s','i').test(zonderHtml(g).trim()))) return null;
   return t.slice(m[0].length) }

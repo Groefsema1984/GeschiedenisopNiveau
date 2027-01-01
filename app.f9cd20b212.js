@@ -455,7 +455,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'e4b8e2a506';
+const BOUW = 'f9cd20b212';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -993,7 +993,7 @@ const INLEIDING=/^(?:(?:het|mijn) (?:goede |juiste )?antwoord is:?|ik denk(?: da
 // ("met je longen" bij "Waarmee adem je?", "in tijdvak 9" bij "In welk tijdvak ...?"). Niet als een goed antwoord zelf zo begint.
 function zonderVoorzetsel(x,goed,vraag){ const q=zonderHtml(vraag).replace(/\s+/g,' ').toLowerCase(), t=String(x==null?'':x).replace(/\s+/g,' ').trim();
   const m=t.match(/^(met|in|uit|van|door|op|aan|bij)\s+(?:(?:de|het|een|je|jouw|zijn|haar|hun|mijn)\s+)?(?=\S)/i); if(!m) return null;
-  const vz=m[1].toLowerCase(); const zin=q.split(/(?<=[.!?])\s+/).filter(z=>/\?/.test(z)).pop()||q;
+  const vz=m[1].toLowerCase(); const zin=q.replace(/([.!?])\s+/g,"$1\n").split("\n").filter(z=>/\?/.test(z)).pop()||q;
   if(!new RegExp('(?:^|[^a-z])(?:'+(vz==='met'?'waarmee|':'waar'+vz+'|')+vz+' (?:welke?|wat|wie)'+(vz==='in'||vz==='op'||vz==='bij'||vz==='aan'?'|waar(?= )':'')+')','i').test(zin)) return null;
   if([].concat(goed).some(g=>new RegExp('^'+vz+'\\s','i').test(zonderHtml(g).trim()))) return null;
   return t.slice(m[0].length) }
