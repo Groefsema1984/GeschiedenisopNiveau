@@ -8,6 +8,9 @@ const src = f => { try { return fs.readFileSync(path.join(__dirname, '..', 'src'
 const toets = src('toets.js');
 const los = toets.match(/Jouw antwoord: <b>\$\{esc\(a\.res\.gegeven/g) || [];
 ok(!los.length && /Jouw antwoord: <b class="vrij">/.test(toets), 'toets.js: het gegeven antwoord staat altijd in class="vrij"');
+// 2. de opnames komen straks van stem.op-niveau.nl en stem2.op-niveau.nl: die moeten in media-src staan
+const csp = (src('shell.html').match(/media-src[^;"]*/) || [''])[0];
+ok(/https:\/\/stem\.op-niveau\.nl/.test(csp) && /https:\/\/stem2\.op-niveau\.nl/.test(csp), 'shell.html: media-src laat stem.op-niveau.nl en stem2.op-niveau.nl toe');
 (async () => {
   const b = await chromium.launch(), p = await b.newPage();
   await p.goto(`http://127.0.0.1:${process.env.POORT || 8798}/`, { waitUntil: 'load' });
