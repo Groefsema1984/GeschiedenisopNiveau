@@ -19,6 +19,13 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
     const niv = instapNiveau(log);
     const log2 = log.slice(0, 14).concat([{ niv: 6, goed: false }, { niv: 6, goed: false }, { niv: 9, goed: true }, { niv: 9, goed: true }, { niv: 9, goed: true }, { niv: 9, goed: true }]);
     const niv2 = instapNiveau(log2);
+    // meerkeuze met Twijfel blijft half tellen (een gok): 6 keer mc-Twijfel-goed op niveau 6, daarna fouten op niveau 8
+    const log3 = [];
+    for (let i = 0; i < 6; i++) log3.push({ niv: 6, goed: true, zeker: false, it: { vorm: 'mc' } });
+    for (let i = 0; i < 6; i++) log3.push({ niv: 8, goed: false, zeker: true, it: { vorm: 'open' } });
+    const niv3 = instapNiveau(log3);
+    const log4 = log3.map(x => x.niv === 6 ? Object.assign({}, x, { it: { vorm: 'open' } }) : x);
+    const niv4 = instapNiveau(log4);
     // 3. foutenbank: één keer goed, staat voor morgen; nog een keer goed vandaag -> niet opgelost
     const k = Object.keys(LD)[0]; const oudFb = S.fb[k];
     S.fb[k] = { rij: 1, nodig: 2, dueN: 1e12, dueT: Date.now() + 864e5, opgelost: false, t: Date.now() - 3600e3, u: Date.now() - 60e3 };
@@ -27,11 +34,13 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
     S.fb[k] = Object.assign({}, fb, { dueT: Date.now() - 1000 }); foutenbank({ ld: k, bron: 'herhaal' }, { goed: true, zeker: true });
     const fbLater = Object.assign({}, S.fb[k]);
     if (oudFb) S.fb[k] = oudFb; else delete S.fb[k];
-    return { klok, niv, niv2, fb, fbLater };
+    return { klok, niv, niv2, niv3, niv4, fb, fbLater };
   });
   ok(r.klok.bewaard === 0 && r.klok.scherm === 'ouders' && !r.klok.fout1, 'oefentoets gestopt: tijd om op een ander scherm geeft geen uitslag en bewaart niets' + (r.klok.fout1 ? ' (' + r.klok.fout1 + ')' : ''));
   ok(r.niv >= 8, 'instaptoets: twee keer Twijfel aan het begin, daarna alles goed tot niveau 9: niveau ' + r.niv + ' (was 2)');
   ok(r.niv2 <= 6, 'instaptoets: een slecht niveau in de laatste vragen telt nog wel: niveau ' + r.niv2);
+  ok(r.niv3 <= 6, 'instaptoets: meerkeuze met Twijfel telt half, dus niet boven dat niveau: niveau ' + r.niv3);
+  ok(r.niv4 === 8, 'instaptoets: typvraag met Twijfel telt volledig: niveau ' + r.niv4);
   ok(!r.fb.opgelost && r.fb.rij === 1, 'foutenbank: nog een keer goed vóór morgen is niet opgelost');
   ok(r.fbLater.opgelost === true, 'foutenbank: goed als hij aan de beurt is, is wel opgelost');
   ok(!js.length, 'geen JavaScript-fouten' + (js.length ? ': ' + js[0] : ''));
