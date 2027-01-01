@@ -30,7 +30,7 @@ const PERSP = [
  {id:'kinderwet',soort:'geld',tv:8,ev:'het Kinderwetje van 1874',a:['een fabrikant','Zonder kinderen worden mijn producten duurder.'],z:['een voorstander van de wet','Kinderen onder de twaalf horen niet in een fabriek.'],r:'De een dacht aan winst, de ander aan de kinderen'},
  {id:'kiesrecht',soort:'macht',tv:8,ev:'het vrouwenkiesrecht rond 1890',a:['een voorstander','Vrouwen betalen ook belasting, dus ze moeten mogen stemmen.'],z:['een tegenstander','Politiek is voor mannen. Vrouwen horen thuis.'],r:'Ze dachten anders over wat vrouwen mochten'},
  {id:'java',soort:'geld',tv:8,ev:'het cultuurstelsel op Java',a:['een Nederlandse bestuurder','De koffie en suiker van Java maken Nederland rijk.'],z:['een boer op Java','Ik moet koffie telen in plaats van rijst voor mijn gezin.'],r:'Nederland verdiende eraan, de boeren werden uitgebuit',oordeel:'Door dit stelsel leden veel boeren op Java honger.'},
- {id:'vluchteling',soort:'gevolg',tv:9,ev:'de Eerste Wereldoorlog',a:['een Belgische vluchteling','In Nederland is geen oorlog. Hier zijn we veilig.'],z:['een Nederlandse boer bij de grens','Er komen zoveel mensen. Is er wel genoeg eten?'],r:'De een zocht veiligheid, de ander maakte zich zorgen'},
+ {id:'vluchteling',soort:'gevolg',tv:9,ev:'de Eerste Wereldoorlog',a:['een Belgische vluchteling','We zijn uit België gevlucht. In Nederland is geen oorlog.'],z:['een Nederlandse boer bij de grens','Er komen zoveel mensen. Is er wel genoeg eten?'],r:'De een zocht veiligheid, de ander maakte zich zorgen'},
  {id:'bezetting',soort:'strijd',tv:9,ev:'de Duitse bezetting',a:['een NSB\'er','Duitsland brengt orde. We moeten met ze samenwerken.'],z:['iemand van het verzet','De bezetter is de vijand. Wij helpen onderduikers.'],r:'Ze kozen een andere kant in de oorlog',oordeel:'De NSB werkte samen met de Duitse bezetter. Die vervolgde en doodde veel mensen.'},
  {id:'indonesie',soort:'strijd',tv:9,ev:'de strijd in Indonesië na 1945',a:['een Nederlandse soldaat','Wij moeten de orde herstellen in deze kolonie.'],z:['een Indonesische strijder','Ons land is vrij. Nederland moet vertrekken.'],r:'Nederland wilde de kolonie houden, de strijder wilde een vrij land'},
  {id:'gastarbeid',soort:'gevolg',tv:10,ev:'de komst van gastarbeiders',a:['een gastarbeider','Ik kom hier werken en stuur geld naar mijn familie.'],z:['een fabrieksdirecteur','Wij hebben arbeiders nodig voor onze fabrieken.'],r:'Ze hadden elk een ander doel met het werk'},
@@ -74,6 +74,30 @@ const PERSP_ANDERS = [['een jager uit de steentijd',1],['een pottenbakker uit de
   ['een ontdekkingsreiziger rond 1500',5],['een boekdrukker rond 1520',5],['een VOC-matroos rond 1650',6],['een schilder in de Gouden Eeuw',6],
   ['een soldaat van Napoleon rond 1810',7],['een pruikenmaker rond 1780',7],['een fabrieksarbeider rond 1880',8],['een spoorwegarbeider rond 1860',8],
   ['een soldaat in de Tweede Wereldoorlog',9],['een radiomaker rond 1930',9],['een astronaut rond 1970',10],['een computermaker rond 1990',10]];
+// Iemand uit dezelfde tijd die de uitspraak duidelijk NIET kan doen (kwaliteitscontrole 1-1-2027, blind-2:13): per situatie nagekeken
+// tegen allebei de uitspraken. Bij situaties waar iedereen uit die tijd het had kunnen zeggen (kiesrecht, bezetting, euro) staat er niets.
+const PERSP_NIET = {
+ athene:['de koning van Perzië','Nee, die regeerde zelf in Perzië.'],
+ hof:['een koopman in Dorestad','Nee, die handelde en had geen heer.'],
+ vikingen:['een koopman in Dorestad','Nee, die was koopman, geen Viking of monnik.'],
+ stadsrecht:['een horige boer op het platteland','Nee, die woonde niet in de stad.'],
+ kruistocht:['een koopman van de Hanze in Lübeck','Nee, die handelde op de Oostzee.'],
+ hanze:['een kruisvaarder op weg naar Jeruzalem','Nee, die trok naar Jeruzalem.'],
+ columbus:['een boekdrukker in Antwerpen','Nee, die was niet mee op reis.'],
+ beeldenstorm:['een inwoner van Japan','Nee, die woonde ver weg in Azië.'],
+ opstand:['een koopman in Venetië','Nee, die woonde in Italië.'],
+ banda:['een boer in Friesland','Nee, die had niets met nootmuskaat te maken.'],
+ regenten:['een inwoner van Banda','Nee, die woonde niet in de Republiek.'],
+ plantage:['een schilder in Amsterdam','Nee, die had geen plantage en was vrij.'],
+ patriotten:['een edelman in Parijs','Nee, die woonde in Frankrijk.'],
+ frankrijk:['een prinsgezinde in Den Haag','Nee, die woonde in de Republiek.'],
+ napoleon:['een boer in Amerika','Nee, die woonde niet in Nederland.'],
+ fabriek:['een boer op Java','Nee, die werkte op het land op Java.'],
+ kinderwet:['een koffieboer op Java','Nee, die woonde op Java.'],
+ java:['een kind in een fabriek in Twente','Nee, dat kind werkte in Nederland.'],
+ vluchteling:['een soldaat in een loopgraaf','Nee, die zat midden in de oorlog.'],
+ gastarbeid:['een boer in Zeeland','Nee, die had een boerderij, geen fabriek.']
+};
 // welke situaties bij welk niveau: eerst de tijdvakken die het niveau nu leert, aangevuld tot minstens vier
 const perspPool = n => { const f=PERSP.filter(p=>FOCUS[n].includes(p.tv)); return f.length>=8?f:f.concat(PERSP.filter(p=>!f.includes(p)&&p.tv<=Math.max(tvTot(n),3))) };
 for(let n=1;n<=12;n++){
@@ -85,10 +109,12 @@ for(let n=1;n<=12;n++){
       const p=r.pick(pool), s=p.tijd?'waarom':r.pick(['wie','wie','waarom']), k=r.ja()?'a':'z', o=k==='a'?'z':'a', na=p.oordeel?' '+p.oordeel:'';
       // foute keuzes uit een tijd vlak ervoor of erna (2 of 3 tijdvakken verder), niet uit een heel andere eeuw (kwaliteitscontrole 1-1).
       // Iemand uit dezelfde tijd kan de uitspraak ook gedaan hebben: dan zijn er twee goede antwoorden.
-      if(s==='wie'){ const dicht=PERSP_ANDERS.filter(x=>{ const d=Math.abs(x[1]-p.tv); return d>=2&&d<=3 }), f=r.shuffle(dicht.length>=2?dicht:PERSP_ANDERS.filter(x=>Math.abs(x[1]-p.tv)>=2)).slice(0,2);
+      // Waar dat kan, is één van de twee iemand uit dezelfde tijd die het duidelijk niet kan zeggen (PERSP_NIET), anders is het met "in die tijd" te raden.
+      if(s==='wie'){ const dicht=PERSP_ANDERS.filter(x=>{ const d=Math.abs(x[1]-p.tv); return d>=2&&d<=3 }), ver=r.shuffle(dicht.length>=2?dicht:PERSP_ANDERS.filter(x=>Math.abs(x[1]-p.tv)>=2)),
+          nt=PERSP_NIET[p.id], f=nt?[[nt[0],p.tv,nt[1]],ver[0]]:ver.slice(0,2);
         return {pid:p.id,vraag:`${Cap(p.ev)}. Stel dat iemand in die tijd dit zei:<br><i>"${p[k][1]}"</i><br>Wie zou dit zeggen?`,goed:Cap(p[k][0]),
           fout:[Cap(p[o][0])].concat(f.map(x=>Cap(x[0]))),
-          fbs:Object.assign({[Cap(p[o][0])]:`Nee, die keek er anders naar: "${p[o][1]}"`},Object.fromEntries(f.map(x=>[Cap(x[0]),"Nee, die leefde in een andere tijd."]))),
+          fbs:Object.assign({[Cap(p[o][0])]:`Nee, die keek er anders naar: "${p[o][1]}"`},Object.fromEntries(f.map(x=>[Cap(x[0]),x[2]||"Nee, die leefde in een andere tijd."]))),
           uitleg:`Dit zou ${p[k][0]} zeggen. ${p.r}.${na}`,kern:'persp '+p.id} }
       const fo=PERSP_FOUT(p,r);
       return {pid:p.id,vraag:`${Cap(p.ev)}. Stel dat twee mensen dit zeiden:<br>${Cap(p.a[0])}: <i>"${p.a[1]}"</i><br>${Cap(p.z[0])}: <i>"${p.z[1]}"</i><br>Waarom zien ze het anders?`,goed:p.r,
