@@ -37,6 +37,20 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
   if (o) { vraag = null; antwoord = true; await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1200);
     const rest = await p.evaluate(() => SES && SES.eind ? Math.round((SES.eind - Date.now()) / 60000) : -1);
     ok(!!vraag && rest >= 9 && rest <= 10, 'oefentoets: na een uur dicht nog ' + rest + ' minuten (was 10)'); }
+  // 2e controle 1-1-2027: na herladen moet de instaptoets echt verder kunnen (SES.gezien was na JSON geen Set meer, dan liep hij vast)
+  antwoord = true;
+  await p.evaluate(() => { S = nieuweStaat(); S.naam = 'Kim'; S.klas = 6; S.niv = 0; S.toetsen = []; bewaar(false); startInstap(); for (let k = 0; k < 3; k++) { SES.i++; volgendeItem(); } toetsBewaar(); });
+  vraag = null; await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1200);
+  const h = await p.evaluate(() => { if (!SES || SES.soort !== 'instap') return { soort: SES && SES.soort }; const i0 = SES.i; let fout = '';
+    try { for (let k = 0; k < 4; k++) { SES.i++; volgendeItem(); } } catch (e) { fout = e.message }
+    return { soort: SES.soort, fout, set: !SES.gezien || SES.gezien instanceof Set, verder: SES.i - i0, qbody: !!document.querySelector('#qbody') }; });
+  ok(!!vraag && h.soort === 'instap' && !h.fout && h.set && h.verder === 4 && h.qbody, 'instaptoets gaat na herladen gewoon verder (' + JSON.stringify(h) + ')');
+  // niveautoets: na herladen is SES.gezien weer een Set, dus extra vragen (toetsVerlengen) lopen niet vast
+  await p.evaluate(() => { S = nieuweStaat(); S.naam = 'Kim'; S.klas = 6; S.niv = 3; S.toetsen = []; bewaar(false); startToets(3); SES.i = 5; volgendeItem(); });
+  vraag = null; await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1200);
+  const t2 = await p.evaluate(() => { let fout = ''; try { if (typeof toetsVerlengen === 'function') { SES.antw = SES.items.slice(0, SES.i).map((it, k) => ({ it, res: { goed: k % 3 !== 0 } })); toetsVerlengen(); } } catch (e) { fout = e.message }
+    return { soort: SES && SES.soort, fout, set: !SES.gezien || SES.gezien instanceof Set }; });
+  ok(t2.soort === 'toets' && !t2.fout && t2.set, 'niveautoets na herladen: extra vragen zonder fout (' + JSON.stringify(t2) + ')');
   ok(!js.length, 'geen JavaScript-fouten' + (js.length ? ': ' + js[0] : ''));
   await b.close(); console.log(fouten ? fouten + ' fout(en)' : 'Toets hervatten: goed'); process.exit(fouten ? 1 : 0);
 })();
