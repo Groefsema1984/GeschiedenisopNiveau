@@ -26,6 +26,7 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
     for (let k = 0; k < 3; k++) { const x = maakItem(doel.id, { trede: 3, bron: 'oefen' }); Q = { it: x, keuze: null, klaar: false }; go('quiz'); verwerk(x, fout); SES.res.push(false); toonFeedback(x, fout); }
     u.knoppen = document.querySelector('#qknoppen').textContent; u.tekst = document.querySelector('#qfb').textContent;
     naVraag(); u.volg = Q.it && Q.it.bron; u.volgB = Q.it && ldS(Q.it.ld).b;
+    { const y = Q.it; const goed = { goed: true, zeker: true, gegeven: '', juist: '' }; verwerk(y, goed); SES.res.push(true); toonFeedback(y, goed); u.spiegelMeteen = /spiegelvraag/i.test(document.querySelector('#qknoppen').textContent); }
     // niveau 1 zonder iets beheerst: geen belofte "iets makkelijkers"
     S.niv = 1; S.ld = {}; S.fb = {}; startOefen({ modus: 'slim' }); const l1 = LDS.filter(l => l.niv === 1 && !l.regio && !l.oefen);
     for (let k = 0; k < 3; k++) { const x = maakItem(l1[k % l1.length].id, { trede: 3, bron: 'oefen' }); Q = { it: x, keuze: null, klaar: false }; go('quiz'); verwerk(x, fout); SES.res.push(false); toonFeedback(x, fout); }
@@ -38,6 +39,7 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
   ok(!/spiegelvraag/i.test(r.knoppen) && /makkelijkers/.test(r.knoppen) && /Klaar voor nu/.test(r.knoppen), 'drie fouten op rij: knoppen "' + r.knoppen.trim() + '"');
   ok(/Drie keer fout op rij/.test(r.tekst) && /iets makkelijkers/.test(r.tekst), 'drie fouten op rij: tekst belooft iets makkelijkers');
   ok(r.volg === 'succes' && r.volgB >= 80, `daarna echt iets wat het kind al kan (bron ${r.volg}, stand ${r.volgB})`);
+  ok(!r.spiegelMeteen, 'de even moeilijke spiegelvraag komt niet meteen na de makkelijke vraag terug');
   ok(/Drie keer fout op rij/.test(r.tekst1) && !/iets makkelijkers/.test(r.tekst1) && !/spiegelvraag/i.test(r.knoppen1), 'niveau 1 zonder iets beheerst: geen belofte die niet klopt ("' + r.tekst1.slice(-80).trim() + '")');
   ok(!js.length, 'geen JavaScript-fouten' + (js.length ? ': ' + js[0] : ''));
   await b.close(); console.log(fouten ? fouten + ' fout(en)' : 'Herstel tweede controle: goed'); process.exit(fouten ? 1 : 0);
