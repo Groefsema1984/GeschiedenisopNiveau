@@ -262,7 +262,7 @@ const OORZAAK = [ // 'band|tijdvak|oorzaak|gevolg'
  '1|9|Het verzet wilde de bezetter tegenwerken|verzetsmensen maakten verboden kranten',
  '1|9|De bezetter vervolgde Joodse mensen|Anne Frank en haar familie moesten onderduiken',
  '1|9|De Duitsers stopten het vervoer van voedsel naar het westen|in de winter van 1944-1945 was er honger: de Hongerwinter',
- '2|9|Vrouwen streden lang voor kiesrecht|vanaf 1919 mochten alle volwassenen stemmen',
+ '2|9|Vrouwen streden lang voor kiesrecht|vanaf 1919 hadden ook zij stemrecht',
  '2|10|De dijken waren te zwak voor de storm van 1953|de Deltawerken werden gebouwd',
  '2|10|Fabrieken hadden in de jaren zestig te weinig arbeiders|er kwamen gastarbeiders naar Nederland',
  '2|10|In 1959 werd bij Slochteren een enorme gasbel gevonden|bijna alle huizen gingen koken en stoken op aardgas',

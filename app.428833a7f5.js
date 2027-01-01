@@ -455,7 +455,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '755675221e';
+const BOUW = '428833a7f5';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -1432,9 +1432,9 @@ function nakijk(){
       if(!goed&&!fb&&(ld.tikfout||leesSteun()||(VORMEN_SOEPEL&&!isBegrip(alle,ld)&&soepelTekst(normTekst(gegeven)).replace(/^(?:de|het|een) /,'').length>=5))&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a,alle))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&tvNaamGetypt(gegeven,alle)){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       // deel van een samengesteld begrip ('kapitalisme' bij 'handelskapitalisme'): bijna, er hoort nog iets voor (kwaliteitscontrole 1-1)
-      if(!goed&&!fb){ const g=normTekst(gegeven,{}).replace(/^(?:de|het|een) /,''), a=normTekst(String(it.antw||''),{}).replace(/^(?:de|het|een) /,''); if(g.length>=6&&!/\s/.test(a)&&a.length>g.length+2&&a.endsWith(g)) fb=`Bijna: het gaat om een bijzonder soort ${esc(g)}. Hoe heet dat precies?` }
+      if(!goed&&!fb){ const g=normTekst(gegeven,{}).replace(/^(?:de|het|een) /,''), a=normTekst(String(it.antw||''),{}).replace(/^(?:de|het|een) /,''); if(g.length>=6&&!/\s/.test(a)&&a.length>g.length+2&&a.endsWith(g)) fb='Bijna: er hoort nog een stukje voor. Hoe heet het precies?' }
       // bij een getal is het een rekenfout, geen spelfout (kwaliteitscontrole 1-1)
-      if(!goed&&!fb&&/^\s*-?\d+([.,]\d+)?\s*$/.test(String(it.antw))&&/^\s*-?\d+([.,]\d+)?\s*$/.test(gegeven)) fb='Reken nog eens na.';
+      if(!goed&&!fb&&/^\s*-?\d+([.,]\d+)?\s*$/.test(String(it.antw))&&/^\s*-?\d+([.,]\d+)?\s*$/.test(gegeven)&&/hoeveel|reken|verschil|eeuw/i.test(String(it.openVraag||it.vraag||''))) fb='Reken nog eens na.';
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': case 'plaats': {
@@ -2851,7 +2851,7 @@ const begr = (k,lv) => (BEGRIPPEN[k][lv]||[]).map(x=>{ const [b,u]=x.split('|');
 function begripLD(n,k,lv){
   const eigen=begr(k,lv).concat(lv==='vo'?begr(k,'po'):[]);
   const anderen=()=>eigen.concat(begr(k===1?2:k-1,lv),begr(k===10?9:k+1,lv));
-  // klas 2-3 (niveau 11-12): de begrippen van het examen; basisschoolwoorden hoogstens 1 op de 5 keer (kwaliteitscontrole 1-1)
+  // klas 3 (niveau 11-12): de begrippen van het examen; basisschoolwoorden hoogstens 1 op de 5 keer (kwaliteitscontrole 1-1)
   const alleenVo=begr(k,lv), kiesLijst=r=>n>=11&&lv==='vo'&&alleenVo.length>=4&&r.f()>=.2?alleenVo:eigen;
   return MC({id:`B${n}.tv${k}`,niv:n,dom:'B',sub:'tv'+k,tv:k,naam:`Begrippen bij tijdvak ${k}: ${TV(k).naam}`,open:true,
     uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen. Bijvoorbeeld: ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je ze, dan begrijp je de verhalen beter.`,
@@ -3131,7 +3131,7 @@ const OORZAAK = [ // 'band|tijdvak|oorzaak|gevolg'
  '1|9|Het verzet wilde de bezetter tegenwerken|verzetsmensen maakten verboden kranten',
  '1|9|De bezetter vervolgde Joodse mensen|Anne Frank en haar familie moesten onderduiken',
  '1|9|De Duitsers stopten het vervoer van voedsel naar het westen|in de winter van 1944-1945 was er honger: de Hongerwinter',
- '2|9|Vrouwen streden lang voor kiesrecht|vanaf 1919 mochten alle volwassenen stemmen',
+ '2|9|Vrouwen streden lang voor kiesrecht|vanaf 1919 hadden ook zij stemrecht',
  '2|10|De dijken waren te zwak voor de storm van 1953|de Deltawerken werden gebouwd',
  '2|10|Fabrieken hadden in de jaren zestig te weinig arbeiders|er kwamen gastarbeiders naar Nederland',
  '2|10|In 1959 werd bij Slochteren een enorme gasbel gevonden|bijna alle huizen gingen koken en stoken op aardgas',
@@ -3706,7 +3706,7 @@ const KAART_NL = {"vb":[-20,-20,830,960],"basis":[{"k":"buur","d":"M900,-12L911,
 const KAARTVRAGEN = [
  {id:'hunebed',tv:1,vraag:'Waar staan de meeste hunebedden?',goed:['Drenthe','In Drenthe staan de meeste hunebedden.'],fout:[['Zeeland','Zeeland ligt in het zuidwesten. De hunebedden staan in het noordoosten.'],['Limburg','Limburg ligt in het zuiden. De hunebedden staan in het noordoosten.'],['Noord-Holland','Noord-Holland ligt in het westen. De hunebedden staan in het noordoosten.']],uitleg:'De meeste hunebedden staan in Drenthe. Een paar staan in Groningen.'},
  {id:'limes',tv:2,alt:['Rijn','de Rijn','langs de Rijn','bij de Rijn','aan de Rijn','de rivier de Rijn','Nijmegen','Woerden','Leiden','Katwijk','Valkenburg','Alphen aan den Rijn','Wijk bij Duurstede','Arnhem','Vechten','Bunnik','Zwammerdam'],vraag:'Waar liep de grens van het Romeinse Rijk, de limes?',goed:['Utrecht','Langs de Rijn bij Utrecht lag een Romeins fort aan de limes.'],fout:[['Groningen','Groningen lag ver ten noorden van de limes.'],['Leeuwarden','Friesland lag buiten het Romeinse Rijk.'],['Maastricht','Maastricht lag binnen het Romeinse Rijk, ver ten zuiden van de grens.']],uitleg:'De limes liep langs de Rijn, dwars door het midden van Nederland.'},
- {id:'nijmegen',tv:2,vraag:'Welke stad kreeg als eerste stadsrechten? Dat was al bij de Romeinen.',goed:['Nijmegen','Nijmegen was al een Romeinse stad.'],fout:[['Amsterdam','Amsterdam ontstond pas in de middeleeuwen.'],['Rotterdam','Rotterdam ontstond pas in de middeleeuwen.'],['Groningen','Groningen werd pas in de middeleeuwen een stad.']],uitleg:'Nijmegen heet de oudste stad van Nederland. De Romeinen bouwden er een stad.'},
+ {id:'nijmegen',tv:2,vraag:'Welke stad kreeg als eerste Romeinse stadsrechten?',goed:['Nijmegen','Nijmegen was al een Romeinse stad.'],fout:[['Amsterdam','Amsterdam ontstond pas in de middeleeuwen.'],['Rotterdam','Rotterdam ontstond pas in de middeleeuwen.'],['Groningen','Groningen werd pas in de middeleeuwen een stad.']],uitleg:'Nijmegen heet de oudste stad van Nederland. De Romeinen bouwden er een stad.'},
  {id:'dorestad',tv:3,vraag:'Waar lag Dorestad? Dat was een handelsplaats van Karel de Grote.',goed:['Wijk bij Duurstede','Dorestad lag bij Wijk bij Duurstede, aan de Rijn.'],fout:[['Den Helder','Den Helder bestond toen nog niet als stad.'],['Middelburg','Dorestad lag niet in Zeeland, maar aan de Rijn.'],['Assen','Dorestad lag niet in Drenthe, maar aan de Rijn.']],uitleg:'Dorestad lag aan de Rijn, bij het huidige Wijk bij Duurstede.'},
  {id:'dokkum',tv:3,vraag:'Bij welke stad werd de monnik Bonifatius in 754 gedood?',goed:['Dokkum','Bonifatius werd bij Dokkum gedood.'],fout:[['Maastricht','Bonifatius was in het noorden, bij de Friezen.'],['Middelburg','Bonifatius was in het noorden, bij de Friezen.'],['Den Haag','Den Haag bestond toen nog niet.']],uitleg:'Bonifatius wilde de Friezen christen maken. Bij Dokkum werd hij gedood.'},
  {id:'hanze',tv:4,alt:['Zwolle','Deventer','Zutphen','Harderwijk','Elburg','Hattem','Hasselt','Groningen','Nijmegen','Arnhem','Tiel','Zaltbommel','Doesburg','Roermond','Venlo','Stavoren','Bolsward','Ommen','Oldenzaal'],vraag:'Welke stad was een Hanzestad?',goed:['Kampen','Kampen aan de IJssel was een Hanzestad.'],fout:[['Den Haag','Den Haag ligt in het westen. De Hanzesteden lagen vooral aan de IJssel.'],['Middelburg','Middelburg ligt in Zeeland. De Hanzesteden lagen vooral aan de IJssel.'],['Maastricht','Maastricht ligt in het zuiden. De Hanzesteden lagen vooral aan de IJssel.']],uitleg:'Steden aan de IJssel, zoals Kampen, Zwolle en Deventer, waren Hanzesteden.'},
@@ -3734,7 +3734,7 @@ function kaartSvg(plekken){
 function kiesKaart(n){ if(typeof Q==='undefined'||!Q.it||!Q.it.opties) return; const i=Q.it.opties.findIndex(o=>o.t==='Plek '+n); if(i>=0) kiesOptie(i) }
 const kaartPool = n => { const f=KAARTVRAGEN.filter(q=>FOCUS[n].includes(q.tv)); return f.length>=4?f:f.concat(KAARTVRAGEN.filter(q=>!f.includes(q)&&q.tv<=Math.max(tvTot(n),3))) };
 // korte naam van de gebeurtenis, voor de koppelvraag (tweede vorm, ook bij jonge kinderen die nog niet typen)
-const KAART_KORT = {hunebed:'De meeste hunebedden',limes:'Een Romeins fort aan de limes',nijmegen:'De eerste stad met stadsrechten',dorestad:'Handelsplaats Dorestad',dokkum:'Bonifatius gedood (754)',
+const KAART_KORT = {hunebed:'De meeste hunebedden',limes:'Een Romeins fort aan de limes',nijmegen:'De eerste stad met Romeinse stadsrechten',dorestad:'Handelsplaats Dorestad',dokkum:'Bonifatius gedood (754)',
  hanze:'Een Hanzestad aan de IJssel',binnenhof:'Het Binnenhof van de graven',brielle:'De watergeuzen (1572)',leiden:'Leidens ontzet (1574)',alkmaar:'Het begin van de victorie (1573)',
  generaliteit:'Een Generaliteitsland',voc:'De grootste kamer van de VOC',trein:'Eindpunt van de eerste trein (1839)',mijnen:'De steenkolenmijnen',textiel:'Textielfabrieken in Twente',
  arnhem:'De Slag om de brug (1944)',westerbork:'Kamp Westerbork',bevrijding:'De eerste bevrijde dorpen (1944)',
@@ -5680,7 +5680,7 @@ function foutenLijstHtml(fout,jong){   // jong: groep 3-4, korte zinnen (hooguit
   if(!fout.length) return '';
   return `<div class="foutenlijst">${jong?'<h3>Kijk nog eens</h3><p class="zacht klein">Tik op een vraag. Dan zie je het goede antwoord.</p>':'<h3>Leer van je fouten</h3><p class="zacht klein">Tik op een vraag. Je ziet dan het goede antwoord en waarom het zo is.</p>'}${fout.map((a,n)=>{ const it=a.it, d=DOM[it.dom]; return `<details class="kaart fout-open" style="--k:${d.k}"><summary><span class="foutnr">${n+1}</span>${esc(d.naam)} · ${esc(LD[it.ld].naam)}</summary>
    ${it.tekst?`<details><summary>Bekijk de tekst</summary><div class="leestekst">${it.tekst}</div></details>`:''}<div class="vraag">${vraagTekstVan(it)}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
-   <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven||'')}</b></p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
+   <div class="fb fout"><p>Jouw antwoord: <b class="vrij">${esc(a.res.gegeven||'')}</b></p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
    <div class="anders"><span class="eyebrow" style="color:var(--knop)">Zo zit het</span>${uitwerkingHtml(it)||andersHtml(it)}</div></details>` }).join('')}</div>`;
 }
 // Instaptoets opnieuw (Sander 28-12, gelijk in alle vakken): met een account één keer per maand. Ging het niveau
@@ -5813,7 +5813,7 @@ function toonReview(){
   go('uitslag',{html:`<div class="wrap" id="qz"><div class="top"><h1>Fout ${SES.ri+1} van ${fout.length}</h1></div><div class="kaart" style="--k:${d.k}">
    <span class="eyebrow" style="color:${d.k}">${esc(d.naam)} · ${esc(LD[it.ld].naam)}</span>
    ${it.tekst?`<details><summary>Bekijk de tekst</summary><div class="leestekst">${it.tekst}</div></details>`:''}<div class="vraag">${it.vorm==='sab'?it.sab.intro:it.vorm==='koppel'?it.kvraag:it.vorm==='tik'?(typeof tikVraagMetAantal==='function'?tikVraagMetAantal(it.tik):it.tik.vraag):it.vorm==='volgorde'?it.vvraag:it.vraag}</div>${it.fig?`<div class="figuur">${it.fig}</div>`:''}
-   <div class="fb fout"><p>Jouw antwoord: <b>${esc(a.res.gegeven)}</b>${a.res.zeker===true?' (zeker)':a.res.zeker===false?' (twijfel)':''}</p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
+   <div class="fb fout"><p>Jouw antwoord: <b class="vrij">${esc(a.res.gegeven)}</b>${a.res.zeker===true?' (zeker)':a.res.zeker===false?' (twijfel)':''}</p>${a.res.juist?`<p>Goed antwoord: <b>${esc(a.res.juist)}</b></p>`:''}${a.res.fb?`<p>${a.res.fb}</p>`:''}</div>
    <div class="anders"><span class="eyebrow" style="color:var(--knop)">Uitwerking (kijkwijzer)</span>${uitwerkingHtml(it)||andersHtml(it)}</div>
    <label class="label">Wat ging er mis? Kies zelf.</label><div class="segment breed">${['Niet geweten','Tijdvakken door elkaar','Niet goed gelezen','Te snel gewerkt'].map(f=>`<button onclick="kiesFouttype('${f}')">${f}</button>`).join('')}</div></div></div>`});
 }
@@ -6035,7 +6035,7 @@ if (typeof module !== 'undefined') module.exports = { aoedeUitspraak };
 // dan proberen we het nog een keer. Lukt het dan nog niet, dan stopt het voorlezen met een korte melding.
 // Vaste regel Sander (12-12): alleen Aoede, NOOIT de computerstem als terugval (aoedeApparaat wordt niet meer gebruikt).
 // Is de dagrem vol, dan blijven zinnen die al zijn opgenomen gewoon werken: de server geeft die eerst, vóór de dagrem (14-12).
-const AOEDE = { url: 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem', uit: false, vol: false, urls: new Map(), el: null, beurt: 0, klaar: null, bezig: false };
+const AOEDE = { url: 'https://pgdnappzbdlukhtjpkhk.supabase.co/functions/v1/stem', uit: false, vol: false, urls: new Map(), reserve: new Map(), el: null, beurt: 0, klaar: null, bezig: false };
 function aoedeOntgrendel() {   // iPhone/iPad: geluid mag pas na een tik; tijdens de tik het audio-element even stil laten spelen
   try { if (AOEDE.el || typeof Audio === 'undefined') return; const a = new Audio(); AOEDE.el = a;
     a.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA'; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { }
@@ -6046,8 +6046,8 @@ function aoedeUrl(t, taal) {
   if (AOEDE.uit || !t || t.length > 300 || !/[A-Za-zÀ-ÿ0-9]/.test(t) || typeof fetch !== 'function') return Promise.resolve(null);
   const p = new Promise(ok => {
     const stop = typeof AbortController === 'function' ? new AbortController() : null; const tijd = setTimeout(() => { try { stop && stop.abort(); } catch (e) { } AOEDE.urls.delete(k); ok(null); }, 12000);
-    fetch(AOEDE.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t, taal }), signal: stop ? stop.signal : undefined })
-      .then(r => r.json()).then(j => { clearTimeout(tijd); if (j && j.ok && j.url) return ok(j.url); if (j && j.fout === 'vol') AOEDE.vol = true; AOEDE.urls.delete(k); ok(null); })
+    fetch(AOEDE.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ t, taal, gh: 1 }),   /* gh: 1 = deze app speelt de reserve af als stem(2).op-niveau.nl niet laadt */ signal: stop ? stop.signal : undefined })
+      .then(r => r.json()).then(j => { clearTimeout(tijd); if (j && j.ok && j.url) { if (j.reserve) AOEDE.reserve.set(j.url, j.reserve); return ok(j.url); } if (j && j.fout === 'vol') AOEDE.vol = true; AOEDE.urls.delete(k); ok(null); })
       .catch(() => { clearTimeout(tijd); AOEDE.urls.delete(k); ok(null); });
   });
   AOEDE.urls.set(k, p); return p;
@@ -6110,6 +6110,9 @@ async function aoedeLees(stukken, o = {}) {
     aoedeBalkZin(z.length, !!url);
     if (url && await aoedeSpeel(url, o.aoedeTempo || 1)) { aoedeBalkZinKlaar(); continue; }
     if (url && beurt === AOEDE.beurt && await aoedeSpeel(url, o.aoedeTempo || 1)) { aoedeBalkZinKlaar(); continue; }   // afspelen geweigerd (bijv. nog geen tik gehad): nog één keer
+    // laadt stem.op-niveau.nl of stem2.op-niveau.nl niet (404, netwerk, CSP)? Dan dezelfde opname van Supabase (keuring 16, 1-1-2027)
+    const res = url && AOEDE.reserve.get(url);
+    if (res && beurt === AOEDE.beurt && await aoedeSpeel(res, o.aoedeTempo || 1)) { aoedeBalkZinKlaar(); continue; }
     if (beurt !== AOEDE.beurt) return;
     if (!url && !AOEDE.vol) { await new Promise(r => setTimeout(r, 1500)); if (beurt !== AOEDE.beurt) return; url = await aoedeUrl(z, taal);   // derde poging na een korte pauze
       if (url && await aoedeSpeel(url, o.aoedeTempo || 1)) { aoedeBalkZinKlaar(); continue; } }
@@ -6160,7 +6163,9 @@ let STEM={uit:false,audio:null,bezig:false,actief:(()=>{ try{ return localStorag
 function voorleesTekst(){
   const el=document.querySelector('#qbody'); if(!el) return '';
   // Standaard voor alle vakken: alleen wat het kind ziet, één keer, in losse stukjes, zonder plaatjes.
-  const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l,[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
+  const kloon=el.cloneNode(true);
+  kloon.querySelectorAll('.vrij').forEach(x=>x.remove());   // wat het kind zelf typte nooit naar de voorleesstem (openbare opname; thread 19, 1-1-2027)
+  kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l,[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
   // aantikbare begrippen (knopjes in de zin) gewoon als woord lezen, zonder punt erachter; knoplabels (oud, nieuw, Opnieuw) niet voorlezen
   kloon.querySelectorAll('button.term').forEach(b=>b.replaceWith(b.textContent));

@@ -33,7 +33,9 @@ let STEM={uit:false,audio:null,bezig:false,actief:(()=>{ try{ return localStorag
 function voorleesTekst(){
   const el=document.querySelector('#qbody'); if(!el) return '';
   // Standaard voor alle vakken: alleen wat het kind ziet, één keer, in losse stukjes, zonder plaatjes.
-  const kloon=el.cloneNode(true); kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l,[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
+  const kloon=el.cloneNode(true);
+  kloon.querySelectorAll('.vrij').forEach(x=>x.remove());   // wat het kind zelf typte nooit naar de voorleesstem (openbare opname; thread 19, 1-1-2027)
+  kloon.querySelectorAll('svg,input,select,.dicteeknop,#padTerug,.l,[hidden],[aria-hidden="true"],.verborgen').forEach(x=>x.remove());
   kloon.querySelectorAll('br').forEach(b=>b.replaceWith(' '));
   // aantikbare begrippen (knopjes in de zin) gewoon als woord lezen, zonder punt erachter; knoplabels (oud, nieuw, Opnieuw) niet voorlezen
   kloon.querySelectorAll('button.term').forEach(b=>b.replaceWith(b.textContent));

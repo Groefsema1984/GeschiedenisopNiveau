@@ -245,7 +245,7 @@ const begr = (k,lv) => (BEGRIPPEN[k][lv]||[]).map(x=>{ const [b,u]=x.split('|');
 function begripLD(n,k,lv){
   const eigen=begr(k,lv).concat(lv==='vo'?begr(k,'po'):[]);
   const anderen=()=>eigen.concat(begr(k===1?2:k-1,lv),begr(k===10?9:k+1,lv));
-  // klas 2-3 (niveau 11-12): de begrippen van het examen; basisschoolwoorden hoogstens 1 op de 5 keer (kwaliteitscontrole 1-1)
+  // klas 3 (niveau 11-12): de begrippen van het examen; basisschoolwoorden hoogstens 1 op de 5 keer (kwaliteitscontrole 1-1)
   const alleenVo=begr(k,lv), kiesLijst=r=>n>=11&&lv==='vo'&&alleenVo.length>=4&&r.f()>=.2?alleenVo:eigen;
   return MC({id:`B${n}.tv${k}`,niv:n,dom:'B',sub:'tv'+k,tv:k,naam:`Begrippen bij tijdvak ${k}: ${TV(k).naam}`,open:true,
     uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen. Bijvoorbeeld: ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je ze, dan begrijp je de verhalen beter.`,

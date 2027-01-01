@@ -628,9 +628,9 @@ function nakijk(){
       if(!goed&&!fb&&(ld.tikfout||leesSteun()||(VORMEN_SOEPEL&&!isBegrip(alle,ld)&&soepelTekst(normTekst(gegeven)).replace(/^(?:de|het|een) /,'').length>=5))&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a,alle))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&tvNaamGetypt(gegeven,alle)){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       // deel van een samengesteld begrip ('kapitalisme' bij 'handelskapitalisme'): bijna, er hoort nog iets voor (kwaliteitscontrole 1-1)
-      if(!goed&&!fb){ const g=normTekst(gegeven,{}).replace(/^(?:de|het|een) /,''), a=normTekst(String(it.antw||''),{}).replace(/^(?:de|het|een) /,''); if(g.length>=6&&!/\s/.test(a)&&a.length>g.length+2&&a.endsWith(g)) fb=`Bijna: het gaat om een bijzonder soort ${esc(g)}. Hoe heet dat precies?` }
+      if(!goed&&!fb){ const g=normTekst(gegeven,{}).replace(/^(?:de|het|een) /,''), a=normTekst(String(it.antw||''),{}).replace(/^(?:de|het|een) /,''); if(g.length>=6&&!/\s/.test(a)&&a.length>g.length+2&&a.endsWith(g)) fb='Bijna: er hoort nog een stukje voor. Hoe heet het precies?' }
       // bij een getal is het een rekenfout, geen spelfout (kwaliteitscontrole 1-1)
-      if(!goed&&!fb&&/^\s*-?\d+([.,]\d+)?\s*$/.test(String(it.antw))&&/^\s*-?\d+([.,]\d+)?\s*$/.test(gegeven)) fb='Reken nog eens na.';
+      if(!goed&&!fb&&/^\s*-?\d+([.,]\d+)?\s*$/.test(String(it.antw))&&/^\s*-?\d+([.,]\d+)?\s*$/.test(gegeven)&&/hoeveel|reken|verschil|eeuw/i.test(String(it.openVraag||it.vraag||''))) fb='Reken nog eens na.';
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': case 'plaats': {
