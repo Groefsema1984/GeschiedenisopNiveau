@@ -307,10 +307,13 @@ function volgende(ctx){
   let vooruit=false;
   if(ctx.modus==='slim'&&!ctx.sub&&niv===S.niv&&niv<nivMax()&&domB(niv,doms[0])>=DREMPEL&&Math.random()<.3){ const v=LDS.filter(l=>l.niv===niv+1&&l.dom===doms[0]&&!l.regio); if(v.length){ kand=v; vooruit=true } }
   // sterk kind (85% of meer goed): eerst de leerdoelen afmaken die al begonnen zijn, pas daarna nieuwe (het kind ziet iets af)
-  const bezig=sterkNu()?kand.filter(l=>{ const x=ldS(l.id); return x.n>0&&x.b<DREMPEL }).length:0;
+  // Proef (keuze Sander 1-1-2027, kwaliteitscontrole expert-leren.tsv:4): ook een kind onder 75% goed maakt eerst begonnen leerdoelen af.
+  // Alleen voor de helft van de thuiskinderen (groep n); de andere helft (o) houdt de oude regel, zodat we het verschil meten.
+  const bezig=(sterkNu()||(bezigProef()==='n'&&recP()!==null&&recP()<BEZIG_GRENS))?kand.filter(l=>{ const x=ldS(l.id); return x.n>0&&x.b<DREMPEL }).length:0;
   const score=l=>{ const x=ldS(l.id); return (100-x.b) + (fg&&focusLd(l)&&x.b<DREMPEL?FOCUS_LD:0) + (x.tr===0?12:0) + Math.random()*25 - (recent.slice(-2).includes(l.id)?40:0) - (x.b>=95?30:0) + (bezig>=3?(x.n>0&&x.b<DREMPEL?40:x.n===0?-40:0):0) };
   kand.sort((a,b)=>score(b)-score(a));
   const it=itemVoor(kand[0].id); if(vooruit&&it) it.vooruit=true;
+  { const g=bezigProef(); if(g&&it) it.proef=Object.assign({},it.proef,{bezig75:g}) }   // proef minder nieuwe stof: groep mee in het leer-event
   return it;
 }
 // Afwisselregel: nooit meer dan twee keer achter elkaar meerkeuze als het leerdoel ook een andere vorm heeft.
@@ -395,6 +398,8 @@ function plaatsOmhoog(){ if(S.plaatsVoorstel!==S.niv+1||S.niv>=nivMax()) return 
   DOMEINEN.forEach(d=>werkDomBij(S.niv,d.id)); event({t:'niveau',van,naar:S.niv,reden:'plaatsingscontrole omhoog'}); bewaar(); go('home') }
 function plaatsNee(){ delete S.plaatsVoorstel; bewaar(); go('home') }
 // Hoe het nu gaat over de laatste 10 zelfstandige antwoorden op het eigen niveau (leerroute 28-12)
+let BEZIG_GRENS=.75;   // proef: onder deze score eerst begonnen leerdoelen afmaken
+const bezigProef = () => typeof proefGroep==='function'?proefGroep('alle','bezig75'):'';   // proef minder nieuwe stof onder 75% (1-1-2027)
 const recP = () => { const r=(S.rec||[]).slice(-10); return r.length>=10?r.reduce((a,b)=>a+b,0)/r.length:null };
 const zwakNu = () => { const p=recP(); return p!==null&&p<.5 };
 const sterkNu = () => { const p=recP(); return p!==null&&p>=.85 };

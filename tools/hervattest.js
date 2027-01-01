@@ -1,0 +1,42 @@
+// Toets hervatten na herladen (kwaliteitscontrole 1-1-2027): alleen op dit toestel, hoogstens één dag, weg na Stoppen of een ander scherm.
+// Gebruik: POORT=8765 node tools/hervattest.js
+const { chromium } = require('playwright');
+let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fouten++; };
+(async () => {
+  const b = await chromium.launch(), p = await b.newPage(); const js = []; p.on('pageerror', e => js.push(e.message + ' @ ' + String(e.stack).split('\n').slice(1,3).join(' ')));
+  await p.route(/supabase|googleapis|texttospeech|unsplash/, r => r.abort());
+  let vraag = null, antwoord = true; p.on('dialog', d => { vraag = d.message(); antwoord ? d.accept() : d.dismiss(); });
+  const url = `http://127.0.0.1:${process.env.POORT || 8765}/`;
+  await p.goto(url, { waitUntil: 'load' }); await p.waitForTimeout(800);
+  const start = () => p.evaluate(() => { S = nieuweStaat(); S.naam = 'Kim'; S.klas = S.klas || 6; S.niv = 3; S.toetsen = S.toetsen || []; bewaar(false);
+    startToets(3); SES.i = 3; volgendeItem(); return { n: SES.n, sleutel: toetsSleutel(), bewaard: !!localStorage.getItem(toetsSleutel()) }; });
+  const s1 = await start();
+  ok(s1.bewaard, 'niveautoets wordt na elke vraag op dit toestel bewaard (' + s1.sleutel + ')');
+  await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1200);
+  const r1 = await p.evaluate(() => ({ soort: SES && SES.soort, i: SES && SES.i, scherm, qbody: !!document.querySelector('#qbody') }));
+  ok(!!vraag && /verder gaan/.test(vraag), 'na herladen vraagt de app of het kind verder wil: "' + vraag + '"');
+  ok(r1.soort === 'toets' && r1.i === 3 && r1.scherm === 'quiz' && r1.qbody, 'verder: dezelfde toets bij vraag 4 (' + JSON.stringify(r1) + ')');
+  // nee = opnieuw beginnen: weg
+  await start(); vraag = null; antwoord = false; await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1200);
+  const r2 = await p.evaluate(() => ({ weg: !localStorage.getItem(toetsSleutel()), scherm }));
+  ok(!!vraag && r2.weg && r2.scherm !== 'quiz', 'kiest het kind niet verder, dan is de toets weg');
+  // Stoppen: weg
+  antwoord = true; await start(); await p.evaluate(() => stopSessie());
+  ok(await p.evaluate(() => !localStorage.getItem(toetsSleutel())), 'na Stoppen is de toets weg');
+  // ouder dan een dag: geen vraag, weg
+  await start(); await p.evaluate(() => { const x = JSON.parse(localStorage.getItem(toetsSleutel())); x.t -= 25 * 3600e3; localStorage.setItem(toetsSleutel(), JSON.stringify(x)); });
+  vraag = null; await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1200);
+  ok(!vraag && await p.evaluate(() => !localStorage.getItem(toetsSleutel())), 'na meer dan een dag: geen vraag en weg');
+  // uitslag al bewaard (andere toets erbij): niet nog eens
+  await start(); await p.evaluate(() => { S.toetsen = S.toetsen.concat([{ niveau: 3, geslaagd: false }]); bewaar(false); });
+  vraag = null; await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1200);
+  ok(!vraag, 'is de uitslag al bewaard, dan komt de vraag niet');
+  // oefentoets: de tijd loopt niet door terwijl de app dicht is
+  const o = await p.evaluate(() => { if (typeof EXAMENS === 'undefined' || !EXAMENS.length) return null; S.niv = 3; bewaar(false); startOefentoets(EXAMENS[0].id); SES.eind = Date.now() + 10 * 60000; volgendeItem();
+    const x = JSON.parse(localStorage.getItem(toetsSleutel())); x.t -= 3600e3; localStorage.setItem(toetsSleutel(), JSON.stringify(x)); return true; });
+  if (o) { vraag = null; antwoord = true; await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1200);
+    const rest = await p.evaluate(() => SES && SES.eind ? Math.round((SES.eind - Date.now()) / 60000) : -1);
+    ok(!!vraag && rest >= 9 && rest <= 10, 'oefentoets: na een uur dicht nog ' + rest + ' minuten (was 10)'); }
+  ok(!js.length, 'geen JavaScript-fouten' + (js.length ? ': ' + js[0] : ''));
+  await b.close(); console.log(fouten ? fouten + ' fout(en)' : 'Toets hervatten: goed'); process.exit(fouten ? 1 : 0);
+})();
