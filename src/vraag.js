@@ -180,10 +180,19 @@ function vormGelijk(x,goed,ld){ if(!VORMEN_SOEPEL||isBegrip(goed,ld)) return fal
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // Kwaliteitsronde 27-12 (16, A4): een korte inleiding vooraan telt niet mee ("het is bezetting", "dat is filtreren",
 // "ik denk de Unie van Utrecht"). Alleen van de invoer, en niet als een goed antwoord zelf zo begint.
-const INLEIDING=/^(?:ik denk(?: dat)?(?: het)?|het is|dat is|dit is|het zijn|dat zijn|dit zijn|dat heet|het heet|dat heten|dat noem je)\s+(?=\S)/i;
+const INLEIDING=/^(?:(?:het|mijn) (?:goede |juiste )?antwoord is:?|ik denk(?: dat)?(?: het)?|het is|dat is|dit is|het zijn|dat zijn|dit zijn|dat heet|het heet|dat heten|dat noem je)\s+(?=\S)/i;
+// Kwaliteitscontrole 1-1-2027 (speel-nt.tsv:2, extra vraag b): een voorzetsel dat de vraag al noemt, telt niet mee
+// ("met je longen" bij "Waarmee adem je?", "in tijdvak 9" bij "In welk tijdvak ...?"). Niet als een goed antwoord zelf zo begint.
+function zonderVoorzetsel(x,goed,vraag){ const q=zonderHtml(vraag).replace(/\s+/g,' ').toLowerCase(), t=String(x==null?'':x).replace(/\s+/g,' ').trim();
+  const m=t.match(/^(met|in|uit|van|door|op|aan|bij)\s+(?:(?:de|het|een|je|jouw|zijn|haar|hun|mijn)\s+)?(?=\S)/i); if(!m) return null;
+  const vz=m[1].toLowerCase(); const zin=q.split(/(?<=[.!?])\s+/).filter(z=>/\?/.test(z)).pop()||q;
+  if(!new RegExp('(?:^|[^a-z])(?:'+(vz==='met'?'waarmee|':'waar'+vz+'|')+vz+' (?:welke?|wat|wie)'+(vz==='in'||vz==='op'||vz==='bij'||vz==='aan'?'|waar(?= )':'')+')','i').test(zin)) return null;
+  if([].concat(goed).some(g=>new RegExp('^'+vz+'\\s','i').test(zonderHtml(g).trim()))) return null;
+  return t.slice(m[0].length) }
 function zonderInleiding(x,goed){ const t=String(x==null?'':x).replace(/\s+/g,' ').trim();
   if(!INLEIDING.test(t)||[].concat(goed).some(g=>INLEIDING.test(zonderHtml(g).replace(/\s+/g,' ').trim()))) return null;
-  const rest=t.replace(INLEIDING,''); return /\S/.test(rest)?rest:null }
+  let rest=t.replace(INLEIDING,''); if(/^ik denk dat/i.test(t)) rest=rest.replace(/\s+(?:is|zijn|was|waren)[.!]?$/i,'');   // "ik denk dat het X is" (kwaliteitscontrole 1-1-2027)
+  return /\S/.test(rest)?rest:null }
 // Kwaliteitsronde 27-12 (16, A3): volksnamen tellen in enkelvoud en meervoud, met of zonder hoofdletter (Germaan = Germanen).
 // Alleen voor een vaste lijst volken (16: persoonsnamen blijven streng, dus "Karels" telt niet bij Karel).
 // geen ['frank','franken']: de Franken telde dan goed bij Anne Frank (keuring 16, 27-12)
@@ -616,7 +625,7 @@ function nakijk(){
   switch(it.vorm){
     case 'open': {
       gegeven=$('#antw').value.trim(); const alle=[it.antw].concat(ld.alt?ld.alt(it.v):[]);
-      goed=tekstGelijk(gegeven,alle,ld)||vormGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag)||volkGelijk(gegeven,alle,ld)||(z=>!!z&&(tekstGelijk(z,alle,ld)||vormGelijk(z,alle,ld)||volkGelijk(z,alle,ld)))(zonderInleiding(gegeven,alle)); juist=it.antw;
+      goed=tekstGelijk(gegeven,alle,ld)||vormGelijk(gegeven,alle,ld)||getalGelijk(gegeven,alle,ld,it.vraag)||volkGelijk(gegeven,alle,ld)||(z=>!!z&&(tekstGelijk(z,alle,ld)||vormGelijk(z,alle,ld)||volkGelijk(z,alle,ld)))(zonderInleiding(gegeven,alle)||zonderVoorzetsel(gegeven,alle,it.vraag)); juist=it.antw;
       if(!goed&&ld.fouten){ const m=ld.fouten(it.v).find(f=>tekstGelijk(gegeven,f[0],ld)); if(m){ fb=m[1]; mis=m[2]||'misconceptie' } }
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       // namen en begrippen (geschiedenis): één tikfout mag, zolang het geen getal is; we laten wel de goede spelling zien
