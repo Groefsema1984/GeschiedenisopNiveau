@@ -27,13 +27,14 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>{ for(let i=0;i<40;i++){ const its=shuffle(Array.from({length:20},(x,k)=>({vorm:k<13?'mc':'open',ld:'L'+k}))), o=metingVolgorde(its.slice());
       let n=0,m=0; for(const x of o){ n=x.vorm==='mc'?n+1:0; m=Math.max(m,n) } if(m>2||o.map(x=>x.ld).sort().join()!==its.map(x=>x.ld).sort().join()) return false } return true }),'meting: hooguit 2 meerkeuzevragen op rij, zelfde leerdoelen');
   // echte voormeting per niveau (leerdoelen zoals startMeting ze kiest): de grens van 2 mc op rij wordt overal gehaald
-  const perNiv=await p.evaluate(()=>{ const uit={}; for(const niv of [...new Set(LDS.map(x=>x.niv))].sort((a,b)=>a-b)){ let maxMc=0, maxRij=0, gelijk=true;
+  const perNiv=await p.evaluate(()=>{ const uit={}, openJong=new Set(); for(const niv of [...new Set(LDS.map(x=>x.niv))].sort((a,b)=>a-b)){ let maxMc=0, maxRij=0, gelijk=true;
       for(let r=0;r<15;r++){ const lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&!x.oefen&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) });
-        if(!lds.length) continue; const its=metingItems(lds), o=metingVolgorde(shuffle(its.slice())); const mc=its.filter(x=>x.vorm==='mc').length; maxMc=Math.max(maxMc,mc);
+        if(!lds.length) continue; const its=metingItems(lds), o=metingVolgorde(shuffle(its.slice())), na=metingItems(lds,its.map(x=>x.vorm)); if(na.some((x,k)=>x.vorm!==its[k].vorm||x.ld!==its[k].ld)) gelijk=false; if(niv<=2) its.forEach(x=>{ if(x.vorm==='open') openJong.add(x.ld) }); const mc=its.filter(x=>x.vorm==='mc').length; maxMc=Math.max(maxMc,mc);
         let n=0; for(const x of o){ n=x.vorm==='mc'?n+1:0; maxRij=Math.max(maxRij,n) } if(o.map(x=>x.ld).sort().join()!==lds.slice().sort().join()) gelijk=false; uit[niv]={n:its.length,maxMc,maxRij,gelijk} } }
-    return uit });
+    uit.openJong=[...openJong].filter(k=>!nietMcVormen(LD[k]).some(v=>METING_TIK.includes(v))); return uit });
+  const openJong=perNiv.openJong; delete perNiv.openJong; console.log('  niveau 1-2, leerdoelen met alleen mc en open:',openJong.join(', ')||'geen');
   console.log('  meting per niveau (n, max mc, langste mc-rij):',Object.entries(perNiv).map(([k,v])=>`${k}: ${v.n}/${v.maxMc}/${v.maxRij}`).join(', '));
-  ok(Object.values(perNiv).length>=10&&Object.values(perNiv).every(v=>v.maxRij<=2&&v.gelijk),'echte voor- en nameting op elk niveau: hooguit 2 mc op rij, zelfde leerdoelen');
+  ok(Object.values(perNiv).length>=10&&Object.values(perNiv).every(v=>v.maxRij<=2&&v.gelijk),'echte voor- en nameting op elk niveau: hooguit 2 mc op rij, zelfde leerdoelen, nameting dezelfde vorm per leerdoel');
   // canon en begrippen: antwoorden die eerst fout telden
   const alt=await p.evaluate(()=>{ const c=n=>CANON.find(x=>x.nr===n); return {46:naamAlt(c(46)),29:naamAlt(c(29)),40:naamAlt(c(40)),47:naamAlt(c(47)),23:naamAlt(c(23)),32:naamAlt(c(32)),naam:{46:c(46).naam,29:c(29).naam,40:c(40).naam,47:c(47).naam,23:c(23).naam,32:c(32).naam}} });
   for(const [n,x] of [[46,'steenkool'],[46,'kolen'],[29,'de eerste trein'],[29,'stoomtrein'],[40,'de watersnoodramp van 1953'],[40,'stormvloed'],[47,'Nederlandse Antillen'],[23,'slavenhandel'],[32,'kinderwet']])

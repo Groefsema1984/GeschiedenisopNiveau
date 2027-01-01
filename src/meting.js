@@ -10,22 +10,29 @@ function metingVolgorde(items){ const mc=items.filter(x=>x.vorm==='mc'), ander=i
     if(ander.length&&(twee||!mc.length||ander.length*2>=mc.length)) uit.push(ander.shift()); else uit.push(mc.shift()) }
   return uit }
 // Items van de meting: per leerdoel open of mc (vaste vorm). Te veel mc voor de grens van 2 op rij (mc > 2 x (niet-mc + 1)),
-// dan wordt een mc-vraag de open vorm van hetzelfde leerdoel (zoals Economie). Leerdoelen blijven precies gelijk (keuring 16, 1-1-2027).
-function metingItems(lds){
-  const gezien=new Set(); const items=lds.map(id=>uniekItem(()=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien));
-  const telMc=()=>items.filter(x=>x.vorm==='mc').length;
-  for(let i=0;i<items.length&&telMc()>2*(items.length-telMc()+1);i++){ const x=items[i]; if(x.vorm==='mc'&&LD[x.ld].antw){ const o=maakItem(x.ld,{trede:3,vorm:'open',bron:'toets'}); if(o&&o.vorm==='open') items[i]=o } }
+// dan wordt een mc-vraag een andere vorm van hetzelfde leerdoel (zoals Economie): op niveau 1-2 eerst een tik-, sleep- of
+// volgordevorm, anders de open vorm. De nameting krijgt per leerdoel dezelfde vorm als de voormeting (vormen), zodat
+// de twee metingen te vergelijken zijn. Leerdoelen blijven precies gelijk (keuring 16, 1-1-2027).
+const METING_TIK = ['koppel','volgorde','tik','twee','plaats'];
+function metingAnder(ld){ const l=LD[ld]; if(l.niv<=2){ const v=nietMcVormen(l).find(x=>METING_TIK.includes(x)); if(v) return v } return l.antw?'open':null }
+function metingItems(lds,vormen){
+  const gezien=new Set();
+  const items=lds.map((id,k)=>uniekItem(()=>{ if(vormen&&vormen[k]) for(let t=0;t<10;t++){ const x=maakItem(id,{trede:3,vorm:vormen[k],bron:'toets'}); if(x&&x.vorm===vormen[k]) return x }
+    let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien));
+  if(!vormen){ const telMc=()=>items.filter(x=>x.vorm==='mc').length;
+    for(let i=0;i<items.length&&telMc()>2*(items.length-telMc()+1);i++){ const x=items[i]; if(x.vorm!=='mc') continue; const v=metingAnder(x.ld); if(!v) continue;
+      const o=maakItem(x.ld,{trede:3,vorm:v,bron:'toets'}); if(o&&o.vorm===v) items[i]=o } }
   return items }
 function startMeting(soort){
   const m=metingStaat(); let niv, lds;
   if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&!x.oefen&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) }) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
-  const items=metingItems(lds);
-  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:metingVolgorde(shuffle(items)),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
+  const items=metingItems(lds,soort==='Voormeting'?null:m.voor.vormen);
+  SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds,vormen:items.map(x=>x.vorm)},titel:soort+' · niveau '+niv,niv,herk:null,items:metingVolgorde(shuffle(items)),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
 function metingKlaar(t){
-  const m=Object.assign({},metingStaat()); const reg={tijd:t.tijd,niv:t.niveau,totaal:t.totaal,per:t.perDomein,lds:SES.meting.lds};
+  const m=Object.assign({},metingStaat()); const reg={tijd:t.tijd,niv:t.niveau,totaal:t.totaal,per:t.perDomein,lds:SES.meting.lds,vormen:SES.meting.vormen};
   // per leerdoel: aantal opgaven en aantal goed, en hoe vaak het kind dat leerdoel al zelf oefende (controle binnen het kind)
   try{ reg.perLd={}; (SES.antw||[]).forEach(a=>{ if(a&&a.it&&a.it.ld){ const p=reg.perLd[a.it.ld]||[0,0]; p[0]++; if(a.res&&a.res.goed) p[1]++; reg.perLd[a.it.ld]=p } });
     reg.oef=Object.fromEntries(reg.lds.map(id=>[id,(S.ld&&S.ld[id]&&S.ld[id].p3)||0])) }catch(e){}
