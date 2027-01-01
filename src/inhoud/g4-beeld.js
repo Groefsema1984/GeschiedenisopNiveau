@@ -43,7 +43,7 @@ for(let n=1;n<=12;n++){
       const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}. Wat je ziet, hoort bij tijdvak ${b.tv}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit.${x.tv!==b.tv?` Het hoort bij tijdvak ${x.tv}.`:''} Kijk nog eens goed naar de afbeelding.`]));
       return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),fbs,
         openVraag:typNaam(b)?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
-        open:typNaam(b)?b.naam:null,alt:beeldAlt(b),uitleg,b} },
+        open:typNaam(b)?b.naam:null,alt:beeldAlt(b),uitleg,b,kern:'beeldbron '+b.id} },   // zelfde kern als de redeneervraag: niet samen in één ronde (de kop noemt de naam, keuring 16 1-1)
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
     tweeMaak:(r,v)=>{ const b=v.b; if(!b||b.geenTv||tekstInBeeld(b)) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
       const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}: de tijd van ${tvKlein(TV(x.tv))}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit. Kijk nog eens goed naar de afbeelding.`);
@@ -54,8 +54,10 @@ for(let n=1;n<=12;n++){
 
 // ===== Een plaatje als bron: wanneer is het gemaakt, door wie en waarom? (vanaf niveau 5) =====
 // Alleen plaatjes met 'gemaakt' (tijd = in de tijd zelf, later = later gemaakt) en 'wanneer'; sommige hebben ook een
-// eigen redeneervraag over maker en bedoeling ('redeneer', zelfde vorm als lijstMC). Foto's van gebouwen van nu doen niet mee.
-const BRONBEELD = BEELDEN.filter(b=>b.gemaakt&&b.wanneer);
+// eigen redeneervraag over maker en bedoeling ('redeneer', zelfde vorm als lijstMC; sinds 1-1-2027 bij elk plaatje, zie g4-beeld-redeneer.js).
+// Foto's van gebouwen van nu doen alleen met hun redeneervraag mee, niet bij 'in de tijd zelf of later'.
+const BRONBEELD = BEELDEN.filter(b=>(b.gemaakt&&b.wanneer)||b.redeneer);
+const bbGemaakt = b => b.wanneer?` Gemaakt: ${b.wanneer}.`:'';
 // in de vraag alleen het moment ('rond 1474'), niet de redenering erachter ('lang na de kruistochten'): die moet het kind zelf maken
 const wnr = b => b.stam||String(b.wanneer).split(',')[0];
 // keuring 27-12: in de kijkvraag staat alleen wanneer het plaatje gemaakt is, niet wie of wat erop staat en niet de levensjaren.
@@ -70,10 +72,10 @@ for(let n=5;n<=12;n++){
   MC({id:`R${n}.beeldbron`,niv:n,dom:'R',sub:'beeld',naam:'Een plaatje als bron: wie maakte het, wanneer en waarom?',beeld:true,
     uitleg:'Ook een schilderij of foto is door iemand gemaakt. Dat gebeurde op een bepaald moment, met een bedoeling. Is het gemaakt in de tijd zelf, dan is het een primaire bron. Is het later gemaakt, dan heeft de maker het zich voorgesteld: een secundaire bron.',
     maak:r=>{ let b=r.pick(pool.concat(pool.filter(x=>x.redeneer)));
-      if(b.redeneer&&r.f()<.6){ const q=lijstMC(b.redeneer); return {fig:beeldFig(b),vraag:`<b>${Cap(b.wat)}</b>. ${q.vraag}`,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:`${b.uitleg} Gemaakt: ${b.wanneer}. ${beeldBron(b)}`,kern:'beeldbron '+b.id} }
+      if(b.redeneer&&r.f()<.6){ const q=lijstMC(b.redeneer); return {fig:beeldFig(b),vraag:`<b>${Cap(b.wat)}</b>. ${q.vraag}`,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:`${b.uitleg}${bbGemaakt(b)} ${beeldBron(b)}`,kern:'beeldbron '+b.id} }
       // later gemaakte plaatjes zijn er weinig: kies er zo'n derde van de keren een, anders is 'in de tijd zelf' bijna altijd goed
-      const kijk=pool.filter(bbKijk), lat=kijk.filter(x=>x.gemaakt==='later');
-      if(!bbKijk(b)||(lat.length&&r.f()<.2)) b=r.pick(lat.length&&r.f()<.5?lat:kijk);   // nog weinig later gemaakte plaatjes: niet te vaak dezelfde
+      const kijk=pool.filter(x=>x.gemaakt&&bbKijk(x)), lat=kijk.filter(x=>x.gemaakt==='later');
+      if(!b.gemaakt||!bbKijk(b)||(lat.length&&r.f()<.2)) b=r.pick(lat.length&&r.f()<.5?lat:kijk);   // nog weinig later gemaakte plaatjes: niet te vaak dezelfde
       const tijd=b.gemaakt==='tijd';
       return {fig:beeldFig(b),vraag:`Dit plaatje is gemaakt ${bbDatum(b)}. Kijk wie of wat je ziet. Is het plaatje gemaakt in de tijd zelf, of later?`,goed:tijd?BB_TIJD:BB_LATER,fout:[tijd?BB_LATER:BB_TIJD,BB_NOOIT],
         fbs:{[BB_LATER]:'Het plaatje is gemaakt toen het gebeurde of toen de persoon leefde. Dan is het een primaire bron.',[BB_TIJD]:'De maker was er zelf niet bij: het plaatje is pas later gemaakt. Dan is het een secundaire bron.',[BB_NOOIT]:'Dat kun je vaak wel weten. Kijk wanneer het plaatje gemaakt is en wanneer het gebeurde.'},
