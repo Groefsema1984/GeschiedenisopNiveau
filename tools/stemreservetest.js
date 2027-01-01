@@ -14,6 +14,7 @@ const GELUID = wav(), RES = 'https://pgdnappzbdlukhtjpkhk.supabase.co/storage/v1
     await p.route('**/functions/v1/stem', async r => { const d = JSON.parse(r.request().postData() || '{}'); verstuurd.push(d);
       if (d.actie) return r.fulfill({ json: { ok: true } });
       if (d.vluchtig) return r.fulfill({ json: { ok: true, audio: 'data:audio/wav;base64,' + GELUID.toString('base64') } });
+      if (d.gh !== 1) return r.fulfill({ json: { ok: true, url: RES + 'zonder-gh.mp3' } });   // zonder gh:1 nooit de stemsite
       const k = (d.t.length % 2 ? '1' : '9') + 'a'.repeat(31);
       r.fulfill({ json: { ok: true, url: 'https://stem' + (k[0] === '1' ? '' : '2') + '.op-niveau.nl/nl/' + k + '.mp3', reserve: RES + k + '.mp3' } }); });
     await p.route(/https:\/\/stem2?\.op-niveau\.nl\//, r => { gevraagd.push('stem'); r.abort('connectionrefused'); });
@@ -32,6 +33,7 @@ const GELUID = wav(), RES = 'https://pgdnappzbdlukhtjpkhk.supabase.co/storage/v1
     return Object.assign(r, { gevraagd, verstuurd });
   }
   const a = await proef('reserve', { reserveWerkt: true });
+  ok(a.verstuurd.some(x => x.gh === 1), 'de app zegt de server dat hij de reserve aankan (gh: 1)');
   ok(a.klaar && a.gevraagd.includes('stem') && a.gevraagd.includes('reserve') && !a.melding && a.computerstem === 0, 'stemsite laadt niet: dezelfde opname van Supabase (reserve), geen computerstem');
   const c = await proef('niets', { reserveWerkt: false });
   ok(c.klaar && c.gevraagd.includes('reserve') && /lukt nu even niet/.test(c.melding) && c.computerstem === 0, 'stemsite en reserve laden niet: stil met een melding, geen computerstem');
