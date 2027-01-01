@@ -45,8 +45,9 @@ for(let n=2;n<=12;n++){
     vraag:(v,vorm)=>vorm==='plaats'?`${v.vraag} Sleep het plaatje naar dat tijdvak. Of tik op het tijdvak.`:v.vraag,
     maak:r=>{ const b=r.pick(plaatsBeelden(n)), [kijk,kenmerk]=PLAATS[b.id], tot=n>=9?10:Math.max(beeldTot(n),4,b.tv);
       const kand=TIJDVAKKEN.filter(x=>plaatsTv().has(x.nr)), tijd=kand.filter(x=>x.nr<=tot); kand.forEach(x=>{ if(tijd.length<4&&!tijd.includes(x)) tijd.push(x) });   // minstens 4 tijdvakken op de lijn
-      const rijen=tijd.sort((a,c)=>a.nr-c.nr).map(x=>({t:tvNaam(x.nr),sub:x.jaren,goed:x.nr===b.tv,fb:x.nr===b.tv?'':`Zie je ${kijk}? Dat hoort bij tijdvak ${b.tv}.`}));
-      const ander=rijen.filter(x=>!x.goed), fout=ander.map(x=>x.t), fbs=Object.fromEntries(ander.map(x=>[x.t,x.fb]));
+      const rijen=tijd.sort((a,c)=>a.nr-c.nr).map(x=>({nr:x.nr,t:tvNaam(x.nr),sub:x.jaren,goed:x.nr===b.tv,fb:x.nr===b.tv?'':`Zie je ${kijk}? Dat hoort bij tijdvak ${b.tv}.`}));
+      // vanaf klas 1 bij meerkeuze: foute keuzes uit de tijdvakken ernaast (kwaliteitscontrole 1-1); de tijdlijn zelf blijft heel
+      const ander=rijen.filter(x=>!x.goed), fout=(n>=9?ander.slice().sort((a,c)=>Math.abs(a.nr-b.tv)-Math.abs(c.nr-b.tv)).slice(0,4):ander).map(x=>x.t), fbs=Object.fromEntries(ander.map(x=>[x.t,x.fb]));
       // "Waaraan zag je het?" (zelfuitleg): het eigen kenmerk en twee kenmerken van plaatjes uit een ander tijdvak
       const anderK=r.shuffle(Object.keys(PLAATS).filter(id=>{ const x=BEELDEN.find(y=>y.id===id); return x&&x.tv!==b.tv&&!PLAATS_NIET_ALS_AFLEIDER.includes(id) })).slice(0,2).map(id=>PLAATS[id][1]);
       const waarom=n>=5&&r.f()<.5?{goed:kenmerk,kijk,keuzes:r.shuffle([kenmerk].concat(anderK))}:null;

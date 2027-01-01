@@ -83,10 +83,12 @@ for(let n=1;n<=12;n++){
     maak:r=>{
       if(vo&&r.f()<.4){ const q=r.pick(PERSP_VO); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),fbs:q.fbs,uitleg:q.uitleg||'Vraag bij elke bron: wie is de maker, en vanuit welke plek kijkt die?',kern:'perspvo '+q.goed} }
       const p=r.pick(pool), s=p.tijd?'waarom':r.pick(['wie','wie','waarom']), k=r.ja()?'a':'z', o=k==='a'?'z':'a', na=p.oordeel?' '+p.oordeel:'';
-      if(s==='wie'){ const f=r.shuffle(PERSP_ANDERS.filter(x=>Math.abs(x[1]-p.tv)>=2)).slice(0,2);
+      // foute keuzes uit een tijd vlak ervoor of erna (2 of 3 tijdvakken verder), niet uit een heel andere eeuw (kwaliteitscontrole 1-1).
+      // Iemand uit dezelfde tijd kan de uitspraak ook gedaan hebben: dan zijn er twee goede antwoorden.
+      if(s==='wie'){ const dicht=PERSP_ANDERS.filter(x=>{ const d=Math.abs(x[1]-p.tv); return d>=2&&d<=3 }), f=r.shuffle(dicht.length>=2?dicht:PERSP_ANDERS.filter(x=>Math.abs(x[1]-p.tv)>=2)).slice(0,2);
         return {pid:p.id,vraag:`${Cap(p.ev)}. Stel dat iemand in die tijd dit zei:<br><i>"${p[k][1]}"</i><br>Wie zou dit zeggen?`,goed:Cap(p[k][0]),
           fout:[Cap(p[o][0])].concat(f.map(x=>Cap(x[0]))),
-          fbs:Object.assign({[Cap(p[o][0])]:`Nee, die keek er anders naar: "${p[o][1]}"`},Object.fromEntries(f.map(x=>[Cap(x[0]),"Nee, die leefde in een heel andere tijd."]))),
+          fbs:Object.assign({[Cap(p[o][0])]:`Nee, die keek er anders naar: "${p[o][1]}"`},Object.fromEntries(f.map(x=>[Cap(x[0]),"Nee, die leefde in een andere tijd."]))),
           uitleg:`Dit zou ${p[k][0]} zeggen. ${p.r}.${na}`,kern:'persp '+p.id} }
       const fo=PERSP_FOUT(p,r);
       return {pid:p.id,vraag:`${Cap(p.ev)}. Stel dat twee mensen dit zeiden:<br>${Cap(p.a[0])}: <i>"${p.a[1]}"</i><br>${Cap(p.z[0])}: <i>"${p.z[1]}"</i><br>Waarom zien ze het anders?`,goed:p.r,

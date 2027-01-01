@@ -9,7 +9,12 @@ function opstapStaat(){ try{ return JSON.parse(localStorage.getItem(OPSTAP_KEY)|
 function opstapBewaar(x){ try{ localStorage.setItem(OPSTAP_KEY,JSON.stringify(Object.assign(opstapStaat(),x))) }catch(e){} }
 // welke regiocanon geldt? De keuze van de school (klasinstelling) gaat voor; anders de eigen keuze op dit apparaat.
 const regioSchool = () => (S&&S.klasinst&&S.klasinst.regio&&REGIO[S.klasinst.regio])?S.klasinst.regio:'';
-const regioNu = () => regioSchool()||(S&&S.regio&&REGIO[S.regio]?S.regio:'');
+// eigen keuze alleen op dit apparaat, in een eigen sleutel buiten de voortgang (die gaat bij een thuisaccount naar de server)
+// (kwaliteitscontrole 1-1, expert-ict). Een oude keuze in S.regio wordt één keer verhuisd.
+const REGIO_SLEUTEL='gesniveau-regio';
+function regioEigen(){ try{ if(S&&S.regio){ if(REGIO[S.regio]) localStorage.setItem(REGIO_SLEUTEL,S.regio); delete S.regio; try{ bewaar(false) }catch(e){} } return localStorage.getItem(REGIO_SLEUTEL)||'' }catch(e){ return '' } }
+function zetRegioEigen(id){ try{ localStorage.setItem(REGIO_SLEUTEL,id) }catch(e){} if(S&&S.regio) delete S.regio }
+const regioNu = () => regioSchool()||((r=>r&&REGIO[r]?r:'')(regioEigen()));
 const leeftijdNu = () => (S&&S.klas)?leeftijdVanKlas(S.klas):(opstapStaat().lt||'c');
 const lesVoor = (c,lt) => ['a','b'].includes(lt)?c.les.jong:c.les.oud;
 const doeVoor = (c,lt) => c.doe.filter(([l])=>l.includes(lt)).map(x=>x[1]);
@@ -79,7 +84,7 @@ function regioProvGekozen(doel){ const p=$('#rgProv').value; $('#rgCanons').inne
 function regioOpslaan(doel){
   const id=$('#rgCanon')&&$('#rgCanon').value; if(!REGIO[id]) return melding('Kies een regiocanon.');
   if(doel==='docent') return klasRegio(DOC.klas,id);
-  S.regio=id; bewaar(); go('regio');
+  zetRegioEigen(id); bewaar(); go('regio');
 }
 
 // ---------- leerling: Mijn regio ----------

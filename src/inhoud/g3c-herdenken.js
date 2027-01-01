@@ -60,11 +60,13 @@ const HK = [[
 
 ]].map(l=>l.map(lijstMC));
 const HK_DAGEN = [['4 mei','Dodenherdenking'],['5 mei','Bevrijdingsdag'],['1 juli','Keti Koti'],['15 augustus','Einde van de Tweede Wereldoorlog in Indië'],['1 februari','Herdenking van de watersnood']];
+// groep 3-4 kent hooguit 4 en 5 mei, Koningsdag en Keti Koti (kwaliteitscontrole 1-1)
+const HK_DAGEN_JONG = [['4 mei','Dodenherdenking'],['5 mei','Bevrijdingsdag'],['27 april','Koningsdag'],['1 juli','Keti Koti']];
 const hkPool = n => n<=4 ? HK[0] : n<=8 ? HK[0].concat(HK[1]) : HK[1].concat(HK[2]);
 for(let n=1;n<=12;n++){
   const pool=hkPool(n);
   MC({id:`V${n}.herdenken`,niv:n,dom:'V',sub:'herdenken',tv:9,naam:'Herdenken en erfgoed',
     uitleg:'Herdenken is samen stilstaan bij wat er vroeger gebeurde. Op 4 mei herdenken we de doden van de oorlog. Op 5 mei vieren we de bevrijding. Erfgoed is wat we van vroeger bewaren.',
     maak:r=>{ const q=r.pick(pool); return {vraag:q.vraag,goed:q.goed,fout:q.fout.slice(),fbs:q.fbs,uitleg:q.uitleg||'Herdenken doen we zodat we niet vergeten wat er gebeurde.',kern:'herdenk '+q.goed} },
-    koppel:(v,r)=>({vraag:'Koppel elke dag aan wat we dan herdenken of vieren.',paren:r.shuffle(HK_DAGEN.slice()).slice(0,4)}) });
+    koppel:(v,r)=>({vraag:'Koppel elke dag aan wat we dan herdenken of vieren.',paren:r.shuffle((n<=2?HK_DAGEN_JONG:HK_DAGEN).slice()).slice(0,4)}) });
 }
