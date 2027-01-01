@@ -455,7 +455,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '73cdaa1ce1';
+const BOUW = '8c33b6da7f';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -6897,6 +6897,9 @@ function metingItems(lds,vormen){
   const gezien=new Set();
   const items=lds.map((id,k)=>uniekItem(()=>{ if(vormen&&vormen[k]) for(let t=0;t<10;t++){ const x=maakItem(id,{trede:3,vorm:vormen[k],bron:'toets'}); if(x&&x.vorm===vormen[k]) return x }
     let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien));
+  // groep 3-4: een typvraag is veel zwaarder; waar het leerdoel een tik-, sleep- of volgordevorm heeft, die gebruiken
+  if(!vormen) items.forEach((x,i)=>{ if(x.vorm!=='open'||LD[x.ld].niv>2) return; const v=nietMcVormen(LD[x.ld]).find(y=>METING_TIK.includes(y)); if(!v) return;
+    const o=maakItem(x.ld,{trede:3,vorm:v,bron:'toets'}); if(o&&o.vorm===v) items[i]=o });
   if(!vormen){ const telMc=()=>items.filter(x=>x.vorm==='mc').length;
     for(let i=0;i<items.length&&telMc()>2*(items.length-telMc()+1);i++){ const x=items[i]; if(x.vorm!=='mc') continue; const v=metingAnder(x.ld); if(!v) continue;
       const o=maakItem(x.ld,{trede:3,vorm:v,bron:'toets'}); if(o&&o.vorm===v) items[i]=o } }
