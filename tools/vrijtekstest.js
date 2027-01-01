@@ -21,6 +21,25 @@ ok(/https:\/\/stem\.op-niveau\.nl/.test(csp) && /https:\/\/stem2\.op-niveau\.nl/
     return lees;
   });
   ok(!/Qzxwv|Pimmetje/.test(t), 'voorlezen: het getypte antwoord gaat niet naar de stem');
+  // 3. algemeen (keuring 16, 1-1-2027): typ een onzinwoord in elke typvorm van elk leerdoel, kijk na, en lees voor.
+  //    Het onzinwoord mag nooit in de tekst voor de stem staan, ook niet na het nakijken (feedback, "Je typte", "Bedoel je").
+  const r = await p.evaluate(() => {
+    const lees = () => { const q = document.querySelector('#qbody'); if (!q) return ''; return typeof voorleesStukken === 'function' ? voorleesStukken(q).map(x => x.t).join(' ') : voorleesTekst(); };
+    if (typeof S === 'undefined' || !S) S = nieuweStaat(); S.naam = S.naam || 'Kim'; S.niv = S.niv || 3;
+    try { startOefen({ modus: 'slim' }); } catch (e) { }
+    const lek = [], vormen = new Set(); let getypt = 0;
+    for (const k of Object.keys(LD)) for (const trede of [1, 2, 3]) {
+      let it; try { it = maakItem(k, { trede }); } catch (e) { continue; } if (!it) continue;
+      try { toonItem(it); } catch (e) { continue; }
+      const vak = [...document.querySelectorAll('#qbody input[type=text], #qbody input:not([type]), #qbody textarea, #antw')].filter(x => !x.disabled && !x.readOnly);
+      if (!vak.length) continue;
+      vak.forEach(x => { x.value = 'Qzxwv'; }); getypt++; vormen.add(it.vorm);
+      try { nakijk(); } catch (e) { }
+      if (/qzxwv/i.test(lees())) lek.push(k + ' (' + it.vorm + ')');
+    }
+    return { lek: lek.slice(0, 8), n: lek.length, getypt, vormen: [...vormen].join(',') };
+  });
+  ok(r.getypt > 0 && r.n === 0, 'elke typvorm (' + r.getypt + ' keer getypt; ' + r.vormen + '): het getypte woord gaat niet naar de stem' + (r.n ? ' LEK: ' + r.lek.join('; ') : ''));
   ok(/fossiele brandstof/.test(t) && /aardgas/.test(t), 'voorlezen: de rest van de tekst wordt wel voorgelezen (' + t.replace(/\s+/g, ' ').trim().slice(0, 80) + ')');
   await b.close();
   console.log(fouten ? fouten + ' fout(en)' : 'Vrije tekst: nooit naar de voorleesstem');
