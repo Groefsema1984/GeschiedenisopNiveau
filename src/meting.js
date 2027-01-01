@@ -9,11 +9,18 @@ function metingVolgorde(items){ const mc=items.filter(x=>x.vorm==='mc'), ander=i
   while(mc.length||ander.length){ const twee=uit.length>=2&&uit[uit.length-1].vorm==='mc'&&uit[uit.length-2].vorm==='mc';
     if(ander.length&&(twee||!mc.length||ander.length*2>=mc.length)) uit.push(ander.shift()); else uit.push(mc.shift()) }
   return uit }
+// Items van de meting: per leerdoel open of mc (vaste vorm). Te veel mc voor de grens van 2 op rij (mc > 2 x (niet-mc + 1)),
+// dan wordt een mc-vraag de open vorm van hetzelfde leerdoel (zoals Economie). Leerdoelen blijven precies gelijk (keuring 16, 1-1-2027).
+function metingItems(lds){
+  const gezien=new Set(); const items=lds.map(id=>uniekItem(()=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien));
+  const telMc=()=>items.filter(x=>x.vorm==='mc').length;
+  for(let i=0;i<items.length&&telMc()>2*(items.length-telMc()+1);i++){ const x=items[i]; if(x.vorm==='mc'&&LD[x.ld].antw){ const o=maakItem(x.ld,{trede:3,vorm:'open',bron:'toets'}); if(o&&o.vorm==='open') items[i]=o } }
+  return items }
 function startMeting(soort){
   const m=metingStaat(); let niv, lds;
   if(soort==='Voormeting'){ niv=S.niv; lds=[]; DOMEINEN.forEach(d=>{ const l=shuffle(LDS.filter(x=>x.niv===niv&&x.dom===d.id&&!x.oefen&&(x.antw||x.opties))); for(let i=0;i<METING.n/4&&l.length;i++) lds.push(l[i%l.length].id) }) }
   else { if(!m.voor){ melding('Maak eerst de voormeting.'); return } niv=m.voor.niv; lds=m.voor.lds }
-  const gezien=new Set(); const items=lds.map(id=>uniekItem(()=>{ let it=maakItem(id,{trede:3,bron:'toets'}); if(!['open','mc'].includes(it.vorm)) it=maakItem(id,{trede:3,vorm:VAST(it),bron:'toets'}); return it },gezien));
+  const items=metingItems(lds);
   SES={soort:'toets',meting:{id:soort.toLowerCase(),naam:soort,soort,lds},titel:soort+' · niveau '+niv,niv,herk:null,items:metingVolgorde(shuffle(items)),antw:[],res:[],i:0,n:items.length,start:Date.now(),eind:Date.now()+METING.min*60000*(extraTijd()?1.5:1)};
   toetsKlokStart(); volgendeItem();
 }
