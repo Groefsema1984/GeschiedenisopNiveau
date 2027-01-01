@@ -85,6 +85,8 @@ jobs:
           sleep 1
           node tools/instapplektest.js
           POORT=8765 node tools/herstel11test.js
+          POORT=8765 node tools/vrijtekstest.js
+          POORT=8765 node tools/stemreservetest.js
           node tools/apptest.js
           node tools/itemtest.js
           node tools/noodremtest.js
@@ -99,6 +101,7 @@ jobs:
           node tools/voorpaginatest.js
           node tools/vormtest.js
           node tools/plaatstest.js
+          node tools/kc31test.js
           node tools/regiotest.js
           node tools/toetsdubbeltest.js
           node tools/voorleestest.js

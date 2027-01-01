@@ -180,7 +180,12 @@ function vormGelijk(x,goed,ld){ if(!VORMEN_SOEPEL||isBegrip(goed,ld)) return fal
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // Kwaliteitsronde 27-12 (16, A4): een korte inleiding vooraan telt niet mee ("het is bezetting", "dat is filtreren",
 // "ik denk de Unie van Utrecht"). Alleen van de invoer, en niet als een goed antwoord zelf zo begint.
-const INLEIDING=/^(?:ik denk(?: dat)?(?: het)?|het is|dat is|dit is|het zijn|dat zijn|dit zijn|dat heet|het heet|dat heten|dat noem je)\s+(?=\S)/i;
+const INLEIDING=/^(?:ik denk(?: dat)?(?: het)?|het (?:goede )?antwoord is:?|antwoord:|het is|dat is|dit is|het zijn|dat zijn|dit zijn|dat heet|het heet|dat heten|dat noem je|in het jaar|het jaar|in)\s+(?=\S)/i;
+// kwaliteitscontrole 1-1: INLEIDING haalt ook 'Het antwoord is 1601', 'in 1401' en 'in tijdvak 9: ...' weg
+// kwaliteitscontrole 1-1: 'tijdvak 8: burgers en stoommachunes' (goed nummer, naam met één tikfout) telt goed, net als zonder nummer
+function tvNaamGetypt(x,alle){ const n=alle.map(a=>String(a).match(/^tijdvak (\d+): (.+)$/i)).find(Boolean); if(!n) return false;
+  const t=normTekst(zonderInleiding(x,alle)||x,{}), m=t.match(/^(?:tijdvak\s*)?(\d+)\s*[:.,-]?\s*(\D.*)$/); if(!m||m[1]!==n[1]) return false;
+  const naam=m[2].trim(); return naam.length>=4&&!/\d/.test(naam)&&(tekstGelijk(naam,[n[2]],{})||tikfoutGoed(naam,n[2],[n[2]])) }
 function zonderInleiding(x,goed){ const t=String(x==null?'':x).replace(/\s+/g,' ').trim();
   if(!INLEIDING.test(t)||[].concat(goed).some(g=>INLEIDING.test(zonderHtml(g).replace(/\s+/g,' ').trim()))) return null;
   const rest=t.replace(INLEIDING,''); return /\S/.test(rest)?rest:null }
@@ -621,6 +626,7 @@ function nakijk(){
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       // namen en begrippen (geschiedenis): één tikfout mag, zolang het geen getal is; we laten wel de goede spelling zien
       if(!goed&&!fb&&(ld.tikfout||leesSteun()||(VORMEN_SOEPEL&&!isBegrip(alle,ld)&&soepelTekst(normTekst(gegeven)).replace(/^(?:de|het|een) /,'').length>=5))&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a,alle))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
+      if(!goed&&!fb&&tvNaamGetypt(gegeven,alle)){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': case 'plaats': {
