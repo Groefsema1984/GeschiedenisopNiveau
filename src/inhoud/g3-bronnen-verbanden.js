@@ -58,7 +58,7 @@ const BRON_SOORT_TV = [ // 'tijdvak|bron|p of s'
  '6|Een film uit 2019 over Michiel de Ruyter|s',
  '7|Een pamflet van de patriotten uit 1785|p',
  '7|Een kaart van een plantage in Suriname uit 1750|p',
- '7|Het planetarium dat Eise Eisinga in 1774 bouwde|p',
+ '7|Het planetarium dat Eise Eisinga tussen 1774 en 1781 bouwde|p',
  '7|Een boek uit 2020 over de slavernij in Suriname|s',
  '7|Een les op YouTube uit 2021 over de pruikentijd|s',
  '8|Een foto van kinderen in een textielfabriek uit 1890|p',
@@ -182,6 +182,8 @@ const bronTwee = (v,n) => { const q=v._q, max=n>=5?10:Math.max(4,tvTot(n)); if(!
   return {intro:BRON(q.bron),delen:[{vraag:q.vraag,goed:q.goed,fout:q.fout,fbs:q.fbs},{vraag:'Uit welk tijdvak komt deze bron?',goed:tvNaam(q.tv),...FB(buren(q.tv,max),x=>tvNaam(x.nr),fbTv)}],
     uitleg:`${q.uitleg} De bron komt uit tijdvak ${q.tv}, de tijd van ${tvKlein(TV(q.tv))}.`} };
 // aantikken: vier zinnen, minstens één van elke soort
+// tikvraag: bij één goed antwoord een vraag in het enkelvoud, nooit 'Tik alle ... aan' (kwaliteitscontrole 1-1)
+const tikKies = t => { t.vraag=t.goed.length===1?t.een:t.meer; delete t.een; delete t.meer; return t };
 function tikVier(r,lijst,soortGoed){ const sp=lijst.map(x=>x.split('|')); const g=r.shuffle(sp.filter(x=>x[1]===soortGoed)), f=r.shuffle(sp.filter(x=>x[1]!==soortGoed));
   const ng=r.int(1,3), z=r.shuffle(g.slice(0,ng).concat(f.slice(0,4-ng))); return {woorden:z.map(x=>x[0]),goed:z.map((x,i)=>x[1]===soortGoed?i:-1).filter(i=>i>=0)} }
 const binnenBand = (lijst,n) => { const b=band(n); const l=lijst.filter(x=>x.b===b); return l.length?l.concat(lijst.filter(x=>x.b===b-1)):lijst.filter(x=>x.b<b) };
@@ -199,8 +201,8 @@ for(let n=1;n<=12;n++){
     maak:r=>{ const [b,s]=r.pick(bsN).split('|'); const p=s==='p';
       return n<=4 ? {vraag:`<b>${b}</b>. Is deze bron gemaakt in de tijd zelf, of later?`,goed:p?'In de tijd zelf':'Later, over het verleden',fout:p?['Later, over het verleden','Dat kun je nooit weten']:['In de tijd zelf','Dat kun je nooit weten'],fbs:{'Later, over het verleden':'Deze bron komt uit de tijd zelf. Hij is gemaakt toen het gebeurde.','In de tijd zelf':'Deze bron is later gemaakt, door iemand die er niet bij was.','Dat kun je nooit weten':'Dat kun je wel weten: kijk wanneer de bron gemaakt is. Toen het gebeurde, of pas later?'},uitleg:p?'Deze bron is gemaakt in de tijd zelf.':'Deze bron is later gemaakt, over het verleden.'}
         : {vraag:`<b>${b}</b>. Wat voor bron is dit?`,goed:p?'Een primaire bron':'Een secundaire bron',fout:p?['Een secundaire bron','Geen bron']:['Een primaire bron','Geen bron'],fbs:{'Een secundaire bron':'Deze bron komt uit de tijd zelf. Dan is het een primaire bron.','Een primaire bron':'Deze bron is later gemaakt, over het verleden. Dan is het een secundaire bron.','Geen bron':'Alles wat iets vertelt over het verleden is een bron. Denk aan voorwerpen, teksten en beelden, maar ook boeken en films van nu.'},uitleg:p?'Gemaakt in de tijd zelf: een primaire bron.':'Later gemaakt over het verleden: een secundaire bron.'} },
-    tikMaak:r=>Object.assign(tikVier(r,bsN,'p'),{vraag:n<=4?'Tik alle bronnen aan die gemaakt zijn <b>in de tijd zelf</b>.':'Tik alle <b>primaire</b> bronnen aan.',zinnen:true,
-      uitleg:'Primair (uit de tijd zelf): voorwerpen, brieven, foto\'s en kranten van toen. Secundair: alles wat later over het verleden is gemaakt. Denk aan boeken, films en websites van nu.'}) });
+    tikMaak:r=>tikKies(Object.assign(tikVier(r,bsN,'p'),{vraag:'',een:n<=4?'Tik de bron aan die gemaakt is <b>in de tijd zelf</b>. Er is er één.':'Tik de <b>primaire</b> bron aan. Er is er één.',meer:n<=4?'Tik alle bronnen aan die gemaakt zijn <b>in de tijd zelf</b>.':'Tik alle <b>primaire</b> bronnen aan.',zinnen:true,
+      uitleg:'Primair (uit de tijd zelf): voorwerpen, brieven, foto\'s en kranten van toen. Secundair: alles wat later over het verleden is gemaakt. Denk aan boeken, films en websites van nu.'})) });
   if(n>=2) MC({id:`R${n}.maker`,niv:n,dom:'R',sub:'maker',naam:'Wie maakte de bron, en waarom?',waarom:'Dat past niet bij deze maker. Vraag je af: wie maakte dit, wanneer, en wat wilde hij of zij bereiken?',
     uitleg:'Elke bron is door iemand gemaakt, met een bedoeling. Vraag je af: wie maakte dit en wanneer? En wat wilde de maker bereiken?',
     maak:r=>{ const q=r.pick(binnenBand(PM,n)); return {vraag:`${BRON(q.bron)}${q.vraag}`,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:q.uitleg,_q:q} },
@@ -208,17 +210,20 @@ for(let n=1;n<=12;n++){
   MC({id:`R${n}.feit`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Feit of mening?',flits:true,
     uitleg:'Een feit kun je controleren: het is waar of niet waar. Een mening is wat iemand ervan vindt. Daar kun je het mee oneens zijn. Woorden als mooiste, beste en saai wijzen vaak op een mening.',
     maak:r=>{ const [z,s]=r.pick(fmN).split('|'); const f=s==='f'; return {vraag:`<i>${z}</i><br>Is dit een feit of een mening?`,goed:f?'Een feit':'Een mening',fout:f?['Een mening','Allebei niet']:['Een feit','Allebei niet'],fbs:{'Een mening':'Dit kun je controleren in bronnen. Dan is het een feit, geen mening.','Een feit':'Dit kun je niet controleren: het is wat iemand ervan vindt. Woorden als mooiste, beste of saai wijzen op een mening.','Allebei niet':'Elke zin is een feit of een mening. Een feit kun je controleren. Een mening is wat iemand ervan vindt.'},uitleg:f?'Dit kun je controleren in bronnen: een feit.':'Dit is wat iemand ervan vindt: een mening.'} },
-    tikMaak:r=>Object.assign(tikVier(r,fmN,'m'),{vraag:'Tik alle <b>meningen</b> aan.',zinnen:true,
-      uitleg:'Een mening herken je aan woorden als mooiste, beste, saai of gezellig. Daar kun je het mee oneens zijn. Een feit kun je controleren.'}) });
+    tikMaak:r=>tikKies(Object.assign(tikVier(r,fmN,'m'),{vraag:'',een:'Tik de <b>mening</b> aan. Er is er één.',meer:'Tik alle <b>meningen</b> aan.',zinnen:true,
+      uitleg:'Een mening herken je aan woorden als mooiste, beste, saai of gezellig. Daar kun je het mee oneens zijn. Een feit kun je controleren.'})) });
   if(n>=5) MC({id:`R${n}.betrouwbaar`,niv:n,dom:'R',sub:'betrouwbaar',naam:'Betrouwbaar en bruikbaar',waarom:'Kijk naar de maker: was die erbij, had die er verstand van, en had die een reden om te overdrijven? En helpt de bron echt bij deze vraag?',
     uitleg:'Betrouwbaar: kun je erop aan dat het klopt? Kijk naar de maker. Was die erbij? Had die een reden om te overdrijven? Bruikbaar: helpt de bron jou bij je vraag?',
     maak:r=>{ const q=r.pick(binnenBand(PB,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:q.uitleg} },
-    tikMaak:r=>Object.assign(tikVier(r,BETROUW_TIK,'j'),{vraag:'Tik alles aan wat een bron <b>betrouwbaarder</b> maakt.',zinnen:true,
-      uitleg:'Een bron is betrouwbaarder als de maker erbij was of er verstand van had. Het helpt ook als hij geen reden had om te overdrijven. En kijk of andere bronnen hetzelfde zeggen.'}) });
+    tikMaak:r=>tikKies(Object.assign(tikVier(r,BETROUW_TIK,'j'),{vraag:'',een:'Tik aan wat een bron <b>betrouwbaarder</b> maakt. Er is er één.',meer:'Tik alles aan wat een bron <b>betrouwbaarder</b> maakt.',zinnen:true,
+      uitleg:'Een bron is betrouwbaarder als de maker erbij was of er verstand van had. Het helpt ook als hij geen reden had om te overdrijven. En kijk of andere bronnen hetzelfde zeggen.'})) });
 }
 
 // ---------- Verbanden ----------
 // oorzaak en gevolg: 'b|oorzaak|gevolg'
+// inhoudswoorden van een zin (voor de woord-cue bij oorzaak en gevolg)
+const OORZAAK_STOP = ['mensen','werden','kwamen','gingen','wilden','konden','hadden','waren','steeds','meer','minder','daardoor','omdat','tegen','zonder','andere','eigen','nieuwe','grote'];
+const oorzaakWoorden = t => String(t).toLowerCase().replace(/<[^>]+>/g,' ').split(/[^a-zà-ÿ]+/).filter(w=>w.length>=5&&!OORZAAK_STOP.includes(w));
 const OORZAAK = [ // 'band|tijdvak|oorzaak|gevolg'
  '1|1|Mensen gingen landbouw bedrijven|mensen gingen op één vaste plek wonen',
  '1|1|Jagers trokken achter de kuddes dieren aan|jagers hadden geen vaste woonplaats',
@@ -233,18 +238,18 @@ const OORZAAK = [ // 'band|tijdvak|oorzaak|gevolg'
  '1|3|Vikingen vielen plaatsen aan de kust en langs rivieren aan|mensen bouwden burgen met wallen om zich te beschermen',
  '1|4|Er kwam meer handel|steden groeiden',
  '1|4|De boekdrukkunst werd uitgevonden|boeken werden goedkoper en meer mensen konden lezen',
- '1|4|Steden kregen stadsrechten|steden mochten zelf rechtspreken en een markt houden',
+ '1|4|Steden kregen stadsrechten|de stad kreeg een eigen rechtbank en een markt',
  '1|4|In de steden woonden mensen dicht op elkaar, zonder riool|de pest kon zich snel verspreiden',
- '2|4|Ambachtslieden wilden hun vak en hun prijzen beschermen|ambachtslieden richtten gilden op',
+ '2|4|Ambachtslieden wilden hun vak en hun prijzen beschermen|er kwamen gilden: clubs van mensen met hetzelfde vak',
  '1|5|De Spaanse koning vervolgde protestanten en hief hoge belastingen|de Nederlanden kwamen in opstand',
  '1|5|Willem van Oranje leidde de Opstand tegen Spanje|Filips II wilde Willem van Oranje laten doden',
  '1|5|Veel mensen waren boos op de rijke katholieke kerk|in 1566 werden in de Beeldenstorm beelden in kerken vernield',
  '2|5|De watergeuzen veroverden in 1572 Den Briel|veel steden in Holland kozen de kant van de Opstand',
  '2|5|Antwerpen viel in 1585 in Spaanse handen|veel kooplieden vluchtten naar Amsterdam',
  '2|6|De VOC handelde in specerijen uit Azië|de Republiek werd rijk',
- '1|6|Kooplieden wilden geld verdienen met nieuw land|kooplieden lieten de Beemster droogmalen',
+ '1|6|Kooplieden wilden geld verdienen met nieuw land|de Beemster werd drooggemalen',
  '1|6|Rijke burgers wilden laten zien hoe rijk ze waren|rijke burgers lieten portretten van zichzelf schilderen',
- '2|6|Engeland wilde de zeehandel niet aan de Republiek laten|er kwamen zeeoorlogen tussen Engeland en de Republiek',
+ '2|6|Engeland wilde de zeehandel niet aan de Republiek laten|er kwamen oorlogen op zee, de Engelse Oorlogen',
  '2|6|Frankrijk, Engeland, Munster en Keulen vielen tegelijk de Republiek aan|het jaar 1672 heet het Rampjaar',
  '2|7|De patriotten wilden meer inspraak voor burgers|de patriotten kregen ruzie met stadhouder Willem V',
  '2|7|Geleerden vertrouwden op hun verstand en deden proeven|er kwamen veel nieuwe ontdekkingen',
@@ -255,9 +260,9 @@ const OORZAAK = [ // 'band|tijdvak|oorzaak|gevolg'
  '2|8|Thorbecke schreef de grondwet van 1848|de koning kreeg minder macht',
  '2|9|Het Duitse leger bombardeerde Rotterdam in mei 1940|Nederland gaf zich over',
  '1|9|Het verzet wilde de bezetter tegenwerken|verzetsmensen maakten verboden kranten',
- '1|9|De bezetter vervolgde Joodse mensen|veel Joodse mensen moesten onderduiken, zoals Anne Frank',
+ '1|9|De bezetter vervolgde Joodse mensen|Anne Frank en haar familie moesten onderduiken',
  '1|9|De Duitsers stopten het vervoer van voedsel naar het westen|in de winter van 1944-1945 was er honger: de Hongerwinter',
- '2|9|Vrouwen streden lang voor kiesrecht|vrouwen mochten vanaf 1919 stemmen',
+ '2|9|Vrouwen streden lang voor kiesrecht|vanaf 1919 mochten alle volwassenen stemmen',
  '2|10|De dijken waren te zwak voor de storm van 1953|de Deltawerken werden gebouwd',
  '2|10|Fabrieken hadden in de jaren zestig te weinig arbeiders|er kwamen gastarbeiders naar Nederland',
  '2|10|In 1959 werd bij Slochteren een enorme gasbel gevonden|bijna alle huizen gingen koken en stoken op aardgas',
@@ -266,9 +271,9 @@ const OORZAAK = [ // 'band|tijdvak|oorzaak|gevolg'
  '3|1|Boeren maakten meer voedsel dan ze zelf nodig hadden|er ontstond ruilhandel en mensen kregen een ambacht',
  '3|2|Rome bouwde in veroverde gebieden wegen, steden en tempels|de Romeinse cultuur verspreidde zich over het rijk (romanisering)',
  '3|3|Het West-Romeinse Rijk viel uiteen|handel en steden namen af; bijna iedereen leefde van landbouw',
- '3|3|Koningen konden hun grote rijk niet alleen besturen|koningen gaven edelen land in leen, voor trouw (leenstelsel)',
+ '3|3|Koningen konden hun grote rijk niet alleen besturen|edelen kregen land in leen, voor trouw (leenstelsel)',
  '3|4|Steden werden rijk door handel en ambacht|vorsten zochten steun en belastinggeld bij de steden',
- '3|4|De kruistochten brachten Europeanen in contact met het Midden-Oosten|de handel tussen Europa en het oosten groeide',
+ '3|4|De kruistochten brachten Europeanen in contact met het Midden-Oosten|de handel tussen Europa en Azië groeide',
  '3|5|Luther verspreidde zijn kritiek op de kerk met gedrukte pamfletten|de nieuwe ideeën over het geloof verspreidden zich snel door Europa',
  '3|5|Europeanen zochten een zeeroute naar de specerijen in Azië|de Europese overzeese expansie begon',
  '3|6|De Republiek gaf meer vrijheid van geloof dan andere landen|protestanten uit Antwerpen en Joden uit Portugal vluchtten naar Amsterdam',
@@ -322,14 +327,23 @@ const HEDEN = [
  '3|Waarom heeft de vesting Naarden de vorm van een ster?|Zo kon je elke kant van de muur beschermen|De Romeinen bouwden al hun forten in die vorm§Romeinse forten waren meestal rechthoekig.|In de middeleeuwen hoorde een ster bij een rijke stad§De stervorm had met verdediging te maken, niet met rijkdom.|De stad is na 1945 zo opnieuw gebouwd§De vestingwerken van Naarden zijn uit de 17e eeuw.|De punten van de ster heten bastions. Vanaf daar konden soldaten langs de muren schieten. Zo was er geen plek waar een vijand onzichtbaar bleef.'
 ];
 // verandering (v) of continuïteit (c)
-const VERANDER_TIK = ['Na 1848 kreeg het parlement meer macht en de koning minder|v','Door de trein ging reizen veel sneller|v','Vanaf 1919 mochten vrouwen stemmen|v','Door de boekdrukkunst werden boeken goedkoper|v',
- 'In de jaren zestig kreeg bijna iedereen een televisie|v','De eerste boeren gingen op één vaste plek wonen|v','Op 1 juli 1863 werd de slavernij in Suriname afgeschaft|v',
- 'Ook toen steden groeiden, woonden de meeste mensen op het platteland|c','Eeuwenlang moesten Nederlanders zich beschermen tegen het water|c','Het Wilhelmus wordt al eeuwenlang gezongen|c',
- 'Amsterdam is al eeuwenlang een belangrijke handelsstad|c','Na de Opstand hielden de steden en gewesten hun eigen rechten|c','Al sinds 1815 is Nederland een koninkrijk|c'];
-// het verleden in het heden: wat je nu ziet ↔ waar het vandaan komt
-const HEDEN_KOPPEL = [['Het Wilhelmus','Willem van Oranje'],['Keti Koti op 1 juli','het einde van de slavernij in 1863'],['Dodenherdenking op 4 mei','de Tweede Wereldoorlog'],['De Deltawerken','de watersnood van 1953'],
- ['De naam Utrecht','een Romeins fort'],['Stadsmuren en stadspoorten','de middeleeuwen'],['Schiphol onder zeeniveau','de drooggemalen Haarlemmermeer'],['Nederlands in Suriname','de koloniale tijd'],
- ['Een parlement dat beslist, niet de koning','de grondwet van 1848'],['Hunebedden in Drenthe','de eerste boeren'],['De grachten van Amsterdam','de Gouden Eeuw'],['Betalen met de euro','de Europese samenwerking']];
+// 'zin|v of c|band': band 1 = groep 5-6, band 2 = groep 7-8, band 3 = klas 1-3 (kwaliteitscontrole 1-1: zinnen passend bij het niveau)
+const VERANDER_TIK = ['Na 1848 kreeg het parlement meer macht en de koning minder|v|2','Door de trein ging reizen veel sneller|v|1','Vanaf 1919 mochten vrouwen stemmen|v|1','Door de boekdrukkunst werden boeken goedkoper|v|1',
+ 'In de jaren zestig kreeg bijna iedereen een televisie|v|1','De eerste boeren gingen op één vaste plek wonen|v|1','Op 1 juli 1863 werd de slavernij in Suriname afgeschaft|v|1',
+ 'Ook toen steden groeiden, woonden de meeste mensen op het platteland|c|2','Eeuwenlang moesten Nederlanders zich beschermen tegen het water|c|1','Het Wilhelmus wordt al eeuwenlang gezongen|c|1',
+ 'Amsterdam is al eeuwenlang een belangrijke handelsstad|c|1','Na de Opstand hielden de steden en gewesten hun eigen rechten|c|3','Al sinds 1815 is Nederland een koninkrijk|c|2',
+ 'Door de industriële revolutie gingen veel mensen in fabrieken werken|v|3','Na 1945 bouwde de overheid een verzorgingsstaat op|v|3','Door de Verlichting gingen mensen kritisch denken over de macht van vorsten|v|3',
+ 'Na de Vrede van Munster in 1648 was de Republiek een erkend, onafhankelijk land|v|3','De Republiek bleef ruim twee eeuwen een land zonder koning|c|3','Ook na de Franse tijd bleef Nederland één staat met één regering|c|3',
+ 'In de middeleeuwen bleef de katholieke kerk de machtigste kerk van West-Europa|c|3'];
+// het verleden in het heden: wat je nu ziet ↔ waar het vandaan komt [nu, vroeger, band]
+const HEDEN_KOPPEL = [['Het Wilhelmus','Willem van Oranje',1],['Keti Koti op 1 juli','het einde van de slavernij in 1863',1],['Dodenherdenking op 4 mei','de Tweede Wereldoorlog',1],['De Deltawerken','de watersnood van 1953',1],
+ ['De naam Utrecht','een Romeins fort',2],['Stadsmuren en stadspoorten','de middeleeuwen',1],['Schiphol onder zeeniveau','de drooggemalen Haarlemmermeer',2],['Nederlands in Suriname','de koloniale tijd',2],
+ ['Een parlement dat beslist, niet de koning','de grondwet van 1848',3],['Hunebedden in Drenthe','de eerste boeren',1],['De grachten van Amsterdam','de Gouden Eeuw',1],['Betalen met de euro','de Europese samenwerking',2],
+ ['Openbare en bijzondere scholen, allebei betaald door de staat','de Pacificatie van 1917',3],['De AOW voor ouderen','de verzorgingsstaat na 1945',3],['Nederland als lid van de NAVO','de Koude Oorlog',3]];
+// welke band past bij niveau n voor deze lijsten: groep 5-6 alleen band 1, groep 7-8 band 1-2, klas 1-2 band 2-3, klas 3 band 3
+const vtBandOk = (b,n) => n<=4 ? b===1 : n<=8 ? b<=2 : n<=11 ? b>=2 : b===3;
+const vtPool = (n,soorten) => { const l=VERANDER_TIK.filter(x=>vtBandOk(+x.split('|')[2],n)); return soorten.every(k=>l.filter(x=>x.split('|')[1]===k).length>=3)?l:VERANDER_TIK };
+const hkPoolV = n => { const l=HEDEN_KOPPEL.filter(x=>vtBandOk(x[2],n)); return (l.length>=4?l:HEDEN_KOPPEL).map(x=>[x[0],x[1]]) };
 const PO = OORZAAK.map(x=>{ const [b,tv,o,g]=x.split('|'); return {b:+b,tv:+tv,o,g} });
 // Elk niveau oefent vooral met de tijdvakken die het nu leert (FOCUS), zodat niveaus niet dezelfde vragen krijgen.
 // Groep 5-8 (niveau 1-8): band 1 en 2. Klas 1-2 (9-11): band 2 en 3. Klas 3 (12): band 3. Te weinig? Dan de oude bandkeuze.
@@ -342,16 +356,19 @@ for(let n=1;n<=12;n++){
   MC({id:`V${n}.oorzaak`,niv:n,dom:'V',sub:'oorzaak',naam:'Oorzaak en gevolg',
     uitleg:'Een oorzaak is de reden waarom iets gebeurt. Een gevolg is wat er daardoor gebeurt. Test het met het woord "daardoor": oorzaak, daardoor gevolg.',
     maak:r=>{ const q=r.pick(po), ander=(l=>l.length>=3?l:PO.filter(x=>x.tv!==q.tv))(PO.filter(x=>x.tv!==q.tv&&bandOk(x.b,n)&&x.tv<=Math.max(tvTot(n),4)));   // foute keuzes uit tijdvakken die dit niveau kent (geen beurskrach in groep 5)
-      return r.ja() ? {vraag:`<i>${q.o}.</i><br>Wat was daarvan een <b>gevolg</b>?`,goed:Cap(q.g),...FB(ander,x=>Cap(x.g),x=>`Dat is een gevolg van iets anders. De oorzaak: ${x.o}.`),uitleg:`Oorzaak: ${q.o}. Gevolg: ${Cap(q.g)}.`}
-      : {vraag:`<i>${Cap(q.g)}.</i><br>Wat was daarvan de <b>oorzaak</b>?`,goed:q.o,...FB(ander,x=>x.o,x=>`Dat is de oorzaak van iets anders. Het gevolg: ${Cap(x.g)}.`),uitleg:`Oorzaak: ${q.o}. Gevolg: ${Cap(q.g)}.`} },
+      const gev=r.ja(), stam=gev?q.o:q.g, goedT=gev?q.g:q.o, kant=x=>gev?x.g:x.o, ow=oorzaakWoorden(stam), deelt=t=>oorzaakWoorden(t).some(w=>ow.includes(w));
+      // deelt het goede antwoord een woord met de vraag, dan ook foute keuzes die dat doen: anders zoek je alleen hetzelfde woord (kwaliteitscontrole 1-1)
+      let keus=r.shuffle(ander.slice()); if(deelt(goedT)){ const ja=keus.filter(x=>deelt(kant(x))), nee=keus.filter(x=>!deelt(kant(x))); keus=ja.slice(0,2).concat(nee).concat(ja.slice(2)) } keus=keus.slice(0,3);
+      return gev ? {vraag:`<i>${q.o}.</i><br>Wat was daarvan een <b>gevolg</b>?`,goed:Cap(q.g),...FB(keus,x=>Cap(x.g),x=>`Dat is een gevolg van iets anders. De oorzaak: ${x.o}.`),uitleg:`Oorzaak: ${q.o}. Gevolg: ${Cap(q.g)}.`}
+      : {vraag:`<i>${Cap(q.g)}.</i><br>Wat was daarvan de <b>oorzaak</b>?`,goed:q.o,...FB(keus,x=>x.o,x=>`Dat is de oorzaak van iets anders. Het gevolg: ${Cap(x.g)}.`),uitleg:`Oorzaak: ${q.o}. Gevolg: ${Cap(q.g)}.`} },
     koppel:(v,r)=>{ const ks=r.shuffle(po).slice(0,4); return {vraag:'Koppel elke oorzaak aan het gevolg.',paren:ks.map(x=>[x.o,Cap(x.g)])} } });
   MC({id:`V${n}.verandering`,niv:n,dom:'V',sub:'verandering',naam:'Wat veranderde er en wat bleef hetzelfde?',waarom:'Vergelijk het voor en het na: wat was er daarna anders dan ervoor, en wat bleef hetzelfde?',
     uitleg:'Geschiedenis gaat over verandering: wat was anders dan ervoor? Maar ook over wat hetzelfde bleef. Dat heet continuïteit. Vergelijk steeds het "voor" en het "na".',
     maak:r=>{ const q=r.pick(binnenBand(PV,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:q.uitleg} },
-    tikMaak:r=>Object.assign(tikVier(r,VERANDER_TIK,'v'),{vraag:'Tik alle zinnen aan die over een <b>verandering</b> gaan. De andere zinnen gaan over iets wat hetzelfde bleef.',zinnen:true,
-      uitleg:'Een verandering: na een bepaald moment was het anders dan ervoor. Continuïteit: iets bleef lange tijd hetzelfde.'}) });
+    tikMaak:r=>tikKies(Object.assign(tikVier(r,vtPool(n,['v','c']),'v'),{vraag:'',een:'Tik de zin aan die over een <b>verandering</b> gaat. De andere zinnen gaan over iets wat hetzelfde bleef.',meer:'Tik alle zinnen aan die over een <b>verandering</b> gaan. De andere zinnen gaan over iets wat hetzelfde bleef.',zinnen:true,
+      uitleg:'Een verandering: na een bepaald moment was het anders dan ervoor. Continuïteit: iets bleef lange tijd hetzelfde.'})) });
   MC({id:`V${n}.heden`,niv:n,dom:'V',sub:'nu',naam:'Het verleden in het heden',waarom:'Dat komt niet uit deze geschiedenis. Zoek het spoor: uit welke tijd komt het, en wat herinnert eraan?',
     uitleg:'Het verleden zie je overal terug. Denk aan plaatsnamen, gebouwen, feestdagen, onze taal en wetten. En mensen kijken soms verschillend naar hetzelfde verleden.',
     maak:r=>{ const q=r.pick(binnenBand(PH,n)); return {vraag:q.vraag,goed:q.goed,fout:q.fout,fbs:q.fbs,uitleg:q.uitleg} },
-    koppel:(v,r)=>({vraag:'Koppel wat je nu ziet aan waar het vandaan komt.',paren:r.shuffle(HEDEN_KOPPEL).slice(0,4)}) });
+    koppel:(v,r)=>({vraag:'Koppel wat je nu ziet aan waar het vandaan komt.',paren:r.shuffle(hkPoolV(n)).slice(0,4)}) });
 }

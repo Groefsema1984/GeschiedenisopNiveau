@@ -46,7 +46,7 @@ const hoort = c => c.mv ? 'horen' : 'hoort';
 const fbTv = x => `Tijdvak ${x.nr} is de tijd van ${tvKlein(x)} (${x.jaren}).`;
 // een kern als losse, korte zin: 'Dat is een Engelse monnik ...' of 'Dat zijn grafkamers ...'
 const kernZin = c => `${c.mv||!/^(de|het|een) /.test(c.kern)?'Dat zijn':'Dat is'} ${c.kern}.`;
-const fbVenster = x => `${x.naam} (${x.jaar}) gaat over iets anders. ${kernZin(x)}`;
+const fbVenster = x => `${x.naam} (${x.jaar}) ${x.mv?'gaan':'gaat'} over iets anders. ${kernZin(x)}`;
 const fbKa = x => `Dat kenmerkend aspect hoort bij tijdvak ${x.tv} (${tvKlein(TV(x.tv))}).`;
 // ---------- hulp voor de extra vraagvormen ----------
 // goede antwoorden bij een getypt tijdvak: naam, nummer, 'tijdvak 3', 'de tijd van monniken en ridders'
@@ -75,10 +75,12 @@ function tijdvakLD(n,k){
   return MC({id:`P${n}.tv${k}`,niv:n,dom:'P',sub:'tv'+k,tv:k,naam:`Tijdvak ${k}: ${t.naam}${vo?' · kenmerkende aspecten':''}`,open:true,
     uitleg:`Tijdvak ${k} is de tijd van ${tvKlein(t)} (${t.jaren}). Wat past bij deze tijd? ${t.kenmerken.slice(0,3).join('. ')}.`,
     maak:r=>{
-      const vormen=['kenmerk','jaren','naam','venster'].concat(vo?['ka','ka','kavb','kauitleg']:[]);
+      // klas 2-3: meer kenmerkende aspecten, minder basisschoolvragen (kwaliteitscontrole 1-1)
+      const vormen=n>=10?['kenmerk','jaren','venster','ka','ka','ka','kavb','kauitleg']:['kenmerk','jaren','naam','venster'].concat(vo?['ka','ka','kavb','kauitleg']:[]);
       let soort=r.pick(vormen); const vs=CANON.filter(c=>c.tv===k); if(soort==='venster'&&!vs.length) soort='kenmerk';
       const ka=KA.filter(x=>x.tv===k); if(soort.startsWith('ka')&&!ka.length) soort='kenmerk';
-      const ander=buren(k,tvTot(n));
+      // vanaf klas 1: foute keuzes uit de tijdvakken ernaast, niet uit heel andere tijden
+      const ander=buren(k,tvTot(n)).slice(0,vo?4:99);
       if(soort==='kenmerk'){ const m=r.pick(kmEen(t).length?kmEen(t):t.kenmerken); return {vraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>`,openVraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>${TYP_TV}`,open:tvToon(k),alt:tvAlt(k),goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`Dit hoort bij tijdvak ${k} (${t.jaren}). Dat is de tijd van ${tvKlein(t)}.`} }
       if(soort==='jaren') return {vraag:`Welke jaren horen bij tijdvak ${k}, de tijd van ${tvKlein(t)}?`,goed:t.jaren,...FB(ander,x=>x.jaren,x=>`${x.jaren} zijn de jaren van tijdvak ${x.nr}.`),uitleg:`De tijd van ${tvKlein(t)} loopt ${/^tot /.test(t.jaren)?t.jaren:'van '+t.jaren.replace(' – ',' tot ')}`.replace(/\.?$/,'.')};
       const jl=/^tot /.test(t.jaren)?t.jaren:'van '+t.jaren.replace(' – ',' tot ');
@@ -207,7 +209,7 @@ const BEGRIP_ALT = {stadstaat:['polis','een polis','griekse stadstaat','de polis
  kiesrecht:['stemrecht','het stemrecht'], watersnoodramp:['watersnood','de watersnood','watersnoodramp van 1953','de watersnoodramp van 1953','watersnood van 1953','stormvloed','de stormvloed'], 'Europese Unie':['eu','de eu'],
  Jodenster:['davidster','de davidster','jodensterren'], Holocaust:['shoah','de shoah'], Vikingen:['noormannen','de noormannen','viking','de viking'],
  vazal:['leenman','de leenman'], leenstelsel:['feodalisme','het feodalisme','feodaal stelsel','het feodaal stelsel','feodale stelsel','het feodale stelsel'],
- nationaalsocialisme:['nazisme','het nazisme'], veeteelt:['veehouderij','de veehouderij'], Hanze:['hanzeverbond','het hanzeverbond'],
+ nationaalsocialisme:['nazisme','het nazisme'], veeteelt:['veehouderij','de veehouderij'], Hanze:['hanzeverbond','het hanzeverbond','hanzesteden','de hanzesteden','het verbond van hanzesteden'],
  'jager-verzamelaar':['jagers-verzamelaars','jagers verzamelaars','de jagers-verzamelaars'], Germanen:['germaan','de germaan'], Romeinen:['romein','de romein'],
  Deltawerken:['deltawerk','het deltawerk'], grafgift:['grafgeschenk','grafgiften','grafgeschenken'], kasteel:['burcht','de burcht'],
  pelgrim:['bedevaartganger','pelgrims','bedevaartgangers'], boekdrukkunst:['boekdrukken','het boekdrukken','drukkunst','de drukkunst'],
@@ -243,13 +245,15 @@ const begr = (k,lv) => (BEGRIPPEN[k][lv]||[]).map(x=>{ const [b,u]=x.split('|');
 function begripLD(n,k,lv){
   const eigen=begr(k,lv).concat(lv==='vo'?begr(k,'po'):[]);
   const anderen=()=>eigen.concat(begr(k===1?2:k-1,lv),begr(k===10?9:k+1,lv));
+  // klas 2-3 (niveau 11-12): de begrippen van het examen; basisschoolwoorden hoogstens 1 op de 5 keer (kwaliteitscontrole 1-1)
+  const alleenVo=begr(k,lv), kiesLijst=r=>n>=11&&lv==='vo'&&alleenVo.length>=4&&r.f()>=.2?alleenVo:eigen;
   return MC({id:`B${n}.tv${k}`,niv:n,dom:'B',sub:'tv'+k,tv:k,naam:`Begrippen bij tijdvak ${k}: ${TV(k).naam}`,open:true,
     uitleg:`Bij de tijd van ${tvKlein(TV(k))} horen begrippen. Bijvoorbeeld: ${eigen.slice(0,3).map(x=>x.b).join(', ')}. Ken je ze, dan begrijp je de verhalen beter.`,
-    maak:r=>{ const x=r.pick(eigen), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={kern:'begrip '+x.b,open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b].concat(BEGRIP_ALT[x.b]||[]),uitleg:`${Cap(x.b)}: ${x.u}.`};
+    maak:r=>{ const x=r.pick(kiesLijst(r)), vraagB=`Welk begrip hoort bij deze uitleg?<br><i>${Cap(x.u)}.</i>`, basis={kern:'begrip '+x.b,open:x.b,alt:[x.b.toLowerCase(),'de '+x.b,'het '+x.b,'een '+x.b].concat(BEGRIP_ALT[x.b]||[]),uitleg:`${Cap(x.b)}: ${x.u}.`};
       // om en om: van uitleg naar begrip, of van begrip naar uitleg (typen vraagt altijd het begrip)
       if(r.ja()) return Object.assign({vraag:`Wat betekent <b>${x.b}</b>?`,openVraag:vraagB,goed:Cap(x.u),...FB(anderen().filter(y=>y.b!==x.b&&magSamen(x,y)),y=>Cap(y.u),y=>`Dat is de betekenis van ${y.b}.`)},basis);
       return Object.assign({vraag:vraagB,goed:x.b,...FB(anderen().filter(y=>y.b!==x.b&&magSamen(x,y)),y=>y.b,y=>`Dat klopt niet. ${Cap(y.b)}: ${y.u}.`)},basis) },
-    koppel:(v,r)=>{ const ks=r.shuffle(eigen).slice(0,4); return {vraag:'Koppel elk begrip aan de goede betekenis.',paren:ks.map(x=>[x.b,Cap(x.u)])} }
+    koppel:(v,r)=>{ const ks=r.shuffle(kiesLijst(r)).slice(0,4); return {vraag:'Koppel elk begrip aan de goede betekenis.',paren:ks.map(x=>[x.b,Cap(x.u)])} }
   });
 }
 for(let n=1;n<=12;n++){

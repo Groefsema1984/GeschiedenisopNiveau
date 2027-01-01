@@ -56,6 +56,19 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   // oefentoetsen: nooit drie meerkeuzevragen op rij
   const rij=await p.evaluate(()=>{ let max=0; for(const e of EXAMENS) for(let i=0;i<8;i++){ S=nieuweStaat(); try{ startOefentoets(e.id) }catch(x){ continue } let n=0; for(const it of SES.items){ n=it.vorm==='mc'?n+1:0; max=Math.max(max,n) } stopVoorlezen&&0; SES=null } return max });
   ok(rij<=2,`oefentoets: hooguit 2 meerkeuzevragen op rij (gemeten ${rij})`);
+  // ---- deel 2 (kwaliteitscontrole 1-1): middel en laag ----
+  const fbVan=(ld,antw,typ)=>p.evaluate(([ld,antw,typ])=>{ S=nieuweStaat(); let inp=document.querySelector('#antw'); if(!inp){ inp=document.createElement('input'); inp.id='antw'; document.body.appendChild(inp) } inp.value=typ;
+    Q={it:{ld,vorm:'open',antw,v:{alt:[]},vraag:'Typ het antwoord.'}}; const r=nakijk(); return {goed:r.goed,fb:String(r.fb||'')} },[ld,antw,typ]);
+  { const a=await fbVan('T9.jaren','223','224'); ok(!a.goed&&/Reken nog eens na/.test(a.fb)&&!/letter voor letter/.test(a.fb),'getal fout: "Reken nog eens na", geen spellingtip'); }
+  { const a=await fbVan('B10.tv6','handelskapitalisme','kapitalisme'); ok(!a.goed&&/Bijna/.test(a.fb),'"kapitalisme" bij handelskapitalisme: bijna, met uitleg'); }
+  ok(await p.evaluate(()=>{ let een=0; for(let s=1;s<300;s++) for(const id of ['R5.feit','R6.soort','R7.betrouwbaar','V6.verandering','R2.soort']){ if(!LD[id]) continue; let it; try{ it=maakItem(id,{seed:s,vorm:'tik'}) }catch(e){ continue } if(!it||it.vorm!=='tik') continue; const v=tikVraagMetAantal(it.tik); if(it.tik.goed.length===1){ een++; if(/Tik alle|Tik alles/.test(v)) return false } } return een>20 }),'tikvraag met één goed antwoord zegt nooit "Tik alle ... aan"');
+  ok(await p.evaluate(()=>EXAMENS.every(e=>maakToetsVolgensWijzer(e,'toets').length===e.n)),'oefentoets: precies zoveel vragen als beloofd');
+  ok(await p.evaluate(()=>{ for(let s=1;s<60;s++){ const x=maakItem('V1.herdenken',{seed:s,vorm:'koppel'}); if(x&&x.vorm==='koppel'&&x.paren.some(q=>/15 augustus|1 februari/.test(q[0]))) return false } return true }),'groep 3 koppelt alleen 4 en 5 mei, Koningsdag en Keti Koti');
+  ok(await p.evaluate(()=>{ for(let s=1;s<80;s++){ if(/decennium|millennium|v\.Chr|prehistorie/i.test(JSON.stringify(maakItem('T1.begrip',{seed:s})))) return false } return true }),'groep 3: geen decennium, millennium, v.Chr. of prehistorie');
+  ok(await p.evaluate(()=>{ let t=0; for(const n of [3,5,7,9,11]) for(let sd=1;sd<=200;sd++){ let it; try{ it=maakItem(`V${n}.oorzaak`,{seed:sd*7+n,vorm:'mc'}) }catch(e){ continue } if(!it||it.vorm!=='mc') continue; const ow=oorzaakWoorden(it.vraag.split('Wat was')[0]); const d=o=>oorzaakWoorden(o.t).some(w=>ow.includes(w)); if(d(it.opties.find(o=>o.goed))&&!it.opties.filter(o=>!o.goed).some(d)) t++ } return t===0 }),'oorzaak en gevolg: het goede antwoord is niet het enige met een woord uit de vraag');
+  ok(await p.evaluate(()=>{ S=nieuweStaat(); S.regio='drenthe/drenthe-po'; const r=regioNu(); return !('regio' in S)&&(r==='drenthe/drenthe-po'||!REGIO['drenthe/drenthe-po']) }),'eigen regiokeuze staat alleen op het apparaat, niet in de voortgang');
+  ok(await p.evaluate(()=>{ const it={ld:'R5.feit',vorm:'tik',v:{_u:'Een mening herken je.'}}; LD['R5.feit']._gu=LD['R5.feit'].goedUitleg; return guTekst(it,{fb:'Een mening herken je.'})==='' }),'uitleg staat er één keer (niet als hij al in de terugkoppeling staat)');
+  ok(await p.evaluate(()=>BB_ALLEEN_MET_NAAM.includes('kogge')),'kogge krijgt geen vraag "in de tijd zelf of later"');
   ok(!errs.length,'geen fouten op de pagina'+(errs.length?': '+errs.slice(0,3).join(' | '):''));
   await b.close(); console.log(fouten?fouten+' fout(en)':'Herstel kwaliteitscontrole 1-1 werkt'); process.exit(fouten?1:0);
 })();
