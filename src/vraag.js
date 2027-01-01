@@ -649,7 +649,7 @@ function nakijk(){
       const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb)||sabRuim(getypt,sb);
       // tikfout in het antwoord bij een eigen vraag (bijv. de naam van een tijdvak): goed, met een spellingtip (kwaliteitscontrole 1-1)
       const sabAlle=[sb.juist].concat(sb.alt||[]), sabTik=!valGoed&&stapGoed&&sabEigen(sb)&&typeof tikfoutGoed==='function'&&(sabAlle.some(a=>tikfoutGoed(getypt,a,sabAlle))||tvNaamGetypt(getypt,sabAlle));
-      goed=stapGoed&&(valGoed||sabTik); juist=sb.juist; if(sabTik) Q.spelling=true;
+      goed=stapGoed&&valGoed||stapGoed&&sabTik; juist=sb.juist; if(sabTik) Q.spelling=true;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg} ${goedTxt}: <b>${esc(sb.juist)}</b>.`;
       else if(sabTik) fb=`Goed! Let op de spelling: <b>${esc(sb.juist)}</b>. ${sb.uitleg}`;
