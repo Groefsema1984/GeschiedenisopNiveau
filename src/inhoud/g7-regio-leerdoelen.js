@@ -78,7 +78,8 @@ function regioVensterLD(r,c){
   const ld=MC({id:regioLdId(r,c.nr),niv:5,dom:'G',sub:r.id,tv:c.tv,regio:r.id,venster:c.nr,naam:`${r.naam}: ${c.titel}`,open:true,kanten:regioKanten(c,r.id),
     uitleg:c.les.oud,
     maak:rr=>{
-      const soorten=['hints','kern',...(c.j>0?['jaar']:[]),'tijdvak','open','extra','extra','extra','extra'];
+      // kwaliteitscontrole 1-1: geen open vraag meer (waarom-, menings- en inleefvragen niet nakijken; die blijven gespreksvraag)
+      const soorten=['hints','kern',...(c.j>0?['jaar']:[]),'tijdvak','extra','extra','extra','extra'];
       const s=rr.pick(soorten), a=anderen();
       if(s==='hints') return {vraag:`<b>Over welk venster uit ${uitDe(r.naam)} gaat dit?</b>${hintBlok(c.hints)}`,goed:c.titel,fout:a.map(x=>x.titel),uitleg:`Het gaat over het venster ${c.titel} (${c.periode}): ${c.kern}.`};
       if(s==='kern') return {vraag:`Welk venster uit ${uitDe(r.naam)} gaat hierover?<br><i>${Cap(c.kern)}.</i>`,goed:c.titel,fout:a.map(x=>x.titel),uitleg:`${c.titel}: ${c.kern}.`};
