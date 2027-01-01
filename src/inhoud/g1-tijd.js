@@ -67,6 +67,7 @@ for(let n=1;n<=12;n++){
     uitleg:'De 15e eeuw loopt van 1401 tot en met 1500. Een eeuw begint altijd met een jaar dat op 01 eindigt. Zo begint de 20e eeuw in 1901, niet in 1900.',
     maak:r=>{ const e=r.int(n<=2?11:2,21); const a=(e-1)*100;
       return {vraag:`Welke jaren horen bij de <b>${e}e eeuw</b>?`,openVraag:`Met welk jaar <b>begint</b> de ${e}e eeuw? Typ het jaartal.`,open:String(a+1),goed:`De jaren ${a+1} tot en met ${a+100}`,fout:[`De jaren ${a+101} tot en met ${a+200}`,`De jaren ${a-99} tot en met ${a}`,`De jaren ${e*10} tot en met ${e*10+9}`,`De jaren ${e}01 tot en met ${e+1}00`],
+        foutOpen:[[String(a),`Bijna. Er was geen jaar 0. Daarom begint de ${e}e eeuw in ${a+1}.`,'eeuw-begin']],
         fbs:{[`De jaren ${a-99} tot en met ${a}`]:`Dat is de ${e-1}e eeuw. De ${e}e eeuw begint pas bij ${a+1}.`,[`De jaren ${e*10} tot en met ${e*10+9}`]:`Dat zijn maar tien jaar: een decennium. Een eeuw duurt honderd jaar.`,[`De jaren ${e}01 tot en met ${e+1}00`]:`Dat is de ${e+1}e eeuw. De eeuw is altijd één hoger dan de honderdtallen, dus de ${e}e eeuw zijn de jaren ${a+1} tot en met ${a+100}.`,[`De jaren ${a+101} tot en met ${a+200}`]:`Dat is de ${e+1}e eeuw: één eeuw te laat. De eeuw is altijd één hoger dan de honderdtallen.`},
         uitleg:`De ${e}e eeuw loopt van ${a+1} tot en met ${a+100}. Veel mensen rekenen ook met ${a} tot en met ${a+99}.`} },
     koppel:(v,r)=>{ const es=r.shuffle(Array.from({length:21-(n<=2?11:2)+1},(x,i)=>i+(n<=2?11:2))).slice(0,4);
@@ -111,7 +112,7 @@ for(let n=1;n<=12;n++){
       maak:r=>{ const t=r.pick(TIJDVAKKEN.filter(x=>x.nr<=tvTot(n))); const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd'], fbs=Object.fromEntries(P.map(p=>[Cap(p),`De ${p} ${p==='middeleeuwen'?'zijn':'is'} ${PER_TV[p]}.`]));
         return r.ja() ? {vraag:`Bij welke grote periode hoort tijdvak ${t.nr}, de tijd van ${tvKlein(t)}?`,goed:Cap(t.periode),fout:P.filter(p=>p!==t.periode).map(Cap),fbs,uitleg:`Tijdvak ${t.nr} hoort bij de ${t.periode}.`}
           : (()=>{ const vs=vensterTot(n).filter(c=>c.tv<=tvTot(n)), ps=[...new Set(vs.map(c=>TV(c.tv).periode))], kies=r.pick(ps); // eerst een periode, dan een venster: elke periode even vaak het goede antwoord
-            const c=r.pick(vs.filter(x=>TV(x.tv).periode===kies)); const p=TV(c.tv).periode; return {vraag:`In welke grote periode ${c.mv?'horen':'hoort'} <b>${c.zin||mid(c.naam)}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p).map(Cap),fbs,uitleg:`${c.naam} ${c.mv?'horen':'hoort'} bij tijdvak ${c.tv}. Dat valt in de ${p}.`} })() },
+            const c=r.pick(vs.filter(x=>TV(x.tv).periode===kies)); const p=TV(c.tv).periode, ook=c.nr===2?[]:overlapTv(c).map(k=>TV(k).periode); return {vraag:`In welke grote periode ${c.mv?'horen':'hoort'} <b>${c.zin||mid(c.naam)}</b>?`,goed:Cap(p),fout:P.filter(x=>x!==p&&!ook.includes(x)).map(Cap),fbs,uitleg:`${c.naam} ${c.mv?'horen':'hoort'} bij tijdvak ${c.tv}. Dat valt in de ${p}.`} })() },
       volgMaak:r=>{ const P=['prehistorie','oudheid','middeleeuwen','vroegmoderne tijd','moderne tijd']; const k=r.int(3,4), weg=r.shuffle(P).slice(0,5-k); const s=P.filter(p=>!weg.includes(p));
         return {vraag:'Zet deze grote perioden op de tijdlijn: de oudste bovenaan.',delen:s.map(Cap),uitleg:'Prehistorie → oudheid → middeleeuwen → vroegmoderne tijd → moderne tijd.'} } });
   }

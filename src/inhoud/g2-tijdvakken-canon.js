@@ -6,6 +6,24 @@
 // Verlichting en wetenschappelijke revolutie (Eise Eisinga), Franse/Bataafse revolutie en parlementair stelsel (patriotten)
 const KA_NIET_SAMEN = {27:[26],26:[27],30:[35],35:[30]};
 const kaMag = (a,x) => !(a&&(KA_NIET_SAMEN[a.nr]||[]).includes(x.nr));
+// kwaliteitscontrole 1-1: kenmerkzinnen en kenmerkende aspecten die ook in een ander tijdvak waar zijn. Nooit als foute keuze bij dat tijdvak,
+// en niet in vragen met één goed tijdvak of een volgorde.
+const KENMERK_OOK = {
+  'Mensen maakten werktuigen van steen, bot en hout':[2],
+  'Monniken verspreidden het christendom en schreven boeken over met de hand':[4],
+  'Boeren werkten op het land van een heer (het hofstelsel)':[4],
+  'Steden groeiden door handel en ambacht':[5,6,8],
+  'Ambachtslieden zaten samen in een gilde':[5,6,7],
+  'Ontdekkingsreizigers zeilden naar Amerika en Azië':[6,7],
+  'Rijke burgers (regenten) bestuurden de steden':[7],
+  'Koningen in Europa wilden alle macht hebben':[7],
+  'Rijke mensen droegen pruiken':[6],
+  'In Frankrijk kwamen burgers in opstand tegen de koning':[8],
+  'Arbeiders en vrouwen kwamen op voor hun rechten':[9,10] };
+const kmEen = t => t.kenmerken.filter(z=>!KENMERK_OOK[z]);                                  // zinnen die alleen bij dit tijdvak horen
+const kmNiet = (x,k) => x.kenmerken.filter(z=>!(KENMERK_OOK[z]||[]).includes(k));           // zinnen van tijdvak x die bij tijdvak k zeker fout zijn
+const KA_OOK_TV = {29:[8]};                                                                  // slavernij en abolitionisme: de afschaffing was in 1863
+const kaOok = (x,k) => !(KA_OOK_TV[x.nr]||[]).includes(k);
 const buren = (nr,max=10) => TIJDVAKKEN.filter(x=>x.nr!==nr&&x.nr<=Math.max(max,4)).sort((a,b)=>Math.abs(a.nr-nr)-Math.abs(b.nr-nr));
 // Een venster dat over de grens van een tijdvak loopt (de Opstand 1568-1648, slavernij 1637-1863, hunebedden ca. 3000 v.Chr.):
 // tijdvakken die de jaren van het venster raken, zijn geen foute keuze, en bij typen ook goed.
@@ -44,8 +62,9 @@ const TYP_TV = ' <span class="zacht klein">Typ de naam of het nummer van het tij
 // wat klopt er niet: de foute zin op een willekeurige plek, zodat de plek niets verraadt
 const schud3 = (r,z,fout) => { const v=r.shuffle(z.map((_,i)=>i)); return {stappen:v.map(i=>z[i]),fout:v.indexOf(fout)} };
 // Het Caribisch gebied (47) is een lange periode zonder één moment: niet in volgordevragen
+// kwaliteitscontrole 1-1: begin en jaartal in dezelfde volgorde (De Ruyter en slavernij niet samen)
 function tijdlijnReeks(r,eigen,pool,aantal){ if(eigen.nr===47) return null; const s=[eigen];
-  for(const x of r.shuffle(pool)){ if(s.length>aantal) break; if(x.nr!==47&&s.every(y=>y.nr!==x.nr&&Math.abs(y.j-x.j)>=25)) s.push(x) }
+  for(const x of r.shuffle(pool)){ if(s.length>aantal) break; if(x.nr!==47&&s.every(y=>y.nr!==x.nr&&Math.abs(y.j-x.j)>=25&&(y.j-x.j)*(jaarSpan(y)[0]-jaarSpan(x)[0])>=0)) s.push(x) }
   return s.length>aantal ? s.sort((a,b)=>a.j-b.j) : null }
 // "Wie of wat ben ik?": aanwijzingen één voor één (minder hints = meer sterren)
 const hintBlok = h => `<div class="hintblok"><ol class="hintlijst">${h.map((x,i)=>`<li${i?' hidden':''}>${x}</li>`).join('')}</ol>${h.length>1?`<button type="button" class="knop zacht klein nietlezen" onclick="volgendeHint(this)">Nog een hint (1 van ${h.length})</button>`:''}</div>`;
@@ -60,12 +79,12 @@ function tijdvakLD(n,k){
       let soort=r.pick(vormen); const vs=CANON.filter(c=>c.tv===k); if(soort==='venster'&&!vs.length) soort='kenmerk';
       const ka=KA.filter(x=>x.tv===k); if(soort.startsWith('ka')&&!ka.length) soort='kenmerk';
       const ander=buren(k,tvTot(n));
-      if(soort==='kenmerk'){ const m=r.pick(t.kenmerken); return {vraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>`,openVraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>${TYP_TV}`,open:tvToon(k),alt:tvAlt(k),goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`Dit hoort bij tijdvak ${k} (${t.jaren}). Dat is de tijd van ${tvKlein(t)}.`} }
+      if(soort==='kenmerk'){ const m=r.pick(kmEen(t).length?kmEen(t):t.kenmerken); return {vraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>`,openVraag:`Bij welk tijdvak hoort dit?<br><i>${m}.</i>${TYP_TV}`,open:tvToon(k),alt:tvAlt(k),goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`Dit hoort bij tijdvak ${k} (${t.jaren}). Dat is de tijd van ${tvKlein(t)}.`} }
       if(soort==='jaren') return {vraag:`Welke jaren horen bij tijdvak ${k}, de tijd van ${tvKlein(t)}?`,goed:t.jaren,...FB(ander,x=>x.jaren,x=>`${x.jaren} zijn de jaren van tijdvak ${x.nr}.`),uitleg:`De tijd van ${tvKlein(t)} loopt ${/^tot /.test(t.jaren)?t.jaren:'van '+t.jaren.replace(' – ',' tot ')}`.replace(/\.?$/,'.')};
       const jl=/^tot /.test(t.jaren)?t.jaren:'van '+t.jaren.replace(' – ',' tot ');
       if(soort==='naam') return {vraag:`Welk tijdvak loopt <b>${jl}</b>?`,openVraag:`Welk tijdvak loopt <b>${jl}</b>?${TYP_TV}`,open:tvToon(k),alt:tvAlt(k),goed:`De tijd van ${tvKlein(t)}`,...FB(ander,x=>`De tijd van ${tvKlein(x)}`,fbTv),uitleg:`${t.jaren} is tijdvak ${k}, de tijd van ${tvKlein(t)}.`};
       if(soort==='venster'){ const c=r.pick(vs); return {vraag:`In welk tijdvak ${hoort(c)} <b>${inZin(c)}</b> (${c.jaar})?`,openVraag:`In welk tijdvak ${hoort(c)} <b>${inZin(c)}</b> (${c.jaar})?${TYP_TV}`,open:tvToon(k),alt:tvAltC(c),goed:tvNaam(k),...FB(zonderOverlap(ander,c),x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam}: ${c.kern}. Dat hoort bij tijdvak ${k} (${tvKlein(t)}).${ookTv(c)}`} }
-      const a=r.pick(ka), anderKa=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3&&kaMag(a,x));
+      const a=r.pick(ka), anderKa=KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3&&kaMag(a,x)&&kaOok(x,k));
       if(soort==='ka') return {vraag:`Bij welk tijdvak hoort dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:tvNaam(k),...FB(ander,x=>tvNaam(x.nr),fbTv),uitleg:`"${a.ka}" is kenmerkend aspect ${a.nr} van tijdvak ${k}. ${a.uitleg}`};
       if(soort==='kavb') return {vraag:`Bij welk kenmerkend aspect past dit voorbeeld?<br><i>${a.vb}</i>`,goed:a.ka,...FB(anderKa,x=>x.ka,fbKa),uitleg:`${a.vb} Het hoort bij tijdvak ${k}. Het is een voorbeeld van dit kenmerkend aspect: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)}.`};
       return {vraag:`Wat betekent dit kenmerkend aspect?<br><i>${a.ka}.</i>`,goed:a.uitleg,...FB(anderKa,x=>x.uitleg,x=>`Dat is de uitleg van een ander kenmerkend aspect, uit tijdvak ${x.tv}. Dat aspect heet: ${x.ka.charAt(0).toLowerCase()+x.ka.slice(1)}.`),uitleg:`${a.ka}. ${a.uitleg} Voorbeeld: ${a.vb}`};
@@ -73,19 +92,19 @@ function tijdvakLD(n,k){
     volgMaak:r=>{ const pool=TIJDVAKKEN.filter(x=>x.nr!==k&&x.nr<=Math.max(4,tvTot(n)));
       if(r.ja()){ const s=r.shuffle(pool).slice(0,n<=2?2:3).concat([t]).sort((a,b)=>a.nr-b.nr);
         return {vraag:'Zet deze tijdvakken op de tijdlijn: het oudste bovenaan.',delen:s.map(x=>`${x.ic||''} ${x.naam}`),uitleg:s.map(x=>`${x.nr}. ${x.naam} (${x.jaren})`).join(' · ')} }
-      const s=r.shuffle(pool).slice(0,2).concat([t]).sort((a,b)=>a.nr-b.nr), m=s.map(x=>r.pick(x.kenmerken));
+      const s=r.shuffle(pool).slice(0,2).concat([t]).sort((a,b)=>a.nr-b.nr), m=s.map(x=>r.pick(kmEen(x).length?kmEen(x):x.kenmerken));
       return {vraag:'Zet deze gebeurtenissen op de tijdlijn: de oudste bovenaan.',delen:m.map(x=>x+'.'),uitleg:s.map((x,i)=>`${m[i]}. Dat is tijdvak ${x.nr}: ${x.naam}`).join(' · ')} },
     sabMaak:r=>{ if(n<3||t.kenmerken.length<3) return null;
-      const ver=TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=3); if(!ver.length) return null; const w=r.pick(ver);
-      const zin=r.pick(w.kenmerken)+'.', z=r.shuffle(t.kenmerken).slice(0,3).map(x=>x+'.'), pos=r.int(0,3); z.splice(pos,0,zin);
+      const ver=TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=3&&kmNiet(x,k).length); if(!ver.length) return null; const w=r.pick(ver);
+      const zin=r.pick(kmNiet(w,k))+'.', z=r.shuffle(t.kenmerken).slice(0,3).map(x=>x+'.'), pos=r.int(0,3); z.splice(pos,0,zin);
       return {intro:`Vier zinnen over tijdvak ${k} (${t.jaren}).`,stappen:z,fout:pos,
         vraag:'Bij welk tijdvak hoort die zin wel? Typ de naam of het nummer.',juist:tvToon(w.nr),alt:tvAlt(w.nr),uitleg:`"${zin}" hoort bij tijdvak ${w.nr} (${w.jaren}). Dat is de tijd van ${tvKlein(w)}.`} },
     tweeMaak:r=>{ const alle=CANON.filter(c=>c.tv===k), eerder=alle.filter(c=>c.niv<=n), vs=eerder.length?eerder:alle; if(n<5||!vs.length) return null; const c=r.pick(vs);
       const d1={vraag:'In welk tijdvak hoort dit canonvenster?',goed:tvNaam(k),...FB(zonderOverlap(buren(k,tvTot(n)),c),x=>tvNaam(x.nr),fbTv)};
       let d2;
-      if(n>=9&&c.ka&&KAN[c.ka]) d2={vraag:'Bij welk kenmerkend aspect past het?',goed:KAN[c.ka].ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3&&kaMag(KAN[c.ka],x)),x=>x.ka,fbKa)};
+      if(n>=9&&c.ka&&KAN[c.ka]) d2={vraag:'Bij welk kenmerkend aspect past het?',goed:KAN[c.ka].ka,...FB(KA.filter(x=>x.tv!==k&&Math.abs(x.tv-k)<=3&&kaMag(KAN[c.ka],x)&&kaOok(x,k)),x=>x.ka,fbKa)};
       else{ const sl=c.naam.toLowerCase().split(/\W+/).filter(w=>w.length>=5), km=t.kenmerken.filter(x=>!sl.some(w=>x.toLowerCase().includes(w)));   // geen zin die het venster zelf herhaalt
-        d2={vraag:'Welke zin past ook bij dit tijdvak?',goed:r.pick(km.length?km:t.kenmerken)+'.',...FB(TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=2),x=>r.pick(x.kenmerken)+'.',x=>`Dat past bij tijdvak ${x.nr}, de tijd van ${tvKlein(x)} (${x.jaren}).`)} }
+        d2={vraag:'Welke zin past ook bij dit tijdvak?',goed:r.pick(km.length?km:t.kenmerken)+'.',...FB(TIJDVAKKEN.filter(x=>Math.abs(x.nr-k)>=2&&kmNiet(x,k).length),x=>r.pick(kmNiet(x,k))+'.',x=>`Dat past bij tijdvak ${x.nr}, de tijd van ${tvKlein(x)} (${x.jaren}).`)} }
       return {intro:`<div class="leestekst bron"><b>${c.naam}</b>: ${c.kern}.</div>`,delen:[d1,d2],uitleg:`${c.naam} ${hoort(c)} bij tijdvak ${k} (${t.jaren}).${d2.goed&&n>=9&&KAN[c.ka]?' Het past bij: '+KAN[c.ka].ka.charAt(0).toLowerCase()+KAN[c.ka].ka.slice(1)+'.':''}`} },
     koppel:(v,r)=>{ const ks=r.shuffle(TIJDVAKKEN.filter(x=>x.nr!==k&&x.nr<=Math.max(4,tvTot(n)))).slice(0,3).concat([t]); return {vraag:'Koppel elk tijdvak aan de goede jaren.',paren:r.shuffle(ks).map(x=>[`${x.nr}. ${x.naam}`,x.jaren])} }
   });
@@ -113,7 +132,7 @@ function vensterLD(c){
     maak:r=>{
       const soorten=['hints','kern','wat','tijdvak','jaar'].concat(extra.length?['extra','extra','extra']:[]);
       const s=r.pick(soorten), a=anderen();
-      if(s==='hints'){ const zelfde=a.filter(x=>x.soort===c.soort); return {vraag:`<b>Wie of wat ben ik?</b>${hintBlok(c.hints)}`,openVraag:`<b>Wie of wat ben ik?</b> Typ de naam.${hintBlok(c.hints)}`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(zelfde.length>=3?zelfde:a,x=>x.naam,fbVenster),uitleg:`Het gaat over ${inZin(c)} (${c.jaar}). ${kernZin(c)}`} }
+      if(s==='hints'){ const zelfde=a.filter(x=>x.soort===c.soort); const wie=c.wij?'Wie of wat zijn wij?':'Wie of wat ben ik?'; return {vraag:`<b>${wie}</b>${hintBlok(c.hints)}`,openVraag:`<b>${wie}</b> Typ de naam.${hintBlok(c.hints)}`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(zelfde.length>=3?zelfde:a,x=>x.naam,fbVenster),uitleg:`Het gaat over ${inZin(c)} (${c.jaar}). ${kernZin(c)}`} }
       if(s==='kern') return {vraag:`Welk canonvenster is dit?<br><i>${Cap(c.kern)}.</i>`,openVraag:`Welk canonvenster is dit? Typ de naam.<br><i>${Cap(c.kern)}.</i>`,open:c.naam,alt:naamAlt(c),goed:c.naam,...FB(a,x=>x.naam,fbVenster),uitleg:`Het gaat over ${inZin(c)} (${c.jaar}). ${kernZin(c)}`};
       if(s==='wat') return {vraag:`Wie of wat ${c.mv?'waren':'was'} <b>${inZin(c)}</b>?`,goed:Cap(c.kern),...FB(a,x=>Cap(x.kern),x=>`Dat is ${mid(x.naam)} (${x.jaar}).`),uitleg:`Het gaat over ${inZin(c)} (${c.jaar}). ${kernZin(c)}`};
       if(s==='tijdvak') return {vraag:`In welk tijdvak ${hoort(c)} <b>${inZin(c)}</b>?`,openVraag:`In welk tijdvak ${hoort(c)} <b>${inZin(c)}</b>?${TYP_TV}`,open:tvToon(c.tv),alt:tvAltC(c),goed:tvNaam(c.tv),...FB(zonderOverlap(buren(c.tv),c),x=>tvNaam(x.nr),fbTv),uitleg:`${c.naam} (${c.jaar}) ${hoort(c)} bij tijdvak ${c.tv}. Dat is de tijd van ${tvKlein(t)}.${ookTv(c)}`};
@@ -167,7 +186,7 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
     tweeMaak:r=>{ const c=r.pick(vs), a=KAN[c.ka]; if(!a) return null;
       return {intro:`<div class="leestekst bron">${Cap(c.kern)}.</div>`,delen:[
         {vraag:'Welk canonvenster is dit?',goed:c.naam,...FB(CANON.filter(x=>x.nr!==c.nr&&Math.abs(x.tv-k)<=2),x=>x.naam,fbVenster)},
-        {vraag:'Bij welk kenmerkend aspect past het?',goed:a.ka,...FB(KA.filter(x=>x.tv!==k&&!overlapTv(c).includes(x.tv)&&Math.abs(x.tv-k)<=3&&kaMag(a,x)),x=>x.ka,fbKa)}],
+        {vraag:'Bij welk kenmerkend aspect past het?',goed:a.ka,...FB(KA.filter(x=>x.tv!==k&&!overlapTv(c).includes(x.tv)&&Math.abs(x.tv-k)<=3&&kaMag(a,x)&&kaOok(x,k)),x=>x.ka,fbKa)}],
         uitleg:`${c.naam} (${c.jaar}) ${hoort(c)} bij tijdvak ${k}. Het past bij dit kenmerkend aspect: ${a.ka.charAt(0).toLowerCase()+a.ka.slice(1)}.`} },
     anders:()=>vs.map(c=>`<b>${mid(c.naam)}</b>: ${c.kern}.`).join(' ')
   });
@@ -177,7 +196,7 @@ for(let n=9;n<=12;n++) FOCUS[n].forEach(k=>{
 // 'begrip|betekenis' (po = basisschool, vo = onderbouw)
 // andere woorden die ook goed zijn bij een getypt begrip
 // keuring 27-12: zelfde begrip als ander woord of andere woordsoort telt ook goed (zelfde lijst als de canonvragen)
-const BEGRIP_ALT = {edelman:['edele','edelen','edelvrouw','heer','leenheer','adel','edellieden','edelman'],
+const BEGRIP_ALT = {stadstaat:['polis','een polis','griekse stadstaat','de polis'],edelman:['edele','edelen','edelvrouw','heer','leenheer','adel','edellieden','edelman'],
  neutraal:['neutraliteit','de neutraliteit','neutraal blijven'], onafhankelijk:['onafhankelijkheid','de onafhankelijkheid'],
  collaboratie:['collaboreren'], bezetting:['bezet','bezetten'], bevrijding:['bevrijden','bevrijd'],
  bekeren:['bekering','de bekering'], centralisatie:['centraliseren'], emancipatie:['emanciperen'], dekolonisatie:['dekoloniseren'],
@@ -185,7 +204,7 @@ const BEGRIP_ALT = {edelman:['edele','edelen','edelvrouw','heer','leenheer','ade
  VOC:['verenigde oost-indische compagnie','de verenigde oost-indische compagnie'], WIC:['west-indische compagnie','de west-indische compagnie','geoctrooieerde west-indische compagnie'],
  Opstand:['tachtigjarige oorlog','de tachtigjarige oorlog','80-jarige oorlog','de 80-jarige oorlog'],
  'scheiding der machten':['trias politica','de trias politica','machtenscheiding','scheiding van de machten','scheiding van machten'],
- kiesrecht:['stemrecht','het stemrecht'], watersnoodramp:['watersnood','de watersnood'], 'Europese Unie':['eu','de eu'],
+ kiesrecht:['stemrecht','het stemrecht'], watersnoodramp:['watersnood','de watersnood','watersnoodramp van 1953','de watersnoodramp van 1953','watersnood van 1953','stormvloed','de stormvloed'], 'Europese Unie':['eu','de eu'],
  Jodenster:['davidster','de davidster','jodensterren'], Holocaust:['shoah','de shoah'], Vikingen:['noormannen','de noormannen','viking','de viking'],
  vazal:['leenman','de leenman'], leenstelsel:['feodalisme','het feodalisme','feodaal stelsel','het feodaal stelsel','feodale stelsel','het feodale stelsel'],
  nationaalsocialisme:['nazisme','het nazisme'], veeteelt:['veehouderij','de veehouderij'], Hanze:['hanzeverbond','het hanzeverbond'],
