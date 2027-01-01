@@ -198,7 +198,7 @@ function foutenbank(it,res){
   if(it.bron==='herhaal'&&f&&!f.opgelost){
     const g=Object.assign({},f,{u:nu});
     if(res.goed&&(g.rij||0)>0&&g.dueT>nu){ S.fb[k]=g; return }   // nog niet aan de beurt (morgen): telt niet als extra keer goed (kwaliteitscontrole 1-1-2027)
-    if(res.goed){ g.rij=(g.rij||0)+1; if(g.rij>=g.nodig){ g.opgelost=true; g.opgelostOp=nu; if(g.zf) g.na=nu+ZF_NA_DAGEN*864e5 } else { g.dueN=1e12; g.dueT=nu+[1,1,3][g.rij]*864e5 } }
+    if(res.goed){ g.rij=(g.rij||0)+1; if(g.rij>=g.nodig){ g.opgelost=true; g.opgelostOp=nu; if(g.zf) g.na=nu+ZF_NA_DAGEN*864e5; else if(S.ld){ const x=ldS(k), t=nu+3*864e5; if(!x.hd){ x.h=0; x.hd=t } else if(x.hd>t) x.hd=t } } else { g.dueN=1e12; g.dueT=nu+[1,1,3][g.rij]*864e5 } }
     else { g.rij=0; g.dueN=S.aantal+6; g.dueT=0; if(res.zeker===true){ g.zf=true; g.nodig=3 } g.gegeven=gegevenVeilig(it,res); g.kz=gegevenKeuze(it,res); g.juist=res.juist; g.keer=(g.keer||1)+1 }
     g.geparkeerd=false; S.fb[k]=g; return;
   }

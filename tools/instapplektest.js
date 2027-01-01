@@ -2,7 +2,7 @@
 // Start eerst python3 -m http.server 8765, dan: node tools/instapplektest.js
 const {chromium}=require('playwright');
 (async()=>{ const b=await chromium.launch(); const c=await b.newContext({viewport:{width:390,height:844}});
- await c.route(/script\.google\.com|unsplash|supabase|texttospeech/,r=>r.abort());
+ await c.route(/__testserver|unsplash|supabase|texttospeech/,r=>r.abort());
  const p=await c.newPage(); const e=[]; p.on('pageerror',x=>e.push(x.message));
  await p.goto('http://127.0.0.1:'+(process.env.POORT||8765)+'/index.html'); await p.waitForTimeout(800);
  const r=await p.evaluate(()=>{ if(!S) S=nieuweStaat(); S.naam=S.naam||'Kim'; S.niv=S.niv||3; S.plaatsing={niv:3,tijd:Date.now(),vragen:12,goed:8}; go('niveaus');
