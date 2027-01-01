@@ -72,28 +72,33 @@ const topoOmgevingUrl = r => { const p=TOPO_PROVINCIE[r.id.split('/')[0]]; retur
 const jaarTekst = j => j<0?`${-j} voor Christus`:String(j);
 const uitDe = naam => /^De /.test(naam) ? esc(naam) : `de ${esc(naam)}`;
 const regioVan = id => REGIOS.find(r=>r.uitgewerkt.length&&r.id.split('/')[1]===String(id).split('.')[1]);
+// een vraag naar het precieze jaartal alleen als dat jaartal in de les staat (kwaliteitscontrole 1-1)
+const jaarVraagOk = c => c.j>0&&[c.les&&c.les.jong,c.les&&c.les.oud].some(t=>String(t||'').includes(String(c.j)));
 function regioVensterLD(r,c){
   const extra=c.vragen.map(lijstMC), t=TV(c.tv);
   const anderen=()=>r.uitgewerkt.filter(x=>x.nr!==c.nr);
   const ld=MC({id:regioLdId(r,c.nr),niv:5,dom:'G',sub:r.id,tv:c.tv,regio:r.id,venster:c.nr,naam:`${r.naam}: ${c.titel}`,open:true,kanten:regioKanten(c,r.id),
     uitleg:c.les.oud,
     maak:rr=>{
-      const soorten=['hints','kern',...(c.j>0?['jaar']:[]),'tijdvak','open','extra','extra','extra','extra'];
+      // kwaliteitscontrole 1-1: geen open vraag meer (waarom-, menings- en inleefvragen niet nakijken; die blijven gespreksvraag)
+      const soorten=['hints','kern',...(jaarVraagOk(c)?['jaar']:[]),'tijdvak','extra','extra','extra','extra'];
       const s=rr.pick(soorten), a=anderen();
       if(s==='hints') return {vraag:`<b>Over welk venster uit ${uitDe(r.naam)} gaat dit?</b>${hintBlok(c.hints)}`,goed:c.titel,fout:a.map(x=>x.titel),uitleg:`Het gaat over het venster ${c.titel} (${c.periode}): ${c.kern}.`};
       if(s==='kern') return {vraag:`Welk venster uit ${uitDe(r.naam)} gaat hierover?<br><i>${Cap(c.kern)}.</i>`,goed:c.titel,fout:a.map(x=>x.titel),uitleg:`${c.titel}: ${c.kern}.`};
       if(s==='jaar') return {vraag:`In welk jaar gebeurde dit?<br><i>${c.g}.</i>`,openVraag:`In welk jaar gebeurde dit? Typ het jaartal.<br><i>${c.g}.</i>`,open:String(c.j),alt:[],goed:String(c.j),fout:a.filter(x=>x.j>0).map(x=>String(x.j)).filter(x=>x!==String(c.j)),uitleg:`${c.g} in ${c.j}.`};
       if(s==='tijdvak') return {vraag:`In welk tijdvak hoort dit?<br><i>${c.g} (${jaarTekst(c.j)}).</i>`,openVraag:`In welk tijdvak hoort dit?<br><i>${c.g} (${jaarTekst(c.j)}).</i>${TYP_TV}`,open:tvToon(c.tv),alt:tvAlt(c.tv),goed:tvNaam(c.tv),fout:buren(c.tv).map(x=>tvNaam(x.nr)),uitleg:`${Cap(jaarTekst(c.j))} valt in tijdvak ${c.tv}, de tijd van ${tvKlein(t)} (${t.jaren}).`};
-      if(s==='open'){ const [vraag,goed,...alt]=c.open; return {vraag,openVraag:vraag,open:goed,alt,goed,fout:a.map(x=>x.open[1]).filter(x=>x.toLowerCase()!==goed.toLowerCase()),uitleg:`Het goede antwoord is: ${goed}. ${c.titel}: ${c.kern}.`} }
+      if(s==='open'){ const [vraag,goed,...alt]=c.open; return {vraag,openVraag:vraag,open:goed,alt,goed,fout:a.map(x=>x.open[1]).filter(x=>x.toLowerCase()!==goed.toLowerCase()),uitleg:`${c.titel}: ${c.kern}.`} }
       const q=rr.pick(extra); return Object.assign({},q,{fout:q.fout.slice(),uitleg:q.uitleg||`${c.titel}: ${c.kern}.`});
     },
     volgMaak:rr=>{ const s=rr.shuffle(anderen().filter(x=>Math.abs(x.j-c.j)>=25)).slice(0,2).concat([c]).sort((a,b)=>a.j-b.j); if(s.length<3) return null;
       return {vraag:'Zet deze gebeurtenissen op de tijdlijn: de oudste bovenaan.',delen:s.map(x=>x.g+'.'),uitleg:s.map(x=>`${jaarTekst(x.j)}: ${x.g}`).join(' · ')} },
-    sabMaak:rr=>{ if(c.j<=0) return null; const o=rr.pick(anderen().filter(x=>x.j>0&&Math.abs(x.j-c.j)>=50)); if(!o) return null;
+    sabMaak:!jaarVraagOk(c)?undefined:rr=>{ const o=rr.pick(anderen().filter(x=>x.j>0&&Math.abs(x.j-c.j)>=50)); if(!o) return null;
       const goedZ=[`${c.titel}: ${c.kern}.`,`Je kunt het zien bij: ${c.plek.naam}.`], pos=rr.int(0,2), z=goedZ.slice(); z.splice(pos,0,`${c.g} in ${o.j}.`);
       return {intro:`Drie zinnen over het venster <b>${esc(c.titel)}</b>.`,stappen:z,fout:pos,vraag:'Welk jaartal moet het zijn? Typ het jaartal.',juist:String(c.j),alt:[],uitleg:`${c.g} in ${c.j}, niet in ${o.j}.`} },
     koppel:(v,rr)=>{ const ks=rr.shuffle(anderen()).slice(0,3).concat([c]); return {vraag:'Koppel elk venster aan de plek waar je het in het echt kunt zien.',paren:rr.shuffle(ks).map(x=>[x.titel,x.plek.naam])} }
   });
+  // uitleg bij 'Dit ga je leren' en na een fout: de tekst voor de leeftijd van het kind (groep 5-6 de makkelijke)
+  try{ Object.defineProperty(ld,'uitleg',{get:()=>typeof lesVoor==='function'&&typeof leeftijdNu==='function'?lesVoor(c,leeftijdNu()):c.les.oud,configurable:true,enumerable:true}) }catch(e){}
   const i=LDS.indexOf(ld); if(i>=0) LDS.splice(i,1);   // niet in LDS: telt niet mee voor domeinen en toetsen
   REGIO_LDS.push(ld); return ld;
 }

@@ -180,7 +180,7 @@ function vormGelijk(x,goed,ld){ if(!VORMEN_SOEPEL||isBegrip(goed,ld)) return fal
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // Kwaliteitsronde 27-12 (16, A4): een korte inleiding vooraan telt niet mee ("het is bezetting", "dat is filtreren",
 // "ik denk de Unie van Utrecht"). Alleen van de invoer, en niet als een goed antwoord zelf zo begint.
-const INLEIDING=/^(?:(?:het|mijn) (?:goede |juiste )?antwoord is:?|ik denk(?: dat)?(?: het)?|het is|dat is|dit is|het zijn|dat zijn|dit zijn|dat heet|het heet|dat heten|dat noem je)\s+(?=\S)/i;
+const INLEIDING=/^(?:(?:het|mijn) (?:goede |juiste )?antwoord is:?|antwoord:|ik denk(?: dat)?(?: het)?|het is|dat is|dit is|het zijn|dat zijn|dit zijn|dat heet|het heet|dat heten|dat noem je|in het jaar|het jaar|in)\s+(?=\S)/i;
 // Kwaliteitscontrole 1-1-2027 (speel-nt.tsv:2, extra vraag b): een voorzetsel dat de vraag al noemt, telt niet mee
 // ("met je longen" bij "Waarmee adem je?", "in tijdvak 9" bij "In welk tijdvak ...?"). Niet als een goed antwoord zelf zo begint.
 function zonderVoorzetsel(x,goed,vraag){ const q=zonderHtml(vraag).replace(/\s+/g,' ').toLowerCase(), t=String(x==null?'':x).replace(/\s+/g,' ').trim();
@@ -189,6 +189,11 @@ function zonderVoorzetsel(x,goed,vraag){ const q=zonderHtml(vraag).replace(/\s+/
   if(!new RegExp('(?:^|[^a-z])(?:'+(vz==='met'?'waarmee|':'waar'+vz+'|')+vz+' (?:welke?|wat|wie)'+(vz==='in'||vz==='op'||vz==='bij'||vz==='aan'?'|waar(?= )':'')+')','i').test(zin)) return null;
   if([].concat(goed).some(g=>new RegExp('^'+vz+'\\s','i').test(zonderHtml(g).trim()))) return null;
   return t.slice(m[0].length) }
+// kwaliteitscontrole 1-1: INLEIDING haalt ook 'Het antwoord is 1601', 'in 1401' en 'in tijdvak 9: ...' weg
+// kwaliteitscontrole 1-1: 'tijdvak 8: burgers en stoommachunes' (goed nummer, naam met één tikfout) telt goed, net als zonder nummer
+function tvNaamGetypt(x,alle){ const n=alle.map(a=>String(a).match(/^tijdvak (\d+): (.+)$/i)).find(Boolean); if(!n) return false;
+  const t=normTekst(zonderInleiding(x,alle)||x,{}), m=t.match(/^(?:tijdvak\s*)?(\d+)\s*[:.,-]?\s*(\D.*)$/); if(!m||m[1]!==n[1]) return false;
+  const naam=m[2].trim(); return naam.length>=4&&!/\d/.test(naam)&&(tekstGelijk(naam,[n[2]],{})||tikfoutGoed(naam,n[2],[n[2]])) }
 function zonderInleiding(x,goed){ const t=String(x==null?'':x).replace(/\s+/g,' ').trim();
   if(!INLEIDING.test(t)||[].concat(goed).some(g=>INLEIDING.test(zonderHtml(g).replace(/\s+/g,' ').trim()))) return null;
   let rest=t.replace(INLEIDING,''); if(/^ik denk dat/i.test(t)) rest=rest.replace(/\s+(?:is|zijn|was|waren)[.!]?$/i,'');   // "ik denk dat het X is" (kwaliteitscontrole 1-1-2027)
@@ -630,6 +635,11 @@ function nakijk(){
       if(!goed&&!fb&&normTekst(gegeven,Object.assign({},ld,{hoofd:false}))===normTekst(it.antw,Object.assign({},ld,{hoofd:false}))) fb='Bijna: let op de hoofdletter.';
       // namen en begrippen (geschiedenis): één tikfout mag, zolang het geen getal is; we laten wel de goede spelling zien
       if(!goed&&!fb&&(ld.tikfout||leesSteun()||(VORMEN_SOEPEL&&!isBegrip(alle,ld)&&soepelTekst(normTekst(gegeven)).replace(/^(?:de|het|een) /,'').length>=5))&&!/\d/.test(gegeven)&&normTekst(gegeven).length>=4&&alle.some(a=>tikfoutGoed(gegeven,a,alle))){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
+      if(!goed&&!fb&&tvNaamGetypt(gegeven,alle)){ goed=true; fb=`Goed! Let op de spelling: <b>${esc(it.antw)}</b>.`; Q.spelling=true }
+      // deel van een samengesteld begrip ('kapitalisme' bij 'handelskapitalisme'): bijna, er hoort nog iets voor (kwaliteitscontrole 1-1)
+      if(!goed&&!fb){ const g=normTekst(gegeven,{}).replace(/^(?:de|het|een) /,''), a=normTekst(String(it.antw||''),{}).replace(/^(?:de|het|een) /,''); if(g.length>=6&&!/\s/.test(a)&&a.length>g.length+2&&a.endsWith(g)) fb='Bijna: er hoort nog een stukje voor. Hoe heet het precies?' }
+      // bij een getal is het een rekenfout, geen spelfout (kwaliteitscontrole 1-1)
+      if(!goed&&!fb&&/^\s*-?\d+([.,]\d+)?\s*$/.test(String(it.antw))&&/^\s*-?\d+([.,]\d+)?\s*$/.test(gegeven)&&/hoeveel|reken|verschil|eeuw/i.test(String(it.openVraag||it.vraag||''))) fb='Reken nog eens na.';
       if(!goed&&!fb&&bijnaGoed(gegeven,it.antw)) fb='Je zit er dichtbij. Kijk letter voor letter.';
       break; }
     case 'mc': case 'faded1': case 'plaats': {
@@ -646,9 +656,12 @@ function nakijk(){
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout; Q.sabStapGoed=stapGoed;
       const goedTxt=sabEigen(sb)?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
       const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb)||sabRuim(getypt,sb);
-      goed=stapGoed&&valGoed; juist=sb.juist;
+      // tikfout in het antwoord bij een eigen vraag (bijv. de naam van een tijdvak): goed, met een spellingtip (kwaliteitscontrole 1-1)
+      const sabAlle=[sb.juist].concat(sb.alt||[]), sabTik=!valGoed&&stapGoed&&sabEigen(sb)&&typeof tikfoutGoed==='function'&&(sabAlle.some(a=>tikfoutGoed(getypt,a,sabAlle))||tvNaamGetypt(getypt,sabAlle));
+      goed=stapGoed&&valGoed||stapGoed&&sabTik; juist=sb.juist; if(sabTik) Q.spelling=true;
       $$('.sabstap').forEach((b,i)=>{ if(i===sb.fout) b.classList.add('goed'); else if(i===Q.sabStap) b.classList.add('fout') });
       if(!stapGoed) fb=`De fout zit in zin ${sb.fout+1}. ${sb.uitleg} ${goedTxt}: <b>${esc(sb.juist)}</b>.`;
+      else if(sabTik) fb=`Goed! Let op de spelling: <b>${esc(sb.juist)}</b>. ${sb.uitleg}`;
       else if(!valGoed) fb=`Goed gezien: zin ${sb.fout+1} is fout. ${sb.uitleg} Maar je ${sabEigen(sb)?'antwoord':'verbetering'} klopt nog niet. ${goedTxt}: <b>${esc(sb.juist)}</b>.`;   /* keuring 16, 25-12: altijd het goede antwoord laten zien */
       else fb=sb.uitleg+(sb.vrij?` Een mogelijke verbetering: <b>${esc(sb.juist)}</b>.`:'');
       if(!goed) mis=sb.tag||'';
