@@ -8,7 +8,7 @@ function onderhoudBij(it,res,x){
   if(it.trede!==3||it.bron==='spiegel'||it.bron==='instap') return;
   const nu=Date.now();
   if(it.bron==='onderhoud'){ x.h=res.goed?Math.min((x.h||0)+1,HERHAAL_DAGEN.length-1):0; x.hd=nu+HERHAAL_DAGEN[x.h]*DAG; x.hk=(x.hk||0)+1; if(res.goed&&res.zeker===true&&!res.metHint) x.hg=(x.hg||0)+1; return }
-  if(x.b>=DREMPEL&&!x.hd){ x.h=0; x.hd=nu+HERHAAL_DAGEN[0]*DAG }
+  if(!x.hd&&(x.b>=DREMPEL||(x.b>=.4&&res.goed&&!res.metHint))){ x.h=0; x.hd=nu+HERHAAL_DAGEN[0]*DAG }   // ook half geleerde stof krijgt een herhaalmoment (kwaliteitscontrole 31)
 }
 const zfWeekKlaar = k => { const f=S.fb[k]; return !!(f&&f.opgelost&&((f.na&&f.na<=Date.now())||(f.naGoed&&Date.now()-f.naGoed<DAG))) };   // Zeker-fout komt vandaag al terug (of kwam net terug): geen tweede keer als onderhoud
 const onderhoudDue = () => Object.entries(S.ld).filter(([k,x])=>LD[k]&&x.hd&&x.hd<=Date.now()&&!(S.fb[k]&&!S.fb[k].opgelost)&&!zfWeekKlaar(k)).sort((a,b)=>a[1].hd-b[1].hd);
@@ -48,7 +48,7 @@ function planningKaart(){
   const p=herhaalPlanning(); const v=p.filter(x=>dagenTot(x.t)<=0).length, m=p.filter(x=>dagenTot(x.t)===1).length, w=p.filter(x=>dagenTot(x.t)>1&&dagenTot(x.t)<7).length;
   return `<div class="kaart"><h3 class="kaartkop">Herhaalplanning</h3>
     <div class="hteller"><div><b>${v}</b><small>vandaag</small></div><div><b>${m}</b><small>morgen</small></div><div><b>${w}</b><small>deze week</small></div></div>
-    ${p.length?'':'<p class="klein zacht">Nog niets gepland. Beheers je een onderdeel (80%), dan komt het na 2 dagen terug.</p>'}
+    ${p.length?'':'<p class="klein zacht">Nog niets gepland. Heb je een onderdeel zelf goed gedaan, dan komt het na 2 dagen terug.</p>'}
     <div class="voet" style="margin-top:8px">${v?`<button class="knop klein" onclick="startOefen({modus:'herhaal'})">Herhaal nu (${Math.min(10,v)})</button>`:''}<button class="knop zacht klein" onclick="go('planning')">Bekijk planning</button></div></div>`;
 }
 SCHERMEN.planning=()=>{

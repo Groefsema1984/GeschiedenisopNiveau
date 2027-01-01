@@ -5,7 +5,7 @@ const URL='http://127.0.0.1:8765/';
 let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten++ };
 (async()=>{
   const b=await chromium.launch(); const errs=[];
-  const c=await b.newContext({viewport:{width:1280,height:800}}); await c.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/test/exec' }); await c.route(/unsplash|script\.google\.com|supabase/,r=>r.abort());
+  const c=await b.newContext({viewport:{width:1280,height:800}}); await c.addInitScript(()=>{ window.TON_ENDPOINT='/__testserver/test/exec' }); await c.route(/unsplash|script\.google\.com|supabase/,r=>r.abort());
   const p=await c.newPage(); p.on('pageerror',e=>errs.push(e.message));
   await p.goto(URL); await p.waitForTimeout(600);
   const t=await p.locator('#app').innerText();
@@ -25,11 +25,11 @@ let fouten=0; const ok=(c,t)=>{ console.log((c?'✓ ':'✗ ')+t); if(!c) fouten+
   // terugknop browser
   const p2=await c.newPage(); await p2.goto(URL+'#inloggen'); await p2.waitForTimeout(400);
   ok(await p2.evaluate(()=>S&&S.naam&&scherm!=='inloggen'),'met een ingelogde leerling slaat #inloggen over');
-  const c2=await b.newContext(); await c2.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/test/exec' }); await c2.route(/unsplash|script\.google\.com|supabase/,r=>r.abort()); const p3=await c2.newPage(); p3.on('pageerror',e=>errs.push(e.message));
+  const c2=await b.newContext(); await c2.addInitScript(()=>{ window.TON_ENDPOINT='/__testserver/test/exec' }); await c2.route(/unsplash|script\.google\.com|supabase/,r=>r.abort()); const p3=await c2.newPage(); p3.on('pageerror',e=>errs.push(e.message));
   await p3.goto(URL+'#inloggen'); await p3.waitForTimeout(400); ok(await p3.evaluate(()=>scherm==='inloggen'),'direct link #inloggen');
   await p3.goto(URL); await p3.waitForTimeout(300); await p3.click('.topnav .vpinlogknop'); await p3.waitForTimeout(200); await p3.goBack(); await p3.waitForTimeout(300);
   ok(await p3.evaluate(()=>scherm==='welkom'),'terugknop van de browser gaat naar de voorpagina');
-  const m=await b.newContext({viewport:{width:390,height:844}}); await m.addInitScript(()=>{ window.TON_ENDPOINT='https://script.google.com/macros/s/test/exec' }); const pm=await m.newPage(); await m.route(/unsplash|script\.google\.com|supabase/,r=>r.abort());
+  const m=await b.newContext({viewport:{width:390,height:844}}); await m.addInitScript(()=>{ window.TON_ENDPOINT='/__testserver/test/exec' }); const pm=await m.newPage(); await m.route(/unsplash|script\.google\.com|supabase/,r=>r.abort());
   await pm.goto(URL); await pm.waitForTimeout(400);
   ok(await pm.evaluate(()=>document.documentElement.scrollWidth<=390),'telefoon: geen horizontale scroll');
   ok(await pm.locator('.topnav .vpinlogknop').isVisible(),'telefoon: Inloggen rechtsboven zichtbaar');

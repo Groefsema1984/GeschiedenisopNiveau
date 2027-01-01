@@ -5,6 +5,7 @@
 // bestand komt altijd direct uit de cache (snel starten op een oude Chromebook, ook met slecht wifi).
 // Zonder internet wordt altijd de laatst bewaarde versie gebruikt. Verzenden naar de server (POST) gaat er nooit doorheen.
 const APP = 'gon-app-v3', EXTRA = 'gon-extra-v1';
+const BASIS = new URL(self.registration.scope).pathname;   // map van de app, meestal /
 const KERN = ['./', './index.html', './actie.js', './manifest.webmanifest', './huisstijl/op-niveau.css', './huisstijl/fonts/montserrat-latin.woff2', './huisstijl/fonts/lexend-latin.woff2', './huisstijl/logo/icoon.svg', './huisstijl/logo/woordmerk-geschiedenis-licht.svg', './huisstijl/logo/png/icoon-192.png', './huisstijl/logo/png/icoon-512.png', './huisstijl/logo/png/icoon-maskable-192.png', './huisstijl/logo/png/icoon-maskable-512.png', './huisstijl/logo/png/icoon-vierkant-180.png'];
 const WACHT_MS = 2000;
 const APPJS = /\/app\.[0-9a-f]{10}\.js$/;
@@ -24,6 +25,8 @@ self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const url = new URL(r.url);
   if (url.hostname.endsWith('script.google.com') || url.hostname.endsWith('googleusercontent.com')) return;
+  // losse pagina's zoals /uitleg/ gewoon via het netwerk: nooit als index.html bewaren
+  if (r.mode === 'navigate' && url.origin === location.origin && ![BASIS, BASIS + 'index.html'].includes(url.pathname)) return;
   if (r.mode === 'navigate' || (url.origin === location.origin)) {
     const sleutel = r.mode === 'navigate' ? './index.html' : r;
     // app-code met de bouwcode in de naam verandert nooit: uit de cache; een nieuwe versie ruimt de oude op
@@ -44,7 +47,8 @@ self.addEventListener('fetch', e => {
     e.respondWith(new Promise(klaar => {
       let gedaan = false; const geef = x => { if (!gedaan && x) { gedaan = true; klaar(x); } };
       const tijd = setTimeout(() => caches.match(sleutel).then(geef), WACHT_MS);   // traag netwerk: bewaarde versie
-      net.then(res => { clearTimeout(tijd); geef(res); }, () => {
+      net.then(res => { clearTimeout(tijd); if (!res.ok && r.mode === 'navigate') return caches.match(sleutel).then(x => geef(x || res));   // storing bij de host (503): de bewaarde app
+        geef(res); }, () => {
         clearTimeout(tijd);
         caches.match(sleutel).then(x => x || caches.match('./index.html')).then(x => { if (!gedaan) { gedaan = true; klaar(x || Response.error()); } });
       });
