@@ -49,6 +49,8 @@ jobs:
         run: node tools/meldspatietest.js
       - name: Melding altijd anoniem (ook gekoppeld)
         run: node tools/meldanoniemtest.js
+      - name: Tekstpunten kwaliteitscontrole (ouder is u, aanbod achter Voor ouders)
+        run: node tools/tekstpunttest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Goed antwoord niet steeds het langste (lengtecheck)

@@ -230,7 +230,7 @@ function toonSync(){ const el=$('#syncStatus'); if(el) el.innerHTML=syncLabel() 
 // oudste antwoord dat nog niet verstuurd is (voor de waarschuwing na een dag)
 function oudsteNietVerstuurd(){ const l=outbox(); return l.length?Math.min(...l.map(e=>e.tijd||Date.now())):0 }
 function syncLabel(){
-  if(!serverModus()) return '<span class="sync">Testmodus: alleen op dit apparaat</span>';
+  if(!serverModus()) return '<span class="sync">Alleen op dit apparaat</span>';
   const n=outbox().length, oud=oudsteNietVerstuurd(), dag=oud&&Date.now()-oud>864e5;
   if(dag) return `<span class="sync fout" title="Maak verbinding met internet zodat je docent je werk ziet.">⚠ Werk sinds ${datumKort(oud)} nog niet verstuurd</span>`;
   if(syncStatus==='offline'||(typeof navigator!=='undefined'&&navigator.onLine===false)) return `<span class="sync offline" title="Alles wordt op deze iPad bewaard en verstuurd zodra er weer internet is.">Offline · je werk is veilig${n?` (${n} wacht)`:''}</span>`;
