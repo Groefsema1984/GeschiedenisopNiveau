@@ -1,4 +1,4 @@
-// Tweede kwaliteitscontrole 1-1-2027: herhaalgrens 40, "Herhaal nu" telt per dag (net als de knop), nooit een ronde van 0 vragen,
+// Tweede kwaliteitscontrole 1-1-2027: "Herhaal nu" telt per dag (net als de knop), nooit een ronde van 0 vragen,
 // en na drie fouten op rij geen spiegelvraag maar echt iets makkelijkers. Gebruik: POORT=8765 node tools/herstel2test.js
 const { chromium } = require('playwright');
 let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c) fouten++; };
@@ -33,7 +33,7 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
     u.tekst1 = document.querySelector('#qfb').textContent; u.knoppen1 = document.querySelector('#qknoppen').textContent;
     return u;
   });
-  ok(!r.laag && r.half, `herhaalmoment pas vanaf 40 (stand 20: ${r.laag}, stand 45: ${r.half})`);
+  // herhaalgrens: blijft voorlopig .4; de leerexpert rekent 40 eerst door (31, 2-1-2027)
   ok(r.knop === 3 && r.ronde.scherm === 'quiz' && r.ronde.bron === 'onderhoud', 'herhaling later vandaag: knop telt 3 en de ronde begint meteen (' + JSON.stringify(r.ronde) + ')');
   ok(r.leeg.scherm !== 'uitslag' && !r.leeg.nul, 'niets te herhalen: geen uitslag "0 van de 0 goed" (' + JSON.stringify(r.leeg) + ')');
   ok(!/spiegelvraag/i.test(r.knoppen) && /makkelijkers/.test(r.knoppen) && /Klaar voor nu/.test(r.knoppen), 'drie fouten op rij: knoppen "' + r.knoppen.trim() + '"');
