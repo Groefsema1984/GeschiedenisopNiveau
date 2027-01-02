@@ -7,7 +7,12 @@ const VOET=()=>`<footer class="voettekst"><div class="in"><b>Geschiedenis op <sp
 const voetSociaal=()=>((typeof SCHOOL!=='undefined'&&SCHOOL)||(typeof S!=='undefined'&&S&&S.pilot)||(typeof schoolthema==='function'&&schoolthema()))?'':sociaalKnoppen();
 
 let scherm='welkom', param={};
+const TOETS_STOP={toets:'Wil je stoppen met de toets? Je antwoorden tellen dan niet.',instap:'Wil je stoppen met de instaptoets? Je kunt hem later opnieuw starten.'};
+let goGevraagd=false;
 function go(naam,p={}){
+  // tijdens een toets eerst vragen, ook via het menu of de terugknop (tegencontrole 31, tegen-3:75); de toets zelf gaat naar 'uitslag'
+  if(naam!=='quiz'&&naam!=='uitslag'&&!goGevraagd&&scherm==='quiz'&&typeof SES!=='undefined'&&SES&&TOETS_STOP[SES.soort]&&!SES.meting&&!confirm(TOETS_STOP[SES.soort])) return;
+  goGevraagd=false;
   if(naam!=='quiz'){ if(!TOETS_HERVAT.gevraagd){ TOETS_HERVAT.gevraagd=true; if(typeof toetsHervat==='function'&&toetsHervat()) return } toetsWis() }   // toets hervatten na herladen (toets.js)
   if(typeof gezinBlok==='function') naam=gezinBlok(naam);   // ouderabonnement verlopen: alleen het pauzescherm
   if(naam!=='quiz') oefenActief=false;
@@ -183,7 +188,7 @@ fouten(){
   const opgelost=Object.entries(S.fb).filter(([k,f])=>f.opgelost&&LD[k]).length;
   return `<section class="foto paginakop" style="${foto('fouten')};border-radius:0;min-height:210px"><div class="wrap" style="width:100%;padding-bottom:0"><span class="eyebrow" style="color:var(--acc)">Foutenbank</span><h1>Fouten zijn er om van te leren</h1></div></section>
    <div class="wrap smal"><div class="kaart">
-   <p>Elke fout komt hier terug, met een andere opgave van dezelfde soort. Na <b>2 keer achter elkaar goed</b> is hij opgelost. Koos je <b>Zeker</b>, maar was het fout? Dan moet je het 3 keer goed. ${opgelost?`Je hebt al ${opgelost} fouten opgelost.`:''}</p>
+   <p>Elke fout komt hier terug, met een andere opgave van dezelfde soort. Na <b>2 keer achter elkaar goed</b> is hij opgelost. Koos je <b>Zeker</b>, maar was het fout? Dan moet je het 3 keer goed doen. ${opgelost?`Je hebt al ${opgelost} fouten opgelost.`:''}</p>
    ${open.length?`<div class="voet" style="justify-content:flex-start"><button class="knop" onclick="startOefen({modus:'fouten'})">Herhaal nu (${Math.min(10,open.length)})</button></div>`:''}
    ${open.map(([k,f])=>{ const l=LD[k]; return `<div class="rij"><span class="fbicoon ${f.zf?'zf':''}">${f.zf?'!':'?'}</span><div style="flex:1"><b>${esc(l.naam)}</b><br><small class="zacht">Niveau ${l.niv} · ${DOM[l.dom].naam} · jouw antwoord: ${esc(f.kz||gegevenTekst(f.gegeven)||'–')} · goed: ${esc(f.juist||'–')} · ${f.rij||0}/${f.nodig} keer goed · terug ${wanneerTekst(f.dueT||Date.now())}</small></div><button class="knop zacht klein" onclick="startOefen({modus:'ld',ld:'${k}',niv:${l.niv}})">Oefen</button></div>` }).join('')||'<p class="zacht">Er staan geen open fouten in je foutenbank.</p>'}
    </div></div>${VOET()}`;
@@ -316,8 +321,8 @@ function enterGedrukt(){
   melding('Kies <b>! Zeker</b> of <b>? Twijfel</b>.',2500);
 }
 function stopSessie(){
-  if(SES&&SES.soort==='toets'&&!confirm('Wil je stoppen met de toets? Je antwoorden tellen dan niet.')) return;
-  if(SES&&SES.soort==='instap'&&!confirm('Wil je stoppen met de instaptoets? Je kunt hem later opnieuw starten.')) return;
+  if(SES&&TOETS_STOP[SES.soort]&&!confirm(TOETS_STOP[SES.soort])) return;
+  goGevraagd=true;   // al gevraagd: go() vraagt niet nog een keer
   try{ if(Q&&!Q.klaar&&Q.it&&Q.t0&&Date.now()-Q.t0>15000) itemEvent(Q.it,{},true) }catch(e){}   // gestopt midden in een opgave = overgeslagen
   bewaar(); go(S.niv?'home':'instapIntro');
 }
@@ -349,6 +354,7 @@ function indienenRest(it,res){
   // De eerste poging blijft tellen (SES.res, uitslag, leereffect); alleen de kleur van het streepje verandert.
   if(it.bron!=='spiegel'){ if(!it.tussen){ SES.res.push(res.goed); if(!res.goed) (SES.foutI=SES.foutI||{})[it.key]=SES.res.length-1 } SES.recent.push(it.ld) }
   else if(res.goed&&SES.foutI&&Q.vorigeFout!=null&&SES.foutI[Q.vorigeFout]!=null) (SES.herst=SES.herst||[]).push(SES.foutI[Q.vorigeFout]);
+  if(!it.tussen) SES.foutRij=res.goed?0:(SES.foutRij||0)+(it.bron==='spiegel'?0:1);   // fouten op rij: een goede spiegelvraag telt als goed (tegencontrole 31, expert-gedrag:4)
   toonFeedback(it,res);
 }
 // ---------- hintladder ----------
@@ -416,11 +422,11 @@ function toonFeedback(it,res){
     if(it.bron==='spiegel'&&!it.vooruit){   // Vooruit is stof van het volgende niveau: geen noodrem (keuring 16). frustratie-noodrem: niet nog een keer dezelfde stap, eerst weer succes
       const f=S.fb[it.ld]; if(SES.soort==='oefen') SES.noodrem=it.ld; const mk=SES.soort!=='oefen'||!!succesItem(SES.ctx,it.ld);   // alleen "iets makkelijkers" beloven als het er is (2e controle 1-1-2027)
       fb.insertAdjacentHTML('beforeend',(kortZin()?`<p class="noodrem">Deze is nog lastig. Dat is normaal. ${f&&f.geparkeerd?'Over 2 dagen komt hij terug.':'Je oefent hem later nog eens.'} ${mk?'Nu eerst iets makkelijkers.':''}</p>`:`<p class="noodrem">Deze is nog even lastig, en dat is helemaal normaal. ${f&&f.geparkeerd?'We parkeren hem: over 2 dagen komt hij terug in je foutenbank.':'Je oefent dit onderdeel later nog eens.'} ${mk?'Nu eerst iets wat makkelijker is.':''}</p>`)) }
-    else if(SES.soort==='oefen'&&!it.vooruit&&!it.tussen&&SES.res.length>=3&&SES.res.slice(-3).every(x=>!x)&&SES.nood3!==SES.res.length){   // noodrem ook na drie fouten op rij (kwaliteitscontrole 31, expert-gedrag)
-      SES.nood3=SES.res.length; SES.noodrem=it.ld; const mk=!!succesItem(SES.ctx,it.ld);
+    else if(SES.soort==='oefen'&&!it.vooruit&&!it.tussen&&(SES.foutRij||0)>=3&&SES.nood3!==SES.res.length){   // noodrem ook na drie fouten op rij (kwaliteitscontrole 31, expert-gedrag)
+      SES.nood3=SES.res.length; SES.foutRij=0; SES.noodrem=it.ld; const mk=!!succesItem(SES.ctx,it.ld);
       if(Q.spiegel&&!SES.spiegelLater) SES.spiegelLater=it; Q.spiegel=null; SES.spiegelNa=SES.res.length+3;   // na drie fouten geen spiegelvraag (even moeilijk), die komt later; eerst echt iets makkelijkers (2e controle 1-1-2027)
       fb.insertAdjacentHTML('beforeend',`<p class="noodrem">Drie keer fout op rij. Dat is niet erg.${mk?' Nu eerst iets makkelijkers.':' Lees de uitleg nog eens rustig.'}</p>`);
-      kn.innerHTML=`<button class="knop" onclick="naVraag()">${mk?'Verder met iets makkelijkers →':'Volgende →'}</button> <button class="knop zacht" onclick="eindeSessie()">Klaar voor nu</button>` }
+      kn.innerHTML=`<button class="knop" onclick="naVraag()">${mk?'Verder met iets makkelijkers →':'Volgende →'}</button> <button class="knop zacht" onclick="SES.klaarVoorNu=true;eindeSessie()">Klaar voor nu</button>` }
   }
   // uitgestelde spiegelvraag: na een vraag met een andere vorm alsnog aanbieden (keuring 16)
   if(SES&&SES.soort==='oefen'&&SES.spiegelLater&&SES.spiegelLater!==it&&!(SES.spiegelNa&&SES.res.length<SES.spiegelNa)&&it.vorm!=='mc'&&!kn.querySelector('.spiegelknop')&&!/naarSpiegel/.test(kn.innerHTML)){ const oud=SES.spiegelLater; SES.spiegelLater=null;
@@ -439,7 +445,9 @@ function naVraag(){
 }
 function eindeSessie(){
   if(SES&&SES.soort==='oefen'&&!SES.res.length&&!SES.slimTot&&SES.ctx&&['herhaal','fouten'].includes(SES.ctx.modus)){ oefenActief=false; melding('Er is nu niets om te herhalen. Goed bezig!',4000); return go('home') }   // Herhaal nu met niets te herhalen: nooit "0 van de 0 goed" (2e controle 1-1-2027)
-  oefenActief=false; planSync(800,true); try{ opdrachtBijwerken() }catch(e){} const g=SES.res.filter(x=>x).length, n=SES.res.length; const niv=SES.ctx.niv;
+  oefenActief=false; planSync(800,true); try{ opdrachtBijwerken() }catch(e){}
+  if(SES.klaarVoorNu) return go('uitslag',{html:`<div class="wrap smal"><div class="kaart mid"><div class="groot">🌱</div><h2 style="margin-top:0">Goed dat je het probeerde</h2><p class="zacht">Je fouten komen later terug, met uitleg. Dan lukt het vaak beter.</p><div class="voet" style="justify-content:center"><button class="knop" onclick="go('home')">Klaar</button></div></div></div>`});   // stoppen via de rem: rust, geen cijfer en geen nieuwe ronde (tegencontrole 31, expert-gedrag:2)
+  const g=SES.res.filter(x=>x).length, n=SES.res.length; const niv=SES.ctx.niv;
   const nu=DOMEINEN.map(d=>domB(niv,d.id));
   const rijen=DOMEINEN.map((d,i)=>{ const v=SES.start.b[i], w=nu[i]; return w!==v?`<div class="minirij"><span>${d.kort}</span>${balk(w,d.k)}<b>${w}%</b><small class="${w>v?'plus':'min'}">${w>v?'+':''}${w-v}</small></div>`:'' }).join('');
   const open=toetsOpen(S.niv);
@@ -476,7 +484,7 @@ function v3Stap(){
   Q.klaar=true; const res={goed:Q.v3goed,zeker:null,gegeven:'Eigen aanpak: '+['goed','bijna','nog niet'][Q.zelf]+' · '+($('#eigen').value||'').slice(0,120),juist:'',mis:''};
   try{ itemEvent(it,res) }catch(e){}
   if(SES.soort==='toets'){ SES.res.push(res.goed); SES.antw.push({it,res}); SES.i++; return volgendeItem() }
-  onthoudBegin(it); verwerk(it,res); if(!it.tussen) SES.res.push(res.goed); SES.recent.push(it.ld);
+  onthoudBegin(it); verwerk(it,res); if(!it.tussen){ SES.res.push(res.goed); SES.foutRij=res.goed?0:(SES.foutRij||0)+1 } SES.recent.push(it.ld);
   $('#qknoppen').innerHTML=`<button class="knop" onclick="naVraag()">Volgende →</button>`;
 }
 function kiesV3(j,x){ Q.v3k=Q.v3k||{}; Q.v3k[j]=x; $$(`.segment[data-j="${j}"] button`).forEach(b=>b.classList.toggle('kies',+b.dataset.x===x)) }
