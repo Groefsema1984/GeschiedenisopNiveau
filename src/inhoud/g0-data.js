@@ -240,10 +240,12 @@ const CANON = [
   vragen:['Waar komt de kleur oranje vandaan?|Van het koningshuis, het Huis van Oranje|Van de vlag van de Spaanse koning§Spanje was de vijand in de Opstand. De kleur komt van Oranje.|Van de kleur van tulpen§Tulpen hebben veel kleuren. Oranje komt van de naam Oranje.|Van de VOC-vlag§Oranje komt van het Huis van Oranje, niet van de VOC.']}
 ];
 CANON.forEach(c=>{ c.id='c'+c.nr; c.alt=c.alt||[] });
-// kc31b (2-1-2027): een titel vóór een goede naam ('keizer Karel de Grote', 'koning Willem I') telt ook goed
-const CANON_TITELS = ['keizer','koning','koningin','prins','prinses','admiraal','sint','paus','graaf','gravin','hertog','hertogin','stadhouder','raadpensionaris','kardinaal','dokter','dr.'];
-CANON.forEach(c=>{ if(c.soort!=='persoon') return; const namen=[c.naam.toLowerCase()].concat(c.alt).map(x=>x.replace(/^(koning|keizer|prins) /,''));
-  const erbij=[]; namen.forEach(x=>CANON_TITELS.forEach(t=>erbij.push(t+' '+x))); namen.forEach(x=>erbij.push(x));
+// kc31b (2-1-2027): een titel vóór een goede naam telt ook goed, maar alleen de titel die deze persoon echt had
+// (keuring 16: "koning Willem van Oranje" is een bekende misvatting, hij was prins)
+const CANON_TITELS = {'Willem van Oranje':['prins','stadhouder'],'Johan van Oldenbarnevelt':['landsadvocaat'],'Michiel de Ruyter':['admiraal','luitenant-admiraal'],
+  'Napoleon Bonaparte':['keizer'],'Maria van Bourgondië':['hertogin'],'Aletta Jacobs':['dokter','dr.'],'Karel de Grote':['keizer'],'Koning Willem I':['koning']};
+CANON.forEach(c=>{ const tt=CANON_TITELS[c.naam]; if(!tt) return; const namen=[c.naam.toLowerCase()].concat(c.alt).map(x=>x.replace(/^(koning|keizer|prins) /,''));
+  const erbij=[]; namen.forEach(x=>tt.forEach(t=>erbij.push(t+' '+x))); namen.forEach(x=>erbij.push(x));
   c.alt=c.alt.concat(erbij.filter(x=>x!==c.naam.toLowerCase()&&!c.alt.includes(x))) });
 const VENSTER = Object.fromEntries(CANON.map(c=>[c.nr,c]));
 const vensterNiv = n => CANON.filter(c=>c.niv===n);

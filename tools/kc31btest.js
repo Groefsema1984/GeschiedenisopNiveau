@@ -26,7 +26,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   const C=await p.evaluate(()=>Object.fromEntries(CANON.map(c=>[c.nr,[c.naam,c.alt]])));
   for(const [nr,t] of [[5,'keizer karel de grote'],[27,'keizer napoleon'],[13,'johan oldenbarnevelt'],[12,'willem van oranje-nassau'],[37,'wereldoorlog 2'],[35,'wereldoorlog 1'],[49,'eeg'],[20,'admiraal michiel de ruyter']])
     ok(await kijk(C[nr][0],C[nr][1],t),`canon ${nr}: "${t}" telt goed`);
-  for(const [nr,t] of [[5,'karel'],[5,'keizer karel'],[28,'willem van oranje'],[12,'koning willem i'],[37,'wereldoorlog 1']])
+  for(const [nr,t] of [[5,'karel'],[5,'keizer karel'],[28,'willem van oranje'],[12,'koning willem i'],[37,'wereldoorlog 1'],[12,'koning willem van oranje'],[12,'keizer willem van oranje'],[10,'paus erasmus'],[18,'koningin rembrandt'],[38,'admiraal anne frank']])
     ok(!await kijk(C[nr][0],C[nr][1],t),`canon ${nr}: "${t}" telt fout`);
   // geen naam van de ene persoon als goed antwoord bij een andere
   ok(await p.evaluate(()=>{ const P=CANON.filter(c=>c.soort==='persoon'); return P.every(a=>P.every(b=>a===b||![a.naam.toLowerCase()].concat(a.alt).some(x=>x===b.naam.toLowerCase()||b.alt.includes(x)))) }),'titels: geen botsing tussen personen uit de canon');
