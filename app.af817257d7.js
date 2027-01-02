@@ -455,7 +455,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = '8c500e0229';
+const BOUW = 'af817257d7';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -1466,7 +1466,7 @@ function nakijk(){
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout; Q.sabStapGoed=stapGoed;
       const goedTxt=sabEigen(sb)?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb)||sabRuim(getypt,sb)||sabMiddenGoed(getypt,sb,t=>tekstGelijk(t,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false})));
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb)||sabRuim(getypt,sb)||sabMiddenGoed(getypt,sb,t=>tekstGelijk(t,sabPast(sb),Object.assign({},ld,{hoofd:false})));
       // tikfout in het antwoord bij een eigen vraag (bijv. de naam van een tijdvak): goed, met een spellingtip (kwaliteitscontrole 1-1)
       const sabAlle=[sb.juist].concat(sb.alt||[]), sabTik=!valGoed&&stapGoed&&sabEigen(sb)&&typeof tikfoutGoed==='function'&&(sabAlle.some(a=>tikfoutGoed(getypt,a,sabAlle))||tvNaamGetypt(getypt,sabAlle));
       goed=stapGoed&&valGoed||stapGoed&&sabTik; juist=sb.juist; if(sabTik) Q.spelling=true;

@@ -658,7 +658,7 @@ function nakijk(){
     case 'sab': {
       const sb=it.sab; gegeven='zin '+(Q.sabStap+1)+': '+$('#antw').value.trim(); const stapGoed=Q.sabStap===sb.fout; Q.sabStapGoed=stapGoed;
       const goedTxt=sabEigen(sb)?'Het goede antwoord':'Een goede verbetering';   /* eigen vraag (bijv. tijdvak): geen 'verbetering' (keuring 16 batch J) */
-      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb)||sabRuim(getypt,sb)||sabMiddenGoed(getypt,sb,t=>tekstGelijk(t,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false})));
+      const getypt=$('#antw').value, valGoed=tekstGelijk(getypt,[sb.juist].concat(sb.alt||[]),Object.assign({},ld,{hoofd:false}))||(sb.vrij&&getypt.trim().length>2&&normTekst(getypt,{})!==normTekst(sb.fw,{})&&!normTekst(sb.fw,{}).includes(normTekst(getypt,{}))&&vrijeVerbetering(getypt,sb))||sabZinGoed(getypt,sb)||sabRuim(getypt,sb)||sabMiddenGoed(getypt,sb,t=>tekstGelijk(t,sabPast(sb),Object.assign({},ld,{hoofd:false})));
       // tikfout in het antwoord bij een eigen vraag (bijv. de naam van een tijdvak): goed, met een spellingtip (kwaliteitscontrole 1-1)
       const sabAlle=[sb.juist].concat(sb.alt||[]), sabTik=!valGoed&&stapGoed&&sabEigen(sb)&&typeof tikfoutGoed==='function'&&(sabAlle.some(a=>tikfoutGoed(getypt,a,sabAlle))||tvNaamGetypt(getypt,sabAlle));
       goed=stapGoed&&valGoed||stapGoed&&sabTik; juist=sb.juist; if(sabTik) Q.spelling=true;
