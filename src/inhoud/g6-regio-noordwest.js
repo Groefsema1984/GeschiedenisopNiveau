@@ -36,7 +36,7 @@ R.uitgewerkt = [
   doe:[['ab','Teken een kano van een boomstam.'],['abc','Maak van klei een potje en breek het. Kun je de scherven weer passen?'],
        ['cd','Zoek uit wat de ijzertijd is.'],['de','Zoek op een kaart waar Nigtevecht en Breukelen liggen.'],['e','Wat kunnen scherven vertellen over handel in de ijzertijd?']],
   klas:{voor:'Hoe weten we iets over mensen van lang geleden?',na:'Bespreek samen: wat zou jij doen als je iets ouds in de grond vond?'}},
-{nr:2,titel:'Romeinen, Friezen en Franken',periode:'50-800',j:742,g:'Ludger uit de Vechtstreek',tv:3,
+{nr:2,titel:'Romeinen, Friezen en Franken',periode:'50-800',j:742,g:'Ludger wordt geboren',tv:3,
   kern:'hoe Friezen en Franken om het gebied streden en hoe de Vechtstreker Ludger christendom verspreidde',
   hints:['De Franken versloegen de Friezen bij Dorestad.','Ludger werd rond 742 in de Vechtstreek geboren.','Hij werd missionaris in Duitsland.'],
   les:{jong:'Lang geleden woonden in de Vechtstreek Friezen. De Franken wilden het gebied hebben. Ze wonnen een grote strijd. Rond 742 werd hier een jongen geboren: Ludger. Hij leerde lezen en schrijven in Utrecht. Later reisde hij naar Duitsland om over het christendom te vertellen.',

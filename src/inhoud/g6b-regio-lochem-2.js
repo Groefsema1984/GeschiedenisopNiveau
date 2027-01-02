@@ -86,7 +86,7 @@ R.uitgewerkt.push(
   doe:[['ab','Teken een houten brug over een riviertje.'],['abc','Speel na: twee steden die ruzie maken over een brug.'],
        ['cd','Waarom wilde Zutphen dat de wagens via Zutphen reden?'],['de','Zoek uit wat tol is.'],['e','Hoe los je ruzie tussen steden op zonder geweld?']],
   klas:{voor:'Waarom zijn bruggen belangrijk?',na:'Bespreek samen: concurrentie tussen steden toen en nu.'}},
-{nr:19,titel:'Robert Jasper van der Capellen',periode:'1743 - 1814',j:1743,g:'Een patriot uit Eefde',tv:7,
+{nr:19,titel:'Robert Jasper van der Capellen',periode:'1743 - 1814',j:1743,g:'Robert Jasper van der Capellen wordt geboren',tv:7,
   kern:'hoe Robert Jasper van der Capellen uit Eefde een patriot werd en moest vluchten',
   hints:['Hij werd geboren in Eefde.','Hij was tegen de macht van de stadhouder.','Na 1787 moest hij vluchten.'],
   les:{jong:'Robert Jasper van der Capellen woonde in Eefde. Hij was een patriot. Hij vond dat gewone burgers meer te zeggen moesten hebben. De voorstanders van de prins waren het daar niet mee eens. In 1787 moest hij vluchten naar het buitenland.',

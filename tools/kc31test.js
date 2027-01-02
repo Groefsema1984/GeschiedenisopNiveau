@@ -52,7 +52,7 @@ let fouten=0; const ok=(v,t)=>{ if(!v){ fouten++; console.log('✗ '+t) } else c
   ok(await p.evaluate(()=>{ const s=String(toonFeedback); return !/goedUitleg&&it\.vorm!=='sab'\?/.test(s) }),'koppelvraag krijgt geen losse algemene uitleg');
   // Mijn regio: geen open nakijkvraag
   const regio=require('fs').readFileSync(require('path').join(__dirname,'..','src','inhoud','g7-regio-leerdoelen.js'),'utf8');
-  ok(/'tijdvak','extra','extra','extra','extra'\]/.test(regio)&&!/'tijdvak','open'/.test(regio),'Mijn regio: waarom-, menings- en inleefvragen worden niet als open vraag nagekeken');
+  ok(/'tijdvak',\.\.\.\(ex\.length\?\['extra','extra','extra','extra'\]/.test(regio)&&!/'tijdvak','open'/.test(regio)&&!/'open'\]/.test(regio.split('const soorten=')[1].split('\n')[0]),'Mijn regio: waarom-, menings- en inleefvragen worden niet als open vraag nagekeken');
   // oefentoetsen: nooit drie meerkeuzevragen op rij
   const rij=await p.evaluate(()=>{ let max=0; for(const e of EXAMENS) for(let i=0;i<8;i++){ S=nieuweStaat(); try{ startOefentoets(e.id) }catch(x){ continue } let n=0; for(const it of SES.items){ n=it.vorm==='mc'?n+1:0; max=Math.max(max,n) } stopVoorlezen&&0; SES=null } return max });
   ok(rij<=2,`oefentoets: hooguit 2 meerkeuzevragen op rij (gemeten ${rij})`);

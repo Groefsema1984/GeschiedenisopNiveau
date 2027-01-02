@@ -86,7 +86,7 @@ R.uitgewerkt.push(
   doe:[['ab','Teken een stad die buiten haar muur groeit.'],['abc','Zoek op een kaart waar de oude stadsmuur liep.'],
        ['cd','Wat is een singel?'],['de','Zoek uit wanneer het Kronenburgerpark werd aangelegd.'],['e','Moet een stad altijd blijven groeien? Leg uit.']],
   klas:{voor:'Waar woon jij: binnen of buiten de oude stad?',na:'Bespreek samen: wat gebeurt er als een stad groeit?'}},
-{nr:32,titel:'Joris Ivens',periode:'1898-1989',j:1898,g:'Een filmmaker uit Nijmegen',tv:8,
+{nr:32,titel:'Joris Ivens',periode:'1898-1989',j:1898,g:'Joris Ivens wordt geboren',tv:8,
   kern:'hoe de Nijmegenaar Joris Ivens een wereldberoemde maker van documentaires werd',
   hints:['Hij maakte als kind al een film.','Hij maakte films over onrecht.','Hij kreeg ruzie met de regering.'],
   les:{jong:'Joris Ivens werd in 1898 in Nijmegen geboren. Zijn vader verkocht spullen voor foto\'s. Toen Joris veertien was, speelde hij al in een film. Later maakte hij films over echte gebeurtenissen in de wereld. Hij won veel prijzen. In Nijmegen staat een monument voor hem.',

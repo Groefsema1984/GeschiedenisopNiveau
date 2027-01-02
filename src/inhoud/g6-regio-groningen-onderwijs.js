@@ -43,7 +43,7 @@ R.uitgewerkt = [
   hints:['Eerst geloofden mensen in Donar en Wodan.','Zendelingen als Liudger kwamen het christendom brengen.','Rond 1000 stonden er kerken op de wierden.'],
   les:{jong:'Vroeger geloofden de mensen in Groningen in veel goden. Donar was de god van de donder. Toen kwamen er mannen uit het zuiden. Ze vertelden over het christendom. Langzaam werden de mensen christen. Rond het jaar 1000 stonden er kerken op de wierden.',
        oud:'Rond het jaar nul vereerden de mensen Germaanse goden, zoals Donar, Wodan en Frija. Langs de kust woonden Friezen, Saksen en Franken. Zendelingen kwamen het christendom brengen. Bonifatius werd in 754 vermoord. Eind achtste eeuw kwam Liudger naar deze streek. Volgens een verhaal genas hij de blinde zanger Bernlef uit Usquert. Rond 1000 waren de meeste mensen christen. Sporen van het oude geloof zie je nog in onze dagnamen, zoals vrijdag.'},
-  vragen:['Wie was de god van de donder?|Donar|Jupiter|Zeus|Thor de Kleine',
+  vragen:['Hoe heette de god van de donder bij de Germanen?|Donar|Wodan|Frija|Bonifatius',
           'Wie kwam eind achtste eeuw naar deze streek?|Liudger|Napoleon|Willem van Oranje|Ubbo Emmius',
           'Welke dag is naar Frija genoemd?|Vrijdag|Maandag|Zondag|Woensdag',
           'Waar stonden rond 1000 de eerste kerken?|Op de wierden|Op de bergen|In de zee|In de stad Rome'],

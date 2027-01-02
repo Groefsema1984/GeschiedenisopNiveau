@@ -73,7 +73,7 @@ R.uitgewerkt.push(
   doe:[['ab','Praat samen over wat jouw dorp of wijk bijzonder maakt.'],['abc','Fiets samen een rondje Grave, Velp en Escharen.'],
        ['cd','Zoek uit wat een gemeentelijke herindeling is.'],['de','Zoek uit bij welke gemeente Grave nu hoort.'],['e','Wat zijn voor- en nadelen van grote gemeenten?']],
   klas:{voor:'Bij welke gemeente hoort jouw woonplaats?',na:'Bespreek samen: waarom werden Grave, Velp en Escharen één gemeente?'}},
-{nr:45,titel:'Het rode en blauwe Dorp',periode:'1946',j:1947,g:'De eerste wijk buiten de wallen',tv:10,
+{nr:45,titel:'Het rode en blauwe Dorp',periode:'1946',j:1947,g:'De eerste wijk buiten de wallen',tv:9,
   kern:'hoe Grave na de oorlog een nieuwe wijk bouwde, genoemd naar de dakpannen',
   hints:['De wijken heten officieel De Zittert en De Bikkelkamp.','De namen komen van de kleur van de dakpannen.','Eind 1947 kwamen de eerste bewoners.'],
   les:{jong:'Na de oorlog bouwde Grave nieuwe huizen buiten de stad. Sommige huizen hadden rode dakpannen, andere blauwe. Daarom zeggen de mensen het Rode en het Blauwe Dorp.',

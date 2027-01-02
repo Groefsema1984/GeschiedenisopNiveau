@@ -171,7 +171,7 @@ R.uitgewerkt.push(
   doe:[['ab','Teken een polder die onder water loopt.'],['abc','Zoek het Dijkgatbos op een kaart.'],
        ['cd','Waarom noemen mensen dit een zinloze daad?'],['de','Hoe zou het zijn om terug te komen in een verwoeste polder?'],['e','Waarom bouwden de mensen de polder toch weer op?']],
   klas:{voor:'Wat doe je als je in een paar uur je huis moet verlaten?',na:'Maak samen een herdenkingsmonument voor de Wieringermeer.'}},
- {nr:27,titel:'Ruilverkaveling; het landschap gaat op de schop',periode:'1948',j:1948,g:'Land wordt eerlijk geruild',tv:10,
+ {nr:27,titel:'Ruilverkaveling; het landschap gaat op de schop',periode:'1948',j:1948,g:'Land wordt eerlijk geruild',tv:9,
   kern:'de ruilverkaveling vanaf 1948: verspreide stukjes land werden grote, rechte kavels',
   hints:['Boeren hadden vroeger stukjes land op veel plekken.','Bij ruilverkaveling wordt land geruild.','Oude walletjes en kronkelsloten verdwenen.'],
   les:{jong:'Vroeger had een boer veel kleine stukjes land, ver uit elkaar. Dat was veel heen en weer lopen. Daarom ruilden de boeren hun land. Nu heeft elke boer grote stukken bij elkaar. Het landschap werd rechter.',

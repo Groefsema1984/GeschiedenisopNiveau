@@ -129,7 +129,7 @@ R.uitgewerkt.push(
   doe:[['ab','Tel samen hoeveel verdiepingen een hoog gebouw heeft.'],['abc','Bezoek samen de Torengalerij in Hilvarenbeek.'],
        ['cd','Zoek uit wat Kempense gotiek is.'],['de','Zoek uit waarom torens vaak door bliksem werden getroffen.'],['e','Waarom werd de toren na elke brand weer opgebouwd?']],
   klas:{voor:'Wat is het hoogste gebouw in jouw woonplaats?',na:'Bespreek samen: wat maakte de toren van Hilvarenbeek mee?'}},
-{nr:22,titel:'Op Gorp wordt Jan Hendrickx geboren.',periode:'1519',j:1519,g:'Goropius Becanus',tv:5,
+{nr:22,titel:'Op Gorp wordt Jan Hendrickx geboren.',periode:'1519',j:1519,g:'Jan Hendrickx (Goropius Becanus) wordt geboren',tv:5,
   kern:'hoe Goropius Becanus uit Gorp lijfarts werd en een bespot taalboek schreef',
   hints:['Hij noemde zichzelf Jan van Gorp van Beek in het Latijn.','Hij was lijfarts van twee zussen van Karel V.','Hij dacht dat Adam en Eva Antwerps spraken.'],
   les:{jong:'Jan Hendrickx werd in 1519 geboren in Gorp. Hij werd een knappe dokter. Hij schreef een boek. Daarin stond dat de eerste mensen Nederlands spraken. Mensen lachten erom.',

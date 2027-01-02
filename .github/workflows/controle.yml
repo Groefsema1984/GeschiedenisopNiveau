@@ -109,6 +109,7 @@ jobs:
           node tools/vormtest.js
           node tools/plaatstest.js
           node tools/kc31test.js
+          node tools/kc31btest.js
           node tools/regiotest.js
           node tools/toetsdubbeltest.js
           node tools/voorleestest.js
