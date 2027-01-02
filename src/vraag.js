@@ -299,7 +299,7 @@ function sabMetStuk(sb){
   return uit }
 function sabWoorden(s){ return (typeof soepelTekst==='function'?soepelTekst:x=>x)(normTekst(String(s||'').replace(/<[^>]+>/g,' '),{})).split(/[^\p{L}\p{N}]+/u).filter(Boolean) }
 /* elk goed antwoord past ook op de plek van het foute stuk, behalve een antwoord dat zelf al met de zin begint */
-function sabPast(sb){const s=sb.stuk,b=normTekst(sb.fw,{}).split(' ')[0];return [...new Set((s.inZin||[]).concat(sb.juist,sb.alt||[]))].filter(a=>a&&!(s.voor&&normTekst(a,{}).split(' ')[0]===b))}
+function sabPast(sb){const s=sb.stuk,w=t=>normTekst(t,{}).split(' ').slice(0,2).join(' '),b=w(sb.fw),z=s.inZin||[];return [...new Set(z.concat(sb.juist,sb.alt||[]))].filter(a=>a&&(z.includes(a)||!(s.voor&&w(a)===b)))}   // pas overslaan als de eerste twee woorden gelijk zijn ('de gemeente' na 'De lamp ...' blijft; Economie 2-1-2027)
 function sabMiddenGoed(getypt,sb,los){const s=sb&&sb.stuk;if(!s)return false;const W=sabWoorden,T=W(getypt),F=W(sb.fw),a=W(s.voor).length,k=W(s.fout).length,pre=F.slice(0,a),post=F.slice(a+k);if(T.length<=pre.length+post.length||!pre.every((x,i)=>x===T[i])||!post.every((x,i)=>x===T[T.length-post.length+i])||!(pre.length+post.length))return false;return los(T.slice(pre.length,T.length-post.length).join(' '))}
 function sabZinGoed(getypt,sb){
   if(!sb||!sb.stuk) return false;
