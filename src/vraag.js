@@ -180,7 +180,7 @@ function vormGelijk(x,goed,ld){ if(!VORMEN_SOEPEL||isBegrip(goed,ld)) return fal
 const zonderHtml = s => String(s==null?'':s).replace(/<[^>]+>/g,'');
 // Kwaliteitsronde 27-12 (16, A4): een korte inleiding vooraan telt niet mee ("het is bezetting", "dat is filtreren",
 // "ik denk de Unie van Utrecht"). Alleen van de invoer, en niet als een goed antwoord zelf zo begint.
-const INLEIDING=/^(?:(?:het|mijn) (?:goede |juiste )?antwoord is:?|antwoord:|ik denk(?: dat)?(?: het)?|het is|dat is|dit is|het zijn|dat zijn|dit zijn|dat heet|het heet|dat heten|dat noem je|in het jaar|het jaar|in)\s+(?=\S)/i;
+const INLEIDING=/^(?:(?:het|mijn) (?:goede |juiste )?(?:antwoord|woord) is:?|antwoord:|ik denk(?: dat)?(?: het)?|het is|dat is|dit is|het zijn|dat zijn|dit zijn|dat heet|het heet|dat heten|dat noem je|in het jaar|het jaar|in)\s+(?=\S)/i;
 // Kwaliteitscontrole 1-1-2027 (speel-nt.tsv:2, extra vraag b): een voorzetsel dat de vraag al noemt, telt niet mee
 // ("met je longen" bij "Waarmee adem je?", "in tijdvak 9" bij "In welk tijdvak ...?"). Niet als een goed antwoord zelf zo begint.
 function zonderVoorzetsel(x,goed,vraag){ const q=zonderHtml(vraag).replace(/\s+/g,' ').toLowerCase(), t=String(x==null?'':x).replace(/\s+/g,' ').trim();
