@@ -183,14 +183,14 @@ function opnNaKoppelen() { if (!OPN_TERUG) return false; try { sessionStorage.re
 // knop "Alle vakken" (in de winkel-app en vanaf het startscherm, alleen op het beginscherm van het vak).
 // reclame: dit scherm is de voorpagina of het koopscherm van het vak (standaard: schermnaam 'voorpagina' of 'kopen').
 function opnKnop(scherm, reclame) {
-  if (opnTestStap(scherm)) return;
-  if (!OPN_SCHIL || typeof document === 'undefined' || !document.body) return;
-  if (OPN_KOPPELEN && scherm !== 'gezinKoppel') {
+  if (OPN_KOPPELEN && OPN_SCHIL && typeof document !== 'undefined' && document.body && scherm !== 'gezinKoppel') {   // eerst koppelen, ook na de proefles (Typen PR 113, tegencontrole 31)
     OPN_KOPPELEN = false;
     const al = typeof S !== 'undefined' && S && S.gezin;
     if (al && opnNaKoppelen()) return;   // al gekoppeld: meteen terug
     if (!al && typeof go === 'function') { setTimeout(() => go('gezinKoppel'), 0); return; }
   }
+  if (opnTestStap(scherm)) return;
+  if (!OPN_SCHIL || typeof document === 'undefined' || !document.body) return;
   if (OPN_SCHIL) {
     // de voorpagina en het koopscherm van een vak (met prijzen en aanmelden) horen niet in de winkel-app: terug naar alle vakken
     if (reclame === undefined ? (scherm === 'voorpagina' || scherm === 'kopen') : reclame) { location.replace(opnStartUrl()); return; }
@@ -217,7 +217,7 @@ function opnKnop(scherm, reclame) {
   opnSchermNu = scherm;
   opnSlimBalk();
   // Slimme Start: ronde klaar, maar het blok van 10 minuten loopt nog: verder in dit vak (zie opnSlimNaRonde)
-  if (scherm === 'uitslag' && typeof SES !== 'undefined' && SES && SES.soort === 'oefen') opnSlimNaRonde(document.querySelector('#app .kaart'), SES);
+  if (scherm === 'uitslag' && typeof SES !== 'undefined' && SES && SES.soort === 'oefen' && !SES.klaarVoorNu) opnSlimNaRonde(document.querySelector('#app .kaart'), SES);
 }
 // Klokje bovenaan (strook onder de kop) tijdens Slimme Start: hoeveel minuten nog, daarna terug naar alle vakken (of door naar deel 2).
 // Na de tijd is het klokje alleen klikbaar buiten een vraag (keuring 16 SR20); in een vraag maakt het kind die eerst af.

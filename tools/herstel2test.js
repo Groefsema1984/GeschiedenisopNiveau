@@ -23,13 +23,13 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
     // 4. drie fouten op rij: geen spiegelvraag, wel echt iets makkelijkers
     S.ld = {}; S.fb = {}; lds.filter(l => l.id !== doel.id && l.dom === dom).slice(0, 3).forEach(l => S.ld[l.id] = { b: 95, n: 20, tr: 3, rij: 5, frij: 0, l: 0, u: Date.now() });
     startOefen({ modus: 'slim' }); const fout = { goed: false, zeker: false, gegeven: '1', juist: '2' };
-    for (let k = 0; k < 3; k++) { const x = maakItem(doel.id, { trede: 3, bron: 'oefen' }); Q = { it: x, keuze: null, klaar: false }; go('quiz'); verwerk(x, fout); SES.res.push(false); toonFeedback(x, fout); }
+    for (let k = 0; k < 3; k++) { const x = maakItem(doel.id, { trede: 3, bron: 'oefen' }); Q = { it: x, keuze: null, klaar: false }; go('quiz'); verwerk(x, fout); SES.res.push(false); SES.foutRij = (SES.foutRij || 0) + 1; toonFeedback(x, fout); }
     u.knoppen = document.querySelector('#qknoppen').textContent; u.tekst = document.querySelector('#qfb').textContent;
     naVraag(); u.volg = Q.it && Q.it.bron; u.volgB = Q.it && ldS(Q.it.ld).b;
     { const y = Q.it; const goed = { goed: true, zeker: true, gegeven: '', juist: '' }; verwerk(y, goed); SES.res.push(true); toonFeedback(y, goed); u.spiegelMeteen = /spiegelvraag/i.test(document.querySelector('#qknoppen').textContent); }
     // niveau 1 zonder iets beheerst: geen belofte "iets makkelijkers"
     S.niv = 1; S.ld = {}; S.fb = {}; startOefen({ modus: 'slim' }); const l1 = LDS.filter(l => l.niv === 1 && !l.regio && !l.oefen);
-    for (let k = 0; k < 3; k++) { const x = maakItem(l1[k % l1.length].id, { trede: 3, bron: 'oefen' }); Q = { it: x, keuze: null, klaar: false }; go('quiz'); verwerk(x, fout); SES.res.push(false); toonFeedback(x, fout); }
+    for (let k = 0; k < 3; k++) { const x = maakItem(l1[k % l1.length].id, { trede: 3, bron: 'oefen' }); Q = { it: x, keuze: null, klaar: false }; go('quiz'); verwerk(x, fout); SES.res.push(false); SES.foutRij = (SES.foutRij || 0) + 1; toonFeedback(x, fout); }
     u.tekst1 = document.querySelector('#qfb').textContent; u.knoppen1 = document.querySelector('#qknoppen').textContent;
     return u;
   });
