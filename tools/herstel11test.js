@@ -19,9 +19,11 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
     const niv = instapNiveau(log);
     const log2 = log.slice(0, 14).concat([{ niv: 6, goed: false }, { niv: 6, goed: false }, { niv: 9, goed: true }, { niv: 9, goed: true }, { niv: 9, goed: true }, { niv: 9, goed: true }]);
     const niv2 = instapNiveau(log2);
-    // meerkeuze met Twijfel blijft half tellen (een gok): 6 keer mc-Twijfel-goed op niveau 6, daarna fouten op niveau 8
+    // meerkeuze met Twijfel blijft half tellen (een gok): 5 keer mc-Twijfel-goed en 1 echte fout op niveau 6, daarna fouten op niveau 8.
+    // Zonder die ene fout telt niveau 6 niet als slecht (tegencontrole 31, expert-leren:2): dat bewaakt tegentest.js.
     const log3 = [];
-    for (let i = 0; i < 6; i++) log3.push({ niv: 6, goed: true, zeker: false, it: { vorm: 'mc' } });
+    for (let i = 0; i < 5; i++) log3.push({ niv: 6, goed: true, zeker: false, it: { vorm: 'mc' } });
+    log3.push({ niv: 6, goed: false, zeker: true, it: { vorm: 'mc' } });
     for (let i = 0; i < 6; i++) log3.push({ niv: 8, goed: false, zeker: true, it: { vorm: 'open' } });
     const niv3 = instapNiveau(log3);
     const log4 = log3.map(x => x.niv === 6 ? Object.assign({}, x, { it: { vorm: 'open' } }) : x);
