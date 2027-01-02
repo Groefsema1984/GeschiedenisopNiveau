@@ -58,7 +58,7 @@ R.uitgewerkt.push(
   doe:[['ab','Teken twee kerktorens naast elkaar: een hoge en een lage.'],['abc','Tel samen de ramen aan één kant van de kerk.'],
        ['cd','Zoek uit wat neogotisch betekent.'],['de','Vergelijk de twee kerken van Vleuten met foto\'s.'],['e','Wat zegt zo\'n grote kerk over de vrijheid van katholieken rond 1885?']],
   klas:{voor:'Welke kerk of moskee ken jij in de buurt?',na:'Bespreek samen: waarom bouwden mensen zulke hoge torens?'}},
-{nr:29,titel:'Van trekschuit naar tram en bus',periode:'1889-1912',j:1904,g:'Paarden, stoom en motoren',tv:8,
+{nr:29,titel:'Van trekschuit naar tram en bus',periode:'1889-1912',j:1904,g:'Paarden, stoom en motoren',tv:9,
   kern:'hoe in De Meern paardentram, stoomautobus en bus elkaar opvolgden',
   hints:['In 1889 reed de eerste paardentram in De Meern.','In 1904 kwam er een stoomautobus.','Vanaf 1912 reed er een vaste bus.'],
   les:{jong:'Eerst trok een paard een boot. Toen trok een paard een tram. Daarna kwam een bus op stoom. Vanaf 1912 reed er een gewone bus.',

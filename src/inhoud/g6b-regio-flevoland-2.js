@@ -24,7 +24,7 @@ R.uitgewerkt.push(
        oud:'Nederland liep in de negentiende eeuw achter met industrie. Koning Willem I liet veel kanalen graven en kreeg de bijnaam kanalenkoning. Na de grondwet van 1848 kregen ondernemers meer ruimte. Er kwamen spoorwegen en het Noordzeekanaal. Met stoomgemalen kon veel meer water worden weggepompt, zo werd de Haarlemmermeer drooggelegd. Er kwamen plannen om de Zuiderzee af te sluiten. In 1877 werd de wet daarvoor ingetrokken.'},
   vragen:['Waarmee werkten de nieuwe gemalen?|Met stoom|Met wind|Met spierkracht|Met zonne-energie',
           'Welke bijnaam had koning Willem I?|Kanalenkoning|Zeekoning|Molenkoning|Treinkoning',
-          'Welk kanaal werd in deze tijd gegraven?|Het Noordzeekanaal|Het Suezkanaal|Het Panamakanaal|Het Overijssels Kanaal',
+          'Welk kanaal kwam er in deze tijd van Amsterdam naar zee?|Het Noordzeekanaal|Het Amsterdam-Rijnkanaal|Het Twentekanaal|Het Panamakanaal',
           'Wat gebeurde er in 1877 met het Zuiderzeeplan?|De wet werd ingetrokken|Het werd uitgevoerd|De zee bevroor|Er kwam een stad'],
   open:['Welke kracht verving in de negentiende eeuw de wind bij het droogmalen?','stoom','stoomkracht'],
   plek:{naam:'Museum De Cruquius',waar:'Cruquius, Haarlemmermeer',let:'In dit oude stoomgemaal zie je hoe een meer werd drooggemalen. Kijk vooraf naar de openingstijden.'},

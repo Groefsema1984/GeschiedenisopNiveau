@@ -86,7 +86,7 @@ R.uitgewerkt.push(
   doe:[['ab','Luister samen naar doedelzakmuziek.'],['abc','Bezoek samen het Schotse monument.'],
        ['cd','Zoek uit waar Schotland ligt en hoe ver dat is.'],['de','Zoek uit waarom mensen dachten dat Amerikanen Best bevrijdden.'],['e','Waarom is het belangrijk dat we het juiste verhaal vertellen over vroeger?']],
   klas:{voor:'Wanneer werd jouw woonplaats bevrijd?',na:'Bespreek samen: hoe zou het zijn om weken in het front te wonen?'}},
-{nr:17,titel:'Wilhelminadorp',periode:'1947-1965',j:1947,g:'Een nieuwe wijk na de oorlog',tv:10,
+{nr:17,titel:'Wilhelminadorp',periode:'1947-1965',j:1947,g:'Een nieuwe wijk na de oorlog',tv:9,
   kern:'hoe na de oorlog het Wilhelminadorp werd gebouwd voor nieuwe inwoners van Best',
   hints:['Bata had veel nieuwe arbeiders nodig.','De huizen hadden een wc en een badkamer.','Het was eerst kale heide.'],
   les:{jong:'Na de oorlog waren er te weinig huizen. Bata had veel nieuwe arbeiders nodig. Daarom bouwden ze een nieuwe wijk: het Wilhelminadorp. Daar kwamen veel grote gezinnen wonen.',

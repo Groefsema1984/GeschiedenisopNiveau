@@ -26,6 +26,13 @@ const beeldTot = n => Math.max(tvTot(n),3);   // groep 5 kent vanaf het begin oo
 const beeldenVoor = n => { const tot=beeldTot(n), f=FOCUS[n]; const l=BEELDEN.filter(b=>b.tv<=tot);
   return l.concat(l.filter(b=>f.includes(b.tv)), l.filter(b=>f.includes(b.tv))) };   // eigen tijdvakken drie keer zo vaak
 
+// kc31b (2-1-2027): een persoon uit de canon die in twee tijdvakken leefde (Erasmus, Hugo de Groot, Aletta Jacobs) telt bij het plaatje
+// net zo goed als bij het canonvenster; Columbus (1492) staat bij tijdvak 5, maar 4 is ook goed. Dat andere tijdvak is dan geen foute keuze.
+const BEELD_OOK_TV = {columbus:[4]};
+const beeldOokTv = b => { const c=CANON.find(c=>b.naam&&(c.naam===b.naam||c.naam===b.wat)); return (BEELD_OOK_TV[b.id]||[]).concat(c?overlapTv(c):[]).filter(x=>x!==b.tv) };
+const beeldTvAlt = b => tvAlt(b.tv).concat(...beeldOokTv(b).map(tvAlt));
+const beeldAnder = (b,n) => buren(b.tv,beeldTot(n)).filter(x=>!beeldOokTv(b).includes(x.nr)).slice(0,5);
+const beeldOokUitleg = b => { const o=beeldOokTv(b); return o.length?` Tijdvak ${o.join(' en ')} is ook goed: ${b.soort==='persoon'?'deze persoon leefde ook in die tijd':'het ligt op de grens'}.`:'' };
 for(let n=1;n<=12;n++){
   if(!BEELDEN.some(b=>b.tv<=beeldTot(n))) continue;
   MC({id:`R${n}.beeld`,niv:n,dom:'R',sub:'beeld',naam:'Kijken naar plaatjes uit het verleden',open:true,beeld:true,
@@ -36,16 +43,16 @@ for(let n=1;n<=12;n++){
       const uitleg=`${b.uitleg} ${beeldBron(b)}`;
       // jonge leerlingen (niveau 1-2) alleen 'wie of wat'; daarna ook 'uit welk tijdvak'
       const tijdvakVraag = n>=2 && !b.geenTv && (tekstInBeeld(b)||r.f()<.35);   // geenTv: jaartal en tijdvak van het onderwerp lopen uiteen
-      if(tijdvakVraag){ const ander=buren(b.tv,beeldTot(n)).slice(0,5);
+      if(tijdvakVraag){ const ander=beeldAnder(b,n);
         return {fig:beeldFig(b),vraag:`${beeldOnder(b)} Uit welk tijdvak komt wat je ziet?`,goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv),
-          openVraag:`${beeldOnder(b)} Uit welk tijdvak komt wat je ziet?${TYP_TV}`,open:tvToon(b.tv),alt:tvAlt(b.tv),uitleg,kern:'beeldbron '+b.id} }
+          openVraag:`${beeldOnder(b)} Uit welk tijdvak komt wat je ziet?${TYP_TV}`,open:tvToon(b.tv),alt:beeldTvAlt(b),uitleg:uitleg+beeldOokUitleg(b),kern:'beeldbron '+b.id} }
       const fout=(b.soort==='persoon'?soortgenoten:soortgenoten.concat(anders)).map(x=>x.wat);
       const fbs=Object.fromEntries(BEELDEN.filter(x=>fout.includes(x.wat)).map(x=>[Cap(x.wat),x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}. Wat je ziet, hoort bij tijdvak ${b.tv}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit.${x.tv!==b.tv?` Het hoort bij tijdvak ${x.tv}.`:''} Kijk nog eens goed naar de afbeelding.`]));
       return {fig:beeldFig(b),vraag:BEELD_SOORT[b.soort],goed:Cap(b.wat),fout:fout.map(Cap),fbs,
         openVraag:typNaam(b)?`${BEELD_SOORT.persoon} <span class="zacht klein">Typ de naam.</span>`:null,
         open:typNaam(b)?b.naam:null,alt:beeldAlt(b),uitleg,b,kern:'beeldbron '+b.id} },   // zelfde kern als de redeneervraag: niet samen in één ronde (de kop noemt de naam, keuring 16 1-1)
     // combinatievraag: twee vragen bij één plaatje (wie of wat, en uit welk tijdvak)
-    tweeMaak:(r,v)=>{ const b=v.b; if(!b||b.geenTv||tekstInBeeld(b)) return null; const ander=buren(b.tv,beeldTot(n)).slice(0,5);
+    tweeMaak:(r,v)=>{ const b=v.b; if(!b||b.geenTv||tekstInBeeld(b)) return null; const ander=beeldAnder(b,n);
       const zelfde=FB(BEELDEN.filter(x=>x.id!==b.id&&beeldMagSamen(b,x)&&(b.soort==='persoon')===(x.soort==='persoon')),x=>Cap(x.wat),x=>x.soort==='persoon'?`${x.tv!==b.tv?`Die hoort bij tijdvak ${x.tv}: de tijd van ${tvKlein(TV(x.tv))}.`:`Die hoort ook bij tijdvak ${x.tv}, maar dit is iemand anders.`} Let op kleding, houding en wat er om de persoon heen staat.`:`Dat ziet er anders uit. Kijk nog eens goed naar de afbeelding.`);
       return {intro:`<div class="figuur">${beeldFig(b)}</div>Bekijk de afbeelding en beantwoord twee vragen.`,uitleg:v.uitleg,
         delen:[{vraag:b.soort==='persoon'?'Wie zie je?':'Wat zie je?',goed:Cap(b.wat),...zelfde},{vraag:'Uit welk tijdvak komt het?',goed:tvNaam(b.tv),...FB(ander,x=>tvNaam(x.nr),fbTv)}]} },
@@ -81,8 +88,8 @@ for(let n=5;n<=12;n++){
         fbs:{[BB_LATER]:'Het plaatje is gemaakt toen het gebeurde of toen de persoon leefde. Dan is het een primaire bron.',[BB_TIJD]:'De maker was er zelf niet bij: het plaatje is pas later gemaakt. Dan is het een secundaire bron.',[BB_NOOIT]:'Dat kun je vaak wel weten. Kijk wanneer het plaatje gemaakt is en wanneer het gebeurde.'},
         uitleg:`${b.uitleg} Gemaakt: ${b.wanneer}. ${beeldBron(b)}`,kern:'beeldbron '+b.id} },
     // aantikken: welke plaatjes zijn later gemaakt? (minstens één van elke soort)
-    tikMaak:r=>{ const l=r.shuffle(pool), g=l.filter(b=>b.gemaakt==='later'&&!/ na |dood/.test(wnr(b))),   // Alexander: '200 jaar na zijn dood' verklapt het
-        t=l.filter(b=>b.gemaakt==='tijd'); if(!g.length||t.length<3) return null;
+    tikMaak:r=>{ const l=r.shuffle(pool), g=l.filter(b=>b.gemaakt==='later'&&b.wanneer&&!/ na |dood/.test(wnr(b))),   // Alexander: '200 jaar na zijn dood' verklapt het
+        t=l.filter(b=>b.gemaakt==='tijd'&&b.wanneer); if(!g.length||t.length<3) return null;
       const ng=Math.min(g.length,r.int(1,2)), z=r.shuffle(g.slice(0,ng).concat(t.slice(0,4-ng)));
       return {vraag:ng===1?'Tik de bron aan die <b>later</b> gemaakt is. De maker was er zelf niet bij.':'Tik de <b>twee</b> bronnen aan die <b>later</b> gemaakt zijn. De maker was er zelf niet bij.',woorden:z.map(b=>`${Cap(b.wat)}, gemaakt ${wnr(b)}`),goed:z.map((b,i)=>b.gemaakt==='later'?i:-1).filter(i=>i>=0),zinnen:true,
         uitleg:'Later gemaakt: '+z.filter(b=>b.gemaakt==='later').map(b=>b.wat).join(', ')+'. De makers waren er zelf niet bij: het zijn secundaire bronnen.'} },

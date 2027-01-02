@@ -142,7 +142,7 @@ R.uitgewerkt.push(
   doe:[['ab','Versier je eigen brandemmer met een wapen.'],['abc','Doe een emmerketting met de klas. Hoeveel water komt er aan?'],
        ['cd','Waarom was het verplicht om te helpen blussen?'],['de','Vergelijk blussen in 1776 met blussen nu.'],['e','Moet iedereen in een buurt helpen als er iets misgaat? Leg uit.']],
   klas:{voor:'Hoe snel is de brandweer er nu?',na:'Bespreek samen hoe je brand voorkomt.'}},
- {nr:23,titel:'Wolter Coops',periode:'1764-1847',j:1764,g:'Koopman en burgemeester',tv:7,
+ {nr:23,titel:'Wolter Coops',periode:'1764-1847',j:1764,g:'Wolter Coops wordt geboren',tv:7,
   kern:'hoe zoutzieder Wolter Coops in 1843 burgemeester van Doetinchem werd',
   hints:['Hij verkocht zout.','Hij zat lang in de gemeenteraad.','Er is een straat naar hem genoemd.'],
   les:{jong:'Wolter Coops was een koopman in Doetinchem. Hij maakte en verkocht zout. Hij hielp ook de stad te besturen. Toen hij al oud was, werd hij burgemeester. Er is een straat naar hem genoemd.',

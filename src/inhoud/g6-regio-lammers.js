@@ -37,7 +37,7 @@ R.vensters = [
 R.kort = 'Canon van Lammers';
 R.intro = 'De Canon van Lammers is een videocanon over Brabant in 27 vensters. In elk venster gaat de presentator op pad naar plekken waar je de Brabantse geschiedenis nog kunt zien.';
 R.uitgewerkt = [
-{nr:1,titel:'Grafheuvels',periode:'10.000 v.Chr.-0',j:-700,g:'Het vorstengraf van Oss',tv:1,
+{nr:1,titel:'Grafheuvels',periode:'10.000 v.Chr.-0',j:-700,g:'Het vorstengraf van Oss',tvOok:[1],tv:2,
   kern:'hoe grafheuvels en het vorstengraf van Oss iets vertellen over de prehistorie',
   hints:['Sommige doden werden verbrand en in een urn begraven.','Bij Oss is een vorstengraf gevonden.','Grafheuvels zie je nog in heide en duinen.'],
   les:{jong:'Lang geleden begroeven mensen hun doden onder een heuvel. Soms deden ze de as in een pot: een urn. Bij Oss lag een heel rijke man begraven. Dat noemen we het vorstengraf.',
@@ -177,7 +177,7 @@ R.uitgewerkt = [
   doe:[['ab','Teken een schip dat de haven binnenvaart.'],['abc','Bekijk samen de video van dit venster.'],
        ['cd','Zoek op de kaart waar de Schelde loopt.'],['de','Zoek uit wat de vluchtelingen uit Antwerpen in Amsterdam deden.'],['e','Wat waren de gevolgen van de val van Antwerpen voor Brabant?']],
   klas:{voor:'Wat is een haven?',na:'Bespreek samen: waarom verhuizen mensen naar een andere stad?'}},
-{nr:11,titel:'Tachtigjarige Oorlog',periode:'1550-1650',j:1629,g:'Het beleg van Den Bosch',tv:5,
+{nr:11,titel:'Tachtigjarige Oorlog',periode:'1550-1650',j:1629,g:'Het beleg van Den Bosch',tv:6,
   kern:'hoe Frederik Hendrik in 1629 \'s-Hertogenbosch veroverde',
   hints:['Den Bosch lag midden in moerassen.','Frederik Hendrik legde een dijk rond de stad.','In 1629 gaf de stad zich over.'],
   les:{jong:'Den Bosch was moeilijk te veroveren, want overal was water. Frederik Hendrik bouwde een dijk en pompte het water weg. In 1629 gaf de stad zich over.',

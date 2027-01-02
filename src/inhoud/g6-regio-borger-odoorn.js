@@ -133,7 +133,7 @@ R.uitgewerkt = [
   doe:[['ab','Teken een fort met een gracht.'],['abc','Bouw een schans van zand met een gracht.'],
        ['cd','Waarom was een weg door het moeras zo belangrijk?'],['de','Hoe weten we dat de schans bestond als je er niets meer van ziet?'],['e','Moet je de schans opnieuw bouwen? Waarom wel of niet?']],
   klas:{voor:'Wat is een fort?',na:'Ontwerp samen een schans op papier met grachten en bastions.'}},
- {nr:9,titel:'Titia en Picardt',periode:'1600–1668',j:1685,g:'Wie bouwde de hunebedden?',tv:6,
+ {nr:9,titel:'Titia en Picardt',periode:'1600–1668',j:1685,g:'Titia Brongersma onderzoekt een hunebed',tv:6,
   kern:'hoe Picardt dacht dat reuzen hunebedden bouwden, en Titia Brongersma in 1685 iets anders ontdekte',
   hints:['Picardt dacht dat reuzen de hunebedden bouwden.','Titia Brongersma was een dichteres uit Friesland.','Je mag niet op een hunebed klimmen.'],
   les:{jong:'Vroeger dachten mensen dat reuzen de hunebedden hadden gebouwd. In 1685 liet Titia Brongersma graven onder het hunebed bij Borger. Ze vond potten met botten. Zo bleek dat het graven van gewone mensen waren.',

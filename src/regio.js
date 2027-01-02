@@ -161,7 +161,7 @@ SCHERMEN.werkblad=function(p){
   if(!regioKlaar(p.regio)) return `<div class="wrap smal">${regioLaadHtml()}</div>`;
   const r=REGIO[p.regio], c=vensterVan(p.regio,p.nr); if(!c) return SCHERMEN.regio();
   const lt=p.lt||'c', L=LEEFTIJDEN.find(x=>x.id===lt), wie=p.wie||'leerling', jong=['a','b'].includes(lt);
-  const vragen=c.vragen.map(lijstMC).slice(0,2);
+  const vragen=(jong?jongVragen(c):c.vragen.map(lijstMC)).slice(0,2);   // kc31b: jong alleen vragen waarvan het antwoord in de makkelijke les staat
   const terug=wie==='leerling'?`go('regioVenster',{regio:'${r.id}',nr:${c.nr}})`:wie==='docent'?`go('regioDocent')`:`go('opstapVenster',{regio:'${r.id}',nr:${c.nr}})`;
   const r2=RNG(c.nr*31+lt.charCodeAt(0)), opties=q=>r2.shuffle([q.goed].concat(q.fout));
   const lijnen=n=>`<div class="wblijnen">${'<i></i>'.repeat(n)}</div>`;
@@ -224,16 +224,16 @@ SCHERMEN.opstapVenster=function(p){
   if(!regioKlaar(p.regio)) return `<div class="wrap smal">${regioLaadHtml()}</div>`;
   const r=REGIO[p.regio], c=vensterVan(p.regio,p.nr); if(!c) return SCHERMEN.opstap();
   const o=opstapStaat(), lt=p.lt||o.lt||'c', doe=doeVoor(c,lt), sleutel=r.id+'.'+c.nr, gedaan=(o.vink||{})[sleutel]||[];
-  const jong=['a','b'].includes(lt), mc=c.vragen.map(lijstMC), r2=RNG(c.nr*17+lt.charCodeAt(0));
+  const jong=['a','b'].includes(lt), mc=jong?jongVragen(c):c.vragen.map(lijstMC), r2=RNG(c.nr*17+lt.charCodeAt(0));
   const mcHtml=(q,i)=>`<div class="osvraag" data-i="${i}"><p><b>${i+1}.</b> ${q.vraag}</p><div class="osopties">${r2.shuffle([q.goed].concat(q.fout)).map(x=>`<button class="optie" data-goed="${x===q.goed?1:0}" onclick="opstapAntwoord(this)">${esc(x)}</button>`).join('')}</div><p class="osuitleg klein" hidden>${esc(q.uitleg||Cap(c.kern)+".")}</p></div>`;
   // volgorde: meerkeuze, tijdvraag, meerkeuze, open bespreekvraag (jong: meerkeuze en tijdvraag); nooit meer dan twee meerkeuze op rij
-  const tijd=tijdVraagHtml(r,c,1,lt), blokken=jong?[mcHtml(mc[0],0),tijd||mcHtml(mc[1],1)]:(tijd?[mcHtml(mc[0],0),tijd,mcHtml(mc[1],2),openVraagHtml(c,3)]:[mcHtml(mc[0],0),mcHtml(mc[1],1),openVraagHtml(c,2)]);
+  const tijd=tijdVraagHtml(r,c,1,lt), blokken=jong?[mc[0]?mcHtml(mc[0],0):'',tijd||(mc[1]?mcHtml(mc[1],1):'')].filter(Boolean):(tijd?[mcHtml(mc[0],0),tijd,mcHtml(mc[1],2),openVraagHtml(c,3)]:[mcHtml(mc[0],0),mcHtml(mc[1],1),openVraagHtml(c,2)]);
   return `<section class="foto paginakop regiokop" style="border-radius:0;min-height:200px"><div class="wrap" style="width:100%;padding-bottom:0"><button class="terug" onclick="go('opstap')">← Alle plekken</button>
      <span class="eyebrow" style="display:block;margin-top:10px">${esc(c.titel)} · ${esc(c.periode)}</span><h1>${esc(c.plek.naam)}</h1></div></section>
    <div class="wrap smal">
     <div class="kaart">${leeftijdKeuze(lt,'opstapLeeftijd')}<p class="klein"><b>Waar:</b> ${esc(c.plek.waar)}</p><p class="klein zacht">${esc(c.plek.let)}</p></div>
     <div class="kaart"><h3 class="kaartkop">Lees samen</h3><p class="regioles">${esc(lesVoor(c,lt))}</p><button class="rmknop" onclick="opstapVoorlezen(this)">🔊 Lees voor</button></div>
-    <div class="kaart"><h3 class="kaartkop">Weet je het?</h3>${blokken.join('')}</div>
+    ${blokken.length?`<div class="kaart"><h3 class="kaartkop">Weet je het?</h3>${blokken.join('')}</div>`:''}
     <div class="kaart"><h3 class="kaartkop">Doe het op de plek zelf</h3><ul class="vinklijst">${doe.map((x,i)=>`<li><label><input type="checkbox" ${gedaan.includes(i)?'checked':''} onchange="opstapVink('${sleutel}',${i},this.checked)"> ${esc(x)}</label></li>`).join('')}</ul></div>
     <div class="voet" style="justify-content:flex-start"><button class="knop" onclick="go('werkblad',{regio:'${r.id}',nr:${c.nr},lt:'${lt}',wie:'ouder'})">Werkblad printen</button></div>
     ${bronRegel(r,c)}

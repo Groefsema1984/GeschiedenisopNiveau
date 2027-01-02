@@ -13,7 +13,7 @@ R.vensters = [
 R.kort = 'Westerwolde (onderwijs)';
 R.intro = 'De Onderwijscanon van Westerwolde gaat over de middeleeuwen: de tijd van monniken en ridders. Je leert over het landschap, de esdorpen, de Hasseberg, de burcht van Wedde, de oude kerken en het klooster van Ter Apel. Veel sporen uit die tijd kun je nog zelf gaan bekijken.';
 R.uitgewerkt = [
-{nr:1,titel:'Middeleeuwen in Westerwolde',periode:'500',j:500,g:'De tijd van monniken en ridders',tv:2,
+{nr:1,titel:'Middeleeuwen in Westerwolde',periode:'500',j:500,g:'Leven in Westerwolde rond 500',tv:3,
   kern:'wat de middeleeuwen waren en welke sporen je in Westerwolde nog vindt',
   hints:['De middeleeuwen duurden van ongeveer 500 tot 1500.','Het is de tijd van monniken en ridders.','Kijk naar oude kerken, burchten en kloosters.'],
   les:{jong:'De middeleeuwen waren heel lang geleden. Het was de tijd van ridders en monniken. Ridders woonden in een burcht. Monniken woonden in een klooster. In Westerwolde kun je nog dingen uit die tijd zien. Bijvoorbeeld oude kerken en een klooster.',

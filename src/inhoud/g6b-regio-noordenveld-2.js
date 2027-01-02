@@ -2,7 +2,7 @@
 (function(){
 const R = REGIO['drenthe/noordenveld'];
 R.uitgewerkt.push(
- {nr:12,titel:'Maatschappij van Weldadigheid',periode:'1823 - 1859',j:1823,g:'Gestichten voor wezen en bedelaars',tv:7,
+ {nr:12,titel:'Maatschappij van Weldadigheid',periode:'1823 - 1859',j:1823,g:'Gestichten voor wezen en bedelaars',tv:8,
   kern:'hoe de Maatschappij van Weldadigheid armen wilde helpen en grote gestichten bouwde',
   hints:['De Maatschappij werd opgericht door Johannes van den Bosch.','In Veenhuizen kwamen drie grote gestichten.','In 1859 nam de regering de gestichten over.'],
   les:{jong:'Johannes van den Bosch wilde arme mensen helpen. Ze kregen een klein boerderijtje en een stukje grond. In Veenhuizen bouwde hij grote gebouwen voor weeskinderen en bedelaars. De kinderen gingen naar school, maar moesten ook hard werken.',
@@ -16,7 +16,7 @@ R.uitgewerkt.push(
   doe:[['ab','Teken een klein boerderijtje met een moestuin.'],['abc','Maak een dagrooster van een kind in het gesticht.'],
        ['cd','Waarom dacht Van den Bosch dat werken op het land arme mensen zou helpen?'],['de','Wat ging er goed en wat ging er mis met dit plan?'],['e','Hoe helpen we arme mensen nu, en wat is er anders dan toen?']],
   klas:{voor:'Wat betekent het woord weldadigheid volgens jou?',na:'Bespreek samen: hoe zou jij arme mensen helpen?'}},
- {nr:13,titel:'Johannes Tonckens',periode:'1834 - 1908',j:1834,g:'Een rijke burgemeester van Norg',tv:8,
+ {nr:13,titel:'Johannes Tonckens',periode:'1834 - 1908',j:1834,g:'Johannes Tonckens wordt geboren',tv:8,
   kern:'hoe de familie Tonckens op de Tonckensborg woonde en Johannes Tonckens burgemeester werd',
   hints:['De familie Tonckens werd rijk door een erfenis.','Ze woonden in het Huis te Westervelde.','Het Tonckensbos is vrij toegankelijk.'],
   les:{jong:'De familie Tonckens was heel rijk. Ze woonden in een groot huis bij Westervelde. Johannes Tonckens werd burgemeester van Norg. Bij het huis ligt een bos. Daar mag iedereen wandelen.',
@@ -72,7 +72,7 @@ R.uitgewerkt.push(
   doe:[['ab','Teken een molen met wieken.'],['abc','Zoek uit waar olie uit zaden voor werd gebruikt.'],
        ['cd','Waarom zijn er nu zo weinig molens die nog werken?'],['de','Waarom zetten mensen zich in om een molen te bewaren?'],['e','Wat zegt een molen over hoe mensen vroeger energie gebruikten?']],
   klas:{voor:'Waar wordt meel van gemaakt?',na:'Bak samen iets van meel en vertel hoe het gemaakt wordt.'}},
- {nr:17,titel:'Hindericus Scheepstra',periode:'1859 - 1913',j:1859,g:'De schrijver van Ot en Sien',tv:8,
+ {nr:17,titel:'Hindericus Scheepstra',periode:'1859 - 1913',j:1859,g:'Hindericus Scheepstra wordt geboren',tv:8,
   kern:'hoe Rieks Scheepstra uit Roden schoolmeester werd en leesboekjes schreef over Ot en Sien',
   hints:['Hij werd geboren in Roden.','Hij schreef leesboekjes samen met Jan Ligthart.','Op de Brink van Roden staat een beeld van Ot en Sien.'],
   les:{jong:'Rieks Scheepstra kwam uit Roden. Hij werd meester op school. Hij schreef boekjes waarmee kinderen leerden lezen. Die gingen over Ot en Sien. Op de Brink in Roden staat een beeld van Ot en Sien.',
@@ -86,7 +86,7 @@ R.uitgewerkt.push(
   doe:[['ab','Teken Ot en Sien die buiten spelen.'],['abc','Schrijf een kort leesverhaal voor een kleuter.'],
        ['cd','Hoe ziet het leven van Ot en Sien eruit vergeleken met dat van jou?'],['de','Waarom speelden de verhalen zich af op het platteland?'],['e','Hoe beïnvloedt een leesboek wat kinderen normaal vinden?']],
   klas:{voor:'Met welk boek leerde jij lezen?',na:'Maak samen een leesboekje voor groep 3.'}},
- {nr:18,titel:'Gemeentehuizen',periode:'1864 - 1998',j:1864,g:'Van drie gemeenten naar één',tv:8,
+ {nr:18,titel:'Gemeentehuizen',periode:'1864 - 1998',j:1998,g:'Van drie gemeenten naar één',tv:10,
   kern:'hoe Roden, Peize en Norg eigen gemeenten waren en in 1998 Noordenveld werden',
   hints:['De gemeenten ontstonden in de Franse tijd.','Roden, Peize en Norg kregen elk een eigen gemeentehuis.','In 1998 werden ze samen de gemeente Noordenveld.'],
   les:{jong:'Vroeger waren Roden, Peize en Norg drie aparte gemeenten. Ze hadden elk een eigen gemeentehuis. In 1998 werden ze samen één gemeente: Noordenveld. Het gemeentehuis staat nu in Roden.',

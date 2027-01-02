@@ -16,7 +16,7 @@ R.uitgewerkt.push(
   doe:[['ab','Teken een boom met spijkers erin.'],['abc','Vraag thuis naar een oud huismiddeltje.'],
        ['cd','Waarom leek het soms alsof het middel hielp?'],['de','Wat is het verschil tussen bijgeloof en wetenschap?'],['e','Waarom geloven mensen nu nog in middeltjes die niet bewezen zijn?']],
   klas:{voor:'Wat doe jij als je ziek bent?',na:'Maak samen een poster: bijgeloof of wetenschap?'}},
- {nr:12,titel:'Taco Mesdag',periode:'1829',j:1829,g:'Schilders in Vries',tv:8,
+ {nr:12,titel:'Taco Mesdag',periode:'1829',j:1829,g:'Schilder Taco Mesdag wordt geboren',tv:8,
   kern:'hoe Taco Mesdag Drenthe schilderde en in Vries schilderes Geesje van Calcar ontmoette',
   hints:['Taco Mesdag werd in 1829 in Groningen geboren.','Hij schilderde vooral Drentse landschappen.','Hij trouwde met de schilderes Geesje van Calcar.'],
   les:{jong:'Taco Mesdag was een schilder. Hij schilderde de heide, de bomen en de hunebedden van Drenthe. In Vries ontmoette hij Geesje van Calcar. Zij schilderde ook. Ze trouwden en schilderden samen.',

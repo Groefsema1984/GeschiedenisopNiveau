@@ -44,7 +44,7 @@ R.uitgewerkt.push(
   doe:[['ab','Teken een soldaat in uniform van vroeger.'],['abc','Maak een plattegrond van een kazerne met slaapzalen en een oefenterrein.'],
        ['cd','Wat is mobilisatie?'],['de','Zoek uit wat er met de kazerneterreinen in Ede is gebeurd.'],['e','Heeft Nederland een leger nodig? Leg uit.']],
   klas:{voor:'Wat doet een soldaat?',na:'Bespreek samen wat er met een leeg kazerneterrein moet gebeuren.'}},
- {nr:15,titel:'Helene en haar geestelijk goed',periode:'vanaf 1907',j:1907,g:'Een museum vol Van Gogh',tv:9,
+ {nr:15,titel:'Helene en haar geestelijk goed',periode:'vanaf 1907',j:1938,g:'Het museum van Helene Kröller-Müller gaat open',tv:9,
   kern:'hoe Helene Kröller-Müller veel werk van Van Gogh verzamelde en in 1938 haar museum opende',
   hints:['Ze kocht vanaf 1907 werk van Van Gogh.','Ze had een adviseur die Bremmer heette.','Het museum opende in 1938.'],
   les:{jong:'Helene Kröller-Müller hield heel veel van kunst. Ze kocht schilderijen van Vincent van Gogh. Ze had er heel veel. In 1938 opende ze een museum in de bossen van de Veluwe. Daar kun je de schilderijen nog steeds zien.',

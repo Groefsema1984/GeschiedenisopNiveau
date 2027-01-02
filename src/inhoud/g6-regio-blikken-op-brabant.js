@@ -43,7 +43,7 @@ R.vensters = [
 R.kort = 'Blikken op Brabant';
 R.intro = 'Blikken op Brabant vertelt in 34 vensters de geschiedenis van heel Noord-Brabant: van grafheuvels en hertogen tot Van Gogh, Philips en de Brabanders van nu.';
 R.uitgewerkt = [
-{nr:1,titel:'Grafheuvels',periode:'10.000 v.Chr.-0',j:-1500,g:'Sporen van de eerste bewoners',tv:1,
+{nr:1,titel:'Grafheuvels',periode:'10.000 v.Chr.-0',j:-1500,g:'Sporen van de eerste bewoners',tvOok:[1],tv:2,
   kern:'hoe de eerste mensen in Brabant grafheuvels achterlieten',
   hints:['In de ijstijd was Brabant een koude toendra.','In Drenthe staan hunebedden, in Brabant liggen grafheuvels.','Een grafheuvel is een heuvel over een graf.'],
   les:{jong:'Heel lang geleden was het in Brabant ijskoud. Er groeiden geen bomen. Later kwamen er mensen wonen. Ze begroeven hun doden onder een heuvel van aarde.',

@@ -558,7 +558,8 @@ details.voorbeeld .leestekst{margin-top:8px}
 #printcert .pc-lijn{font-size:1.2em;text-align:left;margin:18px 0}
 #printcert .pc-voet{font-size:.9em;opacity:.7;margin-top:18px}
 #printcert .pc-knoppen{text-align:center;margin:18px 0}
-@media print{body>*:not(#printcert){display:none!important}#printcert{position:static;padding:0}#printcert .pc-knoppen{display:none}}
+/* kc31b: alleen als er echt een certificaat open staat; anders bleef de afdruk leeg (Ouders, Mijn regio, werkblad) */
+@media print{body:has(>#printcert)>*:not(#printcert){display:none!important}#printcert{position:static;padding:0}#printcert .pc-knoppen{display:none}}
 /* vloeiend lezen: het woord of de zin flitst even, daarna verschijnen de keuzes */
 .flitswoord{display:flex;align-items:center;justify-content:center;min-height:84px;margin:8px 0 16px;padding:12px 16px;border:2px dashed var(--lijn);border-radius:12px;font-family:var(--tekst);font-size:34px;font-weight:600;letter-spacing:.5px;text-align:center}
 .flitswoord.zin{font-size:24px;font-weight:500}

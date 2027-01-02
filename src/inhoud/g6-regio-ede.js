@@ -62,7 +62,7 @@ R.uitgewerkt = [
   doe:[['ab','Teken een lange boerderij met mensen en dieren onder één dak.'],['abc','Maak een beeldje van klei van een godin of god.'],
        ['cd','Waarom woonden mensen en dieren onder één dak?'],['de','Zoek op de kaart waar de limes liep.'],['e','Is een grens tussen volken goed of slecht? Leg uit.']],
   klas:{voor:'Wat weet je over de Romeinen?',na:'Bespreek samen hoe het was om naast een grote grens te wonen.'}},
- {nr:4,titel:'Buurschappen',periode:'vanaf 500',j:500,g:'Samen het dorp besturen',tv:2,
+ {nr:4,titel:'Buurschappen',periode:'vanaf 500',j:500,g:'Samen het dorp besturen',tv:3,
   kern:'hoe boeren in buurschappen samen afspraken maakten, en één buurt nog steeds bestaat',
   hints:['De grondeigenaren bestuurden samen de buurt.','Ze maakten afspraken over wegen en sloten.','De buurt Ede en Veldhuizen bestaat nog steeds.'],
   les:{jong:'Vroeger maakten boeren samen afspraken. Wie maakt de sloot schoon? Waar mogen de schapen grazen? Zo\'n groep heette een buurschap. De buurt Ede en Veldhuizen bestaat nog steeds. Elk jaar komen ze samen.',
