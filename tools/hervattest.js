@@ -51,6 +51,45 @@ let fouten = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); i
   const t2 = await p.evaluate(() => { let fout = ''; try { if (typeof toetsVerlengen === 'function') { SES.antw = SES.items.slice(0, SES.i).map((it, k) => ({ it, res: { goed: k % 3 !== 0 } })); toetsVerlengen(); } } catch (e) { fout = e.message }
     return { soort: SES && SES.soort, fout, set: !SES.gezien || SES.gezien instanceof Set }; });
   ok(t2.soort === 'toets' && !t2.fout && t2.set, 'niveautoets na herladen: extra vragen zonder fout (' + JSON.stringify(t2) + ')');
+  // 2e controle 1-1-2027 (expert ICT): na herladen de toets afmaken tot en met de uitslag, met goede én foute antwoorden.
+  // Een vraag met een functie in v (zoals v.toon bij "samen 100") verloor die bij het bewaren, dan liep de toets vast.
+  await p.evaluate(() => { S = nieuweStaat(); S.naam = 'Kim'; S.klas = 6; S.niv = 3; S.toetsen = []; bewaar(false); startToets(3);
+    const fnLd = Object.keys(LD).find(k => { try { const v = LD[k].gen(RNG(12345)); return v && typeof v === 'object' && Object.values(v).some(w => typeof w === 'function'); } catch (e) { return false; } });
+    window.__fnLd = fnLd || '';
+    if (fnLd) { const vs = (typeof vormen === 'function' ? vormen(LD[fnLd]) : ['open']).filter(x => ['open', 'mc'].includes(x)); if (vs.length) SES.items[SES.i + 1] = maakItem(fnLd, { bron: 'toets', vorm: vs[0], seed: 12345 }); }
+    volgendeItem(); toetsBewaar(); });
+  vraag = null; antwoord = true; await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1200);
+  const af = await p.evaluate(async () => { const uit = { fout: '', goed: 0, fout_: 0, ander: 0, fn: false, stappen: 0 };
+    try { for (let k = 0; k < 200 && SES && SES.soort === 'toets' && scherm === 'quiz' && Q && Q.it; k++) { const it = Q.it, wilGoed = k % 2 === 0; uit.stappen++;
+        if (it.v && Object.values(it.v).some(w => typeof w === 'function')) uit.fn = true;
+        if (it.vorm === 'mc' && it.opties) { const i = it.opties.findIndex(o => wilGoed ? o.goed : !o.goed); Q.keuze = i < 0 ? 0 : i; document.querySelectorAll('.optie')[Q.keuze] && document.querySelectorAll('.optie')[Q.keuze].classList.add('gekozen'); }
+        else if (it.vorm === 'open' && document.querySelector('#antw')) { document.querySelector('#antw').value = wilGoed ? String(it.antw).replace('.', ',') : (typeof it.antw === 'number' ? String(it.antw * 7 + 13) : 'qqqq'); }
+        else { uit.ander++; SES.res.push(true); SES.antw.push({ it, res: { goed: true, zeker: true, gegeven: '', juist: '' } }); SES.i++; volgendeItem(); continue; }
+        const voor = SES.i; indienen(true); await new Promise(r => setTimeout(r, 20));
+        if (SES && SES.soort === 'toets' && SES.i === voor && scherm === 'quiz') { uit.ander++; SES.res.push(true); SES.antw.push({ it, res: { goed: true, zeker: true, gegeven: '', juist: '' } }); SES.i++; volgendeItem(); }
+        else if (SES && SES.antw && SES.antw.length) { const a = SES.antw[SES.antw.length - 1]; if (a && a.res && a.res.goed) uit.goed++; else uit.fout_++; } } }
+    catch (e) { uit.fout = e.message; }
+    uit.scherm = scherm; uit.fnLd = window.__fnLd; return uit; });
+  ok(!af.fout && af.scherm !== 'quiz' && af.fout_ > 0 && (!af.fnLd || af.fn), 'niveautoets na herladen afgemaakt tot de uitslag, met foute antwoorden (' + JSON.stringify(af) + ')');
+  // idem voor de instaptoets: na herladen afmaken tot de plaatsing
+  await p.evaluate(() => { S = nieuweStaat(); S.naam = 'Kim'; S.klas = 6; S.niv = 0; S.toetsen = []; bewaar(false); startInstap();
+    const fnLd = Object.keys(LD).find(k => { try { const v = LD[k].gen(RNG(12345)); return v && typeof v === 'object' && Object.values(v).some(w => typeof w === 'function'); } catch (e) { return false; } });
+    window.__fnLd = '';
+    if (fnLd) { const vs = (typeof vormen === 'function' ? vormen(LD[fnLd]) : ['open']).filter(x => ['open', 'mc'].includes(x)); if (vs.length) 0 && maakItem(fnLd, { bron: 'toets', vorm: vs[0], seed: 12345 }); }
+    volgendeItem(); toetsBewaar(); });
+  vraag = null; antwoord = true; await p.reload({ waitUntil: 'load' }); await p.waitForTimeout(1200);
+  const ai = await p.evaluate(async () => { const uit = { fout: '', goed: 0, fout_: 0, ander: 0, fn: false, stappen: 0 };
+    try { for (let k = 0; k < 200 && SES && SES.soort === 'instap' && scherm === 'quiz' && Q && Q.it; k++) { const it = Q.it, wilGoed = k % 2 === 0; uit.stappen++;
+        if (it.v && Object.values(it.v).some(w => typeof w === 'function')) uit.fn = true;
+        if (it.vorm === 'mc' && it.opties) { const i = it.opties.findIndex(o => wilGoed ? o.goed : !o.goed); Q.keuze = i < 0 ? 0 : i; document.querySelectorAll('.optie')[Q.keuze] && document.querySelectorAll('.optie')[Q.keuze].classList.add('gekozen'); }
+        else if (it.vorm === 'open' && document.querySelector('#antw')) { document.querySelector('#antw').value = wilGoed ? String(it.antw).replace('.', ',') : (typeof it.antw === 'number' ? String(it.antw * 7 + 13) : 'qqqq'); }
+        else { uit.ander++; instapAntwoord({ goed: true, zeker: true, gegeven: '', juist: '' }); continue; }
+        const voor = SES.i; indienen(true); await new Promise(r => setTimeout(r, 20));
+        if (SES && SES.soort === 'instap' && SES.i === voor && scherm === 'quiz') { uit.ander++; instapAntwoord({ goed: true, zeker: true, gegeven: '', juist: '' }); }
+        else if (SES && SES.res && SES.res.length) { if (SES.res[SES.res.length - 1]) uit.goed++; else uit.fout_++; } } }
+    catch (e) { uit.fout = e.message; }
+    uit.scherm = scherm; uit.fnLd = window.__fnLd; return uit; });
+  ok(!ai.fout && ai.scherm !== 'quiz' && ai.fout_ > 0 && (!ai.fnLd || ai.fn), 'instaptoets na herladen afgemaakt tot de uitslag, met foute antwoorden (' + JSON.stringify(ai) + ')');
   ok(!js.length, 'geen JavaScript-fouten' + (js.length ? ': ' + js[0] : ''));
   await b.close(); console.log(fouten ? fouten + ' fout(en)' : 'Toets hervatten: goed'); process.exit(fouten ? 1 : 0);
 })();

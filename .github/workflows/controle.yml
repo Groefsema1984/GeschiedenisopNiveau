@@ -88,6 +88,7 @@ jobs:
           POORT=8765 node tools/herstel11test.js
           POORT=8765 node tools/bezigproeftest.js
           POORT=8765 node tools/hervattest.js
+          POORT=8765 node tools/herstel2test.js
           POORT=8765 node tools/vrijtekstest.js
           POORT=8765 node tools/stemreservetest.js
           node tools/apptest.js
