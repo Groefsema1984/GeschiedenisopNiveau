@@ -45,7 +45,7 @@ R.uitgewerkt.push(
   doe:[['ab','Teken een stoomboot met een schoorsteen.'],['abc','Zoek de route Leiden–Aalsmeer–Amsterdam op een kaart.'],
        ['cd','Waarom was de stoomboot sneller dan de trekschuit?'],['de','Waarom verloor de boot het van de trein?'],['e','Welk vervoer van nu zou over honderd jaar verdwenen kunnen zijn?']],
   klas:{voor:'Met welk vervoer ben jij weleens op reis geweest?',na:'Maak samen een dienstregeling met eerste en tweede klas.'}},
- {nr:16,titel:'Pionieren in de polder van Dik Trom',periode:'1858',j:1858,g:'Opgroeien in de nieuwe polder',tv:8,
+ {nr:16,titel:'Pionieren in de polder van Dik Trom',periode:'1858',j:1858,g:'Schrijver Kieviet (van Dik Trom) wordt geboren',tv:8,
   kern:'het zware leven van de eerste bewoners van de Haarlemmermeer',
   hints:['De schrijver van Dik Trom werd in Hoofddorp geboren.','De eerste bewoners hadden het zwaar.','Veel mensen werden ziek.'],
   les:{jong:'De schrijver van Dik Trom werd in 1858 in Hoofddorp geboren. Toen was de polder net droog. Het leven was zwaar. Arbeiders woonden in hutten en veel mensen werden ziek. In Dik Trom zie je het dorp van zijn jeugd terug.',

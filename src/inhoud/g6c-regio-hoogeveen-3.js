@@ -58,7 +58,7 @@ R.uitgewerkt.push(
   doe:[['ab','Teken de Hoofdstraat met water en bootjes.'],['abc','Vergelijk een oude foto van de Hoofdstraat met nu.'],
        ['cd','Waarom werden de vaarten gedempt?'],['de','Waarom is dempen met afval een slecht idee?'],['e','Zou je het water terug willen in de Hoofdstraat? Waarom wel of niet?']],
   klas:{voor:'Wie kent een straat waar vroeger water was?',na:'Teken samen een plattegrond van Hoogeveen met water en zonder water.'}},
- {nr:27,titel:'De boot van Pesse wordt gevonden',periode:'1955',j:1955,g:'De oudste boot ter wereld',tv:10,
+ {nr:27,titel:'De boot van Pesse wordt gevonden',periode:'1955',j:1955,g:'De oudste boot ter wereld wordt gevonden',tv:10,
   kern:'hoe bij Pesse een boot van 10.000 jaar oud werd gevonden',
   hints:['De boot is gemaakt van een dennenboom.','Hij werd gevonden bij de aanleg van de snelweg.','Hij is ongeveer 10.000 jaar oud.'],
   les:{jong:'Bij Pesse werd een heel oude boot gevonden. Het is een uitgeholde boomstam. Hij is ongeveer tienduizend jaar oud. Het is waarschijnlijk de oudste boot van de hele wereld.',

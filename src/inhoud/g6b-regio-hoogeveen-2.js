@@ -2,7 +2,7 @@
 (function(){
 const R = REGIO['drenthe/hoogeveen'];
 R.uitgewerkt.push(
- {nr:12,titel:'Leopold graaf van Limburg Stirum wordt geboren',periode:'1758',j:1758,g:'Van Hollandscheveld naar het landsbestuur',tv:7,
+ {nr:12,titel:'Leopold graaf van Limburg Stirum wordt geboren',periode:'1758',j:1758,g:'Leopold van Limburg Stirum wordt geboren',tv:7,
   kern:'hoe Leopold van Limburg Stirum uit Hoogeveen in 1813 mee de macht overnam',
   hints:['Hij werd geboren op landhuis Vriesenlust.','Hij was gouverneur van Den Haag.','In 1813 vormde hij een driemanschap.'],
   les:{jong:'Leopold werd in 1758 geboren in een landhuis bij Hoogeveen. Hij werd een belangrijke man in het leger. Toen de Fransen in 1813 weggingen, hielp hij aan een nieuw bestuur.',

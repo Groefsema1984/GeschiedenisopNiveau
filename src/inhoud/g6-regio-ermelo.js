@@ -105,7 +105,7 @@ R.uitgewerkt = [
   doe:[['ab','Teken een Romeinse soldaat met schild en helm.'],['abc','Bouw een marskamp van zand met een wal en vier poorten.'],
        ['cd','Waarom waren Romeinse soldaten zo ver van huis?'],['de','Zoek uit hoe archeologen een hoogtekaart gebruiken.'],['e','Zou jij in een Romeins leger willen dienen? Leg uit.']],
   klas:{voor:'Wat weet je over Romeinse soldaten?',na:'Bespreek samen hoe je in één avond een kamp bouwt.'}},
- {nr:6,titel:'Potstalmethode',periode:'vanaf 500',j:500,g:'Schapen, plaggen en mest',tv:2,
+ {nr:6,titel:'Potstalmethode',periode:'vanaf 500',j:500,g:'Schapen, plaggen en mest',tv:3,
   kern:'hoe boeren rond Drie met schapen, plaggen en mest hun akkers vruchtbaar maakten',
   hints:['Overdag liepen de schapen op de hei.','\'s Nachts stonden ze op heideplaggen.','Zo kregen de boeren mest voor de akker.'],
   les:{jong:'Vroeger hadden boeren bij Ermelo veel schapen. Overdag liepen de schapen op de hei. \'s Nachts stonden ze in een stal op stukken heide. Die raakten vol mest. Die mest ging op de akker. Zo groeide het graan beter.',

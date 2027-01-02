@@ -199,7 +199,7 @@ R.uitgewerkt = [
   doe:[['ab','Teken een polder met een dijk en een sluis.'],['abc','Maak een sluis van karton en laat water erdoor.'],
        ['cd','Wat is een polder?'],['de','Zoek uit hoe een sluis werkt.'],['e','Waarom is een dijk alleen niet genoeg om land droog te houden? Leg uit.']],
   klas:{voor:'Wat weet je over polders?',na:'Bespreek samen: wie zorgt er nu voor de dijken?'}},
-{nr:13,titel:'Gelderse onafhankelijkheidsstrijd',periode:'1400-1520',j:1471,g:'Putten in de oorlog om Gelre',tv:4,
+{nr:13,titel:'Gelderse onafhankelijkheidsstrijd',periode:'1400-1520',j:1490,g:'Putten wordt voor het eerst verwoest',tv:4,
   kern:'hoe Putten tussen 1490 en 1517 vier keer werd verwoest in de oorlogen van Gelre',
   hints:['Gelre wilde vrij blijven.','Bourgondische troepen kwamen naar Putten.','Putten werd vier keer verwoest.'],
   les:{jong:'Gelre wilde zelf de baas blijven. Maar de machtige hertogen van Bourgondië wilden Gelre hebben. Er kwam oorlog. Soldaten trokken door de Veluwe. Ze staken Putten in brand. Dat gebeurde wel vier keer. Voor de mensen was dat heel erg.',

@@ -116,7 +116,7 @@ R.uitgewerkt = [
   vragen:['Waarom groeven boeren sloten in het veen?|Om het water af te voeren|Om te vissen|Om te zwemmen|Om goud te zoeken',
           'Wat gebeurde er toen het veen droog werd?|De grond zakte|De grond werd hoger|Er groeiden bergen|Er gebeurde niets',
           'Wat is een zijlvest?|Een soort waterschap|Een kerk|Een schip|Een kasteel',
-          'Welk kanaal werd in die tijd gegraven?|Het Damsterdiep|Het Noordzeekanaal|Het Amsterdam-Rijnkanaal|Het Suezkanaal'],
+          'Welk water in Groningen heet ook een diep?|Het Damsterdiep|Het Noordzeekanaal|Het Amsterdam-Rijnkanaal|Het Suezkanaal'],
   open:['Hoe heet een sluis die water naar zee laat stromen in Groningen?','zijl','een zijl','zijlen'],
   plek:{naam:'Damsterdiep',waar:'Tussen Groningen en Appingedam',let:'Fiets of wandel langs het water.'},
   doe:[['ab','Teken een boer die een sloot graaft.'],['abc','Zoek de sloot of het kanaal dat het dichtst bij je huis ligt.'],

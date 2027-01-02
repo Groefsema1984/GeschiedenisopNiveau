@@ -52,7 +52,7 @@ const PERSP_ALGEMEEN = p => [
 const PERSP_FOUT = (p,r) => { const alg=r.pick(PERSP_ALGEMEEN(p)), metTijd=/andere tijd/.test(alg[0]);   // niet twee keer "andere tijd"
   const ver=(PERSP_VER[p.soort]||[]).filter(x=>!(metTijd&&x==='tijd')), andere=r.shuffle(PERSP.filter(x=>x!==p&&ver.includes(x.soort)&&x.r!==p.r));
   const twee=[]; andere.forEach(x=>{ if(twee.length<2&&!twee.some(t=>t.soort===x.soort)) twee.push(x) });
-  return twee.map(x=>[x.r,`Nee, dat past bij ${x.ev}.`]).concat([alg]) };
+  return twee.map(x=>[x.r,"Nee, daar gaan deze uitspraken niet over."]).concat([alg]) };
 // voortgezet onderwijs (niveau 9-12): begrippen en werkwijze van de historicus
 const PERSP_VO = [
  'Wat betekent "perspectief" in geschiedenis?|Hoe iemand vanuit de eigen plek naar iets kijkt|Het jaartal waarin een gebeurtenis plaatsvond§Dat is de datering. Perspectief gaat over hoe iemand kijkt.|De plek op de kaart waar iets gebeurde§Het gaat om hoe iemand kijkt, niet om waar het gebeurde.|Of een bron waar of niet waar is§Dat is betrouwbaarheid. Perspectief gaat over de blik van de maker.',

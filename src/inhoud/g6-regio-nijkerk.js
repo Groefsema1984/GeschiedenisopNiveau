@@ -35,7 +35,7 @@ R.vensters = [
 R.kort = 'Nijkerk';
 R.intro = 'Nijkerk ligt op de grens van de Veluwe en de Gelderse Vallei, vlak bij het water van het vroegere Zuiderzeegebied, met Hoevelaken en Nijkerkerveen. Je leest over verdwenen dorpen, dijken en een stoomgemaal, de strijd tussen Gelre en Utrecht, Nijkerkers in Amerika, tabak en chocola, en de oorlog.';
 R.uitgewerkt = [
-{nr:1,titel:'Prehistorische nederzetting',periode:'2700-2400 v. Chr.',j:-2700,g:'Wonen aan een groot meer',tv:1,
+{nr:1,titel:'Prehistorische nederzetting',periode:'2700-2400 v. Chr.',j:-2700,g:'Wonen aan een groot meer',tvOok:[1],tv:2,
   kern:'hoe mensen in de steentijd bij een groot merengebied woonden',
   hints:['Ze woonden bij een groot meer.','Ze visten, jaagden en verbouwden graan.','Hun dorp verdween onder water.'],
   les:{jong:'Heel lang geleden woonden er al mensen bij Nijkerk. Hun dorp lag bij een groot meer. Ze vingen vis, jaagden op dieren en verbouwden graan. In de winter woonden ze op hogere grond. Later steeg het water en verdween het dorp in de golven.',

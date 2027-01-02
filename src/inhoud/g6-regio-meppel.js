@@ -16,7 +16,7 @@ R.vensters = [
 R.kort = 'Meppel';
 R.intro = 'Meppel ligt in het zuidwesten van Drenthe, op een plek waar riviertjes en vaarten samenkomen. Daardoor werd het een stad van schippers, handelaren, drukkers en fabrieken. Je leest over de Meppeler muggen, een verdwenen kasteel, de patriotten en een geheim krantje in de oorlog.';
 R.uitgewerkt = [
- {nr:1,titel:'De legende van de Meppeler muggen',periode:'1000',j:1000,g:'Een bijnaam die een erenaam werd',tv:3,
+ {nr:1,titel:'De legende van de Meppeler muggen',periode:'legende',j:1971,g:'Meppel krijgt een beeld van de muggen',tv:10,
   kern:'hoe een verhaal over een muggenwolk rond de toren Meppelers hun bijnaam gaf',
   hints:['Het verhaal speelt zich af bij de kerktoren.','Iemand dacht dat de toren in brand stond.','Bij de Grote Kerk staat een beeld van muggen.'],
   les:{jong:'Op een warme zomeravond dansten er heel veel muggen rond de kerktoren. Een jongen dacht dat het rook was. Brand! riep hij. Iedereen kwam met water aanrennen. Maar het waren alleen muggen. Daarom heten mensen uit Meppel nu Meppeler muggen.',

@@ -78,7 +78,7 @@ R.uitgewerkt = [
   doe:[['ab','Maak van zand een heuveltje in een bak water.'],['abc','Bak samen een plat brood zonder gist.'],
        ['cd','Zoek uit hoe een fuik werkt.'],['de','Bekijk de polder bij Waardhuizen en zoek de donk.'],['e','Wat kunnen archeologen wel en niet weten over mensen van 5000 jaar geleden?']],
   klas:{voor:'Wat is een moeras?',na:'Bespreek samen: hoe zou je in een moeras overleven?'}},
-{nr:2,titel:'De bronzen kokerbijl',periode:'1000 v.Chr.',j:-1000,g:'Een bijl van brons',tv:1,
+{nr:2,titel:'De bronzen kokerbijl',periode:'1000 v.Chr.',j:-1000,g:'Een bijl van brons',tvOok:[1],tv:2,
   kern:'hoe een bronzen kokerbijl bij Babyloniënbroek vertelt over de bronstijd',
   hints:['Brons is een mengsel van koper en tin.','Bij Babyloniënbroek is een kokerbijl gevonden.','De bijl heeft gebruikssporen.'],
   les:{jong:'Bij Babyloniënbroek vond iemand een bijl van brons. De bijl is wel 3000 jaar oud. Brons is sterker dan steen. Maar het was ook heel duur.',

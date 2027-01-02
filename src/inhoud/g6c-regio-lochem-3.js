@@ -58,7 +58,7 @@ R.uitgewerkt.push(
   doe:[['ab','Teken een gaslantaarn.'],['abc','Doe een uur alles zonder stroom en vertel hoe het was.'],
        ['cd','Waarom kwam gas eerst in de stad en later op het platteland?'],['de','Zoek uit hoe een watertoren werkt.'],['e','Welke voorziening kun jij het minst missen? Leg uit.']],
   klas:{voor:'Wat zou je missen zonder stroom?',na:'Bespreek samen: stad en platteland toen en nu.'}},
-{nr:29,titel:'Hendrik Willem Heuvel',periode:'1864 - 1926',j:1864,g:'Een meester die het boerenleven beschreef',tv:8,
+{nr:29,titel:'Hendrik Willem Heuvel',periode:'1864 - 1926',j:1864,g:'Hendrik Willem Heuvel wordt geboren',tv:8,
   kern:'hoe schoolmeester Heuvel het oude boerenleven in de Achterhoek beschreef en bewaarde',
   hints:['Hij werd geboren op een boerderij in Laren.','Hij werd schoolmeester.','Er is een museumboerderij.'],
   les:{jong:'Hendrik Willem Heuvel werd geboren op een boerderij bij Laren. Hij werd geen boer, maar meester. Hij schreef op hoe boeren vroeger leefden en werkten. Dankzij hem weten we daar veel van. Je kunt het zien in een museumboerderij.',
