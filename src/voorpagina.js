@@ -91,7 +91,7 @@ SCHERMEN.welkom = function () {
    </div></div></section>
    <section class="vpblok"><div class="vpin">
     <div class="kaart vpprivacy"><h3>Veilig en zonder reclame</h3><ul>
-     <li>Geen reclame, geen tracking-cookies en geen verkoop van gegevens.</li>
+     <li>Geen reclame, geen volgcookies en geen verkoop van gegevens.</li>
      <li>Van een leerling bewaren we zo weinig mogelijk: geen foto's, geen adres, geen geboortedatum.</li>
      ${VP.privacy ? `<li>${esc(VP.privacy)}</li>` : ''}</ul></div>
     <div class="kaart vpstart"><div><h3>${esc(VP.startKop)}</h3><p class="zacht">Log in en ga verder waar je gebleven was.</p></div><button class="knop" onclick="vpNaarInloggen()">Inloggen</button></div>
