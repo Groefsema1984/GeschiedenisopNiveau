@@ -455,7 +455,7 @@ if(/^#gsm=/.test(location.hash)){
 // maar met eigen opslag-sleutels, zodat de apps naast elkaar op hetzelfde apparaat (en dezelfde website) werken.
 const TON_SERVER = "";   // de Google Apps Script web-app van Geschiedenis op Niveau (leeg = testmodus: alles blijft op het apparaat)
 const DATA_ENDPOINT_URL = (typeof window!=="undefined"&&"TON_ENDPOINT" in window)?String(window.TON_ENDPOINT||""):TON_SERVER;   // window.TON_ENDPOINT='' geeft testmodus (alleen op dit apparaat)
-const BOUW = 'd348d6f855';
+const BOUW = '300155bf65';
 const APP_NAAM = 'Geschiedenis op Niveau';
 // Groepen en klassen. Geschiedenis begint in groep 5 (daar beginnen de methodes met de tijdvakken) en loopt tot klas 3
 // van het voortgezet onderwijs (de onderbouw, waar de kerndoelen mens en maatschappij gelden).
@@ -5583,7 +5583,7 @@ function meldLijst(){
   if(!MELD_LIJST) MELD_LIJST=fetch('meldwoorden.txt').then(r=>r.ok?r.text():Promise.reject(r.status)).then(meldLijstUitTekst).catch(()=>{MELD_LIJST=null;return null});
   return MELD_LIJST;
 }
-const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<\/?(?:b|i|em|strong|u|span|sub|sup|mark|small)(?:\s[^>]*)?>/gi,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/(<\/(?:b|i|em|strong|u|span|mark|small)>)(?=<(?:b|i|em|strong|u|span|mark|small)[\s>])/gi,'$1 ').replace(/<\/?(?:b|i|em|strong|u|span|sub|sup|mark|small)(?:\s[^>]*)?>/gi,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 // Kwaliteitsronde 27-12 (16): de melding bewaart de vraag zoals het kind hem zag. Bij een koppel-, volgorde-, tik-,
 // verbeter- of stappenvraag staat die niet in it.vraag maar in een eigen veld.
 function meldVraagTekst(it){ if(!it) return '';

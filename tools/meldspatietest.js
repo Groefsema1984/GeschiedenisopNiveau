@@ -16,5 +16,7 @@ moet('Regel een<br>regel twee', 'Regel een regel twee');
 moet('<p>Eerste</p><p>Tweede</p>', 'Eerste Tweede');
 moet('Kijk: <svg viewBox="0 0 1 1"><rect/></svg> wat zie je?', 'Kijk: [figuur] wat zie je?');
 moet('<div class="q">Vraag</div>', 'Vraag');
+moet('<span class="chip">she</span><span class="chip">has</span> a dog', 'she has a dog');  // woordchips naast elkaar (keuring 16)
+moet('<b>Let</b><i>op</i>', 'Let op');
 if (fout) process.exit(1);
 console.log('Meldtekst: opmaak zonder losse spatie, blokken met spatie');

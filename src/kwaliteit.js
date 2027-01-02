@@ -195,7 +195,7 @@ function meldLijst(){
   if(!MELD_LIJST) MELD_LIJST=fetch('meldwoorden.txt').then(r=>r.ok?r.text():Promise.reject(r.status)).then(meldLijstUitTekst).catch(()=>{MELD_LIJST=null;return null});
   return MELD_LIJST;
 }
-const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/<\/?(?:b|i|em|strong|u|span|sub|sup|mark|small)(?:\s[^>]*)?>/gi,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
+const meldTekst=(s,n)=>String(s==null?'':s).replace(/<svg[\s\S]*?<\/svg>/g,'[figuur]').replace(/(<\/(?:b|i|em|strong|u|span|mark|small)>)(?=<(?:b|i|em|strong|u|span|mark|small)[\s>])/gi,'$1 ').replace(/<\/?(?:b|i|em|strong|u|span|sub|sup|mark|small)(?:\s[^>]*)?>/gi,'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,n);
 // Kwaliteitsronde 27-12 (16): de melding bewaart de vraag zoals het kind hem zag. Bij een koppel-, volgorde-, tik-,
 // verbeter- of stappenvraag staat die niet in it.vraag maar in een eigen veld.
 function meldVraagTekst(it){ if(!it) return '';
