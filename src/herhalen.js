@@ -11,8 +11,9 @@ function onderhoudBij(it,res,x){
   if(!x.hd&&(x.b>=DREMPEL||(x.b>=.4&&res.goed&&!res.metHint))){ x.h=0; x.hd=nu+HERHAAL_DAGEN[0]*DAG }   // ook half geleerde stof krijgt een herhaalmoment (kwaliteitscontrole 31)
 }
 const zfWeekKlaar = k => { const f=S.fb[k]; return !!(f&&f.opgelost&&((f.na&&f.na<=Date.now())||(f.naGoed&&Date.now()-f.naGoed<DAG))) };   // Zeker-fout komt vandaag al terug (of kwam net terug): geen tweede keer als onderhoud
-const onderhoudDue = () => Object.entries(S.ld).filter(([k,x])=>LD[k]&&x.hd&&x.hd<=Date.now()&&!(S.fb[k]&&!S.fb[k].opgelost)&&!zfWeekKlaar(k)).sort((a,b)=>a[1].hd-b[1].hd);
-const herhaalNu = () => fbDue().length+onderhoudDue().length;
+const dagEinde = () => { const d=new Date(); d.setHours(0,0,0,0); return d.getTime()+DAG };   // alles wat vandaag aan de beurt is (2e controle 1-1-2027: de knop telde per dag, de ronde per uur)
+const onderhoudDue = (grens=Date.now()) => Object.entries(S.ld).filter(([k,x])=>LD[k]&&x.hd&&x.hd<=grens&&!(S.fb[k]&&!S.fb[k].opgelost)&&!zfWeekKlaar(k)).sort((a,b)=>a[1].hd-b[1].hd);
+const herhaalNu = () => { const g=dagEinde(); return fbDue(g).length+onderhoudDue(g).length };   // zelfde grens als de knop en de ronde
 // alle geplande herhalingen: foutenbank + onderhoud
 function herhaalPlanning(){
   const nu=Date.now(), p=[];
