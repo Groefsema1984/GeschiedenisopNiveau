@@ -47,6 +47,8 @@ jobs:
         run: node tools/meldgegeventest.js
       - name: Meldtekst zonder losse spatie voor een leesteken
         run: node tools/meldspatietest.js
+      - name: Melding altijd anoniem (ook gekoppeld)
+        run: node tools/meldanoniemtest.js
       - name: Afwisseling in vraagvormen (standaardroutine)
         run: node tools/vormmeting.js
       - name: Goed antwoord niet steeds het langste (lengtecheck)
