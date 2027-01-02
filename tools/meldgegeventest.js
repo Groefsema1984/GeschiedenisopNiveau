@@ -54,9 +54,9 @@ const wacht = () => new Promise(r => setTimeout(r, 20));
   ok(events.length === 0 && verstuurd.length === 1 && verstuurd[0].gegeven === 'fiets' && !('bij' in verstuurd[0]) && !('kg' in verstuurd[0]) && !('id' in verstuurd[0]),
     'met koppeling: het getypte antwoord gaat alleen los, zonder vlag kg en zonder welk kind (R5-01); geen gekoppeld meldevent (MG-07)');
   verstuurd.length = 0; events.length = 0; ctx.zet({ it, res: { goed: false, gegeven: 'insta emma', juist: 'licht' } }); ctx.meldStuur(); await wacht();
-  ok(events.length === 1 && events[0].gegeven === '[eigen antwoord]' && verstuurd.length === 0, 'met koppeling: zonder bruikbaar getypt antwoord gewoon het gekoppelde meldevent');
+  ok(events.length === 0 && verstuurd.length === 1 && !('gegeven' in verstuurd[0]) && verstuurd[0].juist === 'licht', 'met koppeling: zonder bruikbaar getypt antwoord een anonieme melding zonder antwoord (altijd anoniem, 2-1-2027)');
   verstuurd.length = 0; events.length = 0; ctx.reset(); haalOk = false; ctx.zet({ it, res: { goed: false, gegeven: 'lampje', juist: 'licht' } }); ctx.meldStuur(); await wacht();
-  ok(events.length === 1 && verstuurd.length === 0, 'woordenlijst niet te laden (offline): de melding gaat wel, het getypte antwoord niet');
+  ok(events.length === 0 && verstuurd.length === 1 && !('gegeven' in verstuurd[0]), 'woordenlijst niet te laden (offline): de melding gaat wel (anoniem), het getypte antwoord niet');
   // ronde 5: Rekenen stuurt nooit een getypt antwoord mee (keuring R4-11); de melding zelf gaat wel
   verstuurd.length = 0; events.length = 0; ctx.reset(); haalOk = true; vm.runInContext('S=null;var GEZIN_APP="rekenen"', ctx);
   ctx.zet({ it, res: { goed: false, gegeven: 'fiets', juist: 'licht' } }); ctx.meldStuur(); await wacht();

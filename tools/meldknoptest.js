@@ -30,7 +30,7 @@ let f = 0; const ok = (c, m) => { console.log((c ? '✓ ' : '✗ ') + m); if (!c
   ok(r.dank && /Dank je/.test(r.dank), 'bedankje na versturen');
   const m = verstuurd.length ? JSON.parse(verstuurd[0]) : {};
   ok(verstuurd.length === 1 && m.actie === 'melding' && m.reden === 'taal' && /^[a-z]{2}:/.test(m.vc) && m.app && m.app !== 'onbekend', 'melding anoniem naar de server (app, vraagcode, reden)');
-  ok(!JSON.stringify(m).includes('GETYPT-DOOR-KIND') && Object.keys(m).every(k => ['actie', 'app', 'vc', 'sj', 'ld', 'niv', 'reden', 'vraag', 'opties'].includes(k)), 'niets wat het kind intypt en geen andere gegevens');
+  ok(!JSON.stringify(m).includes('GETYPT-DOOR-KIND') && Object.keys(m).every(k => ['actie', 'app', 'vc', 'sj', 'ld', 'niv', 'reden', 'vraag', 'opties', 'juist'].includes(k)), 'niets wat het kind intypt en geen andere gegevens (wel het goede antwoord uit de app)');
   ok(!fouten.length, 'geen fouten in de app' + (fouten.length ? ': ' + fouten[0] : ''));
   await b.close(); console.log(f ? `${f} fout(en)` : 'Meldknoptest geslaagd'); process.exit(f ? 1 : 0);
 })();
